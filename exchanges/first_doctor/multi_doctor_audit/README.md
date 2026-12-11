@@ -6,7 +6,7 @@ Derived proposals (nothing applied): `field_disposition_proposal.csv` (exact bef
 
 ## First Doctor research freeze (status 90%, frozen for now; not 100% verified or production ready)
 
-Pinned: accepted candidate = `conformed_candidate.csv` (383 rows); proposal branch head = the commit that carries this README on `first-doctor-guide-conformance` (see PR #4). No merge or production migration is authorised by this freeze.
+Pinned: accepted candidate = `conformed_candidate.csv` (383 rows); proposal branch head = the commit that carries this README on `first-doctor-guide-conformance` (see PR #4; the exact SHA is in the PR comment). No merge or production migration is authorised by this freeze.
 
 Deferred (not part of the freeze): the outstanding encounter-cast audit (beyond Kraken); 33 inherited and 6 qualified Solo pending evidence; the missing `integration_metrics_exchange29.csv`; the y-range versus floor ruling and transit migration; friends/foes and `short`/`mini` data and app migration; replacement UNIT dates for ids 40 and 45; and the cross-Doctor obligations. Source imports (PR #5) still have documented conversion limitations. Further research discussion goes to PR #2 (Second Doctor, now the active priority).
 
