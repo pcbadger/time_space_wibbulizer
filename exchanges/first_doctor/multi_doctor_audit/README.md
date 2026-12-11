@@ -1,5 +1,9 @@
 # First Doctor: multi-Doctor rows audit (bounded, research only)
 
+This is a bounded flag audit of the 12 `multi-doctor` rows, and it is done. The wider encounter-cast audit is separate and still outstanding. It is not proof that every multi-Doctor story has been found: other flags and titles may exist.
+
+Derived proposals (nothing applied): `field_disposition_proposal.csv` (exact before and after, basis, date, location, participation and cast confidences, and the ID, order and partition consequences) and `cross_doctor_obligations.csv` (by target Doctor, with matching existing IDs first; Second Doctor items go to PR #2). Net effect on the plotted First Doctor set if applied: 381 rows, minus 2 (NEW-1-050 and NEW-1-030 become non-plot), plus 1 (proposed NEW-1-155a) = 380.
+
 Scope: the 12 First Doctor beats flagged `multi-doctor` in the reconciled candidate (stable IDs in `multi_doctor_audit.csv`). Nothing here edits production data, the accepted candidate or any other Doctor's files, and no proposal is applied.
 
 Method: for each ID, read the First Doctor row in `conformed_candidate.csv`; search `data/doctor_*.json` for beats with the same title (a title match is a pointer, not proof); read a source page where one could be found; apply the rulings from The Dude (11 Dec 2026). Fields examined: `year`, `companions`, `confidence`, `sourceNote`, `plot_scope`. The `source_evidence` and `finding` columns are the source and field log.

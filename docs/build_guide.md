@@ -765,7 +765,7 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
 
 
 ### 7.51 Special Cases (confusing stories)
-Stories whose placement keeps raising the same question are recorded here with the ruling, so the question is not asked again. Add an entry only on The Dude's ruling.
+Stories whose placement keeps raising the same question are recorded here with the ruling, so the question is not asked again. Add an entry only on The Dude's ruling. Each entry below is a ruling by The Dude, dated 11 Dec 2026.
 
 * ***That Time I Nearly Destroyed the World Whilst Looking for a Dress*** (Short Trips: Past Tense). It is only a beat for the older Polly. The First, Second and Fifth Doctors and their companions appear in scenes that belong to stories already accounted for (for example the 1930s guest house scene with the First Doctor is from *Bide-a-Wee*), and Polly has no significant interaction with any of them. These appearances are not beats for those Doctors, and the Doctors are not given beats for this story. Some sources and older dataset rows spell the title "Looking for My Keys", which is a misquote.
 
