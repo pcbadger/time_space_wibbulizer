@@ -364,3 +364,6 @@ personal_order_window_v5.csv (builder build_personal_order_window_v5.py; v4 unto
 
 ## Round 101 (The Farmer's Story, page supplied by The Dude 23:40)
 farmers_story_page_read_v1.csv; location_class_v16.csv (P31-0872: East Ridge, Texas, from page; supersedes the Texas candidate; TARDIS use on page); date_hold_closure_v4.csv (narrative candidate 19th century, century only; 2004 proxy kept separate); personal_order_window_v6.csv (Jamie and Victoria named, so window D; not multi-Doctor, not 6B). Earlier versions untouched. Unplaced bands drop 77 to 76 less the 8 now in 6B. Research only.
+
+## Round 102 (Chas readback of rounds 99-101 at b4af55d)
+location_class_v17.csv (v16 untouched): P31-0872 transport scope relabelled "TARDIS use/presence on page; arrival mode not stated"; prior Texas tag hold kept in original_participation_hold as SUPERSEDED for audit. No other change.
