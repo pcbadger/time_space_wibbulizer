@@ -180,3 +180,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 35: audio listing-only batch A4
 
 `audio_listing_batch_A4_v1.csv` has page evidence for the 12 batch A4 rows (research only): eleven physical_provisional proposals (most are Companion Chronicles with a narrated or memory frame held for frame versus event; The Annihilators is multi-Doctor and needs encounter evidence; The Jigsaw War is low-medium because the wiki page does not name the incarnation) and one mention (The Three Companions: Polly and the Brigadier retell travels; the Doctor is not named). A possible Meg link between The Uncertainty Principle and The Yes Men is noted and not merged.
+
+## Round 36: audio listing-only batch A5
+
+`audio_listing_batch_A5_v1.csv` has page evidence for the 12 batch A5 rows (research only): seven physical_provisional proposals (Dying Light, Mouthless Dead, Story of Extinction, Integral, Death of the Daleks, Phantom Piper; the Dying Light at medium-low by keywords), one mention (The Curator's Egg: the Doctor is offstage), and four unresolved holds (Second Chances: memory frame; The Edge: presence in scene unclear; Dumb Waiter: incarnation and frame unverified; The Iron Maid and The Tactics of Defeat: the Second Doctor is not shown on the page).
