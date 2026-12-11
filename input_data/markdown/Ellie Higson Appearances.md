@@ -2,9 +2,9 @@
 
 Source: https://tardis.fandom.com
 
-[](https://tardis.fandom.com/wiki/Tardis:Point_of_view "Tardis:Point of view")
+[](https://tardis.fandom.com/wiki/Tardis:Point_of_view)
 
-The following is a **list of appearances of [Ellie Higson](https://tardis.fandom.com/wiki/Ellie_Higson "Ellie Higson")**.
+The following is a **list of appearances of [Ellie Higson](https://tardis.fandom.com/wiki/Ellie_Higson)**.
 
 More
 
@@ -92,128 +92,128 @@ Close Player
 
 ### *The Companion Chronicles*
 
-- *[The Mahogany Murders](https://tardis.fandom.com/wiki/The_Mahogany_Murderers_(audio_story) "The Mahogany Murderers (audio story)")*
+- *[The Mahogany Murders](https://tardis.fandom.com/wiki/The_Mahogany_Murderers_(audio_story))*
 
 ### *Jago and Litefoot*
 
 #### Series 1
 
-- *[The Bloodless Soldier](https://tardis.fandom.com/wiki/The_Bloodless_Soldier_(audio_story) "The Bloodless Soldier (audio story)")*
-- *[The Bellova Devil](https://tardis.fandom.com/wiki/The_Bellova_Devil_(audio_story) "The Bellova Devil (audio story)")*
-- *[The Spirit Trap](https://tardis.fandom.com/wiki/The_Spirit_Trap_(audio_story) "The Spirit Trap (audio story)")*
-- *[The Similarity Engine](https://tardis.fandom.com/wiki/The_Similarity_Engine_(audio_story) "The Similarity Engine (audio story)")*
+- *[The Bloodless Soldier](https://tardis.fandom.com/wiki/The_Bloodless_Soldier_(audio_story))*
+- *[The Bellova Devil](https://tardis.fandom.com/wiki/The_Bellova_Devil_(audio_story))*
+- *[The Spirit Trap](https://tardis.fandom.com/wiki/The_Spirit_Trap_(audio_story))*
+- *[The Similarity Engine](https://tardis.fandom.com/wiki/The_Similarity_Engine_(audio_story))*
 
 #### Series 2
 
-- *[Litefoot and Sanders](https://tardis.fandom.com/wiki/Litefoot_and_Sanders_(audio_story) "Litefoot and Sanders (audio story)")*
-- *[The Necropolis Express](https://tardis.fandom.com/wiki/The_Necropolis_Express_(audio_story) "The Necropolis Express (audio story)")*
-- *[The Theatre of Dreams](https://tardis.fandom.com/wiki/The_Theatre_of_Dreams_(audio_story) "The Theatre of Dreams (audio story)")*
-- *[The Ruthven Inheritance](https://tardis.fandom.com/wiki/The_Ruthven_Inheritance_(audio_story) "The Ruthven Inheritance (audio story)")*
+- *[Litefoot and Sanders](https://tardis.fandom.com/wiki/Litefoot_and_Sanders_(audio_story))*
+- *[The Necropolis Express](https://tardis.fandom.com/wiki/The_Necropolis_Express_(audio_story))*
+- *[The Theatre of Dreams](https://tardis.fandom.com/wiki/The_Theatre_of_Dreams_(audio_story))*
+- *[The Ruthven Inheritance](https://tardis.fandom.com/wiki/The_Ruthven_Inheritance_(audio_story))*
 
 #### Series 3
 
-- *[Dead Men's Tales](https://tardis.fandom.com/wiki/Dead_Men%27s_Tales_(audio_story) "Dead Men's Tales (audio story)")*
-- *[The Man at the End of the Garden](https://tardis.fandom.com/wiki/The_Man_at_the_End_of_the_Garden_(audio_story) "The Man at the End of the Garden (audio story)")*
-- *[Chronoclasm](https://tardis.fandom.com/wiki/Chronoclasm_(audio_story) "Chronoclasm (audio story)")*
+- *[Dead Men's Tales](https://tardis.fandom.com/wiki/Dead_Men%27s_Tales_(audio_story))*
+- *[The Man at the End of the Garden](https://tardis.fandom.com/wiki/The_Man_at_the_End_of_the_Garden_(audio_story))*
+- *[Chronoclasm](https://tardis.fandom.com/wiki/Chronoclasm_(audio_story))*
 
 #### Series 4
 
-- *[Jago in Love](https://tardis.fandom.com/wiki/Jago_in_Love_(audio_story) "Jago in Love (audio story)")*
-- *[Beautiful Things](https://tardis.fandom.com/wiki/Beautiful_Things_(audio_story) "Beautiful Things (audio story)")*
-- *[The Lonely Clock](https://tardis.fandom.com/wiki/The_Lonely_Clock_(audio_story) "The Lonely Clock (audio story)")*
-- *[The Hourglass Killers](https://tardis.fandom.com/wiki/The_Hourglass_Killers_(audio_story) "The Hourglass Killers (audio story)")*
+- *[Jago in Love](https://tardis.fandom.com/wiki/Jago_in_Love_(audio_story))*
+- *[Beautiful Things](https://tardis.fandom.com/wiki/Beautiful_Things_(audio_story))*
+- *[The Lonely Clock](https://tardis.fandom.com/wiki/The_Lonely_Clock_(audio_story))*
+- *[The Hourglass Killers](https://tardis.fandom.com/wiki/The_Hourglass_Killers_(audio_story))*
 
 #### Series 5
 
-- *[The Age of Revolution](https://tardis.fandom.com/wiki/The_Age_of_Revolution_(audio_story) "The Age of Revolution (audio story)")*
-- *[The Case of the Gluttonous Guru](https://tardis.fandom.com/wiki/The_Case_of_the_Gluttonous_Guru_(audio_story) "The Case of the Gluttonous Guru (audio story)")*
-- *[The Bloodchild Codex](https://tardis.fandom.com/wiki/The_Bloodchild_Codex_(audio_story) "The Bloodchild Codex (audio story)")*
-- *[The Final Act](https://tardis.fandom.com/wiki/The_Final_Act_(audio_story) "The Final Act (audio story)")*
+- *[The Age of Revolution](https://tardis.fandom.com/wiki/The_Age_of_Revolution_(audio_story))*
+- *[The Case of the Gluttonous Guru](https://tardis.fandom.com/wiki/The_Case_of_the_Gluttonous_Guru_(audio_story))*
+- *[The Bloodchild Codex](https://tardis.fandom.com/wiki/The_Bloodchild_Codex_(audio_story))*
+- *[The Final Act](https://tardis.fandom.com/wiki/The_Final_Act_(audio_story))*
 
 #### Series 6
 
-- *[Military Intelligence](https://tardis.fandom.com/wiki/Military_Intelligence "Military Intelligence")*
-- *[The Trial of George Litefoot](https://tardis.fandom.com/wiki/The_Trial_of_George_Litefoot "The Trial of George Litefoot")*
+- *[Military Intelligence](https://tardis.fandom.com/wiki/Military_Intelligence)*
+- *[The Trial of George Litefoot](https://tardis.fandom.com/wiki/The_Trial_of_George_Litefoot)*
 
 #### Series 7
 
-- *[The Monstrous Menagerie](https://tardis.fandom.com/wiki/The_Monstrous_Menagerie_(audio_story) "The Monstrous Menagerie (audio story)")*
-- *[The Night of 1000 Stars](https://tardis.fandom.com/wiki/The_Night_of_1000_Stars_(audio_story) "The Night of 1000 Stars (audio story)")*
-- *[The Wax Princess](https://tardis.fandom.com/wiki/The_Wax_Princess_(audio_story) "The Wax Princess (audio story)")*
+- *[The Monstrous Menagerie](https://tardis.fandom.com/wiki/The_Monstrous_Menagerie_(audio_story))*
+- *[The Night of 1000 Stars](https://tardis.fandom.com/wiki/The_Night_of_1000_Stars_(audio_story))*
+- *[The Wax Princess](https://tardis.fandom.com/wiki/The_Wax_Princess_(audio_story))*
 
 #### Series 8
 
-- *[Encore of the Scorchies](https://tardis.fandom.com/wiki/Encore_of_the_Scorchies_(audio_story) "Encore of the Scorchies (audio story)")*
-- *[The Backwards Men](https://tardis.fandom.com/wiki/The_Backwards_Men_(audio_story) "The Backwards Men (audio story)")*
-- *[Jago & Litefoot & Patsy](https://tardis.fandom.com/wiki/Jago_%26_Litefoot_%26_Patsy_(audio_story) "Jago & Litefoot & Patsy (audio story)")*
-- *[Higson & Quick](https://tardis.fandom.com/wiki/Higson_%26_Quick_(audio_story) "Higson & Quick (audio story)")*
+- *[Encore of the Scorchies](https://tardis.fandom.com/wiki/Encore_of_the_Scorchies_(audio_story))*
+- *[The Backwards Men](https://tardis.fandom.com/wiki/The_Backwards_Men_(audio_story))*
+- *[Jago & Litefoot & Patsy](https://tardis.fandom.com/wiki/Jago_%26_Litefoot_%26_Patsy_(audio_story))*
+- *[Higson & Quick](https://tardis.fandom.com/wiki/Higson_%26_Quick_(audio_story))*
 
 #### Series 9
 
-- *[The Flying Frenchmen](https://tardis.fandom.com/wiki/The_Flying_Frenchmen_(audio_story) "The Flying Frenchmen (audio story)")*
-- *[Return of the Nightmare](https://tardis.fandom.com/wiki/Return_of_the_Nightmare_(audio_story) "Return of the Nightmare (audio story)")*
+- *[The Flying Frenchmen](https://tardis.fandom.com/wiki/The_Flying_Frenchmen_(audio_story))*
+- *[Return of the Nightmare](https://tardis.fandom.com/wiki/Return_of_the_Nightmare_(audio_story))*
 
 #### Series 10
 
-- *[The Case of the Missing Gasogene](https://tardis.fandom.com/wiki/The_Case_of_the_Missing_Gasogene_(audio_story) "The Case of the Missing Gasogene (audio story)")*
-- *[The Year of the Bat](https://tardis.fandom.com/wiki/The_Year_of_the_Bat_(audio_story) "The Year of the Bat (audio story)")*
-- *[The Mourning After](https://tardis.fandom.com/wiki/The_Mourning_After_(audio_story) "The Mourning After (audio story)")*
-- *[The Museum of Curiosities](https://tardis.fandom.com/wiki/The_Museum_of_Curiosities_(audio_story) "The Museum of Curiosities (audio story)")*
+- *[The Case of the Missing Gasogene](https://tardis.fandom.com/wiki/The_Case_of_the_Missing_Gasogene_(audio_story))*
+- *[The Year of the Bat](https://tardis.fandom.com/wiki/The_Year_of_the_Bat_(audio_story))*
+- *[The Mourning After](https://tardis.fandom.com/wiki/The_Mourning_After_(audio_story))*
+- *[The Museum of Curiosities](https://tardis.fandom.com/wiki/The_Museum_of_Curiosities_(audio_story))*
 
 Advertisement
 
 ##### Special
 
-- *[The Haunting](https://tardis.fandom.com/wiki/The_Haunting_(audio_story) "The Haunting (audio story)")*
+- *[The Haunting](https://tardis.fandom.com/wiki/The_Haunting_(audio_story))*
 
 #### Series 11
 
-- *[Jago & Son](https://tardis.fandom.com/wiki/Jago_%26_Son_(audio_story) "Jago & Son (audio story)")*
-- *[Maurice](https://tardis.fandom.com/wiki/Maurice_(audio_story) "Maurice (audio story)")*
-- *[The Woman in White](https://tardis.fandom.com/wiki/The_Woman_in_White_(audio_story) "The Woman in White (audio story)")*
-- *[Masterpiece](https://tardis.fandom.com/wiki/Masterpiece_(audio_story) "Masterpiece (audio story)")*
+- *[Jago & Son](https://tardis.fandom.com/wiki/Jago_%26_Son_(audio_story))*
+- *[Maurice](https://tardis.fandom.com/wiki/Maurice_(audio_story))*
+- *[The Woman in White](https://tardis.fandom.com/wiki/The_Woman_in_White_(audio_story))*
+- *[Masterpiece](https://tardis.fandom.com/wiki/Masterpiece_(audio_story))*
 
 #### Series 12
 
-- *[Picture This](https://tardis.fandom.com/wiki/Picture_This_(audio_story) "Picture This (audio story)")*
-- *[The Flickermen](https://tardis.fandom.com/wiki/The_Flickermen_(audio_story) "The Flickermen (audio story)")*
-- *[School of Blood](https://tardis.fandom.com/wiki/School_of_Blood_(audio_story) "School of Blood (audio story)")*
-- *[Warm Blood](https://tardis.fandom.com/wiki/Warm_Blood_(audio_story) "Warm Blood (audio story)")*
+- *[Picture This](https://tardis.fandom.com/wiki/Picture_This_(audio_story))*
+- *[The Flickermen](https://tardis.fandom.com/wiki/The_Flickermen_(audio_story))*
+- *[School of Blood](https://tardis.fandom.com/wiki/School_of_Blood_(audio_story))*
+- *[Warm Blood](https://tardis.fandom.com/wiki/Warm_Blood_(audio_story))*
 
 #### Series 13
 
-- *[The Stuff of Nightmares](https://tardis.fandom.com/wiki/The_Stuff_of_Nightmares_(JL_audio_story) "The Stuff of Nightmares (JL audio story)")*
-- *[Chapel of Night](https://tardis.fandom.com/wiki/Chapel_of_Night_(audio_story) "Chapel of Night (audio story)")*
-- *[Too Much Reality](https://tardis.fandom.com/wiki/Too_Much_Reality_(audio_story) "Too Much Reality (audio story)")*
+- *[The Stuff of Nightmares](https://tardis.fandom.com/wiki/The_Stuff_of_Nightmares_(JL_audio_story))*
+- *[Chapel of Night](https://tardis.fandom.com/wiki/Chapel_of_Night_(audio_story))*
+- *[Too Much Reality](https://tardis.fandom.com/wiki/Too_Much_Reality_(audio_story))*
 
 #### Special
 
-- *[Jago & Litefoot Forever](https://tardis.fandom.com/wiki/Jago_%26_Litefoot_Forever_(audio_story) "Jago & Litefoot Forever (audio story)")*
+- *[Jago & Litefoot Forever](https://tardis.fandom.com/wiki/Jago_%26_Litefoot_Forever_(audio_story))*
 
 #### Series 14
 
-- *[The Red Hand](https://tardis.fandom.com/wiki/The_Red_Hand_(audio_story) "The Red Hand (audio story)")*
-- *[The Laughing Policeman](https://tardis.fandom.com/wiki/The_Laughing_Policeman_(audio_story) "The Laughing Policeman (audio story)")*
+- *[The Red Hand](https://tardis.fandom.com/wiki/The_Red_Hand_(audio_story))*
+- *[The Laughing Policeman](https://tardis.fandom.com/wiki/The_Laughing_Policeman_(audio_story))*
 
 ### *Short Trips*
 
-- *[The Jago & Litefoot Revival](https://tardis.fandom.com/wiki/The_Jago_%26_Litefoot_Revival_(audio_story) "The Jago & Litefoot Revival (audio story)")*
+- *[The Jago & Litefoot Revival](https://tardis.fandom.com/wiki/The_Jago_%26_Litefoot_Revival_(audio_story))*
 
 ### *Special Releases*
 
-- *[The Worlds of Doctor Who](https://tardis.fandom.com/wiki/The_Worlds_of_Doctor_Who_(audio_anthology) "The Worlds of Doctor Who (audio anthology)")*
-  - *[Mind Games](https://tardis.fandom.com/wiki/Mind_Games_(audio_story) "Mind Games (audio story)")*
+- *[The Worlds of Doctor Who](https://tardis.fandom.com/wiki/The_Worlds_of_Doctor_Who_(audio_anthology))*
+  - *[Mind Games](https://tardis.fandom.com/wiki/Mind_Games_(audio_story))*
 
 Advertisement
 
 ### *The Sixth Doctor Adventures*
 
-- *[Stage Fright](https://tardis.fandom.com/wiki/Stage_Fright_(audio_story) "Stage Fright (audio story)")*
+- *[Stage Fright](https://tardis.fandom.com/wiki/Stage_Fright_(audio_story))*
 
 ### *The Paternoster Gang*
 
-- *[The Ghost and the Potato Man](https://tardis.fandom.com/wiki/The_Ghost_and_the_Potato_Man_(audio_story) "The Ghost and the Potato Man (audio story)")*
+- *[The Ghost and the Potato Man](https://tardis.fandom.com/wiki/The_Ghost_and_the_Potato_Man_(audio_story))*
 
 ### *Christmas: It's a Wonderful War and Other Stories*
 
-- *[Legacy of Blood](https://tardis.fandom.com/wiki/Legacy_of_Blood_(audio_story) "Legacy of Blood (audio story)")*
+- *[Legacy of Blood](https://tardis.fandom.com/wiki/Legacy_of_Blood_(audio_story))*

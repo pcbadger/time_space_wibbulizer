@@ -2,53 +2,53 @@
 
 Source: https://tardis.fandom.com
 
-[](https://tardis.fandom.com/wiki/Tardis:Point_of_view "Tardis:Point of view")
+[](https://tardis.fandom.com/wiki/Tardis:Point_of_view)
 
 ## ***The End of the Beginning***
 
-*[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series) "The Monthly Adventures (audio series)")* 275
+*[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series))* 275
 
 ### Doctors:
 
-[Fifth Doctor](https://tardis.fandom.com/wiki/Fifth_Doctor "Fifth Doctor"), [Sixth Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor "Sixth Doctor"), [Eighth Doctor](https://tardis.fandom.com/wiki/Eighth_Doctor "Eighth Doctor")
+[Fifth Doctor](https://tardis.fandom.com/wiki/Fifth_Doctor), [Sixth Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor), [Eighth Doctor](https://tardis.fandom.com/wiki/Eighth_Doctor)
 
 ### Companion(s):
 
-[Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough "Vislor Turlough"), [Constance](https://tardis.fandom.com/wiki/Constance_Clarke "Constance Clarke"), [Charley](https://tardis.fandom.com/wiki/Charlotte_Pollard "Charlotte Pollard")
+[Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough), [Constance](https://tardis.fandom.com/wiki/Constance_Clarke), [Charley](https://tardis.fandom.com/wiki/Charlotte_Pollard)
 
 ### Featuring:
 
-[Calypso](https://tardis.fandom.com/wiki/Calypso_Jonze "Calypso Jonze"), [Seventh Doctor](https://tardis.fandom.com/wiki/Seventh_Doctor "Seventh Doctor")
+[Calypso](https://tardis.fandom.com/wiki/Calypso_Jonze), [Seventh Doctor](https://tardis.fandom.com/wiki/Seventh_Doctor)
 
 ### Main enemy:
 
-[Gostak](https://tardis.fandom.com/wiki/Gostak "Gostak")
+[Gostak](https://tardis.fandom.com/wiki/Gostak)
 
 ### Main setting:
 
-[Syria](https://tardis.fandom.com/wiki/Syria "Syria"), [1911](https://tardis.fandom.com/wiki/1911 "1911"), [Io](https://tardis.fandom.com/wiki/Io "Io"), [51st century](https://tardis.fandom.com/wiki/51st_century "51st century"), [London](https://tardis.fandom.com/wiki/London "London"), [1999](https://tardis.fandom.com/wiki/1999 "1999")
+[Syria](https://tardis.fandom.com/wiki/Syria), [1911](https://tardis.fandom.com/wiki/1911), [Io](https://tardis.fandom.com/wiki/Io), [51st century](https://tardis.fandom.com/wiki/51st_century), [London](https://tardis.fandom.com/wiki/London), [1999](https://tardis.fandom.com/wiki/1999)
 
 ## Key crew
 
 ### Publisher:
 
-[Big Finish Productions](https://tardis.fandom.com/wiki/Big_Finish_Productions "Big Finish Productions")
+[Big Finish Productions](https://tardis.fandom.com/wiki/Big_Finish_Productions)
 
 ### Writer:
 
-[Robert Valentine](https://tardis.fandom.com/wiki/Robert_Valentine "Robert Valentine")
+[Robert Valentine](https://tardis.fandom.com/wiki/Robert_Valentine)
 
 ### Director:
 
-[Ken Bentley](https://tardis.fandom.com/wiki/Ken_Bentley "Ken Bentley")
+[Ken Bentley](https://tardis.fandom.com/wiki/Ken_Bentley)
 
 ### Producer:
 
-[David Richardson](https://tardis.fandom.com/wiki/David_Richardson "David Richardson"), [Emily Cook](https://tardis.fandom.com/wiki/Emily_Cook "Emily Cook")
+[David Richardson](https://tardis.fandom.com/wiki/David_Richardson), [Emily Cook](https://tardis.fandom.com/wiki/Emily_Cook)
 
 ### Music:
 
-[Wilfredo Acosta](https://tardis.fandom.com/wiki/Wilfredo_Acosta "Wilfredo Acosta")
+[Wilfredo Acosta](https://tardis.fandom.com/wiki/Wilfredo_Acosta)
 
 ### Sound:
 
@@ -56,7 +56,7 @@ Wilfredo Acosta
 
 ### Cover by:
 
-[Ryan Aplin](https://tardis.fandom.com/wiki/Ryan_Aplin "Ryan Aplin")
+[Ryan Aplin](https://tardis.fandom.com/wiki/Ryan_Aplin)
 
 ## Release details
 
@@ -70,14 +70,14 @@ Wilfredo Acosta
 
 ### Release date:
 
-[16 March](https://tardis.fandom.com/wiki/16_March_(releases) "16 March (releases)") [2021](https://tardis.fandom.com/wiki/2021_(releases) "2021 (releases)")
+[16 March](https://tardis.fandom.com/wiki/16_March_(releases)) [2021](https://tardis.fandom.com/wiki/2021_(releases))
 
 ### Format:
 
 2 CDs  
 Download
 
-### [Production code](https://tardis.fandom.com/wiki/List_of_production_codes "List of production codes"):
+### [Production code](https://tardis.fandom.com/wiki/List_of_production_codes):
 
 BFPDWCD275
 
@@ -88,15 +88,15 @@ BFPDWCD275
 
 | ← Previous                                                                                                           |
 |----------------------------------------------------------------------------------------------------------------------|
-| *[The Blazing Hour](https://tardis.fandom.com/wiki/The_Blazing_Hour_(audio_story) "The Blazing Hour (audio story)")* |
+| *[The Blazing Hour](https://tardis.fandom.com/wiki/The_Blazing_Hour_(audio_story))* |
 
-*[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series) "The Monthly Adventures (audio series)")*
+*[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series))*
 
-*You may be looking for [the short story of the same name](https://tardis.fandom.com/wiki/The_End_of_the_Beginning_(short_story) "The End of the Beginning (short story)").*
+*You may be looking for [the short story of the same name](https://tardis.fandom.com/wiki/The_End_of_the_Beginning_(short_story)).*
 
-***The End of the Beginning*** was the 275th and final audio story in [Big Finish](https://tardis.fandom.com/wiki/Big_Finish_Productions "Big Finish Productions")'s *[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series) "The Monthly Adventures (audio series)")*. It was written by [Robert Valentine](https://tardis.fandom.com/wiki/Robert_Valentine "Robert Valentine") and featured [Peter Davison](https://tardis.fandom.com/wiki/Peter_Davison "Peter Davison") as the [Fifth Doctor](https://tardis.fandom.com/wiki/Fifth_Doctor "Fifth Doctor"), [Colin Baker](https://tardis.fandom.com/wiki/Colin_Baker "Colin Baker") as the [Sixth Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor "Sixth Doctor"), [Sylvester McCoy](https://tardis.fandom.com/wiki/Sylvester_McCoy "Sylvester McCoy") as the [Seventh Doctor](https://tardis.fandom.com/wiki/Seventh_Doctor "Seventh Doctor"), [Paul McGann](https://tardis.fandom.com/wiki/Paul_McGann "Paul McGann") as the [Eighth Doctor](https://tardis.fandom.com/wiki/Eighth_Doctor "Eighth Doctor"), [Mark Strickson](https://tardis.fandom.com/wiki/Mark_Strickson "Mark Strickson") as [Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough "Vislor Turlough"), [Miranda Raison](https://tardis.fandom.com/wiki/Miranda_Raison "Miranda Raison") as [Constance Clarke](https://tardis.fandom.com/wiki/Constance_Clarke "Constance Clarke"), and [India Fisher](https://tardis.fandom.com/wiki/India_Fisher "India Fisher") as [Charlotte Pollard](https://tardis.fandom.com/wiki/Charlotte_Pollard "Charlotte Pollard").
+***The End of the Beginning*** was the 275th and final audio story in [Big Finish](https://tardis.fandom.com/wiki/Big_Finish_Productions)'s *[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series))*. It was written by [Robert Valentine](https://tardis.fandom.com/wiki/Robert_Valentine) and featured [Peter Davison](https://tardis.fandom.com/wiki/Peter_Davison) as the [Fifth Doctor](https://tardis.fandom.com/wiki/Fifth_Doctor), [Colin Baker](https://tardis.fandom.com/wiki/Colin_Baker) as the [Sixth Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor), [Sylvester McCoy](https://tardis.fandom.com/wiki/Sylvester_McCoy) as the [Seventh Doctor](https://tardis.fandom.com/wiki/Seventh_Doctor), [Paul McGann](https://tardis.fandom.com/wiki/Paul_McGann) as the [Eighth Doctor](https://tardis.fandom.com/wiki/Eighth_Doctor), [Mark Strickson](https://tardis.fandom.com/wiki/Mark_Strickson) as [Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough), [Miranda Raison](https://tardis.fandom.com/wiki/Miranda_Raison) as [Constance Clarke](https://tardis.fandom.com/wiki/Constance_Clarke), and [India Fisher](https://tardis.fandom.com/wiki/India_Fisher) as [Charlotte Pollard](https://tardis.fandom.com/wiki/Charlotte_Pollard).
 
-This was the final release in Big Finish's *[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series) "The Monthly Adventures (audio series)")*, which had been running consistently since [1999](https://tardis.fandom.com/wiki/1999_(releases) "1999 (releases)"). To reflect this, the summary given for this story was very similar to the one given for *[The Sirens of Time](https://tardis.fandom.com/wiki/The_Sirens_of_Time_(audio_story) "The Sirens of Time (audio story)")*, the range's first release, in which the Fifth, Sixth, and Seventh Doctors were similarly given their own individual episodes before joining together in the final episode. In this instance, the Fifth, Sixth, and Eighth Doctors received their own individual episodes before coming together with the Seventh Doctor for the final episode.
+This was the final release in Big Finish's *[The Monthly Adventures](https://tardis.fandom.com/wiki/The_Monthly_Adventures_(audio_series))*, which had been running consistently since [1999](https://tardis.fandom.com/wiki/1999_(releases)). To reflect this, the summary given for this story was very similar to the one given for *[The Sirens of Time](https://tardis.fandom.com/wiki/The_Sirens_of_Time_(audio_story))*, the range's first release, in which the Fifth, Sixth, and Seventh Doctors were similarly given their own individual episodes before joining together in the final episode. In this instance, the Fifth, Sixth, and Eighth Doctors received their own individual episodes before coming together with the Seventh Doctor for the final episode.
 
 More
 
@@ -182,7 +182,7 @@ Close Player
 
 ## Publisher's summary
 
-The [Universe](https://tardis.fandom.com/wiki/Universe "Universe") is in a state of crisis, facing destruction from the results of a strange spatio-temporal event. And the Doctor is involved in three different incarnations - each caught up in a deadly adventure, scattered across time and space.
+The [Universe](https://tardis.fandom.com/wiki/Universe) is in a state of crisis, facing destruction from the results of a strange spatio-temporal event. And the Doctor is involved in three different incarnations - each caught up in a deadly adventure, scattered across time and space.
 
 The whole of creation is threatened - and someone is hunting the Doctor. The three incarnations of the Doctor must join together to confront their implacable pursuer - but in doing so will they unleash a still greater threat?
 
@@ -206,59 +206,59 @@ The whole of creation is threatened - and someone is hunting the Doctor. The thr
 
 ## Cast
 
-- [The Doctor](https://tardis.fandom.com/wiki/Fifth_Doctor "Fifth Doctor") - [Peter Davison](https://tardis.fandom.com/wiki/Peter_Davison "Peter Davison")
-- [The Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor "Sixth Doctor") - [Colin Baker](https://tardis.fandom.com/wiki/Colin_Baker "Colin Baker")
-- [The Doctor](https://tardis.fandom.com/wiki/Seventh_Doctor "Seventh Doctor") - [Sylvester McCoy](https://tardis.fandom.com/wiki/Sylvester_McCoy "Sylvester McCoy")
-- [The Doctor](https://tardis.fandom.com/wiki/Eighth_Doctor "Eighth Doctor") - [Paul McGann](https://tardis.fandom.com/wiki/Paul_McGann "Paul McGann")
-- [Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough "Vislor Turlough") - [Mark Strickson](https://tardis.fandom.com/wiki/Mark_Strickson "Mark Strickson")
-- [Constance Clarke](https://tardis.fandom.com/wiki/Constance_Clarke "Constance Clarke") - [Miranda Raison](https://tardis.fandom.com/wiki/Miranda_Raison "Miranda Raison")
-- [Charlotte Pollard](https://tardis.fandom.com/wiki/Charlotte_Pollard "Charlotte Pollard") - [India Fisher](https://tardis.fandom.com/wiki/India_Fisher "India Fisher")
-- [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze "Calypso Jonze") - [Robyn Holdaway](https://tardis.fandom.com/wiki/Robyn_Holdaway "Robyn Holdaway")
-- [Dwayne Pherber](https://tardis.fandom.com/wiki/Dwayne_Pherber "Dwayne Pherber") - [Kieran Bew](https://tardis.fandom.com/wiki/Kieran_Bew "Kieran Bew")
-- [Highgate](https://tardis.fandom.com/wiki/Highgate_(The_End_of_the_Beginning) "Highgate (The End of the Beginning)") - [Tim Faulkner](https://tardis.fandom.com/wiki/Tim_Faulkner "Tim Faulkner")
-- [John Quarrington](https://tardis.fandom.com/wiki/John_Quarrington "John Quarrington") - [Richard Goulding](https://tardis.fandom.com/wiki/Richard_Goulding "Richard Goulding")
-- [Ibrahim](https://tardis.fandom.com/wiki/Ibrahim_(The_End_of_the_Beginning) "Ibrahim (The End of the Beginning)") - [Youssef Kerkour](https://tardis.fandom.com/wiki/Youssef_Kerkour "Youssef Kerkour")
-- [El Zeddo](https://tardis.fandom.com/wiki/El_Zeddo "El Zeddo") / [Freebooters](https://tardis.fandom.com/wiki/Freebooter "Freebooter") - [Glen McCready](https://tardis.fandom.com/wiki/Glen_McCready "Glen McCready")
-- [Vakrass](https://tardis.fandom.com/wiki/Vakrass "Vakrass") - [Kevin McNally](https://tardis.fandom.com/wiki/Kevin_McNally "Kevin McNally")
-- [Gostak](https://tardis.fandom.com/wiki/Gostak "Gostak") - [David Schofield](https://tardis.fandom.com/wiki/David_Schofield "David Schofield")
+- [The Doctor](https://tardis.fandom.com/wiki/Fifth_Doctor) - [Peter Davison](https://tardis.fandom.com/wiki/Peter_Davison)
+- [The Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor) - [Colin Baker](https://tardis.fandom.com/wiki/Colin_Baker)
+- [The Doctor](https://tardis.fandom.com/wiki/Seventh_Doctor) - [Sylvester McCoy](https://tardis.fandom.com/wiki/Sylvester_McCoy)
+- [The Doctor](https://tardis.fandom.com/wiki/Eighth_Doctor) - [Paul McGann](https://tardis.fandom.com/wiki/Paul_McGann)
+- [Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough) - [Mark Strickson](https://tardis.fandom.com/wiki/Mark_Strickson)
+- [Constance Clarke](https://tardis.fandom.com/wiki/Constance_Clarke) - [Miranda Raison](https://tardis.fandom.com/wiki/Miranda_Raison)
+- [Charlotte Pollard](https://tardis.fandom.com/wiki/Charlotte_Pollard) - [India Fisher](https://tardis.fandom.com/wiki/India_Fisher)
+- [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze) - [Robyn Holdaway](https://tardis.fandom.com/wiki/Robyn_Holdaway)
+- [Dwayne Pherber](https://tardis.fandom.com/wiki/Dwayne_Pherber) - [Kieran Bew](https://tardis.fandom.com/wiki/Kieran_Bew)
+- [Highgate](https://tardis.fandom.com/wiki/Highgate_(The_End_of_the_Beginning)) - [Tim Faulkner](https://tardis.fandom.com/wiki/Tim_Faulkner)
+- [John Quarrington](https://tardis.fandom.com/wiki/John_Quarrington) - [Richard Goulding](https://tardis.fandom.com/wiki/Richard_Goulding)
+- [Ibrahim](https://tardis.fandom.com/wiki/Ibrahim_(The_End_of_the_Beginning)) - [Youssef Kerkour](https://tardis.fandom.com/wiki/Youssef_Kerkour)
+- [El Zeddo](https://tardis.fandom.com/wiki/El_Zeddo) / [Freebooters](https://tardis.fandom.com/wiki/Freebooter) - [Glen McCready](https://tardis.fandom.com/wiki/Glen_McCready)
+- [Vakrass](https://tardis.fandom.com/wiki/Vakrass) - [Kevin McNally](https://tardis.fandom.com/wiki/Kevin_McNally)
+- [Gostak](https://tardis.fandom.com/wiki/Gostak) - [David Schofield](https://tardis.fandom.com/wiki/David_Schofield)
 
 ## Crew
 
-- Producers - [Emily Cook](https://tardis.fandom.com/wiki/Emily_Cook "Emily Cook") and [David Richardson](https://tardis.fandom.com/wiki/David_Richardson "David Richardson")
-- Remote Sound Engineering - [Jack Townley](https://tardis.fandom.com/wiki/Jack_Townley "Jack Townley")
-- Cover Art - [Ryan Aplin](https://tardis.fandom.com/wiki/Ryan_Aplin "Ryan Aplin")
-- Director - [Ken Bentley](https://tardis.fandom.com/wiki/Ken_Bentley "Ken Bentley")
-- Executive Producers - [Jason Haigh-Ellery](https://tardis.fandom.com/wiki/Jason_Haigh-Ellery "Jason Haigh-Ellery") and [Nicholas Briggs](https://tardis.fandom.com/wiki/Nicholas_Briggs "Nicholas Briggs")
-- Music and Sound Design - [Wilfredo Acosta](https://tardis.fandom.com/wiki/Wilfredo_Acosta "Wilfredo Acosta")
-- Script Editor - [John Dorney](https://tardis.fandom.com/wiki/John_Dorney "John Dorney")
-- Writer - [Robert Valentine](https://tardis.fandom.com/wiki/Robert_Valentine "Robert Valentine")
+- Producers - [Emily Cook](https://tardis.fandom.com/wiki/Emily_Cook) and [David Richardson](https://tardis.fandom.com/wiki/David_Richardson)
+- Remote Sound Engineering - [Jack Townley](https://tardis.fandom.com/wiki/Jack_Townley)
+- Cover Art - [Ryan Aplin](https://tardis.fandom.com/wiki/Ryan_Aplin)
+- Director - [Ken Bentley](https://tardis.fandom.com/wiki/Ken_Bentley)
+- Executive Producers - [Jason Haigh-Ellery](https://tardis.fandom.com/wiki/Jason_Haigh-Ellery) and [Nicholas Briggs](https://tardis.fandom.com/wiki/Nicholas_Briggs)
+- Music and Sound Design - [Wilfredo Acosta](https://tardis.fandom.com/wiki/Wilfredo_Acosta)
+- Script Editor - [John Dorney](https://tardis.fandom.com/wiki/John_Dorney)
+- Writer - [Robert Valentine](https://tardis.fandom.com/wiki/Robert_Valentine)
 
 ## Worldbuilding
 
-- The [Death Lords](https://tardis.fandom.com/wiki/Death_Lord "Death Lord") were an ancient order of ruthless warriors.
-- The Eighth Doctor uses [black light](https://tardis.fandom.com/wiki/Black_light "Black light") to kill vampires.
-- Gridium is mined on [Titan](https://tardis.fandom.com/wiki/Titan "Titan").
-- Vakrass considers [love](https://tardis.fandom.com/wiki/Love "Love") to be a [virus](https://tardis.fandom.com/wiki/Virus "Virus") and makes it his mission to spread it throughout the universe, doing good deeds.
-- [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze "Calypso Jonze") uses [they/them](https://tardis.fandom.com/wiki/Singular_they "Singular they") pronouns.
+- The [Death Lords](https://tardis.fandom.com/wiki/Death_Lord) were an ancient order of ruthless warriors.
+- The Eighth Doctor uses [black light](https://tardis.fandom.com/wiki/Black_light) to kill vampires.
+- Gridium is mined on [Titan](https://tardis.fandom.com/wiki/Titan).
+- Vakrass considers [love](https://tardis.fandom.com/wiki/Love) to be a [virus](https://tardis.fandom.com/wiki/Virus) and makes it his mission to spread it throughout the universe, doing good deeds.
+- [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze) uses [they/them](https://tardis.fandom.com/wiki/Singular_they) pronouns.
 
 ## Notes
 
 - Part One of the story was released for free for subscribers of Big Finish's email newsletter, a week before the rest was available to order.
-- This story was recorded remotely on [15](https://tardis.fandom.com/wiki/15_October_(production) "15 October (production)") and [20 October](https://tardis.fandom.com/wiki/20_October_(production) "20 October (production)") [2020](https://tardis.fandom.com/wiki/2020_(production) "2020 (production)").
-- While [Lisa Greenwood](https://tardis.fandom.com/wiki/Lisa_Greenwood "Lisa Greenwood") doesn't feature in the cast, [Flip](https://tardis.fandom.com/wiki/Flip_Jackson "Flip Jackson") is travelling with the [Sixth Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor "Sixth Doctor") and [Constance](https://tardis.fandom.com/wiki/Constance_Clarke "Constance Clarke") in their individual episode of the story, but is comatose and hospitalised. [Nicholas Briggs](https://tardis.fandom.com/wiki/Nicholas_Briggs "Nicholas Briggs") confirmed in the Big Finish podcast that Greenwood had been ill with [COVID-19](https://tardis.fandom.com/wiki/COVID-19 "COVID-19") at the time of recording.^([\[1\]](https://tardis.fandom.com/wiki/The_End_of_the_Beginning_(audio_story)#cite_note-1))
-- Each part uses a version of the [*Doctor Who* theme](https://tardis.fandom.com/wiki/Doctor_Who_theme "Doctor Who theme") appropriate to the Doctor featured: for Part One, [Peter Howell](https://tardis.fandom.com/wiki/Peter_Howell "Peter Howell")'s theme for the Fifth Doctor; in Part Two [Dominic Glynn](https://tardis.fandom.com/wiki/Dominic_Glynn "Dominic Glynn")’s theme for the Sixth Doctor; and Part Three uses [David Arnold](https://tardis.fandom.com/wiki/David_Arnold "David Arnold")’s theme for the Eighth Doctor. The final episode uses [Delia Derbyshire](https://tardis.fandom.com/wiki/Delia_Derbyshire "Delia Derbyshire")’s original version, a call back to the original Big Finish adventure *[The Sirens of Time](https://tardis.fandom.com/wiki/The_Sirens_of_Time_(audio_story) "The Sirens of Time (audio story)")*, which was also a [multi-Doctor event](https://tardis.fandom.com/wiki/Multi-Doctor_Event "Multi-Doctor Event").
+- This story was recorded remotely on [15](https://tardis.fandom.com/wiki/15_October_(production)) and [20 October](https://tardis.fandom.com/wiki/20_October_(production)) [2020](https://tardis.fandom.com/wiki/2020_(production)).
+- While [Lisa Greenwood](https://tardis.fandom.com/wiki/Lisa_Greenwood) doesn't feature in the cast, [Flip](https://tardis.fandom.com/wiki/Flip_Jackson) is travelling with the [Sixth Doctor](https://tardis.fandom.com/wiki/Sixth_Doctor) and [Constance](https://tardis.fandom.com/wiki/Constance_Clarke) in their individual episode of the story, but is comatose and hospitalised. [Nicholas Briggs](https://tardis.fandom.com/wiki/Nicholas_Briggs) confirmed in the Big Finish podcast that Greenwood had been ill with [COVID-19](https://tardis.fandom.com/wiki/COVID-19) at the time of recording.^([\[1\]](https://tardis.fandom.com/wiki/The_End_of_the_Beginning_(audio_story)#cite_note-1))
+- Each part uses a version of the [*Doctor Who* theme](https://tardis.fandom.com/wiki/Doctor_Who_theme) appropriate to the Doctor featured: for Part One, [Peter Howell](https://tardis.fandom.com/wiki/Peter_Howell)'s theme for the Fifth Doctor; in Part Two [Dominic Glynn](https://tardis.fandom.com/wiki/Dominic_Glynn)’s theme for the Sixth Doctor; and Part Three uses [David Arnold](https://tardis.fandom.com/wiki/David_Arnold)’s theme for the Eighth Doctor. The final episode uses [Delia Derbyshire](https://tardis.fandom.com/wiki/Delia_Derbyshire)’s original version, a call back to the original Big Finish adventure *[The Sirens of Time](https://tardis.fandom.com/wiki/The_Sirens_of_Time_(audio_story))*, which was also a [multi-Doctor event](https://tardis.fandom.com/wiki/Multi-Doctor_Event).
 - The Sixth Doctor has the final line of the Monthly Adventures: *"It's good to be reminded once again that the years haven't dimmed us. Well then, enough chat everyone. It's time we were off on some new adventures."*
-- In Part Two the Doctor says it’s 5122, however according to Constance it’s the [51st century](https://tardis.fandom.com/wiki/51st_century "51st century"), which fits with [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze "Calypso Jonze")’s appearance.
+- In Part Two the Doctor says it’s 5122, however according to Constance it’s the [51st century](https://tardis.fandom.com/wiki/51st_century), which fits with [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze)’s appearance.
 
 ## Continuity
 
-- Although his memory of the event is hazy, the Fifth Doctor recalls sharing an adventure with Charley. ([AUDIO](https://tardis.fandom.com/wiki/AUDIO "AUDIO"): *[The Light at the End](https://tardis.fandom.com/wiki/The_Light_at_the_End_(audio_story) "The Light at the End (audio story)")*)
-- The Sixth Doctor has a vague memory of Charley, but cannot place his finger on it. ([AUDIO](https://tardis.fandom.com/wiki/AUDIO "AUDIO"): *[The Condemned](https://tardis.fandom.com/wiki/The_Condemned_(audio_story) "The Condemned (audio story)")*, *[Blue Forgotten Planet](https://tardis.fandom.com/wiki/Blue_Forgotten_Planet_(audio_story) "Blue Forgotten Planet (audio story)")*)
-  - The Sixth Doctor once remembered Charley, before her being his companion, whilst in [the Matrix](https://tardis.fandom.com/wiki/The_Matrix "The Matrix"), searching for supporting evidence in [his trial](https://tardis.fandom.com/wiki/The_Doctor%27s_trial_(The_Mysterious_Planet) "The Doctor's trial (The Mysterious Planet)"). ([PROSE](https://tardis.fandom.com/wiki/PROSE "PROSE"): [*Interstitial Insecurity*](https://tardis.fandom.com/wiki/Interstitial_Insecurity_(short_story) "Interstitial Insecurity (short story)"))
-- The Sixth Doctor calls upon the help of [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze "Calypso Jonze"). ([AUDIO](https://tardis.fandom.com/wiki/AUDIO "AUDIO"): *[The Lovecraft Invasion](https://tardis.fandom.com/wiki/The_Lovecraft_Invasion_(audio_story) "The Lovecraft Invasion (audio story)")*)
-- The Eighth Doctor considers himself an expert when it comes to [vampires](https://tardis.fandom.com/wiki/Vampire "Vampire"). ([PROSE](https://tardis.fandom.com/wiki/PROSE "PROSE"): *[Vampire Science](https://tardis.fandom.com/wiki/Vampire_Science_(novel) "Vampire Science (novel)")*)
-- The Eighth Doctor lands in 1999 which he describes as fine for him, as long as he avoids San Francisco ([TV](https://tardis.fandom.com/wiki/TV "TV"): *[Doctor Who](https://tardis.fandom.com/wiki/Doctor_Who_(TV_story) "Doctor Who (TV story)")*) and Dagenham.
-- [Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough "Vislor Turlough") notes that the Doctor's [favourite teacher](https://tardis.fandom.com/wiki/Gostak "Gostak") has "gone bad". This isn't the first time Turlough has witnessed one of the Doctor's teachers going rogue. In a previous adventure, the Doctor's former tutor, Lord President [Borusa](https://tardis.fandom.com/wiki/Borusa "Borusa"), used a [Time Scoop](https://tardis.fandom.com/wiki/Time_Scoop "Time Scoop") to transport numerous Doctors to the [Death Zone](https://tardis.fandom.com/wiki/Death_Zone "Death Zone") on [Gallifrey](https://tardis.fandom.com/wiki/Gallifrey "Gallifrey") in his scheme to claim [immortality](https://tardis.fandom.com/wiki/Immortality "Immortality"). ([TV](https://tardis.fandom.com/wiki/TV "TV"): *[The Five Doctors](https://tardis.fandom.com/wiki/The_Five_Doctors_(TV_story) "The Five Doctors (TV story)")*)
+- Although his memory of the event is hazy, the Fifth Doctor recalls sharing an adventure with Charley. ([AUDIO](https://tardis.fandom.com/wiki/AUDIO): *[The Light at the End](https://tardis.fandom.com/wiki/The_Light_at_the_End_(audio_story))*)
+- The Sixth Doctor has a vague memory of Charley, but cannot place his finger on it. ([AUDIO](https://tardis.fandom.com/wiki/AUDIO): *[The Condemned](https://tardis.fandom.com/wiki/The_Condemned_(audio_story))*, *[Blue Forgotten Planet](https://tardis.fandom.com/wiki/Blue_Forgotten_Planet_(audio_story))*)
+  - The Sixth Doctor once remembered Charley, before her being his companion, whilst in [the Matrix](https://tardis.fandom.com/wiki/The_Matrix), searching for supporting evidence in [his trial](https://tardis.fandom.com/wiki/The_Doctor%27s_trial_(The_Mysterious_Planet)). ([PROSE](https://tardis.fandom.com/wiki/PROSE): [*Interstitial Insecurity*](https://tardis.fandom.com/wiki/Interstitial_Insecurity_(short_story)))
+- The Sixth Doctor calls upon the help of [Calypso Jonze](https://tardis.fandom.com/wiki/Calypso_Jonze). ([AUDIO](https://tardis.fandom.com/wiki/AUDIO): *[The Lovecraft Invasion](https://tardis.fandom.com/wiki/The_Lovecraft_Invasion_(audio_story))*)
+- The Eighth Doctor considers himself an expert when it comes to [vampires](https://tardis.fandom.com/wiki/Vampire). ([PROSE](https://tardis.fandom.com/wiki/PROSE): *[Vampire Science](https://tardis.fandom.com/wiki/Vampire_Science_(novel))*)
+- The Eighth Doctor lands in 1999 which he describes as fine for him, as long as he avoids San Francisco ([TV](https://tardis.fandom.com/wiki/TV): *[Doctor Who](https://tardis.fandom.com/wiki/Doctor_Who_(TV_story))*) and Dagenham.
+- [Turlough](https://tardis.fandom.com/wiki/Vislor_Turlough) notes that the Doctor's [favourite teacher](https://tardis.fandom.com/wiki/Gostak) has "gone bad". This isn't the first time Turlough has witnessed one of the Doctor's teachers going rogue. In a previous adventure, the Doctor's former tutor, Lord President [Borusa](https://tardis.fandom.com/wiki/Borusa), used a [Time Scoop](https://tardis.fandom.com/wiki/Time_Scoop) to transport numerous Doctors to the [Death Zone](https://tardis.fandom.com/wiki/Death_Zone) on [Gallifrey](https://tardis.fandom.com/wiki/Gallifrey) in his scheme to claim [immortality](https://tardis.fandom.com/wiki/Immortality). ([TV](https://tardis.fandom.com/wiki/TV): *[The Five Doctors](https://tardis.fandom.com/wiki/The_Five_Doctors_(TV_story))*)
 
 ## External links
 
@@ -266,4 +266,4 @@ The whole of creation is threatened - and someone is hunting the Doctor. The thr
 
 [TABLE]
 
-1.  [↑](https://tardis.fandom.com/wiki/The_End_of_the_Beginning_(audio_story)#cite_ref-1 "Jump up") [https://www.bigfinish.com/podcasts/v/2021-09-05-six-eleven-five](https://www.bigfinish.com/podcasts/v/2021-09-05-six-eleven-five)
+1.  [↑](https://tardis.fandom.com/wiki/The_End_of_the_Beginning_(audio_story)#cite_ref-1) [https://www.bigfinish.com/podcasts/v/2021-09-05-six-eleven-five](https://www.bigfinish.com/podcasts/v/2021-09-05-six-eleven-five)
