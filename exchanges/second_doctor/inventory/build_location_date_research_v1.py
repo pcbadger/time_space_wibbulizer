@@ -94,6 +94,7 @@ for r in R:
         r[6]='not stated'; U['CM01-0080'] = 'see adjudication_evidence_v2.csv'
 
 if __name__ == '__main__':
+    RF = {x['source_id']: x['refetched_url'] for x in csv.DictReader(open('source_url_refetch_v1.csv', encoding='utf-8')) if x['refetched_url']}
     H2 = H + ['source_url', 'evidence_scope', 'date_basis']
     def scope(r):
         k = r[5]
@@ -111,7 +112,8 @@ if __name__ == '__main__':
     for r in R:
         r = list(r)
         if r[4] == 'not found': r[4] = ''
-        rows.append(r + [{'none':''}.get(U.get(r[0]), U.get(r[0], 'url_not_recorded')), scope(r), dbasis(r)])
+        r[10] = r[10] + ('; url refetched later and checked only for title and Second Doctor presence (see source_url_refetch_v1.csv)' if r[0] in RF else '')
+        rows.append(r + [{'none':''}.get(U.get(r[0]), U.get(r[0], RF.get(r[0], 'url_not_recorded'))), scope(r), dbasis(r)])
     with open('location_date_research_v1.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(H2); w.writerows(rows)
     ids = [r[0] for r in R]; assert len(ids) == len(set(ids))
