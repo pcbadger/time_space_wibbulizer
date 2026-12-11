@@ -7,3 +7,10 @@ Saved Tardis wiki pages (HTML) that had no matching file in `input_data/markdown
 - **Pages with a table of 10 or more rows (or an "Appearances" table of 2 or more)** are converted to CSV in the same shape as the existing CSVs: one row per table row, a `<column> url` column where cells carry links, rowspans expanded, and a leading `section` column when a page has several tables. Other pages are converted to markdown with a title line and a `Source:` line, links made absolute (the repeated `"title"` text after each link is dropped), images removed.
 - **Not converted:** the Graph Lord application HTML files and the page-fetcher script.
 - **Checked:** the converter reproduced the existing `Jo Grant Appearances.csv` apart from stray whitespace in two cells. The other conversions have not been checked row by row. They are source material for research, and nothing in `data/` or `docs/` changed.
+
+## Known limitations (from review, not yet fixed)
+- Some markdown files contain literal `[TABLE]` placeholders where a complex table was dropped by the converter (for example the Legacy video game page, the "Looking for a Dress" story page and the John Who page). The tables are not preserved there. Treat those pages as incomplete and use the original saved HTML for the table content.
+- `Category First Doctor short stories.md` holds only a heading and a `Source:` line: the category entries were not captured.
+- The CSV conversion only kept tables of 10 or more rows (2 or more for Appearances pages). Smaller tables were left out, so some CSVs are partial (for example `The Companion Chronicles.csv` has no Series 1 or 2, and `Second Doctor audio stories.csv` has only two sections). Do not read a CSV as an exhaustive list.
+- A cell with several links keeps only its first link. The `Source:` lines give the wiki site, not the exact page, and no hashes or licence notice are recorded.
+- Only one file was checked against an earlier conversion. These files are secondary research material: appearance listings and release years are not evidence of participation or setting.
