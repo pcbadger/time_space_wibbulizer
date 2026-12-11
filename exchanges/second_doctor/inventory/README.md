@@ -244,3 +244,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 51: last three named searches (comment 7629335521)
 
 `readback_deltas_7629335521_v1.csv`: Land of the Blind participation provenance upgraded to publisher (high at story level, narrative date unknown); Where's the Doctor? proposed unresolved to physical_provisional medium (Buckingham Palace, London, 2 June 1953 per a secondary synopsis; transport and placement unknown); Legacy retained physical_provisional low-medium with the XO-019 hold. Not full validation of prior deltas. v3 and v4 unchanged. The second comment of that hour (7629343227, a Lance source-authority ruling with settings for P31-0569 and CM05-0006) is relayed through Chas and awaits The Dude's direct confirmation; not applied.
+
+## Round 52: owner-confirmed values (The Dude, direct, 11 Dec 2026 17:48)
+
+`owner_confirmed_values_v1.csv` records field-level before and after for four rows, applied to the research candidate only: Aliens and Predators (alien spaceship, 1975), Land of the Blind (alien world, 5629), Where's the Doctor? (Cyberfactory, c.2300 approximate; the earlier 1953 London synopsis kept as a recorded conflict), Legacy (caves of Alfava Metraxis scene with Second, Ninth, Eleventh and Ianto Jones, provisional shared encounter; my own read of the Legacy page confirms the place but not the scene cast). Missing-year holds lifted for the first two. No invented coordinates or exact dates; no production edits; v3 and v4 files unchanged; no gate promotion.
