@@ -128,6 +128,52 @@ def dump(d):
     return json.dumps(d, indent=2, ensure_ascii=False) + "\n"
 
 
+# ---- notes that only repeat a flag or a field -------------------------------------------------------------------
+# A piece of a note is dropped when it says nothing the beat's flags or fields (location, friends, foes) do not
+# already say. Pieces are the "; " separated parts of each sentence of each " | " segment. Rules (The Dude, 11 Dec 2026):
+#  1. flag rules: a stock phrase is dropped when the matching flag is on the beat (FLAG_RULES)
+#  2. field rule: a piece whose words are all found in the beat's own location, friends or foes (no digits), apart from
+#     filler such as "confirmed by catalogue synopsis", is dropped
+FLAG_RULES = [
+    (r"setting inferred", {"year-placeholder", "year-interpolated", "year-chained", "location-estimate", "coordinate-estimate"}),
+    (r"year-interpolated from .+ towards .+", {"year-interpolated"}),
+    (r"year-chained", {"year-chained", "year-placeholder"}),
+    (r"date not established by this source\.?", {"year-placeholder", "date-estimate"}),
+    (r"inherited numerical year remains a plotting placeholder\.?", {"year-placeholder"}),
+    (r"date inferred", {"date-estimate", "year-placeholder", "year-interpolated", "year-chained"}),
+    (r"not a canonical date\.?", {"date-estimate", "year-placeholder"}),
+]
+FILLER = {"and", "the", "in", "of", "a", "with", "is", "are", "confirmed", "by", "catalogue", "synopsis"}
+WORD = re.compile(r"[a-z']+")
+
+
+def drop_redundant(note, b):
+    flags = set(b.get("flags") or [])
+    known = set()
+    for f in ("location", "friends", "foes"):
+        known |= set(WORD.findall((b.get(f) or "").lower()))
+    known -= {"era", "variant", "solo"}  # words that carry meaning of their own, never treated as a repeated field value
+    out_segs = []
+    for seg in note.split(" | "):
+        sentences = []
+        for sent in re.split(r"(?<=\.)\s+", seg):
+            toks = []
+            for tok in sent.split("; "):
+                t = tok.strip()
+                if any(re.fullmatch(pat, t, re.I) and flags & need for pat, need in FLAG_RULES):
+                    continue
+                words = [w for w in WORD.findall(t.lower()) if w not in FILLER]
+                if words and all(w in known for w in words) and not re.search(r"\d", t) and len(t) < 90:
+                    continue
+                if t:
+                    toks.append(tok)
+            if toks:
+                sentences.append("; ".join(toks))
+        if sentences:
+            out_segs.append(" ".join(sentences))
+    return " | ".join(out_segs)
+
+
 def slim_text(text):
     segs, seen = [], set()
     for seg in re.split(r"\s\|\s", text or ""):
@@ -228,6 +274,8 @@ def build():
     for b, r in zip(beats, numbered + rest):
         for field in ("note", "sourceNote"):
             new = slim_text(b.get(field))
+            if field == "note":
+                new = drop_redundant(new, b)
             if new != (b.get(field) or ""):
                 audit.append([b["id"], field, b.get(field), new])
                 b[field] = new
