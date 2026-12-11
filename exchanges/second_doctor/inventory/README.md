@@ -47,3 +47,6 @@ Work continues on PR #2.
 
 ## Label correction (Chas round 5)
 `beat_flags_v3.csv` used labels "WOF-id40" and "INV-id45" for the stable IDs 40 and 45. Corrected to the exact IDs, with a separate `title` column. No baseline modification. From the next revision, `confidence` will distinguish confirmed direct participation from title-match only, rather than exact vs fuzzy.
+
+## Audio evidence v2 (`audio_presence_evidence_v2.csv`)
+Derived from the 24-row file (kept as historical) using Chas's round 7 checks. New columns: `evidence_level` (individual-visit, story-level, boxset-level, listing-level, unverified), `scope`, `participation_basis` (confirmed vs inferred from boxset/listing), `source_urls`. Jamie, The Green Man, The Shroud are individual-level, Season 6B. The Hungry Glass is boxset-level only and is not a confirmed visit. Night Witches, Outliers, Morton Legacy are story-level in the Ben/Polly/Jamie cohort window, order not exact. Home Guard: no literal WWII travel inferred. Daughter of the Gods: alternate reality, with a cross-reference to the First Doctor counterpart. No dates, coordinates or transit proposed.
