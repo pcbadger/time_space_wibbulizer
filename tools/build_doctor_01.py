@@ -124,11 +124,8 @@ def expand_sources(beats, source_list):
 
 
 def dump(d):
-    """Compact JSON, one beat per line (small file, readable git diffs)."""
-    head = {k: v for k, v in d.items() if k != "beats"}
-    h = json.dumps(head, ensure_ascii=False, separators=(",", ":"))
-    lines = ",\n".join(json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in d["beats"])
-    return h[:-1] + ',"beats":[\n' + lines + "\n]}\n"
+    """Indented JSON (readable; The Dude asked for the file not to be minified)."""
+    return json.dumps(d, indent=2, ensure_ascii=False) + "\n"
 
 
 def slim_text(text):
@@ -139,6 +136,7 @@ def slim_text(text):
         if not seg or DROP.match(seg):
             continue
         seg = SHORTEN.get(seg, seg)
+        seg = seg.replace(", step capped at 2000 years", "")
         if seg.startswith(SETTING_OLD):
             seg = "Setting inferred" + seg[len(SETTING_OLD):]
         toks = [t.strip() for t in re.split(r";\s*", seg) if t.strip()]
@@ -233,6 +231,11 @@ def build():
             if new != (b.get(field) or ""):
                 audit.append([b["id"], field, b.get(field), new])
                 b[field] = new
+        yl = b.get("yearLabel") or ""
+        if ", capped at 2000 years" in yl:  # The Dude, 11 Dec 2026: "interpolated" is enough
+            new = yl.replace(", capped at 2000 years", "")
+            audit.append([b["id"], "yearLabel", yl, new])
+            b["yearLabel"] = new
         if "verification" in b:
             for field in ("settingStatus", "coordinateStatus"):
                 if b["verification"].get(field):
