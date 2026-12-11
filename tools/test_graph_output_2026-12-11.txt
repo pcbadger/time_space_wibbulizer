@@ -1,4 +1,3 @@
-# tools/test_graph.py output, 11 Dec 2026 14:46 UK, based on head 10c1279 plus the MD-1-S10 override; Chromium via Playwright in the author's sandbox (Tailwind and Google Fonts CDNs unreachable there)
 PASS  no JavaScript errors
 PASS  dataset loaded and plotted  (plotted 380, expected 380 of 383 beats)
 PASS  non-plot rows held back  (3, expected 3)
@@ -6,7 +5,7 @@ PASS  trajectory lines drawn  (405 line segments, 783 strokes in one render)
 PASS  canvas is not blank  (1574x1039, 410 distinct colours sampled)
 PASS  1st Doctor filter keeps all plotted beats  (380 of 380)
 PASS  Audio switch off removes audio beats  (259, expected 259)
-PASS  blank cast stays blank, no accidental Solo  (8 blank legacy casts of 383 (7 fully unknown); accidental Solo: [])
+PASS  blank cast stays blank, no accidental Solo  (383 blank legacy casts of 383 (45 fully unknown); accidental Solo: [])
 PASS  y used as stored for every beat  (383 of 383 match; first mismatches [])
 PASS  friends and foes carried unchanged for every beat  (338 with friends, 3 with foes; mismatches [])
 PASS  inspector shows friends and foes  (AUD-1-014: foes 'The Master')
@@ -28,5 +27,6 @@ PASS  variants off: no trajectory touches a variant
 PASS  all categories off: no trajectories
 PASS  ?data= missing file shows a visible error  (DATA ERROR: ./data/nope.json not found (HTTP 404))
 PASS  ?data= invalid name shows a visible error  (DATA ERROR: ?data= must be a file name in ./data/ without .json (lette)
+PASS  default load keeps First Doctor data conformed (y, short, cast)  (380 of 380 conformed; y off 0, short off 0, legacy Solo 0)
+
 RESULT: PASS
-exit=0

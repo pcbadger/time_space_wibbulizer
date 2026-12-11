@@ -2,8 +2,8 @@
 """Minimal browser test: does the Graph Lord app load a dataset and draw trajectory lines?
 
 Usage (from the repo root):
-    python3 tools/test_graph.py                 # tests data/test.json via index.html?data=test
-    python3 tools/test_graph.py --data test     # same, name of a file in data/ without .json
+    python3 tools/test_graph.py                 # tests data/doctor_01.json via index.html?data=doctor_01
+    python3 tools/test_graph.py --data doctor_01  # same, name of a file in data/ without .json
     python3 tools/test_graph.py --screenshot out.png
 
 Needs Python Playwright with Chromium (pip install playwright; playwright install chromium).
@@ -79,11 +79,15 @@ def serve():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="test")
+    ap.add_argument("--data", default="doctor_01")
     ap.add_argument("--screenshot", default=None)
     args = ap.parse_args()
 
     beats = json.load(open(os.path.join(ROOT, "data", f"{args.data}.json"), encoding="utf-8"))["beats"]
+    for b in beats:  # empty values are left out of the JSON; a missing field means blank
+        for k in ("transit", "companions", "friends", "foes", "plotScope", "branchId", "branchFromId", "event", "note"):
+            b.setdefault(k, None if k.startswith("branch") else "")
+        b.setdefault("flags", [])
     expected_plotted = sum(1 for b in beats if not NONPLOT.match(b.get("plotScope") or ""))
     expected_nonplot = len(beats) - expected_plotted
     expected_audio = sum(1 for b in beats if not NONPLOT.match(b.get("plotScope") or "") and b.get("category") == "audio")
@@ -249,6 +253,21 @@ def main():
             txt = pg2.evaluate("document.getElementById('subtitleEra').textContent")
             check(f"?data= {what} shows a visible error", txt.startswith("DATA ERROR"), txt[:70])
             pg2.close()
+
+        if args.data == "doctor_01":
+            # Default page load (no ?data=) reads all production files: the First Doctor beats must keep conformed behaviour.
+            pg3 = browser.new_page(viewport={"width": 1600, "height": 1000})
+            pg3.goto(f"http://127.0.0.1:{port}/index.html", wait_until="load")
+            pg3.wait_for_function("TIMELINE_BEATS.length > 1000", timeout=30000)
+            ids = [b["id"] for b in beats]
+            first = pg3.evaluate("ids => TIMELINE_BEATS.filter(b => ids.includes(b.beatId) && b.series === '1st Doctor').map(b => ({id: b.beatId, y: b.y, cat: b.category, unk: b.castUnknown, comp: b.companions}))", ids)
+            want = {b["id"]: b for b in beats if not NONPLOT.match(b.get("plotScope") or "")}
+            y_bad = [x["id"] for x in first if abs(x["y"] - want[x["id"]]["y"]) > 1e-9]
+            short_bad = [x["id"] for x in first if (want[x["id"]]["category"] == "short") != (x["cat"] == "short")]
+            solo_bad = [x["id"] for x in first if x["comp"].lower() == "solo"]
+            check("default load keeps First Doctor data conformed (y, short, cast)", len(first) == len(want) and not y_bad and not short_bad and not solo_bad,
+                  f"{len(first)} of {len(want)} conformed; y off {len(y_bad)}, short off {len(short_bad)}, legacy Solo {len(solo_bad)}")
+            pg3.close()
 
         if args.screenshot:
             page.screenshot(path=args.screenshot)

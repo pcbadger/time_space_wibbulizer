@@ -939,7 +939,7 @@
                             </div>
                             <div id="ttTitle" class="font-bold text-white text-xs leading-snug">An Unearthly Child</div>
                             <div id="ttSub" class="text-slate-300 text-[10px] mt-0.5">76 Totter's Lane • Nov 23, 1963</div>
-                            <div id="ttComp" class="text-emerald-300 font-mono-tech text-[9.5px] mt-0.5">Crew: Susan, Ian, Barbara</div>
+                            <div id="ttComp" class="text-emerald-300 font-mono-tech text-[9.5px] mt-0.5">Crew: Susan Foreman, Ian Chesterton, Barbara Wright</div>
                         </div>
                     </div>
                 </div>
@@ -1011,14 +1011,14 @@
                             </div>
                             <div class="flex justify-between gap-2 items-start">
                                 <span id="insCrewLabel" class="text-slate-400 shrink-0">Active Crew:</span>
-                                <div id="insCompanions" class="font-mono-tech text-emerald-300 text-right leading-snug flex flex-wrap justify-end gap-1">Susan, Ian, Barbara</div>
+                                <div id="insCompanions" class="font-mono-tech text-emerald-300 text-right leading-snug flex flex-wrap justify-end gap-1">Susan Foreman, Ian Chesterton, Barbara Wright</div>
                             </div>
                             <div id="insFoesRow" class="hidden flex justify-between gap-2 items-start">
                                 <span class="text-slate-400 shrink-0">Foes:</span>
                                 <div id="insFoes" class="font-mono-tech text-rose-300 text-right leading-snug"></div>
                             </div>
                             <div id="insEventRow" class="pt-1 border-t border-slate-800 text-amber-300 font-mono-tech text-[9.5px]">
-                                [+] Susan, Ian &amp; Barbara
+                                [+] Susan Foreman, Ian Chesterton &amp; Barbara Wright
                             </div>
                         </div>
 
@@ -1075,7 +1075,7 @@
         }
 
         const RAW_CATALOG = [
-            ["1a", "1st Doctor", "Classic • S1", "An Unearthly Child (Pt. 1)", "76 Totter's Lane, Shoreditch", 1963.896, "Nov 23, 1963", 0.000, "origin", "Susan, Ian, Barbara", "[+] Susan, Ian & Barbara", "Series origin point (0,0).", "tv", []]
+            ["1a", "1st Doctor", "Classic • S1", "An Unearthly Child (Pt. 1)", "76 Totter's Lane, Shoreditch", 1963.896, "Nov 23, 1963", 0.000, "origin", "Susan Foreman, Ian Chesterton, Barbara Wright", "[+] Susan Foreman, Ian Chesterton & Barbara Wright", "Series origin point (0,0).", "tv", []]
         ];
 
         const CATEGORY_LABELS = {
@@ -2510,10 +2510,10 @@
             };
         }
 
-        // A file with "datasetType": "test" holds conformed research data: y is already in current coordinates and a blank
+        // A file with "datasetType": "conformed" (or "test") holds conformed research data: y is already in current coordinates and a blank
         // cast means unknown (build guide 5.2), so it is not turned into "Solo" or run through the legacy y remap.
         function tagConformedBeats(parsed, arr) {
-            if (parsed && !Array.isArray(parsed) && String(parsed.datasetType || "").toLowerCase() === "test") arr.forEach((b) => { b.conformedDataset = true; });
+            if (parsed && !Array.isArray(parsed) && ["conformed", "test"].includes(String(parsed.datasetType || "").toLowerCase())) arr.forEach((b) => { b.conformedDataset = true; });
             return arr;
         }
 
@@ -2575,7 +2575,7 @@
 
                 const mergedBeats = [], mergedBranches = [];
                 let loadedFileCount = 0;
-                // ?data=test loads only ./data/test.json (a single working dataset) instead of the 16 production files.
+                // ?data=NAME loads only ./data/NAME.json (for example doctor_01) instead of the 16 production files.
                 const dataParam = new URLSearchParams(window.location.search).get("data");
                 if (dataParam !== null) {
                     if (!/^[A-Za-z0-9_-]+$/.test(dataParam)) { showDataError("?data= must be a file name in ./data/ without .json (letters, digits, _ and - only)"); return; }
@@ -2594,7 +2594,7 @@
                         const res = await fetch(`./data/doctor_${String(i).padStart(2, "0")}.json`, { cache: "no-store" });
                         if (!res.ok) continue;
                         const parsed = await res.json();
-                        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []);
+                        const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
                         if (arr.length > 0) {
                             mergedBeats.push(...arr);
                             if (Array.isArray(parsed.companionBranches)) mergedBranches.push(...parsed.companionBranches);
@@ -2606,7 +2606,7 @@
                     const spinRes = await fetch("./data/spinoffs.json", { cache: "no-store" });
                     if (spinRes.ok) {
                         const parsed = await spinRes.json();
-                        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []);
+                        const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
                         if (arr.length > 0) {
                             mergedBeats.push(...arr);
                             if (Array.isArray(parsed.companionBranches)) mergedBranches.push(...parsed.companionBranches);
