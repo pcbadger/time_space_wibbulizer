@@ -403,10 +403,11 @@ These rules say how to turn a multi-Doctor story into beats under the rules in s
 - These beats have no Doctor. As in the main list, the main character goes in the Doctor column, and the beat is flagged as a companion timeline.
 - Only notable solo moments get a beat. A character travelling to a meeting point is not enough, such as the Brigadier going to UNIT HQ from an unknown place just prior to the story *The Five Doctors*.
 
-#### 4. The companions column
+#### 4. The friends and foes columns
 
-- It lists only characters physically with that Doctor in that beat. It is not the story's whole cast.
-- Every character in the cast_list.csv is tracked there, whether or not they are a true companion (allies, villains, vehicles and K9 included).
+- The single `companions` column is replaced by two columns: `friends` and `foes`. Together they list only characters physically with that Doctor in that beat. They are not the story's whole cast.
+- Every character in `cast_list.csv` is tracked, whether or not they are a true companion. Each character is assigned to one side by who they are, not by how they behave in one story: allies, companions and K9 are friends; villains and adversaries are foes. The Master is always a foe, even when being friendly. K9 is always a friend.
+- Vehicles and other characters that fit neither side are assigned a side in `cast_list.csv` by the owner (see 8.6).
 - Companions stay with their traditional Doctor unless the story shows them travelling with someone else. Once they travel together, they stay together for the rest of the story. Example: the Brigadier joins the Second Doctor in *The Five Doctors*. Unless they are explicitly separated. Example: The third Doctor and Sarah Jane are with Bessie in the story *The Five Doctors*, but by the time they meet up with the fifth Doctor, Bessie has been left behind.
 - Phantoms and avatars are not tracked, even if some sources list them (Liz, Mike Yates, Jamie and Zoe in *The Five Doctors*, and the Brigadier and the other Doctors in *Zagreus*).
 - Separate the names with a comma and a space. Use the cast list's dataset key (for example Brigadier, The Master, Jo Grant).
@@ -414,7 +415,7 @@ These rules say how to turn a multi-Doctor story into beats under the rules in s
 #### 5. Lead Doctor and antagonists
 
 - The lead Doctor is generally the latest Doctor in the story. Cross-check this against the range the story belongs to, and mark the choice as inferred when it is a guess.
-- Antagonists and other non-companion characters are tagged with the lead Doctor's beats, unless the story clearly places them with another Doctor.
+- Foes and other non-friend characters are tagged with the lead Doctor's beats, unless the story clearly places them with another Doctor.
 
 #### 6. Untelevised or unseen follow-up
 
@@ -547,10 +548,12 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
   * Novels and novellas are `"novel"`. Short stories, annual text stories and anthology stories are `"short"`.
 * **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"`, and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
-* **`companions`** *(string)*: Every character from `cast_list.csv` who is physically with that Doctor in that beat, including allies, villains and vehicles (see 3.5, section 4). It is not the story's whole cast.
-  * `Solo` is used only with positive evidence that the Doctor is alone. Blank means unknown.
+* **`friends`** *(string)*: Every friendly character from `cast_list.csv` (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
+* **`foes`** *(string)*: Every hostile character from `cast_list.csv` (villains, adversaries) who is physically with that Doctor in that beat. The Master is always a foe.
+  * `Solo` is used in `friends` only with positive evidence that the Doctor is alone. Blank means unknown.
   * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
-See cast_list.csv for a complete list of doctors, variants, companions and recurring characters
+  * `companions` is the legacy single column. It stays in the stored data and the app until the migration is approved. No data has been migrated.
+See cast_list.csv for a complete list of doctors, variants, companions and recurring characters. It needs a friend or foe side for each character before the split can be applied.
 
 ### 5.3 Beat-Splitting Rulebook (Editorial Standard)
 When adding or auditing stories in any `doctor_XX.json` dataset:
@@ -800,5 +803,5 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Replacement UNIT dates** for *The Web of Fear* and *The Invasion* are not established, so their current dates stand.
 * **Second Doctor solo interlude:** the slot for unplaced solo stories is undecided (7.2).
 * **Dalek data:** the 1260 anchor is not yet applied to Dalek stories in the data files.
-* **Companions column naming:** "companions" is misleading now that the column holds allies, villains and vehicles. Whether to rename it or to split it (for example friends and foes) is undecided. It would change the app and the data schema.
+* **Friends and foes (decided, not yet applied):** the `companions` column is to be split into `friends` and `foes`. The Master is always a foe and K9 is always a friend. Still to do: add a side to every `cast_list.csv` character (owner to rule on vehicles and anyone who is neither), change the app, and migrate the data. The existing `companions` values stay until then.
 * **Low-confidence display:** whether such beats should be drawn differently in the app would change the app and the data schema, so it is an owner choice and is not part of this guide.
