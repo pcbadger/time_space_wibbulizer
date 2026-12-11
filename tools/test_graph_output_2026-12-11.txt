@@ -1,0 +1,32 @@
+PASS  no JavaScript errors
+PASS  dataset loaded and plotted  (plotted 380, expected 380 of 383 beats)
+PASS  non-plot rows held back  (3, expected 3)
+PASS  trajectory lines drawn  (405 line segments, 783 strokes in one render)
+PASS  canvas is not blank  (1574x1039, 410 distinct colours sampled)
+PASS  1st Doctor filter keeps all plotted beats  (380 of 380)
+PASS  Audio switch off removes audio beats  (259, expected 259)
+PASS  blank cast stays blank, no accidental Solo  (383 blank legacy casts of 383 (45 fully unknown); accidental Solo: [])
+PASS  y used as stored for every beat  (383 of 383 match; first mismatches [])
+PASS  friends and foes carried unchanged for every beat  (338 with friends, 3 with foes; mismatches [])
+PASS  inspector shows friends and foes  (AUD-1-014: foes 'The Master')
+PASS  Three Doctors time eddy shows Solo (owner ruling)  (friends 'Solo')
+PASS  Mini Episode button exists
+PASS  Short Story switch removes exactly the short stories  (87 short stories)
+PASS  legacy category and transit values map as the guide says  ({'shortLegacy': 'mini', 'shortConformed': 'short', 'miniStays': 'mini', 'ship': 'space', 'summons': 'scoop', 'blankLegacy': 'vortex', 'blankConformed': ''})
+PASS  blank transit shows as UNKNOWN  (COM-CM01-0034-01)
+PASS  transit values in the app match the JSON (after ship/summons mapping)
+PASS  all beats: trajectory segments match independent routing  (379 built, 379 expected)
+PASS  all beats: no trajectory touches a non-plot row
+PASS  all beats: no segment joins two different branches  ([])
+PASS  trajectory segments drawn on the canvas  (405 segments for 379 trajectories)
+PASS  variants off hides every variant  (9 variants, 371 beats shown)
+PASS  variants off: trajectory segments match independent routing  (370 built, 370 expected)
+PASS  variants off: no trajectory touches a non-plot row
+PASS  variants off: no segment joins two different branches  ([])
+PASS  variants off: no trajectory touches a variant
+PASS  all categories off: no trajectories
+PASS  ?data= missing file shows a visible error  (DATA ERROR: ./data/nope.json not found (HTTP 404))
+PASS  ?data= invalid name shows a visible error  (DATA ERROR: ?data= must be a file name in ./data/ without .json (lette)
+PASS  default load keeps First Doctor data conformed (y, short, cast)  (380 of 380 conformed; y off 0, short off 0, legacy Solo 0)
+
+RESULT: PASS

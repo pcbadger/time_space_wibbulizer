@@ -47,6 +47,7 @@ graph_lord/
 │   ├── doctor_14.json          # 14th Doctor & Post-Bi-Generation Variant (2022–2024)
 │   ├── doctor_15.json          # 15th Doctor (The Giggle to The Reality War)
 │   └── spinoffs.json           # Doctorless Spin-Offs (K9 & Co, SJA, Harry Sullivan, Aus K9)
+├── tools/                      # build_doctor_01.py, test_graph.py (6.5, 6.6), new_bundle.py
 └── docs/                       # Reference CSVs & catalogs (comics, prose, games, audios)
 ```
 
@@ -514,7 +515,7 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
 
 ### 5.1 JSON File Structure (`data/doctor_XX.json` & `data/spinoffs.json`)
 
-The example below shows the current stored schema, which still uses the legacy `companions` column. The target vocabulary (`friends`, `foes`, `short`, `mini`) is described in 5.2 and 5.2.1 and is not yet in the stored data or the app's nine category buttons.
+The example below shows the current stored schema, which still uses the legacy `companions` column. The target vocabulary (`friends`, `foes`, `short`, `mini`) is described in 5.2 and 5.2.1. It is not yet in the production data files; `data/doctor_01.json` (6.5) and the app's ten category buttons already use it.
 
 ```json
 {
@@ -565,7 +566,7 @@ The example below shows the current stored schema, which still uses the legacy `
   * Existing stored values (for example `"summons"` or `"ship"`) are not migrated by this guide, and the wider transit review (eddy, blank values) is deferred.
 * **`category`** *(string, required)*: One of `"tv"`, `"spinoff"`, `"novel"`, `"audio"`, `"comic"`, `"stage"`, `"game"`, `"short"`, `"mini"`, `"untelevised"`. See 5.2.1 for what belongs in each.
   * Novels and novellas are `"novel"`. `"short"` is a short text story (anything shorter than a novella, including annual and anthology stories). `"mini"` is a short screen episode (5.2.1).
-  * `"mini"` is a new category. The old `"mini"` flag and the stored category values are not migrated by this guide, and the app's category buttons need updating (8.6).
+  * `"mini"` is a new category. The old `"mini"` flag and the stored category values in the production files are not migrated: the app now has a Short Stories and a Mini Episodes button and shows a stored `short` from those files as `mini` (6.5).
 * **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"` (legacy, see `category`), and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
 * **`friends`** *(string)*: Every character from `cast_list.csv` whose fixed side is friend (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
@@ -573,7 +574,7 @@ The example below shows the current stored schema, which still uses the legacy `
   * `Solo` is used in `friends` only with positive evidence that the Doctor is alone, and never when a foe is physically present. Blank means unknown, not confirmed absence.
   * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
   * Individual characters are tracked individually, not as pair or group labels: Ian Chesterton and Barbara Wright, Ben Jackson and Polly Wright, K9 Marks I to IV, and Madame Vastra, Jenny Flint and Strax each have their own entry, so solo or partial appearances can be recorded.
-  * `companions` is the legacy single column. It stays in the stored data and the app until the migration is approved. No data has been migrated.
+  * `companions` is the legacy single column. It stays in the stored data and the app. The production files have not been migrated; `data/doctor_01.json` carries `friends` and `foes` instead (6.5).
 See cast_list.csv for a complete list of doctors, variants, companions and recurring characters. It needs a friend or foe side for each character before the split can be applied.
 
 ### 5.2.1 Category Definitions
@@ -640,6 +641,7 @@ The script automatically:
 
 ### 6.3 Local & Hosted Testing
 * **Hosted / Local HTTP Server (Recommended):** Run `python -m http.server 8000` in the extracted bundle folder and open `http://localhost:8000`. All 16 JSON files (`doctor_01.json`..`doctor_15.json` + `spinoffs.json`) and `allthemes.css` auto-load on boot.
+* **Single dataset (`?data=`):** `http://localhost:8000/index.html?data=doctor_01` loads only `data/doctor_01.json` instead of the 16 production files (6.5). The name may contain letters, digits, `_` and `-` only.
 * **Offline Single-File (`file://`):** Open `index.html` directly in any modern browser, click the **Debug (`🐞`)** button in the top-right header, and use **`🎨 LOAD CSS`** and **`📂 LOAD JSON`** (select all 16 JSON files at once) to populate the console.
 
 
@@ -647,6 +649,41 @@ The script automatically:
 * No literal triple backticks inside finished HTML files.
 * No truncation stubs: never leave placeholder comments (such as `<!-- ... existing code ... -->`) in place of complete code.
 * `#canvasWrapper` has an explicit minimum height (`min-h-[340px]`) and a `ResizeObserver`, alongside `DOMContentLoaded` and `window.onload`.
+
+### 6.5 First Doctor dataset (`data/doctor_01.json`)
+
+`data/doctor_01.json` is the First Doctor production file. On 11 Dec 2026 The Dude approved replacing the old 111-beat file (and its 10 `companionBranches` crew lines) with the 383-beat research candidate; the old file is in git history only. The candidate is the First Doctor research freeze (status 90%, frozen for now, not 100% verified or production ready), so the file is conformed data (`"datasetType": "conformed"`) but still carries that status. The other 14 Doctor files and `spinoffs.json` are unchanged.
+
+* **Source:** `exchanges/first_doctor/guide_conformance/conformed_candidate.csv`, pinned by the research freeze. It holds 383 beats and all 383 are in the file.
+* **Rebuild:** `python3 tools/build_doctor_01.py` writes the file and its two audit files; `python3 tools/build_doctor_01.py --check` fails if any of them no longer matches the CSV. Edit the CSV or the script, never `doctor_01.json` by hand.
+* **Rules applied:** beats are in `personal_order`; dates, locations, flags and transit are copied as stored; `flags` becomes a list; `friends` and `foes` are filled from the candidate's proposed split; `Solo` is only set by an owner ruling; transit follows 5.2 (`ship` becomes `space`, `summons` becomes `scoop`; neither occurs here) and a blank transit stays blank and shows as UNKNOWN; every beat has `"series": "1st Doctor"`, so the Soul pilot row (`doctor` is `"Soul"`) stays in the First Doctor filter.
+* **No legacy `companions` column and no empty values:** `friends` and `foes` replace `companions`, and a field that is null, blank or an empty list is left out (a missing field means blank). The 46 rows where `companions` held something the split does not (a legacy `Solo`, or extra names that are foes or non-companions) are listed in `exchanges/first_doctor/doctor_01_build/legacy_companions_not_carried.csv`.
+* **Shorter notes:** research-process labels in `note`, `sourceNote` and `verification.notes` ("Pass 19:", "Exchange 11:", "Ex16:", "Chas files") are removed, repeated or purely procedural sentences ("Exchange 27 proposal applied.") are dropped, and `verification` keeps only `status` (the internal index numbers, `revisionNotes` and `originalValues` are left out). The statements themselves, owner rulings, uncertainty wording and source names and URLs are kept. The full original text stays in the CSV, and `exchanges/first_doctor/doctor_01_build/slim_notes_audit.csv` lists every changed field (id, field, before, after).
+* **Smaller file:** `doctor_01.json` is written with normal indentation (about 404 KB). Research detail stays in the CSV and is not carried: source links and labels (`sourceNote`, `verification.sources`, and any URL inside a note; The Dude, 11 Dec 2026), `personalOrder` (the beats are in that order; `mainlineOrder` is kept), and the process flags `pass19-merged` and `pass19-carried` (listed in `dropped_status_fields.csv` as field `flag`). Standard sentences are shortened: "Nature of John & Gillian undecided", "Date inferred" (was "Undated alien-world default. Not a canonical date.") and "Setting inferred" (replaces the start of "Setting not confirmed from sources; placeholder placement"). ", capped at 2000 years" is removed from interpolated year labels and notes (they say just "interpolated"). `era` is shown in the inspector next to the Doctor badge; it is kept.
+* **Display-only note trimming:** this is a size and readability choice, not a finding that the dropped text is false or redundant evidence. Some dropped pieces are real uncertainty or owner reasoning (for example a review questioning Barbara's absence, or an unresolved date), and the general patterns can remove such pieces. The frozen CSV and `slim_notes_audit.csv` keep everything, and nothing here upgrades any evidence level. A piece of a note (the "; " separated parts) is dropped when it only repeats the flags or fields (The Dude, 11 Dec 2026). (1) Flag rules: "Setting inferred", "year-interpolated from X towards Y", "year-chained", "Date not established by this source", "inherited numerical year remains a plotting placeholder", "Date inferred" and "Not a canonical date" go when the matching estimate, placeholder, interpolated or chained flag is on the beat. More rules of the same kind: "Year approximate", "possible multi-Doctor story" (multi-doctor flag), "Owner-confirmed cast: Solo" (friends is Solo), the Massacre-interlude placement sentences (massacre-interlude flag), "Order and exact stop inferred from …" (confidence is inferred), "Dated <yearLabel>" (repeats `yearLabel`), and "Gallifrey time follows the Doctor's age" (a convention, not a per-beat fact). The list is `FLAG_RULES` in `tools/build_doctor_01.py`; an identical piece repeated in one note is kept once. `verification.notes` is not carried at all, because it repeated flags and fields. Three more rules (The Dude, 11 Dec 2026): (a) any piece that mentions interpolating, superseding or inheriting a date or value is dropped (how a date was worked out is research, not story); (b) a piece that repeats the beat's `location` and adds at most three other words (and does not mention an owner ruling) is dropped; (c) a piece that starts with the beat's own year (for example "2134 reported by secondary chronology…") is dropped, because `year` and `yearLabel` already say it. Pieces that mention the year or place but say more (events, owner rulings) are kept. (d) `tools/doctor_01_drop_pieces.txt` lists further pieces to drop, one pattern per line (matched against a whole piece, ignoring case and a final full stop). It started from the pieces The Dude removed by hand in commit 744f88f and adds the general patterns they came from: "Setting inferred", "Spatial registry: …" (repeats `y`), "band midpoint", "retain …" and "defer to …" decisions, Massacre-interlude sequencing commentary, and date or placement caveats already carried by `confidence` and the estimate flags. To drop more, add a line there and rebuild; a hand edit to `doctor_01.json` is overwritten by the next build. (2) Field rule: a short piece with no digits whose words are all in the beat's own location, friends or foes, apart from filler such as "confirmed by catalogue synopsis", is dropped (for example "Indiana, USA; Steven and Vicki confirmed by catalogue synopsis"). The words "era", "variant" and "solo" never count as repeats. Every dropped piece is in `slim_notes_audit.csv`.
+* **Status fields not carried:** `castStatus`, `verification.settingStatus` and `verification.coordinateStatus` are left out (The Dude, 11 Dec 2026; the flags carry the estimate state). Their values are listed in `exchanges/first_doctor/doctor_01_build/dropped_status_fields.csv`. Note the data has no `cast-verified` flag today: most rows were simply "not independently verified".
+* **Owner rulings:** `tools/doctor_01_overrides.csv` lists rulings applied on top of the candidate (id, field, from, to, authority, date). The build stops if a `from` value no longer matches. Today it holds the Three Doctors ruling (7.51), the Sorcerer's Apprentice correction (below) and The Dude's ruling that every `TV Comic` era (issue ranges, Annual, Holiday Special, Polystyle) becomes just `TV Comic` (22 beats; issue numbers stay in the titles and source notes where they were).
+* **Extra fields** (not in 5.1, ignored by older code): `friends`, `foes`, `plotScope`, `mainlineOrder`, `afterTV`, `confidence`, `storyId`, `parentStoryId`, `encounterId`, `encounterType`, `temporalTransition`, and `verification` where the candidate has one.
+* **`plotScope`:** `main` (371), `variant` (8), `main: visited divergent world` (1), `nonphysical review` (1), `non-plot (source retained)` (1), `non-plot (story parent)` (1). The app draws `main` rows on the mainline and treats `variant` rows as variants (the same as the `variant` flag). Rows whose scope starts with `non-plot` or `nonphysical` stay in the file but are not drawn (8.1, 8.5): the header counts them, for example "380 PLOTTED WAYPOINTS (+3 NON-PLOT)".
+* **Id clash fixed for this file:** The Sorcerer's Apprentice was labelled `PDA-38` (BBC Past Doctor Adventures), the same id as the Seventh Doctor's *Storm Harvest* in `doctor_07.json`. It is a Virgin Missing Adventure (#12, 20 July 1995), so the overrides file changes its id and `storyId` to `VMA-12` and its year label and event text to say VMA #12 (The Dude, 11 Dec 2026). `doctor_07.json` is not changed. Other duplicate ids still exist between the Fourth/Fifth and Thirteenth to Fifteenth Doctor files.
+* **App changes that support this:**
+  * `?data=NAME` loads one file from `data/` (a missing or invalid name shows a red DATA ERROR in the header); `plotScope` is read when a file is loaded; the doctor filter also matches `series`; the header text names the loaded series.
+  * A file with `"datasetType": "conformed"` (or `"test"`) is conformed data, in every load path (the 16-file default, `?data=` and the Load JSON button): its `y` is used as stored (no legacy remap) and a blank cast stays unknown (shown as "Unknown (not recorded)", never turned into Solo).
+  * Friends and foes: for conformed data the inspector shows Friends (the crew buttons) and a Foes row. The crew filter matches friends and foes as well. Files without the split behave as before.
+  * Category buttons: 📖 is now Novels & Novellas, 📝 is Short Stories (text) and a new 🎬 is Mini Episodes (screen, under 15 minutes). A stored `short` in the other production files still means a screen episode, so the app shows it as `mini` until those files are migrated; conformed data keeps `short` for text stories.
+  * Transit: stored values are not changed. At run time the app shows legacy `ship` as `space` and `summons` as `scoop`; a blank transit is shown as UNKNOWN for conformed data. The other production files are not edited.
+* **Bundler:** `tools/new_bundle.py` bundles `doctorIndex: 1` files normally; it skips only files with `"datasetType": "test"`.
+
+### 6.6 Graph test (`tools/test_graph.py`)
+
+A minimal browser test that the app loads `data/doctor_01.json` and draws trajectory lines. It needs Python Playwright with Chromium (`pip install playwright`, then `playwright install chromium`), starts its own local server, and exits 0 on pass:
+
+```bash
+python3 tools/test_graph.py                        # test data/doctor_01.json
+python3 tools/test_graph.py --screenshot out.png   # also save a page screenshot
+```
+
+It checks: no JavaScript errors; 380 of the 383 beats plotted and 3 non-plot rows held back; blank casts stay blank and every `y` is used as stored; friends and foes reach the app unchanged and show in the inspector; the Short Story and Mini Episode buttons work, legacy `short`, `ship` and `summons` map as 5.2 says and a blank transit shows as UNKNOWN; the trajectory segments the app builds match an independent routing of the JSON (and none touches a non-plot row, a variant when variants are off, or joins two different branches); no trajectory is built with every category off; a missing or invalid `?data=` shows a visible error; and a default page load (all production files) keeps the First Doctor beats conformed. It does not check dates, positions, line shapes or the look of the page. The app loads Tailwind and fonts from CDNs, so run it where those are reachable for a screenshot that looks right; the checks themselves pass without them.
 
 # 7. Story placement
 Some notes on placing of stories and series
@@ -768,6 +805,8 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
 Stories whose placement keeps raising the same question are recorded here with the ruling, so the question is not asked again. Add an entry only on The Dude's ruling. Each entry below is a ruling by The Dude, dated 11 Dec 2026.
 
 * ***That Time I Nearly Destroyed the World Whilst Looking for a Dress*** (Short Trips: Past Tense). It is only a beat for the older Polly. The First, Second and Fifth Doctors and their companions appear in scenes that belong to stories already accounted for (for example the 1930s guest house scene with the First Doctor is from *Bide-a-Wee*), and Polly has no significant interaction with any of them. These appearances are not beats for those Doctors, and the Doctors are not given beats for this story. Some sources and older dataset rows spell the title "Looking for My Keys", which is a misquote.
+
+* ***The Three Doctors*** (First Doctor beat `MD-1-S10`) and ***Shada*** (Fourth Doctor, the time eddy beat `MD-4-S20`). When a Doctor is trapped in a time eddy he is on his own, whoever his travelling companions were before or after. So the eddy beat is `Solo`, even where the Doctor was with a companion when he was scooped (Romana II in *Shada*). `Solo` here is positive owner evidence. Applied so far only to `data/doctor_01.json` (First Doctor, `tools/doctor_01_overrides.csv`); the Fourth Doctor data and the other production files are not changed and wait for the Fourth Doctor work.
 
 # 8. Research Workflow & Evidence Standards
 How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
