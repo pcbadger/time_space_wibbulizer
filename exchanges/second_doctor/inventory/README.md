@@ -41,3 +41,6 @@ Work continues on PR #2.
 - `decisions_register.csv` (D1-D10) was missing from earlier commits (a command chain stopped when a `gh pr view` call failed), so the file named in the earlier note did not exist on the branch until this commit.
 - `source_disposition_v3.csv`: 296 rows, draft2 plus before/after IDs, rationale, confidence, disposition note, source file and SHA12. Only two rows change IDs: P31-0046 (COM-2-TVC05 cross-map removed) and P31-0074 (DEC-5-2ND removed). No source row maps to COM-2-TVC05 or DEC-5-2ND now.
 - `beat_flags_v3.csv`: DEC-5-2ND suspected spurious, COM-2-TVC05 coordinate review, baseline-unchanged notes for Web of Fear and The Invasion.
+
+## Audio presence evidence (24 higher-likelihood rows)
+`audio_presence_evidence_24.csv`: Doctor-presence evidence, visited location, anchor suggestion, confidence and source URL for audio rows 1-14 (Second Doctor Adventures) and 17-26 (Early Adventures). Date, location and cast fields are given only where a retrieved page states them. Confidence is mostly low because the pages are listings, not full-story checks. The Hungry Glass (row 14) is unverified (page fetch refused). No beats or child IDs proposed.
