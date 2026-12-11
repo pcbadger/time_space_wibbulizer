@@ -75,3 +75,6 @@ Glass Princess, Dream a Little Dream for Me, Briefly Noted, Twin Piques, The Ant
 
 ## Prose medium evidence v3 (`prose_medium_evidence_v3.csv`, all 19; earlier files kept)
 Applies Chas round 16 (`second-doctor-chas-evidence` @ ea31277, `prose_medium_batch3_addendum.csv`): The Anti-Hero (publisher locates the Doctor, Jamie and Zoe in ancient Alexandria's Musaeum; high for story and location, date unstated), Twin Piques (two worlds and a ten-year jump: review splitting, children only after evidence), Dream a Little Dream for Me (conflicting dream/coma framing; 2102 provisional), The Glass Princess (separate visit to Princess Clio; solo and Season 6B are editorial inferences only).
+
+## Listing-only prose rows (`prose_listing_only_48.csv`)
+The 48 unmatched pass60 rows with a "listed, not assessed or blank" appearance type. This is a source-only triage: it copies the pass60 fields and a short notes excerpt, plus automatic flags (title or attribution not established, multi-Doctor listed, possible non-physical). 35 are print Short Trips, 2 more are Short Trips print, 2 are print anthologies, 1 is a DWM novel prelude and 8 have no publication family. It contains no evidence of presence: no row has been researched yet and nothing is asserted.
