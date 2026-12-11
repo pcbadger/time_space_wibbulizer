@@ -36,3 +36,8 @@ Work continues on PR #2.
 
 ## Audio: 92 rows
 `audio_candidates.csv`: source rows only (title, collection, range) with a presence note by range. No dates, locations or casts, no beats and no child IDs. Participation of the Second Doctor must be confirmed per row (Companion Chronicles and Short Trips are the highest risk).
+
+## v3 (derived; draft and draft2 kept as historical)
+- `decisions_register.csv` (D1-D10) was missing from earlier commits (a command chain stopped when a `gh pr view` call failed), so the file named in the earlier note did not exist on the branch until this commit.
+- `source_disposition_v3.csv`: 296 rows, draft2 plus before/after IDs, rationale, confidence, disposition note, source file and SHA12. Only two rows change IDs: P31-0046 (COM-2-TVC05 cross-map removed) and P31-0074 (DEC-5-2ND removed). No source row maps to COM-2-TVC05 or DEC-5-2ND now.
+- `beat_flags_v3.csv`: DEC-5-2ND suspected spurious, COM-2-TVC05 coordinate review, baseline-unchanged notes for Web of Fear and The Invasion.
