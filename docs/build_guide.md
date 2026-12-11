@@ -574,7 +574,7 @@ The lists below are examples, not exhaustive. When a story fits none of them, ch
 * **`comic`**: TV Comic, comic stories in annuals, IDW, Titan Comics and *Doctor Who Magazine*.
 * **`stage`**: *Seven Keys to Doomsday*, *The Ultimate Adventure* and *Time Fracture*.
 * **`game`**: BBC-approved computer and board games, including the FASA RPG, *Doctor Who Electronic Board Game*, *Battles in Time*, *Mines of Terror*, *Destiny of the Doctors* and *Edge of Time*.
-* **`mini`**: Short screen episodes: any story that is complete in under 15 minutes. *Dimensions in Time* is the exception and stays `tv`. Examples: *Rain Gods*, *Dermot and the Doctor*, *Music of the Spheres*, *Attack of the Graske*, *Search Out Science*, *A Fix with Sontarans*, *Disney Time*, sketches from other shows, and the Ninth Doctor on *Blue Peter*. Longer shorts such as *Dreamland*, *Real Time* and the Eighth Doctor version of *Shada* are not mini on length alone (animations are pending, see 8.6).
+* **`mini`**: Short screen episodes: any story that is complete in under 15 minutes. *Dimensions in Time* is the exception and stays `tv`. Examples: *Rain Gods*, *Dermot and the Doctor*, *Music of the Spheres*, *Attack of the Graske*, *Search Out Science*, *A Fix with Sontarans*, *Disney Time*, sketches from other shows, and the Ninth Doctor on *Blue Peter*. Animations over 15 minutes, such as *Dreamland*, *Real Time* and the Eighth Doctor version of *Shada*, are `tv`.
 * **`untelevised`**: Events the Doctor has taken part in, places he has visited and people he has met that are referenced in other stories without being shown directly, with the timeline placement inferred from context. They are drawn with dashed trajectories and hollow ring nodes. Mentioned-only items are not placed (8.4).
 
 ### 5.2.2 Variants (`variant` flag)
@@ -835,7 +835,7 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Second Doctor solo interlude:** the slot for unplaced solo stories is undecided (7.2).
 * **Dalek data:** the 1260 anchor is not yet applied to Dalek stories in the data files.
 * **Categories (decided, not yet applied):** `short` now means short text stories and `mini` means short screen episodes under 15 minutes (5.2.1). The app needs a button for each and the data needs migrating.
-* **Animations (pending):** the proposal is to follow the length rule: under 15 minutes is `mini`, and longer animations go in `tv`, since they are screen stories and not live productions. The owner is to confirm.
+* **Animations (decided):** animations follow the length rule. Under 15 minutes is `mini`, and longer animations are `tv`. Stored data is not migrated by this guide.
 * **Axis padding (pending):** the older guide gives a floor of -4.0 and a ceiling of 14.2. The current guide has -4.0 to 14.0. This goes with the y-range ruling.
 * **Friends and foes (decided, not yet applied):** the `companions` column is to be split into `friends` and `foes`. The Master is always a foe and K9 is always a friend. Still to do: add a side to every `cast_list.csv` character (owner to rule on vehicles and anyone who is neither), change the app, and migrate the data. The existing `companions` values stay until then.
 * **Low-confidence display:** whether such beats should be drawn differently in the app would change the app and the data schema, so it is an owner choice and is not part of this guide.
