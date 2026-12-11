@@ -22,6 +22,8 @@ Conversion rules (see docs/build_guide.md section 6.5):
   * the legacy `companions` column is not carried: friends/foes replace it. Where it held something friends/foes
     do not (legacy Solo, extra names), the row is listed in exchanges/first_doctor/doctor_01_build/
     legacy_companions_not_carried.csv
+  * `castStatus` and `verification.settingStatus` / `coordinateStatus` are not carried; their values are listed in
+    exchanges/first_doctor/doctor_01_build/dropped_status_fields.csv
   * empty values (null, blank, empty list) are left out of the JSON; a missing field means blank
   * every beat carries "series": "1st Doctor" so the Soul pilot row stays in the First Doctor filter
   * notes are shortened (slim_text below): research-process labels such as "Pass 19:", "Exchange 11:", "Ex16:" and
@@ -35,6 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "exchanges", "first_doctor", "guide_conformance", "conformed_candidate.csv")
 OUT = os.path.join(ROOT, "data", "doctor_01.json")
 LEGACY = os.path.join(ROOT, "exchanges", "first_doctor", "doctor_01_build", "legacy_companions_not_carried.csv")
+DROPPED = os.path.join(ROOT, "exchanges", "first_doctor", "doctor_01_build", "dropped_status_fields.csv")
 AUDIT = os.path.join(ROOT, "exchanges", "first_doctor", "doctor_01_build", "slim_notes_audit.csv")
 OVERRIDES = os.path.join(ROOT, "tools", "doctor_01_overrides.csv")
 
@@ -91,7 +94,7 @@ def slim_text(text):
 
 
 def slim_verification(v):
-    keep = {k: v[k] for k in ("status", "settingStatus", "coordinateStatus", "sources") if k in v}
+    keep = {k: v[k] for k in ("status", "sources") if k in v}
     if v.get("notes"):
         notes = []
         for n in v["notes"]:
@@ -165,7 +168,7 @@ def build():
             b["verification"] = json.loads(r["verification"])
         beats.append(b)
     apply_overrides(beats)
-    audit, legacy = [], []
+    audit, legacy, dropped = [], [], []
     for b, r in zip(beats, numbered + rest):
         for field in ("note", "sourceNote"):
             new = slim_text(b.get(field))
@@ -173,18 +176,26 @@ def build():
                 audit.append([b["id"], field, b.get(field), new])
                 b[field] = new
         if "verification" in b:
+            for field in ("settingStatus", "coordinateStatus"):
+                if b["verification"].get(field):
+                    dropped.append([b["id"], field, b["verification"][field]])
             before = json.dumps(b["verification"], ensure_ascii=False)
             b["verification"] = slim_verification(b["verification"])
             after = json.dumps(b["verification"], ensure_ascii=False)
             if before != after:
                 audit.append([b["id"], "verification", before, after])
+        # castStatus, verification.settingStatus and verification.coordinateStatus are not carried (The Dude, 11 Dec 2026);
+        # their values are kept in dropped_status_fields.csv
+        if b.get("castStatus"):
+            dropped.append([b["id"], "castStatus", b["castStatus"]])
+        b.pop("castStatus", None)
         co = r["companions"].strip()
         if co and co != (b.get("friends") or ""):
             legacy.append([b["id"], co, b.get("friends") or "", b.get("foes") or ""])
         # leave out empty values; the app treats a missing field as blank
         for k in [k for k, v in b.items() if v in (None, "", [], {})]:
             del b[k]
-    BUILD_EXTRA["audit"], BUILD_EXTRA["legacy"] = audit, legacy
+    BUILD_EXTRA["audit"], BUILD_EXTRA["legacy"], BUILD_EXTRA["dropped"] = audit, legacy, dropped
     return {
         "doctorIndex": 1,
         "doctor": "1st Doctor",
@@ -210,6 +221,7 @@ def main():
     a = ap.parse_args()
     text = json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
     files = {OUT: text, AUDIT: to_csv(["id", "field", "before", "after"], BUILD_EXTRA["audit"]),
+             DROPPED: to_csv(["id", "field", "value"], BUILD_EXTRA["dropped"]),
              LEGACY: to_csv(["id", "legacy_companions", "friends", "foes"], BUILD_EXTRA["legacy"])}
     if a.check:
         bad = [p for p, t in files.items() if not os.path.exists(p) or open(p, encoding="utf-8", newline="").read() != t]
