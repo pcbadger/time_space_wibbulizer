@@ -240,3 +240,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 50: Aliens and Predators owner-supplied source (comment 7629200948)
 
 `readback_deltas_7629200948_v1.csv` records the owner-supplied saved Fandom page (revision 3842354) for P31-0569 as the closing source: Second Doctor, Jamie and Zoe featured; no summary; continuity notes TARDIS and Hope tracking the same signal. Class unchanged (physical_provisional, medium-low); Doctor aboard Hope, arrival mode and narrative date not established; search closed with a bounded hold. v3 and v4 unchanged; no gate promotion.
+
+## Round 51: last three named searches (comment 7629335521)
+
+`readback_deltas_7629335521_v1.csv`: Land of the Blind participation provenance upgraded to publisher (high at story level, narrative date unknown); Where's the Doctor? proposed unresolved to physical_provisional medium (Buckingham Palace, London, 2 June 1953 per a secondary synopsis; transport and placement unknown); Legacy retained physical_provisional low-medium with the XO-019 hold. Not full validation of prior deltas. v3 and v4 unchanged. The second comment of that hour (7629343227, a Lance source-authority ruling with settings for P31-0569 and CM05-0006) is relayed through Chas and awaits The Dude's direct confirmation; not applied.
