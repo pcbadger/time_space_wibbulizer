@@ -8,3 +8,5 @@ Gate 1/2 draft. Same method as the Third and Fourth Doctor branches: pinned sour
 Fugitive Doctor beats live in data/doctor_13.json together with the Thirteenth Doctor beats, so "beats matching no source row" here lists the whole file and is not meaningful for this group. The Dude: the Fugitive Doctor goes in a file with the other pre-Hartnell Doctors; no other pre-Hartnell Doctor source labels have been identified yet.
 
 Pending: Chas readback; participation work after Second Doctor priority.
+
+Audio gap research v1 (research only): audio_gap_research_v1.csv holds the first rows of location/presence research for audio rows with no beat. A failed search is not a negative; scene-level cast is not inferred from listings.
