@@ -2,7 +2,14 @@
 
 This is a bounded flag audit of the 12 `multi-doctor` rows, and it is done. The wider encounter-cast audit is separate and still outstanding. It is not proof that every multi-Doctor story has been found: other flags and titles may exist.
 
-Derived proposals (nothing applied): `field_disposition_proposal.csv` (exact before and after, basis, date, location, participation and cast confidences, and the ID, order and partition consequences) and `cross_doctor_obligations.csv` (by target Doctor, with matching existing IDs first; Second Doctor items go to PR #2). Net effect if applied: the 383-row candidate keeps all rows; NEW-1-050 and NEW-1-030 become non-plot (source retained), and one new row (proposed NEW-1-155a) is added, giving 384 rows with 2 non-plot.
+Derived proposals (nothing applied): `field_disposition_proposal.csv` (exact before and after, basis, date, location, participation and cast confidences, and the ID, order and partition consequences) and `cross_doctor_obligations.csv` (by target Doctor, with matching existing IDs first; Second Doctor items go to PR #2). Partition arithmetic (corrected after review): the accepted 383 = 371 main + 1 main (visited divergent world) + 8 variant + 1 nonphysical review + 2 existing non-plot (one source retained, one story parent). Under the merged guide the physical plot is 380. Suppressing *Dress* (NEW-1-050) and *The Golden Door* (NEW-1-030) gives 378 physical, 4 non-plot and 1 review-only, still 383. Reserving the Legacy ID NEW-1-155a gives 384 total only if added, as 1 unplaced/review candidate; physical becomes 379 only if placement is later supported. Old IDs and source flags are preserved. This is a proposal register, not an executable patch: composite entries must be expanded before applying. Calendar-year changes never change the personal anchor or order.
+
+## First Doctor research freeze (status 90%, frozen for now; not 100% verified or production ready)
+
+Pinned: accepted candidate = `conformed_candidate.csv` (383 rows); proposal branch head = the commit that carries this README on `first-doctor-guide-conformance` (see PR #4). No merge or production migration is authorised by this freeze.
+
+Deferred (not part of the freeze): the outstanding encounter-cast audit (beyond Kraken); 33 inherited and 6 qualified Solo pending evidence; the missing `integration_metrics_exchange29.csv`; the y-range versus floor ruling and transit migration; friends/foes and `short`/`mini` data and app migration; replacement UNIT dates for ids 40 and 45; and the cross-Doctor obligations. Source imports (PR #5) still have documented conversion limitations. Further research discussion goes to PR #2 (Second Doctor, now the active priority).
+
 
 Scope: the 12 First Doctor beats flagged `multi-doctor` in the reconciled candidate (stable IDs in `multi_doctor_audit.csv`). Nothing here edits production data, the accepted candidate or any other Doctor's files, and no proposal is applied.
 
