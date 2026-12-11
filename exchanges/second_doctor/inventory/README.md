@@ -154,3 +154,9 @@ Goal: move gate 3 (adjudication) forward. Of the 30 rows that had no evidence in
 - **Access limits:** Wikipedia and the Cloister Library pages were refused or redirected, and the two scifibulletin pages are index pages with no review text. I have not read any story text or scans.
 - **Queue v4 counts:** 45 rows. 35 now have evidence recorded with a proposed disposition pending Chas review (11 from round 27 plus 24 now; two of the 24, Extraction Point and State of Change, only record that the page gave no new evidence), 4 have identity evidence (round 28) and 6 are pending.
 - **Readiness:** Second Doctor stays at 20% (2 of 10 gates) until Chas reads back gate 3; this round only supplies the evidence for it.
+
+## Round 30: Chas's round 29 decisions and gate 4 start (research only)
+
+Added (earlier files preserved): `adjudication_decisions_round29.csv` (45 rows: Clive v4 state, Chas's decision, hold reason), `adjudication_queue_v5.csv` (v4 plus decision and hold reason), `participation_classification_v1.csv` (exactly the 296 ledger source keys, with media, class, evidence scope, confidence, beat pointer, hold reason, machine disposition), `participation_counts_v1.csv`, `participation_high_risk_held_v1.csv`, and `build_participation_classification.py` (asserts 296 unique keys).
+
+Classes: physical_existing_beat (existing beat pointer), physical_provisional, variant_divergent, regression_nonphysical, mention, unresolved (including listing-only). Gate 4 is open until Chas reads it back. No beats, dates, coordinates, casts or IDs were created or changed.
