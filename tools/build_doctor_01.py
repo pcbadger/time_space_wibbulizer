@@ -121,11 +121,18 @@ FILLER = {"and", "the", "in", "of", "a", "with", "is", "are", "confirmed", "by",
 WORD = re.compile(r"[a-z']+")
 
 
+# Words that mark a piece as process talk about how a date was worked out, not about the story (The Dude, 11 Dec 2026).
+PROCESS_WORDS = re.compile(r"interpolat|supersede|inherit", re.I)
+
+
 def drop_redundant(note, b):
     flags = set(b.get("flags") or [])
     known = set()
     for f in ("location", "friends", "foes"):
         known |= set(WORD.findall((b.get(f) or "").lower()))
+    loc_words = [w for w in WORD.findall((b.get("location") or "").lower()) if w not in FILLER and len(w) > 2]
+    years = {str(int(b["year"]))} if isinstance(b.get("year"), (int, float)) and abs(b["year"]) >= 100 else set()
+    years |= set(re.findall(r"\d{3,}", b.get("yearLabel") or ""))
     known -= {"era", "variant", "solo"}  # words that carry meaning of their own, never treated as a repeated field value
     out_segs, seen_tokens = [], set()
     for seg in note.split(" | "):
@@ -139,6 +146,14 @@ def drop_redundant(note, b):
                     tok = t if t != tok.strip() else tok
                 if any(re.fullmatch(pat, t, re.I) and ok(b, flags) for pat, ok in FLAG_RULES):
                     continue
+                if PROCESS_WORDS.search(t):
+                    continue  # no interpolation, supersede or inherit wording in notes
+                tw = set(WORD.findall(t.lower()))
+                leftover = [w for w in WORD.findall(t.lower()) if w not in FILLER and w not in loc_words]
+                if (loc_words and set(loc_words) <= tw and len(leftover) <= 3 and not tw & {"ruling", "owner"}):
+                    continue  # repeats the location field (and says little else)
+                if any(re.match(r"~?" + y + r"(?!\d)", t) for y in years):
+                    continue  # starts with the beat's own year: a statement about the date field
                 if t.lower() in seen_tokens:
                     continue
                 seen_tokens.add(t.lower())
@@ -157,7 +172,10 @@ def drop_redundant(note, b):
 def slim_text(text):
     segs, seen = [], set()
     for seg in re.split(r"\s\|\s", text or ""):
-        seg = SOURCE_LABEL.sub("", TAG.sub("", seg.strip())).strip()
+        seg = seg.strip()
+        while TAG.match(seg):  # "Merged Pass 19: Pass 08: ..." has more than one label
+            seg = TAG.sub("", seg, count=1).strip()
+        seg = SOURCE_LABEL.sub("", seg).strip()
         seg = re.sub(r"^(?:exchange|ex)\s?\d+\s+(?=[a-z])", "", seg, flags=re.I) if re.match(r"^(?:exchange|ex)\s?\d+\s+(?:annual|owner)", seg, re.I) else seg
         if not seg or DROP.match(seg):
             continue
