@@ -23,3 +23,9 @@ Branch `first-doctor-guide-conformance`, from `first-doctor-reconciled-candidate
 - The friend/foe split is carried from the legacy column. Beat-level physical presence is not re-verified against story evidence.
 - Sides are proposals until The Dude confirms them. Vehicles and characters that are neither need a ruling.
 - Not done: First Doctor gate status is unchanged at 90 percent (Chas's rubric). The missing `integration_metrics_exchange29.csv` is still missing.
+
+## Branch note (11 Dec 2026)
+All First Doctor work is consolidated on this branch. It now contains `first-doctor-exchange-30`, `first-doctor-ex29-archive-import` and `first-doctor-reconciled-candidate` (already ancestors), and the merged `first-doctor-clive-review-ex32` and `first-doctor-exchange-31`. The older branches are left in place and untouched.
+
+## Guide change on this branch
+`docs/build_guide.md` 3.5 section 4 now states who counts as a friend: travelled with the Doctor in the TARDIS over two or more stories, with exceptions case by case (for example Sara Kingdom, Bret Vyon, Liz Shaw). Documentation only, for The Dude to review.
