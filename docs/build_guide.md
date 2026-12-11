@@ -334,6 +334,61 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
 3. **Multi-Doctor Cross-Listings:**
    * Every participating Doctor receives their own sequential beat in their respective `doctor_XX.json` (without `"echo"` flags when part of a continuous era such as Season 6B) so each incarnation's personal worldline remains unbroken.
 
+### 5.4 Working Standards Agreed During the Research Passes (Addendum, v11)
+
+> **Status:** drafted for owner review in a separate merge request. Everything below records standards that have been used in the research exchanges and is **additive**. No existing rule above has been changed or removed. Items that conflict with existing text are listed in section 5.7 for an owner ruling, not decided here.
+
+**Categories.** Use only the nine categories listed in 5.2. Novels and novellas are `novel`. Short stories, annual text stories and anthology stories are `short`.
+
+**Companions field.** List only people physically present with the Doctor in that beat. `Solo` means confirmed alone; blank means unknown. Cast members who are encountered, not travelling, are not companions. Do not copy a companion list from one Doctor's beat to another Doctor's beat without evidence from that story.
+
+**Dating.**
+* Preserve an existing plotting value unless better evidence exists.
+* Interpolation is the lowest-priority dating method and should not move a beat by more than about 2000 years; flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
+* Human settings in other star systems are 2100 or later. The near future is 2100 to 2200.
+* UNIT stories use early to mid 1970s UNIT dating (flag `unit-date`, and "(UNIT dating)" in `yearLabel`).
+* Gallifrey time follows the Doctor's age; 1963.0 is the First Doctor's departure convention.
+* Do not invent a date, coordinate or cast. If the evidence is a proxy, say so in `note` or `sourceNote`.
+
+**Personal-timeline anchor (`afterTV`, research CSVs only).** In the research CSVs each beat is anchored to a TV story in the Doctor's own timeline by `afterTV`. A beat with no defensible anchor is `Unanchored` (formerly `Undated`). This column is a research aid and is not part of the production JSON schema.
+
+**Multi-Doctor stories.** Follow the multi-Doctor rule in 5.3: one beat per participating Doctor. The lead beat is generally the latest Doctor. Do not track phantoms, avatars, imposters or Robot Doctors. Mentions without a physical appearance are excluded. Holograms are excluded unless the recording time is indicated. Games take the latest Doctor unless the narrative has the Doctors meet. Where a source says only that two Doctors appear and not whether they meet, treat presence as unconfirmed rather than assuming a meeting.
+
+**Plot scope for research rows.** `main`, `main: visited divergent world`, `variant`, `nonphysical review` (telepathy, dreams, projections, flashbacks, regression), and non-plot rows (`non-plot (source retained)`, `non-plot (story parent)`). A source row that is retained but not plotted keeps its source ID.
+
+### 5.5 Evidence and Confidence Standard
+
+Research rows should record, for each source row, how the match and the Doctor's participation were established.
+* **Participation basis:** distinguish *confirmed direct participation* (publisher synopsis or story text) from *title match only* and from *listed in a bibliography or character table*. Exact versus fuzzy title match is not a confidence level.
+* **Evidence level:** individual visit, story-level, boxset-level, listing-level, or unverified. A boxset-level listing is not a confirmed visit.
+* **Visited versus mentioned:** record the actual visited location separately from a location that is only mentioned.
+* **Sources:** give the exact source URL or file path and, for repository inputs, the pinned commit and file SHA256.
+* **Preservation:** earlier versions of a research table are kept and a derived version records before and after values and the rule applied.
+* **No child IDs** are created for sub-beats until participation is justified.
+
+### 5.6 Research Readiness Gates (status reporting)
+
+Per-Doctor readiness is reported as gates passed out of ten. It measures research readiness, not verified dates, and it is not a merge or production approval.
+1. Pinned source and baseline inventory readback.
+2. Source-ID disposition inventory (all unique source IDs covered).
+3. Candidate match and duplicate adjudication.
+4. Physical participation evidence and scope.
+5. Date and proxy evidence.
+6. Coordinate and transport safeguards.
+7. Cast evidence.
+8. Personal ordering, Season 6B or equivalent blocks, and owner rulings.
+9. Field audit and original-ID readback.
+10. Integrated candidate, partition and validation.
+Partial progress on a gate does not count as passing it.
+
+### 5.7 Open Items Needing an Owner Ruling
+
+These are recorded, not resolved.
+1. **Spatial range versus floor rule.** 3.2 and 5.2 give `y` as `-3.9` to `13.9`, but `Math.floor(y)` for a value below `-3` is `-4`, which is not a listed band. 258 beats in the current data files are below `-3`. Whether the lower bound or the floor rule governs, and how the app behaves for these values, needs an owner decision. Until then no coordinates are edited.
+2. **Transit vocabulary.** The `transit` list in 5.2 is `origin`, `vortex`, `local`, `summons`, `scoop`, `eddy`, `variant`. The research exchanges also used `space` (replacing `ship`) and `stationary`, with `local` meaning conventional planetary travel. A full transit review is deferred. This guide does not change the production vocabulary, and research exchanges do not change transit values.
+3. **Dalek chronology.** The older paragraph under "Daleks" near the end of 3.2.1 dates *The Daleks* to 1963. The research exchanges used: Genesis of the Daleks 760 CE; *The Daleks* about 1260; invasion of Earth begins 2164; *The Dalek Invasion of Earth* story 2174. The owner should confirm which governs.
+4. **UNIT dating for the Second Doctor.** *The Web of Fear* (id 40, 1965.5) and *The Invasion* (id 45, 1969.4) have no `unit-date` flag. Whether to apply UNIT dating is unresolved.
+
 ---
 
 ## 6. Build, Testing & Maintenance Workflow
