@@ -185,6 +185,10 @@ def main():
         foes_vis = page.evaluate("!document.getElementById('insFoesRow').classList.contains('hidden')")
         check("inspector shows friends and foes", foes_vis and foe_beat["foes"] in foes_txt and page.evaluate("document.getElementById('insCrewLabel').textContent") == "Friends:", f"{foe_beat['id']}: foes '{foes_txt}'")
 
+        eddy = next(b for b in beats if b["id"] == "MD-1-S10")
+        page.evaluate("updateInspector(TIMELINE_BEATS.find(b => b.beatId === 'MD-1-S10'))")
+        check("Three Doctors time eddy shows Solo (owner ruling)", eddy["friends"] == "Solo" and page.evaluate("document.getElementById('insCompanions').textContent") == "Solo", f"friends {eddy['friends']!r}")
+
         # categories
         n_short = sum(1 for b in beats if b["category"] == "short" and not NONPLOT.match(b.get("plotScope") or ""))
         check("Mini Episode button exists", page.evaluate("!!document.getElementById('btnCatMini') && state.catModes.mini === 'on'"))

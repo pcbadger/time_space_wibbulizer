@@ -1,4 +1,4 @@
-# tools/test_graph.py output, 11 Dec 2026 14:45 UK, head b7e6ce0, Chromium via Playwright in the author's sandbox (Tailwind and Google Fonts CDNs unreachable there)
+# tools/test_graph.py output, 11 Dec 2026 14:46 UK, based on head 10c1279 plus the MD-1-S10 override; Chromium via Playwright in the author's sandbox (Tailwind and Google Fonts CDNs unreachable there)
 PASS  no JavaScript errors
 PASS  dataset loaded and plotted  (plotted 380, expected 380 of 383 beats)
 PASS  non-plot rows held back  (3, expected 3)
@@ -8,8 +8,9 @@ PASS  1st Doctor filter keeps all plotted beats  (380 of 380)
 PASS  Audio switch off removes audio beats  (259, expected 259)
 PASS  blank cast stays blank, no accidental Solo  (8 blank legacy casts of 383 (7 fully unknown); accidental Solo: [])
 PASS  y used as stored for every beat  (383 of 383 match; first mismatches [])
-PASS  friends and foes carried unchanged for every beat  (337 with friends, 3 with foes; mismatches [])
+PASS  friends and foes carried unchanged for every beat  (338 with friends, 3 with foes; mismatches [])
 PASS  inspector shows friends and foes  (AUD-1-014: foes 'The Master')
+PASS  Three Doctors time eddy shows Solo (owner ruling)  (friends 'Solo')
 PASS  Mini Episode button exists
 PASS  Short Story switch removes exactly the short stories  (87 short stories)
 PASS  legacy category and transit values map as the guide says  ({'shortLegacy': 'mini', 'shortConformed': 'short', 'miniStays': 'mini', 'ship': 'space', 'summons': 'scoop', 'blankLegacy': 'vortex', 'blankConformed': ''})

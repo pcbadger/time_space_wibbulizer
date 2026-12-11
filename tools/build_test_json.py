@@ -8,6 +8,9 @@ they are; no date, location, cast or transit value is changed. Run from anywhere
     python3 tools/build_test_json.py            # writes data/test.json
     python3 tools/build_test_json.py --check    # exits 1 if data/test.json differs from the CSV
 
+Owner rulings that differ from the candidate are listed in tools/test_json_overrides.csv and applied on top
+(each must match the value it replaces). The candidate CSV is never edited.
+
 Conversion rules (see docs/build_guide.md section 6.5):
   * beats are ordered by personal_order (rows without one keep their CSV order, after the numbered rows)
   * flags: a JSON list string ('["novel"]', '[]') or a comma string becomes a list, nothing added or removed
@@ -24,6 +27,7 @@ import csv, json, sys, os, argparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "exchanges", "first_doctor", "guide_conformance", "conformed_candidate.csv")
 OUT = os.path.join(ROOT, "data", "test.json")
+OVERRIDES = os.path.join(ROOT, "tools", "test_json_overrides.csv")
 
 
 # Transit vocabulary decided in build guide 5.2: "summons" is merged into "scoop" and "ship" is replaced by "space".
@@ -46,6 +50,23 @@ def num(s):
         return None
     f = float(s)
     return int(f) if f.is_integer() else f
+
+
+def apply_overrides(beats):
+    """Apply owner rulings recorded in tools/test_json_overrides.csv (id, field, from, to, authority, date).
+    The candidate CSV is never edited; each override must match the value it replaces or the build stops."""
+    if not os.path.exists(OVERRIDES):
+        return 0
+    by_id = {b["id"]: b for b in beats}
+    n = 0
+    with open(OVERRIDES, encoding="utf-8", newline="") as f:
+        for o in csv.DictReader(f):
+            b = by_id[o["id"]]
+            if str(b.get(o["field"]) or "") != o["from"]:
+                raise SystemExit(f"override for {o['id']}.{o['field']}: expected {o['from']!r}, found {b.get(o['field'])!r}")
+            b[o["field"]] = o["to"]
+            n += 1
+    return n
 
 
 def build():
@@ -91,6 +112,7 @@ def build():
         if r["verification"].strip():
             b["verification"] = json.loads(r["verification"])
         beats.append(b)
+    apply_overrides(beats)
     return {
         "doctorIndex": 1,
         "doctor": "1st Doctor",
