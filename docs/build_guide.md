@@ -422,6 +422,9 @@ These rules say how to turn a multi-Doctor story into beats under the rules in s
 - The single `companions` column is replaced by two columns: `friends` and `foes`. Together they list only characters physically with that Doctor in that beat. They are not the story's whole cast.
 - Every character in `cast_list.csv` is tracked, whether or not they are a true companion. Each character is assigned to one side by who they are, not by how they behave in one story: allies, companions and K9 are friends; villains and adversaries are foes. The Master is always a foe, even when being friendly. K9 is always a friend.
 - Vehicles and other characters that fit neither side are assigned a side in `cast_list.csv` by the owner (see 8.6).
+- **Adding companion-type friends to `cast_list.csv`:** the guideline for adding a companion-type friend is that the character travelled with the Doctor over the course of two or more stories (not necessarily in the TARDIS: Bret Vyon travelled on a hijacked Dalek ship). There are many exceptions, decided case by case. Sara Kingdom and Bret Vyon appear in one story and are counted. Liz Shaw never travelled in the TARDIS and has always been considered a companion. A character who is present in several stories but never travels with the Doctor (for example Sida) is not added, and a guest in only one or two stories (for example Robert in *Home Truths* and *The Drowned World*, where he is a framing character) is not added. They stay in the story notes.
+- This guideline is for adding names. It does not limit the friends and foes already in `cast_list.csv` (the Brigadier, recurring allies, K9, the Master and other recurring foes): they are tracked wherever they are physically with that Doctor in that beat, even if they never travel.
+- Only characters in `cast_list.csv` are tracked. The Dude decides additions, exclusions and sides, not per-story behaviour.
 - Companions stay with their traditional Doctor unless the story shows them travelling with someone else. Once they travel together, they stay together for the rest of the story. Example: the Brigadier joins the Second Doctor in *The Five Doctors*. Unless they are explicitly separated. Example: The third Doctor and Sarah Jane are with Bessie in the story *The Five Doctors*, but by the time they meet up with the fifth Doctor, Bessie has been left behind.
 - Phantoms and avatars are not tracked, even if some sources list them (Liz, Mike Yates, Jamie and Zoe in *The Five Doctors*, and the Brigadier and the other Doctors in *Zagreus*).
 - Separate the names with a comma and a space. Use the cast list's dataset key (for example Brigadier, The Master, Jo Grant).
@@ -760,6 +763,11 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
 * The invasion of Earth begins in 2164, and *The Dalek Invasion of Earth* story is set in 2174.
 * Use these as reference points for dating all other Dalek stories.
 
+
+### 7.51 Special Cases (confusing stories)
+Stories whose placement keeps raising the same question are recorded here with the ruling, so the question is not asked again. Add an entry only on The Dude's ruling. Each entry below is a ruling by The Dude, dated 11 Dec 2026.
+
+* ***That Time I Nearly Destroyed the World Whilst Looking for a Dress*** (Short Trips: Past Tense). It is only a beat for the older Polly. The First, Second and Fifth Doctors and their companions appear in scenes that belong to stories already accounted for (for example the 1930s guest house scene with the First Doctor is from *Bide-a-Wee*), and Polly has no significant interaction with any of them. These appearances are not beats for those Doctors, and the Doctors are not given beats for this story. Some sources and older dataset rows spell the title "Looking for My Keys", which is a misquote.
 
 # 8. Research Workflow & Evidence Standards
 How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
