@@ -30,3 +30,6 @@ Reading: about 48 of 75 are listed-only or unassessed. They are candidates for n
 ## Chas round 18 decisions carried in
 See `decisions_register.csv` (D1–D7). Note: the JSON has COM-2-TVC05 at y -3.26 (Vortex & Dimensions band -03, `Math.floor(y)` = -4), outside the -3..13.99 range used for the First Doctor; recorded, not edited. DEC-5-2ND is y 1.46, London 2096.1, Jamie/Zoe; retained, flagged suspected spurious.
 Work continues on PR #2.
+
+## Comics: 54 unmatched pass37 rows
+`comics_unmatched.csv`. All 54 are pass37 decision "retain" (42 checklist_supported, 11 secondary_supported, 1 user_authorised = Daleks Invade Zaos CM01-0129). Mostly TV Comic strips and annuals, plus a few Titan. Pass37 notes say "full strip not inspected" on many, so Doctor presence and placement are unverified. Status for all: candidate only.
