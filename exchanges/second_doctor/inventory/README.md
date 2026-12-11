@@ -20,3 +20,9 @@ Reading: about 48 of 75 are listed-only or unassessed. They are candidates for n
 ## Edge cases from Chas round 15
 - **The Dream Masters:** ANN-68-02 is the 1968 Annual prose story (Oneiric Citadel, Ben/Polly/Jamie, year 2615). COM-2-TVC05 is the TV Comic strip "The Dream-Masters" (Oneiric Void, John/Gillian, 1967.2). The titles match but the media, companions and settings differ. Disposition: false title match, so the prose row (P31-0046) maps to ANN-68-02 only, and the comic row to COM-2-TVC05 only. Whether they are adaptations needs evidence I don't have.
 - **The Indestructible Man:** pass60 P31-0074 is a Past Doctor Adventure with two beats in the JSON (PDA-69a Moon 2068, PDA-69b London 2096), so one source row maps to two beats. The DEC-5-2ND match is still unexamined; I could not confirm it from `doctor_02.json`, since it is probably a Fifth Doctor ID. Disposition for DEC-5-2ND pending.
+
+## Pass41 revisited (record-ID prefix)
+`record ID` values in pass60 carry a pass prefix (P31, P32, P38, P40, P41, P55, P56). "Pass41" most plausibly means rows with the `P41-` prefix. Pass60 has 23 such rows, of which exactly one is "2nd Doctor": **P41-0013 "Shroud of Sorrow"** (BBC New Series Adventures; appearance type "Direct encounter category; individual type not established"). The prefix is an assumption about Chas's meaning, not confirmed. Second Doctor rows by prefix: P31 117, P40 2, P32 1, P38 1, P41 1, P55 1, plus the P56 variant.
+
+## 27 narrative-role unmatched prose rows
+`prose_narrative_role_unmatched.csv` lists them (including the P56-0021 variant, so 26 plus the variant). Triage only. No dispositions asserted.
