@@ -62,6 +62,11 @@ addu('row454','https://www.bigfinish.com/News/v/doctor-who-the-early-adventures-
 addu('row455','https://www.bigfinish.com/news/v/out-today-doctor-who-the-early-adventures-the-outliers','The Outliers','audio','not shown','','none','not stated','none','not stated','Big Finish news page','page is a template with only the title: nothing established')
 for _t in ('P31-0854','P31-0872','P31-0952','P31-0980','P31-0464','P31-0430','P31-0487'):
     pass
+addu('row1596','https://tardis.wiki/wiki/The_British_Invasion','The British Invasion','audio','present','South Bank beside the River Thames, London (Festival of Britain)','in-story place stated','1951','year as stated in page text (not anthology title)','Jamie, Zoe','tardis.wiki page','plot summary only; scene-level cast not separately checked')
+def nopage(sid, t, m):
+    addu(sid, 'none', t, m, 'not established', '', 'none', 'not stated', 'none', 'not stated', 'no source page located this session', 'no page found or page empty in this pass; nothing established; remains unresolved for location and date')
+for sid,t,m in [('P31-0854','The Age of Ambition','prose'),('P31-0872',"The Farmer's Story",'prose'),('P31-0952','Undercurrents','prose'),('P31-0980','The Feast','prose'),('P31-0464','The Room with All the Doors','prose'),('P31-0430','The Glass Princess','prose'),('P31-0487','A Comedy of Terrors','prose'),('row19','The Final Beginning','audio'),('row21','Jamie','audio'),('row22','The Green Man','audio'),('row23','The Shroud','audio'),('row1627','Deleted Scenes','audio'),('CM01-0080','Card Conundrum','comic')]:
+    nopage(sid,t,m)
 POST = True
 
 if __name__ == '__main__':
@@ -81,7 +86,7 @@ if __name__ == '__main__':
     for r in R:
         r = list(r)
         if r[4] == 'not found': r[4] = ''
-        rows.append(r + [U.get(r[0], 'url_not_recorded'), scope(r), dbasis(r)])
+        rows.append(r + [{'none':''}.get(U.get(r[0]), U.get(r[0], 'url_not_recorded')), scope(r), dbasis(r)])
     with open('location_date_research_v1.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(H2); w.writerows(rows)
     ids = [r[0] for r in R]; assert len(ids) == len(set(ids))
