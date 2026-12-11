@@ -26,6 +26,7 @@ Conversion rules (see docs/build_guide.md section 6.5):
     exchanges/first_doctor/doctor_01_build/dropped_status_fields.csv
   * empty values (null, blank, empty list) are left out of the JSON; a missing field means blank
   * every beat carries "series": "1st Doctor" so the Soul pilot row stays in the First Doctor filter
+  * source links and source labels (`sourceNote`, `verification.sources`) are not carried; they stay in the CSV
   * notes are shortened (slim_text below): research-process labels such as "Pass 19:", "Exchange 11:", "Ex16:" and
     "Chas files" are removed, repeated or boilerplate sentences are dropped, and internal index fields and change
     history are left out of `verification`. The full original text stays in conformed_candidate.csv, and every
@@ -82,47 +83,6 @@ SHORTEN = {
     "Undated alien-world default. Not a canonical date.": "Date inferred",
 }
 SETTING_OLD = "Setting not confirmed from sources; placeholder placement"
-URL = re.compile(r"https?://[^\s;|]+")
-
-
-def compact_sources(beats):
-    """Replace every URL used more than once (in sourceNote or verification.sources) with a {Snnn} key; return the key list."""
-    def texts(b):
-        yield b.get("sourceNote") or ""
-        for u in (b.get("verification") or {}).get("sources") or []:
-            yield u
-    count = {}
-    for b in beats:
-        for t in texts(b):
-            for u in URL.findall(t):
-                count[u] = count.get(u, 0) + 1
-    keys = {}
-    for u, n in sorted(count.items(), key=lambda x: (-x[1], x[0])):
-        if n > 1:
-            keys[u] = "{S%03d}" % (len(keys) + 1)
-    sub = lambda t: URL.sub(lambda m: keys.get(m.group(0), m.group(0)), t)
-    for b in beats:
-        if b.get("sourceNote"):
-            b["sourceNote"] = sub(b["sourceNote"])
-        if (b.get("verification") or {}).get("sources"):
-            b["verification"]["sources"] = [sub(u) for u in b["verification"]["sources"]]
-    return {k[1:-1]: u for u, k in keys.items()}
-
-
-def expand_sources(beats, source_list):
-    """Inverse of compact_sources (used by the build to prove nothing is lost)."""
-    sub = lambda t: re.sub(r"\{(S\d{3})\}", lambda m: source_list[m.group(1)], t)
-    out = []
-    for b in beats:
-        b = json.loads(json.dumps(b))
-        if b.get("sourceNote"):
-            b["sourceNote"] = sub(b["sourceNote"])
-        if (b.get("verification") or {}).get("sources"):
-            b["verification"]["sources"] = [sub(u) for u in b["verification"]["sources"]]
-        out.append(b)
-    return out
-
-
 def dump(d):
     """Indented JSON (readable; The Dude asked for the file not to be minified)."""
     return json.dumps(d, indent=2, ensure_ascii=False) + "\n"
@@ -181,6 +141,9 @@ def slim_text(text):
         seg = re.sub(r"^(?:exchange|ex)\s?\d+\s+(?=[a-z])", "", seg, flags=re.I) if re.match(r"^(?:exchange|ex)\s?\d+\s+(?:annual|owner)", seg, re.I) else seg
         if not seg or DROP.match(seg):
             continue
+        seg = re.sub(r"(?:\b(?:supported by|source:|see)\s*)?https?://[^\s;|]+\s*:?\s*", "", seg, flags=re.I).strip(" ;:")  # links stay in the CSV
+        if not seg:
+            continue
         seg = SHORTEN.get(seg, seg)
         seg = seg.replace(", step capped at 2000 years", "")
         if seg.startswith(SETTING_OLD):
@@ -196,7 +159,7 @@ def slim_text(text):
 
 
 def slim_verification(v):
-    keep = {k: v[k] for k in ("status", "sources") if k in v}
+    keep = {k: v[k] for k in ("status",) if k in v}
     if v.get("notes"):
         notes = []
         for n in v["notes"]:
@@ -259,7 +222,6 @@ def build():
             "mainlineOrder": num(r["mainline_order"]),
             "afterTV": r["afterTV"],
             "confidence": r["confidence"],
-            "sourceNote": r["sourceNote"],
             "storyId": r["storyId"] or None,
             "parentStoryId": r["parentStoryId"] or None,
             "encounterId": r["encounterId"] or None,
@@ -272,7 +234,7 @@ def build():
     apply_overrides(beats)
     audit, legacy, dropped = [], [], []
     for b, r in zip(beats, numbered + rest):
-        for field in ("note", "sourceNote"):
+        for field in ("note",):
             new = slim_text(b.get(field))
             if field == "note":
                 new = drop_redundant(new, b)
@@ -309,10 +271,6 @@ def build():
         # leave out empty values; the app treats a missing field as blank
         for k in [k for k, v in b.items() if v in (None, "", [], {})]:
             del b[k]
-    before_urls = json.loads(json.dumps(beats))
-    source_list = compact_sources(beats)
-    assert expand_sources(beats, source_list) == before_urls, "source list round trip failed"
-    BUILD_EXTRA["source_list"] = source_list
     BUILD_EXTRA["audit"], BUILD_EXTRA["legacy"], BUILD_EXTRA["dropped"] = audit, legacy, dropped
     return {
         "doctorIndex": 1,
@@ -320,7 +278,6 @@ def build():
         "eraRange": "FIRST DOCTOR: all beats from the research candidate (conformed_candidate.csv), "
                     "including variant and non-plot rows.",
         "datasetType": "conformed",
-        "sourceList": source_list,
         "beats": beats,
     }
 
