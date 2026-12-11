@@ -94,14 +94,28 @@ def dump(d):
 #  1. flag rules: a stock phrase is dropped when the matching flag is on the beat (FLAG_RULES)
 #  2. field rule: a piece whose words are all found in the beat's own location, friends or foes (no digits), apart from
 #     filler such as "confirmed by catalogue synopsis", is dropped
+def has(*names):
+    return lambda b, flags: bool(flags & set(names))
+
+
+ALWAYS = lambda b, flags: True
 FLAG_RULES = [
-    (r"setting inferred", {"year-placeholder", "year-interpolated", "year-chained", "location-estimate", "coordinate-estimate"}),
-    (r"year-interpolated from .+ towards .+", {"year-interpolated"}),
-    (r"year-chained", {"year-chained", "year-placeholder"}),
-    (r"date not established by this source\.?", {"year-placeholder", "date-estimate"}),
-    (r"inherited numerical year remains a plotting placeholder\.?", {"year-placeholder"}),
-    (r"date inferred", {"date-estimate", "year-placeholder", "year-interpolated", "year-chained"}),
-    (r"not a canonical date\.?", {"date-estimate", "year-placeholder"}),
+    (r"setting inferred", has("year-placeholder", "year-interpolated", "year-chained", "location-estimate", "coordinate-estimate")),
+    (r"year-interpolated from .+ towards .+", has("year-interpolated")),
+    (r"year-chained", has("year-chained", "year-placeholder")),
+    (r"date not established by this source\.?", has("year-placeholder", "date-estimate")),
+    (r"inherited numerical year remains a plotting placeholder\.?", has("year-placeholder")),
+    (r"date inferred", has("date-estimate", "year-placeholder", "year-interpolated", "year-chained")),
+    (r"not a canonical date\.?", has("date-estimate", "year-placeholder")),
+    (r"year approximate\.?", has("date-estimate", "year-placeholder", "year-interpolated")),
+    (r"existing setting and year retained as unverified plotting values\.?", has("year-placeholder", "coordinate-estimate", "location-estimate")),
+    (r"possible multi-doctor story, lead\? to be checked", has("multi-doctor", "participation-review")),
+    (r"owner-confirmed cast: solo\.?", lambda b, flags: (b.get("friends") or "") == "Solo"),
+    (r"personal placement: the massacre interlude \(preferred_default\)\.?", has("massacre-interlude")),
+    (r"user-defined massacre interlude, after .+", has("massacre-interlude")),
+    (r"proposed john/gillian relative story order \d+/\d+ within user massacre interlude", has("massacre-interlude")),
+    (r"order and exact stop inferred from .+", lambda b, flags: b.get("confidence") == "inferred"),
+    (r"gallifrey time follows the doctor's age\.?", ALWAYS),  # the Gallifrey convention is in the build guide, not a per-beat fact
 ]
 FILLER = {"and", "the", "in", "of", "a", "with", "is", "are", "confirmed", "by", "catalogue", "synopsis"}
 WORD = re.compile(r"[a-z']+")
@@ -113,15 +127,21 @@ def drop_redundant(note, b):
     for f in ("location", "friends", "foes"):
         known |= set(WORD.findall((b.get(f) or "").lower()))
     known -= {"era", "variant", "solo"}  # words that carry meaning of their own, never treated as a repeated field value
-    out_segs = []
+    out_segs, seen_tokens = [], set()
     for seg in note.split(" | "):
         sentences = []
         for sent in re.split(r"(?<=\.)\s+", seg):
             toks = []
             for tok in sent.split("; "):
                 t = tok.strip()
-                if any(re.fullmatch(pat, t, re.I) and flags & need for pat, need in FLAG_RULES):
+                if b.get("yearLabel"):  # "Dated January 1963" repeats yearLabel
+                    t = re.sub(r"\s*\bDated\s+" + re.escape(b["yearLabel"]) + r"\b\.?", "", t).strip()
+                    tok = t if t != tok.strip() else tok
+                if any(re.fullmatch(pat, t, re.I) and ok(b, flags) for pat, ok in FLAG_RULES):
                     continue
+                if t.lower() in seen_tokens:
+                    continue
+                seen_tokens.add(t.lower())
                 words = [w for w in WORD.findall(t.lower()) if w not in FILLER]
                 if words and all(w in known for w in words) and not re.search(r"\d", t) and len(t) < 90:
                     continue
@@ -160,14 +180,7 @@ def slim_text(text):
 
 def slim_verification(v):
     keep = {k: v[k] for k in ("status",) if k in v}
-    if v.get("notes"):
-        notes = []
-        for n in v["notes"]:
-            n = slim_text(n)
-            if n and n not in notes:
-                notes.append(n)
-        keep["notes"] = notes
-    return keep
+    return keep  # verification.notes is not carried (The Dude, 11 Dec 2026): it repeated flags and fields
 
 
 def apply_overrides(beats):
