@@ -11,9 +11,11 @@ they are; no date, location, cast or transit value is changed. Run from anywhere
 Conversion rules (see docs/build_guide.md section 6.5):
   * beats are ordered by personal_order (rows without one keep their CSV order, after the numbered rows)
   * flags: a JSON list string ('["novel"]', '[]') or a comma string becomes a list, nothing added or removed
-  * transit: copied as stored, blank stays blank (the app draws a blank transit as vortex)
+  * transit: legacy ship becomes space and summons becomes scoop (none occur in this dataset); every other value, including blank, is copied as stored
   * plot_scope is kept as `plotScope`; the app uses it to tell variants and non-plot rows apart
-  * `companions` stays the legacy column; the proposed friends/foes split is not applied
+  * `friends` and `foes` come from the candidate's friends_proposed / foes_proposed columns (the split the
+    research freeze carried from the legacy column); `Solo` is not asserted anywhere, so a withheld Solo is blank
+    here and `castStatus` says why. `companions` stays as the legacy column and is not edited
   * every beat carries "series": "1st Doctor" (the dataset it belongs to), because the Soul pilot row
     has doctor "Soul" and would otherwise fall out of the First Doctor filter
 """
@@ -22,6 +24,11 @@ import csv, json, sys, os, argparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "exchanges", "first_doctor", "guide_conformance", "conformed_candidate.csv")
 OUT = os.path.join(ROOT, "data", "test.json")
+
+
+# Transit vocabulary decided in build guide 5.2: "summons" is merged into "scoop" and "ship" is replaced by "space".
+# Other values, including blank, are copied unchanged (the blank-transit policy is still open).
+TRANSIT_MAP = {"summons": "scoop", "ship": "space"}
 
 
 def parse_flags(s):
@@ -58,8 +65,11 @@ def build():
             "year": num(r["year"]),
             "yearLabel": r["yearLabel"],
             "y": num(r["y"]),
-            "transit": r["transit"],
+            "transit": TRANSIT_MAP.get(r["transit"], r["transit"]),
             "companions": r["companions"],
+            "friends": r["friends_proposed"],
+            "foes": r["foes_proposed"],
+            "castStatus": r["cast_side_status"],
             "event": r["event"],
             "note": r["note"],
             "category": r["category"],

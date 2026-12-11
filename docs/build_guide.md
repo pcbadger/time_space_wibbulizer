@@ -516,7 +516,7 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
 
 ### 5.1 JSON File Structure (`data/doctor_XX.json` & `data/spinoffs.json`)
 
-The example below shows the current stored schema, which still uses the legacy `companions` column. The target vocabulary (`friends`, `foes`, `short`, `mini`) is described in 5.2 and 5.2.1 and is not yet in the stored data or the app's nine category buttons.
+The example below shows the current stored schema, which still uses the legacy `companions` column. The target vocabulary (`friends`, `foes`, `short`, `mini`) is described in 5.2 and 5.2.1. It is not yet in the production data files; `data/test.json` (6.5) and the app's ten category buttons already use it.
 
 ```json
 {
@@ -567,7 +567,7 @@ The example below shows the current stored schema, which still uses the legacy `
   * Existing stored values (for example `"summons"` or `"ship"`) are not migrated by this guide, and the wider transit review (eddy, blank values) is deferred.
 * **`category`** *(string, required)*: One of `"tv"`, `"spinoff"`, `"novel"`, `"audio"`, `"comic"`, `"stage"`, `"game"`, `"short"`, `"mini"`, `"untelevised"`. See 5.2.1 for what belongs in each.
   * Novels and novellas are `"novel"`. `"short"` is a short text story (anything shorter than a novella, including annual and anthology stories). `"mini"` is a short screen episode (5.2.1).
-  * `"mini"` is a new category. The old `"mini"` flag and the stored category values are not migrated by this guide, and the app's category buttons need updating (8.6).
+  * `"mini"` is a new category. The old `"mini"` flag and the stored category values in the production files are not migrated: the app now has a Short Stories and a Mini Episodes button and shows a stored `short` from those files as `mini` (6.5).
 * **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"` (legacy, see `category`), and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
 * **`friends`** *(string)*: Every character from `cast_list.csv` whose fixed side is friend (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
@@ -575,7 +575,7 @@ The example below shows the current stored schema, which still uses the legacy `
   * `Solo` is used in `friends` only with positive evidence that the Doctor is alone, and never when a foe is physically present. Blank means unknown, not confirmed absence.
   * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
   * Individual characters are tracked individually, not as pair or group labels: Ian Chesterton and Barbara Wright, Ben Jackson and Polly Wright, K9 Marks I to IV, and Madame Vastra, Jenny Flint and Strax each have their own entry, so solo or partial appearances can be recorded.
-  * `companions` is the legacy single column. It stays in the stored data and the app until the migration is approved. No data has been migrated.
+  * `companions` is the legacy single column. It stays in the stored data and the app. The production files have not been migrated; `data/test.json` carries `friends` and `foes` (6.5).
 See cast_list.csv for a complete list of doctors, variants, companions and recurring characters. It needs a friend or foe side for each character before the split can be applied.
 
 ### 5.2.1 Category Definitions
@@ -657,10 +657,15 @@ The script automatically:
 
 * **Source:** `exchanges/first_doctor/guide_conformance/conformed_candidate.csv`, the accepted candidate pinned by the First Doctor research freeze (status 90%, frozen for now, not 100% verified or production ready). It holds 383 beats and all 383 are in the file.
 * **Rebuild:** `python3 tools/build_test_json.py` writes the file; `python3 tools/build_test_json.py --check` fails if `test.json` no longer matches the CSV. Edit the CSV or the script, never `test.json` by hand.
-* **Rules applied:** beats are in `personal_order`; values are copied as stored (no date, location, cast, transit or flag value is changed; a blank transit stays blank and the app draws it as `vortex`); `flags` becomes a list; `companions` stays the legacy column (the proposed friends/foes split is not applied); every beat has `"series": "1st Doctor"`, so the Soul pilot row (`doctor` is `"Soul"`) stays in the First Doctor filter.
-* **Extra fields** (not in 5.1, ignored by older code): `plotScope`, `personalOrder`, `mainlineOrder`, `afterTV`, `confidence`, `sourceNote`, `storyId`, `parentStoryId`, `encounterId`, `encounterType`, `temporalTransition`, and `verification` where the candidate has one.
+* **Rules applied:** beats are in `personal_order`; values are copied as stored (no date, location or flag value is changed); `flags` becomes a list; `friends` and `foes` are filled from the candidate's proposed split (337 beats have friends, 3 have foes; `Solo` is never asserted, so a withheld Solo is blank and `castStatus` says why); `companions` stays as the legacy column, unedited; transit follows 5.2 (`ship` becomes `space`, `summons` becomes `scoop`; neither occurs here), and a blank transit stays blank and shows as UNKNOWN; every beat has `"series": "1st Doctor"`, so the Soul pilot row (`doctor` is `"Soul"`) stays in the First Doctor filter.
+* **Extra fields** (not in 5.1, ignored by older code): `friends`, `foes`, `castStatus`, `plotScope`, `personalOrder`, `mainlineOrder`, `afterTV`, `confidence`, `sourceNote`, `storyId`, `parentStoryId`, `encounterId`, `encounterType`, `temporalTransition`, and `verification` where the candidate has one.
 * **`plotScope`:** `main` (371), `variant` (8), `main: visited divergent world` (1), `nonphysical review` (1), `non-plot (source retained)` (1), `non-plot (story parent)` (1). The app draws `main` rows on the mainline and treats `variant` rows as variants (the same as the `variant` flag). Rows whose scope starts with `non-plot` or `nonphysical` stay in the file but are not drawn (8.1, 8.5): the header counts them, for example "380 PLOTTED WAYPOINTS (+3 NON-PLOT)". With this file the graph shows 380 beats.
-* **App changes that support this** (function only): `?data=NAME` loads one file from `data/`; `plotScope` is read when a file is loaded; the doctor filter also matches `series`; the header text names the loaded series. The category buttons, the friends/foes columns and the transit values are unchanged (8.6).
+* **App changes that support this:**
+  * `?data=NAME` loads one file from `data/` (a missing or invalid name shows a red DATA ERROR in the header); `plotScope` is read when a file is loaded; the doctor filter also matches `series`; the header text names the loaded series.
+  * A file with `"datasetType": "test"` is conformed data: its `y` is used as stored (no legacy remap) and a blank cast stays unknown (shown as "Unknown (not recorded)", never turned into Solo).
+  * Friends and foes: for conformed data the inspector shows Friends (the crew buttons) and a Foes row; if the split is withheld it shows the legacy `companions` text marked "(legacy, unverified)". The crew filter matches friends and foes as well. Production files without the split behave as before.
+  * Category buttons: 📖 is now Novels & Novellas, 📝 is Short Stories (text) and a new 🎬 is Mini Episodes (screen, under 15 minutes). A stored `short` in the production files still means a screen episode, so the app shows it as `mini` until those files are migrated; conformed data keeps `short` for text stories.
+  * Transit: legacy `ship` shows as `space` and `summons` as `scoop`. Production files are not edited.
 
 ### 6.6 Graph test (`tools/test_graph.py`)
 
@@ -671,7 +676,7 @@ python3 tools/test_graph.py                        # test data/test.json
 python3 tools/test_graph.py --screenshot out.png   # also save a page screenshot
 ```
 
-It checks: no JavaScript errors; 380 of the 383 beats plotted and 3 non-plot rows held back; line segments and strokes are drawn (at least one per beat pair); the canvas is not blank; the 1st Doctor filter keeps all plotted beats; and switching the Audio category off removes exactly the audio beats. It does not check dates, positions, line shapes or the look of the page. The app loads Tailwind and fonts from CDNs, so run it where those are reachable for a screenshot that looks right; the checks themselves pass without them.
+It checks: no JavaScript errors; 380 of the 383 beats plotted and 3 non-plot rows held back; blank casts stay blank and every `y` is used as stored; friends and foes reach the app unchanged and show in the inspector; the Short Story and Mini Episode buttons work, legacy `short`, `ship` and `summons` map as 5.2 says and a blank transit shows as UNKNOWN; the trajectory segments the app builds match an independent routing of the JSON (and none touches a non-plot row, a variant when variants are off, or joins two different branches); no trajectory is built with every category off; and a missing or invalid `?data=` shows a visible error. It does not check dates, positions, line shapes or the look of the page. The app loads Tailwind and fonts from CDNs, so run it where those are reachable for a screenshot that looks right; the checks themselves pass without them.
 
 # 7. Story placement
 Some notes on placing of stories and series

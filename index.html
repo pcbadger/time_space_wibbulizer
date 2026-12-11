@@ -366,12 +366,13 @@
                 <div id="mediaControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
                     <button id="btnCatTv" class="phys-btn state-on" title="TV Stories — Click: Highlight / Off / On">📺</button>
                     <button id="btnCatSpinoff" class="phys-btn state-on" title="Spin-Offs — Click: Highlight / Off / On">🛸</button>
-                    <button id="btnCatNovel" class="phys-btn state-on" title="Novels & Short Stories — Click: Highlight / Off / On">📖</button>
+                    <button id="btnCatNovel" class="phys-btn state-on" title="Novels & Novellas — Click: Highlight / Off / On">📖</button>
                     <button id="btnCatAudio" class="phys-btn state-on" title="Audios — Click: Highlight / Off / On">🎧</button>
                     <button id="btnCatComic" class="phys-btn state-on" title="Comics — Click: Highlight / Off / On">💬</button>
                     <button id="btnCatStage" class="phys-btn state-on" title="Stage Plays — Click: Highlight / Off / On">🎭</button>
                     <button id="btnCatGame" class="phys-btn state-on" title="Games — Click: Highlight / Off / On">🎮</button>
-                    <button id="btnCatShort" class="phys-btn state-on" title="Shorts & Animations — Click: Highlight / Off / On">🎬</button>
+                    <button id="btnCatShort" class="phys-btn state-on" title="Short Stories (text) — Click: Highlight / Off / On">📝</button>
+                    <button id="btnCatMini" class="phys-btn state-on" title="Mini Episodes (screen, under 15 minutes) — Click: Highlight / Off / On">🎬</button>
                     <button id="btnCatUntelevised" class="phys-btn state-on" title="Untelevised Adventures — Click: Highlight / Off / On">📜</button>
                     <button id="btnVariants" class="phys-btn state-on" title="Noted Variants & Divergent Timelines — Click: Highlight / Off / On">⑂</button>
                 </div>
@@ -1009,8 +1010,12 @@
                                 <span id="insTransit" class="font-mono-tech text-slate-200 text-right">📺 TV STORY • ORIGIN</span>
                             </div>
                             <div class="flex justify-between gap-2 items-start">
-                                <span class="text-slate-400 shrink-0">Active Crew:</span>
+                                <span id="insCrewLabel" class="text-slate-400 shrink-0">Active Crew:</span>
                                 <div id="insCompanions" class="font-mono-tech text-emerald-300 text-right leading-snug flex flex-wrap justify-end gap-1">Susan, Ian, Barbara</div>
+                            </div>
+                            <div id="insFoesRow" class="hidden flex justify-between gap-2 items-start">
+                                <span class="text-slate-400 shrink-0">Foes:</span>
+                                <div id="insFoes" class="font-mono-tech text-rose-300 text-right leading-snug"></div>
                             </div>
                             <div id="insEventRow" class="pt-1 border-t border-slate-800 text-amber-300 font-mono-tech text-[9.5px]">
                                 [+] Susan, Ian &amp; Barbara
@@ -1081,7 +1086,8 @@
             comic: "💬 COMIC",
             stage: "🎭 STAGE PLAY",
             game: "🎮 GAME",
-            short: "🎬 SHORT / ANIMATION",
+            short: "📝 SHORT STORY",
+            mini: "🎬 MINI EPISODE",
             untelevised: "📜 UNTELEVISED ADVENTURE"
         };
 
@@ -1095,7 +1101,7 @@
             if (flags.includes("spinoff") || era.includes("spin-off")) return "spinoff";
             if (b.isNovel || flags.includes("novel") || era.includes("vna") || era.includes("eda") || era.includes("novel")) return "novel";
             if (b.isAudio || flags.includes("audio") || era.includes("big finish") || era.includes("audio")) return "audio";
-            if (b.isMini || flags.includes("mini") || flags.includes("short") || era.includes("mini") || era.includes("short") || era.includes("webcast") || era.includes("blue peter")) return "short";
+            if (b.isMini || flags.includes("mini") || flags.includes("short") || era.includes("mini") || era.includes("short") || era.includes("webcast") || era.includes("blue peter")) return "mini";
             return "tv";
         }
 
@@ -1186,7 +1192,7 @@
             tenthCycle: "canon",
             thirteenthCycle: "canon",
             fourteenthCycle: "canon",
-            catModes: { tv: "on", spinoff: "on", novel: "on", audio: "on", comic: "on", stage: "on", game: "on", short: "on", untelevised: "on" },
+            catModes: { tv: "on", spinoff: "on", novel: "on", audio: "on", comic: "on", stage: "on", game: "on", short: "on", mini: "on", untelevised: "on" },
             variantMode: "on",
             companionFilter: "none",
             fadeEnabled: false,
@@ -1470,7 +1476,7 @@
 
         function beatMatchesCompanion(beat, compFilter) {
             if (!compFilter || compFilter === "none" || compFilter === "all") return true;
-            const crewText = String(beat.companions || "").toLowerCase();
+            const crewText = `${beat.companions || ""} ${beat.friends || ""} ${beat.foes || ""}`.toLowerCase();
             const eventText = String(beat.event || "").toLowerCase();
             const noteText = String(beat.note || "").toLowerCase();
             const combined = `${crewText} ${eventText} ${noteText}`;
@@ -2037,6 +2043,26 @@
             updateInspector(beat);
         }
 
+        // Beats from conformed data carry friends and foes. Friends are shown with the crew buttons; foes as plain text.
+        // The legacy companions text is only shown when the split is withheld, and is labelled as unverified.
+        function renderBeatCast(beat) {
+            const label = document.getElementById("insCrewLabel"), foesRow = document.getElementById("insFoesRow"), foesEl = document.getElementById("insFoes");
+            const hasSplit = Boolean(beat.plotScope);
+            if (!hasSplit) {
+                if (label) label.textContent = "Active Crew:";
+                if (foesRow) foesRow.classList.add("hidden");
+                renderClickableCrewList(beat.companions || "Solo", beat.castUnknown);
+                return;
+            }
+            if (label) label.textContent = "Friends:";
+            if (beat.friends) renderClickableCrewList(beat.friends);
+            else {
+                const container = document.getElementById("insCompanions");
+                if (container) container.textContent = beat.companions ? `${beat.companions} (legacy, unverified)` : "Unknown (not recorded)";
+            }
+            if (foesRow && foesEl) { foesRow.classList.toggle("hidden", !beat.foes); foesEl.textContent = beat.foes || ""; }
+        }
+
         function renderClickableCrewList(companionsStr, castUnknown = false) {
             const container = document.getElementById("insCompanions");
             if (!container) return;
@@ -2098,8 +2124,8 @@
             document.getElementById("insTime").textContent = beat.yearLabel;
             document.getElementById("insSpace").textContent = `${Number(beat.y ?? 0).toFixed(3)} (Band ${Math.floor(Number(beat.y ?? 0))})`;
             const catTag = CATEGORY_LABELS[beat.category || "tv"] || "📺 TV STORY";
-            document.getElementById("insTransit").textContent = `${catTag} • ${(beat.transit || "vortex").toUpperCase()}`;
-            renderClickableCrewList(beat.companions || "Solo", beat.castUnknown);
+            document.getElementById("insTransit").textContent = `${catTag} • ${(beat.transit || "unknown").toUpperCase()}`;
+            renderBeatCast(beat);
             document.getElementById("insEventRow").textContent = beat.event || "Standard Waypoint";
             document.getElementById("insNote").textContent = beat.note || "";
 
@@ -2181,7 +2207,7 @@
                 document.getElementById("ttCoords").textContent = `Y: ${Number(hit.y ?? 0).toFixed(3)}`;
                 document.getElementById("ttTitle").textContent = `${hit.beatId}. ${hit.title}`;
                 document.getElementById("ttSub").textContent = `${hit.location} • ${hit.yearLabel}`;
-                document.getElementById("ttComp").textContent = `Crew: ${hit.castUnknown ? "unknown" : hit.companions}`;
+                document.getElementById("ttComp").textContent = `Crew: ${hit.castUnknown ? "unknown" : (hit.friends || hit.companions)}`;
             } else {
                 canvas.style.cursor = "crosshair";
                 tooltip.classList.add("hidden");
@@ -2425,7 +2451,7 @@
             resizeAndRender();
         }
 
-        [["tv", "btnCatTv"], ["spinoff", "btnCatSpinoff"], ["novel", "btnCatNovel"], ["audio", "btnCatAudio"], ["comic", "btnCatComic"], ["stage", "btnCatStage"], ["game", "btnCatGame"], ["short", "btnCatShort"], ["untelevised", "btnCatUntelevised"]].forEach(([catKey, btnId]) => {
+        [["tv", "btnCatTv"], ["spinoff", "btnCatSpinoff"], ["novel", "btnCatNovel"], ["audio", "btnCatAudio"], ["comic", "btnCatComic"], ["stage", "btnCatStage"], ["game", "btnCatGame"], ["short", "btnCatShort"], ["mini", "btnCatMini"], ["untelevised", "btnCatUntelevised"]].forEach(([catKey, btnId]) => {
             document.getElementById(btnId).addEventListener("click", () => cycleCategoryButton(catKey, btnId));
         });
 
@@ -2440,9 +2466,21 @@
             resizeAndRender();
         });
 
+        // Transit vocabulary (guide 5.2): "ship" is now "space", "summons" is now "scoop". A blank transit is unknown;
+        // conformed data keeps it blank (shown as UNKNOWN) and older data keeps its old "vortex" default.
+        function normalizeTransit(t, conformed) {
+            const v = String(t || "").trim().toLowerCase();
+            if (v === "ship") return "space";
+            if (v === "summons") return "scoop";
+            return v || (conformed ? "" : "vortex");
+        }
+
         function normalizeImportedBeat(b, idx) {
             const flags = Array.isArray(b.flags) ? b.flags : [];
-            const cat = inferCategoryFromLegacy(b, flags);
+            let cat = inferCategoryFromLegacy(b, flags);
+            // Stored "short" in the production files means a short screen episode, which the guide now calls "mini" (5.2.1).
+            // Conformed data uses "short" for text stories and "mini" for screen episodes, so it is left as stored.
+            if (cat === "short" && !b.conformedDataset) cat = "mini";
             const resolvedSeries = b.series || b.doctor || "Spin-Offs";
             return {
                 beatId: b.beatId || b.id || `B-${idx + 1}`,
@@ -2454,9 +2492,11 @@
                 year: Number(b.year ?? 1963.896),
                 yearLabel: b.yearLabel || String(b.year ?? ""),
                 y: b.conformedDataset ? Number(b.y ?? 0) : remapLegacySpaceY(b.y ?? b.yVal ?? 0),
-                transit: b.transit || "vortex",
+                transit: normalizeTransit(b.transit, b.conformedDataset),
                 companions: (b.conformedDataset && !b.companions) ? "" : (b.companions || "Solo"),
-                castUnknown: Boolean(b.conformedDataset && !b.companions),
+                friends: b.friends || "",
+                foes: b.foes || "",
+                castUnknown: Boolean(b.conformedDataset && !b.companions && !b.friends && !b.foes),
                 event: b.event || "",
                 note: b.note || "",
                 category: cat,
@@ -2802,7 +2842,7 @@
                 else if (cat === "untelevised") { wave = "sine"; filterFreq = 850; attack = 0.04; decay = 0.34; }
                 else if (cat === "game") { wave = "square"; filterFreq = 1500; attack = 0.005; decay = 0.18; }
                 else if (cat === "stage") { wave = "sawtooth"; filterFreq = 1750; attack = 0.02; decay = 0.30; }
-                else if (cat === "short" || cat === "spinoff") { wave = "triangle"; filterFreq = 1900; decay = 0.22; }
+                else if (cat === "short" || cat === "mini" || cat === "spinoff") { wave = "triangle"; filterFreq = 1900; decay = 0.22; }
 
                 if (beat.isVariant) { wave = "sawtooth"; filterFreq *= 1.25; }
 

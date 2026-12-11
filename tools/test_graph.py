@@ -19,7 +19,10 @@ Checks:
   7. a blank cast stays blank (shown as unknown, never turned into Solo) and every y is used as stored
   8. the trajectory segments the app builds match an independent routing of the JSON, never touch non-plot rows,
      and never join one branch to another (checked with all beats, then with variants switched off)
-  9. with every category off no trajectory is built; a missing or invalid ?data= shows a visible DATA ERROR
+  9. friends and foes reach the app unchanged and show in the inspector; the Short Story and Mini Episode buttons filter
+     their own categories; legacy "short" stays a screen mini episode, ship/summons become space/scoop, and a blank
+     transit shows as UNKNOWN
+ 10. with every category off no trajectory is built; a missing or invalid ?data= shows a visible DATA ERROR
 """
 import argparse, functools, http.server, json, os, re, socketserver, sys, threading
 
@@ -162,14 +165,47 @@ def main():
         norm = page.evaluate("[...TIMELINE_BEATS, ...NON_PLOT_BEATS].map(b => ({ id: b.beatId, companions: b.companions, castUnknown: b.castUnknown, y: b.y }))")
         by_id = {n["id"]: n for n in norm}
         blank_ok = all(
-            (by_id[b["id"]]["companions"] == b["companions"]) and (bool(by_id[b["id"]]["castUnknown"]) == (not b["companions"]))
+            (by_id[b["id"]]["companions"] == b["companions"]) and (bool(by_id[b["id"]]["castUnknown"]) == (not b["companions"] and not b.get("friends") and not b.get("foes")))
             for b in beats
         )
         n_blank = sum(1 for b in beats if not b["companions"])
         solo_new = [b["id"] for b in beats if by_id[b["id"]]["companions"].lower() == "solo" and (b["companions"] or "").lower() != "solo"]
-        check("blank cast stays blank, no accidental Solo", len(by_id) == len(beats) and blank_ok and not solo_new, f"{n_blank} blank casts of {len(beats)}; accidental Solo: {solo_new[:3]}")
+        check("blank cast stays blank, no accidental Solo", len(by_id) == len(beats) and blank_ok and not solo_new, f"{n_blank} blank legacy casts of {len(beats)} ({sum(1 for b in beats if not b['companions'] and not b.get('friends') and not b.get('foes'))} fully unknown); accidental Solo: {solo_new[:3]}")
         bad_y = [b["id"] for b in beats if abs(by_id[b["id"]]["y"] - b["y"]) > 1e-9]
         check("y used as stored for every beat", len(bad_y) == 0, f"{len(beats) - len(bad_y)} of {len(beats)} match; first mismatches {bad_y[:3]}")
+
+        # friends / foes
+        ff = page.evaluate("[...TIMELINE_BEATS, ...NON_PLOT_BEATS].map(b => ({ id: b.beatId, friends: b.friends, foes: b.foes, transit: b.transit, cat: b.category }))")
+        ffm = {x["id"]: x for x in ff}
+        ff_bad = [b["id"] for b in beats if ffm[b["id"]]["friends"] != (b.get("friends") or "") or ffm[b["id"]]["foes"] != (b.get("foes") or "")]
+        check("friends and foes carried unchanged for every beat", not ff_bad, f"{sum(1 for b in beats if b.get('friends'))} with friends, {sum(1 for b in beats if b.get('foes'))} with foes; mismatches {ff_bad[:3]}")
+        foe_beat = next(b for b in beats if b.get("foes") and not NONPLOT.match(b.get("plotScope") or ""))
+        page.evaluate(f"updateInspector(TIMELINE_BEATS.find(b => b.beatId === {json.dumps(foe_beat['id'])}))")
+        foes_txt = page.evaluate("document.getElementById('insFoes').textContent")
+        foes_vis = page.evaluate("!document.getElementById('insFoesRow').classList.contains('hidden')")
+        check("inspector shows friends and foes", foes_vis and foe_beat["foes"] in foes_txt and page.evaluate("document.getElementById('insCrewLabel').textContent") == "Friends:", f"{foe_beat['id']}: foes '{foes_txt}'")
+
+        # categories
+        n_short = sum(1 for b in beats if b["category"] == "short" and not NONPLOT.match(b.get("plotScope") or ""))
+        check("Mini Episode button exists", page.evaluate("!!document.getElementById('btnCatMini') && state.catModes.mini === 'on'"))
+        set_cat("short", "#btnCatShort", "off")
+        n_noshort = page.evaluate("getFilteredBeats().length")
+        check("Short Story switch removes exactly the short stories", n_noshort == expected_plotted - n_short and n_short > 0, f"{n_short} short stories")
+        set_cat("short", "#btnCatShort", "on")
+        legacy = page.evaluate("""() => ({
+            shortLegacy: normalizeImportedBeat({ id: 'x', category: 'short', doctor: '4th Doctor' }, 0).category,
+            shortConformed: normalizeImportedBeat({ id: 'x', category: 'short', doctor: '1st Doctor', conformedDataset: true, plotScope: 'main' }, 0).category,
+            miniStays: normalizeImportedBeat({ id: 'x', category: 'mini', doctor: '1st Doctor' }, 0).category,
+            ship: normalizeImportedBeat({ id: 'x', transit: 'ship' }, 0).transit,
+            summons: normalizeImportedBeat({ id: 'x', transit: 'summons' }, 0).transit,
+            blankLegacy: normalizeImportedBeat({ id: 'x', transit: '' }, 0).transit,
+            blankConformed: normalizeImportedBeat({ id: 'x', transit: '', conformedDataset: true, plotScope: 'main' }, 0).transit })""")
+        check("legacy category and transit values map as the guide says", legacy == {"shortLegacy": "mini", "shortConformed": "short", "miniStays": "mini", "ship": "space", "summons": "scoop", "blankLegacy": "vortex", "blankConformed": ""}, str(legacy))
+        blank_t = next((b for b in beats if not b["transit"] and not NONPLOT.match(b.get("plotScope") or "")), None)
+        if blank_t:
+            page.evaluate(f"updateInspector(TIMELINE_BEATS.find(b => b.beatId === {json.dumps(blank_t['id'])}))")
+            check("blank transit shows as UNKNOWN", "UNKNOWN" in page.evaluate("document.getElementById('insTransit').textContent"), blank_t["id"])
+        check("transit values in the app match the JSON (after ship/summons mapping)", all(ffm[b["id"]]["transit"] == ({"ship": "space", "summons": "scoop"}.get(b["transit"], b["transit"])) for b in beats))
 
         # 8. trajectories
         ids_nonplot = {b["id"] for b in beats if NONPLOT.match(b.get("plotScope") or "")}
