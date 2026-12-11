@@ -44,3 +44,6 @@ Work continues on PR #2.
 
 ## Audio presence evidence (24 higher-likelihood rows)
 `audio_presence_evidence_24.csv`: Doctor-presence evidence, visited location, anchor suggestion, confidence and source URL for audio rows 1-14 (Second Doctor Adventures) and 17-26 (Early Adventures). Date, location and cast fields are given only where a retrieved page states them. Confidence is mostly low because the pages are listings, not full-story checks. The Hungry Glass (row 14) is unverified (page fetch refused). No beats or child IDs proposed.
+
+## Label correction (Chas round 5)
+`beat_flags_v3.csv` used labels "WOF-id40" and "INV-id45" for the stable IDs 40 and 45. Corrected to the exact IDs, with a separate `title` column. No baseline modification. From the next revision, `confidence` will distinguish confirmed direct participation from title-match only, rather than exact vs fuzzy.
