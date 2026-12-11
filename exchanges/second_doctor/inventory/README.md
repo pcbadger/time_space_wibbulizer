@@ -228,3 +228,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 47: Chas's bounded external readback deltas (comment 7628955481)
 
 `readback_deltas_7628955481_v1.csv` logs the deltas without overwriting raw data (v3 and v4 unchanged): aliases for CM03-0028 (Coming of the Cybermen) and CM03-0032 (Cyber-Mole, which collides with existing beat COM-2-TVC10 by title; not verified as identity); Operation Wurlitzer proposed unresolved to physical_provisional medium-low on Chas's page read; publication metadata (issues, Holiday Specials, Annuals) recorded as metadata only, not narrative dates; Big Dig issue conflict (842 versus 842 to 845) preserved; Reunion and Favourite Star corroborated at title level only; Time of the Daleks edition facts recorded, no beat; Five Card Draw confirmed as provisional shared encounter. No beats, no cast expansion, no invented dates.
+
+## Round 48: Chas's 20-ID bibliographic and crew readback (comment 7629051612)
+
+`readback_deltas_7629051612_v1.csv` logs 20 comics rows with my prior setting and date text, Chas's checklist issue range, and the series-index cast cohort (John and Gillian through The Jokers; Jamie cohort CM03-0040 to 0043; solo cohort CM03-0044 to 0046 and 0052). Scope is bibliographic and cohort only: publication metadata, not narrative dates, not scene-level proof, not physical-participation adjudications. CM03-0040 keeps separate scene casts (no blanket three-companion cast); CM03-0044 keeps the July versus March publication-date conflict. v3 and v4 unchanged; no gate promotion.
