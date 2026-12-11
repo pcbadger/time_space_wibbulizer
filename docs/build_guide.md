@@ -187,6 +187,11 @@ Four Doctor buttons in Row 1 cycle through sub-filters on repeated clicks while 
 * **`13` (13th Doctor):** `canon` (Whittaker) $\rightarrow$ `all` (Whittaker + Fugitive) $\rightarrow$ `fugitive` (Jo Martin).
 * **`14` (14th Doctor):** `canon` (Pre-Bi-Gen) $\rightarrow$ `all` (Pre + Post-Bi-Gen) $\rightarrow$ `postbigen` (Retired Noble household variant).
 
+### 2.6 Crew Filtering & Navigation
+* **Crew filter:** selecting a companion in the `CREW:` dropdown, or clicking their name in Active Crew, filters the plotted beats to that companion's timeline. Clicking again clears the filter. Clicking the story title highlights every beat from that story.
+* **Branch nodes:** active companion worldline branches draw clickable nodes along their path, including branch endpoints such as Jamie's return to 18th-century Scotland after *The War Games*. Clicking a node loads its telemetry.
+* **Beat navigation:** stepping between beats updates the Spatial Anchor and Temporal Orbit, and selecting a beat draws its incoming and outgoing travel arrows.
+
 ---
 
 ## 3. Space-Time Coordinate Mathematics & Rendering Engine
@@ -544,16 +549,37 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
   * `"stationary"`: the Doctor stays put.
   * `"scoop"`: any time the Doctor is transported against his will. The former `"summons"` is merged into it and retired.
   * Existing stored values (for example `"summons"` or `"ship"`) are not migrated by this guide, and the wider transit review (eddy, blank values) is deferred.
-* **`category`** *(string, required)*: One of `"tv"`, `"spinoff"`, `"novel"`, `"audio"`, `"comic"`, `"stage"`, `"game"`, `"short"`, `"untelevised"`.
-  * Novels and novellas are `"novel"`. Short stories, annual text stories and anthology stories are `"short"`.
-* **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"`, and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
+* **`category`** *(string, required)*: One of `"tv"`, `"spinoff"`, `"novel"`, `"audio"`, `"comic"`, `"stage"`, `"game"`, `"short"`, `"mini"`, `"untelevised"`. See 5.2.1 for what belongs in each.
+  * Novels and novellas are `"novel"`. `"short"` is a short text story (anything shorter than a novella, including annual and anthology stories). `"mini"` is a short screen episode (5.2.1).
+  * `"mini"` is a new category. The old `"mini"` flag and the stored category values are not migrated by this guide, and the app's category buttons need updating (8.6).
+* **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"` (legacy, see `category`), and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
 * **`friends`** *(string)*: Every friendly character from `cast_list.csv` (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
 * **`foes`** *(string)*: Every hostile character from `cast_list.csv` (villains, adversaries) who is physically with that Doctor in that beat. The Master is always a foe.
   * `Solo` is used in `friends` only with positive evidence that the Doctor is alone. Blank means unknown.
   * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
+  * Individual characters are tracked individually, not as pair or group labels: Ian Chesterton and Barbara Wright, Ben Jackson and Polly Wright, K9 Marks I to IV, and Madame Vastra, Jenny Flint and Strax each have their own entry, so solo or partial appearances can be recorded.
   * `companions` is the legacy single column. It stays in the stored data and the app until the migration is approved. No data has been migrated.
 See cast_list.csv for a complete list of doctors, variants, companions and recurring characters. It needs a friend or foe side for each character before the split can be applied.
+
+### 5.2.1 Category Definitions
+
+The lists below are examples, not exhaustive. When a story fits none of them, choose by format and ask the owner if it is unclear.
+
+* **`tv`**: Classic series (1963-1989, plus *Dimensions in Time*), the 1996 TV Movie, and the 2005 and later series.
+* **`spinoff`**: *Torchwood*, *The Sarah Jane Adventures*, *K9 and Company*, *Class*, the Australian *K9* series, and BBC-approved companion or UNIT videos such as *Downtime*, *Dæmos Rising*, *P.R.O.B.E.* and *Wartime*.
+* **`novel`**: Novels and novellas, including Virgin New Adventures, BBC Eighth Doctor Adventures and gamebooks (*Decide Your Destiny*, *Crisis in Time*). It excludes adaptations of stories from other media.
+* **`short`**: Short text stories shorter than a novella, including *Short Trips*, and text stories in annuals and magazines.
+* **`audio`**: Big Finish Productions, AudioGO, *The Ghosts of N-Space* and *The Pescatons*.
+* **`comic`**: TV Comic, comic stories in annuals, IDW, Titan Comics and *Doctor Who Magazine*.
+* **`stage`**: *Seven Keys to Doomsday*, *The Ultimate Adventure* and *Time Fracture*.
+* **`game`**: BBC-approved computer and board games, including the FASA RPG, *Doctor Who Electronic Board Game*, *Battles in Time*, *Mines of Terror*, *Destiny of the Doctors* and *Edge of Time*.
+* **`mini`**: Short screen episodes: any story that is complete in under 15 minutes. *Dimensions in Time* is the exception and stays `tv`. Examples: *Rain Gods*, *Dermot and the Doctor*, *Music of the Spheres*, *Attack of the Graske*, *Search Out Science*, *A Fix with Sontarans*, *Disney Time*, sketches from other shows, and the Ninth Doctor on *Blue Peter*. Longer shorts such as *Dreamland*, *Real Time* and the Eighth Doctor version of *Shada* are not mini on length alone (animations are pending, see 8.6).
+* **`untelevised`**: Events the Doctor has taken part in, places he has visited and people he has met that are referenced in other stories without being shown directly, with the timeline placement inferred from context. They are drawn with dashed trajectories and hollow ring nodes. Mentioned-only items are not placed (8.4).
+
+### 5.2.2 Variants (`variant` flag)
+
+Noted BBC-approved variants (examples, not exhaustive): Trevor Martin (*Seven Keys to Doomsday*), Richard E. Grant (*Scream of the Shalka*), the *Curse of Fatal Death* Doctors, Big Finish *Unbound* Doctors, the Web of Caves Doctor, the Timeless Children Doctors, Morbius Doctors, the Meta-Crisis Doctor, the post-bi-generation 14th Doctor, Muldwych, Merlin and the Curator. See `cast_list.csv` for the list in use.
 
 ### 5.3 Beat-Splitting Rulebook (Editorial Standard)
 When adding or auditing stories in any `doctor_XX.json` dataset:
@@ -601,6 +627,11 @@ The script automatically:
 * **Hosted / Local HTTP Server (Recommended):** Run `python -m http.server 8000` in the extracted bundle folder and open `http://localhost:8000`. All 16 JSON files (`doctor_01.json`..`doctor_15.json` + `spinoffs.json`) and `allthemes.css` auto-load on boot.
 * **Offline Single-File (`file://`):** Open `index.html` directly in any modern browser, click the **Debug (`🐞`)** button in the top-right header, and use **`🎨 LOAD CSS`** and **`📂 LOAD JSON`** (select all 16 JSON files at once) to populate the console.
 
+
+### 6.4 Pre-Output Checklist (for generated HTML)
+* No literal triple backticks inside finished HTML files.
+* No truncation stubs: never leave placeholder comments (such as `<!-- ... existing code ... -->`) in place of complete code.
+* `#canvasWrapper` has an explicit minimum height (`min-h-[340px]`) and a `ResizeObserver`, alongside `DOMContentLoaded` and `window.onload`.
 
 # 7. Story placement
 Some notes on placing of stories and series
@@ -803,5 +834,8 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Replacement UNIT dates** for *The Web of Fear* and *The Invasion* are not established, so their current dates stand.
 * **Second Doctor solo interlude:** the slot for unplaced solo stories is undecided (7.2).
 * **Dalek data:** the 1260 anchor is not yet applied to Dalek stories in the data files.
+* **Categories (decided, not yet applied):** `short` now means short text stories and `mini` means short screen episodes under 15 minutes (5.2.1). The app needs a button for each and the data needs migrating.
+* **Animations (pending):** the proposal is to follow the length rule: under 15 minutes is `mini`, and longer animations go in `tv`, since they are screen stories and not live productions. The owner is to confirm.
+* **Axis padding (pending):** the older guide gives a floor of -4.0 and a ceiling of 14.2. The current guide has -4.0 to 14.0. This goes with the y-range ruling.
 * **Friends and foes (decided, not yet applied):** the `companions` column is to be split into `friends` and `foes`. The Master is always a foe and K9 is always a friend. Still to do: add a side to every `cast_list.csv` character (owner to rule on vehicles and anyone who is neither), change the app, and migrate the data. The existing `companions` values stay until then.
 * **Low-confidence display:** whether such beats should be drawn differently in the app would change the app and the data schema, so it is an owner choice and is not part of this guide.
