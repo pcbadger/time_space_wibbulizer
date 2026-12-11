@@ -43,3 +43,14 @@ This matters for the new `friends` and `foes` columns: most TV-era companions ha
 
 ## Limits
 Name matching for companions is by filename only. A page may exist under a different name. Row counts compare differently built files and are indicators only.
+
+## Rulings from The Dude (11 Dec 2026, 13:07) and updates
+
+- **War Doctor** is bundled in with the Ninth Doctor (no separate dataset file).
+- **Fugitive Doctor**: one dataset file covering all of the pre-Hartnell Doctors (not just the Fugitive). The Fugitive biography, comics, novels and audio pages that the matrix shows as MISSING do not exist on the wiki, so they are not gaps. (The wiki's own `Fugitive Doctor` page has now been supplied and converted.)
+- **Spinoffs**: all will be included eventually. For now only spinoff episodes in which a Doctor appears are in scope, and each Doctor's Appearances page is the source of truth. No other spinoff sources are needed at this stage, so point 5 above (SJA, K-9, Class and the rest) is withdrawn for now.
+- **Fourteenth Doctor audio**: none exists. Not a gap.
+- **Ninth Doctor comics and novels**: there are few, which is why they are markdown only. Not a gap.
+- **Companion pages**: the missing-companion list is in `companion_fetch_list.txt`, prepared for the page fetcher (`companion_page_fetcher.html`, sent to The Dude). It has 14 "Non-valid sources" pages first, then 52 companions or allies with biography plus `/Appearances`, then 34 minor or comic/audio-only characters with biography only. Page titles are best guesses at wiki names; the fetcher logs any that fail.
+- **Pages titled "Non-valid sources" are valid inputs.** The wiki labels some sources "not valid" (for example the Blue Peter segment, the *Doctor Whoah!* comics, the *Trip of a Lifetime* trailer). The Dude confirms they are absolutely valid for this dataset. Consequences: (a) any NOTVALID medium tag in `doctor_appearances_all.csv` (three Fifteenth Doctor rows: *Find the 600!*, *The Fifteenth Doctor Audition Piece*, *It's Christmas Time!*) is not an exclusion flag; (b) every Doctor probably has a `Doctor/Non-valid sources` subpage, and only the Ninth and Fifteenth are in `input_data` so far; the other Doctors' subpages are first in the fetch list; (c) the existing Appearances CSVs may omit these items, so the Ninth and Fifteenth need a check against the new pages.
+- The Ninth and Fifteenth Non-valid sources pages and the Fugitive Doctor page are converted and offered in a separate import branch.
