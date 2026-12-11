@@ -383,13 +383,15 @@ Per-Doctor readiness is reported as gates passed out of ten. It measures researc
 10. Integrated candidate, partition and validation.
 Partial progress on a gate does not count as passing it.
 
-### 5.8 Mentions Register (mention-only evidence)
+### 5.8 Mentions Register (mention-only evidence: places, events, people and species)
 
 A mention in dialogue or text is a clue, not a placement. If the Fourth Doctor says he once went to the planet Clom, there may be an untelevised adventure somewhere on his timeline, or on an earlier incarnation's, or "Clom" may be the name of a televised location that was never named on screen. A simple mention does not say which, so it is stored and revisited rather than plotted.
 
-Each mention is one row in a research CSV (header template in `docs/mentions_register_template.csv`). It is never plotted and has no beat ID. Fields:
-* `mention_id` (stable), `mentioning_source_id` and `mentioning_story`, `mentioning_doctor`, `mention_wording` (a short paraphrase, not a long quote), `mentioned_place_or_event`, `source_ref` (URL or pinned file).
-* `candidate_resolutions`: `untelevised beat on this Doctor`, `untelevised beat on an earlier incarnation`, `renamed televised location`, `unresolved`. More than one can be listed.
+The same applies to mentions of people and of alien races the Doctor says he has met. A mention of a person or species is not evidence of a meeting on the Doctor's timeline. The earlier meeting may be an untelevised adventure on this or an earlier incarnation's timeline, or the person or species may be a character or race that already appeared on screen, or in another story, under another name or without a name. The mention is stored and revisited as evidence accumulates.
+
+Each mention (place, event, person or species) is one row in a research CSV (header template in `docs/mentions_register_template.csv`). It is never plotted and has no beat ID. Fields:
+* `mention_id` (stable), `mention_type` (`place`, `event`, `person`, `species` or `other`), `mentioning_source_id` and `mentioning_story`, `mentioning_doctor`, `mention_wording` (a short paraphrase, not a long quote), `mentioned_subject` (the place, event, person or species), `source_ref` (URL or pinned file).
+* `candidate_resolutions`: `untelevised beat on this Doctor`, `untelevised beat on an earlier incarnation`, `already-seen location, person or species under another name or unnamed`, `unresolved`. More than one can be listed.
 * `evidence_for` and `evidence_against`, as they accumulate, with source references, and a `confidence` (`none`, `low`, `medium`, `high`).
 * `status`: `open`, `promoted` (a beat now exists; give its ID) or `closed` (resolved as a name for an existing location or beat; give the ID), plus `resolved_beat_id`.
 * `last_reviewed`.
