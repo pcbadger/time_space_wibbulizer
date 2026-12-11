@@ -1,0 +1,930 @@
+/* Source: allthemes.css */
+/* =========================================================================
+   GRAPH LORD — 1ST, 3RD & 4TH DOCTOR CONSOLE THEMES & GREEBLIES
+   Extracted from themes1-3-4.html (graph_lord_themes_1_3_4.css)
+   Covers:
+     - Theme 1:        1963 First Doctor White-Cream Console (theme-1963)
+     - Theme 3:        1970 Third Doctor Mint-Sage UNIT Exile Console (theme-1970)
+     - Theme 4 (1st):  1975 Early Fourth Doctor Greyish-Cream & Aluminium (theme-1975)
+     - Theme 4 (2nd):  1976 Season 14 Wooden Secondary Control Room (theme-1976-wood)
+   ========================================================================= */
+
+/* 1. THEME COLOR TOKENS & CUSTOM PROPERTIES */
+body.theme-1963 {
+    --chassis-bg: #d4d6d8;
+    --panel-bg: #f1f2f0;
+    --panel-highlight: #ffffff;
+    --panel-shadow: #c4c7ca;
+    --recess-bg: #26292e;
+    --seam-accent: #4b5563;
+    --text-primary: #181a1f;
+    --text-muted: #4b525c;
+    --crt-bg: #0c1210;
+    --crt-border: #2a2e33;
+    --crt-glow: rgba(167, 243, 208, 0.22);
+}
+
+body.theme-1970 {
+    --chassis-bg: #b9c9be;
+    --panel-bg: #cfe0d3;
+    --panel-highlight: #e3efe6;
+    --panel-shadow: #a5b8ab;
+    --recess-bg: #1f2d36;
+    --seam-accent: #3b6998;
+    --text-primary: #13222b;
+    --text-muted: #334e5e;
+    --crt-bg: #081216;
+    --crt-border: #243b4a;
+    --crt-glow: rgba(56, 189, 248, 0.20);
+}
+
+body.theme-1975 {
+    --chassis-bg: #c6cbc0;
+    --panel-bg: #dde1d6;
+    --panel-highlight: #eef1e8;
+    --panel-shadow: #b4baa9;
+    --recess-bg: #22272a;
+    --seam-accent: #68736b;
+    --text-primary: #1b201e;
+    --text-muted: #454f49;
+    --crt-bg: #080d0c;
+    --crt-border: #3d4542;
+    --crt-glow: rgba(245, 158, 11, 0.18);
+}
+
+body.theme-1976-wood {
+    --chassis-bg: #24160e;
+    --panel-bg: #5c3a21;
+    --panel-highlight: #754b2b;
+    --panel-shadow: #3d2413;
+    --recess-bg: #1e120a;
+    --seam-accent: #c59b27;
+    --text-primary: #fdf3dc;
+    --text-muted: #e5cfa3;
+    --crt-bg: #0c0906;
+    --crt-border: #8c6618;
+    --crt-glow: rgba(245, 158, 11, 0.22);
+}
+
+/* 2. TYPOGRAPHY OVERRIDES */
+body.theme-1963,
+body.theme-1963 * {
+    font-family: 'Courier Prime', 'Nimbus Mono PS', 'Liberation Mono', 'Courier New', Courier, monospace !important;
+}
+
+/* 3. CUSTOM CONSOLE SLIDERS (1963, 1970, 1975, 1976-WOOD) */
+
+/* Mode 1 (1963 Console): Knurled Monochrome Fader Caps */
+body.theme-1963 input[type="range"].horizontal-slider::-webkit-slider-thumb {
+    width: 16px;
+    height: 20px;
+    margin-top: -8px;
+    border-radius: 2px;
+    border: 1.5px solid #111827;
+    background-image: repeating-linear-gradient(90deg, #1f2937 0px, #1f2937 2px, #f8fafc 2px, #f8fafc 4px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 0 0 1px #9ca3af;
+}
+body.theme-1963 input[type="range"].horizontal-slider::-moz-range-thumb {
+    width: 16px;
+    height: 20px;
+    border-radius: 2px;
+    border: 1.5px solid #111827;
+    background-image: repeating-linear-gradient(90deg, #1f2937 0px, #1f2937 2px, #f8fafc 2px, #f8fafc 4px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 0 0 1px #9ca3af;
+}
+body.theme-1963 input[type="range"].vertical-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 14px;
+    margin-left: -9px;
+    border-radius: 2px;
+    border: 1.5px solid #111827;
+    background-image: repeating-linear-gradient(180deg, #1f2937 0px, #1f2937 2px, #f8fafc 2px, #f8fafc 4px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 0 0 1px #9ca3af;
+}
+body.theme-1963 input[type="range"].vertical-slider::-moz-range-thumb {
+    width: 22px;
+    height: 14px;
+    border-radius: 2px;
+    border: 1.5px solid #111827;
+    background-image: repeating-linear-gradient(180deg, #1f2937 0px, #1f2937 2px, #f8fafc 2px, #f8fafc 4px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 0 0 1px #9ca3af;
+}
+
+/* Mode 3 (1970s UNIT Exile Console): Crimson & Amber Bakelite Ball Knobs */
+body.theme-1970 input[type="range"].horizontal-slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+    border-radius: 9999px;
+    border: 1.5px solid #13222b;
+    background: radial-gradient(circle at 35% 30%, #fda4af 0%, #e11d48 55%, #881337 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.7);
+}
+body.theme-1970 input[type="range"].horizontal-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 1.5px solid #13222b;
+    background: radial-gradient(circle at 35% 30%, #fda4af 0%, #e11d48 55%, #881337 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.7);
+}
+body.theme-1970 input[type="range"].vertical-slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-left: -7px;
+    border-radius: 9999px;
+    border: 1.5px solid #13222b;
+    background: radial-gradient(circle at 35% 30%, #fef08a 0%, #eab308 55%, #854d0e 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.7);
+}
+body.theme-1970 input[type="range"].vertical-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 1.5px solid #13222b;
+    background: radial-gradient(circle at 35% 30%, #fef08a 0%, #eab308 55%, #854d0e 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.7);
+}
+
+/* Mode 4 Click 1 (1975 Early 4th Doctor Console): Red Ball Knobs & Brushed Steel Vertical Sliders */
+body.theme-1975 input[type="range"]#timeAnchorSlider::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: -11px;
+    border-radius: 9999px;
+    border: 2.5px solid #1e2426;
+    background: radial-gradient(circle at 32% 28%, #fca5a5 0%, #ef4444 35%, #b91c1c 75%, #450a0a 100%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.9), 0 0 0 2px #cbd5e1, inset 0 2px 3px rgba(255,255,255,0.75);
+}
+body.theme-1975 input[type="range"]#timeAnchorSlider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    border: 2.5px solid #1e2426;
+    background: radial-gradient(circle at 32% 28%, #fca5a5 0%, #ef4444 35%, #b91c1c 75%, #450a0a 100%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.9), 0 0 0 2px #cbd5e1, inset 0 2px 3px rgba(255,255,255,0.75);
+}
+body.theme-1975 input[type="range"].horizontal-slider::-webkit-slider-thumb {
+    width: 19px;
+    height: 19px;
+    margin-top: -7.5px;
+    border-radius: 9999px;
+    border: 2px solid #262b2d;
+    background: radial-gradient(circle at 35% 30%, #f87171 0%, #dc2626 60%, #7f1d1d 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.8), 0 0 0 1.5px #d1d5db;
+}
+body.theme-1975 input[type="range"].horizontal-slider::-moz-range-thumb {
+    width: 19px;
+    height: 19px;
+    border-radius: 9999px;
+    border: 2px solid #262b2d;
+    background: radial-gradient(circle at 35% 30%, #f87171 0%, #dc2626 60%, #7f1d1d 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.8), 0 0 0 1.5px #d1d5db;
+}
+body.theme-1975 input[type="range"].vertical-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 16px;
+    margin-left: -8px;
+    border-radius: 4px;
+    border: 1.5px solid #1f2426;
+    background: linear-gradient(90deg, #f1f5f9 0%, #94a3b8 50%, #475569 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8), inset 0 1px 0 #ffffff;
+}
+body.theme-1975 input[type="range"].vertical-slider::-moz-range-thumb {
+    width: 20px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid #1f2426;
+    background: linear-gradient(90deg, #f1f5f9 0%, #94a3b8 50%, #475569 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8), inset 0 1px 0 #ffffff;
+}
+
+/* Mode 4 Click 2 (1976 Season 14 Wooden Secondary Console): Brass Tracks & Gold Caps */
+body.theme-1976-wood input[type="range"].horizontal-slider::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fef08a 0%, #d4af37 35%, #9a7317 75%, #fde047 100%);
+    border: 1px solid #452707;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.75);
+}
+body.theme-1976-wood input[type="range"].horizontal-slider::-moz-range-track {
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fef08a 0%, #d4af37 35%, #9a7317 75%, #fde047 100%);
+    border: 1px solid #452707;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.75);
+}
+body.theme-1976-wood input[type="range"].vertical-slider::-webkit-slider-runnable-track {
+    width: 7px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #fef08a 0%, #d4af37 35%, #9a7317 75%, #fde047 100%);
+    border: 1px solid #452707;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.75);
+}
+body.theme-1976-wood input[type="range"].vertical-slider::-moz-range-track {
+    width: 7px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #fef08a 0%, #d4af37 35%, #9a7317 75%, #fde047 100%);
+    border: 1px solid #452707;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.75);
+}
+body.theme-1976-wood input[type="range"].horizontal-slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 20px;
+    margin-top: -7.5px;
+    border-radius: 4px;
+    border: 1.5px solid #3b2006;
+    background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #eab308 55%, #854d0e 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.9), inset 0 1px 1px #ffffff;
+}
+body.theme-1976-wood input[type="range"].horizontal-slider::-moz-range-thumb {
+    width: 18px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1.5px solid #3b2006;
+    background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #eab308 55%, #854d0e 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.9), inset 0 1px 1px #ffffff;
+}
+body.theme-1976-wood input[type="range"].vertical-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 15px;
+    margin-left: -8.5px;
+    border-radius: 4px;
+    border: 1.5px solid #3b2006;
+    background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #eab308 55%, #854d0e 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.9), inset 0 1px 1px #ffffff;
+}
+body.theme-1976-wood input[type="range"].vertical-slider::-moz-range-thumb {
+    width: 22px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid #3b2006;
+    background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #eab308 55%, #854d0e 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.9), inset 0 1px 1px #ffffff;
+}
+
+/* 4. CONSOLE FACIAS, RECESS BAYS, KEYS & CRT HOUSINGS */
+body.theme-1976-wood .console-facia {
+    background-image:
+        repeating-linear-gradient(90deg, rgba(25, 12, 4, 0.16) 0px, rgba(25, 12, 4, 0.16) 2px, transparent 2px, transparent 9px, rgba(135, 86, 42, 0.14) 9px, rgba(135, 86, 42, 0.14) 14px),
+        linear-gradient(145deg, #6e4627 0%, #4e3019 52%, #362010 100%);
+    border: 2.5px solid #d4af37;
+    box-shadow:
+        inset 0 0 0 1.5px #38200d,
+        inset 0 2px 6px rgba(253, 224, 71, 0.22),
+        0 6px 18px rgba(0, 0, 0, 0.65);
+}
+
+body.theme-1976-wood .recess-bay {
+    background: linear-gradient(180deg, #1b0f07 0%, #2a180c 100%);
+    border: 1.5px solid #c59b27;
+    box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(253, 224, 71, 0.25);
+}
+
+body.theme-1976-wood .console-key {
+    border-radius: 3px;
+    box-shadow: 0 2px 0 #140a04, inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+body.theme-1963 .crt-housing {
+    background: linear-gradient(180deg, #9ca3af 0%, #6b7280 100%);
+    border: 3px solid #374151;
+}
+body.theme-1970 .crt-housing {
+    background: linear-gradient(180deg, #5d8299 0%, #345266 100%);
+    border: 3px solid #243b4a;
+}
+body.theme-1975 .crt-housing {
+    background: linear-gradient(180deg, #9ea69c 0%, #6f7871 100%);
+    border: 3px solid #49524c;
+}
+body.theme-1976-wood .crt-housing {
+    background: linear-gradient(180deg, #633e21 0%, #382110 100%);
+    border: 3px solid #d4af37;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 0 1.5px #452707;
+}
+
+body.theme-1963 .crt-scanlines,
+body.theme-1970 .crt-scanlines,
+body.theme-1975 .crt-scanlines,
+body.theme-1976-wood .crt-scanlines {
+    display: none;
+}
+
+/* 5. ERA-SPECIFIC GREEBLIES & INSTRUMENT STRIPS (1ST, 3RD & BOTH 4TH MODES) */
+body.theme-1963 .greeblie-1983,
+body.theme-1970 .greeblie-1983 {
+    display: none;
+}
+body.theme-1963 .greeblie-1960s,
+body.theme-1970 .greeblie-1960s {
+    display: flex;
+}
+
+body.theme-1975 .greeblie-1983,
+body.theme-1975 .greeblie-1960s,
+body.theme-1975 .greeblie-wood {
+    display: none;
+}
+body.theme-1975 .greeblie-1975 {
+    display: flex;
+}
+
+body.theme-1976-wood .greeblie-1983,
+body.theme-1976-wood .greeblie-1960s,
+body.theme-1976-wood .greeblie-1975 {
+    display: none;
+}
+body.theme-1976-wood .greeblie-wood {
+    display: flex;
+}
+
+body.theme-1963 .analogue-strip,
+body.theme-1970 .analogue-strip,
+body.theme-1963 .strip-1960s,
+body.theme-1970 .strip-1960s {
+    display: flex;
+}
+
+body.theme-1975 .baker-strip,
+body.theme-1975 .strip-1975 {
+    display: flex;
+}
+
+body.theme-1976-wood .wood-strip,
+body.theme-1976-wood .strip-wood {
+    display: flex;
+}
+
+/* 1963 & 1970 Analogue Galvanometer Dials & Dome Lamps */
+.galvo-dial {
+    background: radial-gradient(circle at 50% 75%, #ffffff 0%, #e5e7eb 78%, #9ca3af 100%);
+    border: 2.5px solid #1f2937;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+body.theme-1970 .galvo-dial {
+    background: radial-gradient(circle at 50% 75%, #f0fdf4 0%, #d1fae5 78%, #6ee7b7 100%);
+    border: 2.5px solid #1e3a5f;
+}
+
+.dome-lamp {
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fef3c7 55%, #d97706 100%);
+    border: 2px solid #374151;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.75), inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+}
+.dome-lamp-red {
+    background: radial-gradient(circle at 35% 35%, #ffe4e6 0%, #fb7185 50%, #be123c 100%);
+    border: 2px solid #1e3a5f;
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+}
+.dome-lamp-green {
+    background: radial-gradient(circle at 35% 35%, #dcfce7 0%, #4ade80 50%, #15803d 100%);
+    border: 2px solid #1e3a5f;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* 1975 Early 4th Doctor Brushed Aluminium Plate, K9 Tartan Collar & Time Lord Orb */
+.alu-plate {
+    background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 45%, #94a3b8 55%, #e2e8f0 100%);
+    border: 1.5px solid #475569;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.k9-collar {
+    background: repeating-linear-gradient(
+        90deg,
+        #b91c1c 0px, #b91c1c 4px,
+        #eab308 4px, #eab308 6px,
+        #15803d 6px, #15803d 10px,
+        #1e293b 10px, #1e293b 12px
+    );
+    border: 1px solid #0f172a;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.tl-orb {
+    background: conic-gradient(
+        from 45deg,
+        #f43f5e 0deg 90deg,
+        #38bdf8 90deg 180deg,
+        #fbbf24 180deg 270deg,
+        #a78bfa 270deg 360deg
+    );
+    border: 2px solid #1e293b;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.65), 0 0 6px rgba(248, 250, 252, 0.4);
+}
+
+/* 1976 Season 14 Wooden Secondary Console Buttons, Typewriter Keys & Brass Rail */
+.wood-btn {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1.2px solid #0f0a06;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1.5px 2px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    transition: transform 0.08s ease;
+}
+.wood-btn:active {
+    transform: translateY(1px);
+}
+
+.wood-typewriter-key {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f1f5f9 75%, #cbd5e1 100%);
+    border: 1.5px solid #090d14;
+    box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+}
+
+.brass-rail-bar {
+    height: 4px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #fef08a 0%, #d4af37 45%, #854d0e 100%);
+    border: 1px solid #3b2006;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}/* =========================================================================
+   GRAPH LORD — 8TH, 9TH, 11TH, 12TH, 13TH & 15TH DOCTOR CONSOLE THEMES
+   File: graph_lord_themes_8_9_11_12_13_15.css
+   Covers:
+   - Theme 8:  1996 Eighth Doctor Gothic-Steampunk Console (theme-1996-8th)
+   - Theme 9:  2005 Ninth Doctor Grubby Coral & Cracked Eggshell (theme-2005-9th)
+   - Theme 11: 2010 Eleventh Doctor Series 5 Copper Console (theme-2010-11th)
+   - Theme 12: 2014 Twelfth Doctor Pewter Hexagonal Console (theme-2014-12th)
+   - Theme 13: 2018 Thirteenth Doctor Dark Blue-Lit Amber & Pipework (theme-2018-13th)
+   - Theme 15: 2023 Fifteenth Doctor Clean White & Grey Console (theme-2023-15th)
+   ========================================================================= */
+
+/* 1. COLOR TOKENS & CUSTOM PROPERTIES */
+body.theme-1996-8th {
+    --chassis-bg: #120b07;
+    --panel-bg: #2b180e;
+    --panel-highlight: #3d2315;
+    --panel-shadow: #170c06;
+    --recess-bg: #0d0805;
+    --seam-accent: #b8860b;
+    --text-primary: #f5e6c8;
+    --text-muted: #cbb489;
+    --crt-bg: #061326;
+    --crt-border: #8a6418;
+    --crt-glow: rgba(56, 189, 248, 0.34);
+}
+
+body.theme-2005-9th {
+    --chassis-bg: #1c1611;
+    --panel-bg: #9b8267;
+    --panel-highlight: #d8ccb8;
+    --panel-shadow: #6b533b;
+    --recess-bg: #162422;
+    --seam-accent: #2dd4bf;
+    --text-primary: #f5efe4;
+    --text-muted: #d6cbb8;
+    --crt-bg: #041b1e;
+    --crt-border: #9ca3af;
+    --crt-glow: rgba(45, 212, 191, 0.36);
+}
+
+body.theme-2010-11th {
+    --chassis-bg: #2b1408;
+    --panel-bg: #a8562b;
+    --panel-highlight: #d97b43;
+    --panel-shadow: #6e3314;
+    --recess-bg: #160d08;
+    --seam-accent: #fb923c;
+    --text-primary: #fff7ed;
+    --text-muted: #fed7aa;
+    --crt-bg: #061326;
+    --crt-border: #d97706;
+    --crt-glow: rgba(251, 146, 60, 0.36);
+}
+
+body.theme-2014-12th {
+    --chassis-bg: #1a1c20;
+    --panel-bg: #484d54;
+    --panel-highlight: #626872;
+    --panel-shadow: #2c3036;
+    --recess-bg: #16181c;
+    --seam-accent: #38bdf8;
+    --text-primary: #f8fafc;
+    --text-muted: #cbd5e1;
+    --crt-bg: #080d14;
+    --crt-border: #94a3b8;
+    --crt-glow: rgba(251, 146, 60, 0.28);
+}
+
+body.theme-2018-13th {
+    --chassis-bg: #080b12;
+    --panel-bg: #2b2218;
+    --panel-highlight: #473826;
+    --panel-shadow: #17120c;
+    --recess-bg: #100d09;
+    --seam-accent: #38bdf8;
+    --text-primary: #fef3c7;
+    --text-muted: #fde68a;
+    --crt-bg: #070a10;
+    --crt-border: #f59e0b;
+    --crt-glow: rgba(251, 191, 36, 0.34);
+}
+
+body.theme-2023-15th {
+    --chassis-bg: #dce3ec;
+    --panel-bg: #f8fafc;
+    --panel-highlight: #ffffff;
+    --panel-shadow: #cbd5e1;
+    --recess-bg: #47505c;
+    --seam-accent: #64748b;
+    --text-primary: #0f172a;
+    --text-muted: #334155;
+    --crt-bg: #050505;
+    --crt-border: #f97316;
+    --crt-glow: rgba(249, 115, 22, 0.32);
+}
+
+/* 2. TYPOGRAPHY OVERRIDES */
+body.theme-1996-8th,
+body.theme-1996-8th * {
+    font-family: 'Cinzel', 'Rockwell', 'Georgia', serif !important;
+}
+
+/* 3. ERA BACKDROPS */
+body.theme-2005-9th {
+    background-color: #1c1611;
+    background-image:
+        radial-gradient(ellipse at 50% 65%, rgba(20, 184, 166, 0.24) 0%, transparent 62%),
+        linear-gradient(180deg, #16110d 0%, #241b14 55%, #12211f 100%);
+}
+
+body.theme-2018-13th {
+    background-color: #070a10;
+    background-image:
+        radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 86% 22%, rgba(56, 189, 248, 0.20) 0%, transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.26) 0%, transparent 45%),
+        linear-gradient(180deg, #060911 0%, #0d1320 55%, #161108 100%);
+}
+
+body.theme-2023-15th {
+    background-color: #e2e8f0;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.85) 26%, transparent 28%),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(180deg, #eef2f7 0%, #d8e1ec 100%);
+    background-size: 68px 68px, 68px 68px, 68px 68px, 100% 100%;
+}
+
+/* 4. CUSTOM CONSOLE SLIDERS */
+body.theme-1996-8th input[type="range"].horizontal-slider::-webkit-slider-runnable-track,
+body.theme-2010-11th input[type="range"].horizontal-slider::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #f59e0b 0%, #b45309 48%, #592607 100%);
+    border: 1px solid #241404;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 248, 220, 0.6);
+}
+body.theme-1996-8th input[type="range"].horizontal-slider::-webkit-slider-thumb,
+body.theme-2010-11th input[type="range"].horizontal-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -7.5px;
+    border-radius: 9999px;
+    border: 2px solid #211203;
+    background: radial-gradient(circle at 35% 30%, #fef08a 0%, #ea580c 52%, #592206 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), inset 0 1px 1px #ffffff;
+}
+body.theme-1996-8th input[type="range"].vertical-slider::-webkit-slider-runnable-track,
+body.theme-2010-11th input[type="range"].vertical-slider::-webkit-slider-runnable-track {
+    width: 7px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #f59e0b 0%, #b45309 48%, #592607 100%);
+    border: 1px solid #241404;
+}
+body.theme-1996-8th input[type="range"].vertical-slider::-webkit-slider-thumb,
+body.theme-2010-11th input[type="range"].vertical-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 18px;
+    margin-left: -7.5px;
+    border-radius: 9999px;
+    border: 2px solid #211203;
+    background: radial-gradient(circle at 35% 30%, #fef08a 0%, #ea580c 52%, #592206 100%);
+}
+
+body.theme-2018-13th input[type="range"].horizontal-slider::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 30%, #f59e0b 70%, #fef08a 100%);
+    border: 1px solid #1e1810;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+}
+body.theme-2018-13th input[type="range"].horizontal-slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 20px;
+    margin-top: -7.5px;
+    border-radius: 4px;
+    border: 1.5px solid #fef08a;
+    background: linear-gradient(180deg, #574632 0%, #2b2217 55%, #17120c 100%);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+body.theme-2018-13th input[type="range"].vertical-slider::-webkit-slider-runnable-track {
+    width: 7px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #38bdf8 0%, #f59e0b 65%, #fef08a 100%);
+    border: 1px solid #1e1810;
+}
+body.theme-2018-13th input[type="range"].vertical-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 15px;
+    margin-left: -8.5px;
+    border-radius: 4px;
+    border: 1.5px solid #fef08a;
+    background: linear-gradient(90deg, #574632 0%, #2b2217 55%, #17120c 100%);
+}
+
+body.theme-2023-15th input[type="range"].horizontal-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+    border: 1px solid #94a3b8;
+}
+body.theme-2023-15th input[type="range"].horizontal-slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 20px;
+    margin-top: -8px;
+    border-radius: 4px;
+    border: 1.5px solid #334155;
+    background-image: linear-gradient(90deg, transparent 42%, #f97316 42%, #f97316 58%, transparent 58%),
+                      linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #cbd5e1 100%);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.35);
+}
+body.theme-2023-15th input[type="range"].vertical-slider::-webkit-slider-runnable-track {
+    width: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+    border: 1px solid #94a3b8;
+}
+body.theme-2023-15th input[type="range"].vertical-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 15px;
+    margin-left: -9px;
+    border-radius: 4px;
+    border: 1.5px solid #334155;
+    background-image: linear-gradient(180deg, transparent 40%, #f97316 40%, #f97316 60%, transparent 60%),
+                      linear-gradient(90deg, #ffffff 0%, #e2e8f0 55%, #cbd5e1 100%);
+}
+
+/* 5. CONSOLE FACIAS (INCLUDING CRACKED EGGSHELL CRAZE ON 9TH DOCTOR THEME) */
+body.theme-1996-8th .console-facia {
+    background-image:
+        repeating-linear-gradient(90deg, rgba(8, 4, 2, 0.28) 0px, rgba(8, 4, 2, 0.28) 2px, transparent 2px, transparent 8px, rgba(92, 53, 25, 0.16) 8px, rgba(92, 53, 25, 0.16) 13px),
+        linear-gradient(145deg, #3c2214 0%, #26140b 52%, #140a05 100%);
+    border: 2.5px solid #b8860b;
+    box-shadow:
+        inset 0 0 0 1.5px #1c0f06,
+        inset 0 2px 6px rgba(212, 175, 55, 0.25),
+        0 8px 22px rgba(0, 0, 0, 0.85);
+}
+
+/* Cracked Eggshell Crazing Network + Grubby Coral Patina for 9th Doctor Theme */
+body.theme-2005-9th .console-facia {
+    background-color: #967c61;
+    background-image:
+        repeating-linear-gradient(19deg, rgba(36, 25, 16, 0.34) 0px, rgba(36, 25, 16, 0.34) 1px, transparent 1px, transparent 13px),
+        repeating-linear-gradient(-43deg, rgba(28, 19, 12, 0.32) 0px, rgba(28, 19, 12, 0.32) 1px, transparent 1px, transparent 17px),
+        repeating-linear-gradient(67deg, rgba(46, 32, 20, 0.26) 0px, rgba(46, 32, 20, 0.26) 1px, transparent 1px, transparent 23px),
+        repeating-linear-gradient(-14deg, rgba(250, 244, 232, 0.22) 1px, rgba(250, 244, 232, 0.22) 2px, transparent 2px, transparent 19px),
+        radial-gradient(circle at 18% 24%, rgba(236, 226, 208, 0.45) 0%, rgba(166, 138, 108, 0.22) 44%, rgba(76, 56, 38, 0.58) 100%),
+        radial-gradient(ellipse at 50% 100%, rgba(20, 184, 166, 0.28) 0%, transparent 65%),
+        linear-gradient(155deg, #bfb098 0%, #967c61 50%, #634d38 100%);
+    border: 2.5px solid #5c4936;
+    box-shadow:
+        inset 0 0 18px rgba(20, 184, 166, 0.26),
+        inset 0 1px 0 rgba(245, 238, 224, 0.48),
+        0 8px 22px rgba(0, 0, 0, 0.82);
+}
+
+body.theme-2010-11th .console-facia {
+    background-color: #a8562b;
+    background-image:
+        radial-gradient(circle at 25% 15%, rgba(254, 215, 170, 0.36) 0%, rgba(217, 119, 6, 0.16) 45%, rgba(67, 20, 7, 0.55) 100%),
+        radial-gradient(ellipse at 50% 100%, rgba(16, 185, 129, 0.22) 0%, transparent 65%),
+        linear-gradient(145deg, #d97b43 0%, #a8562b 52%, #6e3314 100%);
+    border: 2.5px solid #fdba74;
+    box-shadow:
+        inset 0 0 16px rgba(251, 146, 60, 0.34),
+        inset 0 1px 0 rgba(255, 237, 213, 0.55),
+        0 8px 22px rgba(0, 0, 0, 0.85);
+}
+
+body.theme-2014-12th .console-facia {
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(251, 146, 60, 0.24), transparent 55%),
+        linear-gradient(145deg, #565c64 0%, #3d4249 52%, #262a30 100%);
+    border: 2px solid #38bdf8;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 8px 22px rgba(0, 0, 0, 0.75);
+}
+
+body.theme-2018-13th .console-facia {
+    background-color: #292016;
+    background-image:
+        linear-gradient(90deg, rgba(56, 189, 248, 0.35) 0%, transparent 18%, transparent 82%, rgba(56, 189, 248, 0.35) 100%),
+        radial-gradient(ellipse at 25% 50%, rgba(251, 191, 36, 0.34) 0%, transparent 48%),
+        radial-gradient(ellipse at 75% 50%, rgba(245, 158, 11, 0.34) 0%, transparent 48%),
+        repeating-linear-gradient(125deg, rgba(254, 240, 138, 0.08) 0px, rgba(254, 240, 138, 0.08) 2px, transparent 2px, transparent 14px),
+        linear-gradient(145deg, #423424 0%, #271e14 52%, #17110b 100%);
+    border: 2px solid #38bdf8;
+    box-shadow:
+        inset 0 0 18px rgba(245, 158, 11, 0.28),
+        0 0 14px rgba(56, 189, 248, 0.24),
+        0 8px 22px rgba(0, 0, 0, 0.85);
+}
+
+body.theme-2023-15th .console-facia {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 68%, #e2e8f0 100%);
+    border: 2px solid #94a3b8;
+    border-bottom: 3px solid #d97706;
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+/* 6. RECESS BAYS & MONITOR HOUSINGS */
+body.theme-1996-8th .recess-bay {
+    background: linear-gradient(180deg, #0b0604 0%, #190e08 100%);
+    border: 1.5px solid #9c7216;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(212, 175, 55, 0.22);
+}
+body.theme-2005-9th .recess-bay {
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.24) 0%, rgba(6, 30, 29, 0.94) 85%),
+        linear-gradient(180deg, #0d1d1c 0%, #172b28 100%);
+    border: 1.5px solid #6b5742;
+    box-shadow: inset 0 0 14px rgba(45, 212, 191, 0.24), inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+body.theme-2010-11th .recess-bay {
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(251, 146, 60, 0.22) 0%, rgba(28, 13, 7, 0.95) 85%),
+        linear-gradient(180deg, #1b0e07 0%, #2b150a 100%);
+    border: 1.5px solid #ea580c;
+    box-shadow: inset 0 0 14px rgba(251, 146, 60, 0.28), inset 0 2px 6px rgba(0, 0, 0, 0.88);
+}
+body.theme-2014-12th .recess-bay {
+    background: linear-gradient(180deg, #12151a 0%, #1d2229 100%);
+    border: 1.5px solid #38bdf8;
+}
+body.theme-2018-13th .recess-bay {
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(245, 158, 11, 0.24) 0%, rgba(15, 12, 8, 0.94) 75%),
+        linear-gradient(180deg, #0c0a08 0%, #1c160f 100%);
+    border: 1.5px solid #d97706;
+    box-shadow: inset 0 0 12px rgba(251, 191, 36, 0.22), 0 0 6px rgba(56, 189, 248, 0.18);
+}
+body.theme-2023-15th .recess-bay {
+    background: linear-gradient(180deg, #525b68 0%, #3d444f 100%);
+    border: 1.5px solid #94a3b8;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 2px 5px rgba(15, 23, 42, 0.55);
+}
+
+body.theme-1996-8th .crt-housing {
+    background: linear-gradient(180deg, #422616 0%, #1f1109 100%);
+    border: 3px solid #b8860b;
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 0 1.5px #211204;
+}
+body.theme-2005-9th .crt-housing {
+    background: linear-gradient(180deg, #c9c4ba 0%, #9b958b 55%, #757068 100%);
+    border: 4px solid #a8a298;
+    border-bottom-width: 8px;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(16, 185, 129, 0.28);
+}
+body.theme-2010-11th .crt-housing {
+    background: linear-gradient(180deg, #c26532 0%, #7c3715 55%, #4a1e0a 100%);
+    border: 4px solid #f59e0b;
+    border-radius: 18px;
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.92), 0 0 18px rgba(251, 146, 60, 0.35);
+}
+body.theme-2014-12th .crt-housing {
+    background: linear-gradient(180deg, #747a85 0%, #3d424a 65%, #23262b 100%);
+    border: 4px solid #94a3b8;
+    border-radius: 10px;
+}
+body.theme-2018-13th .crt-housing {
+    background: linear-gradient(180deg, #3f3122 0%, #211910 55%, #120d08 100%);
+    border: 3.5px solid #38bdf8;
+    border-radius: 12px;
+    box-shadow: inset 0 0 16px rgba(251, 191, 36, 0.35), 0 0 20px rgba(56, 189, 248, 0.28);
+}
+body.theme-2023-15th .crt-housing {
+    background: linear-gradient(180deg, #8b94a1 0%, #646d7a 52%, #474f59 100%);
+    border: 4px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 20px rgba(15, 23, 42, 0.25);
+}
+
+body.theme-2005-9th .crt-screen {
+    background: radial-gradient(circle at 50% 45%, #083336 0%, #041c20 68%, #021114 100%);
+    box-shadow: inset 0 0 28px rgba(45, 212, 191, 0.34);
+    border: 1.5px solid #134e4a;
+}
+body.theme-2010-11th .crt-screen {
+    background: radial-gradient(circle at 50% 45%, #0b2240 0%, #061326 68%, #030a14 100%);
+    box-shadow: inset 0 0 30px rgba(251, 146, 60, 0.32);
+    border-radius: 12px;
+    border: 1.5px solid #d97706;
+}
+body.theme-2018-13th .crt-screen {
+    background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.14) 0%, rgba(8, 13, 24, 0.96) 72%), #060911;
+    border: 1.5px solid #f59e0b;
+    box-shadow: inset 0 0 34px rgba(251, 191, 36, 0.26);
+}
+body.theme-2023-15th .crt-screen {
+    background: #040404;
+    border: 2px solid #f97316;
+    border-radius: 10px;
+    box-shadow: inset 0 0 28px rgba(249, 115, 22, 0.28);
+}
+
+body.theme-1996-8th .crt-scanlines,
+body.theme-2005-9th .crt-scanlines,
+body.theme-2014-12th .crt-scanlines,
+body.theme-2018-13th .crt-scanlines,
+body.theme-2023-15th .crt-scanlines {
+    display: none;
+}
+
+/* 7. ERA STRIPS & GREEBLIES (8, 9, 11, 12, 13, 15) */
+body.theme-1996-8th .strip-8th { display: flex; }
+body.theme-2005-9th .strip-9th { display: flex; }
+body.theme-2010-11th .strip-11th { display: flex; }
+body.theme-2014-12th .strip-12th { display: flex; }
+body.theme-2018-13th .strip-13th { display: flex; }
+body.theme-2023-15th .strip-15th { display: flex; }
+
+body.theme-2005-9th .coral-sticky-note { display: block; }
+
+.steampunk-dial {
+    background: radial-gradient(circle at 45% 40%, #fffbeb 0%, #f5e6c8 62%, #92400e 100%);
+    border: 2px solid #d4af37;
+}
+.steampunk-knob {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #374151 0%, #111827 70%, #030712 100%);
+    border: 1.5px solid #d4af37;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.steampunk-lever {
+    width: 8px;
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #fef08a 0%, #b45309 65%, #451a03 100%);
+    border: 1px solid #1c0f06;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.copper-coil-bar {
+    height: 7px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, #fdba74 0px, #ea580c 3px, #7c2d12 5px, #fdba74 7px);
+    border: 1px solid #431407;
+}
+.pipe-bronze {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #9ca3af 0%, #574836 45%, #241c13 100%);
+    border: 1px solid #140f09;
+}
+.tube-corrugated {
+    height: 7px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, #78716c 0px, #78716c 2px, #1c1917 2px, #1c1917 4px);
+    border: 1px solid #44403c;
+}
+.neon-blue-tube {
+    height: 4px;
+    border-radius: 9999px;
+    background: #e0f2fe;
+    box-shadow: 0 0 6px #38bdf8, 0 0 12px #0284c7;
+}
+.amber-facet-tile {
+    background: linear-gradient(135deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
+    border: 1px solid #fef3c7;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
+}
+.hex-cyan-key {
+    width: 11px;
+    height: 11px;
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+    background: radial-gradient(circle, #67e8f9 0%, #06b6d4 75%, #0e7490 100%);
+    cursor: pointer;
+}
+.jukebox-arch {
+    background: linear-gradient(180deg, #fef08a 0%, #f97316 45%, #dc2626 85%, #7f1d1d 100%);
+    border: 1.5px solid #fde047;
+    border-radius: 8px 8px 2px 2px;
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.7);
+}
