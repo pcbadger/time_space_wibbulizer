@@ -17,3 +17,6 @@ Saved Tardis wiki pages (HTML) that had no matching file in `input_data/markdown
 
 ## Addendum 11 Dec 2026: three more pages
 Added `Fugitive Doctor.md`, `Ninth Doctor Non-valid sources.md` and `Fifteenth Doctor Non-valid sources.md`, converted from pages The Dude supplied, with the same converter. The "Non-valid sources" pages cover items the wiki marks as not valid (for example the Blue Peter segment and the Doctor Whoah! comics). The Dude confirms they are valid for this dataset, so the NOTVALID tag is not an exclusion. Not checked row by row; the known limitations above apply.
+
+## Addendum 11 Dec 2026 (2): companion pages
+Converted the 131 pages in `tardis_pages_6.zip`: 36 CSV and 95 markdown, no existing file overwritten or skipped. Log: `html_conversion_log_companions_2026-12-11.csv`, which also records each page canonical URL; markdown `Source:` lines carry the full page URL. Pages without a wikitable of 2 or more rows (11 Appearances pages, for example Nardole) came out as markdown lists. `Captain Jack Harkness.csv` is not an Appearances page; the bio page converted to CSV because it holds a long table. 21 requested pages did not arrive: 14 Doctor Non-valid sources pages, Vicki, Bret Vyon, Oliver Harper, Captain Jack Harkness, Madame Vastra and Handles Appearances, and Lady Serena. The same known limitations apply (not checked row by row).
