@@ -236,3 +236,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 49: Chas's further external readback deltas (comment 7629149011)
 
 `readback_deltas_7629149011_v1.csv` (25 rows) logs the proposals with the exact evidence Chas cited (secondary summaries unless noted): Card Conundrum to physical_provisional with location and date held; Lares Domestici to physical_provisional medium-low (location, date and cast unknown); A Stitch in Time identity found, candidate overlap with an existing Victoria visit, no new beat; Firelight, Test of Time, Comic Relief Comic and Running to Stay Still carried with mode or identity holds; Warrior's Code identity resolved (FASA 1986 RPG module) but Second participation held; Destiny of the Doctors captive-Doctor role retained as held; several prose and game rows evidence-strengthened without class change; four rows carried with no new evidence. Chas is not claiming full 63-ID completion. v3 and v4 unchanged; no gate promotion.
+
+## Round 50: Aliens and Predators owner-supplied source (comment 7629200948)
+
+`readback_deltas_7629200948_v1.csv` records the owner-supplied saved Fandom page (revision 3842354) for P31-0569 as the closing source: Second Doctor, Jamie and Zoe featured; no summary; continuity notes TARDIS and Hope tracking the same signal. Class unchanged (physical_provisional, medium-low); Doctor aboard Hope, arrival mode and narrative date not established; search closed with a bounded hold. v3 and v4 unchanged; no gate promotion.
