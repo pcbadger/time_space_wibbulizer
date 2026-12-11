@@ -224,3 +224,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 46: Five Card Draw proposed correction
 
 `five_card_draw_delta_v1.csv` records a proposed move of P31-0442 Five Card Draw from unresolved (my v2 downgrade) to physical_provisional, medium-low, multi-Doctor, using the Tardis Fandom page The Dude supplied: the Second Doctor is physically present at a medieval English castle (12th century) in a First Doctor summoning of four incarnations. Cast is Fifth Doctor and Peri crew; no personal timeline placement. Proposal only, held for Chas's confirmation; v3 and v4 unchanged.
+
+## Round 47: Chas's bounded external readback deltas (comment 7628955481)
+
+`readback_deltas_7628955481_v1.csv` logs the deltas without overwriting raw data (v3 and v4 unchanged): aliases for CM03-0028 (Coming of the Cybermen) and CM03-0032 (Cyber-Mole, which collides with existing beat COM-2-TVC10 by title; not verified as identity); Operation Wurlitzer proposed unresolved to physical_provisional medium-low on Chas's page read; publication metadata (issues, Holiday Specials, Annuals) recorded as metadata only, not narrative dates; Big Dig issue conflict (842 versus 842 to 845) preserved; Reunion and Favourite Star corroborated at title level only; Time of the Daleks edition facts recorded, no beat; Five Card Draw confirmed as provisional shared encounter. No beats, no cast expansion, no invented dates.
