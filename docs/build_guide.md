@@ -174,6 +174,12 @@ Each theme's `.era-strip` sits inside `<div class="flex-1 min-w-[260px] flex ite
       * **Interactive Web Audio Jukebox (`#btnJukebox15th`):** Features an animated jukebox arch icon (`#jukeboxArchIcon`, `.jukebox-arch`) and status label (`#jukeboxLabel`: `🎵 JUKEBOX: STANDBY` $\leftrightarrow$ `🎵 JUKEBOX: SPINNING`) that starts/stops the `jukeboxAudio` Web Audio synthesizer loop.
       * **Readout (`#readout15th`):** Live orange telemetry readout.
 
+### 2.3.1 Legacy Visual Notes (superseded by v11 unless The Dude rules otherwise)
+These details come from the older style guides. They are kept for traceability and do not override the colours and specifications in 2.2 and 2.3. They are not reintroduced as separate palettes.
+* **Console drum:** it can be dragged, scrolled with the mouse wheel or stepped with the Up and Down arrow keys.
+* **Mode 1:** emerald-tinted telemetry with scanlines off. **Modes 9 and 12:** flat-panel bezel with scanlines off. **Mode 9:** coral and cracked-eggshell patina with a greenish-teal interior backlight, and a handbrake, brass bell and typewriter carriage. **Mode 8:** chunky serif fallback (`Cinzel`, `Rockwell`, `Georgia`) over dark wood and gold trim. **Mode 42:** wood-grain texture. **Mode 15:** subtle roundel backdrop and copper under-trim.
+* **Older UI details to confirm:** the alternate stylesheet name `graph_lord_themes.css`, the live band (`B`) readout on the left rail, and the `±1 DECADE` focus label.
+
 ### 2.4 Tactile Button State Machine (`.phys-btn`)
 Media category buttons (`📺` through `📜`) and the Variant toggle (`⑂`) cycle through a 3-state physical switch model on each click:
 1. **`state-on` (Default):** Normal steel keycap; category is plotted normally.
@@ -186,6 +192,11 @@ Four Doctor buttons in Row 1 cycle through sub-filters on repeated clicks while 
 * **`10` (10th Doctor):** `canon` (Tennant) $\rightarrow$ `all` (Tennant + Meta-Crisis) $\rightarrow$ `metacrisis` (Pete's World variant).
 * **`13` (13th Doctor):** `canon` (Whittaker) $\rightarrow$ `all` (Whittaker + Fugitive) $\rightarrow$ `fugitive` (Jo Martin).
 * **`14` (14th Doctor):** `canon` (Pre-Bi-Gen) $\rightarrow$ `all` (Pre + Post-Bi-Gen) $\rightarrow$ `postbigen` (Retired Noble household variant).
+
+### 2.6 Crew Filtering & Navigation
+* **Crew filter:** selecting a companion in the `CREW:` dropdown, or clicking their name in Active Crew, filters the plotted beats to that companion's timeline. Clicking again clears the filter. Clicking the story title highlights every beat from that story.
+* **Branch nodes:** active companion worldline branches draw clickable nodes along their path, including branch endpoints such as Jamie's return to 18th-century Scotland after *The War Games*. Clicking a node loads its telemetry.
+* **Beat navigation:** stepping between beats updates the Spatial Anchor and Temporal Orbit, and selecting a beat draws its incoming and outgoing travel arrows.
 
 ---
 
@@ -210,6 +221,14 @@ In addition, for the sake of balance, we consider **18 Billion CE** (`18,000,000
 * Gallifrey time - Time on gallifrey is assumed to be roughly concurrent with the Doctors age. If we assume the Doctor is roughly 400 years old during the first story, set in 1963, it's 1963 on Gallifrey. When he visits Gallifrey during The Deadly assassin, he's approximately 700 years old, so it's 300 years on Gallifrey, the year 2263. This is slightly disrupted at the end of Day of the Doctor, when Gallifrey is moved to the time of the end of the universe.
 
 * If there's nothing in a story to indicate a time period, consider the possibility that the Doctor has only travelled in space since the previous story and not in time.
+* **Dating Priority:**
+  * Preserve an existing plotting value unless better evidence exists.
+  * Order of preference, strongest first: stated or story-internal date; dated external evidence; relative anchors to neighbouring stories (3.2.2, section 6); interpolation; and last of all a chained year (`year-chained`).
+  * Interpolation is the lowest-priority dating method before chaining. The cap of about 2000 years is a maximum working adjustment, not evidence of the year. Flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
+  * Using a neighbouring story's year (`year-chained`) is allowed, but it is the absolute lowest priority: only when there is no other dating evidence. A chained year is a plotting fallback, not evidence. It never establishes a date for another row, so chains are never built on chains.
+  * Do not invent a date. If the evidence is only a proxy, say so in `note` or `sourceNote`.
+  * See 8.5 for stories with little dating evidence, and 7.3 for UNIT dating.
+* **Gallifrey Conventions:** `1963.0` is the First Doctor's departure convention. After that, Gallifrey time follows the Doctor's age, as above.
 
 ### 3.2 Spatial Y-Axis (`SPATIAL_BANDS`: `-03` to `13`)
 Space is stratified into **17 semantic bands** (`MIN_SPACE_Y = -4.0`, `MAX_SPACE_Y = 14.2`):
@@ -238,6 +257,128 @@ Space is stratified into **17 semantic bands** (`MIN_SPACE_Y = -4.0`, `MAX_SPACE
   * **Default Warp Mode:** Uses `applyFocalWarp` around `spaceFocalBand` so all bands remain visible in context.
   * **Centre Lock Mode (`⌖ CENTRE`):** Locks `spaceFocalBand` strictly to the vertical center of the CRT screen with a linear half-span of `8.0 / spaceFocus`.
 
+### 3.2.1 Placement within a spatial band
+
+`y` is the band number plus a fraction. The band, `floor(y)`, says what kind of place it is. The fraction says where in that band.
+
+**Basic rule:** the fraction is the distance from the previous band. A low fraction is close to the previous band and a high one is far from it. Beats in the same place share a `y`. Beats in different places get different values.
+
+#### Bands from Earth outwards
+
+| Band | What it covers | How to place within it |
+|---|---|---|
+| 00 | Totter's Lane / Shoreditch | Totter's Lane itself is lowest (about 0.1; the exact series origin `0.000` in 3.2 is the coordinate origin, not a story location). The wider Shoreditch area, such as Coal Hill School and the Globe, is about 0.3-0.6. |
+| 01 | Greater London | Low values near Shoreditch and the City (about 1.05-1.3). Central London is about 1.4. Outer London, such as Wimbledon, is about 1.8. |
+| 02 | Home Counties | Low values near London, higher values towards the coast, such as Sussex at about 2.6-2.7. |
+| 03 | England | Southern and central England is low. Northern England is high. |
+| 04 | UK and the British Isles (including Ireland and the Isle of Man) | The nearest parts to England, such as Wales, are low (about 4.3). The Isle of Man and Ireland sit in the middle to upper range. The far north and the Scottish isles are highest (about 4.7-4.8). |
+| 05 | Europe | The nearest to the UK, such as Normandy, is lowest (5.1). Germany is about 5.4. The furthest from the UK, northern Russia, is about 5.9. |
+| 06 | Earth (global) | The Near East and North Africa are low. The Pacific and Antarctica are high (Antarctica is about 6.9). |
+| 07 | Earth orbit | Fraction by distance from Earth. |
+| 08 | The Moon | Fraction by distance from Earth. |
+| 09 | Inner solar system | By distance from Earth. Mars is about 9.4, the Sun 9.7, and the asteroid belt 9.9, as far as you can get while still in this band. |
+| 10 | Outer solar system | Jupiter is the first planet in this band, so 10.1. Further bodies climb towards 10.9. |
+
+At sea, place the beat by geography. A shipwrecked Armada galleon off Ireland or Scotland is about 5.1-5.15, just above Normandy.
+
+#### Bands with no real distance
+
+- **11 Human Empire and 12 Alien Worlds:** each location gets its own value, so different places don't pile up at one point. Anywhere the story marks as remote (for example "remote frontier planet", "edge of the sector" or "unmapped") gets 0.85 or higher. Everything else stays below 0.85.
+- **13 Gallifrey:** the lowest point, 13.01, is the Panopticon in the Capital. Values climb with distance from the Capital. Time Lord stations off the planet are higher.
+
+#### Bands below zero
+
+- **-02 Pocket universes:** each pocket universe has its own base value. If the Doctor visits several places inside one, those places get values very close together, within about +/-0.02 of the base.
+- **-03 Vortex and other dimensions:**
+  - Each Doctor has a personal spot in the vortex, for beats where the TARDIS is in the vortex. The First Doctor is -2.11, the Second -2.12, and so on.
+  - Every named dimension is a distinct place with its own value, different from any Doctor's vortex spot. Examples are the Toymaker's realm and the Land of Fiction.
+
+#### If a story is vague
+
+- If the source names only a country or region, use the middle of that region's range.
+- If it names nothing, use the middle of the band (x.5).
+
+#### Note
+
+The fractions are judgement calls, not measurements. In bands 11-12, apart from the "remote" rule, values are spread out only to avoid overlap.
+
+### 3.2.2 Placing extra-solar stories in time and space
+
+These rules cover stories set outside the solar system (bands 11–12, plus dimensional and parallel settings). They add to the spatial band rules (3.2.1) and the dating rules (3.1).
+
+#### 1. Decide the species before the year
+
+Classify the main population of the setting as **human**, **alien** or **unknown**.
+
+| Class | Year treatment |
+|---|---|
+| Human | Apply the distance floor (rule 4). |
+| Alien | No floor. Use a stated period or clue; otherwise chain from the previous story's year. |
+| Unknown | Use the earliest reading that fits. Do not floor by default. Add `species?` to the note. |
+
+Assume people are human unless the evidence says otherwise.
+
+#### 2. Evidence for "human" (strongest first)
+
+1. The story or synopsis says the people are human, or Earth colonists.
+2. Earth cultural references, such as 20th-century paintings, karaoke or Earth brands.
+3. Earth-style names and institutions.
+4. Human-only titles such as a monarchy are weak evidence and never count alone.
+
+#### 3. Evidence for "alien"
+
+1. A named non-human species is central to the setting.
+2. The setting is another galaxy or another dimension.
+3. The wiki describes the world as alien-inhabited. Having a wiki page is not enough: many human colony worlds have pages too. Judge by what the page says about the inhabitants.
+4. Alien-sounding names are weak evidence and never count alone.
+
+An explicit statement in the story or synopsis outranks a wiki description.
+
+The default for an alien setting, like the other defaults in this section, applies only where the evidence hierarchy and the distance floors (section 4) give nothing better. A date stated in the story overrides it.
+
+#### 4. Floor by distance, not one flat 2100
+
+- Human, in another star system: year 2100 or later.
+- Human, far outside the Milky Way (the Large Magellanic Cloud, Andromeda and beyond): year 3000 or later.
+- A stated period always wins over the floor. If the floor moves a year, say so in the note.
+
+#### 5. Reading vague period words
+
+| Phrase | Year to use |
+|---|---|
+| "near future" | 2100–2200 |
+| "the future" | 2200–2500 |
+| "far future" | 3000s |
+| "distant future" | 5000s |
+| "very far future" | 10,000 or later |
+
+These apply to human settings. For aliens, use the chain rule instead.
+
+#### 6. Anchor to neighbours
+
+- "Not far from X" sets both the band fraction and the year: cluster the fractions near X's.
+- Stories that share a setting or series share a base position, with their places clustered within about ±0.02. Examples are the Stockbridge stories and the Concordium stories.
+
+#### 7. Band 12 fractions
+
+- Use the remote fractions (0.85 and above) only for narratively remote places: other galaxies, distinct realms and "edge of the universe" settings.
+- Keep ordinary colony and trade worlds below 0.85.
+
+#### 8. Parallel and alternative worlds
+
+- "Alternative Earth" and "other dimension" settings go in the parallel and pocket bands (−1 to 0 for parallel Earths).
+- Ships and stations orbiting such a world share its cluster.
+- The visit takes the Doctor's home-time year. The floor does not apply.
+
+#### 9. Mark the confidence
+
+Record each guess so it can be audited. Add a short tag to the note:
+
+- `species?` when the species was inferred or unknown.
+- `year-chained` when the year was taken from the previous story.
+- `year-floored` when the 2100 or 3000 floor was applied.
+- `year-placeholder` when the setting itself is unconfirmed.
+
 ### 3.3 3D Personal-Timeline Braid (`project3DPoint`)
 When **`🎲` (`state.threeDMode`)** is active:
 * Each beat's sequential index $i \in [0, N-1]$ along the Doctor's personal life is mapped to a depth axis $z \in [-160, +160]$ (also supporting focal warping via `⇄ X: TIME / 🧬 Z: PERS`).
@@ -247,6 +388,106 @@ When **`🎲` (`state.threeDMode`)** is active:
 ### 3.4 Trajectory Routing & Centripetal Catmull-Rom Splines
 * **Trajectory Routing:** Sequential beats within the same `series`/`doctor` connect chronologically. Beats sharing a `branchId` (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) fork cleanly from `branchFromId` (or `lastMainPt`) and link along their own dashed branch line without polluting the main timeline spine.
 * **Catmull-Rom Splines (`〰️`):** When enabled, each segment $(p_1, p_2)$ looks up its neighboring waypoints $(p_0, p_1, p_2, p_3)$ and evaluates a **centripetal Catmull-Rom spline ($\alpha = 0.5$)** over 16 sub-steps (`evalCentripetalCatmullRom`), preventing self-intersecting cusps on sharp space-time jumps.
+
+---
+
+### 3.5 Multi-Doctor Story Rules
+
+These rules say how to turn a multi-Doctor story into beats under the rules in section 5.3. The worked example is *The Five Doctors*. The rules apply to every multi-Doctor story.
+
+#### 1. Which stories count
+
+- The primary guide is the Tardis wiki "List of multi-Doctor stories". If, in the course of other investigations, a story that is not on the list might be a multi-Doctor story, investigate it further. There is no need to check every story for this.
+- Exclude the "Manifestation" section.
+- *Zagreus* is an Eighth Doctor story only. The other Doctors, the Brigadier and the rest are holographic or memory avatars created by the TARDIS and the Doctor's mind, and are killed by Rassilon's sword in the end. Romana II, Leela, K9, Braxiatel and Rassilon are real. In general, a Doctor who appears only as an avatar, projection, hallucination or voiceover in the lead Doctor's mind or TARDIS does not count as a Doctor in the story.
+- *Past Lives*, *The Artist at the End of Time*, *A Genius for War* and *Two's Company* are degeneration stories. They collapse to War Doctor rows.
+- *The Lost Magic* is Twelfth Doctor only. *Master* (#49) is Seventh Doctor only.
+- Sections such as Imposters, Lookalikes, Same incarnation and Memory do not make a story multi-Doctor.
+- Each Doctor who really appears gets at least one entry in their own file.
+
+#### 2. One Doctor per beat
+
+- A beat has no more than one Doctor. Two Doctors in the same place means two beats at the same location and date, one per Doctor.
+- Beats are split by the usual rules in section 5.3: a new spatial band, a new period of one month or more, or a new planet or dimension. Any TARDIS or vortex travel is a new beat.
+- A time scoop counts as travel, so being scooped starts a new beat.
+
+#### 3. Companion-only beats
+
+- Notable solo moments for companions or other characters are beats too (for example Susan alone, or Sarah Jane and K9 alone in the story *The Five Doctors*).
+- These beats have no Doctor. As in the main list, the main character goes in the Doctor column, and the beat is flagged as a companion timeline.
+- Only notable solo moments get a beat. A character travelling to a meeting point is not enough, such as the Brigadier going to UNIT HQ from an unknown place just prior to the story *The Five Doctors*.
+
+#### 4. The friends and foes columns
+
+- The single `companions` column is replaced by two columns: `friends` and `foes`. Together they list only characters physically with that Doctor in that beat. They are not the story's whole cast.
+- Every character in `cast_list.csv` is tracked, whether or not they are a true companion. Each character is assigned to one side by who they are, not by how they behave in one story: allies, companions and K9 are friends; villains and adversaries are foes. The Master is always a foe, even when being friendly. K9 is always a friend.
+- Vehicles and other characters that fit neither side are assigned a side in `cast_list.csv` by the owner (see 8.6).
+- Companions stay with their traditional Doctor unless the story shows them travelling with someone else. Once they travel together, they stay together for the rest of the story. Example: the Brigadier joins the Second Doctor in *The Five Doctors*. Unless they are explicitly separated. Example: The third Doctor and Sarah Jane are with Bessie in the story *The Five Doctors*, but by the time they meet up with the fifth Doctor, Bessie has been left behind.
+- Phantoms and avatars are not tracked, even if some sources list them (Liz, Mike Yates, Jamie and Zoe in *The Five Doctors*, and the Brigadier and the other Doctors in *Zagreus*).
+- Separate the names with a comma and a space. Use the cast list's dataset key (for example Brigadier, The Master, Jo Grant).
+
+#### 5. Lead Doctor and antagonists
+
+- The lead Doctor is generally the latest Doctor in the story. Cross-check this against the range the story belongs to, and mark the choice as inferred when it is a guess.
+- Foes and other non-friend characters are tagged with the lead Doctor's beats, unless the story clearly places them with another Doctor. This default applies only where the character is physically with that Doctor in that beat. A beat with no physical co-presence is not populated from it. Record story-level attribution separately, in `note` or the research CSV.
+
+#### 6. Untelevised or unseen follow-up
+
+- If a story implies a return trip that is not shown (returning a companion home, going back to a location), it gets its own beat, marked untelevised.
+- After such a return the Doctor travels on solo, unless the story says otherwise. `Solo` still needs positive evidence under 5.2, and an inferred return alone does not satisfy it.
+- A divergent timeline is a branch. Beats in the branch carry a branch id, and the branch's own stories follow it.
+
+#### 7. Dating and ordering
+
+- Order beats by in-universe date, not by story order. The story order is kept in `seq` and in the notes. This is for dating and for calendar-sorted review views only. The stored personal sequence and the production array keep the Doctor's personal order (6.1, 8.1) and are never re-sorted by date.
+- Gallifrey beats that happen at the same time share a date. Order them by how they overlap in the story.
+- Gallifrey time follows the Doctor's age (about 2263 for the Fourth Doctor, 1963 for the First Doctor at about 400).
+- If the setting is uncertain, the previous beat's year for the same Doctor can be used as an absolute last resort, only when no other dating evidence exists, and the note is tagged `year-chained`.
+- Multi-Doctor stories for the Second Doctor mostly go in the Season 6B block, which follows *The War Games* and precedes his regeneration. See build_guide.md *Section 7.2 - The Second Doctor* for detailed reasoning.
+- Multi-Doctor stories for the First Doctor mostly go during his excursion partway through the story *The Massacre* see build_guide.md *Section 7.1 - The First Doctor* for detailed reasoning.
+
+#### 8. Worked example: *The Five Doctors*
+
+| Beat | Who | Where and when | Notes |
+|---|---|---|---|
+| a | Susan | Future London (uncertain) | Companion-only. Time scooped |
+| b | First Doctor | Earth, during *The Massacre* | Time scooped |
+| c | First Doctor, Susan | Gallifrey, Death Zone | |
+| d | First Doctor, Susan | Susan's previous location | Untelevised return. The Doctor travels on solo |
+| e | Second Doctor, Brigadier | UNIT HQ, 1983 | They meet there. Time scooped |
+| f | Second Doctor, Brigadier | Gallifrey, Death Zone | |
+| g | Second Doctor, Brigadier | UNIT HQ, 1983 | Untelevised return. The Doctor travels on solo |
+| h | Sarah Jane, K9 Mark III | Probably Ealing, 1983 | Companion-only. Sarah Jane time scooped, K9 left behind |
+| i | Third Doctor, Bessie | UK, UNIT era | Time scooped |
+| j | Third Doctor, Sarah Jane, Bessie | Gallifrey, Death Zone | Bessie is left behind at some point |
+| k | Third Doctor, Sarah Jane | Gallifrey, Death Zone | |
+| l | Third Doctor, Sarah Jane | Sarah Jane's home, 1983 | Untelevised return. What happens to Bessie is unknown |
+| m | Fourth Doctor, Romana II | Cambridge, 1979, during *Shada* | Time scooped |
+| n | Fourth Doctor, Romana II | Time Eddy in the vortex | Between 1979 and Gallifrey time |
+| o | Fourth Doctor, Romana II | Cambridge, 1979 | Untelevised return, creating a divergent timeline. The Eighth Doctor has *Shada* with Romana II and K9 Mark II in it |
+| p | Fifth Doctor, Tegan, Turlough | Eye of Orion, alien world | The Doctor takes ill and goes to Gallifrey |
+| q | Fifth Doctor, Tegan, Turlough, Borusa | Gallifrey, Panopticon | |
+| r | Fifth Doctor, Tegan, Turlough, Borusa, The Master, Rassilon | Gallifrey, Death Zone | |
+
+- Date order: b, i, m, o, e, h, g, l, a, d, p, n, then the Gallifrey beats.
+- The Gallifrey beats (c, f, j, k, q, r) are roughly concurrent. j lines up with q, k lines up with r, and c and f span j and k as well as q and r.
+- The Fifth Doctor leads, so The Master, Borusa and Rassilon are tagged with his beat.
+
+#### 9. Defaults when the source is thin
+
+- Give each Doctor whose direct presence is supported one beat at the shared location and date. A Doctor whose presence is only listed is marked "presence unconfirmed" and is not plotted until it is supported (8.2).
+- Take the lead from the latest Doctor and the story's range.
+- Mark everything inferred and tag the note `lead?` or `structure?`.
+- Add a note saying which source would settle it.
+
+#### 10. Evidence of presence
+- Each Doctor's presence is judged on its own evidence. The criterion is explicit, direct, individual presence, not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation.
+- A source that lists two Doctors without saying whether they meet neither establishes nor rules out either Doctor's presence. Do not assume a meeting, and do not assume that separate strands mean absence.
+- Never manufacture a visit.
+- Within one incarnation, never duplicate a scene already embedded in that Doctor's own beat; cross-reference it instead. This never suppresses another Doctor's independently supported beat.
+- Games take the latest Doctor unless the narrative has the Doctors meet.
+- Holograms are excluded unless the recording time is indicated.
+- Separate mental projections, telepathy and recaps from physical flashbacks that are genuinely new.
 
 ---
 
@@ -269,6 +510,8 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
 ## 5. Data Schema & Editorial Rules for Maintainers
 
 ### 5.1 JSON File Structure (`data/doctor_XX.json` & `data/spinoffs.json`)
+
+The example below shows the current stored schema, which still uses the legacy `companions` column. The target vocabulary (`friends`, `foes`, `short`, `mini`) is described in 5.2 and 5.2.1 and is not yet in the stored data or the app's nine category buttons.
 
 ```json
 {
@@ -311,16 +554,49 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
 * **`year`** *(number, required)*: Numeric astronomical/decimal year for X-axis plotting (negative for BCE, decimal fractions `.00`–`.99` for months/days, e.g. `1963.896` = Nov 23, 1963).
 * **`yearLabel`** *(string, required)*: Human-readable date string shown in tooltips and Telemetry Inspector.
 * **`y`** *(number, required)*: Spatial coordinate (`-3.9` to `13.9`), where `Math.floor(y)` maps to one of the 17 `SPATIAL_BANDS`.
-* **`transit`** *(string)*: `"origin"`, `"vortex"`, `"local"`, `"summons"`, `"scoop"`, `"eddy"`, or `"variant"`.
-* **`category`** *(string, required)*: One of `"tv"`, `"spinoff"`, `"novel"`, `"audio"`, `"comic"`, `"stage"`, `"game"`, `"short"`, `"untelevised"`.
-* **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"`.
+* **`transit`** *(string)*: `"origin"`, `"vortex"`, `"local"`, `"space"`, `"stationary"`, `"scoop"`, `"eddy"`, or `"variant"`.
+  * `"local"`: conventional travel on a planet.
+  * `"space"`: travel between planets or in space (replaces the older `"ship"`).
+  * `"stationary"`: the Doctor stays put.
+  * `"scoop"`: any time the Doctor is transported against his will. The former `"summons"` is merged into it and retired.
+  * Existing stored values (for example `"summons"` or `"ship"`) are not migrated by this guide, and the wider transit review (eddy, blank values) is deferred.
+* **`category`** *(string, required)*: One of `"tv"`, `"spinoff"`, `"novel"`, `"audio"`, `"comic"`, `"stage"`, `"game"`, `"short"`, `"mini"`, `"untelevised"`. See 5.2.1 for what belongs in each.
+  * Novels and novellas are `"novel"`. `"short"` is a short text story (anything shorter than a novella, including annual and anthology stories). `"mini"` is a short screen episode (5.2.1).
+  * `"mini"` is a new category. The old `"mini"` flag and the stored category values are not migrated by this guide, and the app's category buttons need updating (8.6).
+* **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"` (legacy, see `category`), and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
-See cast_list.csv for a complete list of doctors, variants, companions and recurring characters
+* **`friends`** *(string)*: Every character from `cast_list.csv` whose fixed side is friend (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
+* **`foes`** *(string)*: Every character from `cast_list.csv` whose fixed side is foe (villains, adversaries) who is physically with that Doctor in that beat. The Master is always a foe. Side is a fixed property of the character, not of their behaviour in one story (see 3.5, section 4).
+  * `Solo` is used in `friends` only with positive evidence that the Doctor is alone, and never when a foe is physically present. Blank means unknown, not confirmed absence.
+  * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
+  * Individual characters are tracked individually, not as pair or group labels: Ian Chesterton and Barbara Wright, Ben Jackson and Polly Wright, K9 Marks I to IV, and Madame Vastra, Jenny Flint and Strax each have their own entry, so solo or partial appearances can be recorded.
+  * `companions` is the legacy single column. It stays in the stored data and the app until the migration is approved. No data has been migrated.
+See cast_list.csv for a complete list of doctors, variants, companions and recurring characters. It needs a friend or foe side for each character before the split can be applied.
+
+### 5.2.1 Category Definitions
+
+The lists below are examples, not exhaustive. When a story fits none of them, choose by format and ask the owner if it is unclear.
+
+* **`tv`**: Classic series (1963-1989, plus *Dimensions in Time*), the 1996 TV Movie, and the 2005 and later series.
+* **`spinoff`**: *Torchwood*, *The Sarah Jane Adventures*, *K9 and Company*, *Class*, the Australian *K9* series, and BBC-approved companion or UNIT videos such as *Downtime*, *Dæmos Rising*, *P.R.O.B.E.* and *Wartime*.
+* **`novel`**: Novels and novellas, including Virgin New Adventures, BBC Eighth Doctor Adventures and gamebooks (*Decide Your Destiny*, *Crisis in Time*). It excludes adaptations of stories from other media.
+* **`short`**: Short text stories shorter than a novella, including *Short Trips*, and text stories in annuals and magazines.
+* **`audio`**: Big Finish Productions, AudioGO, *The Ghosts of N-Space* and *The Pescatons*.
+* **`comic`**: TV Comic, comic stories in annuals, IDW, Titan Comics and *Doctor Who Magazine*.
+* **`stage`**: *Seven Keys to Doomsday*, *The Ultimate Adventure* and *Time Fracture*.
+* **`game`**: BBC-approved computer and board games, including the FASA RPG, *Doctor Who Electronic Board Game*, *Battles in Time*, *Mines of Terror*, *Destiny of the Doctors* and *Edge of Time*.
+* **`mini`**: Short screen episodes: any story that is complete in under 15 minutes. Length is the whole story, not the individual episode: a serial of short episodes counts its total running time, so *The Infinite Quest* (twelve episodes of 3-4 minutes, about 40 minutes in all) is `tv`. *Dimensions in Time* is the exception and stays `tv`. Examples: *Rain Gods*, *Dermot and the Doctor*, *Music of the Spheres*, *Attack of the Graske*, *Search Out Science*, *A Fix with Sontarans*, *Disney Time*, sketches from other shows, and the Ninth Doctor on *Blue Peter*. Animations follow the same length rule: under 15 minutes in total is `mini`, and longer is `tv` (for example *The Infinite Quest*, *Dreamland*, *Real Time* and the Eighth Doctor version of *Shada*).
+* **`untelevised`**: Events the Doctor has taken part in, places he has visited and people he has met that are referenced in other stories without being shown directly, with the timeline placement inferred from context. They are drawn with dashed trajectories and hollow ring nodes. Mentioned-only items are not placed (8.4).
+
+### 5.2.2 Variants (`variant` flag)
+
+Noted BBC-approved variants (examples, not exhaustive): Trevor Martin (*Seven Keys to Doomsday*), Richard E. Grant (*Scream of the Shalka*), the *Curse of Fatal Death* Doctors, Big Finish *Unbound* Doctors, the Web of Caves Doctor, the Timeless Children Doctors, Morbius Doctors, the Meta-Crisis Doctor, the post-bi-generation 14th Doctor, Muldwych, Merlin and the Curator. Peter Cushing is not a variant: the films are treated as fictional companion-timeline productions, in line with the First Doctor ruling. See `cast_list.csv` for the list in use.
 
 ### 5.3 Beat-Splitting Rulebook (Editorial Standard)
 When adding or auditing stories in any `doctor_XX.json` dataset:
 1. No beat shall contain more than one story
 1. No beat shall contain more than one Doctor
+1. A companion-only beat, where a companion acts apart from the Doctor, is the exception to the rule below that restricts splitting to the Doctor's own travel. See 3.5, section 3 for the cases and for how separate character worldlines are kept.
 1. Any travel by Tardis, time tunnel or vortex manipulator is a new beat, no matter how short the distance
 1. **Split a story into multiple beats ONLY when the Doctor personally travels across:**
    * **Different Spatial Bands** (e.g., Band `01` London $\leftrightarrow$ Band `02` Bedfordshire in *The Dalek Invasion of Earth*, or Band `01` London $\leftrightarrow$ Band `07` Earth Orbit), **OR**
@@ -330,8 +606,8 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
    * Sub-locations remain within the same Spatial Band & Time Period (e.g., Post Office Tower vs. Covent Garden in London).
    * Sub-locations are regions on the same Alien Planet & Time Period (e.g., different zones of Marinus or Vortis).
    * Only companions visit the secondary location while the Doctor stays put.
-   * A location is merely mentioned in dialogue (log as a separate `untelevised` beat instead).
-3. **Multi-Doctor Cross-Listings:**
+   * A location is merely mentioned in dialogue. A bare mention is not enough to place a beat, so record it in the mentions register (8.4).
+3. **Multi-Doctor Cross-Listings** (see 3.5):
    * Every participating Doctor receives their own sequential beat in their respective `doctor_XX.json` (without `"echo"` flags when part of a continuous era such as Season 6B) so each incarnation's personal worldline remains unbroken.
 
 ---
@@ -364,6 +640,11 @@ The script automatically:
 * **Offline Single-File (`file://`):** Open `index.html` directly in any modern browser, click the **Debug (`🐞`)** button in the top-right header, and use **`🎨 LOAD CSS`** and **`📂 LOAD JSON`** (select all 16 JSON files at once) to populate the console.
 
 
+### 6.4 Pre-Output Checklist (for generated HTML)
+* No literal triple backticks inside finished HTML files.
+* No truncation stubs: never leave placeholder comments (such as `<!-- ... existing code ... -->`) in place of complete code.
+* `#canvasWrapper` has an explicit minimum height (`min-h-[340px]`) and a `ResizeObserver`, alongside `DOMContentLoaded` and `window.onload`.
+
 # 7. Story placement
 Some notes on placing of stories and series
 
@@ -381,6 +662,9 @@ Steven Taylor encountered one of the Rocket Men when he was 21 (before he met th
 
 * Season 6b - When the second Doctor is put on trial at the end of The War Games, he is sent to work for the CIA for an extended period before being regenerated this period includes the novel "World Game", most of the second Doctors multi doctor stories and some untelevised adventures
 
+* UNIT dating - *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4) use UNIT dating (see 7.3), and should carry the `unit-date` flag. The replacement dates have not been established yet, so the current dates stand until they are researched and approved.
+* Unplaced solo stories - the slot for these has not been decided. Do not assume it follows the First Doctor's *Massacre* pattern.
+
 The events of the three Doctors
 Miami Beach, 1983 - As seen in "The Name of the Doctor"
 the five Doctors - UNIT HQ, 1983 - Meets the Brigadier and they get picked up in a time scoop
@@ -394,7 +678,17 @@ The events of Day of the Doctor (this is probably the last thing he does before 
 
 ### 7.3 The Third Doctor
 
-The classic series UNIT stories are mostly meant to be set in the 1980s, but there's Mawdryn Undead and a whole heap of other issues. There's clearly some timey-wimey shenannigans happening. Assume "Spearhead from space is 1980" and leave Mawdryn Undead as 1977 and 1983, even though that's a clear contradiction. As for Jo Grants clothes, she's just really retro.
+The classic series UNIT stories were mostly intended to be set in the 1980s, but there are too many issues to support that intention.
+
+* UNIT dating - the 1980s intention is overridden. Use the early to mid 1970s pattern for UNIT stories, and put "(UNIT dating)" in `yearLabel`.
+* Flag every affected beat `unit-date`, so the dates are easy to find and change later if this decision is revisited.
+* *Mawdryn Undead* is left as 1977 and 1983, even though that is a clear contradiction. There's clearly some timey-wimey shenannigans happening. As for Jo Grants clothes, she's just really retro.
+
+* The ultimate adventure - This is a case of the same events happening to two different doctors (see also The Lodger, Human Nature) Usually in this case, the later Doctor takes precedence and the earlier adventure becomes a divergent timeline. So in this particular case, the sixth Doctor is canonical and the 3rd Doctor is divergent
+
+* Seven keys to doomsday - At the start of this story, an alternate 3rd Doctor (possibly from the alternate adventure timeline) dies and regenerates into an alternate 4th Doctor as played by Trevor Martin
+
+* Interference - After the 3rd Doctor arrives on the planet Dust, Faction Paradox manipulate events so that the 3rd Doctor is killed, creating an alternate timeline. As this story is set just before Planet of the Spiders, he regenerates into an alternate 4th Doctor played by Tom Baker. This Doctor takes part in the events of Planet of the Spiders with the only difference being that he survives the Metebelis radiation due to residual regeneration energy healing his body. This means that, unlike the dying 3rd doctor in the original timeline, he does not spend ten years in the vortex, trying to get back to earth. The rest of the fourth Doctors timeline proceeds as before.
 
 ### 7.6 The Sixth Doctor
 
@@ -421,182 +715,141 @@ Some time after that, Mel and Glitz travel back to the time lord station
 
 ### 7.8 The eighth Doctor
 
-The 8th Doctor basically has two timelines, they proceed as follows
+#### Eighth Doctor: Two Timelines (G.U.T.T.E.D.)
 
-Timeline A - The TV movie - The eight Doctors - Dying days - Vampire science - Rest of the BBC Eighth Doctor adventures, ending with The Gallifrey Chronicles (Fear Itself was published later, but takes place earlier )
+The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor needs this; other Doctors do not note timeline A or B.
 
-Timeline B - The TV movie - The eight Doctors - Dying days - Shada - the big finish audio series - Night of the Doctor
+#### The timelines
 
-I'll explain why.
+**Timeline A**: The TV movie, The Eight Doctors, Dying Days, Vampire Science, the rest of the BBC Eighth Doctor Adventures, ending with The Gallifrey Chronicles. (Fear Itself was published later but takes place earlier.)
 
-In timeline A, Gallifrey is destroyed, not just destroyed, erased from all history. This causes the Doctor to lose his memory and spent 100 years living on Earth and healing. After that he reunites with his companions, gradually regaining bits and pieces of his memory (but never completely) Eventually in the novel *The Gallifrey Chronicles* he comes up with a plan to restore Gallifrey, then the series ends, we never see the plan.
+**Timeline B**: The TV movie, The Eight Doctors, Dying Days, Shada, the Big Finish audio series, Night of the Doctor.
 
-But here's what happened. Attempting this plan caused two divergent timelines. In one timeline, the plan fails, Gallifrey is not restored. In both timelines, attempting the plan causes the Doctor to regenerate, in the branch where it failed, he regenerates into the Shalka Doctor, which leads to the Web of Caves Doctor, probably Muldwych and eventually, the Emperor and the Relic
+##### Timeline A
+- Gallifrey is erased from all history. The Doctor loses his memory and lives on Earth for about 100 years.
+- In Sometime Never he gives a crystalline being called Soul a time machine and much of his memory. Soul and the Doctor's adoptive granddaughter Zezzanne crash in Totter's Lane in early 1963. Soul believes he is the First Doctor and Zezzanne becomes "Susan". This is how the Doctor exists at all.
+- In The Gallifrey Chronicles the Doctor plans to restore Gallifrey. The attempt creates two divergent endings, both ending with a regeneration:
+  - Plan fails: Shalka Doctor, then the Web of Caves Doctor, probably Muldwych, the Emperor and the Relic.
+  - Plan succeeds: Gallifrey is restored; the Curse of Fatal Death Doctors follow.
+- Timeline A versions: the broadcast An Unearthly Child, the Third Doctor version of The Ultimate Adventure, the Third Doctor dying on Dust, the Fourth Doctor version of Shada, the Seventh Doctor version of Human Nature.
 
-In the other timeline, the plan succeeds, Gallifrey is restored exactly as it was before. In this branch the Doctor regenerates into the Rowan Atkinson Doctor from The Curse of Fatal Death and then into the other Doctors from that story
+##### Timeline B
+- Follows the known timeline more or less. Soul starts to notice something wrong, and after reliving Shada his Eighth incarnation makes different choices, leading to the Big Finish audios. The Time War still happens and Gallifrey is destroyed, but not erased.
+- Timeline B versions: the pilot version of An Unearthly Child, a First Doctor with one heart, the Third Doctor surviving Dust (no Faction Paradox interference) and dying on Metebelis III, the Fourth Doctor taken out of time in Shada, the Sixth Doctor version of The Ultimate Adventure.
 
-But what about timeline B?
-First we need to answer the question "How can the Doctor and the Tardis exist when Gallifrey is not just destroyed, but erased from history?".
-Shortly before The Gallifrey Chronicles, in the story Sometime Never, the Eighth Doctor encounters a crystalline being called Soul. For reasons, the Doctor gives Soul a time machine and a large part of his memories and sends him on a mission with the 8th Doctors adoptive Grand-daughter Zezzanne. The time machine isn't properly working and they crash land in a junkyard in Totters Lane, early 1963. Soul is confused and thinks he's the first Doctor, Zezzanne changes her name to Susan
+#### Build rules
 
-For the most part, the timeline proceeds more or less as we already know it.
-Timeline A
-The broadcast version of An Unearthly Child, the 3rd Doctor version of The Ultimate adventure, the 3rd Doctors death on the planet Dust, the fourth Doctor version of Shada, the 7th Doctor version of Human Nature
-
-Timeline B
-The pilot version of An Unearthly Child, The first Doctor only having one heart, the 3rd Doctors surviving the planet Dust (no faction Paradox interference) and dying on Metebelis III, the 4th Doctor being taken out of time in Shada, the 6th Doctor version of The Ultimate Adventure
-
-Most discrepancies between TV stories and novellisations can be explained by Timeline A and B
-Death Comes to Time is only in one of these timelines, but it's not clear which.
-
-These discrepancies are too numerous and mostly very small, so there's no need to note timeline A and B outside of the Eighth Doctor continuity.
-
-Over time, the soul Doctor starts to realise that something is up with his timeline, but it becomes much clearer when he regenerates into the 8th Doctor, the version of the Doctor he had known previously and, particularly after reliving Shada, he starts to get some indication of his future. Subconciously realising that his path will lead to the destruction of Gallifrey, he starts making different choices, leading to the Big Finish audio stories, rather than the Eighth Doctor Adventures novels. Unfortunately it doesn't exactly work and leads to the Time War. Gallifrey is destroyed anyway, but at least it's not erased from history this time.
-
-A few more notes.
-In the Eight Doctors, for the most part, the Eighth Doctor travels to see his past selves, his past selves do not travel to meet him, so there's no need for additional beats within their existing stories.
-The Eighth Doctor Adventures novels are all timeline A
-Almost all of the big finish audios are Timeline B (there are a few exceptions, such as "Fitzs story")
-If there are no context clues to suggest what timeline a story is in (EG companions, references to the time war) then look at the publication date. If it's before 2005, it's most likely Timeline A. If it's after 2005, it's most likely timeline B
-
+1. **Trunk and branch.** Timeline B is the trunk (no branch ID). Timeline A beats use `branchId = eighth-A`, branching from the TV movie anchor. `8th-eda` in 3.4 and 5.2 is the legacy value in the stored data. Both are valid aliases until a migration is approved, and none is made here.
+2. **Default.** Big Finish audio is Timeline B, with the exceptions in rules 3 and 5.
+3. **Novel-line companions.** Any story featuring a novel-line companion (Fitz, Anji, Trix, Sam, Izzy, Compassion) goes in Timeline A, unless it also refers to the Time War (or similar), in which case it stays in B. Fitz's Story is a known example.
+4. **Publication date** is only a fallback when there are no other clues: before 2005 is most likely A, after 2005 most likely B. Companions and references (such as the Time War) take priority. Charley and C'rizz stories from 2001-2004 stay in B.
+5. **Out of scope** for the audio rule only (not audio), and still researched with other media: Sometime Never, The Gallifrey Chronicles, Scream of the Shalka, The Curse of Fatal Death. The shared prefix (TV movie, The Eight Doctors, Dying Days) is not audio either.
+6. **Pre-1963 Gallifrey stories** (for example The Beginning, Susan's departure) are unaffected. Soul's crash only matters in Timeline A.
+7. **Death Comes to Time** appears in only one timeline, probably B but unclear. Leave it where it is and add a note.
+8. **The Eight Doctors:** the Eighth Doctor visits his past selves; they do not visit him, so the earlier Doctors' stories need no extra beats.
+9. **Other Doctors' files:** the Third Doctor version of The Ultimate Adventure is a branch from the Sixth Doctor version, which is on the trunk. This matches the A/B split. No A/B tagging is needed outside the Eighth Doctor's continuity.
+10. **Review.** Keep unclear cases flagged in notes, and send the Timeline A list for review once the Eighth Doctor file is built.
 
 ### 7.50 General
-* If a story features humans outside earths solar system, it's almost certainly 22nd century or later. EG The Bounty of Ceres (human mining colony), Etheria (starts with an ambush by space pirates) 
+* If a story features humans outside earths solar system, it's almost certainly 22nd century or later, unless the story states a date or the distance floors in 3.2.2 give something better. EG The Bounty of Ceres (human mining colony), Etheria (starts with an ambush by space pirates) 
+
+### Daleks
+
+* Genesis of the Daleks - 760 CE.
+* *The Daleks* - set at 1260.
+* The invasion of Earth begins in 2164, and *The Dalek Invasion of Earth* story is set in 2174.
+* Use these as reference points for dating all other Dalek stories.
 
 
+# 8. Research Workflow & Evidence Standards
+How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
 
-## 3.2.1 Placement within a spatial band
+### 8.1 Research CSV Conventions
+* **Stable IDs:** original IDs and archived source files are never overwritten. A derived version records before and after values, the rule applied, and an audit line for every disposition change and order mapping.
+* **Cross-media duplicates:** where a duplicate or adaptation is supported, the source IDs link to one retained story.
+* **Child IDs:** created only when a split is supported by evidence. A parent and its children are never both plotted.
+* **Personal-Timeline Anchor (`afterTV`):** each beat is anchored to a TV story in the Doctor's own timeline.
+  * Keep the original `source_afterTV` and the derived personal placement in separate columns.
+  * A beat with no defensible anchor is `Unanchored` (formerly `Undated`). This is a research-only label, and no anchor is invented.
+  * `afterTV` is a research column and is not part of the production JSON schema.
+* **Plot Scopes:**
+  * Plot: `main`, `main: visited divergent world`, `variant`.
+  * Review-only: `nonphysical review` (telepathy, dreams, projections, recaps, regression). These rows are kept in research and review views and are not plotted on the physical timeline (see 8.5, case C).
+  * Non-plot: `non-plot (source retained)`, `non-plot (story parent)`.
+  * A retained non-plot row keeps its source ID but is not plotted.
 
-`y` is the band number plus a fraction. The band, `floor(y)`, says what kind of place it is. The fraction says where in that band.
+### 8.2 Evidence & Confidence Standard
+* **Participation Basis:** separate confirmed direct participation (publisher synopsis or story text) from a title match, and from a bibliography or character-table listing. Exact versus fuzzy title match is not a confidence level.
+* **Evidence Level:** individual visit, story-level, boxset-level, listing-level, or unverified. A boxset-level listing is not a confirmed visit.
+* **Visited versus Mentioned:** record the visited location separately from a location that is only mentioned.
+* **Three Confidences:** participation, date and location are recorded separately. Evidence for one does not raise the others.
+* **Sources:** give the exact URL or file path and, for repository inputs, the pinned commit and the file SHA256.
 
-**Basic rule:** the fraction is the distance from the previous band. A low fraction is close to the previous band and a high one is far from it. Beats in the same place share a `y`. Beats in different places get different values.
+### 8.3 Research Readiness Gates
+Per-Doctor status is reported as gates passed out of ten. It measures research readiness, not verified dates, and it is not a merge or production approval. Partial progress on a gate does not pass it.
 
-### Bands from Earth outwards
+| Gate | Meaning |
+| :--- | :--- |
+| **1** | Pinned source and baseline inventory readback |
+| **2** | Source-ID disposition inventory (all unique source IDs covered) |
+| **3** | Candidate match and duplicate adjudication |
+| **4** | Physical participation evidence and scope |
+| **5** | Date and proxy evidence |
+| **6** | Coordinate and transport safeguards |
+| **7** | Cast evidence |
+| **8** | Personal ordering, Season 6B or equivalent blocks, and owner rulings |
+| **9** | Field audit and original-ID readback |
+| **10** | Integrated candidate, partition and validation |
 
-| Band | What it covers | How to place within it |
-|---|---|---|
-| 00 | Totter's Lane / Shoreditch | Totter's Lane itself is lowest (about 0.1). The wider Shoreditch area, such as Coal Hill School and the Globe, is about 0.3-0.6. |
-| 01 | Greater London | Low values near Shoreditch and the City (about 1.05-1.3). Central London is about 1.4. Outer London, such as Wimbledon, is about 1.8. |
-| 02 | Home Counties | Low values near London, higher values towards the coast, such as Sussex at about 2.6-2.7. |
-| 03 | England | Southern and central England is low. Northern England is high. |
-| 04 | UK and the British Isles (including Ireland and the Isle of Man) | The nearest parts to England, such as Wales, are low (about 4.3). The Isle of Man and Ireland sit in the middle to upper range. The far north and the Scottish isles are highest (about 4.7-4.8). |
-| 05 | Europe | The nearest to the UK, such as Normandy, is lowest (5.1). Germany is about 5.4. The furthest from the UK, northern Russia, is about 5.9. |
-| 06 | Earth (global) | The Near East and North Africa are low. The Pacific and Antarctica are high (Antarctica is about 6.9). |
-| 07 | Earth orbit | Fraction by distance from Earth. |
-| 08 | The Moon | Fraction by distance from Earth. |
-| 09 | Inner solar system | By distance from Earth. Mars is about 9.4, the Sun 9.7, and the asteroid belt 9.9, as far as you can get while still in this band. |
-| 10 | Outer solar system | Jupiter is the first planet in this band, so 10.1. Further bodies climb towards 10.9. |
+### 8.4 Mentions Register (places, events, people and species)
+A mention in dialogue or text is a clue, not a placement. If the Fourth Doctor says he once went to the planet Clom, there may be an untelevised adventure somewhere on his timeline, or on an earlier incarnation's, or "Clom" may be the name of a televised location that was never named on screen. A simple mention does not say which, so it is stored and revisited rather than plotted.
 
-At sea, place the beat by geography. A shipwrecked Armada galleon off Ireland or Scotland is about 5.1-5.15, just above Normandy.
+The same applies to mentions of people and alien races the Doctor says he has met. A mention is not evidence of a meeting on the Doctor's timeline. The earlier meeting may be an untelevised adventure, or the person or species may have already appeared on screen or in another story under another name, or unnamed.
 
-### Bands with no real distance
+* **Storage:** one row per mention in a research CSV (header template in `docs/mentions_register_template.csv`). A mention is never plotted and has no beat ID.
+* **Fields:**
+  * `mention_id` (stable) and `mention_type` (`place`, `event`, `person`, `species` or `other`).
+  * `mentioning_source_id`, `mentioning_story` and `mentioning_doctor`.
+  * `mention_wording` (a short paraphrase, not a long quote), `mentioned_subject` and `source_ref` (URL or pinned file).
+  * `candidate_resolutions`: `untelevised beat on this Doctor`, `untelevised beat on an earlier incarnation`, `already-seen location, person or species under another name or unnamed`, `unresolved`. More than one can be listed.
+  * `evidence_for` and `evidence_against`, as they accumulate, with references, and a `confidence` (`none`, `low`, `medium`, `high`).
+  * `status`: `open`, `promoted` (a beat now exists) or `closed` (resolved as a name for an existing location or beat), plus `resolved_beat_id` and `last_reviewed`.
+* **Promotion:** only under the evidence standard in 8.2 and the beat rules in 5.3. Promotion adds a new beat and leaves the register row in place, marked `promoted`.
 
-- **11 Human Empire and 12 Alien Worlds:** each location gets its own value, so different places don't pile up at one point. Anywhere the story marks as remote (for example "remote frontier planet", "edge of the sector" or "unmapped") gets 0.85 or higher. Everything else stays below 0.85.
-- **13 Gallifrey:** the lowest point, 13.01, is the Panopticon in the Capital. Values climb with distance from the Capital. Time Lord stations off the planet are higher.
+### 8.5 Placing Stories with Thin Evidence
+Every plot candidate needs a location, a date and a place in the Doctor's own timeline. Retained non-plot source rows do not. When the source gives little, deduce what the evidence supports, label anything that is only a proxy, and say what would settle it. Keep three questions separate: whether the Doctor took part, where and when the story is set, and where it falls in the Doctor's personal order.
 
-### Bands below zero
+* **A. A Published Story with Thin Metadata:** the Doctor's participation must itself be independently supported (8.2). Cast metadata alone does not prove it.
+  * **Personal order:** a cohort window (the span of the Doctor's own timeline in which a companion line-up travels) constrains personal order only. It says nothing about the calendar year, because the same crew can travel from ancient Rome to the distant future. Mark the order inside the window as not exact.
+  * **Year:** use a midpoint only between defensible calendar anchors relevant to the story's actual setting, written with a "~" in `yearLabel` and flagged `year-placeholder` or `year-interpolated`. Otherwise use a documented, owner-approved proxy, or keep the year unknown until evidence arrives. A proposed proxy goes to the owner and is not applied unilaterally.
+  * **Band and `y`:** use the middle of a band or region (3.2.1) only after the band has been inferred from the story's setting. Never infer a band from the companion cohort.
+  * **Stacking:** offsets used to separate stories in one place are for presentation and order only. They are labelled, deterministic, never presented as evidence, and never move a coordinate across a band boundary.
+  * Record a low `confidence` and state in `sourceNote` what the placement rests on and what would settle it.
+* **B. A Mention with No Story:** do not plot it. Record it in the mentions register (8.4).
+* **C. Unproven or Non-Physical Presence:** keep the source row with its scope label and do not plot it. Preserve the difference between a known non-physical appearance (a dream, telepathy, projection, recap, regression) and unknown participation. Plot only when a synopsis or story text establishes direct presence. Direct presence settles participation only; date and location confidence are not resolved by it.
+* **Reviewing and Promoting:**
+  * Give each thin-evidence row a `last_reviewed` date and a short note of what evidence would settle it (a publisher synopsis, a named location, a cast list, a dated reference).
+  * A row moves up in participation, date or location confidence only on evidence for that one. A title match, bibliography listing or boxset-level listing is not direct-participation evidence.
+  * A thin placement is never evidence for another row. A proxy or neighbouring year may date a neighbouring story only as the absolute lowest priority, when no other evidence exists, tagged `year-chained` (3.1, 3.5 section 7). It is a plotting fallback, not evidence. It is never used as evidence for a row that has its own dating evidence, and a chained year never dates another row.
 
-- **-02 Pocket universes:** each pocket universe has its own base value. If the Doctor visits several places inside one, those places get values very close together, within about +/-0.02 of the base.
-- **-03 Vortex and other dimensions:**
-  - Each Doctor has a personal spot in the vortex, for beats where the TARDIS is in the vortex. The First Doctor is -2.11, the Second -2.12, and so on.
-  - Every named dimension is a distinct place with its own value, different from any Doctor's vortex spot. Examples are the Toymaker's realm and the Land of Fiction.
+### 8.6 Decisions & Pending Items
+**Decided (owner, 11 Dec 2026). The guide is updated; no data has been migrated.**
+* **Multi-Doctor rules (3.5) govern**, including the friends and foes columns (everyone from `cast_list.csv` physically with the Doctor in that beat). The legacy `companions` column is historical and is replaced by friends and foes pending migration approval and tagging antagonists with the lead Doctor. The Tardis wiki list is the primary guide for multi-Doctor stories, not a mandatory test.
+* **Chained years** are allowed as the absolute lowest dating priority, tagged `year-chained`. Thin multi-Doctor stories get a beat only for Doctors whose presence is supported.
+* **Transit vocabulary:** `origin`, `vortex`, `local`, `space`, `stationary`, `scoop` (with `summons` merged in), `eddy`, `variant` (5.2).
+* **Dalek chronology:** *The Daleks* is set at 1260 (see "Daleks" in section 7).
+* **UNIT dating:** the early to mid 1970s pattern, flagged `unit-date`, overriding the 1980s intention (7.3). It applies to the Second Doctor's *The Web of Fear* and *The Invasion* (7.2).
+* **Mentions** of places, events, people and species are stored in the register, not plotted (8.4).
 
-### If a story is vague
-
-- If the source names only a country or region, use the middle of that region's range.
-- If it names nothing, use the middle of the band (x.5).
-
-### Note
-
-The fractions are judgement calls, not measurements. In bands 11-12, apart from the "remote" rule, values are spread out only to avoid overlap.
-
-
-
-
-
-
-Daleks
-The events of the first doctor story "the daleks" are about 500 years after the thousand years war. I'm going to assume that the first doctor was trying to return ian and barbara home after "an unearthly child" he managed to travel in time, but got the space all wrong. So "the daleks" is set in 1963, meaning the thousand years war ended about 1450. Use this as a reference point for dating all other Dalek stories
-
-
-
-The ultimate adventure - This is a case of the same events happening to two different doctors (see also The Lodger, Human Nature) Usually in this case, the later Doctor takes precedence and the earlier adventure becomes a divergent timeline. So in this particular case, the sixth Doctor is canonical and the 3rd Doctor is divergent
-
-Seven keys to doomsday - At the start of this story, an alternate 3rd Doctor (possibly from the alternate adventure timeline) dies and regenerates into an alternate 4th Doctor as played by Trevor Martin
-
-Interference - After the 3rd Doctor arrives on the planet Dust, Faction Paradox manipulate events so that the 3rd Doctor is killed, creating an alternate timeline. As this story is set just before Planet of the Spiders, he regenerates into an alternate 4th Doctor played by Tom Baker. This Doctor takes part in the events of Planet of the Spiders with the only difference being that he survives the Metebelis radiation due to residual regeneration energy healing his body. This means that, unlike the dying 3rd doctor in the original timeline, he does not spend ten years in the vortex, trying to get back to earth. The rest of the fourth Doctors timeline proceeds as before.
-
-
-Wink (Out of Time) -solo (but also with 10th doctor)
-Two's Company - war doctor degeneration story, don't count it here 
-The Union (Once and Future) - multi-doctor, susan, river song, no other companions
-Legacy of Blood (Christmas: It's a Wonderful War) - Leela and Ellie Higson. The fourth Doctor left Leela on Gallifrey, sometime later Romana returned to Gallifrey and they started working together. Romana sent Leela on a mission to Victorian London where she lived for a while and met Jago & Litefoot. This story happens during that period. Ellie Higson is an associate of Jago & Litefoot
-Dust Devil (Doctor of War 1: Genesis) - Peri
-Judoon in Chains and The Carrionite Curse (Classic Doctors, New Monsters) - One off companions that don't need tracked
-Together in Eclectic Dreams (Classic Doctors, New Monsters)
-The Meddling Monks (Dark Gallifrey) - No companions, but it does feature the Monk, so that should be tracked
-Collision Course (The Legacy of Time) - This has Leela and Romana, but they're not travelling with the sixth Doctor. It's a multi-doctor story with the fourth doctor as the lead. The sixth doctor is travelling solo
-River of Death (Audio Originals) - Peri
-Moon Graffiti and Vigil (Tales from the TARDIS Vol 1) - Peri
-
-
-Daleks Invade Zaos  John and Gillian? Confirm their presence
-The World Shapers Jamie?  Is anyone else travelling with him?
-Comic Relief Comic  Unresolved  Victoria, Ben and Polly, or different Doctor groupings?
-Where's the Doctor? Jamie?  Confirm Second Doctor grouping
-A Stitch in Time  Victoria? Is Jamie also present?
-Firelight Jamie?  Confirm full companion roster
-Timeslip  Unknown Solo or accompanied?
-Funhouse  Unknown Which companions?
-Running to Stay Still Unknown Which companions?
-Supremacy of the Cybermen Unknown Second Doctor-specific companions
-The Lost Dimension  Unknown Second Doctor-specific companions
-The Test of Time  Unknown Solo or accompanied? - Solo
-
-
-So for multi-doctor stories, let's take the five doctors as an example. 
-this story has five doctors
-Each doctor visits two locations within the story
-Four of the doctors have untelevised adventures as a result of the story
-Each doctor has at least one companion
-Some of the companions have their own beats
-I'll list these beats by character first and then the order they happen in the story
-beat - a - Susan - Location and time uncertain, but presumably future london
-beat - b - 1st Doctor - On earth during the story "The massacre", gets picked up by time scoop
-beat - c - 1st Doctor, Susan - Gallifrey, death zone
-Beat - d - 1st Doctor, Susan - untelevised -  Return to Susans previous location, the doctor then travels on solo
-beat - e - 2nd Doctor, Brigadier - UNIT HQ, 1983 (they meet there but didn't travel there together, however the brigadier going to UNIT HQ from an unknown location isn't enough to warrant a beat), they get picked up by time scoop
-beat - f - 2nd Doctor, Brigadier - Gallifrey, death zone
-Beat - g - 2nd Doctor, Brigadier - untelevised -  Return to UNIT HQ, 1983, the doctor then travels on solo
-Beat - h - Sarah Jane, K9 MK III - Location uncertain, possibly Ealing, 1983. Sarah Jane gets picked up by Time scoop, leaving K9 behind
-Beat - i - 3rd Doctor, Bessie - Time and location uncertain, but he knows Sarah Jane, so this is likely england during the UNIT era. they get picked up by time scoop
-Beat - j - 3rd Doctor, Sarah Jane, Bessie - Gallifrey, death zone. They all meet up, at some point bessie is left behind
-Beat - k - 3rd Doctor, Sarah Jane - Gallifrey, death zone.
-Beat - l - 3rd Doctor, Sarah Jane - untelevised -  Return to Sarah Janes home, 1983, the doctor then travels on solo. It's unknown what happens to Bessie or how she's back on Earth by the time of Battlefield
-Beat - m - 4th Doctor, Romana II - Cambridge, 1979, during the events of Shada, they get picked up by a time scoop
-Beat - n - 4th Doctor, Romana II - Time Eddy in the vortex, presumably part way between 1979 and whatever year it is on Gallifrey
-Beat - o - 4th Doctor, Romana II - untelevised - return to Cambridge, 1979. This has created a divergent timeline in which they leave before continuing with the rest of the events of Shada, or the time scoop returns them after the story is over. In this divergent timeline, the eigth Doctor has the adventure Shada with Romana II and K-9 Mark II
-Beat - p - 5th Doctor, Tegan, Turlough - Eye of orion, alien world, time unknown. The Doctor takes ill and travels to gallifrey
-Beat - q - 5th Doctor, Tegan, Turlough, Borusa - Gallifrey, panopticon - lots of shenannigans. but after the first 3 doctors have arrived in the death zone, they travel to the death zone
-Beat - r - 5th Doctor, Tegan, Turlough, Borusa, Master, Rassilon - Gallifrey, death zone
-
-if you want to put them in date order, it's something like
-
-b
-i
-o
-m
-e
-h
-g
-l
-a
-d
-p
-n
-c,f,j-k,q-r are pretty much concurrent, but j lines up with q, k lines up with r, c and f span j and k as well as q and r
-I think that bit makes sense, not sure, I am quite tired.
-
-The key takeaway is that the fifth Doctor is the lead doctor, so unless explicitly noted, any angtagonists are to be tagged with him. Other companions are with their traditional Doctors, unless we have something to show that a particular Doctor travelled with a particular companion. In this case, the Brigadier is not generally considered a traditional 2nd Doctor companion, but there is a scene where they meet up and travel together, so it stays that way for the rest of the story.
-
-Note, some sources list Liz, Mike Yates, Jamie and Zoe as appearing in this story, but they're just phantoms
+**Pending.**
+* **Spatial range versus floor rule:** 3.2 and 5.2 give `y` as `-3.9` to `13.9`, but `Math.floor(y)` for a value below `-3` is `-4`, which is not a listed band. 258 beats in the current data files are below `-3`. The owner needs to decide which governs, and the app's behaviour for these values needs checking. No coordinates are edited meanwhile.
+* **Transit data:** stored values such as `summons` or `ship` have not been migrated, and the wider transit review (eddy, blank transits) is deferred.
+* **Replacement UNIT dates** for *The Web of Fear* and *The Invasion* are not established, so their current dates stand.
+* **Second Doctor solo interlude:** the slot for unplaced solo stories is undecided (7.2).
+* **Dalek data:** the 1260 anchor is not yet applied to Dalek stories in the data files.
+* **Categories (decided, not yet applied):** `short` now means short text stories and `mini` means short screen episodes under 15 minutes (5.2.1). The app needs a button for each and the data needs migrating.
+* **Animations (decided):** animations follow the length rule, measured on the whole story and not per episode. Under 15 minutes in total is `mini`, and longer is `tv`. *The Infinite Quest* is `tv`. Exactly 15 minutes is `tv` under a strict under-15 rule. Stored data is not migrated by this guide.
+* **Legacy research queue:** the original research notes from the old guide tail are kept verbatim in `docs/legacy_research_queue.md` (Wink, The Union, Legacy of Blood, Dust Devil, *Collision Course*, *Daleks Invade Zaos* and the other unresolved comics). Resolve each against the research exchanges before acting.
+* **Axis bounds (pending):** these are three different limits. The plot bounds are `MIN_SPACE_Y = -4.0` and `MAX_SPACE_Y = 14.2` (3.2). The anchor slider runs `-4.0` to `14.0` (2.1). The data range for `y` is `-3.9` to `13.9` (5.2). The y-range ruling above decides whether they stay as they are.
+* **Friends and foes (decided, not yet applied):** the `companions` column is to be split into `friends` and `foes`. The Master is always a foe and K9 is always a friend. Still to do: add a side to every `cast_list.csv` character (owner to rule on vehicles and anyone who is neither), change the app, and migrate the data. The existing `companions` values stay until then.
+* **Low-confidence display:** whether such beats should be drawn differently in the app would change the app and the data schema, so it is an owner choice and is not part of this guide.
