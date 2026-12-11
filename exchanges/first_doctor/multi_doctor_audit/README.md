@@ -6,9 +6,8 @@ Method: for each ID, read the First Doctor row in `conformed_candidate.csv`; sea
 
 Result: all 12 reviewed.
 - **Previously ruled, closed (2):** Stormcage (NEW-1-085) and Sonic Adventure (NEW-1-157).
-- **Resolved or confirmed with The Dude's rulings (4):** Echoes of Future Past (Solo supported; the Seventh Doctor beat needs checking), The Juror's Story (five Doctors, one beat each), All-Consuming Fire (First Doctor and Susan as a framing device; location and date to check), That Time I Nearly Destroyed the World Whilst Looking for a Dress (older Polly only; the First Doctor row proposed as non-plot).
-- **Audited with changes proposed (3):** Five Card Draw (five Doctors meet in a 12th-century castle; dates and the Fifth Doctor's companion disagree), Life from Lifelessness (First Doctor with Susan in the Prague golem tale; date to research), Do You Smell Carrots? (page gives Reading, 1982, not 2000).
-- **Presence unconfirmed (2):** The Golden Door and The Glass Princess (the sources do not name the Doctors).
-- **Ruling needed (1):** Doctor Who: Legacy (the Doctors meet; a shared date and location needs a ruling).
+- **Ruled by The Dude (7):** Echoes of Future Past (Solo supported; the Seventh Doctor beat needs checking); The Juror's Story (five Doctors, one beat each); All-Consuming Fire (framing device only); Looking for a Dress (older Polly only; the First Doctor row proposed as non-plot); The Golden Door (a Sixth Doctor story with shape-shifters posing as the First Doctor, so the First Doctor row is proposed as non-plot); The Glass Princess (First to Eighth Doctors each visit Clio separately, without companions, and never meet: one beat per Doctor and Solo for the First); Do You Smell Carrots? (Reading, 1982).
+- **Changes proposed (2):** Five Card Draw (five Doctors meet in a 12th-century English castle; dates and the Fifth Doctor's companion disagree) and Life from Lifelessness (First Doctor with Susan in the Prague golem tale; date to research).
+- **Ruled, with changes proposed (1):** Doctor Who: Legacy (the Doctors meet in 2024; the First Doctor also goes to Snowcap Base in 1986; two First Doctor beats proposed).
 
 Evidence is Tardis wiki or tardis.guide summaries, so story-level or listing-level, not scene-level. Not claimed: that any legacy cast is verified.
