@@ -330,7 +330,7 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
    * Sub-locations remain within the same Spatial Band & Time Period (e.g., Post Office Tower vs. Covent Garden in London).
    * Sub-locations are regions on the same Alien Planet & Time Period (e.g., different zones of Marinus or Vortis).
    * Only companions visit the secondary location while the Doctor stays put.
-   * A location is merely mentioned in dialogue (log as a separate `untelevised` beat instead).
+   * A location is merely mentioned in dialogue. A bare mention is not enough to place a beat. Record it in the mentions register (5.8) and promote it to an `untelevised` beat, or to the name of an already televised location, only when enough evidence has accumulated.
 3. **Multi-Doctor Cross-Listings:**
    * Every participating Doctor receives their own sequential beat in their respective `doctor_XX.json` (without `"echo"` flags when part of a continuous era such as Season 6B) so each incarnation's personal worldline remains unbroken.
 
@@ -346,14 +346,14 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
 * Preserve an existing plotting value unless better evidence exists.
 * Interpolation is the lowest-priority dating method. A cap of about 2000 years is a maximum working adjustment, not evidence of the year. Flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
 * Human settings in other star systems are 2100 or later, and the near future is 2100 to 2200. These are working proxies for undated stories only. They never override an explicit source date or an owner ruling.
-* The research rulings use early to mid 1970s UNIT dating (flag `unit-date`, and "(UNIT dating)" in `yearLabel`). Owner decision (11 Dec 2026): this applies to the Second Doctor's *The Web of Fear* and *The Invasion*. It does not override section 7.3, which keeps the owner's Third Doctor convention (*Spearhead from Space* as 1980). See 5.7 item 5 for the contradiction.
+* UNIT stories use early to mid 1970s UNIT dating (flag `unit-date`, and "(UNIT dating)" in `yearLabel`). Owner decision (11 Dec 2026): this applies to the Second Doctor's *The Web of Fear* and *The Invasion*. Owner decision (11 Dec 2026): this overrides the 1980s intention described in section 7.3, so the 1970s pattern is used for UNIT stories. Every such row carries `unit-date`, so the dates can be found and changed later if the decision is revisited.
 * *The Daleks* is set at 1260 (owner decision, 11 Dec 2026). Other Dalek stories date from that reference: Genesis of the Daleks 760 CE; the invasion of Earth begins 2164; *The Dalek Invasion of Earth* story 2174.
 * Gallifrey time follows the Doctor's age; 1963.0 is the First Doctor's departure convention.
 * Do not invent a date, coordinate or cast. If the evidence is a proxy, say so in `note` or `sourceNote`.
 
 **Personal-timeline anchor (`afterTV`, research CSVs only).** In the research CSVs each beat is anchored to a TV story in the Doctor's own timeline by `afterTV`. A beat with no defensible anchor is `Unanchored` (formerly `Undated`). Keep the original `source_afterTV` and the derived personal placement as separate columns, and never invent an anchor. `Unanchored` is a research-only label. This column is a research aid and is not part of the production JSON schema. The choice of an unplaced-solo interlude for the Second Doctor (the First Doctor uses the *Massacre* interlude) is still pending and must not be assumed to follow the same pattern.
 
-**Multi-Doctor stories.** Follow the multi-Doctor rule in 5.3: each participating Doctor gets at least one distinct, supported beat, with normal 5.3 beat splitting applied. Never manufacture a visit and never duplicate a scene that is already embedded in another Doctor's beat; cross-reference it instead. The criterion is explicit, direct individual presence, not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation. The lead beat is generally the latest Doctor. Separate mental projections and recaps from physical flashbacks that are genuinely new. Do not track phantoms, avatars, imposters or Robot Doctors. Mentions without a physical appearance are evidence only, not an automatic beat (see 5.7 item 6). Holograms are excluded unless the recording time is indicated. Games take the latest Doctor unless the narrative has the Doctors meet. Where a source says only that two Doctors appear and not whether they meet, treat presence as unconfirmed rather than assuming a meeting.
+**Multi-Doctor stories.** Follow the multi-Doctor rule in 5.3: each participating Doctor gets at least one distinct, supported beat, with normal 5.3 beat splitting applied. Never manufacture a visit and never duplicate a scene that is already embedded in another Doctor's beat; cross-reference it instead. The criterion is explicit, direct individual presence, not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation. The lead beat is generally the latest Doctor. Separate mental projections and recaps from physical flashbacks that are genuinely new. Do not track phantoms, avatars, imposters or Robot Doctors. Mentions without a physical appearance are not placed as beats; they go in the mentions register (5.8). Holograms are excluded unless the recording time is indicated. Games take the latest Doctor unless the narrative has the Doctors meet. Where a source says only that two Doctors appear and not whether they meet, treat presence as unconfirmed rather than assuming a meeting.
 
 **Plot scope for research rows.** `main`, `main: visited divergent world`, `variant`, `nonphysical review` (telepathy, dreams, projections, flashbacks, regression), and non-plot rows (`non-plot (source retained)`, `non-plot (story parent)`). A source row that is retained but not plotted keeps its source ID.
 
@@ -383,6 +383,19 @@ Per-Doctor readiness is reported as gates passed out of ten. It measures researc
 10. Integrated candidate, partition and validation.
 Partial progress on a gate does not count as passing it.
 
+### 5.8 Mentions Register (mention-only evidence)
+
+A mention in dialogue or text is a clue, not a placement. If the Fourth Doctor says he once went to the planet Clom, there may be an untelevised adventure somewhere on his timeline, or on an earlier incarnation's, or "Clom" may be the name of a televised location that was never named on screen. A simple mention does not say which, so it is stored and revisited rather than plotted.
+
+Each mention is one row in a research CSV (header template in `docs/mentions_register_template.csv`). It is never plotted and has no beat ID. Fields:
+* `mention_id` (stable), `mentioning_source_id` and `mentioning_story`, `mentioning_doctor`, `mention_wording` (a short paraphrase, not a long quote), `mentioned_place_or_event`, `source_ref` (URL or pinned file).
+* `candidate_resolutions`: `untelevised beat on this Doctor`, `untelevised beat on an earlier incarnation`, `renamed televised location`, `unresolved`. More than one can be listed.
+* `evidence_for` and `evidence_against`, as they accumulate, with source references, and a `confidence` (`none`, `low`, `medium`, `high`).
+* `status`: `open`, `promoted` (a beat now exists; give its ID) or `closed` (resolved as a name for an existing location or beat; give the ID), plus `resolved_beat_id`.
+* `last_reviewed`.
+
+A mention is promoted to a beat only under the normal evidence standard in 5.5 and the beat rules in 5.3. Promotion adds a new beat and leaves the register row in place, marked `promoted`.
+
 ### 5.7 Open Items Needing an Owner Ruling
 
 These are recorded, not resolved.
@@ -390,9 +403,8 @@ These are recorded, not resolved.
 2. **Transit migration (decision recorded, data not changed).** The transit vocabulary is decided in 5.2: `space`, `stationary`, `local`, `scoop` (with `summons` merged in), `origin`, `vortex`, `eddy`, `variant`. Existing stored values (for example `summons` or `ship`) have not been migrated, and research exchanges still do not change transit values. A separate owner-approved migration is needed, and the wider transit review (eddy, blank transits) remains deferred.
 3. **Dalek chronology (decided).** *The Daleks* is set at 1260 (owner decision, 11 Dec 2026). The older paragraph under "Daleks" near the end of 3.2.1, which dates it to 1963, is superseded.
 4. **UNIT dating for the Second Doctor (decided).** UNIT dating applies to *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4). The new dates and the `unit-date` flag have not been applied to the data files; that needs a separate, owner-approved data change.
-5. **UNIT dating versus section 7.3.** The research rulings use early to mid 1970s UNIT dating, while 7.3 says the classic UNIT stories are mostly meant to be set in the 1980s, with *Spearhead from Space* as 1980. 7.3 is unchanged by this guide. The owner should decide how the two fit together, and how the Second Doctor's UNIT stories are placed.
-6. **Mentioned-only locations.** 5.3 says a location merely mentioned in dialogue is logged as a separate `untelevised` beat. The research standard treats mention-only rows as evidence, not an automatic beat. The guide does not supersede 5.3 silently; the owner should rule on which applies.
-
+5. **UNIT dating versus section 7.3 (decided).** The 1980s intention in 7.3 is overridden in favour of the early to mid 1970s pattern, with every affected row flagged `unit-date` so it is easy to change later (owner decision, 11 Dec 2026). The data files are not changed by this guide.
+6. **Mentioned-only locations (decided, mechanism in 5.8).** A bare mention is not enough to place a beat. It is stored in the mentions register and revisited as evidence accumulates.
 ---
 
 ## 6. Build, Testing & Maintenance Workflow
@@ -453,7 +465,7 @@ The events of Day of the Doctor (this is probably the last thing he does before 
 
 ### 7.3 The Third Doctor
 
-The classic series UNIT stories are mostly meant to be set in the 1980s, but there's Mawdryn Undead and a whole heap of other issues. There's clearly some timey-wimey shenannigans happening. Assume "Spearhead from space is 1980" and leave Mawdryn Undead as 1977 and 1983, even though that's a clear contradiction. As for Jo Grants clothes, she's just really retro.
+The classic series UNIT stories were mostly intended to be set in the 1980s, but there are too many issues to support that intention. Owner decision (11 Dec 2026): the 1980s intention is overridden. Use the early to mid 1970s pattern for UNIT stories and flag each affected row `unit-date`, so the dates can be revisited later. The earlier instruction to assume *Spearhead from Space* is 1980 is superseded for UNIT dating. *Mawdryn Undead* is left as 1977 and 1983, even though that is a clear contradiction. There's clearly some timey-wimey shenannigans happening. As for Jo Grants clothes, she's just really retro.
 
 ### 7.6 The Sixth Doctor
 
