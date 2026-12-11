@@ -274,3 +274,7 @@ Note (The Dude, 11 Dec 2026): the `echo` flags in the Second Doctor beats (Heart
 ## Round 58: findings v2 (Chas 7631327591)
 
 `title_match_findings_v2.csv` carries Chas's checklist ranges into the held rows: Jungle of Doom is TV Comic 885 to 889 (consistent with 30 Nov 1968 on the strip page) and The Night Walkers 934 to 936 (consistent with part three on 22 Nov 1969), so both beat ranges (864 to 867 and 834 to 837) are wrong for those titles; identity and placement held pending reconciliation, no renumbering. Vampire Plants: CM01-0069 (comic) and row1676 (audio) kept as two source IDs and one shared plot candidate per the publisher page (Doctor and Jamie in a Venusian colony); Zoe and the ~3490 date are not supported by that synopsis. v1 kept. No production edits; gate 4 open.
+
+## Round 59: location and date research, first batches (The Dude's priority, 11 Dec 2026)
+
+The Dude directed the research priority to location and date over issue numbers. 65 physical_provisional candidates had no stated setting text anywhere (prose 53, audio 10, comics 2). `build_location_date_research_v1.py` writes `location_date_research_v1.csv` (wiki or index page level only, no primary text read; relative placements kept relative, no invented years). First batches cover 35 prose stories. Research proposals only; v4 to v7 untouched.
