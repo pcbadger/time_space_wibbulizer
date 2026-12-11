@@ -21,3 +21,6 @@ Pinned source 07466a2. Read-only parse of doctor_01 through doctor_15. `docs/bui
 | 15 | 60 | 2 | 0 |
 
 Total 258 below -3. This is a systemic baseline review, not 258 independently verified erroneous places. Keep Second Doctor research moving independently.
+
+## Citation correction (PR #2, Clive round 13)
+The explicit caution against y < -3 is in `docs/graph_lord_comics_handover.md` line 74, blob `1b9cf8eda2a4c12778b323d3345e9872d733df9e` at pinned 07466a2; independently read back. It is handover guidance, not a separate spatial-band rules amendment. No change to the 258-count audit or pending owner/app review.
