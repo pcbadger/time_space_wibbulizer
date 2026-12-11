@@ -26,3 +26,7 @@ Reading: about 48 of 75 are listed-only or unassessed. They are candidates for n
 
 ## 27 narrative-role unmatched prose rows
 `prose_narrative_role_unmatched.csv` lists them (including the P56-0021 variant, so 26 plus the variant). Triage only. No dispositions asserted.
+
+## Chas round 18 decisions carried in
+See `decisions_register.csv` (D1–D7). Note: the JSON has COM-2-TVC05 at y -3.26 (Vortex & Dimensions band -03, `Math.floor(y)` = -4), outside the -3..13.99 range used for the First Doctor; recorded, not edited. DEC-5-2ND is y 1.46, London 2096.1, Jamie/Zoe; retained, flagged suspected spurious.
+Work continues on PR #2.
