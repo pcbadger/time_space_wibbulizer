@@ -184,3 +184,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 36: audio listing-only batch A5
 
 `audio_listing_batch_A5_v1.csv` has page evidence for the 12 batch A5 rows (research only): six physical_provisional proposals (Dying Light, Mouthless Dead, Story of Extinction, Integral, Death of the Daleks, Phantom Piper; the Dying Light at medium-low by keywords), one mention (The Curator's Egg: the Doctor is offstage), and five unresolved holds (Second Chances: memory frame; The Edge: presence in scene unclear; Dumb Waiter: incarnation and frame unverified; The Iron Maid and The Tactics of Defeat: the Second Doctor is not shown on the page).
+
+## Round 37: audio listing-only batch A6 and the combined audio set
+
+`audio_listing_batch_A6_v1.csv` has page evidence for the 8 batch A6 rows (research only): six physical_provisional proposals (Prison in Space, The Rosemariners, The Queen of Time, Lords of the Red Planet, Operation Werewolf, and The Heartless Sea at low-medium from a blog), Return to Telos as a multi-Doctor physical_provisional (Fourth Doctor lead, Second Doctor in a past strand), and The Prints of Denmark held (Doctor presence in the scene not stated). `audio_listing_batches_A1_A6_combined_v1.csv` joins A1 to A6 (68 rows). Classification v3 is not derived until Chas reads these back.
