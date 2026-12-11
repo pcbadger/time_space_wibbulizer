@@ -318,3 +318,5 @@ Round 77: location_class_v4.csv (build_location_class_v4.py; v3 untouched). Appl
 Round 78: location_research_audio_v1.csv now 18 rows (+The Dying Light row550: Sanctuary monastery, unnamed planet; +Resistance row483: occupied France, February 1944 per Big Finish page, Doctor by keyword only, presence hold). Helicon Prime row472 not found (theLogBook index only). location_class_v4 regenerated. Research only.
 
 Round 79: location_class_v5.csv (build_location_class_v5.py; v4 untouched): CM03-0042 and CM03-0025 effective scope labelled secondary narrative synopsis (raw listing scope kept); explicit per-key transport_disposition for all 168 (5 TARDIS secondary proposals, 2 TARDIS-internal n/a, 2 vortex unknown, 159 unknown legitimate). Research only.
+
+Round 80: location_class_v6.csv (v5 untouched): row561 Mouthless Dead transport = TARDIS arrival, publisher-supported proposal (Big Finish boxset page), other rows not inferred; explicit coordinate_class column (no coordinates invented). Research only.
