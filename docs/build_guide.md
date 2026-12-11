@@ -554,9 +554,9 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
   * `"mini"` is a new category. The old `"mini"` flag and the stored category values are not migrated by this guide, and the app's category buttons need updating (8.6).
 * **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"` (legacy, see `category`), and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
-* **`friends`** *(string)*: Every friendly character from `cast_list.csv` (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
-* **`foes`** *(string)*: Every hostile character from `cast_list.csv` (villains, adversaries) who is physically with that Doctor in that beat. The Master is always a foe.
-  * `Solo` is used in `friends` only with positive evidence that the Doctor is alone. Blank means unknown.
+* **`friends`** *(string)*: Every character from `cast_list.csv` whose fixed side is friend (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
+* **`foes`** *(string)*: Every character from `cast_list.csv` whose fixed side is foe (villains, adversaries) who is physically with that Doctor in that beat. The Master is always a foe. Side is a fixed property of the character, not of their behaviour in one story (see 3.5, section 4).
+  * `Solo` is used in `friends` only with positive evidence that the Doctor is alone, and never when a foe is physically present. Blank means unknown, not confirmed absence.
   * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
   * Individual characters are tracked individually, not as pair or group labels: Ian Chesterton and Barbara Wright, Ben Jackson and Polly Wright, K9 Marks I to IV, and Madame Vastra, Jenny Flint and Strax each have their own entry, so solo or partial appearances can be recorded.
   * `companions` is the legacy single column. It stays in the stored data and the app until the migration is approved. No data has been migrated.
@@ -821,7 +821,7 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 
 ### 8.6 Decisions & Pending Items
 **Decided (owner, 11 Dec 2026). The guide is updated; no data has been migrated.**
-* **Multi-Doctor rules (3.5) govern**, including the companions column (everyone from `cast_list.csv` physically with the Doctor in that beat) and tagging antagonists with the lead Doctor. The Tardis wiki list is the primary guide for multi-Doctor stories, not a mandatory test.
+* **Multi-Doctor rules (3.5) govern**, including the friends and foes columns (everyone from `cast_list.csv` physically with the Doctor in that beat). The legacy `companions` column is historical and is replaced by friends and foes pending migration approval and tagging antagonists with the lead Doctor. The Tardis wiki list is the primary guide for multi-Doctor stories, not a mandatory test.
 * **Chained years** are allowed as the absolute lowest dating priority, tagged `year-chained`. Thin multi-Doctor stories get a beat only for Doctors whose presence is supported.
 * **Transit vocabulary:** `origin`, `vortex`, `local`, `space`, `stationary`, `scoop` (with `summons` merged in), `eddy`, `variant` (5.2).
 * **Dalek chronology:** *The Daleks* is set at 1260 (see "Daleks" in section 7).
