@@ -213,6 +213,7 @@ In addition, for the sake of balance, we consider **18 Billion CE** (`18,000,000
 * **Dating Priority:**
   * Preserve an existing plotting value unless better evidence exists.
   * Interpolation is the lowest-priority dating method. The cap of about 2000 years is a maximum working adjustment, not evidence of the year. Flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
+  * Using a neighbouring story's year (`year-chained`) is allowed, but it is the absolute lowest priority: only when there is no other dating evidence.
   * Do not invent a date. If the evidence is only a proxy, say so in `note` or `sourceNote`.
   * See 8.5 for stories with little dating evidence, and 7.3 for UNIT dating.
 * **Gallifrey Conventions:** `1963.0` is the First Doctor's departure convention. After that, Gallifrey time follows the Doctor's age, as above.
@@ -244,13 +245,13 @@ Space is stratified into **17 semantic bands** (`MIN_SPACE_Y = -4.0`, `MAX_SPACE
   * **Default Warp Mode:** Uses `applyFocalWarp` around `spaceFocalBand` so all bands remain visible in context.
   * **Centre Lock Mode (`⌖ CENTRE`):** Locks `spaceFocalBand` strictly to the vertical center of the CRT screen with a linear half-span of `8.0 / spaceFocus`.
 
-## 3.2.1 Placement within a spatial band
+### 3.2.1 Placement within a spatial band
 
 `y` is the band number plus a fraction. The band, `floor(y)`, says what kind of place it is. The fraction says where in that band.
 
 **Basic rule:** the fraction is the distance from the previous band. A low fraction is close to the previous band and a high one is far from it. Beats in the same place share a `y`. Beats in different places get different values.
 
-### Bands from Earth outwards
+#### Bands from Earth outwards
 
 | Band | What it covers | How to place within it |
 |---|---|---|
@@ -268,33 +269,32 @@ Space is stratified into **17 semantic bands** (`MIN_SPACE_Y = -4.0`, `MAX_SPACE
 
 At sea, place the beat by geography. A shipwrecked Armada galleon off Ireland or Scotland is about 5.1-5.15, just above Normandy.
 
-### Bands with no real distance
+#### Bands with no real distance
 
 - **11 Human Empire and 12 Alien Worlds:** each location gets its own value, so different places don't pile up at one point. Anywhere the story marks as remote (for example "remote frontier planet", "edge of the sector" or "unmapped") gets 0.85 or higher. Everything else stays below 0.85.
 - **13 Gallifrey:** the lowest point, 13.01, is the Panopticon in the Capital. Values climb with distance from the Capital. Time Lord stations off the planet are higher.
 
-### Bands below zero
+#### Bands below zero
 
 - **-02 Pocket universes:** each pocket universe has its own base value. If the Doctor visits several places inside one, those places get values very close together, within about +/-0.02 of the base.
 - **-03 Vortex and other dimensions:**
   - Each Doctor has a personal spot in the vortex, for beats where the TARDIS is in the vortex. The First Doctor is -2.11, the Second -2.12, and so on.
   - Every named dimension is a distinct place with its own value, different from any Doctor's vortex spot. Examples are the Toymaker's realm and the Land of Fiction.
 
-### If a story is vague
+#### If a story is vague
 
 - If the source names only a country or region, use the middle of that region's range.
 - If it names nothing, use the middle of the band (x.5).
 
-### Note
+#### Note
 
 The fractions are judgement calls, not measurements. In bands 11-12, apart from the "remote" rule, values are spread out only to avoid overlap.
----
 
-## 3.2.2 Placing extra-solar stories in time and space
+### 3.2.2 Placing extra-solar stories in time and space
 
 These rules cover stories set outside the solar system (bands 11–12, plus dimensional and parallel settings). They add to the spatial band rules and the time rules already in the style guide.
 
-### 1. Decide the species before the year
+#### 1. Decide the species before the year
 
 Classify the main population of the setting as **human**, **alien** or **unknown**.
 
@@ -306,14 +306,14 @@ Classify the main population of the setting as **human**, **alien** or **unknown
 
 Assume people are human unless the evidence says otherwise.
 
-### 2. Evidence for "human" (strongest first)
+#### 2. Evidence for "human" (strongest first)
 
 1. The story or synopsis says the people are human, or Earth colonists.
 2. Earth cultural references, such as 20th-century paintings, karaoke or Earth brands.
 3. Earth-style names and institutions.
 4. Human-only titles such as a monarchy are weak evidence and never count alone.
 
-### 3. Evidence for "alien"
+#### 3. Evidence for "alien"
 
 1. A named non-human species is central to the setting.
 2. The setting is another galaxy or another dimension.
@@ -322,13 +322,13 @@ Assume people are human unless the evidence says otherwise.
 
 An explicit statement in the story or synopsis outranks a wiki description.
 
-### 4. Floor by distance, not one flat 2100
+#### 4. Floor by distance, not one flat 2100
 
 - Human, in another star system: year 2100 or later.
 - Human, far outside the Milky Way (the Large Magellanic Cloud, Andromeda and beyond): year 3000 or later.
 - A stated period always wins over the floor. If the floor moves a year, say so in the note.
 
-### 5. Reading vague period words
+#### 5. Reading vague period words
 
 | Phrase | Year to use |
 |---|---|
@@ -340,40 +340,50 @@ An explicit statement in the story or synopsis outranks a wiki description.
 
 These apply to human settings. For aliens, use the chain rule instead.
 
-### 6. Anchor to neighbours
+#### 6. Anchor to neighbours
 
 - "Not far from X" sets both the band fraction and the year: cluster the fractions near X's.
 - Stories that share a setting or series share a base position, with their places clustered within about ±0.02. Examples are the Stockbridge stories and the Concordium stories.
 
-### 7. Band 12 fractions
+#### 7. Band 12 fractions
 
 - Use the remote fractions (0.85 and above) only for narratively remote places: other galaxies, distinct realms and "edge of the universe" settings.
 - Keep ordinary colony and trade worlds below 0.85.
 
-### 8. Parallel and alternative worlds
+#### 8. Parallel and alternative worlds
 
 - "Alternative Earth" and "other dimension" settings go in the parallel and pocket bands (−1 to 0 for parallel Earths).
 - Ships and stations orbiting such a world share its cluster.
 - The visit takes the Doctor's home-time year. The floor does not apply.
 
-### 9. Mark the confidence
+#### 9. Mark the confidence
 
 Record each guess so it can be audited. Add a short tag to the note:
 
 - `species?` when the species was inferred or unknown.
 - `year-chained` when the year was taken from the previous story.
 - `year-floored` when the 2100 or 3000 floor was applied.
-- `placeholder` when the setting itself is unconfirmed.
+- `year-placeholder` when the setting itself is unconfirmed.
+
+### 3.3 3D Personal-Timeline Braid (`project3DPoint`)
+When **`🎲` (`state.threeDMode`)** is active:
+* Each beat's sequential index $i \in [0, N-1]$ along the Doctor's personal life is mapped to a depth axis $z \in [-160, +160]$ (also supporting focal warping via `⇄ X: TIME / 🧬 Z: PERS`).
+* Points $(x, y, z)$ undergo Euler rotations around `X`, `Y`, and `Z` around the plot center $(c_x, c_y)$ followed by perspective projection (`fov = 620`).
+* **3D Braid Nav D-Pad (`#threeDPopupPanel`):** Allows stepping rotation angles in $10^\circ$ ($\pi/18$) increments (`▲`/`▼` X-axis, `◀`/`▶` Y-axis, `↗`/`↙` Z-axis) or toggling continuous auto-spin via the central red button.
+
+### 3.4 Trajectory Routing & Centripetal Catmull-Rom Splines
+* **Trajectory Routing:** Sequential beats within the same `series`/`doctor` connect chronologically. Beats sharing a `branchId` (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) fork cleanly from `branchFromId` (or `lastMainPt`) and link along their own dashed branch line without polluting the main timeline spine.
+* **Catmull-Rom Splines (`〰️`):** When enabled, each segment $(p_1, p_2)$ looks up its neighboring waypoints $(p_0, p_1, p_2, p_3)$ and evaluates a **centripetal Catmull-Rom spline ($\alpha = 0.5$)** over 16 sub-steps (`evalCentripetalCatmullRom`), preventing self-intersecting cusps on sharp space-time jumps.
 
 ---
 
-### 3.3.3 Multi-Doctor story rules
+### 3.5 Multi-Doctor Story Rules
 
-These rules say how to turn a multi-Doctor story into beats for the Phase 2 telemetry files. The worked example is *The Five Doctors*. The rules apply to every multi-Doctor story.
+These rules say how to turn a multi-Doctor story into beats under the rules in section 5.3. The worked example is *The Five Doctors*. The rules apply to every multi-Doctor story.
 
-## 1. Which stories count
+#### 1. Which stories count
 
-- The story must be on the Tardis wiki "List of multi-Doctor stories".
+- The primary guide is the Tardis wiki "List of multi-Doctor stories". If, in the course of other investigations, a story that is not on the list might be a multi-Doctor story, investigate it further. There is no need to check every story for this.
 - Exclude the "Manifestation" section.
 - *Zagreus* is an Eighth Doctor story only. The other Doctors, the Brigadier and the rest are holographic or memory avatars created by the TARDIS and the Doctor's mind, and are killed by Rassilon's sword in the end. Romana II, Leela, K9, Braxiatel and Rassilon are real. In general, a Doctor who appears only as an avatar, projection, hallucination or voiceover in the lead Doctor's mind or TARDIS does not count as a Doctor in the story.
 - *Past Lives*, *The Artist at the End of Time*, *A Genius for War* and *Two's Company* are degeneration stories. They collapse to War Doctor rows.
@@ -381,19 +391,19 @@ These rules say how to turn a multi-Doctor story into beats for the Phase 2 tele
 - Sections such as Imposters, Lookalikes, Same incarnation and Memory do not make a story multi-Doctor.
 - Each Doctor who really appears gets at least one entry in their own file.
 
-## 2. One Doctor per beat
+#### 2. One Doctor per beat
 
 - A beat has no more than one Doctor. Two Doctors in the same place means two beats at the same location and date, one per Doctor.
-- Beats are split by the usual Phase 2 rules: a new spatial band, a new period of one month or more, or a new planet or dimension. Any TARDIS or vortex travel is a new beat.
+- Beats are split by the usual rules in section 5.3: a new spatial band, a new period of one month or more, or a new planet or dimension. Any TARDIS or vortex travel is a new beat.
 - A time scoop counts as travel, so being scooped starts a new beat.
 
-## 3. Companion-only beats
+#### 3. Companion-only beats
 
 - Notable solo moments for companions or other characters are beats too (for example Susan alone, or Sarah Jane and K9 alone in the story *The Five Doctors*).
 - These beats have no Doctor. As in the main list, the main character goes in the Doctor column, and the beat is flagged as a companion timeline.
 - Only notable solo moments get a beat. A character travelling to a meeting point is not enough, such as the Brigadier going to UNIT HQ from an unknown place just prior to the story *The Five Doctors*.
 
-## 4. The companions column
+#### 4. The companions column
 
 - It lists only characters physically with that Doctor in that beat. It is not the story's whole cast.
 - Every character in the cast_list.csv is tracked there, whether or not they are a true companion (allies, villains, vehicles and K9 included).
@@ -401,27 +411,27 @@ These rules say how to turn a multi-Doctor story into beats for the Phase 2 tele
 - Phantoms and avatars are not tracked, even if some sources list them (Liz, Mike Yates, Jamie and Zoe in *The Five Doctors*, and the Brigadier and the other Doctors in *Zagreus*).
 - Separate the names with a comma and a space. Use the cast list's dataset key (for example Brigadier, The Master, Jo Grant).
 
-## 5. Lead Doctor and antagonists
+#### 5. Lead Doctor and antagonists
 
 - The lead Doctor is generally the latest Doctor in the story. Cross-check this against the range the story belongs to, and mark the choice as inferred when it is a guess.
 - Antagonists and other non-companion characters are tagged with the lead Doctor's beats, unless the story clearly places them with another Doctor.
 
-## 6. Untelevised or unseen follow-up
+#### 6. Untelevised or unseen follow-up
 
 - If a story implies a return trip that is not shown (returning a companion home, going back to a location), it gets its own beat, marked untelevised.
 - After such a return the Doctor travels on solo, unless the story says otherwise.
 - A divergent timeline is a branch. Beats in the branch carry a branch id, and the branch's own stories follow it.
 
-## 7. Dating and ordering
+#### 7. Dating and ordering
 
 - Order beats by in-universe date, not by story order. The story order is kept in `seq` and in the notes.
 - Gallifrey beats that happen at the same time share a date. Order them by how they overlap in the story.
 - Gallifrey time follows the Doctor's age (about 2263 for the Fourth Doctor, 1963 for the First Doctor at about 400).
-- If the setting is uncertain, use the previous beat's year for the same Doctor, and tag the note `year-chained`.
+- If the setting is uncertain, the previous beat's year for the same Doctor can be used as an absolute last resort, only when no other dating evidence exists, and the note is tagged `year-chained`.
 - Multi-Doctor stories for the Second Doctor mostly go in the Season 6B block, which follows *The War Games* and precedes his regeneration. See build_guide.md *Section 7.2 - The Second Doctor* for detailed reasoning.
 - Multi-Doctor stories for the First Doctor mostly go during his excursion partway through the story *The Massacre* see build_guide.md *Section 7.1 - The First Doctor* for detailed reasoning.
 
-## 8. Worked example: *The Five Doctors*
+#### 8. Worked example: *The Five Doctors*
 
 | Beat | Who | Where and when | Notes |
 |---|---|---|---|
@@ -448,24 +458,21 @@ These rules say how to turn a multi-Doctor story into beats for the Phase 2 tele
 - The Gallifrey beats (c, f, j, k, q, r) are roughly concurrent. j lines up with q, k lines up with r, and c and f span j and k as well as q and r.
 - The Fifth Doctor leads, so The Master, Borusa and Rassilon are tagged with his beat.
 
-## 9. Defaults when the source is thin
+#### 9. Defaults when the source is thin
 
-- Give each Doctor one beat at the shared location and date.
+- Give each Doctor whose direct presence is supported one beat at the shared location and date. A Doctor whose presence is only listed is marked "presence unconfirmed" and is not plotted until it is supported (8.2).
 - Take the lead from the latest Doctor and the story's range.
 - Mark everything inferred and tag the note `lead?` or `structure?`.
 - Add a note saying which source would settle it.
 
----
-
-### 3.3 3D Personal-Timeline Braid (`project3DPoint`)
-When **`🎲` (`state.threeDMode`)** is active:
-* Each beat's sequential index $i \in [0, N-1]$ along the Doctor's personal life is mapped to a depth axis $z \in [-160, +160]$ (also supporting focal warping via `⇄ X: TIME / 🧬 Z: PERS`).
-* Points $(x, y, z)$ undergo Euler rotations around `X`, `Y`, and `Z` around the plot center $(c_x, c_y)$ followed by perspective projection (`fov = 620`).
-* **3D Braid Nav D-Pad (`#threeDPopupPanel`):** Allows stepping rotation angles in $10^\circ$ ($\pi/18$) increments (`▲`/`▼` X-axis, `◀`/`▶` Y-axis, `↗`/`↙` Z-axis) or toggling continuous auto-spin via the central red button.
-
-### 3.4 Trajectory Routing & Centripetal Catmull-Rom Splines
-* **Trajectory Routing:** Sequential beats within the same `series`/`doctor` connect chronologically. Beats sharing a `branchId` (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) fork cleanly from `branchFromId` (or `lastMainPt`) and link along their own dashed branch line without polluting the main timeline spine.
-* **Catmull-Rom Splines (`〰️`):** When enabled, each segment $(p_1, p_2)$ looks up its neighboring waypoints $(p_0, p_1, p_2, p_3)$ and evaluates a **centripetal Catmull-Rom spline ($\alpha = 0.5$)** over 16 sub-steps (`evalCentripetalCatmullRom`), preventing self-intersecting cusps on sharp space-time jumps.
+#### 10. Evidence of presence
+- Each Doctor's presence is judged on its own evidence. The criterion is explicit, direct, individual presence, not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation.
+- A source that lists two Doctors without saying whether they meet neither establishes nor rules out either Doctor's presence. Do not assume a meeting, and do not assume that separate strands mean absence.
+- Never manufacture a visit.
+- Within one incarnation, never duplicate a scene already embedded in that Doctor's own beat; cross-reference it instead. This never suppresses another Doctor's independently supported beat.
+- Games take the latest Doctor unless the narrative has the Doctors meet.
+- Holograms are excluded unless the recording time is indicated.
+- Separate mental projections, telepathy and recaps from physical flashbacks that are genuinely new.
 
 ---
 
@@ -540,10 +547,9 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
   * Novels and novellas are `"novel"`. Short stories, annual text stories and anthology stories are `"short"`.
 * **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"`, and `"unit-date"` (the beat is dated by the UNIT convention in 7.3, so these beats can be found and changed later).
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
-* **`companions`** *(string)*: The travelling companions who are physically present in that beat.
+* **`companions`** *(string)*: Every character from `cast_list.csv` who is physically with that Doctor in that beat, including allies, villains and vehicles (see 3.5, section 4). It is not the story's whole cast.
   * `Solo` is used only with positive evidence that the Doctor is alone. Blank means unknown.
-  * Encounter cast (people met in the story) and story-wide cast are not companions. Record them in `event` or the research notes.
-  * Do not copy a companion list from one beat or Doctor to another without evidence from that story.
+  * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
 See cast_list.csv for a complete list of doctors, variants, companions and recurring characters
 
 ### 5.3 Beat-Splitting Rulebook (Editorial Standard)
@@ -560,23 +566,8 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
    * Sub-locations are regions on the same Alien Planet & Time Period (e.g., different zones of Marinus or Vortis).
    * Only companions visit the secondary location while the Doctor stays put.
    * A location is merely mentioned in dialogue. A bare mention is not enough to place a beat, so record it in the mentions register (8.4).
-3. **Multi-Doctor Cross-Listings** (see also 5.4):
+3. **Multi-Doctor Cross-Listings** (see 3.5):
    * Every participating Doctor receives their own sequential beat in their respective `doctor_XX.json` (without `"echo"` flags when part of a continuous era such as Season 6B) so each incarnation's personal worldline remains unbroken.
-
-### 5.4 Multi-Doctor Stories & Exclusions
-
-* **Participation:** each participating Doctor gets at least one distinct, supported beat, with the normal 5.3 splitting applied.
-  * The criterion is explicit, direct, individual presence. It is not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation.
-  * Each Doctor's presence is judged on its own evidence. A source that lists two Doctors without saying whether they meet neither establishes nor rules out either Doctor's presence. Do not assume a meeting, and do not assume that separate strands mean absence.
-  * Never manufacture a visit.
-* **De-duplication:** within one incarnation, never duplicate a scene already embedded in that Doctor's own beat; cross-reference it instead. This applies only inside each incarnation's own timeline and never suppresses another Doctor's independently supported beat.
-* **Lead Doctor:** the lead beat is generally the latest Doctor.
-* **Games:** use the latest Doctor unless the narrative has the Doctors meet.
-* **Not Tracked:** phantoms, avatars, imposters and Robot Doctors.
-* **Mentions and Recaps:**
-  * A mention without a physical appearance is not placed as a beat (8.4).
-  * Holograms are excluded unless the recording time is indicated.
-  * Separate mental projections, telepathy and recaps from physical flashbacks that are genuinely new.
 
 ---
 
@@ -715,7 +706,6 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
 
 ### 7.50 General
 * If a story features humans outside earths solar system, it's almost certainly 22nd century or later. EG The Bounty of Ceres (human mining colony), Etheria (starts with an ambush by space pirates) 
-* Extra-solar humans - settings with humans outside our solar system are 2100 or later. Near future is 2100 to 2200. These are working proxies for undated stories only, and never override an explicit source date or an owner ruling.
 
 ### Daleks
 
@@ -793,10 +783,12 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Reviewing and Promoting:**
   * Give each thin-evidence row a `last_reviewed` date and a short note of what evidence would settle it (a publisher synopsis, a named location, a cast list, a dated reference).
   * A row moves up in participation, date or location confidence only on evidence for that one. A title match, bibliography listing or boxset-level listing is not direct-participation evidence.
-  * A thin placement is never evidence for another row. Do not use a proxy date to date a neighbouring story.
+  * A thin placement is never evidence for another row. A proxy or neighbouring year may date a neighbouring story only as the absolute lowest priority, when no other evidence exists, tagged `year-chained` (3.1, 3.5 section 7). It is never used as evidence for a row that has its own dating evidence.
 
 ### 8.6 Decisions & Pending Items
 **Decided (owner, 11 Dec 2026). The guide is updated; no data has been migrated.**
+* **Multi-Doctor rules (3.5) govern**, including the companions column (everyone from `cast_list.csv` physically with the Doctor in that beat) and tagging antagonists with the lead Doctor. The Tardis wiki list is the primary guide for multi-Doctor stories, not a mandatory test.
+* **Chained years** are allowed as the absolute lowest dating priority, tagged `year-chained`. Thin multi-Doctor stories get a beat only for Doctors whose presence is supported.
 * **Transit vocabulary:** `origin`, `vortex`, `local`, `space`, `stationary`, `scoop` (with `summons` merged in), `eddy`, `variant` (5.2).
 * **Dalek chronology:** *The Daleks* is set at 1260 (see "Daleks" in section 7).
 * **UNIT dating:** the early to mid 1970s pattern, flagged `unit-date`, overriding the 1980s intention (7.3). It applies to the Second Doctor's *The Web of Fear* and *The Invasion* (7.2).
@@ -808,4 +800,5 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Replacement UNIT dates** for *The Web of Fear* and *The Invasion* are not established, so their current dates stand.
 * **Second Doctor solo interlude:** the slot for unplaced solo stories is undecided (7.2).
 * **Dalek data:** the 1260 anchor is not yet applied to Dalek stories in the data files.
+* **Companions column naming:** "companions" is misleading now that the column holds allies, villains and vehicles. Whether to rename it or to split it (for example friends and foes) is undecided. It would change the app and the data schema.
 * **Low-confidence display:** whether such beats should be drawn differently in the app would change the app and the data schema, so it is an owner choice and is not part of this guide.
