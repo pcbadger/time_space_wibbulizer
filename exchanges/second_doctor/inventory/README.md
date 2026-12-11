@@ -168,3 +168,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 32: audio listing-only batch A1
 
 `audio_listing_batch_A1_v1.csv` has page evidence for the 12 batch A1 rows (research only). Of 12: ten carry Second Doctor presence evidence at publisher, wiki or review level (physical_provisional proposals, with Light at the End multi-Doctor and The Mind Trap's vista scenes held), The Union is a mention/participation hold (Eighth lead, Second in cast only), Lepidoptery for Beginners stays unresolved (Doctor not named). `listing_only_batches_v1.csv` state updated for A1. No classification v3 is derived until Chas reads this back.
+
+## Round 33: audio listing-only batch A2
+
+`audio_listing_batch_A2_v1.csv` has page evidence for the 12 batch A2 rows (research only). Of 12: six physical_provisional proposals (Krillitane Feint, Five Dimensional Man, Penny Wise, Little Doctors, Way of the Empty Hand, Lost and Found; the last two by tags or narration rather than text), Rendition physical_provisional but multi-Doctor needing Eighth Doctor encounter evidence, two mentions (A Stain of Red in the Sand: Doctor seen from afar only; The Old Rogue: Second Doctor and Jamie referenced only), and three unresolved (Collision Course: no page found; The Way Forwards: Doctor not named; Seven to One: First Doctor named only).
