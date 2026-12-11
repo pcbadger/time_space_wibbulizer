@@ -21,16 +21,19 @@ for media, path, idc, dc, tc in SRC:
         sid = r[idc] if idc else 'row%d' % n
         variant = lab not in ('3rd Doctor', 'Third Doctor')
         hit = BT.get(norm(r[tc]), [])
-        for h in hit: matched_beats.add(h)
-        rows.append(dict(source=media, source_id=sid, source_line=n, doctor_label=lab, story_title=r[tc],
+        if not variant:
+            for h in hit: matched_beats.add(h)
+        rows.append(dict(source=media, source_id=sid, csv_row_ordinal=n, doctor_label=lab, story_title=r[tc],
                          label_status='variant label: excluded pending review' if variant else 'exact Third Doctor label',
-                         match_status='exact title match' if hit else 'unmatched', matched_beat_ids=';'.join(hit)))
+                         raw_title_match='exact title match' if hit else 'unmatched', raw_title_hit_beat_ids=';'.join(hit),
+                         effective_eligibility='not eligible: variant label excluded pending review (raw title hit does not count as coverage)' if variant else ('eligible: title match only, not verified participation' if hit else 'eligible: unmatched, needs research'),
+                         counts_as_approved_coverage='no'))
 def w(name, rs):
     with open(name, 'w', encoding='utf-8', newline='') as f:
         wr = csv.DictWriter(f, fieldnames=list(rs[0].keys()), lineterminator='\n'); wr.writeheader(); wr.writerows(rs)
 w('source_manifest.csv', manifest); w('source_disposition_draft.csv', rows)
 orphans = [dict(id=b['id'], title=b['title'], category=b['category'], location=b['location'], yearLabel=b['yearLabel']) for b in beats if b['id'] not in matched_beats]
 w('beats_matching_no_source_row.csv', orphans)
-print(collections.Counter((r['source'], r['match_status']) for r in rows)); print(len(beats), 'beats;', len(orphans), 'match no source row')
+print(collections.Counter((r['source'], r['raw_title_match'], r['label_status'][:5]) for r in rows)); print(len(beats), 'beats;', len(orphans), 'match no source row')
 print(collections.Counter(r['label_status'] for r in rows))
 assert len({(r['source'], r['source_id']) for r in rows}) == len(rows)
