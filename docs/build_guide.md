@@ -336,7 +336,7 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
 
 ### 5.4 Working Standards Agreed During the Research Passes (Addendum, v11)
 
-> **Status:** drafted for owner review in a separate merge request. Everything below records standards that have been used in the research exchanges and is **additive**. No existing rule above has been changed or removed. Items that conflict with existing text are listed in section 5.7 for an owner ruling, not decided here.
+> **Status:** drafted for owner documentation review in a separate merge request; not for merge. Sections 5.4 to 5.8 are new and record standards used in the research exchanges. Owner decisions of 11 Dec 2026 also edit existing text in four places: the `transit` line in 5.2, the mentioned-location line in 5.3, the superseded Daleks paragraph in 3.2.1, and section 7.3. All other existing text is unchanged. Section 5.7 lists what is decided and what is still pending. This guide changes no data files.
 
 **Categories.** Use only the nine categories listed in 5.2. Novels and novellas are `novel`. Short stories, annual text stories and anthology stories are `short`.
 
@@ -353,7 +353,7 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
 
 **Personal-timeline anchor (`afterTV`, research CSVs only).** In the research CSVs each beat is anchored to a TV story in the Doctor's own timeline by `afterTV`. A beat with no defensible anchor is `Unanchored` (formerly `Undated`). Keep the original `source_afterTV` and the derived personal placement as separate columns, and never invent an anchor. `Unanchored` is a research-only label. This column is a research aid and is not part of the production JSON schema. The choice of an unplaced-solo interlude for the Second Doctor (the First Doctor uses the *Massacre* interlude) is still pending and must not be assumed to follow the same pattern.
 
-**Multi-Doctor stories.** Follow the multi-Doctor rule in 5.3: each participating Doctor gets at least one distinct, supported beat, with normal 5.3 beat splitting applied. Never manufacture a visit and never duplicate a scene that is already embedded in another Doctor's beat; cross-reference it instead. The criterion is explicit, direct individual presence, not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation. The lead beat is generally the latest Doctor. Separate mental projections and recaps from physical flashbacks that are genuinely new. Do not track phantoms, avatars, imposters or Robot Doctors. Mentions without a physical appearance are not placed as beats; they go in the mentions register (5.8). Holograms are excluded unless the recording time is indicated. Games take the latest Doctor unless the narrative has the Doctors meet. Where a source says only that two Doctors appear and not whether they meet, treat presence as unconfirmed rather than assuming a meeting.
+**Multi-Doctor stories.** Follow the multi-Doctor rule in 5.3: each participating Doctor gets at least one distinct, supported beat, with normal 5.3 beat splitting applied. Never manufacture a visit. Within one incarnation, never duplicate a scene that is already embedded in that Doctor's own beat; cross-reference it instead. This de-duplication applies only inside each incarnation's own timeline and never suppresses another Doctor's independently supported beat. The criterion is explicit, direct individual presence, not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation. The lead beat is generally the latest Doctor. Separate mental projections and recaps from physical flashbacks that are genuinely new. Do not track phantoms, avatars, imposters or Robot Doctors. Mentions without a physical appearance are not placed as beats; they go in the mentions register (5.8). Holograms are excluded unless the recording time is indicated. Games take the latest Doctor unless the narrative has the Doctors meet. Each Doctor's presence is judged on its own evidence. A source that lists two Doctors without saying whether they meet does not establish either Doctor's presence by itself, and it does not rule it out; do not assume a meeting, and do not assume that separate strands mean absence.
 
 **Plot scope for research rows.** `main`, `main: visited divergent world`, `variant`, `nonphysical review` (telepathy, dreams, projections, flashbacks, regression), and non-plot rows (`non-plot (source retained)`, `non-plot (story parent)`). A source row that is retained but not plotted keeps its source ID.
 
@@ -383,6 +383,21 @@ Per-Doctor readiness is reported as gates passed out of ten. It measures researc
 10. Integrated candidate, partition and validation.
 Partial progress on a gate does not count as passing it.
 
+### 5.7 Decided and Pending Items
+
+**Decided (owner, 11 Dec 2026). Documentation only; no data has been migrated.**
+1. **Transit vocabulary.** `origin`, `vortex`, `local`, `space`, `stationary`, `scoop` (with `summons` merged in), `eddy`, `variant` (see 5.2).
+2. **Dalek chronology.** *The Daleks* is set at 1260; the older 1963 paragraph under 3.2.1 is superseded.
+3. **UNIT dating.** The early to mid 1970s pattern is used, and every UNIT row carries `unit-date` so it can be changed later. This overrides the 1980s intention in 7.3, with *Mawdryn Undead* left as 1977 and 1983. It applies to the Second Doctor's *The Web of Fear* and *The Invasion*.
+4. **Mentioned-only locations, events, people and species.** A bare mention does not place a beat; it is stored in the mentions register (5.8).
+
+**Pending.**
+1. **Spatial range versus floor rule.** 3.2 and 5.2 give `y` as `-3.9` to `13.9`, but `Math.floor(y)` for a value below `-3` is `-4`, which is not a listed band. 258 beats in the current data files are below `-3`. The owner needs to decide whether the lower bound or the floor rule governs, and the app's behaviour for these values needs checking. No coordinates are edited meanwhile.
+2. **Transit data.** Stored values such as `summons` or `ship` have not been migrated, and the wider transit review (eddy, blank transits) is deferred. Research exchanges still do not change transit values.
+3. **Replacement UNIT dates for the Second Doctor.** *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4) keep those dates, with no `unit-date` flag, until replacement dates are researched and approved. The replacement dates are not established.
+4. **Second Doctor solo interlude.** The unplaced-solo slot for the Second Doctor (the First Doctor uses the *Massacre* interlude) is still undecided.
+5. **Dalek data.** The 1260 anchor is not yet applied to any Dalek stories in the data files.
+
 ### 5.8 Mentions Register (mention-only evidence: places, events, people and species)
 
 A mention in dialogue or text is a clue, not a placement. If the Fourth Doctor says he once went to the planet Clom, there may be an untelevised adventure somewhere on his timeline, or on an earlier incarnation's, or "Clom" may be the name of a televised location that was never named on screen. A simple mention does not say which, so it is stored and revisited rather than plotted.
@@ -398,15 +413,6 @@ Each mention (place, event, person or species) is one row in a research CSV (hea
 
 A mention is promoted to a beat only under the normal evidence standard in 5.5 and the beat rules in 5.3. Promotion adds a new beat and leaves the register row in place, marked `promoted`.
 
-### 5.7 Open Items Needing an Owner Ruling
-
-These are recorded, not resolved.
-1. **Spatial range versus floor rule.** 3.2 and 5.2 give `y` as `-3.9` to `13.9`, but `Math.floor(y)` for a value below `-3` is `-4`, which is not a listed band. 258 beats in the current data files are below `-3`. Whether the lower bound or the floor rule governs, and how the app behaves for these values, needs an owner decision. Until then no coordinates are edited.
-2. **Transit migration (decision recorded, data not changed).** The transit vocabulary is decided in 5.2: `space`, `stationary`, `local`, `scoop` (with `summons` merged in), `origin`, `vortex`, `eddy`, `variant`. Existing stored values (for example `summons` or `ship`) have not been migrated, and research exchanges still do not change transit values. A separate owner-approved migration is needed, and the wider transit review (eddy, blank transits) remains deferred.
-3. **Dalek chronology (decided).** *The Daleks* is set at 1260 (owner decision, 11 Dec 2026). The older paragraph under "Daleks" near the end of 3.2.1, which dates it to 1963, is superseded.
-4. **UNIT dating for the Second Doctor (decided).** UNIT dating applies to *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4). The new dates and the `unit-date` flag have not been applied to the data files; that needs a separate, owner-approved data change.
-5. **UNIT dating versus section 7.3 (decided).** The 1980s intention in 7.3 is overridden in favour of the early to mid 1970s pattern, with every affected row flagged `unit-date` so it is easy to change later (owner decision, 11 Dec 2026). The data files are not changed by this guide.
-6. **Mentioned-only locations (decided, mechanism in 5.8).** A bare mention is not enough to place a beat. It is stored in the mentions register and revisited as evidence accumulates.
 ---
 
 ## 6. Build, Testing & Maintenance Workflow
