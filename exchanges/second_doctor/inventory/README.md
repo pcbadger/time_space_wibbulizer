@@ -57,3 +57,6 @@ Readiness rubric (shared): Second Doctor 20% = 2 of 10 gates (inventory readback
 
 ## Prose evidence (`prose_evidence_27.csv`)
 First-pass evidence for the 27 narrative-role prose rows, taken only from pass60 notes and the owner/Chas decisions. I have not read any story text. Risk: high 7 (Five Card Draw title not found in contents, Greenaway, Powers Behind the Throne recap, the two non-physical Virgin rows, Shroud of Sorrow, Daleks Invade Zaos), medium 19, n/a 1 (variant). Next checks are listed per row. No beats, dates, coordinates or child IDs.
+
+## Prose evidence v2 (`prose_evidence_v2.csv`, derived from `prose_evidence_27.csv`, which is kept)
+Seven high-risk rows replaced with Chas's research dispositions from `second-doctor-chas-evidence` @ 6626c3b (`chas_review/prose_round10_high_risk.csv`), with his URLs and confidence. Five Card Draw is now a provisional plot candidate (title verified; my v1 "title not verified" is superseded). Greenaway stays nonphysical review. Powers Behind the Throne is a provisional recap/nonplot. Timewyrm: Apocalypse: telepathy nonplot, flashbacks reviewed individually. State of Change is a Sixth Doctor regression, no independent Second Doctor journey. Shroud of Sorrow stays appearance review. Daleks Invade Zaos: P55-0003 and CM01-0129 are one shared story, both IDs kept, no double plot. No dates, coordinates or child IDs.
