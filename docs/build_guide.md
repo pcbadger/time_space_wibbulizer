@@ -397,6 +397,7 @@ Partial progress on a gate does not count as passing it.
 3. **Replacement UNIT dates for the Second Doctor.** *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4) keep those dates, with no `unit-date` flag, until replacement dates are researched and approved. The replacement dates are not established.
 4. **Second Doctor solo interlude.** The unplaced-solo slot for the Second Doctor (the First Doctor uses the *Massacre* interlude) is still undecided.
 5. **Dalek data.** The 1260 anchor is not yet applied to any Dalek stories in the data files.
+6. **Showing thin evidence in the app.** Whether low-confidence beats should be drawn differently (for example dimmer) is an owner choice. It would change the app and the data schema, so it is not part of this guide.
 
 ### 5.8 Mentions Register (mention-only evidence: places, events, people and species)
 
@@ -412,6 +413,26 @@ Each mention (place, event, person or species) is one row in a research CSV (hea
 * `last_reviewed`.
 
 A mention is promoted to a beat only under the normal evidence standard in 5.5 and the beat rules in 5.3. Promotion adds a new beat and leaves the register row in place, marked `promoted`.
+
+### 5.9 Placing Stories with Thin Evidence
+
+Every retained story needs a location, a date and a place in the Doctor's own timeline. When the source gives little, deduce them from the evidence there is, label them as proxies, and say what would settle them. Which method applies depends on what is missing.
+
+**A. A published story with thin metadata** (the Doctor and companions are known, but not when or where).
+* Anchor it by cohort window: the span of the Doctor's own timeline in which that companion line-up travels (for example, between two named television stories). Mark the order inside the window as not exact.
+* Use the placement defaults in 3.2.1: the middle of the band, or of the region named, for `y`; the midpoint of the window for the year, written with a "~" in `yearLabel`.
+* Flag proxy years (`year-placeholder`, or `year-interpolated` where interpolation is used). The 2000-year interpolation cap in 5.4 still applies as a maximum adjustment.
+* Record a low `confidence` and state in `sourceNote` what the placement rests on and what would settle it.
+* Stories sharing a window share a year and band, offset by small steps only to keep a stable order. Do not invent precision.
+
+**B. A mention with no story behind it.** Do not plot it. Record it in the mentions register (5.8).
+
+**C. A story whose Doctor's presence is unproven** (listing only, recap, dream, regression, telepathy). Keep the source row with its scope label (`nonphysical review` or a non-plot label) and do not plot it until a synopsis or story text establishes direct presence (5.5).
+
+**Reviewing and promoting.**
+* Give each thin-evidence row a `last_reviewed` date and a short note of what evidence would settle it (a publisher synopsis, a named location, a cast list, a dated reference), so review is driven by new evidence and not by re-reading everything.
+* A row moves from low to normal confidence only on direct-participation evidence. A title match, a bibliography listing or a boxset-level listing does not do this (5.5).
+* A thin placement is never evidence for another row. Do not use a proxy date to date a neighbouring story.
 
 ---
 
