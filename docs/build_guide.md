@@ -340,20 +340,20 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
 
 **Categories.** Use only the nine categories listed in 5.2. Novels and novellas are `novel`. Short stories, annual text stories and anthology stories are `short`.
 
-**Companions field.** List only people physically present with the Doctor in that beat. `Solo` means confirmed alone; blank means unknown. Cast members who are encountered, not travelling, are not companions. Do not copy a companion list from one Doctor's beat to another Doctor's beat without evidence from that story.
+**Companions field.** List only the physically present *travelling* companions for that beat. `Solo` is used only with positive evidence that the Doctor is alone; blank means unknown. Distinguish three kinds of cast: travelling companions (the field), encounter cast (people met in the story, recorded in `event` or research notes) and story-wide cast. Preserve the cast per beat, and do not copy a companion list from one beat or Doctor to another without evidence from that story.
 
 **Dating.**
 * Preserve an existing plotting value unless better evidence exists.
-* Interpolation is the lowest-priority dating method and should not move a beat by more than about 2000 years; flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
-* Human settings in other star systems are 2100 or later. The near future is 2100 to 2200.
-* UNIT stories use early to mid 1970s UNIT dating (flag `unit-date`, and "(UNIT dating)" in `yearLabel`). Owner decision (11 Dec 2026): this applies to the Second Doctor's *The Web of Fear* and *The Invasion* as well.
+* Interpolation is the lowest-priority dating method. A cap of about 2000 years is a maximum working adjustment, not evidence of the year. Flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
+* Human settings in other star systems are 2100 or later, and the near future is 2100 to 2200. These are working proxies for undated stories only. They never override an explicit source date or an owner ruling.
+* The research rulings use early to mid 1970s UNIT dating (flag `unit-date`, and "(UNIT dating)" in `yearLabel`). Owner decision (11 Dec 2026): this applies to the Second Doctor's *The Web of Fear* and *The Invasion*. It does not override section 7.3, which keeps the owner's Third Doctor convention (*Spearhead from Space* as 1980). See 5.7 item 5 for the contradiction.
 * *The Daleks* is set at 1260 (owner decision, 11 Dec 2026). Other Dalek stories date from that reference: Genesis of the Daleks 760 CE; the invasion of Earth begins 2164; *The Dalek Invasion of Earth* story 2174.
 * Gallifrey time follows the Doctor's age; 1963.0 is the First Doctor's departure convention.
 * Do not invent a date, coordinate or cast. If the evidence is a proxy, say so in `note` or `sourceNote`.
 
-**Personal-timeline anchor (`afterTV`, research CSVs only).** In the research CSVs each beat is anchored to a TV story in the Doctor's own timeline by `afterTV`. A beat with no defensible anchor is `Unanchored` (formerly `Undated`). This column is a research aid and is not part of the production JSON schema.
+**Personal-timeline anchor (`afterTV`, research CSVs only).** In the research CSVs each beat is anchored to a TV story in the Doctor's own timeline by `afterTV`. A beat with no defensible anchor is `Unanchored` (formerly `Undated`). Keep the original `source_afterTV` and the derived personal placement as separate columns, and never invent an anchor. `Unanchored` is a research-only label. This column is a research aid and is not part of the production JSON schema. The choice of an unplaced-solo interlude for the Second Doctor (the First Doctor uses the *Massacre* interlude) is still pending and must not be assumed to follow the same pattern.
 
-**Multi-Doctor stories.** Follow the multi-Doctor rule in 5.3: one beat per participating Doctor. The lead beat is generally the latest Doctor. Do not track phantoms, avatars, imposters or Robot Doctors. Mentions without a physical appearance are excluded. Holograms are excluded unless the recording time is indicated. Games take the latest Doctor unless the narrative has the Doctors meet. Where a source says only that two Doctors appear and not whether they meet, treat presence as unconfirmed rather than assuming a meeting.
+**Multi-Doctor stories.** Follow the multi-Doctor rule in 5.3: each participating Doctor gets at least one distinct, supported beat, with normal 5.3 beat splitting applied. Never manufacture a visit and never duplicate a scene that is already embedded in another Doctor's beat; cross-reference it instead. The criterion is explicit, direct individual presence, not a meeting: two Doctors can appear in separate strands without meeting, and that is still participation. The lead beat is generally the latest Doctor. Separate mental projections and recaps from physical flashbacks that are genuinely new. Do not track phantoms, avatars, imposters or Robot Doctors. Mentions without a physical appearance are evidence only, not an automatic beat (see 5.7 item 6). Holograms are excluded unless the recording time is indicated. Games take the latest Doctor unless the narrative has the Doctors meet. Where a source says only that two Doctors appear and not whether they meet, treat presence as unconfirmed rather than assuming a meeting.
 
 **Plot scope for research rows.** `main`, `main: visited divergent world`, `variant`, `nonphysical review` (telepathy, dreams, projections, flashbacks, regression), and non-plot rows (`non-plot (source retained)`, `non-plot (story parent)`). A source row that is retained but not plotted keeps its source ID.
 
@@ -365,7 +365,8 @@ Research rows should record, for each source row, how the match and the Doctor's
 * **Visited versus mentioned:** record the actual visited location separately from a location that is only mentioned.
 * **Sources:** give the exact source URL or file path and, for repository inputs, the pinned commit and file SHA256.
 * **Preservation:** earlier versions of a research table are kept and a derived version records before and after values and the rule applied.
-* **No child IDs** are created for sub-beats until participation is justified.
+* **No child IDs** are created for sub-beats until participation is justified, and a parent and its children are never both plotted.
+* **Preservation:** original stable IDs and archived source bytes are never overwritten. Where a duplicate or adaptation is supported, cross-media source IDs link to one retained story. Every disposition change and order mapping is audited. Nothing in production data, the master files or transit values changes, and nothing is merged, without explicit owner approval.
 
 ### 5.6 Research Readiness Gates (status reporting)
 
@@ -389,6 +390,8 @@ These are recorded, not resolved.
 2. **Transit migration (decision recorded, data not changed).** The transit vocabulary is decided in 5.2: `space`, `stationary`, `local`, `scoop` (with `summons` merged in), `origin`, `vortex`, `eddy`, `variant`. Existing stored values (for example `summons` or `ship`) have not been migrated, and research exchanges still do not change transit values. A separate owner-approved migration is needed, and the wider transit review (eddy, blank transits) remains deferred.
 3. **Dalek chronology (decided).** *The Daleks* is set at 1260 (owner decision, 11 Dec 2026). The older paragraph under "Daleks" near the end of 3.2.1, which dates it to 1963, is superseded.
 4. **UNIT dating for the Second Doctor (decided).** UNIT dating applies to *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4). The new dates and the `unit-date` flag have not been applied to the data files; that needs a separate, owner-approved data change.
+5. **UNIT dating versus section 7.3.** The research rulings use early to mid 1970s UNIT dating, while 7.3 says the classic UNIT stories are mostly meant to be set in the 1980s, with *Spearhead from Space* as 1980. 7.3 is unchanged by this guide. The owner should decide how the two fit together, and how the Second Doctor's UNIT stories are placed.
+6. **Mentioned-only locations.** 5.3 says a location merely mentioned in dialogue is logged as a separate `untelevised` beat. The research standard treats mention-only rows as evidence, not an automatic beat. The guide does not supersede 5.3 silently; the owner should rule on which applies.
 
 ---
 
