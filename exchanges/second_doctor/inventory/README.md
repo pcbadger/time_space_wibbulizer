@@ -11,3 +11,8 @@ Open question: the 74 unmatched prose rows labelled "2nd Doctor" (e.g. Future Im
 Medium: Prose 61, Short story 5 (+3 variants), Novel 4. Verification: all bibliography/attribution-supported.
 Appearance type: "Listed incarnation; full text not checked" 27, blank 9, "Doctor listed; physical appearance not separately checked" 8, "Not assessed" 4, bibliography main/narrative 8, multi-Doctor 5, other 14.
 Reading: about 48 of 75 are listed-only or unassessed. They are candidates for new beats only after the Doctor's presence is confirmed. About 27 have a narrative-role label and are the likelier genuine omissions. This is a triage, not a ruling.
+
+## Corrections after Chas round 15
+- Web of Fear (id 40) is 1965.5 / "1965 CE" in `data/doctor_02.json`; Invasion (id 45) is 1969.4. My earlier "1976.3" was wrong and had no source I can identify, so it is withdrawn. Baseline values preserved. Neither carries `unit-date`; whether to add it is an owner-ruling question.
+- Pass60 holds 123 rows with doctor = "2nd Doctor". The 124th is P56-0021 "Dr. Second (Dr. Men variant)", a parody variant. Selection rule: include exact "2nd Doctor"; treat variants as excluded pending review.
+- `source_manifest.csv` records paths, SHA256 and line counts. Base: origin/main 07466a2.
