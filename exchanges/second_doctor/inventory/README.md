@@ -78,3 +78,6 @@ Applies Chas round 16 (`second-doctor-chas-evidence` @ ea31277, `prose_medium_ba
 
 ## Listing-only prose rows (`prose_listing_only_48.csv`)
 The 48 unmatched pass60 rows with a "listed, not assessed or blank" appearance type. This is a source-only triage: it copies the pass60 fields and a short notes excerpt, plus automatic flags (title or attribution not established, multi-Doctor listed, possible non-physical). 35 are print Short Trips, 2 more are Short Trips print, 2 are print anthologies, 1 is a DWM novel prelude and 8 have no publication family. It contains no evidence of presence: no row has been researched yet and nothing is asserted.
+
+## Listing-only prose, batch 1 (`prose_listing_batch1.csv`, 10 of 48)
+Repercussions (2), The History of Christmas (3), Defining Patterns (3), The Quality of Leadership (2), read from tardis.wiki anthology pages. All are listing-level: the Second Doctor and companions are named but no setting, year or role is given, and no story text was read. The pass60 title "The Quality of Lead" is a truncation of "The Quality of Leadership". Flags: The Steward's Story shows Charley and the Third Doctor as companions, which looks odd and needs checking; One Step Forward, Two Steps Back also lists the Fifth Doctor and Turlough, and each Doctor needs its own evidence. No dates, coordinates or beats proposed.
