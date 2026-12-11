@@ -432,7 +432,6 @@ The classic series UNIT stories were mostly intended to be set in the 1980s, but
 
 * UNIT dating - the 1980s intention is overridden. Use the early to mid 1970s pattern for UNIT stories, and put "(UNIT dating)" in `yearLabel`.
 * Flag every affected beat `unit-date`, so the dates are easy to find and change later if this decision is revisited.
-* The earlier instruction to assume *Spearhead from Space* is 1980 is superseded for UNIT dating.
 * *Mawdryn Undead* is left as 1977 and 1983, even though that is a clear contradiction. There's clearly some timey-wimey shenannigans happening. As for Jo Grants clothes, she's just really retro.
 
 ### 7.6 The Sixth Doctor
@@ -556,15 +555,12 @@ The fractions are judgement calls, not measurements. In bands 11-12, apart from 
 
 
 Daleks
-*(Owner decision, 11 Dec 2026: the chronology below supersedes the older paragraph marked "Superseded", which is kept for history.)*
 
 * Genesis of the Daleks - 760 CE.
 * *The Daleks* - set at 1260.
 * The invasion of Earth begins in 2164, and *The Dalek Invasion of Earth* story is set in 2174.
-* Use these as reference points for dating all other Dalek stories. The data files have not yet been updated to this chronology.
+* Use these as reference points for dating all other Dalek stories.
 
-Superseded:
-The events of the first doctor story "the daleks" are about 500 years after the thousand years war. I'm going to assume that the first doctor was trying to return ian and barbara home after "an unearthly child" he managed to travel in time, but got the space all wrong. So "the daleks" is set in 1963, meaning the thousand years war ended about 1450. Use this as a reference point for dating all other Dalek stories
 
 
 
