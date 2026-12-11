@@ -33,3 +33,6 @@ Work continues on PR #2.
 
 ## Comics: 54 unmatched pass37 rows
 `comics_unmatched.csv`. All 54 are pass37 decision "retain" (42 checklist_supported, 11 secondary_supported, 1 user_authorised = Daleks Invade Zaos CM01-0129). Mostly TV Comic strips and annuals, plus a few Titan. Pass37 notes say "full strip not inspected" on many, so Doctor presence and placement are unverified. Status for all: candidate only.
+
+## Audio: 92 rows
+`audio_candidates.csv`: source rows only (title, collection, range) with a presence note by range. No dates, locations or casts, no beats and no child IDs. Participation of the Second Doctor must be confirmed per row (Companion Chronicles and Short Trips are the highest risk).
