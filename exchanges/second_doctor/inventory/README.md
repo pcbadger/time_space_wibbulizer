@@ -200,3 +200,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 40: comics listing-only batch B2
 
 `comics_listing_batch_B2_v1.csv` has page evidence for the 12 batch B2 rows (research only): ten TV Comic strips with story-level evidence (nine from a single fan-index page, The Jokers also from tardis.wiki), proposed physical_provisional with the same TV Comic policy hold as B1, and Secret of the Cybermen and The Big Dig carried unresolved (held, no page found). Dr. Who and the Space Pirates is an independent TV Comic story (issues 859 to 863, June 1968) with the Doctor not named on the page. Four strips (Return of the Witches, Masquerade, The Time Museum, The Electrodes) have no print date on the page.
+
+## Round 41: comics listing-only batch B3
+
+`comics_listing_batch_B3_v1.csv` has page evidence for the 12 batch B3 rows (research only): ten TV Comic strips with story-level evidence proposed as physical_provisional with the TV Comic policy hold (Invasion of the Quarks and Action in Exile have a second source; the v1 fuzzy pointer for Invasion of the Quarks to TV 45 stays rejected), Operation Wurlitzer unresolved (the Doctor is not shown in the summary), and Death Race unresolved (commentary only). Four strips have no print date on the page (The Entertainer, Operation Wurlitzer, Death Race, Test Flight).
