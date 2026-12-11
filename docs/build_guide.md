@@ -174,6 +174,12 @@ Each theme's `.era-strip` sits inside `<div class="flex-1 min-w-[260px] flex ite
       * **Interactive Web Audio Jukebox (`#btnJukebox15th`):** Features an animated jukebox arch icon (`#jukeboxArchIcon`, `.jukebox-arch`) and status label (`#jukeboxLabel`: `🎵 JUKEBOX: STANDBY` $\leftrightarrow$ `🎵 JUKEBOX: SPINNING`) that starts/stops the `jukeboxAudio` Web Audio synthesizer loop.
       * **Readout (`#readout15th`):** Live orange telemetry readout.
 
+### 2.3.1 Legacy Visual Notes (superseded by v11 unless The Dude rules otherwise)
+These details come from the older style guides. They are kept for traceability and do not override the colours and specifications in 2.2 and 2.3. They are not reintroduced as separate palettes.
+* **Console drum:** it can be dragged, scrolled with the mouse wheel or stepped with the Up and Down arrow keys.
+* **Mode 1:** emerald-tinted telemetry with scanlines off. **Modes 9 and 12:** flat-panel bezel with scanlines off. **Mode 9:** coral and cracked-eggshell patina with a greenish-teal interior backlight, and a handbrake, brass bell and typewriter carriage. **Mode 8:** chunky serif fallback (`Cinzel`, `Rockwell`, `Georgia`) over dark wood and gold trim. **Mode 42:** wood-grain texture. **Mode 15:** subtle roundel backdrop and copper under-trim.
+* **Older UI details to confirm:** the alternate stylesheet name `graph_lord_themes.css`, the live band (`B`) readout on the left rail, and the `±1 DECADE` focus label.
+
 ### 2.4 Tactile Button State Machine (`.phys-btn`)
 Media category buttons (`📺` through `📜`) and the Variant toggle (`⑂`) cycle through a 3-state physical switch model on each click:
 1. **`state-on` (Default):** Normal steel keycap; category is plotted normally.
@@ -217,8 +223,9 @@ In addition, for the sake of balance, we consider **18 Billion CE** (`18,000,000
 * If there's nothing in a story to indicate a time period, consider the possibility that the Doctor has only travelled in space since the previous story and not in time.
 * **Dating Priority:**
   * Preserve an existing plotting value unless better evidence exists.
-  * Interpolation is the lowest-priority dating method. The cap of about 2000 years is a maximum working adjustment, not evidence of the year. Flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
-  * Using a neighbouring story's year (`year-chained`) is allowed, but it is the absolute lowest priority: only when there is no other dating evidence.
+  * Order of preference, strongest first: stated or story-internal date; dated external evidence; relative anchors to neighbouring stories (3.2.2, section 6); interpolation; and last of all a chained year (`year-chained`).
+  * Interpolation is the lowest-priority dating method before chaining. The cap of about 2000 years is a maximum working adjustment, not evidence of the year. Flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
+  * Using a neighbouring story's year (`year-chained`) is allowed, but it is the absolute lowest priority: only when there is no other dating evidence. A chained year is a plotting fallback, not evidence. It never establishes a date for another row, so chains are never built on chains.
   * Do not invent a date. If the evidence is only a proxy, say so in `note` or `sourceNote`.
   * See 8.5 for stories with little dating evidence, and 7.3 for UNIT dating.
 * **Gallifrey Conventions:** `1963.0` is the First Doctor's departure convention. After that, Gallifrey time follows the Doctor's age, as above.
@@ -260,7 +267,7 @@ Space is stratified into **17 semantic bands** (`MIN_SPACE_Y = -4.0`, `MAX_SPACE
 
 | Band | What it covers | How to place within it |
 |---|---|---|
-| 00 | Totter's Lane / Shoreditch | Totter's Lane itself is lowest (about 0.1). The wider Shoreditch area, such as Coal Hill School and the Globe, is about 0.3-0.6. |
+| 00 | Totter's Lane / Shoreditch | Totter's Lane itself is lowest (about 0.1; the exact series origin `0.000` in 3.2 is the coordinate origin, not a story location). The wider Shoreditch area, such as Coal Hill School and the Globe, is about 0.3-0.6. |
 | 01 | Greater London | Low values near Shoreditch and the City (about 1.05-1.3). Central London is about 1.4. Outer London, such as Wimbledon, is about 1.8. |
 | 02 | Home Counties | Low values near London, higher values towards the coast, such as Sussex at about 2.6-2.7. |
 | 03 | England | Southern and central England is low. Northern England is high. |
@@ -297,7 +304,7 @@ The fractions are judgement calls, not measurements. In bands 11-12, apart from 
 
 ### 3.2.2 Placing extra-solar stories in time and space
 
-These rules cover stories set outside the solar system (bands 11–12, plus dimensional and parallel settings). They add to the spatial band rules and the time rules already in the style guide.
+These rules cover stories set outside the solar system (bands 11–12, plus dimensional and parallel settings). They add to the spatial band rules (3.2.1) and the dating rules (3.1).
 
 #### 1. Decide the species before the year
 
@@ -326,6 +333,8 @@ Assume people are human unless the evidence says otherwise.
 4. Alien-sounding names are weak evidence and never count alone.
 
 An explicit statement in the story or synopsis outranks a wiki description.
+
+The default for an alien setting, like the other defaults in this section, applies only where the evidence hierarchy and the distance floors (section 4) give nothing better. A date stated in the story overrides it.
 
 #### 4. Floor by distance, not one flat 2100
 
@@ -420,17 +429,17 @@ These rules say how to turn a multi-Doctor story into beats under the rules in s
 #### 5. Lead Doctor and antagonists
 
 - The lead Doctor is generally the latest Doctor in the story. Cross-check this against the range the story belongs to, and mark the choice as inferred when it is a guess.
-- Foes and other non-friend characters are tagged with the lead Doctor's beats, unless the story clearly places them with another Doctor.
+- Foes and other non-friend characters are tagged with the lead Doctor's beats, unless the story clearly places them with another Doctor. This default applies only where the character is physically with that Doctor in that beat. A beat with no physical co-presence is not populated from it. Record story-level attribution separately, in `note` or the research CSV.
 
 #### 6. Untelevised or unseen follow-up
 
 - If a story implies a return trip that is not shown (returning a companion home, going back to a location), it gets its own beat, marked untelevised.
-- After such a return the Doctor travels on solo, unless the story says otherwise.
+- After such a return the Doctor travels on solo, unless the story says otherwise. `Solo` still needs positive evidence under 5.2, and an inferred return alone does not satisfy it.
 - A divergent timeline is a branch. Beats in the branch carry a branch id, and the branch's own stories follow it.
 
 #### 7. Dating and ordering
 
-- Order beats by in-universe date, not by story order. The story order is kept in `seq` and in the notes.
+- Order beats by in-universe date, not by story order. The story order is kept in `seq` and in the notes. This is for dating and for calendar-sorted review views only. The stored personal sequence and the production array keep the Doctor's personal order (5.3, 8.1) and are never re-sorted by date.
 - Gallifrey beats that happen at the same time share a date. Order them by how they overlap in the story.
 - Gallifrey time follows the Doctor's age (about 2263 for the Fourth Doctor, 1963 for the First Doctor at about 400).
 - If the setting is uncertain, the previous beat's year for the same Doctor can be used as an absolute last resort, only when no other dating evidence exists, and the note is tagged `year-chained`.
@@ -501,6 +510,8 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
 ## 5. Data Schema & Editorial Rules for Maintainers
 
 ### 5.1 JSON File Structure (`data/doctor_XX.json` & `data/spinoffs.json`)
+
+The example below shows the current stored schema, which still uses the legacy `companions` column. The target vocabulary (`friends`, `foes`, `short`, `mini`) is described in 5.2 and 5.2.1 and is not yet in the stored data or the app's nine category buttons.
 
 ```json
 {
@@ -579,12 +590,13 @@ The lists below are examples, not exhaustive. When a story fits none of them, ch
 
 ### 5.2.2 Variants (`variant` flag)
 
-Noted BBC-approved variants (examples, not exhaustive): Trevor Martin (*Seven Keys to Doomsday*), Richard E. Grant (*Scream of the Shalka*), the *Curse of Fatal Death* Doctors, Big Finish *Unbound* Doctors, the Web of Caves Doctor, the Timeless Children Doctors, Morbius Doctors, the Meta-Crisis Doctor, the post-bi-generation 14th Doctor, Muldwych, Merlin and the Curator. See `cast_list.csv` for the list in use.
+Noted BBC-approved variants (examples, not exhaustive): Trevor Martin (*Seven Keys to Doomsday*), Richard E. Grant (*Scream of the Shalka*), the *Curse of Fatal Death* Doctors, Big Finish *Unbound* Doctors, the Web of Caves Doctor, the Timeless Children Doctors, Morbius Doctors, the Meta-Crisis Doctor, the post-bi-generation 14th Doctor, Muldwych, Merlin and the Curator. Peter Cushing is not a variant: the films are treated as fictional companion-timeline productions, in line with the First Doctor ruling. See `cast_list.csv` for the list in use.
 
 ### 5.3 Beat-Splitting Rulebook (Editorial Standard)
 When adding or auditing stories in any `doctor_XX.json` dataset:
 1. No beat shall contain more than one story
 1. No beat shall contain more than one Doctor
+1. A companion-only beat, where a companion acts apart from the Doctor, is the exception to the rule below that restricts splitting to the Doctor's own travel. See 3.5, section 3 for the cases and for how separate character worldlines are kept.
 1. Any travel by Tardis, time tunnel or vortex manipulator is a new beat, no matter how short the distance
 1. **Split a story into multiple beats ONLY when the Doctor personally travels across:**
    * **Different Spatial Bands** (e.g., Band `01` London $\leftrightarrow$ Band `02` Bedfordshire in *The Dalek Invasion of Earth*, or Band `01` London $\leftrightarrow$ Band `07` Earth Orbit), **OR**
@@ -703,17 +715,17 @@ Some time after that, Mel and Glitz travel back to the time lord station
 
 ### 7.8 The eighth Doctor
 
-# Eighth Doctor: Two Timelines (G.U.T.T.E.D.)
+#### Eighth Doctor: Two Timelines (G.U.T.T.E.D.)
 
 The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor needs this; other Doctors do not note timeline A or B.
 
-## The timelines
+#### The timelines
 
 **Timeline A**: The TV movie, The Eight Doctors, Dying Days, Vampire Science, the rest of the BBC Eighth Doctor Adventures, ending with The Gallifrey Chronicles. (Fear Itself was published later but takes place earlier.)
 
 **Timeline B**: The TV movie, The Eight Doctors, Dying Days, Shada, the Big Finish audio series, Night of the Doctor.
 
-### Timeline A
+##### Timeline A
 - Gallifrey is erased from all history. The Doctor loses his memory and lives on Earth for about 100 years.
 - In Sometime Never he gives a crystalline being called Soul a time machine and much of his memory. Soul and the Doctor's adoptive granddaughter Zezzanne crash in Totter's Lane in early 1963. Soul believes he is the First Doctor and Zezzanne becomes "Susan". This is how the Doctor exists at all.
 - In The Gallifrey Chronicles the Doctor plans to restore Gallifrey. The attempt creates two divergent endings, both ending with a regeneration:
@@ -721,17 +733,17 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
   - Plan succeeds: Gallifrey is restored; the Curse of Fatal Death Doctors follow.
 - Timeline A versions: the broadcast An Unearthly Child, the Third Doctor version of The Ultimate Adventure, the Third Doctor dying on Dust, the Fourth Doctor version of Shada, the Seventh Doctor version of Human Nature.
 
-### Timeline B
+##### Timeline B
 - Follows the known timeline more or less. Soul starts to notice something wrong, and after reliving Shada his Eighth incarnation makes different choices, leading to the Big Finish audios. The Time War still happens and Gallifrey is destroyed, but not erased.
 - Timeline B versions: the pilot version of An Unearthly Child, a First Doctor with one heart, the Third Doctor surviving Dust (no Faction Paradox interference) and dying on Metebelis III, the Fourth Doctor taken out of time in Shada, the Sixth Doctor version of The Ultimate Adventure.
 
-## Build rules
+#### Build rules
 
-1. **Trunk and branch.** Timeline B is the trunk (no branch ID). Timeline A beats use `branchId = eighth-A`, branching from the TV movie anchor.
-2. **Default.** All Big Finish audio is Timeline B.
+1. **Trunk and branch.** Timeline B is the trunk (no branch ID). Timeline A beats use `branchId = eighth-A`, branching from the TV movie anchor. `8th-eda` in 3.4 and 5.2 is the legacy value in the stored data. Both are valid aliases until a migration is approved, and none is made here.
+2. **Default.** Big Finish audio is Timeline B, with the exceptions in rules 3 and 5.
 3. **Novel-line companions.** Any story featuring a novel-line companion (Fitz, Anji, Trix, Sam, Izzy, Compassion) goes in Timeline A, unless it also refers to the Time War (or similar), in which case it stays in B. Fitz's Story is a known example.
 4. **Publication date** is only a fallback when there are no other clues: before 2005 is most likely A, after 2005 most likely B. Companions and references (such as the Time War) take priority. Charley and C'rizz stories from 2001-2004 stay in B.
-5. **Out of scope** (not audio): Sometime Never, The Gallifrey Chronicles, Scream of the Shalka, The Curse of Fatal Death. The shared prefix (TV movie, The Eight Doctors, Dying Days) is not audio either.
+5. **Out of scope** for the audio rule only (not audio), and still researched with other media: Sometime Never, The Gallifrey Chronicles, Scream of the Shalka, The Curse of Fatal Death. The shared prefix (TV movie, The Eight Doctors, Dying Days) is not audio either.
 6. **Pre-1963 Gallifrey stories** (for example The Beginning, Susan's departure) are unaffected. Soul's crash only matters in Timeline A.
 7. **Death Comes to Time** appears in only one timeline, probably B but unclear. Leave it where it is and add a note.
 8. **The Eight Doctors:** the Eighth Doctor visits his past selves; they do not visit him, so the earlier Doctors' stories need no extra beats.
@@ -739,7 +751,7 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
 10. **Review.** Keep unclear cases flagged in notes, and send the Timeline A list for review once the Eighth Doctor file is built.
 
 ### 7.50 General
-* If a story features humans outside earths solar system, it's almost certainly 22nd century or later. EG The Bounty of Ceres (human mining colony), Etheria (starts with an ambush by space pirates) 
+* If a story features humans outside earths solar system, it's almost certainly 22nd century or later, unless the story states a date or the distance floors in 3.2.2 give something better. EG The Bounty of Ceres (human mining colony), Etheria (starts with an ambush by space pirates) 
 
 ### Daleks
 
@@ -761,7 +773,8 @@ How candidate stories are researched, evidenced and prepared before anything rea
   * A beat with no defensible anchor is `Unanchored` (formerly `Undated`). This is a research-only label, and no anchor is invented.
   * `afterTV` is a research column and is not part of the production JSON schema.
 * **Plot Scopes:**
-  * Plot: `main`, `main: visited divergent world`, `variant`, `nonphysical review` (telepathy, dreams, projections, recaps, regression).
+  * Plot: `main`, `main: visited divergent world`, `variant`.
+  * Review-only: `nonphysical review` (telepathy, dreams, projections, recaps, regression). These rows are kept in research and review views and are not plotted on the physical timeline (see 8.5, case C).
   * Non-plot: `non-plot (source retained)`, `non-plot (story parent)`.
   * A retained non-plot row keeps its source ID but is not plotted.
 
@@ -817,7 +830,7 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Reviewing and Promoting:**
   * Give each thin-evidence row a `last_reviewed` date and a short note of what evidence would settle it (a publisher synopsis, a named location, a cast list, a dated reference).
   * A row moves up in participation, date or location confidence only on evidence for that one. A title match, bibliography listing or boxset-level listing is not direct-participation evidence.
-  * A thin placement is never evidence for another row. A proxy or neighbouring year may date a neighbouring story only as the absolute lowest priority, when no other evidence exists, tagged `year-chained` (3.1, 3.5 section 7). It is never used as evidence for a row that has its own dating evidence.
+  * A thin placement is never evidence for another row. A proxy or neighbouring year may date a neighbouring story only as the absolute lowest priority, when no other evidence exists, tagged `year-chained` (3.1, 3.5 section 7). It is a plotting fallback, not evidence. It is never used as evidence for a row that has its own dating evidence, and a chained year never dates another row.
 
 ### 8.6 Decisions & Pending Items
 **Decided (owner, 11 Dec 2026). The guide is updated; no data has been migrated.**
@@ -835,7 +848,8 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Second Doctor solo interlude:** the slot for unplaced solo stories is undecided (7.2).
 * **Dalek data:** the 1260 anchor is not yet applied to Dalek stories in the data files.
 * **Categories (decided, not yet applied):** `short` now means short text stories and `mini` means short screen episodes under 15 minutes (5.2.1). The app needs a button for each and the data needs migrating.
-* **Animations (decided):** animations follow the length rule. Under 15 minutes is `mini`, and longer animations are `tv`. Stored data is not migrated by this guide.
-* **Axis padding (pending):** the older guide gives a floor of -4.0 and a ceiling of 14.2. The current guide has -4.0 to 14.0. This goes with the y-range ruling.
+* **Animations (to confirm):** The Dude said animations go in `tv`. The guide currently reads animations under 15 minutes as `mini` and longer ones as `tv`. The Dude is to confirm which rules, and whether exactly 15 minutes is `tv` (a strict under-15 rule).
+* **Legacy research queue:** the original research notes from the old guide tail are kept verbatim in `docs/legacy_research_queue.md` (Wink, The Union, Legacy of Blood, Dust Devil, *Collision Course*, *Daleks Invade Zaos* and the other unresolved comics). Resolve each against the research exchanges before acting.
+* **Axis bounds (pending):** these are three different limits. The plot bounds are `MIN_SPACE_Y = -4.0` and `MAX_SPACE_Y = 14.2` (3.2). The anchor slider runs `-4.0` to `14.0` (2.1). The data range for `y` is `-3.9` to `13.9` (5.2). The y-range ruling above decides whether they stay as they are.
 * **Friends and foes (decided, not yet applied):** the `companions` column is to be split into `friends` and `foes`. The Master is always a foe and K9 is always a friend. Still to do: add a side to every `cast_list.csv` character (owner to rule on vehicles and anyone who is neither), change the app, and migrate the data. The existing `companions` values stay until then.
 * **Low-confidence display:** whether such beats should be drawn differently in the app would change the app and the data schema, so it is an owner choice and is not part of this guide.
