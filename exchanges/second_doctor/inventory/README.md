@@ -172,3 +172,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 33: audio listing-only batch A2
 
 `audio_listing_batch_A2_v1.csv` has page evidence for the 12 batch A2 rows (research only). Of 12: six physical_provisional proposals (Krillitane Feint, Five Dimensional Man, Penny Wise, Little Doctors, Way of the Empty Hand, Lost and Found; the last two by tags or narration rather than text), Rendition physical_provisional but multi-Doctor needing Eighth Doctor encounter evidence, two mentions (A Stain of Red in the Sand: Doctor seen from afar only; The Old Rogue: Second Doctor and Jamie referenced only), and three unresolved (Collision Course: no page found; The Way Forwards: Doctor not named; Seven to One: First Doctor named only).
+
+## Round 34: audio listing-only batch A3
+
+`audio_listing_batch_A3_v1.csv` has page evidence for the 12 batch A3 rows (research only). All 12 give Second Doctor presence evidence at publisher, wiki or retailer level and are physical_provisional proposals; keywords-only Doctor naming (Drex Olympics, The Forsaken, The Isos Network, Helicon Prime) is recorded as medium-low, and Companion Chronicles narrated frames (Fear of the Daleks, Helicon Prime) are held for frame versus event.
