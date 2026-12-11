@@ -130,3 +130,14 @@ The nine multi-Doctor comics and two multi-Doctor audio rows, each read from a s
 - Tales from the Vault (row518): companion-narrated recordings only; no Doctor performs in person and the page never names the Second Doctor.
 - Deleted Scenes (row1627): the Second Doctor and Jamie in Paris, 1908 per both pages read; the listed Fourth Doctor is not supported by either page, so the multi-Doctor flag is unsupported.
 Wikipedia's comic list page was not on the fetch allowlist. `adjudication_queue_v2.csv` carries the 11 proposed dispositions and keeps the other 34 rows pending. No beats, IDs, dates, bands or transit changes. Zaos and the audio/prose edition identities are next.
+
+## Round 28 (edition identities)
+
+Chas's round 27 readback (comment 7622860425) said my Timeslip row omitted that the regression there is the Fourth Doctor's; the evidence file's regression note stands, and I record the incarnation here: Timeslip is a Fourth Doctor regression, Funhouse a Sixth Doctor regression. Deleted Scenes (Paris 1908) and Tales from the Vault are held as Chas set them out. No scans were verified.
+
+`edition_identity_evidence_v1.csv` (3 rows) covers the pending identity checks:
+- Daleks Invade Zaos (P55-0003 and CM01-0129): both masters point at the same 1967 Dr Who's Space Adventure Book and the 36 Wall's Sky Ray cards. The wiki page says prose short story, Second Doctor, no companions named. Identity supported; both IDs kept; one plot.
+- Lepidoptery for Beginners (P31-1131 and row1304): same title, writer John Dorney and reader Duncan Wisbey on the Defining Patterns page (2008 print, audio 2010) and Big Finish release 1521 (Rarities, 2016). Identity supported across two editions; the publisher page does not name the Doctor.
+- One Small Step (P31-0836 and row1300): one wiki page says the Past Tense story was narrated by its author for the Big Finish Podcast (2009, rereleased 2016). Single secondary source; publisher page not read.
+
+`adjudication_queue_v3.csv` applies proposals to the four queue rows touched. Other 41 rows unchanged. Nothing here sets dates, coordinates, transit, beats or IDs.
