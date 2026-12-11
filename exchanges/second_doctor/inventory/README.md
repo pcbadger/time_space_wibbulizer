@@ -72,3 +72,6 @@ Constant Companion, Future Imperfect, Extraction Point, The Boy and the Dalek, T
 
 ## Prose medium rows, batch 3 (`prose_medium_evidence_batch3.csv`, 7 of 19; all 19 now have first-pass evidence)
 Glass Princess, Dream a Little Dream for Me, Briefly Noted, Twin Piques, The Anti-Hero, That Time I Nearly Destroyed the World, The Juror's Story. Dream a Little Dream for Me is the strongest (Second Doctor and Zoe, space station circa 2102 per the wiki page). The Glass Princess and That Time I Nearly Destroyed the World are listed only. The Juror's Story: the page does not say the Second Doctor is alone, so the held owner ruling is recorded but not independently supported. Wiki and review pages only; no story text read.
+
+## Prose medium evidence v3 (`prose_medium_evidence_v3.csv`, all 19; earlier files kept)
+Applies Chas round 16 (`second-doctor-chas-evidence` @ ea31277, `prose_medium_batch3_addendum.csv`): The Anti-Hero (publisher locates the Doctor, Jamie and Zoe in ancient Alexandria's Musaeum; high for story and location, date unstated), Twin Piques (two worlds and a ten-year jump: review splitting, children only after evidence), Dream a Little Dream for Me (conflicting dream/coma framing; 2102 provisional), The Glass Princess (separate visit to Princess Clio; solo and Season 6B are editorial inferences only).
