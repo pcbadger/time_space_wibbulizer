@@ -311,7 +311,7 @@ All audio is synthesized in real time via the **Web Audio API** (`jukeboxAudio` 
 * **`year`** *(number, required)*: Numeric astronomical/decimal year for X-axis plotting (negative for BCE, decimal fractions `.00`–`.99` for months/days, e.g. `1963.896` = Nov 23, 1963).
 * **`yearLabel`** *(string, required)*: Human-readable date string shown in tooltips and Telemetry Inspector.
 * **`y`** *(number, required)*: Spatial coordinate (`-3.9` to `13.9`), where `Math.floor(y)` maps to one of the 17 `SPATIAL_BANDS`.
-* **`transit`** *(string)*: `"origin"`, `"vortex"`, `"local"`, `"summons"`, `"scoop"`, `"eddy"`, or `"variant"`.
+* **`transit`** *(string)*: `"origin"`, `"vortex"`, `"local"`, `"space"`, `"stationary"`, `"scoop"`, `"eddy"`, or `"variant"`. Owner decision (11 Dec 2026): use `space` (travel between planets or in space; replaces the older `ship`) and `stationary`; `local` is conventional travel on a planet; `scoop` covers every time the Doctor is transported against his will, so the former `summons` is merged into `scoop` and retired. This is a documentation change only: existing data files are not edited by this guide, and any migration of stored `summons` or `ship` values needs a separate, owner-approved change.
 * **`category`** *(string, required)*: One of `"tv"`, `"spinoff"`, `"novel"`, `"audio"`, `"comic"`, `"stage"`, `"game"`, `"short"`, `"untelevised"`.
 * **`flags`** *(array of strings)*: Optional modifiers: `"regen"`, `"variant"`, `"echo"`, `"novel"`, `"audio"`, `"mini"`.
 * **`branchId` / `branchFromId`** *(string, optional)*: Links a divergent timeline arc (e.g., `"14th-post-bigen"`, `"8th-eda"`, `"73yards"`, `"wishworld"`) into a continuous sub-trajectory rooted at `branchFromId`.
@@ -346,7 +346,8 @@ When adding or auditing stories in any `doctor_XX.json` dataset:
 * Preserve an existing plotting value unless better evidence exists.
 * Interpolation is the lowest-priority dating method and should not move a beat by more than about 2000 years; flag interpolated years (`year-interpolated`) and placeholders (`year-placeholder`).
 * Human settings in other star systems are 2100 or later. The near future is 2100 to 2200.
-* UNIT stories use early to mid 1970s UNIT dating (flag `unit-date`, and "(UNIT dating)" in `yearLabel`).
+* UNIT stories use early to mid 1970s UNIT dating (flag `unit-date`, and "(UNIT dating)" in `yearLabel`). Owner decision (11 Dec 2026): this applies to the Second Doctor's *The Web of Fear* and *The Invasion* as well.
+* *The Daleks* is set at 1260 (owner decision, 11 Dec 2026). Other Dalek stories date from that reference: Genesis of the Daleks 760 CE; the invasion of Earth begins 2164; *The Dalek Invasion of Earth* story 2174.
 * Gallifrey time follows the Doctor's age; 1963.0 is the First Doctor's departure convention.
 * Do not invent a date, coordinate or cast. If the evidence is a proxy, say so in `note` or `sourceNote`.
 
@@ -385,9 +386,9 @@ Partial progress on a gate does not count as passing it.
 
 These are recorded, not resolved.
 1. **Spatial range versus floor rule.** 3.2 and 5.2 give `y` as `-3.9` to `13.9`, but `Math.floor(y)` for a value below `-3` is `-4`, which is not a listed band. 258 beats in the current data files are below `-3`. Whether the lower bound or the floor rule governs, and how the app behaves for these values, needs an owner decision. Until then no coordinates are edited.
-2. **Transit vocabulary.** The `transit` list in 5.2 is `origin`, `vortex`, `local`, `summons`, `scoop`, `eddy`, `variant`. The research exchanges also used `space` (replacing `ship`) and `stationary`, with `local` meaning conventional planetary travel. A full transit review is deferred. This guide does not change the production vocabulary, and research exchanges do not change transit values.
-3. **Dalek chronology.** The older paragraph under "Daleks" near the end of 3.2.1 dates *The Daleks* to 1963. The research exchanges used: Genesis of the Daleks 760 CE; *The Daleks* about 1260; invasion of Earth begins 2164; *The Dalek Invasion of Earth* story 2174. The owner should confirm which governs.
-4. **UNIT dating for the Second Doctor.** *The Web of Fear* (id 40, 1965.5) and *The Invasion* (id 45, 1969.4) have no `unit-date` flag. Whether to apply UNIT dating is unresolved.
+2. **Transit migration (decision recorded, data not changed).** The transit vocabulary is decided in 5.2: `space`, `stationary`, `local`, `scoop` (with `summons` merged in), `origin`, `vortex`, `eddy`, `variant`. Existing stored values (for example `summons` or `ship`) have not been migrated, and research exchanges still do not change transit values. A separate owner-approved migration is needed, and the wider transit review (eddy, blank transits) remains deferred.
+3. **Dalek chronology (decided).** *The Daleks* is set at 1260 (owner decision, 11 Dec 2026). The older paragraph under "Daleks" near the end of 3.2.1, which dates it to 1963, is superseded.
+4. **UNIT dating for the Second Doctor (decided).** UNIT dating applies to *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4). The new dates and the `unit-date` flag have not been applied to the data files; that needs a separate, owner-approved data change.
 
 ---
 
@@ -571,6 +572,8 @@ The fractions are judgement calls, not measurements. In bands 11-12, apart from 
 
 
 Daleks
+**SUPERSEDED (owner decision, 11 Dec 2026): *The Daleks* is set at 1260. See 5.4 and 5.7. The paragraph below is kept for history only.**
+
 The events of the first doctor story "the daleks" are about 500 years after the thousand years war. I'm going to assume that the first doctor was trying to return ian and barbara home after "an unearthly child" he managed to travel in time, but got the space all wrong. So "the daleks" is set in 1963, meaning the thousand years war ended about 1450. Use this as a reference point for dating all other Dalek stories
 
 
