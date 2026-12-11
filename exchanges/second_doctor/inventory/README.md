@@ -63,3 +63,6 @@ Seven high-risk rows replaced with Chas's research dispositions from `second-doc
 
 ## Prose medium rows, batch 1 (`prose_medium_evidence_batch1.csv`, 7 of 19)
 Valley of Dragons, Happy as Queeg, World of Ice, Face-Painter, The Last Emperor, uPVC, The Face of Fear. Evidence is from wiki summary pages, not story text. Happy as Queeg (summary "to be added") and uPVC (listed only; unresolved whether the Doctors meet) stay low. The Last Emperor: the earlier note naming a Third Doctor was not corroborated by the page I read. Remaining 12 medium rows pending: P31-0041, 0419, 0430, 0687, 0695, 0763, 0764, 1727, 1748, 1757, P32-NEW001, P38-0001.
+
+## Prose medium rows, batch 2 (`prose_medium_evidence_batch2.csv`, 5 of 19; 12 of 19 done in total)
+Constant Companion, Future Imperfect, Extraction Point, The Boy and the Dalek, The Myriapod Mutiny. Notable: Extraction Point is a 2023 novel (Doom's Day), not a short story, with presence not stated. Future Imperfect has the Second Doctor mentally in the Land of Fiction and meeting the Third Doctor in the TARDIS (multi-Doctor rule check needed). Myriapod Mutiny lists Thirteenth Doctor companions (Yasmin, Ryan), so it is a modern anthology piece and physical presence is unproven. Remaining 7: P31-0430, 0687, 0695, 0763, 1748, P32-NEW001, P38-0001.
