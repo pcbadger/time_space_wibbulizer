@@ -196,3 +196,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 39: comics listing-only batch B1
 
 `comics_listing_batch_B1_v1.csv` has page evidence for the 12 batch B1 rows (research only): eleven TV Comic strips with story-level evidence from wiki and fan-index pages naming the Second Doctor (John and Gillian are TV Comic characters, not tracked companions) proposed as physical_provisional with a policy hold, because the repo disposition was retained_nonplot_listing and a decision on TV Comic strips is needed before any beat; and Card Conundrum carried unresolved (title attribution only, round 29). Strongest: The Doctor Strikes Back (2135 AD in two sources) and The Monsters From The Past (New York, 1960s). Print-date issues: Sabre Toothed Gorillas issue-number conflict (845 vs 846); Attack of the Daleks and Pursued by the Trods have only a placeholder date.
+
+## Round 40: comics listing-only batch B2
+
+`comics_listing_batch_B2_v1.csv` has page evidence for the 12 batch B2 rows (research only): ten TV Comic strips with story-level evidence (nine from a single fan-index page, The Jokers also from tardis.wiki), proposed physical_provisional with the same TV Comic policy hold as B1, and Secret of the Cybermen and The Big Dig carried unresolved (held, no page found). Dr. Who and the Space Pirates is an independent TV Comic story (issues 859 to 863, June 1968) with the Doctor not named on the page. Four strips (Return of the Witches, Masquerade, The Time Museum, The Electrodes) have no print date on the page.
