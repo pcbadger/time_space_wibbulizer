@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Build data/test.json (First Doctor working dataset) from the accepted research candidate.
+
+Source: exchanges/first_doctor/guide_conformance/conformed_candidate.csv (383 rows, pinned by the
+First Doctor research freeze). Nothing is dropped: every row becomes one beat. Values are copied as
+they are; no date, location, cast or transit value is changed. Run from anywhere:
+
+    python3 tools/build_test_json.py            # writes data/test.json
+    python3 tools/build_test_json.py --check    # exits 1 if data/test.json differs from the CSV
+
+Conversion rules (see docs/build_guide.md section 6.5):
+  * beats are ordered by personal_order (rows without one keep their CSV order, after the numbered rows)
+  * flags: a JSON list string ('["novel"]', '[]') or a comma string becomes a list, nothing added or removed
+  * transit: copied as stored, blank stays blank (the app draws a blank transit as vortex)
+  * plot_scope is kept as `plotScope`; the app uses it to tell variants and non-plot rows apart
+  * `companions` stays the legacy column; the proposed friends/foes split is not applied
+  * every beat carries "series": "1st Doctor" (the dataset it belongs to), because the Soul pilot row
+    has doctor "Soul" and would otherwise fall out of the First Doctor filter
+"""
+import csv, json, sys, os, argparse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "exchanges", "first_doctor", "guide_conformance", "conformed_candidate.csv")
+OUT = os.path.join(ROOT, "data", "test.json")
+
+
+def parse_flags(s):
+    s = (s or "").strip()
+    if not s:
+        return []
+    if s.startswith("["):
+        return [str(x) for x in json.loads(s)]
+    return [t.strip() for t in s.split(",") if t.strip()]
+
+
+def num(s):
+    s = (s or "").strip()
+    if s == "":
+        return None
+    f = float(s)
+    return int(f) if f.is_integer() else f
+
+
+def build():
+    with open(SRC, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    numbered = sorted((r for r in rows if r["personal_order"].strip()), key=lambda r: int(float(r["personal_order"])))
+    rest = [r for r in rows if not r["personal_order"].strip()]
+    beats = []
+    for r in numbered + rest:
+        b = {
+            "id": r["id"],
+            "doctor": r["doctor"],
+            "series": "1st Doctor",
+            "era": r["era"],
+            "title": r["title"],
+            "location": r["location"],
+            "year": num(r["year"]),
+            "yearLabel": r["yearLabel"],
+            "y": num(r["y"]),
+            "transit": r["transit"],
+            "companions": r["companions"],
+            "event": r["event"],
+            "note": r["note"],
+            "category": r["category"],
+            "flags": parse_flags(r["flags"]),
+            "branchId": r["branchId"] or None,
+            "branchFromId": r["branchFromId"] or None,
+            "plotScope": r["plot_scope"],
+            "personalOrder": num(r["personal_order"]),
+            "mainlineOrder": num(r["mainline_order"]),
+            "afterTV": r["afterTV"],
+            "confidence": r["confidence"],
+            "sourceNote": r["sourceNote"],
+            "storyId": r["storyId"] or None,
+            "parentStoryId": r["parentStoryId"] or None,
+            "encounterId": r["encounterId"] or None,
+            "encounterType": r["encounterType"] or None,
+            "temporalTransition": r["temporalTransition"] or None,
+        }
+        if r["verification"].strip():
+            b["verification"] = json.loads(r["verification"])
+        beats.append(b)
+    return {
+        "doctorIndex": 1,
+        "doctor": "1st Doctor",
+        "eraRange": "TEST DATASET: First Doctor working candidate (research freeze, not production). "
+                    "All beats from conformed_candidate.csv, including variant and non-plot rows.",
+        "datasetType": "test",
+        "beats": beats,
+        "companionBranches": [],
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    text = json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
+    if a.check:
+        cur = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
+        if cur != text:
+            print("data/test.json is out of date; run tools/build_test_json.py"); sys.exit(1)
+        print("data/test.json is up to date"); return
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(text)
+    d = json.loads(text)
+    print(f"wrote {OUT}: {len(d['beats'])} beats")
+
+
+if __name__ == "__main__":
+    main()

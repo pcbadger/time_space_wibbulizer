@@ -1112,6 +1112,7 @@
         }
 
         let TIMELINE_BEATS = RAW_CATALOG.map(buildBeatObject);
+        let NON_PLOT_BEATS = [];
 
         let COMPANION_WORLDLINES = [
             { id: "Adam Mitchell", matchTokens: ["Adam Mitchell"], color: "#94a3b8", points: [{ year: 2012.3, y: 6.150, label: "Dalek — Van Statten's Vault (2012)" }, { year: 200000, y: 7.620, label: "The Long Game — Satellite Five (200,000 CE)" }] },
@@ -1493,7 +1494,7 @@
                 if (state.doctorFilter === "10th") return state.tenthCycle === "canon" ? b.doctor === "10th Doctor" : (state.tenthCycle === "metacrisis" ? b.doctor === "Meta-Crisis Doctor" : (b.doctor === "10th Doctor" || b.doctor === "Meta-Crisis Doctor"));
                 if (state.doctorFilter === "13th") return state.thirteenthCycle === "canon" ? b.doctor === "13th Doctor" : (state.thirteenthCycle === "fugitive" ? b.doctor === "Fugitive Doctor" : (b.doctor === "13th Doctor" || b.doctor === "Fugitive Doctor"));
                 if (state.doctorFilter === "14th") return state.fourteenthCycle === "canon" ? b.doctor === "14th Doctor" : (state.fourteenthCycle === "postbigen" ? b.doctor === "14th Doctor (Post-Bi-Gen)" : (b.doctor === "14th Doctor" || b.doctor === "14th Doctor (Post-Bi-Gen)"));
-                return b.doctor === state.doctorFilter;
+                return b.doctor === state.doctorFilter || b.series === state.doctorFilter;
             });
 
             if (state.companionFilter !== "none" && state.companionFilter !== "all") {
@@ -2458,10 +2459,14 @@
                 branchId: b.branchId || null,
                 branchFromId: b.branchFromId || null,
                 isEcho: Boolean(b.isEcho || flags.includes("echo")),
-                isVariant: Boolean(b.isVariant || flags.includes("variant")),
-                isRegen: Boolean(b.isRegen || flags.includes("regen"))
+                isVariant: Boolean(b.isVariant || flags.includes("variant") || b.plotScope === "variant"),
+                isRegen: Boolean(b.isRegen || flags.includes("regen")),
+                plotScope: b.plotScope || ""
             };
         }
+
+        // Rows the dataset keeps but does not draw (build guide 8.1 and 8.5): non-plot and review-only rows.
+        function isNonPlotBeat(b) { return /^(non-plot|nonphysical)/i.test(b.plotScope || ""); }
 
         function mergeCompanionBranches(branches) {
             if (!Array.isArray(branches)) return;
@@ -2476,14 +2481,20 @@
         }
 
         function applyLoadedBeatArray(rawBeats, sourceLabel, branches = []) {
-            TIMELINE_BEATS = rawBeats.map((b, i) => normalizeImportedBeat(b, i));
+            const allBeats = rawBeats.map((b, i) => normalizeImportedBeat(b, i));
+            NON_PLOT_BEATS = allBeats.filter(isNonPlotBeat);
+            TIMELINE_BEATS = allBeats.filter((b) => !isNonPlotBeat(b));
             mergeCompanionBranches(branches);
             state.visibleCount = TIMELINE_BEATS.length;
             populateJumpDropdown();
             syncPlaybackUI();
             if (TIMELINE_BEATS.length > 0) updateInspector(TIMELINE_BEATS[0]);
             const sub = document.getElementById("subtitleEra");
-            if (sub) sub.textContent = `DOCTORS 1–15 + SPIN-OFFS • ${TIMELINE_BEATS.length} PLOTTED WAYPOINTS`;
+            if (sub) {
+                const seriesSet = new Set(TIMELINE_BEATS.map((b) => b.series));
+                const scopeLabel = seriesSet.size === 1 ? String([...seriesSet][0]).toUpperCase() : "DOCTORS 1–15 + SPIN-OFFS";
+                sub.textContent = `${scopeLabel} • ${TIMELINE_BEATS.length} PLOTTED WAYPOINTS` + (NON_PLOT_BEATS.length ? ` (+${NON_PLOT_BEATS.length} NON-PLOT)` : "");
+            }
             resizeAndRender();
         }
 
@@ -2506,6 +2517,19 @@
 
                 const mergedBeats = [], mergedBranches = [];
                 let loadedFileCount = 0;
+                // ?data=test loads only ./data/test.json (a single working dataset) instead of the 16 production files.
+                const dataParam = new URLSearchParams(window.location.search).get("data");
+                if (dataParam && /^[A-Za-z0-9_-]+$/.test(dataParam)) {
+                    try {
+                        const res = await fetch(`./data/${dataParam}.json`, { cache: "no-store" });
+                        if (res.ok) {
+                            const parsed = await res.json();
+                            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []);
+                            if (arr.length > 0) applyLoadedBeatArray(arr, `AUTO ./DATA/${dataParam.toUpperCase()}.JSON`, Array.isArray(parsed.companionBranches) ? parsed.companionBranches : []);
+                        }
+                    } catch (_) {}
+                    return;
+                }
                 for (let i = 1; i <= 15; i++) {
                     try {
                         const res = await fetch(`./data/doctor_${String(i).padStart(2, "0")}.json`, { cache: "no-store" });

@@ -31,6 +31,7 @@ graph_lord/
 ├── build_graph_lord_archive.py # Automated ZIP bundler & Markdown-to-JSON cleaner
 ├── data/
 │   ├── manifest.json           # Dataset index (doctor_01.json..doctor_15.json + spinoffs.json)
+│   ├── test.json               # Working First Doctor test dataset (6.5); not in the manifest, not bundled
 │   ├── doctor_01.json          # 1st Doctor (Pre-1963 to The Tenth Planet)
 │   ├── doctor_02.json          # 2nd Doctor (Power of the Daleks to Season 6B)
 │   ├── doctor_03.json          # 3rd Doctor (Spearhead to Planet of the Spiders)
@@ -47,6 +48,7 @@ graph_lord/
 │   ├── doctor_14.json          # 14th Doctor & Post-Bi-Generation Variant (2022–2024)
 │   ├── doctor_15.json          # 15th Doctor (The Giggle to The Reality War)
 │   └── spinoffs.json           # Doctorless Spin-Offs (K9 & Co, SJA, Harry Sullivan, Aus K9)
+├── tools/                      # build_test_json.py, test_graph.py (6.5, 6.6), new_bundle.py
 └── docs/                       # Reference CSVs & catalogs (comics, prose, games, audios)
 ```
 
@@ -640,6 +642,7 @@ The script automatically:
 
 ### 6.3 Local & Hosted Testing
 * **Hosted / Local HTTP Server (Recommended):** Run `python -m http.server 8000` in the extracted bundle folder and open `http://localhost:8000`. All 16 JSON files (`doctor_01.json`..`doctor_15.json` + `spinoffs.json`) and `allthemes.css` auto-load on boot.
+* **Single dataset (`?data=`):** `http://localhost:8000/index.html?data=test` loads only `data/test.json` instead of the 16 production files (6.5). The name may contain letters, digits, `_` and `-` only.
 * **Offline Single-File (`file://`):** Open `index.html` directly in any modern browser, click the **Debug (`🐞`)** button in the top-right header, and use **`🎨 LOAD CSS`** and **`📂 LOAD JSON`** (select all 16 JSON files at once) to populate the console.
 
 
@@ -647,6 +650,28 @@ The script automatically:
 * No literal triple backticks inside finished HTML files.
 * No truncation stubs: never leave placeholder comments (such as `<!-- ... existing code ... -->`) in place of complete code.
 * `#canvasWrapper` has an explicit minimum height (`min-h-[340px]`) and a `ResizeObserver`, alongside `DOMContentLoaded` and `window.onload`.
+
+### 6.5 Working test dataset (`data/test.json`)
+
+`data/test.json` is a First Doctor working dataset for testing the app against the research candidate. It is not production data: it is not listed in `manifest.json`, `tools/new_bundle.py` ignores it (`"datasetType": "test"`), and the 16 production files are unchanged.
+
+* **Source:** `exchanges/first_doctor/guide_conformance/conformed_candidate.csv`, the accepted candidate pinned by the First Doctor research freeze (status 90%, frozen for now, not 100% verified or production ready). It holds 383 beats and all 383 are in the file.
+* **Rebuild:** `python3 tools/build_test_json.py` writes the file; `python3 tools/build_test_json.py --check` fails if `test.json` no longer matches the CSV. Edit the CSV or the script, never `test.json` by hand.
+* **Rules applied:** beats are in `personal_order`; values are copied as stored (no date, location, cast, transit or flag value is changed; a blank transit stays blank and the app draws it as `vortex`); `flags` becomes a list; `companions` stays the legacy column (the proposed friends/foes split is not applied); every beat has `"series": "1st Doctor"`, so the Soul pilot row (`doctor` is `"Soul"`) stays in the First Doctor filter.
+* **Extra fields** (not in 5.1, ignored by older code): `plotScope`, `personalOrder`, `mainlineOrder`, `afterTV`, `confidence`, `sourceNote`, `storyId`, `parentStoryId`, `encounterId`, `encounterType`, `temporalTransition`, and `verification` where the candidate has one.
+* **`plotScope`:** `main` (371), `variant` (8), `main: visited divergent world` (1), `nonphysical review` (1), `non-plot (source retained)` (1), `non-plot (story parent)` (1). The app draws `main` rows on the mainline and treats `variant` rows as variants (the same as the `variant` flag). Rows whose scope starts with `non-plot` or `nonphysical` stay in the file but are not drawn (8.1, 8.5): the header counts them, for example "380 PLOTTED WAYPOINTS (+3 NON-PLOT)". With this file the graph shows 380 beats.
+* **App changes that support this** (function only): `?data=NAME` loads one file from `data/`; `plotScope` is read when a file is loaded; the doctor filter also matches `series`; the header text names the loaded series. The category buttons, the friends/foes columns and the transit values are unchanged (8.6).
+
+### 6.6 Graph test (`tools/test_graph.py`)
+
+A minimal browser test that the app loads `data/test.json` and draws trajectory lines. It needs Python Playwright with Chromium (`pip install playwright`, then `playwright install chromium`), starts its own local server, and exits 0 on pass:
+
+```bash
+python3 tools/test_graph.py                        # test data/test.json
+python3 tools/test_graph.py --screenshot out.png   # also save a page screenshot
+```
+
+It checks: no JavaScript errors; 380 of the 383 beats plotted and 3 non-plot rows held back; line segments and strokes are drawn (at least one per beat pair); the canvas is not blank; the 1st Doctor filter keeps all plotted beats; and switching the Audio category off removes exactly the audio beats. It does not check dates, positions, line shapes or the look of the page. The app loads Tailwind and fonts from CDNs, so run it where those are reachable for a screenshot that looks right; the checks themselves pass without them.
 
 # 7. Story placement
 Some notes on placing of stories and series
