@@ -204,3 +204,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 41: comics listing-only batch B3
 
 `comics_listing_batch_B3_v1.csv` has page evidence for the 12 batch B3 rows (research only): ten TV Comic strips with story-level evidence proposed as physical_provisional with the TV Comic policy hold (Invasion of the Quarks and Action in Exile have a second source; the v1 fuzzy pointer for Invasion of the Quarks to TV 45 stays rejected), Operation Wurlitzer unresolved (the Doctor is not shown in the summary), and Death Race unresolved (commentary only). Four strips have no print date on the page (The Entertainer, Operation Wurlitzer, Death Race, Test Flight).
+
+## Round 42: comics listing-only batches B4 and B5, and the combined comics set
+
+`comics_listing_batch_B4_v1.csv` (12 rows) and `comics_listing_batch_B5_v1.csv` (2 rows) complete the comics listing-only set (50 rows); `comics_listing_batches_B1_B5_combined_v1.csv` joins B1 to B5. B4: eight with new page evidence (three TV Comic strips with the Doctor alone after Jamie left; four annual strips, Freedom by Fire with a Victoria versus Polly conflict; and Land of the Blind, a Doctor Who Magazine strip with two sources, medium-high), plus four multi-Doctor rows carried unresolved from round 27 (Test of Time, Running to Stay Still, Comic Relief Comic, Where's the Doctor?). B5: A Stitch in Time and Firelight carried unresolved. Combined comics proposals: 39 physical_provisional, 11 unresolved (most of the 39 with the TV Comic or annual policy hold).
