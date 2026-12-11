@@ -40,8 +40,49 @@ add('P31-1068','The Time Eater','prose','page names "the Doctor" without the inc
 add('P31-1071','Across Silent Seas','prose','present','Earth, main location Prague (Kemen\'s base in the Astronomical Clock tower)','in-story place stated','not stated','none','Jamie','tardis.fandom.com page','')
 add('P31-1159','Blue Road Dance','prose','present (the only character listed)','Eshraya and Ost; the Time Vortex','in-story places stated','not stated; "Future" time-travel tag','none','not stated',G,'')
 add('P31-1102','The Cutty Wren','prose','present (category: Second Doctor short stories; the text names "the Doctor")','Suffolk','category tag','1906','year from a category tag, not the page text','Jamie, Victoria','tardis.wiki revision page','location and year are category tags')
+add('P31-1027','The Lost','prose','present (listed)','New York, USA (page location tag; spoiler-flagged)','page tag','not stated; "Past" tag','none','Jamie, Victoria',G,'no plot summary')
+add('P31-1074','Golem','prose','not shown','not found','none','not found','none','not found','tardis.wiki Golem of Prague page','that page does not mention a Second Doctor Golem short story; the ledger title may refer to a different item')
+add('P31-1132','One Step Forward, Two Steps Back','prose','present (multi-Doctor)','Atkya, during the Yelyahj Peace Festival; a parallel timeline a thousand years earlier','in-story place stated','not stated','none','Jamie (with the Second Doctor); Turlough (with the Fifth Doctor)',W,'the Second Doctor and Jamie arrive after the Fifth Doctor\'s cure alters history: multi-Doctor; shared story versus encounter not established')
+add('P31-1199','Mirth, or Walking Spirits','prose','present (listed)','Antarctica (Earth); the Arctic also mentioned; the Scottish National Antarctic Expedition','in-story places stated','not stated','none','Jamie, Zoe',G,'')
+add('P31-1223','Pass It On','prose','present','London','in-story place stated','1935 (first part); late 1960s or early 1970s (second part); about twenty years later (last part)','year stated for the first part only; others relative','Ace listed (the Sixth Doctor is also listed)',G,'the Second Doctor appears in the 1935 part; later parts follow a chain of people; scene-level presence only for the first part')
+add('P31-1727','The Myriapod Mutiny','prose','listed','London, England (page location tag)','page tag','not stated','none','page lists Yasmin Khan and Ryan Sinclair (not companions of the Second Doctor)',G,'listed characters are Thirteenth Doctor era; possible attribution or page mismatch: confirm before use')
+add('P31-1748','The Anti-Hero','prose','present','the Musaeum of Alexandria, ancient Egypt','in-story place stated','about 60 AD ("60AD(-ish)")','approximate year as the reviewer states it','Zoe, Jamie','doctorwhotv.co.uk review (Time Trips)','a spoiler-free review, not a wiki page')
+add('P38-0001','The Juror\'s Story','prose','Second Doctor listed as a featured Doctor (infobox)','London','in-story place stated','summer 1963','season and year as stated','Susan Foreman listed as a featured character','tardis.wiki revision page','Susan in 1963 with the Second Doctor listed is unusual: the incarnation and scene presence need checking')
+
+U = {}
+def addu(sid, url, *a):
+    add(sid, *a); U[sid] = url
+addu('P31-1279','https://tardis.fandom.com/wiki/Prelude_First_Frontier_(short_story)','Prelude: First Frontier','prose','present (Finney scene)','Korean War (Finney scene); Jack Siegel strand setting not stated','in-story place stated (one strand)','Korean War era; no year','era only','Jamie (Zoe mentioned, does not appear)','tardis.fandom page','two strands; only the Finney scene has the Doctor and Jamie')
+addu('P31-1766','https://tardis.fandom.com/wiki/The_Face_of_Fear_(short_story)','The Face of Fear','prose','listed as featured','','none','not stated','none','Jamie, Zoe (page also lists Victoria, Ben, Polly)','tardis.fandom page','summary section empty (to be added); character listing is not scene cast; no setting stated')
+addu('P55-0003','https://tardis.wiki/wiki/Daleks_Invade_Zaos','Daleks Invade Zaos','comic','present','Zaos, home of the Zaons','in-story place stated','not stated','none','none named','tardis.wiki page','publication: Dr Who\'s Space Adventure Book, 1967 (publication metadata, not a narrative date); also ran as 36 Sky Ray trading cards')
+addu('CM01-0129','https://tardis.wiki/wiki/Daleks_Invade_Zaos','Daleks Invade Zaos','comic','present','Zaos, home of the Zaons','in-story place stated','not stated','none','none named','tardis.wiki page','same page and story as P55-0003 (two source IDs, one shared story candidate)')
+addu('row20','https://tardis.guide/story/wrath-of-the-ice-warriors','Wrath of the Ice Warriors','audio','present (Second Doctor played by Michael Troughton)','Cape Wrath, Scotland; link to Mars; space fleet near Jupiter','in-story places stated','not stated','none','none named; Brigadier and Sheena Flynn assist','tardis.guide page','Brigadier present (UNIT era): relative placement not a date')
+addu('row456','https://www.bigfinish.com/News/v/doctor-who-the-morton-legacy','The Morton Legacy','audio','present','London','in-story place stated (news page)','about a hundred years before the companions\' own time; no year','relative only','Polly, Ben, Jamie','Big Finish news page','relative placement is not a date; page also describes a different release (The Wreck of the World)')
+addu('row454','https://www.bigfinish.com/News/v/doctor-who-the-early-adventures-the-night-witches-out-now','The Night Witches','audio','present','north of Stalingrad, Soviet Union','in-story place stated (news page)','1942','year stated on a publisher news page','Ben, Polly, Jamie','Big Finish news page','')
+addu('row455','https://www.bigfinish.com/news/v/out-today-doctor-who-the-early-adventures-the-outliers','The Outliers','audio','not shown','','none','not stated','none','not stated','Big Finish news page','page is a template with only the title: nothing established')
+for _t in ('P31-0854','P31-0872','P31-0952','P31-0980','P31-0464','P31-0430','P31-0487'):
+    pass
+POST = True
+
 if __name__ == '__main__':
+    H2 = H + ['source_url', 'evidence_scope', 'date_basis']
+    def scope(r):
+        k = r[5]
+        if 'page tag' in k: return 'page tag or infobox; not scene-level'
+        if 'news page' in k or 'review' in r[9]: return 'publisher or reviewer text; not scene-level'
+        return 'page summary text; scene-level not established'
+    def dbasis(r):
+        d = r[7]
+        if d.startswith('none'): return 'no narrative date'
+        if 'category' in d or 'tag' in d: return 'category/infobox tag'
+        if 'relative' in d or 'era' in d: return 'relative or era only'
+        return 'stated in page text/infobox (not anthology title)'
+    rows = []
+    for r in R:
+        r = list(r)
+        if r[4] == 'not found': r[4] = ''
+        rows.append(r + [U.get(r[0], 'url_not_recorded'), scope(r), dbasis(r)])
     with open('location_date_research_v1.csv', 'w', encoding='utf-8', newline='') as f:
-        w = csv.writer(f, lineterminator='\n'); w.writerow(H); w.writerows(R)
+        w = csv.writer(f, lineterminator='\n'); w.writerow(H2); w.writerows(rows)
     ids = [r[0] for r in R]; assert len(ids) == len(set(ids))
-    print(len(R), 'rows;', sum(1 for r in R if r[4] != 'not found'), 'with a location;', sum(1 for r in R if r[7] not in ('none',) and not r[7].startswith('none')), 'with some date')
+    print(len(R), 'rows;', sum(1 for r in rows if r[4]), 'with a location;', sum(1 for r in rows if not r[7].startswith('none')), 'with some date')
