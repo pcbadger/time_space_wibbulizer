@@ -176,3 +176,7 @@ Classes: physical_existing_beat (existing beat pointer), physical_provisional, v
 ## Round 34: audio listing-only batch A3
 
 `audio_listing_batch_A3_v1.csv` has page evidence for the 12 batch A3 rows (research only). All 12 give Second Doctor presence evidence at publisher, wiki or retailer level and are physical_provisional proposals; keywords-only Doctor naming (Drex Olympics, The Forsaken, The Isos Network, Helicon Prime) is recorded as medium-low, and Companion Chronicles narrated frames (Fear of the Daleks, Helicon Prime) are held for frame versus event.
+
+## Round 35: audio listing-only batch A4
+
+`audio_listing_batch_A4_v1.csv` has page evidence for the 12 batch A4 rows (research only): ten physical_provisional proposals (seven are Companion Chronicles with a narrated or memory frame held for frame versus event; The Annihilators is multi-Doctor and needs encounter evidence), one mention (The Three Companions: Polly and the Brigadier retell travels; the Doctor is not named), and The Jigsaw War at low-medium because the wiki page does not name the incarnation. A possible Meg link between The Uncertainty Principle and The Yes Men is noted and not merged.
