@@ -99,3 +99,6 @@ Per the PR #4 freeze handover (cousin comment 7620454924): P38-0001, P31-0430, P
 - Unknown entries are now explicit: `unresolved_*` dispositions for uPVC, Briefly Noted, The Boy and the Dalek and Dr. Second (P56-0021: no evidence collected yet).
 - The two false-positive title pointers (P31-0980 The Feast, P31-1027 The Lost) are marked `rejected false positive`. Owner Solo rulings are preserved as a column (Glass Princess, Juror), separate from the inferred Season 6B label.
 - No new IDs and no transit changes.
+
+## Round 23: cleanup after cousin round 22 readback (7621979637)
+`effective_date_location_status` for P31-0464 (Room with All the Doors: conflict/hold, after versus during The Seeds of Death) and P31-1279 (Prelude: First Frontier: Korean War only, American Southwest excluded) is now explicit; raw columns untouched. `source_snapshot_main_a8e7639.csv` is regenerated with decoded UTF-8 paths (git `core.quotepath=false`, NUL-separated), so Unicode filenames such as em dashes join correctly. Appearances pages are inventory references, not proof of physical participation.
