@@ -1,0 +1,22 @@
+# Fourteenth Doctor novels
+
+Source: https://tardis.fandom.com
+
+[](https://tardis.fandom.com/wiki/Tardis:Point_of_view "Tardis:Point of view")
+
+Navigate *[Doctor Who](https://tardis.fandom.com/wiki/Doctor_Who "Doctor Who")* novels  
+by [Doctor](https://tardis.fandom.com/wiki/The_Doctor "The Doctor")
+
+[1](https://tardis.fandom.com/wiki/First_Doctor_novels "First Doctor novels") • [2](https://tardis.fandom.com/wiki/Second_Doctor_novels "Second Doctor novels") • [3](https://tardis.fandom.com/wiki/Third_Doctor_novels "Third Doctor novels") • [4](https://tardis.fandom.com/wiki/Fourth_Doctor_novels "Fourth Doctor novels") • [5](https://tardis.fandom.com/wiki/Fifth_Doctor_novels "Fifth Doctor novels") • [6](https://tardis.fandom.com/wiki/Sixth_Doctor_novels "Sixth Doctor novels") • [7](https://tardis.fandom.com/wiki/Seventh_Doctor_novels "Seventh Doctor novels") • [8](https://tardis.fandom.com/wiki/Eighth_Doctor_novels "Eighth Doctor novels")  
+[War](https://tardis.fandom.com/wiki/War_Doctor_novels "War Doctor novels") • [9](https://tardis.fandom.com/wiki/Ninth_Doctor_novels "Ninth Doctor novels") • [10](https://tardis.fandom.com/wiki/Tenth_Doctor_novels "Tenth Doctor novels") • [11](https://tardis.fandom.com/wiki/Eleventh_Doctor_novels "Eleventh Doctor novels") • [12](https://tardis.fandom.com/wiki/Twelfth_Doctor_novels "Twelfth Doctor novels") • [13](https://tardis.fandom.com/wiki/Thirteenth_Doctor_novels "Thirteenth Doctor novels") • **14** • [15](https://tardis.fandom.com/wiki/Fifteenth_Doctor_novels "Fifteenth Doctor novels")
+
+The [Fourteenth Doctor](https://tardis.fandom.com/wiki/Fourteenth_Doctor "Fourteenth Doctor") has featured in **some novels** since his first appearance in [2022](https://tardis.fandom.com/wiki/2022_(releases) "2022 (releases)").
+
+## Target novelisations
+
+|                                                                                                                        |                                                                            |                                                                   |                                                                                                                                                                     |
+|------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Title                                                                                                                  | Author                                                                     | Featuring                                                         | Published                                                                                                                                                           |
+| *[The Star Beast](https://tardis.fandom.com/wiki/The_Star_Beast_(novelisation) "The Star Beast (novelisation)")*       | [Gary Russell](https://tardis.fandom.com/wiki/Gary_Russell "Gary Russell") | [Donna](https://tardis.fandom.com/wiki/Donna_Noble "Donna Noble") | [11 January](https://tardis.fandom.com/wiki/11_January_(releases) "11 January (releases)") [2024](https://tardis.fandom.com/wiki/2024_(releases) "2024 (releases)") |
+| *[Wild Blue Yonder](https://tardis.fandom.com/wiki/Wild_Blue_Yonder_(novelisation) "Wild Blue Yonder (novelisation)")* | [Mark Morris](https://tardis.fandom.com/wiki/Mark_Morris "Mark Morris")    |                                                                   |                                                                                                                                                                     |
+| *[The Giggle](https://tardis.fandom.com/wiki/The_Giggle_(novelisation) "The Giggle (novelisation)")*                   | [James Goss](https://tardis.fandom.com/wiki/James_Goss "James Goss")       |                                                                   |                                                                                                                                                                     |
