@@ -125,6 +125,17 @@ WORD = re.compile(r"[a-z']+")
 PROCESS_WORDS = re.compile(r"interpolat|supersede|inherit", re.I)
 
 
+DROP_FILE = os.path.join(ROOT, "tools", "doctor_01_drop_pieces.txt")
+
+
+def load_drop_patterns():
+    with open(DROP_FILE, encoding="utf-8") as f:
+        return [re.compile(l.strip(), re.I) for l in f if l.strip() and not l.lstrip().startswith("#")]
+
+
+DROP_PIECES = load_drop_patterns()
+
+
 def drop_redundant(note, b):
     flags = set(b.get("flags") or [])
     known = set()
@@ -146,6 +157,8 @@ def drop_redundant(note, b):
                     tok = t if t != tok.strip() else tok
                 if any(re.fullmatch(pat, t, re.I) and ok(b, flags) for pat, ok in FLAG_RULES):
                     continue
+                if any(pat.fullmatch(t.rstrip(". ")) for pat in DROP_PIECES):
+                    continue  # listed in tools/doctor_01_drop_pieces.txt
                 if PROCESS_WORDS.search(t):
                     continue  # no interpolation, supersede or inherit wording in notes
                 tw = set(WORD.findall(t.lower()))
@@ -163,7 +176,10 @@ def drop_redundant(note, b):
                 if t:
                     toks.append(tok)
             if toks:
-                sentences.append("; ".join(toks))
+                text = "; ".join(toks)
+                if len(toks) < len(sent.split("; ")) and not text.endswith((".", "!", "?")):
+                    text += "."  # a dropped last piece took the full stop with it
+                sentences.append(text)
         if sentences:
             out_segs.append(" ".join(sentences))
     return " | ".join(out_segs)
