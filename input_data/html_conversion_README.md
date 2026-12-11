@@ -14,3 +14,6 @@ Saved Tardis wiki pages (HTML) that had no matching file in `input_data/markdown
 - The CSV conversion only kept tables of 10 or more rows (2 or more for Appearances pages). Smaller tables were left out, so some CSVs are partial (for example `The Companion Chronicles.csv` has no Series 1 or 2, and `Second Doctor audio stories.csv` has only two sections). Do not read a CSV as an exhaustive list.
 - A cell with several links keeps only its first link. The `Source:` lines give the wiki site, not the exact page, and no hashes or licence notice are recorded.
 - Only one file was checked against an earlier conversion. These files are secondary research material: appearance listings and release years are not evidence of participation or setting.
+
+## Addendum 11 Dec 2026: three more pages
+Added `Fugitive Doctor.md`, `Ninth Doctor Non-valid sources.md` and `Fifteenth Doctor Non-valid sources.md`, converted from pages The Dude supplied, with the same converter. The "Non-valid sources" pages cover items the wiki marks as not valid (for example the Blue Peter segment and the Doctor Whoah! comics). The Dude confirms they are valid for this dataset, so the NOTVALID tag is not an exclusion. Not checked row by row; the known limitations above apply.
