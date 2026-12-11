@@ -1871,6 +1871,8 @@
                 }
             });
 
+            state.trajectorySegments = segPaths.map((sg) => [sg.p1.beatId, sg.p2.beatId]); // read by tools/test_graph.py
+
             // Link 4-point windows (p0, p1, p2, p3) for Centripetal Catmull-Rom splines
             for (let i = 0; i < segPaths.length; i++) {
                 if (i > 0 && segPaths[i - 1].p2 === segPaths[i].p1) {
@@ -2035,9 +2037,10 @@
             updateInspector(beat);
         }
 
-        function renderClickableCrewList(companionsStr) {
+        function renderClickableCrewList(companionsStr, castUnknown = false) {
             const container = document.getElementById("insCompanions");
             if (!container) return;
+            if (castUnknown) { container.textContent = "Unknown (not recorded)"; return; }
             const raw = String(companionsStr || "Solo").trim();
             if (!raw || raw.toLowerCase() === "solo") {
                 container.textContent = "Solo";
@@ -2096,7 +2099,7 @@
             document.getElementById("insSpace").textContent = `${Number(beat.y ?? 0).toFixed(3)} (Band ${Math.floor(Number(beat.y ?? 0))})`;
             const catTag = CATEGORY_LABELS[beat.category || "tv"] || "📺 TV STORY";
             document.getElementById("insTransit").textContent = `${catTag} • ${(beat.transit || "vortex").toUpperCase()}`;
-            renderClickableCrewList(beat.companions || "Solo");
+            renderClickableCrewList(beat.companions || "Solo", beat.castUnknown);
             document.getElementById("insEventRow").textContent = beat.event || "Standard Waypoint";
             document.getElementById("insNote").textContent = beat.note || "";
 
@@ -2178,7 +2181,7 @@
                 document.getElementById("ttCoords").textContent = `Y: ${Number(hit.y ?? 0).toFixed(3)}`;
                 document.getElementById("ttTitle").textContent = `${hit.beatId}. ${hit.title}`;
                 document.getElementById("ttSub").textContent = `${hit.location} • ${hit.yearLabel}`;
-                document.getElementById("ttComp").textContent = `Crew: ${hit.companions}`;
+                document.getElementById("ttComp").textContent = `Crew: ${hit.castUnknown ? "unknown" : hit.companions}`;
             } else {
                 canvas.style.cursor = "crosshair";
                 tooltip.classList.add("hidden");
@@ -2450,9 +2453,10 @@
                 location: b.location || "Unknown",
                 year: Number(b.year ?? 1963.896),
                 yearLabel: b.yearLabel || String(b.year ?? ""),
-                y: remapLegacySpaceY(b.y ?? b.yVal ?? 0),
+                y: b.conformedDataset ? Number(b.y ?? 0) : remapLegacySpaceY(b.y ?? b.yVal ?? 0),
                 transit: b.transit || "vortex",
-                companions: b.companions || "Solo",
+                companions: (b.conformedDataset && !b.companions) ? "" : (b.companions || "Solo"),
+                castUnknown: Boolean(b.conformedDataset && !b.companions),
                 event: b.event || "",
                 note: b.note || "",
                 category: cat,
@@ -2461,8 +2465,22 @@
                 isEcho: Boolean(b.isEcho || flags.includes("echo")),
                 isVariant: Boolean(b.isVariant || flags.includes("variant") || b.plotScope === "variant"),
                 isRegen: Boolean(b.isRegen || flags.includes("regen")),
-                plotScope: b.plotScope || ""
+                plotScope: b.plotScope || "",
+                rawY: b.y
             };
+        }
+
+        // A file with "datasetType": "test" holds conformed research data: y is already in current coordinates and a blank
+        // cast means unknown (build guide 5.2), so it is not turned into "Solo" or run through the legacy y remap.
+        function tagConformedBeats(parsed, arr) {
+            if (parsed && !Array.isArray(parsed) && String(parsed.datasetType || "").toLowerCase() === "test") arr.forEach((b) => { b.conformedDataset = true; });
+            return arr;
+        }
+
+        function showDataError(msg) {
+            console.error(msg);
+            const sub = document.getElementById("subtitleEra");
+            if (sub) { sub.textContent = `DATA ERROR: ${msg}`; sub.classList.add("text-red-400"); }
         }
 
         // Rows the dataset keeps but does not draw (build guide 8.1 and 8.5): non-plot and review-only rows.
@@ -2519,15 +2537,16 @@
                 let loadedFileCount = 0;
                 // ?data=test loads only ./data/test.json (a single working dataset) instead of the 16 production files.
                 const dataParam = new URLSearchParams(window.location.search).get("data");
-                if (dataParam && /^[A-Za-z0-9_-]+$/.test(dataParam)) {
+                if (dataParam !== null) {
+                    if (!/^[A-Za-z0-9_-]+$/.test(dataParam)) { showDataError("?data= must be a file name in ./data/ without .json (letters, digits, _ and - only)"); return; }
                     try {
                         const res = await fetch(`./data/${dataParam}.json`, { cache: "no-store" });
-                        if (res.ok) {
-                            const parsed = await res.json();
-                            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []);
-                            if (arr.length > 0) applyLoadedBeatArray(arr, `AUTO ./DATA/${dataParam.toUpperCase()}.JSON`, Array.isArray(parsed.companionBranches) ? parsed.companionBranches : []);
-                        }
-                    } catch (_) {}
+                        if (!res.ok) { showDataError(`./data/${dataParam}.json not found (HTTP ${res.status})`); return; }
+                        const parsed = await res.json();
+                        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []);
+                        if (arr.length === 0) { showDataError(`./data/${dataParam}.json has no beats`); return; }
+                        applyLoadedBeatArray(tagConformedBeats(parsed, arr), `AUTO ./DATA/${dataParam.toUpperCase()}.JSON`, Array.isArray(parsed.companionBranches) ? parsed.companionBranches : []);
+                    } catch (err) { showDataError(`./data/${dataParam}.json could not be read (${err.message})`); }
                     return;
                 }
                 for (let i = 1; i <= 15; i++) {
@@ -2569,7 +2588,7 @@
             for (const file of files) {
                 try {
                     const parsed = JSON.parse(await file.text());
-                    const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []);
+                    const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
                     merged.push(...arr);
                     if (Array.isArray(parsed.companionBranches)) branches.push(...parsed.companionBranches);
                 } catch (_) {}

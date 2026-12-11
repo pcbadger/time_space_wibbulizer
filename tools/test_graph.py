@@ -16,6 +16,10 @@ Checks:
   4. the canvas draws trajectory lines: line segments and strokes are issued, at least one per beat pair
   5. the canvas is not blank (many distinct pixel colours)
   6. the 1st Doctor filter keeps every beat (including the Soul variant row) and the Audio switch removes audio beats
+  7. a blank cast stays blank (shown as unknown, never turned into Solo) and every y is used as stored
+  8. the trajectory segments the app builds match an independent routing of the JSON, never touch non-plot rows,
+     and never join one branch to another (checked with all beats, then with variants switched off)
+  9. with every category off no trajectory is built; a missing or invalid ?data= shows a visible DATA ERROR
 """
 import argparse, functools, http.server, json, os, re, socketserver, sys, threading
 
@@ -32,6 +36,32 @@ COUNTER_JS = """
   }
 })();
 """
+
+
+def expected_segments(beats, hide_variants=False):
+    """Independent re-implementation of the routing rules in the app (index.html, trajectory routing)."""
+    def is_variant(b):
+        return "variant" in (b.get("flags") or []) or b.get("plotScope") == "variant"
+    plotted = [b for b in beats if not NONPLOT.match(b.get("plotScope") or "") and not (hide_variants and is_variant(b))]
+    segs, last_main, last_branch, seen = [], None, {}, {}
+    for b in plotted:
+        seen[b["id"]] = b
+        prev = None
+        if b.get("branchId"):
+            if b["branchId"] in last_branch:
+                prev = last_branch[b["branchId"]]
+            elif b.get("branchFromId") and b["branchFromId"] in seen:
+                prev = seen[b["branchFromId"]]
+            else:
+                prev = last_main
+            last_branch[b["branchId"]] = b
+        elif last_main is not None:
+            prev = last_main
+        if prev is not None:
+            segs.append((prev["id"], b["id"]))
+        if not is_variant(b) and "echo" not in (b.get("flags") or []) and not b.get("branchId"):
+            last_main = b
+    return segs
 
 
 def serve():
@@ -75,6 +105,9 @@ def main():
         except Exception:
             pass
         page.wait_for_timeout(1500)
+        # Keep the canvas a sensible size even when the Tailwind CDN is unreachable (unstyled pages make it very tall and slow).
+        page.add_style_tag(content="#telemetryCanvas { height: 900px !important; }")
+        page.evaluate("resizeAndRender()")
 
         check("no JavaScript errors", not errors, "; ".join(errors[:3]))
         plotted = page.evaluate("TIMELINE_BEATS.length")
@@ -103,13 +136,79 @@ def main():
         page.click("#btnDoc1")
         page.wait_for_timeout(300)
         n1 = page.evaluate("getFilteredBeats().length")
+        def set_cat(key, btn, mode):
+            for _ in range(3):
+                if page.evaluate(f"state.catModes['{key}']") == mode:
+                    return
+                page.click(btn)
+            raise RuntimeError(f"could not set {key} to {mode}")
+
+        def set_variants(mode):
+            for _ in range(3):
+                if page.evaluate("state.variantMode") == mode:
+                    return
+                page.click("#btnVariants")
+            raise RuntimeError(f"could not set variants to {mode}")
+
         check("1st Doctor filter keeps all plotted beats", n1 == expected_plotted, f"{n1} of {expected_plotted}")
 
-        page.click("#btnCatAudio")  # on -> highlight
-        page.click("#btnCatAudio")  # highlight -> off
+        set_cat("audio", "#btnCatAudio", "off")
         page.wait_for_timeout(300)
         n2 = page.evaluate("getFilteredBeats().length")
         check("Audio switch off removes audio beats", n2 == expected_plotted - expected_audio, f"{n2}, expected {expected_plotted - expected_audio}")
+        set_cat("audio", "#btnCatAudio", "on")
+
+        # 7. blank cast and y fidelity, all beats (plotted and held back)
+        norm = page.evaluate("[...TIMELINE_BEATS, ...NON_PLOT_BEATS].map(b => ({ id: b.beatId, companions: b.companions, castUnknown: b.castUnknown, y: b.y }))")
+        by_id = {n["id"]: n for n in norm}
+        blank_ok = all(
+            (by_id[b["id"]]["companions"] == b["companions"]) and (bool(by_id[b["id"]]["castUnknown"]) == (not b["companions"]))
+            for b in beats
+        )
+        n_blank = sum(1 for b in beats if not b["companions"])
+        solo_new = [b["id"] for b in beats if by_id[b["id"]]["companions"].lower() == "solo" and (b["companions"] or "").lower() != "solo"]
+        check("blank cast stays blank, no accidental Solo", len(by_id) == len(beats) and blank_ok and not solo_new, f"{n_blank} blank casts of {len(beats)}; accidental Solo: {solo_new[:3]}")
+        bad_y = [b["id"] for b in beats if abs(by_id[b["id"]]["y"] - b["y"]) > 1e-9]
+        check("y used as stored for every beat", len(bad_y) == 0, f"{len(beats) - len(bad_y)} of {len(beats)} match; first mismatches {bad_y[:3]}")
+
+        # 8. trajectories
+        ids_nonplot = {b["id"] for b in beats if NONPLOT.match(b.get("plotScope") or "")}
+        def trajectory_checks(label, hide_variants):
+            page.evaluate("resizeAndRender()")
+            page.wait_for_timeout(400)
+            got = [tuple(x) for x in page.evaluate("state.trajectorySegments")]
+            exp = expected_segments(beats, hide_variants)
+            check(f"{label}: trajectory segments match independent routing", got == exp, f"{len(got)} built, {len(exp)} expected")
+            check(f"{label}: no trajectory touches a non-plot row", not any(a in ids_nonplot or b in ids_nonplot for a, b in got))
+            info = {b["id"]: b for b in beats}
+            unrelated = [(a, b) for a, b in got if info[b].get("branchId") and info[a].get("branchId") and info[a]["branchId"] != info[b]["branchId"]]
+            check(f"{label}: no segment joins two different branches", not unrelated, str(unrelated[:2]))
+            return got
+        got_all = trajectory_checks("all beats", False)
+        check("trajectory segments drawn on the canvas", d["lineTo"] + d["bezier"] >= len(got_all), f"{d['lineTo'] + d['bezier']} segments for {len(got_all)} trajectories")
+
+        variant_ids = {b["id"] for b in beats if "variant" in (b.get("flags") or []) or b.get("plotScope") == "variant"}
+        set_variants("off")
+        page.wait_for_timeout(300)
+        shown = page.evaluate("getFilteredBeats().map(b => b.beatId)")
+        check("variants off hides every variant", not (set(shown) & variant_ids) and len(shown) == expected_plotted - len(variant_ids - ids_nonplot), f"{len(variant_ids)} variants, {len(shown)} beats shown")
+        got_nv = trajectory_checks("variants off", True)
+        check("variants off: no trajectory touches a variant", not any(a in variant_ids or b in variant_ids for a, b in got_nv))
+
+        # 9. nothing selected -> no trajectories; bad ?data= is visible
+        for key, btn in (("tv", "#btnCatTv"), ("novel", "#btnCatNovel"), ("audio", "#btnCatAudio"), ("comic", "#btnCatComic"), ("game", "#btnCatGame"), ("short", "#btnCatShort"), ("untelevised", "#btnCatUntelevised"), ("spinoff", "#btnCatSpinoff"), ("stage", "#btnCatStage")):
+            set_cat(key, btn, "off")
+        page.evaluate("resizeAndRender()")
+        page.wait_for_timeout(300)
+        check("all categories off: no trajectories", page.evaluate("state.trajectorySegments.length") == 0)
+
+        for q, what in (("nope", "missing file"), ("..%2Fx", "invalid name")):
+            pg2 = browser.new_page()
+            pg2.goto(f"http://127.0.0.1:{port}/index.html?data={q}", wait_until="load")
+            pg2.wait_for_timeout(1500)
+            txt = pg2.evaluate("document.getElementById('subtitleEra').textContent")
+            check(f"?data= {what} shows a visible error", txt.startswith("DATA ERROR"), txt[:70])
+            pg2.close()
 
         if args.screenshot:
             page.screenshot(path=args.screenshot)
