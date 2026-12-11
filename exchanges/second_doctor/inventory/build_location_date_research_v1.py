@@ -63,11 +63,35 @@ addu('row455','https://www.bigfinish.com/news/v/out-today-doctor-who-the-early-a
 for _t in ('P31-0854','P31-0872','P31-0952','P31-0980','P31-0464','P31-0430','P31-0487'):
     pass
 addu('row1596','https://tardis.wiki/wiki/The_British_Invasion','The British Invasion','audio','present','South Bank beside the River Thames, London (Festival of Britain)','in-story place stated','1951','year as stated in page text (not anthology title)','Jamie, Zoe','tardis.wiki page','plot summary only; scene-level cast not separately checked')
+ATT = []
 def nopage(sid, t, m):
+    ATT.append([sid, t, m, 'searched this session; no usable source page found or page empty', 'round 62'])
     addu(sid, 'none', t, m, 'not established', '', 'none', 'not stated', 'none', 'not stated', 'no source page located this session', 'no page found or page empty in this pass; nothing established; remains unresolved for location and date')
 for sid,t,m in [('P31-0854','The Age of Ambition','prose'),('P31-0872',"The Farmer's Story",'prose'),('P31-0952','Undercurrents','prose'),('P31-0980','The Feast','prose'),('P31-0464','The Room with All the Doors','prose'),('P31-0430','The Glass Princess','prose'),('P31-0487','A Comedy of Terrors','prose'),('row19','The Final Beginning','audio'),('row21','Jamie','audio'),('row22','The Green Man','audio'),('row23','The Shroud','audio'),('row1627','Deleted Scenes','audio'),('CM01-0080','Card Conundrum','comic')]:
     nopage(sid,t,m)
 POST = True
+
+PRIOR = {
+ 'row19': ('present (publisher synopsis, no TARDIS)', 'an alien snowy world (name not stated)', 'in-story place stated by publisher synopsis', 'not stated', 'none', 'Doctor alone per synopsis', 'https://www.bigfinish.com/releases/v/doctor-who-the-second-doctor-adventures-beyond-war-games-2514', 'prior evidence audio_presence_evidence_v2_1.csv (publisher synopsis); medium confidence; Season 6B candidate per Chas'),
+ 'row21': ('present (individual visit)', 'Edinburgh Castle, Scotland', 'in-story place stated (publisher)', '1776', 'year stated by publisher listing', 'Jamie', 'https://www.bigfinish.com/releases/v/doctor-who-the-second-doctor-adventures-james-robert-mccrimmon-2618 ; https://www.bigfinish.com/news/v/james-robert-mccrimmon', 'prior evidence audio_presence_evidence_v2_1.csv; medium-high; Raven observing'),
+ 'row22': ('present (Doctor incapacitated but at the facility)', 'The Grove, Florestus Prime', 'in-story place stated (publisher)', 'future; date not stated', 'none: future tag only', 'Jamie', 'https://www.bigfinish.com/releases/v/doctor-who-the-second-doctor-adventures-james-robert-mccrimmon-2618 ; https://www.bigfinish.com/news/v/james-robert-mccrimmon', 'prior evidence audio_presence_evidence_v2_1.csv; medium-high'),
+ 'row23': ('present', 'the planet Ninevah (spelling as in prior evidence file)', 'in-story place stated (publisher)', 'future; date not stated', 'none: future tag only', 'Jamie', 'https://www.bigfinish.com/releases/v/doctor-who-the-second-doctor-adventures-james-robert-mccrimmon-2618 ; https://www.bigfinish.com/news/v/james-robert-mccrimmon', 'prior evidence audio_presence_evidence_v2_1.csv; medium-high'),
+ 'row1627': ('present (Second Doctor with Jamie, physically in the story)', "Paris; the TARDIS lands on an illusionist's stage", 'in-story place stated (both pages)', '1908', 'year stated by both pages; keep held until a scene-level check', 'Jamie (Victoria missed by Jamie)', 'https://massmovement.co.uk/doctor-who-short-trips-deleted-scenes/ ; https://www.bigfinish.com/releases/v/doctor-who-short-trips-deleted-scenes-1936', 'prior evidence multi_doctor_synopsis_evidence_v1.csv; the listed Fourth Doctor is unsupported'),
+}
+for r in R:
+    if r[0] in PRIOR:
+        p = PRIOR[r[0]]
+        r[3], r[4], r[5], r[6], r[7], r[8] = p[0], p[1], p[2], p[3], p[4], p[5]
+        r[9] = 'prior repo evidence (supersedes this session\'s failed search)'
+        r[10] = p[7] + '; this session\'s search found no page (raw attempt kept in location_date_raw_attempts_v1.csv); a failed search is not a negative'
+        U[r[0]] = p[6]
+for r in R:
+    if r[0] == 'CM01-0080':
+        r[10] = 'prior evidence adjudication_evidence_v2.csv: Titan Comics 3-page strip by Richard Dinnick, 26 Sept 2018, Second Doctor with Jamie, Ben and Polly; title attribution only, no setting or date; a failed search this session is not a negative'
+        r[3] = 'present (physical per prior synopsis; no placement evidence)'
+        r[9] = 'prior repo evidence (title attribution)'
+        r[8] = 'none'; r[7]='none'
+        r[6]='not stated'; U['CM01-0080'] = 'see adjudication_evidence_v2.csv'
 
 if __name__ == '__main__':
     H2 = H + ['source_url', 'evidence_scope', 'date_basis']
@@ -78,6 +102,7 @@ if __name__ == '__main__':
         return 'page summary text; scene-level not established'
     def dbasis(r):
         d = r[7]
+        if 'stated for the first' in d: return 'split: year stated for the first strand (1935); later strands relative only'
         if d.startswith('none'): return 'no narrative date'
         if 'category' in d or 'tag' in d: return 'category/infobox tag'
         if 'relative' in d or 'era' in d: return 'relative or era only'
@@ -90,4 +115,6 @@ if __name__ == '__main__':
     with open('location_date_research_v1.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(H2); w.writerows(rows)
     ids = [r[0] for r in R]; assert len(ids) == len(set(ids))
+    with open('location_date_raw_attempts_v1.csv','w',encoding='utf-8',newline='') as f:
+        w2 = csv.writer(f, lineterminator='\n'); w2.writerow(['source_id','story_title','media','attempt_outcome','round']); w2.writerows(ATT)
     print(len(R), 'rows;', sum(1 for r in rows if r[4]), 'with a location;', sum(1 for r in rows if not r[7].startswith('none')), 'with some date')
