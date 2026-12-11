@@ -320,3 +320,5 @@ Round 78: location_research_audio_v1.csv now 18 rows (+The Dying Light row550: S
 Round 79: location_class_v5.csv (build_location_class_v5.py; v4 untouched): CM03-0042 and CM03-0025 effective scope labelled secondary narrative synopsis (raw listing scope kept); explicit per-key transport_disposition for all 168 (5 TARDIS secondary proposals, 2 TARDIS-internal n/a, 2 vortex unknown, 159 unknown legitimate). Research only.
 
 Round 80: location_class_v6.csv (v5 untouched): row561 Mouthless Dead transport = TARDIS arrival, publisher-supported proposal (Big Finish boxset page), other rows not inferred; explicit coordinate_class column (no coordinates invented). Research only.
+
+Round 81: The Dude supplied the Tardis wiki Helicon Prime page as an attachment. row472 recorded: Helicon Prime habitat (Parnassus Cluster, later Golden Section); frame Scotland 18th century; Jamie narration only; released November 2007. v4, v5, v6 regenerated (build_location_class_v6.py now saved); row472 uses source URL as supplied by The Dude, content read from the attachment. Research only.
