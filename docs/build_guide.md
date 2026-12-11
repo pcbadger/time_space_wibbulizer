@@ -416,22 +416,22 @@ A mention is promoted to a beat only under the normal evidence standard in 5.5 a
 
 ### 5.9 Placing Stories with Thin Evidence
 
-Every retained story needs a location, a date and a place in the Doctor's own timeline. When the source gives little, deduce them from the evidence there is, label them as proxies, and say what would settle them. Which method applies depends on what is missing.
+Every plot candidate needs a location, a date and a place in the Doctor's own timeline. Retained non-plot source rows do not. When the source gives little, deduce what the evidence supports, label anything that is only a proxy, and say what would settle it. Keep three questions separate: whether the Doctor took part, where and when the story is set, and where it falls in the Doctor's personal order. Evidence for one does not settle the others.
 
-**A. A published story with thin metadata** (the Doctor and companions are known, but not when or where).
-* Anchor it by cohort window: the span of the Doctor's own timeline in which that companion line-up travels (for example, between two named television stories). Mark the order inside the window as not exact.
-* Use the placement defaults in 3.2.1: the middle of the band, or of the region named, for `y`; the midpoint of the window for the year, written with a "~" in `yearLabel`.
-* Flag proxy years (`year-placeholder`, or `year-interpolated` where interpolation is used). The 2000-year interpolation cap in 5.4 still applies as a maximum adjustment.
+**A. A published story with thin metadata.** The Doctor's participation must itself be independently supported (5.5). Cast metadata alone does not prove it.
+* **Personal order.** A cohort window (the span of the Doctor's own timeline in which a companion line-up travels) constrains personal order only. It says nothing about the calendar year, because the same crew can travel from ancient Rome to the distant future. Mark the order inside the window as not exact.
+* **Year.** Use a midpoint only between defensible calendar anchors that are relevant to the story's actual setting, written with a "~" in `yearLabel` and flagged `year-placeholder` or `year-interpolated`. The 2000-year cap in 5.4 is a maximum, not evidence. If no such anchors exist, use a documented, owner-approved proxy, or keep the year unknown until evidence arrives. A proposed proxy is submitted for owner approval and is not applied unilaterally.
+* **Band and `y`.** Use the middle of a band or region (3.2.1) only after the band itself has been inferred from the story's setting. Never infer a band from the companion cohort.
+* **Stacking.** If several stories in one place need separating, the offsets are for presentation and order only. They are labelled, deterministic, never presented as evidence, and never move a coordinate across a band boundary.
 * Record a low `confidence` and state in `sourceNote` what the placement rests on and what would settle it.
-* Stories sharing a window share a year and band, offset by small steps only to keep a stable order. Do not invent precision.
 
 **B. A mention with no story behind it.** Do not plot it. Record it in the mentions register (5.8).
 
-**C. A story whose Doctor's presence is unproven** (listing only, recap, dream, regression, telepathy). Keep the source row with its scope label (`nonphysical review` or a non-plot label) and do not plot it until a synopsis or story text establishes direct presence (5.5).
+**C. A story whose Doctor's presence is unproven or non-physical.** Keep the source row with its scope label and do not plot it. Preserve the difference between a known non-physical appearance (a dream, telepathy, projection, recap, regression) and unknown participation. Do not plot it until a synopsis or story text establishes direct presence (5.5). Even then, direct presence settles participation only: date and location confidence are recorded separately and are not resolved by it.
 
 **Reviewing and promoting.**
-* Give each thin-evidence row a `last_reviewed` date and a short note of what evidence would settle it (a publisher synopsis, a named location, a cast list, a dated reference), so review is driven by new evidence and not by re-reading everything.
-* A row moves from low to normal confidence only on direct-participation evidence. A title match, a bibliography listing or a boxset-level listing does not do this (5.5).
+* Give each thin-evidence row a `last_reviewed` date and a short note of what evidence would settle it (a publisher synopsis, a named location, a cast list, a dated reference), so review is driven by new evidence.
+* Record participation confidence separately from date confidence and from location confidence. A row moves up in any one of them only on evidence for that one. A title match, a bibliography listing or a boxset-level listing is not direct-participation evidence (5.5).
 * A thin placement is never evidence for another row. Do not use a proxy date to date a neighbouring story.
 
 ---
