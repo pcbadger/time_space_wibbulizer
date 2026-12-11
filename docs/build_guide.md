@@ -665,7 +665,7 @@ The script automatically:
   * A file with `"datasetType": "test"` is conformed data: its `y` is used as stored (no legacy remap) and a blank cast stays unknown (shown as "Unknown (not recorded)", never turned into Solo).
   * Friends and foes: for conformed data the inspector shows Friends (the crew buttons) and a Foes row; if the split is withheld it shows the legacy `companions` text marked "(legacy, unverified)". The crew filter matches friends and foes as well. Production files without the split behave as before.
   * Category buttons: 📖 is now Novels & Novellas, 📝 is Short Stories (text) and a new 🎬 is Mini Episodes (screen, under 15 minutes). A stored `short` in the production files still means a screen episode, so the app shows it as `mini` until those files are migrated; conformed data keeps `short` for text stories.
-  * Transit: legacy `ship` shows as `space` and `summons` as `scoop`. Production files are not edited.
+  * Transit: stored values are not changed. At run time the app shows legacy `ship` as `space` and `summons` as `scoop`; a blank transit is shown as UNKNOWN for conformed data. `tools/build_test_json.py` applies the same two mappings when it builds `test.json`, but neither value occurs in that dataset, so `test.json` holds the candidate's transit values exactly (66 blank). Production files are not edited.
 
 ### 6.6 Graph test (`tools/test_graph.py`)
 
