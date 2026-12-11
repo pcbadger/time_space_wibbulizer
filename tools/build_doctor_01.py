@@ -76,6 +76,61 @@ FLAG_TOKENS = {"year-chained", "year-interpolated", "year-placeholder", "year pl
                "era placeholder year chained from the previous story in timeline order."}
 
 
+# Standard sentences shortened at The Dude's request (11 Dec 2026).
+SHORTEN = {
+    "User ruling 2026-12-10: placement locked; nature of John and Gillian deliberately undecided.": "Nature of John & Gillian undecided",
+    "Undated alien-world default. Not a canonical date.": "Date inferred",
+}
+SETTING_OLD = "Setting not confirmed from sources; placeholder placement"
+URL = re.compile(r"https?://[^\s;|]+")
+
+
+def compact_sources(beats):
+    """Replace every URL used more than once (in sourceNote or verification.sources) with a {Snnn} key; return the key list."""
+    def texts(b):
+        yield b.get("sourceNote") or ""
+        for u in (b.get("verification") or {}).get("sources") or []:
+            yield u
+    count = {}
+    for b in beats:
+        for t in texts(b):
+            for u in URL.findall(t):
+                count[u] = count.get(u, 0) + 1
+    keys = {}
+    for u, n in sorted(count.items(), key=lambda x: (-x[1], x[0])):
+        if n > 1:
+            keys[u] = "{S%03d}" % (len(keys) + 1)
+    sub = lambda t: URL.sub(lambda m: keys.get(m.group(0), m.group(0)), t)
+    for b in beats:
+        if b.get("sourceNote"):
+            b["sourceNote"] = sub(b["sourceNote"])
+        if (b.get("verification") or {}).get("sources"):
+            b["verification"]["sources"] = [sub(u) for u in b["verification"]["sources"]]
+    return {k[1:-1]: u for u, k in keys.items()}
+
+
+def expand_sources(beats, source_list):
+    """Inverse of compact_sources (used by the build to prove nothing is lost)."""
+    sub = lambda t: re.sub(r"\{(S\d{3})\}", lambda m: source_list[m.group(1)], t)
+    out = []
+    for b in beats:
+        b = json.loads(json.dumps(b))
+        if b.get("sourceNote"):
+            b["sourceNote"] = sub(b["sourceNote"])
+        if (b.get("verification") or {}).get("sources"):
+            b["verification"]["sources"] = [sub(u) for u in b["verification"]["sources"]]
+        out.append(b)
+    return out
+
+
+def dump(d):
+    """Compact JSON, one beat per line (small file, readable git diffs)."""
+    head = {k: v for k, v in d.items() if k != "beats"}
+    h = json.dumps(head, ensure_ascii=False, separators=(",", ":"))
+    lines = ",\n".join(json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in d["beats"])
+    return h[:-1] + ',"beats":[\n' + lines + "\n]}\n"
+
+
 def slim_text(text):
     segs, seen = [], set()
     for seg in re.split(r"\s\|\s", text or ""):
@@ -83,6 +138,9 @@ def slim_text(text):
         seg = re.sub(r"^(?:exchange|ex)\s?\d+\s+(?=[a-z])", "", seg, flags=re.I) if re.match(r"^(?:exchange|ex)\s?\d+\s+(?:annual|owner)", seg, re.I) else seg
         if not seg or DROP.match(seg):
             continue
+        seg = SHORTEN.get(seg, seg)
+        if seg.startswith(SETTING_OLD):
+            seg = "Setting inferred" + seg[len(SETTING_OLD):]
         toks = [t.strip() for t in re.split(r";\s*", seg) if t.strip()]
         kept = [t for t in toks if t.lower().rstrip(".") not in {x.rstrip(".") for x in FLAG_TOKENS}]
         seg = "; ".join(kept)
@@ -192,9 +250,18 @@ def build():
         co = r["companions"].strip()
         if co and co != (b.get("friends") or ""):
             legacy.append([b["id"], co, b.get("friends") or "", b.get("foes") or ""])
+        # process flags (pass19-merged, pass19-carried) and personalOrder (the array order is personalOrder) are not carried
+        for f in [f for f in b.get("flags", []) if f.startswith("pass")]:
+            dropped.append([b["id"], "flag", f])
+        b["flags"] = [f for f in b.get("flags", []) if not f.startswith("pass")]
+        b.pop("personalOrder", None)
         # leave out empty values; the app treats a missing field as blank
         for k in [k for k, v in b.items() if v in (None, "", [], {})]:
             del b[k]
+    before_urls = json.loads(json.dumps(beats))
+    source_list = compact_sources(beats)
+    assert expand_sources(beats, source_list) == before_urls, "source list round trip failed"
+    BUILD_EXTRA["source_list"] = source_list
     BUILD_EXTRA["audit"], BUILD_EXTRA["legacy"], BUILD_EXTRA["dropped"] = audit, legacy, dropped
     return {
         "doctorIndex": 1,
@@ -202,8 +269,8 @@ def build():
         "eraRange": "FIRST DOCTOR: all beats from the research candidate (conformed_candidate.csv), "
                     "including variant and non-plot rows.",
         "datasetType": "conformed",
+        "sourceList": source_list,
         "beats": beats,
-        "companionBranches": [],
     }
 
 
@@ -219,7 +286,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    text = json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
+    text = dump(build())
     files = {OUT: text, AUDIT: to_csv(["id", "field", "before", "after"], BUILD_EXTRA["audit"]),
              DROPPED: to_csv(["id", "field", "value"], BUILD_EXTRA["dropped"]),
              LEGACY: to_csv(["id", "legacy_companions", "friends", "foes"], BUILD_EXTRA["legacy"])}
