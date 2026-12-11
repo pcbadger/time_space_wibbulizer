@@ -31,7 +31,7 @@ for r in E:
     if any(x['category'] not in CATOK[r['media']] for x in bs): flags.append('beat category %s unusual for a %s source' % (b['category'], r['media']))
     if not str(b.get('transit', '')).strip(): flags.append('beat has blank transit')
     if not str(b.get('location', '')).strip() or not b.get('year') and b.get('year') != 0: flags.append('beat lacks location or year')
-    bf = [str(f) for f in b.get('flags', []) if str(f) != 'novel']
+    bf = [str(f) for f in b.get('flags', []) if str(f) not in ('novel', 'echo')]
     if bf: flags.append('beat flags: ' + ','.join(bf) + ' (existing repo flag; check meaning)')
     disp = ('existing_beat_title_match retained; story identity by title only; individual Second Doctor participation recorded as the beat '
             'carries it, not independently verified; no verified-visit claim')
