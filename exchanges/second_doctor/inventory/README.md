@@ -16,3 +16,7 @@ Reading: about 48 of 75 are listed-only or unassessed. They are candidates for n
 - Web of Fear (id 40) is 1965.5 / "1965 CE" in `data/doctor_02.json`; Invasion (id 45) is 1969.4. My earlier "1976.3" was wrong and had no source I can identify, so it is withdrawn. Baseline values preserved. Neither carries `unit-date`; whether to add it is an owner-ruling question.
 - Pass60 holds 123 rows with doctor = "2nd Doctor". The 124th is P56-0021 "Dr. Second (Dr. Men variant)", a parody variant. Selection rule: include exact "2nd Doctor"; treat variants as excluded pending review.
 - `source_manifest.csv` records paths, SHA256 and line counts. Base: origin/main 07466a2.
+
+## Edge cases from Chas round 15
+- **The Dream Masters:** ANN-68-02 is the 1968 Annual prose story (Oneiric Citadel, Ben/Polly/Jamie, year 2615). COM-2-TVC05 is the TV Comic strip "The Dream-Masters" (Oneiric Void, John/Gillian, 1967.2). The titles match but the media, companions and settings differ. Disposition: false title match, so the prose row (P31-0046) maps to ANN-68-02 only, and the comic row to COM-2-TVC05 only. Whether they are adaptations needs evidence I don't have.
+- **The Indestructible Man:** pass60 P31-0074 is a Past Doctor Adventure with two beats in the JSON (PDA-69a Moon 2068, PDA-69b London 2096), so one source row maps to two beats. The DEC-5-2ND match is still unexamined; I could not confirm it from `doctor_02.json`, since it is probably a Fifth Doctor ID. Disposition for DEC-5-2ND pending.
