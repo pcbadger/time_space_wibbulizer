@@ -439,7 +439,7 @@ These rules say how to turn a multi-Doctor story into beats under the rules in s
 
 #### 7. Dating and ordering
 
-- Order beats by in-universe date, not by story order. The story order is kept in `seq` and in the notes. This is for dating and for calendar-sorted review views only. The stored personal sequence and the production array keep the Doctor's personal order (5.3, 8.1) and are never re-sorted by date.
+- Order beats by in-universe date, not by story order. The story order is kept in `seq` and in the notes. This is for dating and for calendar-sorted review views only. The stored personal sequence and the production array keep the Doctor's personal order (6.1, 8.1) and are never re-sorted by date.
 - Gallifrey beats that happen at the same time share a date. Order them by how they overlap in the story.
 - Gallifrey time follows the Doctor's age (about 2263 for the Fourth Doctor, 1963 for the First Doctor at about 400).
 - If the setting is uncertain, the previous beat's year for the same Doctor can be used as an absolute last resort, only when no other dating evidence exists, and the note is tagged `year-chained`.
