@@ -3396,7 +3396,7 @@
         }
 
 
-        // Zoom journey v1 — independent 2D presentation of the existing mainline data.
+        // Zoom journey v2 — independent 2D presentation of the existing mainline data.
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
@@ -3409,7 +3409,7 @@
                 9:["#241912","#d17e4d","inner"],10:["#171a31","#a99ac5","outer"],11:["#102631","#42b6c7","future"],
                 12:["#23162d","#a77dc8","alien"],13:["#392016","#df8e52","gallifrey"]
             };
-            const dash = {vortex:[9,5], local:[], space:[16,4,3,4], stationary:[2,5], scoop:[3,3], eddy:[4,3,1,3], variant:[2,4], origin:[], branch:[5,5], unknown:[1,6]};
+            const dash = {vortex:[], local:[6,4], space:[16,4,3,4], stationary:[2,5], scoop:[3,3], eddy:[4,3,1,3], variant:[2,4], origin:[], branch:[5,5], unknown:[]};
             const isDoctor = b => Object.prototype.hasOwnProperty.call(colors,b.doctor);
             const routeOf = beats => beats.filter(b => isDoctor(b) && !b.isEcho && !b.isVariant && !b.branchId &&
                 !/^(non-plot|nonphysical|companion|variant)/i.test(b.plotScope || "") &&
@@ -3420,9 +3420,9 @@
             const linked = (a,b) => !!a && !!b && ((a.series || a.doctor) === (b.series || b.doctor) ||
                 (a.isRegen && regenOrder.includes(a.doctor) && regenOrder[regenOrder.indexOf(a.doctor)+1]===b.doctor));
             const splitNames = s => String(s || "").split(/[,;]+/).map(x=>x.trim()).filter(x=>x && !/^(solo|unknown|none|n\/a)\b/i.test(x));
-            const point = b => ({x:symlogTransform(+b.year),y:+b.y,year:+b.year});
+            const point = b => ({x:+b.year,y:+b.y,year:+b.year});
             const mix = (a,b,t) => ({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
-            const samePoint = (a,b) => Math.abs(a.x-b.x)<1e-8 && Math.abs(a.y-b.y)<1e-6;
+            const samePoint = (a,b) => Math.abs(a.x-b.x)<1e-6 && Math.abs(a.y-b.y)<1e-6;
             const bandOf = y => Math.max(-3,Math.min(13,Math.floor(y)));
             const actorColor = a => a.kind==="tardis" ? TARDIS : a.kind==="foe" ? FOE : FRIEND;
             function castOf(b) {
@@ -3487,9 +3487,13 @@
                     const t=before.get("@tardis"), text=[b.location,b.event,b.note].join(" ");
                     const explicitTardis=/\bTARDIS\b/i.test(text) && /\b(arriv|land|materialis|materializ|transport|carr|caravan|travel|journey|depart|take.?off|aboard|inside|console)/i.test(text);
                     const localCarry=b.transit==="local" && /TARDIS.{0,65}(carried|transported|caravan|travell?ed|moved)|(?:carried|transported|caravan|moved).{0,65}TARDIS/i.test(text);
-                    const follows=!prior || !continuous || b.transit==="vortex" || localCarry || explicitTardis;
+                    const separated=/\b(?:left|leaves?|leaving|stranded|abandoned)\s+(?:the\s+)?TARDIS\s+behind\b|\bTARDIS\s+(?:is |was )?(?:left behind|remains behind|stays behind)\b/i.test(text);
+                    const mode=b.transit||"unknown";
+                    // Missing transit is not evidence that the TARDIS was left behind.
+                    // Local movement follows by default only as a Zoom display assumption.
+                    const follows=!prior || !continuous || (!separated && (localCarry || explicitTardis || ["vortex","origin","local","stationary","unknown"].includes(mode)));
                     const tNode={name:"TARDIS",kind:"tardis",lane:0,pos:follows?p:(t?.pos||p),present:follows,status:follows?(explicitTardis||localCarry?"source lead":"inferred position"):"last inferred position"};
-                    put("@tardis",tNode,Boolean(t&&follows&&t.present&&samePoint(t.pos,point(prior))),b.transit||"unknown");
+                    put("@tardis",tNode,Boolean(t&&follows&&t.present&&prior&&samePoint(t.pos,point(prior))),["vortex","origin","unknown"].includes(mode)?"vortex":mode);
                     actors=next;
                     frames.push({beat:b,pos:p,actors:next,paths,continuous,index:i});
                     prior=b;
@@ -3500,11 +3504,12 @@
             panel.id="zoomJourneyPanel"; panel.hidden=true;
             panel.setAttribute("aria-label","Zoom journey");
             panel.style.cssText="position:absolute;inset:0;z-index:45;background:#0a111e;display:none;overflow:hidden;border-radius:inherit;color:#f2f6ff;font-family:system-ui,sans-serif";
-            panel.innerHTML='<canvas id="zoomJourneyCanvas" aria-label="Animated personal timeline" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div style="position:absolute;top:10px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000"><div id="zoomJourneyBand" style="font:700 10px monospace;letter-spacing:.12em;color:#bfdbfe"></div><div id="zoomJourneyTitle" aria-live="polite" style="font-size:clamp(14px,2.5vw,22px);font-weight:750;margin-top:4px"></div><div id="zoomJourneyLocation" style="font-size:12px;margin-top:3px;color:#e2e8f0"></div><div id="zoomJourneyTransit" style="font:11px monospace;color:#fcd34d;margin-top:3px"></div></div><div style="position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:6px;background:#08101ddd;border:1px solid #456078;border-radius:8px;font-size:11px"><button type="button" id="zoomJourneyPrev" aria-label="Previous beat">◀</button><button type="button" id="zoomJourneyPlay" aria-label="Pause or resume">Pause</button><button type="button" id="zoomJourneyNext" aria-label="Next beat">▶</button><span id="zoomJourneyCounter"></span><span style="color:#62e69b">● Friends</span><span style="color:#ff656f">● Foes</span><span style="color:#438bff">▣ TARDIS*</span><span style="color:#aab8ca">* inferred where unknown</span><button type="button" id="zoomJourneyExit" style="margin-left:auto">Exit Zoom</button></div>';
+            panel.innerHTML='<canvas id="zoomJourneyCanvas" aria-label="Animated personal timeline" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div style="position:absolute;top:10px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000"><div id="zoomJourneyBand" style="font:700 10px monospace;letter-spacing:.12em;color:#bfdbfe"></div><div id="zoomJourneyTitle" aria-live="polite" style="font-size:clamp(14px,2.5vw,22px);font-weight:750;margin-top:4px"></div><div id="zoomJourneyTransit" style="font:11px monospace;color:#fcd34d;margin-top:3px"></div></div><div id="zoomJourneyArrival" role="status" style="position:absolute;top:48%;left:50%;transform:translate(20px,-115%);max-width:min(40%,300px);padding:7px 10px;border:1px solid #94a3b8;border-radius:6px;background:#08101de8;color:#f1f5f9;box-shadow:0 3px 14px #0008;pointer-events:none;font-size:12px;line-height:1.35;opacity:0;transition:opacity .18s ease;white-space:pre-line;overflow-wrap:anywhere"></div><div id="zoomJourneyCounter" style="position:absolute;right:12px;bottom:10px;font:11px monospace;color:#bac9df;pointer-events:none"></div>';
             canvasWrapper.appendChild(panel);
             const el=id=>document.getElementById(id);
             const c=el("zoomJourneyCanvas"), g=c.getContext("2d");
-            panel.querySelectorAll("button").forEach(b=>{b.style.cssText+=";border:1px solid #64748b;background:#1e293b;color:#f8fafc;border-radius:5px;padding:4px 8px;cursor:pointer";});
+            const plotButtons=[el("btnPlayTour"),el("btnPlayTourCompact")].filter(Boolean);
+            let plotPresentation=[];
             const buttons=[el("btnZoomJourney"),el("btnZoomJourneyCompact")].filter(Boolean);
             let session=null, raf=0, last=0;
             const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
@@ -3517,13 +3522,15 @@
                 const f=session.frames[session.index], b=f.beat, leg=session.leg;
                 el("zoomJourneyBand").textContent=bandName(b.y);
                 el("zoomJourneyTitle").textContent=b.title;
-                el("zoomJourneyLocation").textContent=b.location+" · "+b.yearLabel;
+                const arrival=el("zoomJourneyArrival");
+                arrival.textContent=b.location+"\n"+b.yearLabel;
+                arrival.style.opacity=leg?"0":"1";
                 el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
                     (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(b.event?" · "+b.event:"");
                 el("zoomJourneyCounter").textContent=(session.index+1)+" / "+session.frames.length;
-                el("zoomJourneyPlay").textContent=session.playing?"Pause":"Play";
-                el("zoomJourneyPrev").disabled=!leg&&session.index===0;
-                el("zoomJourneyNext").disabled=!leg&&session.index===session.frames.length-1;
+                plotButtons.forEach(btn=>{btn.textContent=session.playing?"⏸":"▶";btn.title=session.playing?"Pause Zoom journey":"Resume Zoom journey";btn.setAttribute("aria-label",btn.title);});
+                const counter=el("stepCounter");if(counter)counter.textContent="ZOOM "+(session.index+1)+" / "+session.frames.length;
+                if(!leg)updateInspector(b);
             }
             function paintBand(band,w,h,alpha){
                 const [base,ink,pattern]=bands[band]||bands[-3];
@@ -3544,9 +3551,9 @@
             }
             // Trails share world coordinates; actor lanes are screen offsets only.
             function laneOffset(a,w,h){
-                if(a.kind==="tardis")return {x:-22,y:-26};
+                if(a.kind==="tardis")return {x:-11,y:-15};
                 const n=a.lane||1, col=(n-1)%2, row=Math.floor((n-1)/2)%6;
-                return {x:col?19:-19,y:25+row*18};
+                return {x:col?10:-10,y:13+row*12};
             }
             function drawLine(a,b,color,style,width,alpha,project,offset={x:0,y:0}){
                 const p=project(a),q=project(b);
@@ -3556,12 +3563,17 @@
             function drawNode(a,p,alpha,w,h){
                 if(p.x<-40||p.x>w+40||p.y<-40||p.y>h+40||alpha<.02)return;
                 g.save();g.globalAlpha=alpha;g.fillStyle=actorColor(a);g.strokeStyle="#f2f6ff";g.lineWidth=1.1;
-                if(a.kind==="tardis"){g.fillRect(p.x-6,p.y-9,12,18);g.strokeRect(p.x-6,p.y-9,12,18);g.strokeRect(p.x-4,p.y-6,8,5);}
-                else{g.beginPath();g.arc(p.x,p.y,5,0,Math.PI*2);g.fill();g.stroke();}
-                g.font="11px system-ui";const left=a.kind==="tardis" || ((a.lane||1)%2===1);g.textAlign=left?"right":"left";g.textBaseline="middle";
+                if(a.kind==="tardis"){g.fillRect(p.x-4,p.y-6,8,12);g.strokeRect(p.x-4,p.y-6,8,12);g.strokeRect(p.x-3,p.y-4,6,3);}
+                else{g.beginPath();g.arc(p.x,p.y,3.8,0,Math.PI*2);g.fill();g.stroke();}
+                g.font="10px system-ui";const left=a.kind==="tardis" || ((a.lane||1)%2===1);g.textAlign=left?"right":"left";g.textBaseline="middle";
                 g.fillStyle="#e6f0ff";g.shadowColor="#000";g.shadowBlur=3;
                 const tag=a.name+(a.present?"":a.status==="cast unknown"?" ?":" ·");
                 g.fillText(tag,p.x+(left?-9:9),p.y);g.restore();
+            }
+            // Affine, unwarped view. Fit a leg once, then keep the scale
+            // fixed for the entire journey (including reverse playback).
+            function linearScale(a,b,w,h){
+                return {sx:w*.34/Math.max(0.05,Math.abs(b.x-a.x)),sy:h*.27/Math.max(.08,Math.abs(b.y-a.y))};
             }
             function render(){
                 if(!session||!g)return;
@@ -3572,13 +3584,9 @@
                 const t=leg?(leg.p*leg.p*(3-2*leg.p)):1;
                 const connected=!leg||hi.continuous;
                 const pos=leg?(connected?mix(lo.pos,hi.pos,t):(t<.5?lo.pos:hi.pos)):current.pos;
-                const scalesAt=i=>{
-                    const b=fs[i], a=fs[Math.max(0,i-1)];
-                    const dx=Math.abs(b.pos.x-a.pos.x),dy=Math.abs(b.pos.y-a.pos.y);
-                    return {sx:Math.min(180000,Math.max(18,w*.32/Math.max(.001,dx))),sy:Math.min(260,Math.max(20,h*.25/Math.max(.12,dy)))};
-                };
-                const sa=scalesAt(leg?leg.lo:session.index), sb=scalesAt(leg?leg.hi:session.index);
-                const sx=Math.exp(Math.log(sa.sx)*(1-t)+Math.log(sb.sx)*t),sy=Math.exp(Math.log(sa.sy)*(1-t)+Math.log(sb.sy)*t);
+                const ref=leg?hi:fs[Math.max(1,session.scaleIndex||session.index)]||current;
+                const prev=fs[Math.max(0,ref.index-1)]||ref;
+                const {sx,sy}=linearScale(prev.pos,ref.pos,w,h);
                 const project=p=>({x:w*.5+(p.x-pos.x)*sx,y:h*.48-(p.y-pos.y)*sy});
                 const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
                 paintBand(ba,w,h,1);
@@ -3612,7 +3620,8 @@
                 }
                 const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
                 const q=project(pos);g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2;g.shadowColor=g.fillStyle;g.shadowBlur=14;
-                g.beginPath();g.arc(q.x,q.y,9,0,Math.PI*2);g.fill();g.stroke();g.shadowBlur=0;g.font="bold 12px system-ui";g.fillStyle="#fff";g.textAlign="center";g.fillText(doctor,q.x,q.y-16);g.restore();
+                g.beginPath();g.arc(q.x,q.y,6.5,0,Math.PI*2);g.fill();g.stroke();g.shadowBlur=0;g.font="bold 12px system-ui";g.fillStyle="#fff";g.textAlign="center";g.fillText(doctor,q.x,q.y-12);g.restore();
+                if(!leg && !session.playing && performance.now()>(session.arrivalUntil||0))el("zoomJourneyArrival").style.opacity="0";
             }
             function queue(){if(session&&!raf){last=0;raf=requestAnimationFrame(tick);}}
             function begin(dir,manual){
@@ -3622,6 +3631,7 @@
                 const to=session.index+dir;
                 if(to<0||to>=session.frames.length){session.playing=false;updateReadout();return;}
                 session.leg={lo:Math.min(session.index,to),hi:Math.max(session.index,to),p:dir>0?0:1,goal:dir>0?1:0,frozen:false,manual};
+                session.scaleIndex=session.leg.hi;
                 updateReadout();queue();
             }
             function tick(now){
@@ -3634,47 +3644,48 @@
                     leg.p=reduce()?leg.goal:Math.max(0,Math.min(1,leg.p+dir*dt/duration()));
                     if(leg.p===leg.goal){
                         session.index=leg.goal===1?leg.hi:leg.lo;
-                        session.leg=null;session.until=now+dwell();
+                        session.leg=null;session.until=now+dwell();session.arrivalUntil=now+Math.max(1100,dwell());
                         updateReadout();
                         if(session.index===session.frames.length-1)session.playing=false;
                         updateReadout();
                     }
                 }else if(!leg&&session.playing&&now>=session.until){begin(1,false);}
                 render();
-                if(session&&(session.playing||(session.leg&&!session.leg.frozen))&&!raf)raf=requestAnimationFrame(tick);
+                if(session&&(session.playing||(session.leg&&!session.leg.frozen)||(!session.leg&&now<session.arrivalUntil+100))&&!raf)raf=requestAnimationFrame(tick);
             }
             function playPause(){
                 if(!session)return;
                 session.playing=!session.playing;
                 if(session.leg)session.leg.frozen=!session.playing;
-                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;}session.until=performance.now()+200;}
+                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;session.scaleIndex=1;session.arrivalUntil=performance.now()+1100;}session.until=performance.now()+200;}
                 updateReadout();render();if(session.playing)queue();
             }
             function open(){
                 const route=routeOf(getFilteredBeats());
                 if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
                 stopTour();if(state.pulseAnimId)togglePulse();if(state.threeDAutoSpin)stop3DAutoSpin();
-                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900};
+                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,scaleIndex:1,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
+                plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="EXIT ZOOM";});
-                updateReadout();render();if(session.playing)queue();
+                updateReadout();render();queue();
             }
             function close(){
                 if(!session)return;
                 if(raf)cancelAnimationFrame(raf);
-                raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";
+                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";
+                plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
+                plotPresentation=[];
+                const selected=getFilteredBeats().find(b=>b.beatId===prev);if(selected)updateInspector(selected);syncPlaybackUI();
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="ZOOM";});
                 resizeAndRender();
             }
             buttons.forEach(b=>b.addEventListener("click",()=>session?close():open()));
-            el("zoomJourneyPrev").addEventListener("click",()=>begin(-1,true));
-            el("zoomJourneyNext").addEventListener("click",()=>begin(1,true));
-            el("zoomJourneyPlay").addEventListener("click",playPause);
-            el("zoomJourneyExit").addEventListener("click",close);
+            plotButtons.forEach(btn=>btn.addEventListener("click",e=>{if(session){e.preventDefault();e.stopImmediatePropagation();playPause();}},true));
             for(const [id,dir] of [["btnPrevStep",-1],["btnNextStep",1],["btnPrevStepCompact",-1],["btnNextStepCompact",1]]){
                 el(id)?.addEventListener("click",e=>{if(session){e.preventDefault();e.stopImmediatePropagation();begin(dir,true);}},true);
             }
-            for(const id of ["btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D"]){
+            for(const id of ["btnPlayTourStatic","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D"]){
                 el(id)?.addEventListener("click",()=>{if(session)close();},true);
             }
             // A paused view must also be invalidated by filter changes and imports.
@@ -3685,7 +3696,7 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,routeOf,buildFrames,castOf,bandOf,dash,colors,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
+            return {close,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
