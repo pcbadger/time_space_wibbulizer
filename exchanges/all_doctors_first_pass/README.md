@@ -21,3 +21,6 @@ What it is not: not verified, not a plotted visit, not a beat. Presence of the D
 
 ## planet_pages_leads_v1.csv (planets1.zip, 75 planet pages)
 Tardis Wiki planet pages matched by story title to v4 rows: 34 hits. Most pages only record a past visit or a recollection, so they are NOT story settings: 10 hits (6 planets) are setting leads (Hysperikos Prime, Ormelia, Benelisa, Mirphak, Galspar, Palmorio), 6 rows are Spiral Scratch alternate-timeline planets (held), the rest are mention-only. Leads only: no v4 row changed, no date taken from these pages. The zip holds no Third Doctor planet pages.
+
+## planets_first_leads_v1.csv (planets1st.zip, 93 planet pages, mostly First Doctor)
+101 title hits, of which 78 are First Doctor stories already stored in `data/doctor_01.json` (read only, frozen; no change, no comparison claimed beyond title match). For Doctors 4-15 only 3 are setting leads (Bukol, Refkeet Nine, Planetoid 50); the rest are mentions or title collisions with a First Doctor story. Leads only; no v4 row changed.
