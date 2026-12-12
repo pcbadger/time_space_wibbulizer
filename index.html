@@ -2499,6 +2499,7 @@
                 friends: b.friends || "",
                 foes: b.foes || "",
                 castUnknown: Boolean(b.conformedDataset && !b.companions && !b.friends && !b.foes),
+                zoomCastKnown: Boolean(b.companions || b.friends || b.foes),
                 event: b.event || "",
                 note: b.note || "",
                 category: cat,
@@ -3415,7 +3416,9 @@
                 Number.isFinite(+b.year) && Number.isFinite(+b.y));
             const keyOf = b => (b.series || b.doctor) + ":" + b.beatId;
             const signature = route => route.map(keyOf).join("|");
-            const linked = (a,b) => !!a && !!b && ((a.series || a.doctor) === (b.series || b.doctor) || a.isRegen);
+            const regenOrder=["1st Doctor","2nd Doctor","3rd Doctor","4th Doctor","5th Doctor","6th Doctor","7th Doctor","8th Doctor","War Doctor","9th Doctor","10th Doctor","11th Doctor","12th Doctor","13th Doctor","14th Doctor","15th Doctor"];
+            const linked = (a,b) => !!a && !!b && ((a.series || a.doctor) === (b.series || b.doctor) ||
+                (a.isRegen && regenOrder.includes(a.doctor) && regenOrder[regenOrder.indexOf(a.doctor)+1]===b.doctor));
             const splitNames = s => String(s || "").split(/[,;]+/).map(x=>x.trim()).filter(x=>x && !/^(solo|unknown|none|n\/a)\b/i.test(x));
             const point = b => ({x:symlogTransform(+b.year),y:+b.y,year:+b.year});
             const mix = (a,b,t) => ({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
@@ -3425,11 +3428,11 @@
             function castOf(b) {
                 const out = new Map();
                 const hasSplit = Boolean(b.friends || b.foes || b.castUnknown);
-                const friends = splitNames(hasSplit ? b.friends : b.companions);
+                const friends = b.zoomCastKnown===false ? [] : splitNames(hasSplit ? b.friends : b.companions);
                 const foes = splitNames(b.foes);
                 for (const name of friends) out.set(name.toLowerCase(),{name,kind:"friend",legacy:!hasSplit});
                 for (const name of foes) out.set(name.toLowerCase(),{name,kind:"foe",legacy:false});
-                return {out,friendKnown:!b.castUnknown && Boolean(hasSplit?b.friends:b.companions),foeKnown:Boolean(b.foes)};
+                return {out,friendKnown:b.zoomCastKnown!==false && !b.castUnknown && Boolean(hasSplit?b.friends:b.companions),foeKnown:Boolean(b.foes)};
             }
             // Only follow an existing personal branch when its ordered waypoint is
             // anchored to the character's last known position. Never choose by year alone.
@@ -3542,8 +3545,8 @@
             // Trails share world coordinates; actor lanes are screen offsets only.
             function laneOffset(a,w,h){
                 if(a.kind==="tardis")return {x:-22,y:-26};
-                const n=a.lane||1, col=(n-1)%3, row=Math.floor((n-1)/3)%5;
-                return {x:(col-1)*28,y:26+row*18};
+                const n=a.lane||1, col=(n-1)%2, row=Math.floor((n-1)/2)%6;
+                return {x:col?19:-19,y:25+row*18};
             }
             function drawLine(a,b,color,style,width,alpha,project,offset={x:0,y:0}){
                 const p=project(a),q=project(b);
@@ -3555,10 +3558,10 @@
                 g.save();g.globalAlpha=alpha;g.fillStyle=actorColor(a);g.strokeStyle="#f2f6ff";g.lineWidth=1.1;
                 if(a.kind==="tardis"){g.fillRect(p.x-6,p.y-9,12,18);g.strokeRect(p.x-6,p.y-9,12,18);g.strokeRect(p.x-4,p.y-6,8,5);}
                 else{g.beginPath();g.arc(p.x,p.y,5,0,Math.PI*2);g.fill();g.stroke();}
-                g.font="11px system-ui";g.textAlign=p.x>w*.66?"right":"left";g.textBaseline="middle";
+                g.font="11px system-ui";const left=a.kind==="tardis" || ((a.lane||1)%2===1);g.textAlign=left?"right":"left";g.textBaseline="middle";
                 g.fillStyle="#e6f0ff";g.shadowColor="#000";g.shadowBlur=3;
                 const tag=a.name+(a.present?"":a.status==="cast unknown"?" ?":" ·");
-                g.fillText(tag,p.x+(p.x>w*.66?-9:9),p.y);g.restore();
+                g.fillText(tag,p.x+(left?-9:9),p.y);g.restore();
             }
             function render(){
                 if(!session||!g)return;
@@ -3569,9 +3572,13 @@
                 const t=leg?(leg.p*leg.p*(3-2*leg.p)):1;
                 const connected=!leg||hi.continuous;
                 const pos=leg?(connected?mix(lo.pos,hi.pos,t):(t<.5?lo.pos:hi.pos)):current.pos;
-                const refLo=leg?lo:(fs[Math.max(0,session.index-1)]||current),refHi=leg?hi:current;
-                const dx=Math.abs(refHi.pos.x-refLo.pos.x),dy=Math.abs(refHi.pos.y-refLo.pos.y);
-                const sx=Math.min(180000,Math.max(18,w*.32/Math.max(.001,dx))),sy=Math.min(260,Math.max(20,h*.25/Math.max(.12,dy)));
+                const scalesAt=i=>{
+                    const b=fs[i], a=fs[Math.max(0,i-1)];
+                    const dx=Math.abs(b.pos.x-a.pos.x),dy=Math.abs(b.pos.y-a.pos.y);
+                    return {sx:Math.min(180000,Math.max(18,w*.32/Math.max(.001,dx))),sy:Math.min(260,Math.max(20,h*.25/Math.max(.12,dy)))};
+                };
+                const sa=scalesAt(leg?leg.lo:session.index), sb=scalesAt(leg?leg.hi:session.index);
+                const sx=Math.exp(Math.log(sa.sx)*(1-t)+Math.log(sb.sx)*t),sy=Math.exp(Math.log(sa.sy)*(1-t)+Math.log(sb.sy)*t);
                 const project=p=>({x:w*.5+(p.x-pos.x)*sx,y:h*.48-(p.y-pos.y)*sy});
                 const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
                 paintBand(ba,w,h,1);
@@ -3594,13 +3601,14 @@
                     const dest=leg&&connected?hi.actors.get(k):null, path=leg&&connected?hi.paths.find(v=>v.to===dest):null;
                     const ap=path?mix(path.from.pos,path.to.pos,t):a.pos, offset=laneOffset(a,w,h),q=project(ap);
                     let alpha=a.present?1:.58;
+                    if(!leg && session.index===0 && current.beat.beatId==="1a" && /^(Ian Chesterton|Barbara Wright)$/i.test(a.name))alpha*=reduce()?1:Math.min(1,Math.max(0,(performance.now()-session.started)/550));
                     if(leg&&connected&&!path&&dest?.present&&!a.present)alpha*=1-t;
                     drawNode(a,{x:q.x+offset.x,y:q.y+offset.y},alpha,w,h);drawn.add(k);
                 }
                 if(leg&&connected)for(const [k,a] of hi.actors){
                     const old=lo.actors.get(k), path=hi.paths.find(v=>v.to===a);
                     if(drawn.has(k)&&!(a.present&&!old?.present&&!path))continue;
-                    if(!drawn.has(k)||a.present){const q=project(a.pos),o=laneOffset(a,w,h);drawNode(a,{x:q.x+o.x,y:q.y+o.y},t,w,h);}
+                    if(!drawn.has(k)||a.present){const q=project(a.pos),o=laneOffset(a,w,h);drawNode(a,{x:q.x+o.x,y:q.y+o.y},Math.max(0,(t-.72)/.28),w,h);}
                 }
                 const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
                 const q=project(pos);g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2;g.shadowColor=g.fillStyle;g.shadowBlur=14;
@@ -3618,7 +3626,7 @@
             }
             function tick(now){
                 raf=0;if(!session)return;
-                if(signature(routeOf(getFilteredBeats()))!==session.sig){close();return;}
+                if(now-(session.checked||0)>300){session.checked=now;if(signature(routeOf(getFilteredBeats()))!==session.sig){close();return;}}
                 const dt=last?Math.min(80,now-last):0;last=now;
                 const leg=session.leg;
                 if(leg&&!leg.frozen){
@@ -3646,7 +3654,7 @@
                 const route=routeOf(getFilteredBeats());
                 if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
                 stopTour();if(state.pulseAnimId)togglePulse();if(state.threeDAutoSpin)stop3DAutoSpin();
-                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),until:performance.now()+900};
+                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900};
                 panel.hidden=false;panel.style.display="block";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="EXIT ZOOM";});
                 updateReadout();render();if(session.playing)queue();
