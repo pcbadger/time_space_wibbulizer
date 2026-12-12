@@ -298,6 +298,7 @@ At sea, place the beat by geography. A shipwrecked Armada galleon off Ireland or
 
 - If the source names only a country or region, use the middle of that region's range.
 - If it names nothing, use the middle of the band (x.5).
+- If the source names a fictional place and a region (for example "in the north of England"), place it at the matching end of that band's range: northern England is high in band 3, about 3.8. This is an approximate, inferred graph `y`, not a geographic coordinate. Keep the named fictional place and the regional evidence, and follow the distinct-place and stacking rules above. Never invent latitude and longitude or exact precision (The Dude, 12 Dec 2026).
 
 #### Note
 
@@ -745,6 +746,7 @@ The classic series UNIT stories were mostly intended to be set in the 1980s, but
 * *Mawdryn Undead* is left as 1977 and 1983, even though that is a clear contradiction. There's clearly some timey-wimey shenannigans happening. As for Jo Grants clothes, she's just really retro.
 
 * Nearby settings before *The Three Doctors* (The Dude, 12 Dec 2026). When the evidence supports a single in-story period, locations within the same England band may be treated as nearby for beat grouping. This is especially plausible during the Third Doctor's early exile, when he cannot operate the TARDIS. Label the grouping INFERRED and retain the original locations and any contradictory evidence.
+* Companion bearings for dating (The Dude, 12 Dec 2026). Liz Shaw suggests a very early UNIT era, 1970 in the stored beats, and Jo Grant suggests roughly 1971 to 1973. Both are bearings, not proof: Liz Shaw occasionally (rarely) turns up in later-era stories. They apply to contemporary UNIT-era Earth settings only, not to time-travel destinations or personal chronology, and an explicit story date overrides them. The "(UNIT dating)" label and `unit-date` flag above apply only where the UNIT convention is actually used.
 
 * The ultimate adventure - This is a case of the same events happening to two different doctors (see also The Lodger, Human Nature) Usually in this case, the later Doctor takes precedence and the earlier adventure becomes a divergent timeline. So in this particular case, the sixth Doctor is canonical and the 3rd Doctor is divergent
 
@@ -934,6 +936,10 @@ This is the plan agreed with The Dude (11 Dec 2026). Do a whole bunch of researc
 5. Title or name cues (human or alien names, Earth or off-world words).
 6. A labelled proxy year (publication year, or the contemporary-Earth bearing in 8.5).
 7. Unknown, written down as unknown.
+
+**First pass: usable and plausible (The Dude, 12 Dec 2026).** After the Doctor's presence is established, the first priority for each story is a usable, plausible location and date. Treat the story as one beat unless the story itself points to several places or dates; if it does, apply the beat-splitting rules (5.3), which decide whether it splits (several places or dates are a trigger to apply 5.3, not an automatic split; same-band and same-period locations, mentions and companion-only travel stay excluded except under the existing companion-worldline rules, and any TARDIS or time travel still splits). If nothing suggests multiple places or dates, do not split it at this stage and move on. Preserve existing IDs, source rows and personal-order overrides, and do not collapse existing beats by default. Where a reasonable inference is available and nothing contradicts it, record it (INFERRED, or owner-accepted where the owner has ruled) and move on: the lack of an explicit statement is not a reason for more checking, and a further check is only worth making if it is material to placement, participation, identity, cast, transit or a known contradiction. Refinement is a later pass.
+
+**Transit defaults (The Dude, 12 Dec 2026).** These are owner-authorised, inferred display defaults for when no evidence exists. They are not established arrival modes and never evidence, and real transit evidence overrides them: keep explicit `stationary`, `scoop`, `eddy`, `variant`, `origin` and `space` values and any existing transit evidence, and log the default's provenance per ID. A single-beat story defaults to the TARDIS (`vortex`); this is an owner heuristic that the TARDIS is the usual method. The exception is the Third Doctor era, which is mostly `local` early on, with TARDIS use rising as the era goes on (1974 is the late end). Judge early or late by the Doctor's personal era and exile context, not by the narrative calendar year. In a multi-beat story the first beat also defaults to the TARDIS (`vortex`), except in the early Third Doctor era, where the `local` default applies to the first beat too. Each later beat is slightly more likely to be `local` than any other method, but only slightly: a weak tie-breaker, not automatic.
 
 **Stop rule.** Stop researching a batch when two passes each settle fewer than about one row in ten, or when every remaining row needs a page that cannot be reached, or when no held source has a setting. Then ask the owner once, in one consolidated list, for the pages that would help, and deduce the rest. A failed search or fetch is not a negative (8.7).
 
