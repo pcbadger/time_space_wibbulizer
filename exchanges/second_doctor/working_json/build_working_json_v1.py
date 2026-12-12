@@ -436,6 +436,17 @@ for b_ in out:
 nw = [i for i, b_ in enumerate(out) if b_['id'] == 'COM-2-TVC15'][0]
 nwb = out.pop(nw)
 nwb['title'] = 'The Night Walkers (TV Comic)'
+nwb['era'] = 'Comic • TV Comic #934–936'
+nwb['location'] = 'Earth'
+nwb['year'] = 1969
+nwb['yearLabel'] = '1969 CE (TV Comic #934–936, Nov 1969)'
+nwb['companions'] = ''
+nwb['friends'] = ''
+nwb['transit'] = ''
+nwb['conformedDataset'] = True
+nwb['note'] = ('TV Comic strip, issues 934\u2013936 (Polystyle), published in November 1969, six weeks before Spearhead from Space began. '
+               'It is the only comic strip to show the moment of regeneration for a televised Doctor; part three, published 22 November 1969, ends the Second Doctor\'s life.')
+nwb['flags'] = list(nwb['flags']) + ['year-placeholder']
 nwb['event'] = '[✦] SECOND REGENERATION (→ 3rd Doctor Exile)'
 nwb['flags'] = list(nwb['flags']) + ['regen']
 out.append(nwb)

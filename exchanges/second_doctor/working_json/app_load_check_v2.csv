@@ -1,0 +1,16 @@
+check,result,detail
+app,info,origin/main index.html copy served locally with the working JSON as data/doctor_02.json and loaded via ?data=doctor_02 (headless Chromium; Tailwind and Google Fonts CDNs blocked)
+page_errors,PASS,no JS page errors
+loaded_beats,PASS,TIMELINE_BEATS 322 (baseline 155 in the same harness)
+header_count,PASS,"2ND DOCTOR • 322 PLOTTED WAYPOINTS (baseline 155)"
+non_plot_beats,PASS,NON_PLOT_BEATS 0
+canvas_arcs_drawn,info,323 on one full render (baseline 156): one more than beats in both cases so 322 plotted markers
+production_beats_in_app,PASS,155 production beats load with identical id y transit companions as the baseline (conformedDataset not set on them)
+candidate_beats_in_app,PASS,167 loaded; y unchanged from file (0 remapped); transit blank for 167 (no vortex default); 57 shown as unknown cast; 1 Solo (owner ruling); categories audio/comic/game/novel
+order,PASS,app order equals file order
+echo_variant_branch,info,3 beats (same 3 as baseline) excluded from main routing
+unspecific_block,info,31 beats contiguous at array positions 292-322; 31 segments touch the block; largest y step 11.16
+trajectory_overall,info,321 consecutive steps; 117 steps over 6 y units (baseline-type jumps between bands are expected); 126 candidates carry year-placeholder
+note,info,fix applied: candidates carry per-beat conformedDataset true because the file is not datasetType conformed; without it the app would have shown blank cast as Solo and blank transit as vortex. Branch's own older index.html ignores that flag
+revision,info,re-run on the revision after the Night Walkers edit (see README); app index.html sha256 e7fe2280ee7e5bdd21b0c4d9746641edd0a964f340848b556dd82d16235acd49 from main commit 818a364fdbeacf7419c90716f12edbd5fc16939b
+night_walkers_in_app,PASS,COM-2-TVC15 last in app order; year 1969; y 6.462 unchanged; transit blank; cast shown as unknown; so unknown-cast beats in the app are now 58 (57 candidates + this beat)

@@ -30,3 +30,6 @@ The last Second Doctor story before regeneration is The Night Walkers, not The T
 - beat `52` is now plain "The Two Doctors" (regeneration wording and `regen` flag removed);
 - the stored comic beat `COM-2-TVC15` (title now spelled "The Night Walkers (TV Comic)") moves to the end of the file and carries the regeneration marker.
 These are the only two production beats that differ from `data/doctor_02.json`, and that file is still unchanged. Open point: the stored beat says TV Comic #834-837 (1967), while the comics source row CM01-0054 says #934-936; its year and y have not been changed.
+
+## Update (The Dude, 12 Dec 05:45): issue numbers
+The Dude asked to trust the newer research: The Night Walkers is TV Comic #934-936 (comics row CM01-0054), so the legacy #834-837 metadata no longer applies. Beat `COM-2-TVC15` now reads era "Comic • TV Comic #934-936", year 1969 (publication year; part three dated 22 November 1969 per the story's wiki page, a publication date and not an in-story date, flagged `year-placeholder`), location "Earth", companions blank (the inherited John and Gillian cast belonged to the old identity and is not shown), transit blank, and a story-and-creation note. The y value is unchanged. `app_load_check_v2.csv` re-runs the app check on this revision.
