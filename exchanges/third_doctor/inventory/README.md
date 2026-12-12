@@ -105,3 +105,6 @@ audio_synopsis_reads_v11.csv supersedes v10 (kept): row523 The Many Deaths of Jo
 
 ## Round 30 (synopsis reads v12)
 audio_synopsis_reads_v12.csv supersedes v11 (kept): adds Find and Replace (row502, release 491, CC 5.3, Sept 2010, Paul Magrs; the Doctor by keyword only), The Magician's Oath (row484, release 474, CC 3.10, Apr 2009, Scott Handcock; the Doctor and UNIT investigate) and The Scorchies (row541, release 748, CC 7.9, Mar 2013, James Goss; the Doctor, Jo and the Brigadier investigate). Story-level LISTING-DERIVED (weak for row502); no Third Doctor performer in any cast list; scene links open. Ledger 17 rows: 14 read by me (via stored copies), 3 relayed. Pointers blank, zero approved coverage. Research only.
+
+## Round 31 (Chas 7644679828)
+Wording adopted for v12 rows row502, row484 and row541: headline credits leave voice attribution unresolved (my "no Third Doctor performer in the cast list" described the credit list, not who voices the Doctor). Find and Replace keeps active Doctor participation unresolved. All three need scene evidence for effective links. No data change; v12 stands. 17 distinct IDs, zero approved coverage.
