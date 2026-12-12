@@ -30,3 +30,6 @@ Planetoid 50 row (D10 row1110) changed to Planetoid 50, y 12 on The Dude's instr
 
 ## short_stories_epub_checks_v1.csv (Short Stories zip, 6 epubs)
 None is a Third Doctor story. Continuity Errors: the Doctor appears only as a subject of a 2643 lecture (hold on both existing rows). No v4 row changed.
+
+## Owner-added rows (12 Dec 10:09)
+OWNER-0001 What I Did on My Holidays added to Doctor 9 (Devon, Dec 2006, Ninth Doctor and 2006 date per the owner). OWNER-0002 to 0004 added to Doctor 8: Scream of the Shalka and The Feast of the Stone (Shalka Doctor) and The Curse of Fatal Death (Curse of Fatal Death doctors). Rule from the owner: most variant Doctors attach to the most relevant main Doctor. Locations and dates for Scream of the Shalka and Curse of Fatal Death are not researched yet. Variant stories I know of but were not asked for are not added.
