@@ -329,7 +329,7 @@
                     <button id="btnNextStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Next Step">▶</button>
                     <button id="btnPlayTourCompact" class="console-key bg-emerald-600 text-white hover:bg-emerald-500">📈</button>
                     <button id="btnPlayTourStaticCompact" class="console-key bg-teal-700 text-white hover:bg-teal-600" title="Plot Without Moving Space Anchor or Temporal Orbit">📍</button>
-                    <button type="button" id="btnZoomJourneyCompact" class="console-key bg-sky-700 text-white" aria-pressed="false" title="Follow the Doctor through time and space">ZOOM</button>
+                    <button type="button" id="btnZoomJourneyCompact" class="console-key bg-sky-700 text-white" aria-pressed="false" title="Follow the Doctor through time and space">🧐</button>
                     <button id="btnPulseTraceCompact" class="console-key bg-amber-600 text-white hover:bg-amber-500">✨</button>
                 </div>
 
@@ -512,7 +512,7 @@
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
                     <button id="btnPlayTour" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Follows Space & Time Anchors)">📈</button>
                     <button id="btnPlayTourStatic" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Keeps Space Anchor & Temporal Orbit Fixed)">📍</button>
-                    <button type="button" id="btnZoomJourney" class="phys-btn state-on" aria-pressed="false" title="Zoom journey — follow the Doctor">ZOOM</button>
+                    <button type="button" id="btnZoomJourney" class="phys-btn state-on" aria-pressed="false" title="Zoom journey — follow the Doctor">🧐</button>
                     <button id="btnPulseTrace" class="phys-btn state-on" title="Pulse Trajectory Trace with Glowing Trail">✨</button>
                     <button id="btnFade" class="phys-btn state-on" title="Gradually Fade Earlier/Distant Stories">🌘</button>
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
@@ -1678,6 +1678,7 @@
             canvas.height = h * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             drawChart(w, h);
+            window.GraphLordZoom?.refresh();
         }
 
         function drawChart(width, height) {
@@ -3290,6 +3291,7 @@
             const btn = document.getElementById(btnId);
             if (btn) btn.className = state[propKey] ? "phys-btn state-highlight" : "phys-btn state-on";
             if (!state.soniPitch) telemetrySynth.stopContinuousGlide();
+            if (window.GraphLordZoom?.inspect()) { window.GraphLordZoom.previewAudio(); return; }
             if (state[propKey]) {
                 const list = getFilteredBeats();
                 const cur = list.find((b) => b.beatId === state.selectedBeatId) || list[0];
@@ -3396,7 +3398,7 @@
         }
 
 
-        // Zoom journey v3 — independent 2D presentation of the existing mainline data.
+        // Zoom journey v4 — independent 2D presentation of the existing mainline data.
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
@@ -3504,7 +3506,7 @@
             panel.id="zoomJourneyPanel"; panel.hidden=true;
             panel.setAttribute("aria-label","Zoom journey");
             panel.style.cssText="position:absolute;inset:0;z-index:45;background:#0a111e;display:none;overflow:hidden;border-radius:inherit;color:#f2f6ff;font-family:system-ui,sans-serif";
-            panel.innerHTML='<canvas id="zoomJourneyCanvas" aria-label="Animated personal timeline" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div style="position:absolute;top:10px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000"><div id="zoomJourneyBand" style="font:700 10px monospace;letter-spacing:.12em;color:#bfdbfe"></div><div id="zoomJourneyTitle" aria-live="polite" style="font-size:clamp(14px,2.5vw,22px);font-weight:750;margin-top:4px"></div><div id="zoomJourneyTransit" style="font:11px monospace;color:#fcd34d;margin-top:3px"></div></div><div id="zoomJourneyArrival" role="status" style="position:absolute;top:48%;left:50%;transform:translate(20px,-115%);max-width:min(40%,300px);padding:7px 10px;border:1px solid #94a3b8;border-radius:6px;background:#08101de8;color:#f1f5f9;box-shadow:0 3px 14px #0008;pointer-events:none;font-size:12px;line-height:1.35;opacity:0;transition:opacity .18s ease;white-space:pre-line;overflow-wrap:anywhere"></div><div id="zoomJourneyCounter" style="position:absolute;right:12px;bottom:10px;font:11px monospace;color:#bac9df;pointer-events:none"></div>';
+            panel.innerHTML='<canvas id="zoomJourneyCanvas" aria-label="Animated personal timeline" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div style="position:absolute;top:10px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000"><div id="zoomJourneyBand" style="font:700 10px monospace;letter-spacing:.12em;color:#bfdbfe"></div><div id="zoomJourneyTitle" aria-live="polite" style="font-size:clamp(14px,2.5vw,22px);font-weight:750;margin-top:4px"></div><div id="zoomJourneyTransit" style="font:11px monospace;color:#fcd34d;margin-top:3px"></div></div><div id="zoomJourneyArrival" role="status" style="position:absolute;top:48%;left:50%;transform:translate(20px,-115%);max-width:min(40%,300px);padding:7px 10px;border:1px solid #94a3b8;border-radius:6px;background:#08101de8;color:#f1f5f9;box-shadow:0 3px 14px #0008;pointer-events:none;font-size:12px;line-height:1.35;opacity:0;transition:opacity .18s ease;white-space:pre-line;overflow-wrap:anywhere"></div><div style="position:absolute;left:12px;bottom:10px;display:flex;flex-direction:column;gap:3px;padding:6px 9px;border-radius:6px;background:#08101dd9;color:#e2e8f0;font:12px monospace;pointer-events:none"><span>YEAR: <strong id="zoomJourneyYear"></strong></span><span title="Illustrative estimate from ordinal spatial bands, not measured geography">MILES FROM TOTTER&#39;S LANE: <strong id="zoomJourneyMiles"></strong></span></div><div id="zoomJourneyCounter" style="position:absolute;right:12px;bottom:10px;font:11px monospace;color:#bac9df;pointer-events:none"></div>';
             canvasWrapper.appendChild(panel);
             const el=id=>document.getElementById(id);
             const c=el("zoomJourneyCanvas"), g=c.getContext("2d");
@@ -3515,7 +3517,28 @@
             const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
             const speed=()=>Math.max(.12,Number(state.pulseSpeed)||.22);
             // Distance changes travel time, never the camera magnification.
-            const VIEW_SCALE=Object.freeze({sx:1,sy:60}); // CSS pixels per year / spatial band
+            const VIEW_SCALE=Object.freeze({sx:1,sy:60}); // base CSS pixels per year / spatial band
+            const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+            // Ordinal bands are not geographic coordinates. Illustrative only.
+            const mileRanges=[[0,2],[2,25],[25,100],[100,350],[100,650],[100,2500],[1500,12450],[100,22000],[225000,252000],[252000,300000000],[390000000,3700000000]];
+            function mileage(y){
+                if(y<0)return "¯\\_(ツ)_/¯";
+                if(y>=11)return "😵‍💫";
+                const band=Math.floor(y),fraction=y-band,[a,b]=mileRanges[band];
+                const n=a+(b-a)*fraction;
+                if(n===0)return "0";
+                const precision=n>=100?Math.pow(10,Math.floor(Math.log10(n))-1):n>=10?1:.1;
+                return "≈ "+(Math.round(n/precision)*precision).toLocaleString("en-GB",{maximumFractionDigits:1});
+            }
+            function yearText(year){
+                return Math.trunc(Math.abs(year)).toLocaleString("en-GB")+(year<0?" BCE":" CE");
+            }
+            function focusScale(time=state.baseTimeFocusT,space=state.baseSpaceFocus){
+                return {sx:VIEW_SCALE.sx*Math.pow(100,clamp(Number(time)||0,0,1)),sy:VIEW_SCALE.sy*clamp(Number(space)||1,1,60)};
+            }
+            function actorTrailAlpha(kind,age){
+                return kind==="tardis"||!state.fadeEnabled?1:Math.max(.12,1-age/24);
+            }
             function travelDuration(a,b,rate=1){
                 const distance=Math.hypot((b.x-a.x)*VIEW_SCALE.sx,(b.y-a.y)*VIEW_SCALE.sy);
                 return Math.max(450,Math.min(12000,(700+550*Math.log10(1+distance/120))/Math.sqrt(Math.max(.12,Number(rate)||1))));
@@ -3561,10 +3584,16 @@
                 const n=a.lane||1, col=(n-1)%2, row=Math.floor((n-1)/2)%6;
                 return {x:col?10:-10,y:13+row*12};
             }
-            function drawLine(a,b,color,style,width,alpha,project,offset={x:0,y:0}){
-                const p=project(a),q=project(b);
+            function drawLine(a,b,color,style,width,alpha,project,offset={x:0,y:0},sample=null,endT=1){
+                const p=project(a);
                 g.save();g.strokeStyle=color;g.lineWidth=width;g.globalAlpha=alpha;g.setLineDash(dash[style]||dash.unknown);
-                g.beginPath();g.moveTo(p.x+offset.x,p.y+offset.y);g.lineTo(q.x+offset.x,q.y+offset.y);g.stroke();g.restore();
+                g.beginPath();g.moveTo(p.x+offset.x,p.y+offset.y);
+                const count=sample&&state.curveMode?24:1;
+                for(let j=1;j<=count;j++){
+                    const q=project(sample?sample(endT*j/count):b);
+                    g.lineTo(q.x+offset.x,q.y+offset.y);
+                }
+                g.stroke();g.restore();
             }
             function drawNode(a,p,alpha,w,h){
                 if(p.x<-40||p.x>w+40||p.y<-40||p.y>h+40||alpha<.02)return;
@@ -3578,7 +3607,50 @@
             }
             // One fixed affine scale for all beats, both directions, and resize.
             // The log in travelDuration affects elapsed animation time only.
-            function linearScale(){return VIEW_SCALE;}
+            function linearScale(){return focusScale();}
+            // Bounded cubic interpolation through each beat. Tangents use
+            // neighbouring waypoints but control points stay within the leg.
+            function curvePoint(frames,i,t,curves=state.curveMode){
+                const a=frames[i-1]?.pos,b=frames[i]?.pos;
+                if(!a||!b)return b||a;
+                if(t<=0)return a;if(t>=1)return b;
+                if(!curves||!frames[i].continuous)return mix(a,b,t);
+                const p=frames[i-1].continuous?frames[i-2]?.pos:a;
+                const q=frames[i+1]?.continuous?frames[i+1].pos:b;
+                const c1={},c2={};
+                for(const axis of ["x","y"]){
+                    const av=a[axis],bv=b[axis],d=bv-av,low=Math.min(av,bv),high=Math.max(av,bv);
+                    c1[axis]=clamp(av+clamp((bv-(p||a)[axis])/6,-Math.abs(d)/3,Math.abs(d)/3),low,high);
+                    c2[axis]=clamp(bv-clamp(((q||b)[axis]-av)/6,-Math.abs(d)/3,Math.abs(d)/3),low,high);
+                }
+                const u=1-t;
+                return {x:u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*b.x,y:u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*b.y};
+            }
+            function actorPoint(path,frames,i,t){
+                return samePoint(path.from.pos,frames[i-1].pos)&&samePoint(path.to.pos,frames[i].pos)?curvePoint(frames,i,t):mix(path.from.pos,path.to.pos,t);
+            }
+            function audioBeat(b){return {...b,companions:b.friends||b.companions||"Solo"};}
+            function previewAudio(){
+                if(!session)return;
+                if(!state.soniPitch)telemetrySynth.stopContinuousGlide();
+                if(state.soniPitch||state.soniTimbre||state.soniHarmony)sonifyBeat(audioBeat(session.frames[session.index].beat));
+            }
+            function updateAudio(){
+                if(!session)return;
+                const leg=session.leg;
+                if(leg&&!leg.frozen&&state.curveMode&&state.soniPitch&&session.frames[leg.hi].continuous){
+                    const pos=curvePoint(session.frames,leg.hi,easeTravel(leg.p));
+                    telemetrySynth.updateContinuousGlide({...audioBeat(session.frames[leg.goal===1?leg.hi:leg.lo].beat),year:pos.x,y:pos.y});
+                }else telemetrySynth.stopContinuousGlide();
+            }
+            function refresh(){
+                if(!session)return;
+                const scale=linearScale();
+                const time=el("timeFocusVal"),space=el("spaceFocusVal");
+                if(time&&state.horizSliderAxis!=="z")time.textContent=scale.sx.toFixed(1)+"× (ZOOM)";
+                if(space)space.textContent=(scale.sy/VIEW_SCALE.sy).toFixed(1)+"× (ZOOM)";
+                render();
+            }
             function easeTravel(t){return t*t*t*(t*(t*6-15)+10);}
             function paintTravelGrid(pos,w,h,sx,sy){
                 // World-anchored, evenly spaced guides provide movement cues even
@@ -3600,7 +3672,9 @@
                 const fs=session.frames, leg=session.leg, current=fs[session.index], lo=leg?fs[leg.lo]:current,hi=leg?fs[leg.hi]:current;
                 const t=leg?easeTravel(leg.p):1;
                 const connected=!leg||hi.continuous;
-                const pos=leg?(connected?mix(lo.pos,hi.pos,t):(t<.5?lo.pos:hi.pos)):current.pos;
+                const pos=leg?(connected?curvePoint(fs,leg.hi,t):(t<.5?lo.pos:hi.pos)):current.pos;
+                el("zoomJourneyYear").textContent=yearText(pos.x);
+                el("zoomJourneyMiles").textContent=mileage(pos.y);
                 const {sx,sy}=linearScale();
                 const project=p=>({x:w*.5+(p.x-pos.x)*sx,y:h*.48-(p.y-pos.y)*sy});
                 const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
@@ -3611,19 +3685,18 @@
                 const end=leg?leg.lo:session.index;
                 for(let i=Math.max(1,end-120);i<=end;i++){
                     const f=fs[i],a=fs[i-1];if(!f.continuous)continue;
-                    const fade=Math.max(.18,1-(end-i)/145);
-                    for(const path of f.paths){drawLine(path.from.pos,path.to.pos,actorColor(path.to),path.style,1.5,fade*.8,project,laneOffset(path.to,w,h));}
-                    drawLine(a.pos,f.pos,colors[f.beat.doctor],f.beat.transit,3,fade,project);
+                    for(const path of f.paths){drawLine(path.from.pos,path.to.pos,actorColor(path.to),path.style,1.5,actorTrailAlpha(path.to.kind,end-i),project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,i,u));}
+                    drawLine(a.pos,f.pos,colors[f.beat.doctor],f.beat.transit,3,1,project,{x:0,y:0},u=>curvePoint(fs,i,u));
                 }
                 if(leg&&connected){
-                    for(const path of hi.paths)drawLine(path.from.pos,mix(path.from.pos,path.to.pos,t),actorColor(path.to),path.style,1.7,.85,project,laneOffset(path.to,w,h));
-                    drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.transit,3.2,1,project);
+                    for(const path of hi.paths)drawLine(path.from.pos,actorPoint(path,fs,leg.hi,t),actorColor(path.to),path.style,1.7,1,project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,leg.hi,u),t);
+                    drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.transit,3.2,1,project,{x:0,y:0},u=>curvePoint(fs,leg.hi,u),t);
                 }
                 const displayed=leg?(connected?lo.actors:(t<.5?lo.actors:hi.actors)):current.actors;
                 const drawn=new Set();
                 for(const [k,a] of displayed){
                     const dest=leg&&connected?hi.actors.get(k):null, path=leg&&connected?hi.paths.find(v=>v.to===dest):null;
-                    const ap=path?mix(path.from.pos,path.to.pos,t):a.pos, offset=laneOffset(a,w,h),q=project(ap);
+                    const ap=path?actorPoint(path,fs,leg.hi,t):a.pos, offset=laneOffset(a,w,h),q=project(ap);
                     let alpha=a.present?1:.58;
                     if(!leg && session.index===0 && current.beat.beatId==="1a" && /^(Ian Chesterton|Barbara Wright)$/i.test(a.name))alpha*=reduce()?1:Math.min(1,Math.max(0,(performance.now()-session.started)/550));
                     if(leg&&connected&&!path&&dest?.present&&!a.present)alpha*=1-t;
@@ -3660,12 +3733,13 @@
                     if(leg.p===leg.goal){
                         session.index=leg.goal===1?leg.hi:leg.lo;
                         session.leg=null;session.until=now+dwell();session.arrivalUntil=now+Math.max(1100,dwell());
+                        telemetrySynth.stopContinuousGlide();previewAudio();
                         updateReadout();
                         if(session.index===session.frames.length-1)session.playing=false;
                         updateReadout();
                     }
                 }else if(!leg&&session.playing&&now>=session.until){begin(1,false);}
-                render();
+                render();updateAudio();
                 if(session&&(session.playing||(session.leg&&!session.leg.frozen)||(!session.leg&&now<session.arrivalUntil+100))&&!raf)raf=requestAnimationFrame(tick);
             }
             function playPause(){
@@ -3673,7 +3747,7 @@
                 session.playing=!session.playing;
                 if(session.leg)session.leg.frozen=!session.playing;
                 else if(session.playing){if(session.index===session.frames.length-1){session.index=0;session.arrivalUntil=performance.now()+1100;}session.until=performance.now()+200;}
-                updateReadout();render();if(session.playing)queue();
+                updateReadout();render();updateAudio();if(session.playing)queue();
             }
             function open(){
                 const route=routeOf(getFilteredBeats());
@@ -3682,18 +3756,19 @@
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";
-                buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="EXIT ZOOM";});
-                updateReadout();render();queue();
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
+                updateReadout();refresh();previewAudio();queue();
             }
             function close(){
                 if(!session)return;
                 if(raf)cancelAnimationFrame(raf);
+                telemetrySynth.stopContinuousGlide();
                 const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";
                 plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
                 plotPresentation=[];
                 const selected=getFilteredBeats().find(b=>b.beatId===prev);if(selected)updateInspector(selected);syncPlaybackUI();
-                buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="ZOOM";});
-                resizeAndRender();
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="🧐";b.title="Zoom journey — follow the Doctor";b.setAttribute("aria-label",b.title);});
+                updateEffectiveFocus();resizeAndRender();
             }
             buttons.forEach(b=>b.addEventListener("click",()=>session?close():open()));
             plotButtons.forEach(btn=>btn.addEventListener("click",e=>{if(session){e.preventDefault();e.stopImmediatePropagation();playPause();}},true));
@@ -3711,7 +3786,7 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
+            return {close,refresh,previewAudio,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,focusScale,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
