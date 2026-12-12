@@ -99,3 +99,6 @@ audio_synopsis_reads_v9.csv supersedes v8 (kept): adds The Last Post (row536, re
 
 ## Round 28 (Chas 7644562320)
 audio_synopsis_reads_v10.csv supersedes v9 (kept): row1712 The Mirror Matter now cites the Big Finish news item "Spore War for the Third Doctor" (read; 15 July 2025), which states the Third Doctor, Liz Shaw and the Brigadier, Kate Orman, narrator Jon Culshaw, beyond keywords; row1618 keeps Samael as an unadopted setting candidate. Chapter and scene links open, pointers blank, zero approved coverage, Gate 4 open. Chas counted 12 unique IDs at v8; v10 has 14 rows.
+
+## Round 29 (Chas 7644609330)
+audio_synopsis_reads_v11.csv supersedes v10 (kept): row523 The Many Deaths of Jo Grant carries Chas's relayed release 504 listing (Oct 2011, CC 6.4, Cavan Scott and Mark Wright, Katy Manning and Nicholas Asbury; excerpt has Jo recounting the Doctor in danger) as story-level LISTING-DERIVED, relayed and unread by me. Last Post keeps active Doctor participation unresolved. Ledger 14 rows: 11 read by me, 3 relayed (469, 1322, 523), none unread. Pointers blank, zero approved coverage, Gate 4 open.
