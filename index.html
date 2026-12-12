@@ -3400,7 +3400,7 @@
         }
 
 
-        // Zoom journey v6 — independent 2D presentation of the existing mainline data.
+        // Zoom journey v7 — independent 2D presentation of the existing mainline data.
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
@@ -3692,9 +3692,49 @@
             // Zoom uses a camera-relative, fixed-scale orthographic projection.
             // Z is the visible personal beat index, not another physical coordinate.
             function depthScale(){return 32*Math.pow(12,clamp(Number(state.baseZFocusT)||0,0,1));}
+            // Follow the local tangent rather than the distant destination.
+            // Camera angles are in the scaled display space, not geographic bearings.
+            function angleDelta(to,from){return Math.atan2(Math.sin(to-from),Math.cos(to-from));}
+            function headingFor(frames,i,t,dir,scale=linearScale(),depth=depthScale(),curves=state.curveMode){
+                if(i<1||!frames[i]?.continuous)return null;
+                const a=curvePoint(frames,i,Math.max(0,t-.025),curves);
+                const b=curvePoint(frames,i,Math.min(1,t+.025),curves);
+                const x=(b.x-a.x)*scale.sx*dir,y=-(b.y-a.y)*scale.sy*dir,z=((b.z||0)-(a.z||0))*depth*dir;
+                const horizontal=Math.hypot(x,z);
+                if(Math.hypot(horizontal,y)<1e-9)return null;
+                return {yaw:Math.atan2(x,z)+.18,pitch:clamp(Math.atan2(y,horizontal)+.24,-1.48,1.48)};
+            }
+            function chaseStep(pose,target,dt,snap=false){
+                if(!target)return pose;
+                if(snap)return {yaw:target.yaw,pitch:target.pitch,bank:0};
+                const k=1-Math.exp(-Math.max(0,dt)/330),error=angleDelta(target.yaw,pose.yaw);
+                const bankTarget=clamp(-error*.17,-.16,.16);
+                return {yaw:pose.yaw+error*k,pitch:pose.pitch+(target.pitch-pose.pitch)*k,bank:pose.bank+(bankTarget-pose.bank)*k};
+            }
+            function chaseSettling(){
+                const c=session?.chase;
+                return !!(state.threeDMode&&c?.target&&(Math.abs(angleDelta(c.target.yaw,c.pose.yaw))>.004||Math.abs(c.target.pitch-c.pose.pitch)>.004||Math.abs(c.pose.bank)>.004));
+            }
+            function updateChase(now,frames,leg,t){
+                if(!session.chase)return null;
+                const c=session.chase;
+                const desired=leg?headingFor(frames,leg.hi,t,leg.goal===1?1:-1):
+                    (!c.target?headingFor(frames,session.index+1,0,1)||headingFor(frames,session.index,1,1):null);
+                if(desired)c.target=desired;
+                const dt=Math.max(0,Math.min(80,now-c.last));c.last=now;
+                c.pose=chaseStep(c.pose,c.target,dt,reduce());
+                return c.pose;
+            }
             function projectJourney(p,center,w,h,scale=linearScale(),rotation=null,depth=depthScale()){
                 let x=(p.x-center.x)*scale.sx,y=-(p.y-center.y)*scale.sy,z=((p.z||0)-(center.z||0))*depth;
                 if(rotation){
+                    if(rotation.chase){
+                        const {yaw,pitch,bank}=rotation.chase;
+                        const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cb=Math.cos(bank),sb=Math.sin(bank);
+                        [x,z]=[x*cy-z*sy,x*sy+z*cy];
+                        [y,z]=[y*cp-z*sp,y*sp+z*cp];
+                        [x,y]=[x*cb-y*sb,x*sb+y*cb];
+                    }
                     const cx=Math.cos(rotation.x),sx=Math.sin(rotation.x),cy=Math.cos(rotation.y),sy=Math.sin(rotation.y),cz=Math.cos(rotation.z),sz=Math.sin(rotation.z);
                     [y,z]=[y*cx-z*sx,y*sx+z*cx];
                     [x,z]=[x*cy+z*sy,-x*sy+z*cy];
@@ -3705,9 +3745,10 @@
             function sync3DPresentation(){
                 if(!session)return;
                 const active=Boolean(state.threeDMode);
-                if(active&&!session.was3D && !state.threeDRotationX&&!state.threeDRotationY&&!state.threeDRotationZ){
-                    state.threeDRotationX=-.26;state.threeDRotationY=.38;
+                if(active&&!session.was3D){
+                    session.chase={pose:{yaw:0,pitch:0,bank:0},target:null,last:performance.now(),offset:{x:state.threeDRotationX||0,y:state.threeDRotationY||0,z:state.threeDRotationZ||0}};
                 }
+                if(!active)session.chase=null;
                 session.was3D=active;
                 if(dpad)dpad.style.zIndex=active?"50":savedDpadZ||"";
                 el("zoomJourneyCounter").style.right=active?"124px":"12px";
@@ -3736,6 +3777,7 @@
                 if(space)space.textContent=(scale.sy/VIEW_SCALE.sy).toFixed(1)+"× (ZOOM)";
                 const arrival=el("zoomJourneyArrival");arrival.style.fontSize=(12*nodeScale())+"px";
                 render();
+                if(chaseSettling())queue();
             }
             function easeTravel(t){return t*t*t*(t*(t*6-15)+10);}
             function paintTravelGrid(pos,w,h,sx,sy){
@@ -3762,7 +3804,9 @@
                 el("zoomJourneyYear").textContent=yearText(pos.x);
                 el("zoomJourneyMiles").textContent=mileage(pos.y);
                 const {sx,sy}=linearScale();
-                const rotation=state.threeDMode?{x:state.threeDRotationX||0,y:state.threeDRotationY||0,z:state.threeDRotationZ||0}:null;
+                const chase=state.threeDMode?updateChase(performance.now(),fs,leg,t):null;
+                const offset=session.chase?.offset||{x:0,y:0,z:0};
+                const rotation=state.threeDMode?{x:angleDelta(state.threeDRotationX||0,offset.x),y:angleDelta(state.threeDRotationY||0,offset.y),z:angleDelta(state.threeDRotationZ||0,offset.z),chase}:null;
                 const depth=depthScale();
                 const project=p=>projectJourney(p,pos,w,h,{sx,sy},rotation,depth);
                 const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
@@ -3820,6 +3864,10 @@
                     const dir=leg.goal===1?1:-1;
                     leg.p=reduce()?leg.goal:Math.max(0,Math.min(1,leg.p+dir*dt/duration(leg)));
                     if(leg.p===leg.goal){
+                        if(session.chase){
+                            const target=headingFor(session.frames,leg.hi,leg.goal,leg.goal===1?1:-1);
+                            if(target)session.chase.target=target;
+                        }
                         session.index=leg.goal===1?leg.hi:leg.lo;
                         session.leg=null;session.until=now+dwell();session.arrivalUntil=now+Math.max(1100,dwell());
                         telemetrySynth.stopContinuousGlide();previewAudio();
@@ -3829,13 +3877,13 @@
                     }
                 }else if(!leg&&session.playing&&now>=session.until){begin(1,false);}
                 render();updateAudio();
-                if(session&&(session.playing||(session.leg&&!session.leg.frozen)||(!session.leg&&now<session.arrivalUntil+100))&&!raf)raf=requestAnimationFrame(tick);
+                if(session&&(session.playing||(session.leg&&!session.leg.frozen)||(!session.leg&&now<session.arrivalUntil+100)||chaseSettling())&&!raf)raf=requestAnimationFrame(tick);
             }
             function playPause(){
                 if(!session)return;
                 session.playing=!session.playing;
                 if(session.leg)session.leg.frozen=!session.playing;
-                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;session.arrivalUntil=performance.now()+1100;}session.until=performance.now()+200;}
+                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;session.arrivalUntil=performance.now()+1100;if(session.chase)session.chase.target=null;}session.until=performance.now()+200;}
                 updateReadout();render();updateAudio();if(session.playing)queue();
             }
             function open(){
@@ -3881,7 +3929,7 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,refresh,previewAudio,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
+            return {close,refresh,previewAudio,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
