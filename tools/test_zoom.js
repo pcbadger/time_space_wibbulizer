@@ -1,0 +1,60 @@
+"use strict";
+// Dependency-free model and simulated Canvas/RAF test; not a browser visual test.
+
+function runZoomChecks(html, raw) {
+    const source=html.slice(html.indexOf("        window.GraphLordZoom ="),html.indexOf('        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);'));
+    if(!source.includes("return {close,routeOf"))throw Error("Zoom module missing");
+    let clock=0,nextId=1,calls=0,pending=new Map(),nodes=new Map(),docEvents={},reduced=false;
+    const ctx=new Proxy({},{get:(o,k)=>o[k]??((...args)=>{calls++;}),set:(o,k,v)=>(o[k]=v,true)});
+    function make(id=""){
+        const n={id,style:{cssText:""},hidden:false,events:{},children:[],width:0,height:0,title:"",textContent:"",disabled:false,
+            setAttribute(k,v){this[k]=v},appendChild(c){this.children.push(c);if(c.id)nodes.set(c.id,c)},getContext(){return ctx},
+            getBoundingClientRect(){return {width:900,height:520}},addEventListener(k,fn){(this.events[k]??=[]).push(fn)},
+            querySelectorAll(){return this.children},click(){for(const fn of this.events.click||[])fn({preventDefault(){},stopImmediatePropagation(){}})}};
+        Object.defineProperty(n,"innerHTML",{set(value){for(const m of value.matchAll(/id="([^"]+)"/g)){const ch=make(m[1]);nodes.set(m[1],ch);this.children.push(ch);}}});
+        if(id)nodes.set(id,n);return n;
+    }
+    const wrapper=make("canvasWrapper");
+    for(const id of ["btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D"])make(id);
+    const doc={createElement:()=>make(),getElementById:id=>nodes.get(id),addEventListener:(k,fn)=>(docEvents[k]??=[]).push(fn)};
+    const win={devicePixelRatio:1,matchMedia:()=>({matches:reduced}),addEventListener(){}};
+    const all=raw.beats.map(b=>({...b,beatId:b.id,isVariant:b.plotScope==="variant"||(b.flags||[]).includes("variant"),isEcho:(b.flags||[]).includes("echo"),isRegen:(b.flags||[]).includes("regen"),castUnknown:!b.friends&&!b.foes&&!b.companions,zoomCastKnown:Boolean(b.friends||b.foes||b.companions)}));
+    const tv=all.filter(b=>b.category==="tv");let filtered=tv;
+    const transform=y=>{const delta=y-1963.896;return Math.sign(delta)*Math.log10(1+Math.abs(delta)/50)};
+    const req=fn=>{const id=nextId++;pending.set(id,fn);return id},cancel=id=>pending.delete(id);
+    const advance=n=>{for(let i=0;i<n;i++){clock+=80;const callbacks=[...pending.values()];pending.clear();callbacks.forEach(f=>f(clock));}};
+    const st={pulseSpeed:1,pulseAnimId:null,threeDAutoSpin:false};
+    new Function("window","document","canvasWrapper","state","SPATIAL_BANDS","COMPANION_WORLDLINES","symlogTransform","getFilteredBeats","stopTour","togglePulse","stop3DAutoSpin","resizeAndRender","requestAnimationFrame","cancelAnimationFrame","performance",source)(win,doc,wrapper,st,Array.from({length:17},(_,i)=>({band:i-3,label:"Band "+(i-3)})),[],transform,()=>filtered,()=>{},()=>{},()=>{},()=>{},req,cancel,{now:()=>clock});
+    const z=win.GraphLordZoom,r=z.routeOf(filtered),frames=z.buildFrames(r,[]),tests=[];
+    const check=(label,pass)=>{tests.push([label,!!pass]);if(!pass)throw Error(label);};
+    const at=id=>frames.find(f=>f.beat.id===id);
+    check("TV-only route starts at 1a, preserves 1b then Daleks",r.slice(0,3).map(x=>x.id).join(",")==="1a,1b,2");
+    check("non-plot variants and echoes filtered",r.every(x=>!x.isVariant&&!x.isEcho&&!x.branchId));
+    check("Marco Polo local transit path",at("4b").paths.some(x=>x.to.name==="Ian Chesterton"&&x.style==="local")&&JSON.stringify(z.dash.local)!==JSON.stringify(z.dash.vortex));
+    const susan=at("10b").actors.get("susan foreman");
+    check("Susan placed at explicit farewell",susan.status==="farewell"&&!susan.present&&susan.pos.y===at("10b").pos.y);
+    check("Susan remains parked without independent branch",at("11").actors.get("susan foreman").pos.y===susan.pos.y&&!at("11").actors.get("susan foreman").present);
+    check("Vicki joins at Rescue",at("11").actors.get("vicki pallister").present&&!at("10b").actors.has("vicki pallister"));
+    check("unknown cast does not infer travel",z.buildFrames([{...r[0],beatId:"A"},{...r[1],beatId:"B",friends:"",foes:"",companions:"Solo",castUnknown:true,zoomCastKnown:false}],[])[1].actors.get("ian chesterton").status==="cast unknown");
+    const branches=[{id:"Susan Foreman",points:[{year:2174.01,y:2.34},{year:2200,y:1.5}]}],br=z.buildFrames(r,branches);
+    check("anchored independent branch progresses",br[br.findIndex(f=>f.beat.id==="10b")+1].actors.get("susan foreman").pos.year===2200);
+    const t=at("4b").actors.get("@tardis");check("TARDIS local movement remains unestablished",!t.present&&t.status==="last inferred position");
+    check("17 band keys including negative floor handling",Array.from({length:17},(_,i)=>z.bandOf(i-3+.1)).join(",")===Array.from({length:17},(_,i)=>i-3).join(",")&&z.bandOf(-3.7)===-3);
+    check("no synthetic jump across skipped Doctors",!z.buildFrames([{...r[0],isRegen:true},{...r[1],doctor:"4th Doctor",series:"4th Doctor"}],[])[1].continuous);
+    check("regeneration link for next incarnation",z.buildFrames([{...r[0],isRegen:true},{...r[1],doctor:"2nd Doctor",series:"2nd Doctor"}],[])[1].continuous);
+    nodes.get("btnZoomJourney").click();check("open starts at first beat and playing",z.inspect().index===0&&z.inspect().playing);
+    advance(35);check("auto advances",z.inspect().index>=1);
+    nodes.get("zoomJourneyPlay").click();const a=z.inspect();advance(30);const b=z.inspect();check("pause freezes progress",a.index===b.index&&a.leg?.p===b.leg?.p);
+    nodes.get("zoomJourneyNext").click();advance(35);check("manual next finishes paused",!z.inspect().playing&&!z.inspect().leg&&z.inspect().index>a.index);
+    const idx=z.inspect().index;nodes.get("btnPrevStepCompact").click();advance(35);check("shared previous steps back paused",z.inspect().index===idx-1&&!z.inspect().playing);
+    nodes.get("zoomJourneyExit").click();check("exit cancels animation and hides panel",z.inspect()===null&&pending.size===0&&nodes.get("zoomJourneyPanel").hidden);
+    nodes.get("btnZoomJourneyCompact").click();filtered=tv.slice(0,2);for(const fn of docEvents.change)fn({});check("filter change exits stale session",z.inspect()===null);
+    filtered=tv;reduced=true;nodes.get("btnZoomJourney").click();check("reduced motion opens paused",!z.inspect().playing);
+    nodes.get("zoomJourneyNext").click();advance(1);check("reduced motion manual advance",z.inspect().index===1);z.close();
+    return {tests,routeCount:r.length,canvasCalls:calls};
+}
+
+const fs = require("node:fs"), path = require("node:path");
+const root=path.join(__dirname,"..");
+const result=runZoomChecks(fs.readFileSync(path.join(root,"index.html"),"utf8"),JSON.parse(fs.readFileSync(path.join(root,"data","doctor_01.json"),"utf8")));
+console.log(JSON.stringify(result,null,2));
