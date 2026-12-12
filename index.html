@@ -3673,7 +3673,7 @@
                 return {x:u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*b.x,y:u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*b.y,z:(a.z||0)+((b.z||0)-(a.z||0))*t};
             }
             function actorPoint(path,frames,i,t){
-                return samePoint(path.from.pos,frames[i-1].pos)&&samePoint(path.to.pos,frames[i].pos)?curvePoint(frames,i,t):mix(path.from.pos,path.to.pos,t);
+                return samePoint(path.from.pos,frames[i-1].pos)&&samePoint(path.to.pos,frames[i].pos)&&path.from.pos.z===frames[i-1].pos.z&&path.to.pos.z===frames[i].pos.z?curvePoint(frames,i,t):mix(path.from.pos,path.to.pos,t);
             }
             function audioBeat(b){return {...b,companions:b.friends||b.companions||"Solo"};}
             function previewAudio(){
