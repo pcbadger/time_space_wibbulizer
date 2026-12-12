@@ -102,3 +102,6 @@ audio_synopsis_reads_v10.csv supersedes v9 (kept): row1712 The Mirror Matter now
 
 ## Round 29 (Chas 7644609330)
 audio_synopsis_reads_v11.csv supersedes v10 (kept): row523 The Many Deaths of Jo Grant carries Chas's relayed release 504 listing (Oct 2011, CC 6.4, Cavan Scott and Mark Wright, Katy Manning and Nicholas Asbury; excerpt has Jo recounting the Doctor in danger) as story-level LISTING-DERIVED, relayed and unread by me. Last Post keeps active Doctor participation unresolved. Ledger 14 rows: 11 read by me, 3 relayed (469, 1322, 523), none unread. Pointers blank, zero approved coverage, Gate 4 open.
+
+## Round 30 (synopsis reads v12)
+audio_synopsis_reads_v12.csv supersedes v11 (kept): adds Find and Replace (row502, release 491, CC 5.3, Sept 2010, Paul Magrs; the Doctor by keyword only), The Magician's Oath (row484, release 474, CC 3.10, Apr 2009, Scott Handcock; the Doctor and UNIT investigate) and The Scorchies (row541, release 748, CC 7.9, Mar 2013, James Goss; the Doctor, Jo and the Brigadier investigate). Story-level LISTING-DERIVED (weak for row502); no Third Doctor performer in any cast list; scene links open. Ledger 17 rows: 14 read by me (via stored copies), 3 relayed. Pointers blank, zero approved coverage. Research only.
