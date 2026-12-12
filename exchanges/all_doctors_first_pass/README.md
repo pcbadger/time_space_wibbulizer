@@ -113,4 +113,4 @@ v16 (The Dude 18:08, back to the date-only stories): 8 more rows from tardis.wik
 ## Light-touch research passes (v17 chain, 12 Dec 2026 evening)
 Requested by The Dude (19:20): pick a story, look for a reasonable location/date source, fill it in if found, otherwise move on. Source: one-page Tardis wiki lookups (leads, not full reads). Only placeholders overwritten. Findings in findings_v17.csv, applied by apply_leads_v17.py (idempotent), log in leads_applied_v17.csv. Flag lead-v17 on changed rows. Failed fetches are not negatives.
 
-- Owner ruling 12 Dec 2026 23:52 (The Dude): the Doctor Who Discovers books (DISC-4-01 to DISC-4-06) are in-universe, written by the Fourth Doctor recounting his experiences; they stay as Fourth Doctor beats. Source story to be identified.
+- Owner ruling 12 Dec 2026 23:52 (The Dude): the Doctor Who Discovers books (DISC-4-01 to DISC-4-06) are in-universe, written by the Fourth Doctor recounting his experiences; they stay as Fourth Doctor beats. Source named by The Dude (23:53): The Kingmaker (Big Finish #81); passage not yet located.
