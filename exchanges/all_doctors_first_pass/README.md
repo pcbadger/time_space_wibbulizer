@@ -24,3 +24,6 @@ Tardis Wiki planet pages matched by story title to v4 rows: 34 hits. Most pages 
 
 ## planets_first_leads_v1.csv (planets1st.zip, 93 planet pages, mostly First Doctor)
 101 title hits, of which 78 are First Doctor stories already stored in `data/doctor_01.json` (read only, frozen; no change, no comparison claimed beyond title match). For Doctors 4-15 only 3 are setting leads (Bukol, Refkeet Nine, Planetoid 50); the rest are mentions or title collisions with a First Doctor story. Leads only; no v4 row changed.
+
+## owner_changes_log_v1.csv (12 Dec 09:50)
+Planetoid 50 row (D10 row1110) changed to Planetoid 50, y 12 on The Dude's instruction. The Glass Princess rows for Doctors 4-8 changed from placeholder to "Unnamed planet (Clio's planet, at war with Dolmara)", y 12, from the Tardis Wiki page he supplied (one story, eight Doctors visit; year left as is). Old and new values logged.
