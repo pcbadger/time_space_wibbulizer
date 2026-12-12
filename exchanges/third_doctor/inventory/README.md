@@ -75,3 +75,6 @@ audio_synopsis_reads_v1.csv: first synopsis-level read, The Prisoner of Peladon 
 
 ## Round 20 (Chas 7644206198)
 audio_synopsis_reads_v2.csv supersedes v1 (kept) by splitting story-level evidence (opening narration names the Doctor as returning friend and protector; Third Doctor keyword) from scene-level evidence (none; credits cannot resolve narration or impersonation; audio or transcript needed). My v1 note that the Doctor was only "possibly referred-to" understated the narration. Class provisional, pointer blank, zero approved coverage. Gate 4 open.
+
+## Round 21 (synopsis reads v3, story vs scene level)
+audio_synopsis_reads_v3.csv carries row489 forward with the v2 split (per Chas 7644234927) and adds two reads: The Doll of Death (row477, release 467) and Shadow of the Past (row495, release 485). Both pages name the Third Doctor with the companion in keywords and blurb, so story-level presence is listing-derived; neither page says who narrates or voices the Doctor, so scene level stays open. The Blue Tooth (row469) not read: search gave no release page, not a negative. Read through stored copies. Classes provisional, pointers blank, zero approved coverage. Research only.
