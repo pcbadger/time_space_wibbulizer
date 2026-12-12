@@ -379,3 +379,6 @@ date_hold_closure_v5.csv (v4 untouched): Daleks Invade Zaos (CM01-0129, P55-0003
 
 ## Round 106 (Chas readback 7640403321)
 date_hold_closure_v6.csv (v5 untouched): Zaos 2135 relabelled "owner-selected approximate display assumption, not evidence-derived"; conditional pre-invasion relation kept separate. Cast rules accepted with Chas's provisos: single-setting story-cast inference only where story characters are evidenced (not actor credits or anthology cast); explicit absence or frame exceptions override; multi-setting casts stay scoped, unknown blank. Gate 7 draft pending.
+
+## Round 107 (The Dude 00:46)
+cast_rules_v2.csv (v1 untouched): multi-setting stories no longer leave cast blank; the story cast is carried across all beats unless contradictory information presents itself (INFERRED, owner-accepted). Limits kept: characters evidenced (not actor credits or anthology cast); explicit absence, frame or contradiction overrides, recorded per row.
