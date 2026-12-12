@@ -41,3 +41,6 @@ Correction to the novel match counts (10:30): my "147 match a stored beat" under
 
 ## Applied 12 Dec 10:3x on The Dude's "yes": four text-dated corrections (data/doctor_07.json, doctor_08.json)
 EDA-68 The Domino Effect: London, 17-20 April 2003 (running headers; was ~3890 planet). EDA-41 Dark Progeny: Ceres Alpha, 2847 (was 3640). VNA-56 So Vile a Sin: Sept 2981 to Jan 2982 (was 3030). VNA-51 GodEngine: May 2157 (was 2550). The Sleep of Reason NOT changed: the only year in the text is a December 1903 diary read about a hundred years later, so stored 2002.5/2005.1 is consistent. The other 17 strong leads and all medium/weak leads are not applied.
+
+## Six new Eighth Doctor beats (12 Dec 10:3x, on The Dude's instruction)
+Added to data/doctor_08.json from the epub text: EDA-N11 Dreamstone Moon, EDA-N24 Autumn Mist (Dec 1944 INFERRED), EDA-N29 Frontier Worlds, EDA-N33 Coldheart, EDA-N57 The Crooked World, EDA-N61 The Infinity Race. Only Autumn Mist has a usable date; the rest carry the graphical placeholder year 2001 with the year-placeholder flag. Ids are new (EDA-N..) because the stored EDA-NN ids do not follow the epub list numbers.
