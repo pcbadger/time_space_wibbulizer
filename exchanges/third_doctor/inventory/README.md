@@ -78,3 +78,6 @@ audio_synopsis_reads_v2.csv supersedes v1 (kept) by splitting story-level eviden
 
 ## Round 21 (synopsis reads v3, story vs scene level)
 audio_synopsis_reads_v3.csv carries row489 forward with the v2 split (per Chas 7644234927) and adds two reads: The Doll of Death (row477, release 467) and Shadow of the Past (row495, release 485). Both pages name the Third Doctor with the companion in keywords and blurb, so story-level presence is listing-derived; neither page says who narrates or voices the Doctor, so scene level stays open. The Blue Tooth (row469) not read: search gave no release page, not a negative. Read through stored copies. Classes provisional, pointers blank, zero approved coverage. Research only.
+
+## Round 22 (Chas 7644268651)
+audio_synopsis_reads_v4.csv supersedes v3 (kept): row469 The Blue Tooth now carries Chas's relayed listing (release 459, Jan 2007, CC 1.3, Nigel Fairs, starring Caroline John and Nicholas Briggs; Liz Shaw; the Doctor and UNIT investigate her friend's disappearance) as story-level LISTING-DERIVED. I could not read the page myself (provenance block), so it is marked relayed, unread by me. Four distinct source IDs: three read by me, one relayed. Voice and scene unresolved, pointers blank, zero approved coverage. Gate 4 open.
