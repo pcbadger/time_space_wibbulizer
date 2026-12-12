@@ -423,6 +423,24 @@ for beat, sid, yrule, win in inserts.get(-1, []):
     out.insert(0, beat)
     placement.append((0, sid, beat['title'], win, 'start of file'))
 
+# ---- The Dude, 12 Dec 05:42: the last Second Doctor story before regeneration is The Night Walkers,
+# not The Two Doctors. Applied to this working copy only; data/doctor_02.json is untouched.
+OWNER_EDITS = []
+for b_ in out:
+    if b_['id'] == '52':
+        b_['title'] = 'The Two Doctors'
+        b_['event'] = '[-] Second Doctor and Jamie sent on a Time Lord mission'
+        b_['note'] = 'The Second Doctor and Jamie are sent on a Time Lord mission that ends in Seville, where the Sixth Doctor and Peri find them.'
+        b_['flags'] = [f for f in b_['flags'] if f != 'regen']
+        OWNER_EDITS.append('52: regeneration removed from The Two Doctors (title, event, note, regen flag)')
+nw = [i for i, b_ in enumerate(out) if b_['id'] == 'COM-2-TVC15'][0]
+nwb = out.pop(nw)
+nwb['title'] = 'The Night Walkers (TV Comic)'
+nwb['event'] = '[✦] SECOND REGENERATION (→ 3rd Doctor Exile)'
+nwb['flags'] = list(nwb['flags']) + ['regen']
+out.append(nwb)
+OWNER_EDITS.append('COM-2-TVC15: The Night Walkers moved to the end of the file and carries the regeneration')
+
 doc = collections.OrderedDict()
 doc['doctorIndex'] = prod['doctorIndex']
 doc['doctor'] = prod['doctor']
@@ -430,6 +448,7 @@ doc['workingFile'] = {
     'status': 'working copy; not production; data/doctor_02.json is unchanged',
     'baseline': 'data/doctor_02.json sha256 ' + hashlib.sha256(prod_bytes).hexdigest(),
     'candidateBeatsAdded': len(cands),
+    'ownerEdits': OWNER_EDITS,
 }
 doc['eraRange'] = prod['eraRange']
 doc['beats'] = out
@@ -461,8 +480,9 @@ checks = []
 ids = [b['id'] for b in out]
 checks.append(('unique ids', len(ids) == len(set(ids))))
 checks.append(('no clash with production ids (candidates)', not ({b['id'] for _, b, *_ in cands} & prod_ids)))
-checks.append(('production beats unchanged and in stored order', [b['id'] for b in out if b['id'] in prod_ids] == [b['id'] for b in prod['beats']]))
-checks.append(('production beat content unchanged', all(b == prod['beats'][[x['id'] for x in prod['beats']].index(b['id'])] for b in out if b['id'] in prod_ids)))
+checks.append(('production beats in stored order apart from The Night Walkers moved last', [b['id'] for b in out if b['id'] in prod_ids and b['id'] != 'COM-2-TVC15'] == [b['id'] for b in prod['beats'] if b['id'] != 'COM-2-TVC15']))
+checks.append(('production beat content unchanged apart from the two owner edits (52, COM-2-TVC15)', all(b == prod['beats'][[x['id'] for x in prod['beats']].index(b['id'])] for b in out if b['id'] in prod_ids and b['id'] not in ('52', 'COM-2-TVC15'))))
+checks.append(('exactly one regen beat and it is last', [b['id'] for b in out if 'regen' in b['flags']] == ['COM-2-TVC15'] and out[-1]['id'] == 'COM-2-TVC15'))
 checks.append(('beats = 155 + candidates', len(out) == 155 + len(cands)))
 checks.append(('every y within -4..14.2', all(-4.0 <= b['y'] <= 14.2 for b in out)))
 checks.append(('every beat has year, yearLabel, y, category', all(all(k in b for k in ('year', 'yearLabel', 'y', 'category')) for b in out)))

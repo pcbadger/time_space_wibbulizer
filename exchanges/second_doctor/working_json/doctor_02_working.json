@@ -4,7 +4,11 @@
   "workingFile": {
     "status": "working copy; not production; data/doctor_02.json is unchanged",
     "baseline": "data/doctor_02.json sha256 3eb0710e374767e7ea4ff433cef329a9299f6cba480d1c1e263c9b5d12bbda9a",
-    "candidateBeatsAdded": 167
+    "candidateBeatsAdded": 167,
+    "ownerEdits": [
+      "52: regeneration removed from The Two Doctors (title, event, note, regen flag)",
+      "COM-2-TVC15: The Night Walkers moved to the end of the file and carries the regeneration"
+    ]
   },
   "eraRange": "Seasons 4–6, Virgin Missing Adventures (5), BBC Past Doctor Adventures (11), Standalone & Telos Novellas (4), Annuals, Yearbooks, Decalog, Short Trips, Dead Men Diaries, Scientific Secrets & Anthologies (46), Complete 2nd Doctor Comics (TV Comic, Annuals, DWM, Dark Horse, IDW, Titan & Multi-Doctor Arcs — 41), Multi-Doctor Prose (6), Lost in Time Game, Sequential Season 6B & Multi-Doctor Timeline (1966–1985)",
   "beats": [
@@ -2385,22 +2389,6 @@
       "flags": []
     },
     {
-      "id": "COM-2-TVC15",
-      "doctor": "2nd Doctor",
-      "era": "Comic • TV Comic #834–837",
-      "title": "The Nightwalkers (TV Comic)",
-      "location": "Earth — Nocturnal Village & Alien Stalkers",
-      "year": 1967.9,
-      "yearLabel": "1967 CE (TV Comic #834–837)",
-      "y": 6.462,
-      "transit": "vortex",
-      "companions": "John Who, Gillian Who",
-      "event": "[💬] TV Comic Strip (Polystyle)",
-      "note": "TV Comic strip featuring the 2nd Doctor, John, and Gillian.",
-      "category": "comic",
-      "flags": []
-    },
-    {
       "id": "COM-2-TVC16",
       "doctor": "2nd Doctor",
       "era": "Comic • TV Comic #838–841",
@@ -3258,19 +3246,17 @@
       "id": "52",
       "doctor": "2nd Doctor",
       "era": "Classic • S6B",
-      "title": "The Two Doctors (Regeneration)",
+      "title": "The Two Doctors",
       "location": "Europe — Seville, Spain",
       "year": 1985.22,
       "yearLabel": "~1985 CE",
       "y": 5.28,
       "transit": "local",
       "companions": "Jamie McCrimmon",
-      "event": "[✦] SECOND REGENERATION (→ 3rd Doctor Exile)",
-      "note": "Season 6B ends with exile regeneration.",
+      "event": "[-] Second Doctor and Jamie sent on a Time Lord mission",
+      "note": "The Second Doctor and Jamie are sent on a Time Lord mission that ends in Seville, where the Sixth Doctor and Peri find them.",
       "category": "tv",
-      "flags": [
-        "regen"
-      ]
+      "flags": []
     },
     {
       "id": "CM03-0025",
@@ -6709,6 +6695,24 @@
       "conformedDataset": true,
       "storyId": "P31-1727",
       "window": "unspecific"
+    },
+    {
+      "id": "COM-2-TVC15",
+      "doctor": "2nd Doctor",
+      "era": "Comic • TV Comic #834–837",
+      "title": "The Night Walkers (TV Comic)",
+      "location": "Earth — Nocturnal Village & Alien Stalkers",
+      "year": 1967.9,
+      "yearLabel": "1967 CE (TV Comic #834–837)",
+      "y": 6.462,
+      "transit": "vortex",
+      "companions": "John Who, Gillian Who",
+      "event": "[✦] SECOND REGENERATION (→ 3rd Doctor Exile)",
+      "note": "TV Comic strip featuring the 2nd Doctor, John, and Gillian.",
+      "category": "comic",
+      "flags": [
+        "regen"
+      ]
     }
   ],
   "companionBranches": [

@@ -24,3 +24,9 @@ App load: a headless load of a copy of the app with this file in place of data/d
 - Each candidate beat now carries `"conformedDataset": true` so the current app keeps its y value, shows blank cast as unknown and blank transit as unknown. The 155 production beats are untouched and stay legacy. The file as a whole is still not a conformed dataset.
 - `partition_reconciliation_v1.csv`: 296 source keys, 168 candidates all emitted (Zaos alias through `sourceIds`), 128 remainder all not emitted, 0 failures.
 - `app_load_check_v1.csv`: app loads 322 beats and plots 322, no page errors.
+
+## Update (The Dude, 12 Dec 05:42): regeneration
+The last Second Doctor story before regeneration is The Night Walkers, not The Two Doctors. In this working file only:
+- beat `52` is now plain "The Two Doctors" (regeneration wording and `regen` flag removed);
+- the stored comic beat `COM-2-TVC15` (title now spelled "The Night Walkers (TV Comic)") moves to the end of the file and carries the regeneration marker.
+These are the only two production beats that differ from `data/doctor_02.json`, and that file is still unchanged. Open point: the stored beat says TV Comic #834-837 (1967), while the comics source row CM01-0054 says #934-936; its year and y have not been changed.
