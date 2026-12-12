@@ -1,0 +1,32 @@
+check,result,detail
+no duplicate source_id in location_class_v17,PASS,
+no duplicate source_id in personal_order_window_v8,PASS,
+no duplicate source_id in date_hold_closure_v6 (20 rows),PASS,
+no duplicate source_id in cast_draft_v2,PASS,
+location 168 unique keys,PASS,
+window v8 same key set,PASS,
+cast draft same key set,PASS,
+date_disposition_v2 covers all keys,PASS,0 missing
+"every key has a narrative candidate, proxy or date proposal",PASS,
+every key has a location text,PASS,
+no unknown_not_established,PASS,"{'tardis_internal': 2, 'stated_place': 115, 'space_or_planet_unnamed': 42, 'extra_dimensional_or_vortex': 5, 'page_tag_only': 3, 'placeholder_unnamed_setting': 1}"
+exactly one placeholder (Card Conundrum),PASS,
+every key has a band,PASS,
+nine Season 6B applied keys,PASS,"GL05-0003,P31-0430,P38-0001,row1241,row1496,row1747,row49,row586,row92"
+6B keys all have band F,PASS,
+no non-6B key in band F,PASS,
+"window code agrees with named companions (A,B,D,E)",PASS,
+Farmer window is D with Jamie and Victoria,PASS,
+Zaos both IDs carry 2135 and 1967 proxy,PASS,
+Zaos pair share one location,PASS,
+Where's the Doctor stays out of 6B,PASS,
+Houseguest companions unknown (not Solo),PASS,
+"Solo appears only where an owner ruling exists (P38-0001, scoped to that story)",PASS,P38-0001
+story_stated_secondary rows all carry friends (no blank labelled as carried),PASS,
+rows with carried friends have an evidence_kind,PASS,
+row1241 and row1496 hold their companions (not carried),PASS,
+row20 carries Brigadier with a publisher URL,PASS,
+foes status explicit on every row,PASS,
+FINDING: files revised in place after creation (see modification_inventory_v1.csv),FAIL,338 modifications across 75 files; documented in commit message: incremental revisi=287; authorised: documented regeneration=26; authorised: documented builder rerun (location c=24; unexplained=1
+unexplained modifications,FAIL,title_match_findings_v2.csv@621c06f
+README round headings unique,PASS,dupes: 
