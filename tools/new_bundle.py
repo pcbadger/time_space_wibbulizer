@@ -83,6 +83,8 @@ def detect_doctor_index(filename: str, parsed_json: Optional[Dict[str, Any]] = N
     """Determines the dataset slot (1..15 = Doctors, 16 = Spin-Offs) from JSON metadata or exported filename."""
     if isinstance(parsed_json, dict):
         dataset_type = str(parsed_json.get("datasetType", "")).strip().lower()
+        if dataset_type == "test":
+            return None  # working test datasets (datasetType "test") are are never bundled into a Doctor slot (conformed files such as data/doctor_01.json bundle normally)
         if dataset_type in ("spinoff", "spinoffs", "spin-off", "spin-offs"):
             return SPINOFFS_SLOT
 

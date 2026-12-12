@@ -1,0 +1,157 @@
+# Pieces of a note that are dropped from data/doctor_01.json (one regular expression per line, matched against a whole
+# piece, ignoring case and a trailing full stop). Built from the pieces The Dude removed by hand on 11 Dec 2026
+# (commit 744f88f "removing more stuff"), plus the general patterns at the end. The reason they are redundant: the
+# fact is already in a flag or another field (location, y, friends, confidence, year, yearLabel, afterTV, category).
+# Add a line here to drop more; tools/build_doctor_01.py applies it and lists every drop in slim_notes_audit.csv.
+
+Additional\ Ancient\ Mariner\ scene\ involves\ TARDIS\ crash
+Alien\ planet\ inferred\ from\ summary
+Apply\ extrasolar\-human\ heuristic\ provisionally
+Arrival\ by\ TARDIS\ explicitly\ described
+Carry\ forward\ preceding\ adventure\ date
+Character\ listing\ includes\ Doctor,\ Ian\ and\ Barbara
+Contemporary\ Earth\ default
+Contemporary\ Earth\ supported\ by\ detailed\ review
+Country\ not\ established
+Crashed\ Earth\ ship\ on\ alien\ planet\ suggests\ extrasolar\ Earth\ travel
+Crew\ field\ retains\ established\ story\ crew
+Date\ and\ precise\ personal\ placement\ unresolved
+Date\ inferred\ from\ opening
+Date\ unknown
+Dates\ should\ share\ a\ common\ approximate\ anchor\ if\ found
+Deep\-space\ band\ provisional
+Detailed\ review\ confirms\ Bellus\ not\ depicted\ as\ Doctor\ destination
+Distinct\ planet\ requires\ new\ beat
+Doctor\ remains\ captive
+Doctor\ travel\ there\ not\ established
+Earth\ ancestry\ presumed\ under\ user\ rule
+Earth\ coastal\ setting
+Earth\ origin\ not\ established
+Earth\-origin\ ship\ and\ crew\ on\ Spekra\ support\ probable\ \d[\d.,]*nd\ century\ or\ later\ under\ user\ rule
+Exact\ July\ dates\ conflict\ across\ sources
+Existing\ arrival\ retained
+Extrasolar\ human\-space\ default
+Five\ existing\ beats\ retained
+Fraction\ is\ editorial,\ not\ a\ source\ measurement
+Galactic\ battle\ station\ confirmed\ by\ narrative\ accounts
+Germany\ convention
+Gillian\ is\ separated\ during\ the\ crash
+Grig\ travels\ with\ crew\ by\ ordinary\ spacecraft
+Human\ population\ explicitly\ described
+Independent\ review\ supports\ first\ three\ destinations,\ but\ does\ not\ explicitly\ establish\ final\ return\ to\ original\ crash\ site
+Interior\ alone\ does\ not\ establish\ vortex\ versus\ parked\ location
+John\ accompanies\ Doctor\ at\ crash,\ Gillian\ rejoins\ later
+Keep\ band\ \d[\d.,]*\ as\ deep\ space
+Keep\ single\ beat\ per\ user
+Narrative\ date\ not\ established
+Nature\ of\ John\ \&\ Gillian\ undecided
+No\ additional\ beat\ indicated\ by\ reviewed\ account
+No\ assumption\ of\ space\-only\ travel
+No\ evidence\ of\ travel\ to\ another\ planet
+No\ year\ established
+Not\ assigned\ to\ Massacre\ interlude:\ Ian/Barbara\ era
+Numeric\ date\ still\ unknown
+One\ Hamelin\ visit
+One\ planetary\ plantation\ visit
+One\ planetary\ visit
+One\ station\ visit
+Orbit\ and\ lunar\ surface\ are\ distinct\ bands
+Ordinary\ spacecraft\ journey\ to\ Ixon
+Proposed\ John/Gillian\ relative\ story\ order\ \d[\d.,]*/\d[\d.,]*\ within\ user\ Massacre\ interlude
+Provisional\ deep\-space\ band\ \d[\d.,]*\ not\ Earth\ asteroid\ belt
+Relative\ sequence\ provisional
+Return\ journey\ not\ yet\ verified
+Review\ confirms\ Ian\ and\ Doctor\ rescue\ scientist
+Review\ explicitly\ questions\ Barbara\ absence
+Secondary\ synopsis\ identifies\ population\ as\ human\ on\ distant\ planet
+Secondary\ synopsis\ only
+Setting\ inferred
+Skaro\ and\ cast\ supported\ by\ story\ pages
+Spatial\ registry:\ Christmas\-land\ =\ \-\d[\d.,]*
+Spatial\ registry:\ Earth\ coast\ —\ unspecified\ =\ \d[\d.,]*
+Spatial\ registry:\ Earth\ —\ prehistoric\ location\ unknown\ =\ \d[\d.,]*
+Spatial\ registry:\ First\ Doctor\ vortex\ =\ \-\d[\d.,]*
+Spatial\ registry:\ Gyros\ =\ \d[\d.,]*
+Spatial\ registry:\ Hamelin\ =\ \d[\d.,]*
+Spatial\ registry:\ Unidentified\ alien\ world\ —\ giant\ web\ =\ \d[\d.,]*
+Spatial\ registry:\ Unidentified\ diamond\-rich\ planet\ =\ \d[\d.,]*
+Spatial\ registry:\ Unnamed\ alien\ planet\ =\ \d[\d.,]*
+Specific\ editorial\ anchor
+Susan\ not\ confirmed
+Susan\ not\ present
+Synopsis\-based\ assessment,\ not\ original\-panel\ verification
+TARDIS\ Guide\ lists\ unnamed\ exoplanet\ and\ future
+TARDIS\ carried\ off\ by\ lizard,\ but\ Doctor\ follows\ locally
+TARDIS\ subsequently\ crashes\ underground\ with\ the\ Doctor\ aboard,\ requiring\ a\ new\ beat
+These\ are\ distinct\ narrative\ locations,\ not\ a\ confirmed\ shared\ planet
+Two\ beats:\ initial\ frog\ encounter\ and\ TARDIS\ crash\ at\ Ancient\ Mariner\ cave
+Unnamed\ world
+User\ convention:\ Ian\ implies\ Barbara\ in\ this\ era\ unless\ explicitly\ contradicted
+User\ decision:\ retain\ one\ beat\ despite\ reverse\ time
+Visit\ follows\ crash\ on\ separate\ asteroid
+Whoniverse\ ordering\ only,\ not\ its\ War\ Machines\ placement
+Zoo\ supported\ by\ Doctor\ Who\ World
+arrival\ and\ exit\ reported,\ destination\ after\ departure\ not\ known
+band\ midpoint
+band\ midpoint\ per\ user
+companions\ fetch\ assistance
+country\ unknown
+crashed\ spacecraft\ does\ not\ establish\ a\ new\ Doctor\ journey
+date\ unanchored
+date\ unknown
+deep\-space\ classification\ provisional
+defer\ to\ dating\ pass
+departure\ destination\ not\ established
+distinct\ dimension,\ editorial\ coordinate
+distinct\ provisional\ alien\ location
+dodo\ and\ Earth\-like\ animals\ do\ not\ establish\ native\ humans
+exact\ setting\ requires\ strip\ check
+humans/Earth\ origin\ not\ confirmed\ in\ sources\ inspected
+movement/destination\ not\ fully\ established
+no\ Doctor\ time\-machine\ flight\ reported
+no\ additional\ Doctor\ beat
+no\ confirmed\ space\-only\ transition
+no\ date\ established
+no\ date\ link\ to\ televised\ Skaro\ visit
+no\ evidence\ of\ remoteness
+no\ numerical\ date\ inferred
+no\ qualifying\ relocation\ described
+no\ time\ travel\ supported
+non\-comic\ reference\ JSON
+orbital\ position\ unknown
+overnight\ stay\ is\ below\ the\ one\-month\ threshold
+planet\ and\ travel\ sequence\ unknown
+preserve\ existing\ year
+prisoner\ escape\ remains\ local
+publication\ sequence\ not\ definitive
+reactor\ investigation\ remains\ local
+rebels\ depart,\ not\ the\ Doctor
+retain\ both
+retain\ five\ candidates\ pending\ confirmation
+retain\ unresolved
+retain\ year\ rather\ than\ real\ \d[\d.,]*\ landing
+return\ to\ original\ asteroid\ accepted
+returning\ to\ stationary\ TARDIS\ on\ Demeter\ is\ not\ a\ journey
+review\ original\ panels
+same\ crash\ site\ on\ both\ visits
+same\ planet\ assumed
+secondary\ synopsis\ identifies\ onward\ journey\ to\ Ixon
+set\ in\ Baltimore\ on\ \d[\d.,]*\ October\ \d[\d.,]*\ between\ The\ Dalek\ Invasion\ of\ Earth\ and\ The\ Rescue
+tardis\.wiki:\ First\ Doctor,\ Ian\ and\ Barbara
+transit\ not\ confirmed
+travel\ method\ and\ date\ unknown
+
+# ---- general patterns (same kind as the pieces above) ----
+# the y value and band are already in the y and transit fields
+spatial registry: .*
+band midpoint.*
+# decisions about what to keep are research process, not story
+retain\b.*
+defer to .*
+(?:five )?existing .* retained
+# the Massacre-interlude flag and era already say where these beats sit
+.*massacre interlude.*
+# date and placement caveats are carried by confidence and the estimate flags
+date unknown
+date and precise personal placement unresolved
+setting inferred
