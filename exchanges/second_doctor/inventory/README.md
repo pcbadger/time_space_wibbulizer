@@ -367,3 +367,6 @@ farmers_story_page_read_v1.csv; location_class_v16.csv (P31-0872: East Ridge, Te
 
 ## Round 102 (Chas readback of rounds 99-101 at b4af55d)
 location_class_v17.csv (v16 untouched): P31-0872 transport scope relabelled "TARDIS use/presence on page; arrival mode not stated"; prior Texas tag hold kept in original_participation_hold as SUPERSEDED for audit. No other change.
+
+## Round 103 (Gemini web lead, assumed accurate by The Dude 00:34)
+Gemini (own key, search-grounded) tested: The Farmer's Story matched the supplied page except release day and an unsupported "late"; The Houseguest lead recorded in gemini_web_lead_houseguest_v1.csv (LEAD ONLY, pages unread). The Dude: assume it accurate for now; use the small Google AI credit only after other options are exhausted. Effect: personal_order_window_v7.csv puts row1747 in the Season 6B block (solo Second Doctor); location and date rows already agreed (location_class_v17, date_hold_closure_v4 unchanged). 9 keys in 6B, 168 banded. Research only.
