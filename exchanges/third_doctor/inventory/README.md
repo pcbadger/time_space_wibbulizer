@@ -162,3 +162,5 @@ location_date_pass_v6.csv + build_location_date_pass_v6.py supersede v5 (kept): 
 v28 (13:5x 12 Dec): row1109 ancient Mars from the tardis.wiki page (lead); row1724 Rivers of Light Yorkshire mining town, 1970 Liz Shaw proxy, from a review (lead); notes on row1106, row1115, row1767; Time Tunnel row1567 date basis tidied. Peepshow row1728, Dead on Arrival, Menace of the Molags, Quintessence not yet read.
 
 v29: The Quintessence row57 location from the Big Finish page (Victorian manor on Nethara Reach, Jo Jones); notes for Dead on Arrival row1672 and Peepshow row1728. Menace of the Molags row1674 had no readable page.
+
+v30 (The Dude 13:57): Liz Shaw biography page used for dates. 8 UNIT-tenure rows set to 1970 (flag liz-shaw-page, placeholder and unit-date flags dropped); 5 post-resignation rows noted, year kept as placeholder; Hiccup in Time (1539) and The Blame Game (Monk TARDIS) marked split candidates. Log: liz_shaw_page_applied_v30.csv. Page read at tardis.wiki/wiki/Liz_Shaw (lead, not a story read).
