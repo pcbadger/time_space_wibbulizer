@@ -178,3 +178,5 @@ v35: rest of the Brigadier page read (about 300,000 of 304,000 characters; the r
 v36 (The Dude 15:52): The Paradise of Death set to Dec 1973 to Feb 1974 (1974.0 plotted; unit era 1972 is only a midpoint of 1970-1975). Council of War stays mid 1973 on the majority rule (two pages against one). Both conflicts settled.
 
 v37 (The Dude 16:19, master spreadsheet): 1 placeholder year replaced from the sheet (Transcendence of Ephros 26th century midpoint 2550). See PR #30 owner_master_list_applied_v13.csv for the full log. Decade-only sheet years ("1970s") are not applied to Third Doctor rows because the UNIT-era windows are already set.
+
+Novel text check (The Dude 17:05, "if the novel text contradicts the list, use the text"): third_doctor_novels_text_check_v1.csv. Keyword and year scan of the Past Doctor Adventures and Missing Adventures epubs, not a full read. data/doctor_03.json untouched (read-only): contradictions listed for The Dude to authorise. Strongest: Amorality Tale is December 1952 not 1973; Dancing the Code is Kebiria, not South America; Verdigris says 1973.
