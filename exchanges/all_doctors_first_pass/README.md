@@ -65,3 +65,6 @@ doctor_NN_first_pass_v5.csv exist only for Doctors with changes (04-09, 11, 12, 
 
 ## doctor_11_first_pass_v6.csv (12 Dec 2026)
 Daleks Victorious (row1081, duplicate row1743) placed on Medruth from the Tardis Wiki page supplied by The Dude. Title typo corrected ("Victorius"); the duplicate is flagged, not deleted. Year stays the Eleventh Doctor default (flag year-placeholder).
+
+## Chas readbacks 11:35 and 11:45 (12 Dec 2026)
+planets_more_applied_v5.csv now has y_before and y_after. v5 planet placements stay provisional (planet-page lead; a Doctor category plus one matched title does not establish scene-level participation or a setting sentence). Open attribution: VNA-36 Infinite Requiem keeps UCD 2387 with Planet Lethe; the dated Gadrell Major passage is not yet tied to the Lethe scene.
