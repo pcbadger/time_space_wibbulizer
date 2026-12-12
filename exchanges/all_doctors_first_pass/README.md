@@ -68,3 +68,6 @@ Daleks Victorious (row1081, duplicate row1743) placed on Medruth from the Tardis
 
 ## Chas readbacks 11:35 and 11:45 (12 Dec 2026)
 planets_more_applied_v5.csv now has y_before and y_after. v5 planet placements stay provisional (planet-page lead; a Doctor category plus one matched title does not establish scene-level participation or a setting sentence). Open attribution: VNA-36 Infinite Requiem keeps UCD 2387 with Planet Lethe; the dated Gadrell Major passage is not yet tied to the Lethe scene.
+
+## v7: planet list authoritative (The Dude 11:53, 12 Dec 2026)
+Ruling: if the Tardis Wiki planets list says the Doctor was on a planet in a story, he was on that planet in that story. v7 files (latest version per Doctor, v5 or v6) apply it to every setting lead: 342 rows moved to the planet where the stored location was a default or generic (Outer solar system, The Moon, Gallifrey and so on), confidence medium, flags planet-page-authoritative; 44 already agreed; 16 rows with a specific stored location (DiscCon or hand-set) keep it and gain a split_candidate note naming the extra planet; 45 stories cited by more than one planet page are marked Multiple planets, split candidate. Mention-only pages (category names another Doctor) unchanged. Log: planets_authoritative_applied_v7.csv. Supersedes the "provisional" note above for these rows, subject to Chas.
