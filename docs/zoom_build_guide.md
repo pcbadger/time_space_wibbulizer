@@ -1,6 +1,6 @@
 # Graph Lord — Zoom function build guide
 
-Status: experimental prototype v2, 12 December 2026. Chas. Review branch only; The Dude authorises merges. This document describes the current implementation, its data contracts, limitations, regression tests and next development steps. It is separate from the main build guide; the existing data and editorial rules in docs/build_guide.md remain authoritative.
+Status: experimental prototype v3, 12 December 2026. Chas. Review branch only; The Dude authorises merges. This document describes the current implementation, its data contracts, limitations, regression tests and next development steps. It is separate from the main build guide; the existing data and editorial rules in docs/build_guide.md remain authoritative.
 
 ## 1. Purpose and scope
 
@@ -16,7 +16,7 @@ This version implements the core of phases 1–3 (camera, playback, character tr
 4. Use the existing Plot button (temporarily a Pause/Play button while Zoom is active) to freeze or resume. Existing desktop/compact previous/next buttons pause automatic playback and animate a single step. There is no duplicate control panel. In flight, Next completes the current forward leg and Previous reverses it; at a stop, they advance or reverse one beat. At the end, Play restarts.
 5. Click EXIT ZOOM (or Escape) to return to the regular graph. Clicking static Plot, Pulse or 3D exits Zoom before running that control. The normal Plot control resumes its original action outside Zoom. A route-changing filter or a data import closes Zoom; reopen to use the new route. Reduced-motion mode starts paused and uses immediate manual transitions.
 
-The existing speed slider controls travel duration (bounded to keep very short and very long legs usable); the arrival hold is also speed-scaled.
+The existing speed slider controls travel duration; longer legs take longer at the same speed setting, with smooth acceleration and deceleration. The arrival hold is also speed-scaled.
 
 ## 3. Architecture and files
 
@@ -34,7 +34,11 @@ Filtering can skip intervening beats: the resulting animation is a filtered pres
 
 ### 3.2 Camera and temporal coordinates
 
-Use the raw numeric year and existing normalised y. No symlog, focal warp or continuous rescaling during travel. A leg interpolates these coordinates with smoothstep easing. The viewport maps the moving camera position to the centre (x = 50%, y = 48%). Each leg uses an affine linear projection with a scale fitted to its endpoints; the scale stays fixed throughout the leg and is retained on arrival, then refitted for the next leg. Equal year intervals at a given scale have equal pixel lengths. Refitting at beat boundaries is necessary to fit jumps ranging from months to billions of years; this is not a single fixed scale across the entire journey. The overview graph retains its original compression. No changes to stored years, y or personal order. Relative layout and durations are schematic, not real elapsed time or distance. The latest 120 completed legs are rendered for performance, plus the in-progress leg. Reverse playback retracts the current trail.
+Use raw numeric year and existing normalised y. The owner requested on 12 December at 17:31 that the magnification never change between beats: no symlog, focal warp, adaptive zoom or refitting at arrivals. One fixed affine projection is used throughout Zoom, including reverse travel and viewport resize: 1 CSS pixel per year on X and 60 CSS pixels per spatial band on Y. The Doctor stays at x=50%, y=48% of the viewport. Evenly spaced world-anchored guides scroll behind the camera (100-year intervals and one-band intervals); band motifs continue to crossfade.
+
+Travel timing rather than magnification accommodates large distances. In screen units, d = hypot(deltaYear × 1, deltaBand × 60). For playback speed r, travel time in milliseconds is clamp((700 + 550 × log10(1 + d/120)) / sqrt(max(0.12,r)), 450, 12000). The logarithm is used only to determine duration, never to transform coordinates. Progress uses quintic smootherstep, 6t^5−15t^4+10t^3, with zero velocity and acceleration at both ends. The same scale and duration apply in both directions; changing the speed slider changes timing, not size. Reduced-motion mode still steps immediately. The 12-second ceiling avoids excessive waiting on cosmic jumps. Very large jumps may still appear fast, and journeys differing by fractions of a year or band may be visually small at a fixed magnification; these are inherent tradeoffs, not permission to change the dataset. The chosen scale and timing constants are prototype tuning decisions and can be adjusted after owner feedback.
+
+No changes to stored years, y or personal order. Relative durations are schematic, not actual travel time. The latest 120 completed legs are rendered for performance, plus the in-progress leg. Reverse playback retracts the current trail. The ordinary overview graph retains its existing compression.
 
 ### 3.3 Actor model and evidence
 
@@ -98,10 +102,10 @@ Run:
 
 The first is a dependency-free model and simulated DOM/Canvas/RAF check. It reads actual index.html and the current First Doctor JSON. The second is the existing app regression suite; run it in the normal repository environment with its browser dependencies. Do not claim browser layout validation from a fake canvas.
 
-Prototype v1: 21 model and simulated playback checks passed. V2 review: compiled inline JavaScript and executed the updated test against fetched branch HTML and actual First Doctor data in a JS isolate: 31 checks passed, 50 TV-only mainline beats. Additional checks cover solid vortex/unknown and distinct local styles, blank-transit TARDIS retention, explicit separation, linear equal-year distances, finite leg scale, no duplicated playback controls, arrival-only location/date label, inspector synchronisation, expiry while paused, and telemetry restoration on exit. Existing route, joining, farewell, independent movement, pause/reverse, filter invalidation and reduced-motion checks remain. No chronology or dataset edits.
+Prototype v1: 21 model and simulated playback checks passed. V2 review: compiled inline JavaScript and executed the updated test against fetched branch HTML and actual First Doctor data in a JS isolate: 31 checks passed, 50 TV-only mainline beats. Additional checks cover solid vortex/unknown and distinct local styles, blank-transit TARDIS retention, explicit separation, linear equal-year distances, finite leg scale, no duplicated playback controls, arrival-only location/date label, inspector synchronisation, expiry while paused, and telemetry restoration on exit. Existing route, joining, farewell, independent movement, pause/reverse, filter invalidation and reduced-motion checks remain. V3 review: 36 simulated checks passed against the same 50-beat TV-only route. Added fixed scale across all legs/viewport sizes, longer bounded durations, spatial contribution, slider/reverse timing, smooth acceleration/deceleration, and the TV beats 27–28 scale regression. No chronology or dataset edits.
 
 Manual browser acceptance:
-- First Doctor + TV only: 1a An Unearthly Child origin, 1b Paleolithic (the real data includes this additional beat), 2 The Daleks, 3 Edge of Destruction, 4/4b Marco Polo. Check the nearby location/date bubble, fixed-scale camera movement, solid vortex trail, compact node spacing and band changes against the dataset, not a simplified example. The Marco Polo overland leg changes to dashed lines.
+- First Doctor + TV only: 1a An Unearthly Child origin, 1b Paleolithic (the real data includes this additional beat), 2 The Daleks, 3 Edge of Destruction, 4/4b Marco Polo. Check the nearby location/date bubble, fixed-magnification camera movement, including short and cosmic jumps, solid vortex trail, compact node spacing and band changes against the dataset, not a simplified example. The Marco Polo overland leg changes to dashed lines.
 - Continue through 10a/10b Dalek Invasion of Earth: Susan parks at the farewell point; next known scene 11 The Rescue brings Vicki in. If Susan has no anchored independent branch she stays where last seen (may move off screen).
 - Resize desktop/mobile, collapse controls, change filter and reload data while paused/playing, reverse in flight, verify the regular Plot still works after exiting.
 - Verify high-DPI canvas, text overlap, contrast, keyboard access, reduced motion, cross-doctor boundaries and no browser console errors.
