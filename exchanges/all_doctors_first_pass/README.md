@@ -83,3 +83,5 @@ v3 adds 3 mention rows for pages that matched no Doctor list: Korlano Beta (The 
 
 ## Xandar 6 / Afterword (The Dude 12:24, 12 Dec 2026)
 Afterword (Decalog 3: Consequences, Steven Moffat) is a comic epilogue to Continuity Errors: Professor Candy dictates an afterword; the Doctor is only the addressee, and the page says the Doctor went back in time and entered the Xandar 6 Intelligent Tree Spores culture as a fictional character. No incarnation is named. The Dude: the narrative itself does not warrant a separate beat. Xandar 6 stays out of planets_visited v3 (incarnation unknown, like the TARDIS Cam pages). No first-pass row added.
+
+v4 (The Dude 12:26): adds Xandar 6 as "-7th Doctor" (attached to the Seventh Doctor by The Dude; the page names no incarnation). Copy saved in docs/ on the third-doctor-clive-inventory branch (PR #12).
