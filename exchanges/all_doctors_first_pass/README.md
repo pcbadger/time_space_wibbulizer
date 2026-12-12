@@ -59,3 +59,6 @@ Applied: VNA-11 The Highest Science (2680, was 2910) and VNA-36 Infinite Requiem
 
 ## planets_more_leads_v1.csv (12 Dec 2026)
 planetsmore.zip: 893 Tardis Wiki planet pages (829 not seen before). 673 page-to-row title matches against the v4 first-pass CSVs; 463 are setting leads (page category names the same Doctor), 210 mention-only. 30 already match the stored location; 433 differ or sit on a default, 380 of them on a default or unplaced location. Leads only: no first-pass row changed. The 36 Third Doctor pages were already applied in PR #12 pass v17.
+
+## v5 planet-page placements (12 Dec 2026, The Dude: yes)
+doctor_NN_first_pass_v5.csv exist only for Doctors with changes (04-09, 11, 12, 13, WD, 15 as listed); other Doctors stay at v4. Rule: page category names the same Doctor, the page is cited by exactly one story among the leads, and the stored location was a default (Unnamed location / Alien world unnamed / Unknown). Location = page name, y 12, flag planet-page-lead, confidence raised from low to low-medium. Shared pages, non-default stored locations and six behind-the-scenes or already-corrected rows left as leads. Log: planets_more_applied_v5.csv.
