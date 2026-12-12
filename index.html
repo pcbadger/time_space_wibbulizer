@@ -3523,7 +3523,7 @@
             const portraitFileKey=name=>portraitKey(String(name||"").replace(/\.[^.]+$/,""));
             // Local-only, optional images; no remote lookup or data edits.
             const picker=document.createElement("input");
-            picker.type="file";picker.accept="image/png,image/jpeg,image/webp,image/gif";picker.multiple=true;picker.hidden=true;picker.setAttribute("aria-label","Select local character portraits");
+            picker.id="zoomPortraitPicker";picker.type="file";picker.accept="image/png,image/jpeg,image/webp,image/gif";picker.multiple=true;picker.hidden=true;picker.setAttribute("aria-label","Select local character portraits");
             panel.appendChild(picker);
             portraitButtons.forEach(b=>b.addEventListener("click",()=>picker.click()));
             picker.addEventListener("change",()=>{
