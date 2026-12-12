@@ -1,0 +1,10 @@
+# Third Doctor comics readback — seventh batch
+
+I matched four stable IDs against comics_research_queue_v1.csv at 265ab0b1d8db9581c3dc272e7853b63d3abb9f9a. Before records the queue location, y, year and transit. After records evidence and the proposed disposition. I retained the queue and earlier audits. Annuals and yearbooks remain deferred.
+
+| ID | Title | Before | After | Source |
+|---|---|---|---|---|
+| CM26-0008 | Target Practice | England / 2.6 / 1972.0 / local | Issue #234 is confirmed by the issue index. A secondary checklist attributes the strip to the Third Doctor with Jo, the Brigadier and Benton. Verify presence by panel and hold precise setting/year. | [Issue index](https://www.comics.org/issue/1105541/) · [Checklist](https://tardis.fandom.com/wiki/DWM_comic_stories) |
+| CM34-0005 | Funhouse | England / 2.6 / 1972.0 / local | The DWM reprint identifies this with the Sixth Doctor strips. A separate reprint index also credits the Sixth Doctor and Frobisher. Hold Third Doctor placement pending evidence of a distinct cameo or source collision. Preserve the ID. | [DWM reprint](https://doctorwhomagazine.com/graphic-novel/doctor-who-voyager/) · [Reprint index](https://my.comics.org/issue/1133570/) |
+| CM34-0015 | Running to Stay Still | England / 2.6 / 1972.0 / local | Secondary catalogues identify the exact title as an Eleventh Doctor Titan strip; Lujhimene is a story-setting lead. No confirmed Third Doctor scene. Hold placement pending panel identity and participation checks. | [Story catalogue](https://tardis.guide/story/running-to-stay-still/) · [Setting index](https://tardis.fandom.com/wiki/Running_to_Stay_Still_(comic_story)) |
+| CM36-0020 | The Doctor Who History Tour No. 8 | England / 2.6 / 1972.0 / local | The synopsis identifies Regency England as the subject of a one-page tour and a brief handover from the Sixth to the Third Doctor. Hold the 1972 plotting proxy and any distinct physical journey until the panel distinguishes narration, appearance and travel. | [TARDIS Guide and issue #129](https://tardis.guide/story/no-8/) |
