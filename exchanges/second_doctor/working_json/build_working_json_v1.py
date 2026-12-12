@@ -381,6 +381,7 @@ for sid in rb:
     beat['note'] = note
     beat['category'] = cat
     beat['flags'] = flags
+    beat['conformedDataset'] = True  # read per beat by the app: blank cast and blank transit stay unknown, y is not remapped
     beat['storyId'] = sid
     beat['window'] = win
     if sid == ZAOS[0]:
