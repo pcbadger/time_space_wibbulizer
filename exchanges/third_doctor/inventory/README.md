@@ -84,3 +84,6 @@ audio_synopsis_reads_v4.csv supersedes v3 (kept): row469 The Blue Tooth now carr
 
 ## Round 23 (synopsis reads v5)
 audio_synopsis_reads_v5.csv supersedes v4 (kept): adds Damascus (row1584, release 1351, Short Trips 6.8, Aug 2016, Jonathan Barnes, narrated by Tim Treloar, keywords Third Doctor and UNIT) and The Blame Game (row1583, release 1350, Short Trips 6.7, July 2016, Ian Atkins, starring Rufus Hound; the Doctor exiled on Earth bargains with the Monk; Liz Shaw; keywords Third Doctor, The Monk, Liz Shaw). Both story-level, LISTING-DERIVED; narrated short stories so scene and voice unresolved. A Home from Home (row1322) not read (no page found; not a negative). Seven ledger rows (5 read by me, 1 relayed, 1 unread). Pointers blank, zero approved coverage. Research only.
+
+## Round 24 (synopsis reads v6)
+audio_synopsis_reads_v6.csv supersedes v5 (kept): adds The Mega (row616, release 823, Lost Stories 4.4, Dec 2013, Bill Strutton, Manning and Franklin) and The Other Woman (row1575, release 1104, Short Trips 5.11, Nov 2015, Philip Lawrence, starring Katy Manning; the Doctor offers to repair a ship to escape exile). Story-level LISTING-DERIVED; voice and scene unresolved. Nine ledger rows (7 read by me, 1 relayed, 1 unread). Pointers blank, zero approved coverage. Research only.
