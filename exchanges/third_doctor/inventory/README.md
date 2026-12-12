@@ -87,3 +87,6 @@ audio_synopsis_reads_v5.csv supersedes v4 (kept): adds Damascus (row1584, releas
 
 ## Round 24 (synopsis reads v6)
 audio_synopsis_reads_v6.csv supersedes v5 (kept): adds The Mega (row616, release 823, Lost Stories 4.4, Dec 2013, Bill Strutton, Manning and Franklin) and The Other Woman (row1575, release 1104, Short Trips 5.11, Nov 2015, Philip Lawrence, starring Katy Manning; the Doctor offers to repair a ship to escape exile). Story-level LISTING-DERIVED; voice and scene unresolved. Nine ledger rows (7 read by me, 1 relayed, 1 unread). Pointers blank, zero approved coverage. Research only.
+
+## Round 25 (Chas 7644446040)
+audio_synopsis_reads_v7.csv supersedes v6 (kept): row1322 A Home from Home now carries Chas's relayed release 1919 listing (STR3.2, Sept 2018, Nick Wallace, starring Stephen Critchlow; synopsis names Liz and the missing Doctor), story-level LISTING-DERIVED, relayed and unread by me; I note that "missing Doctor" may mean he is absent from the scenes, so scene presence is not supported. Damascus adds Chas's cited publisher announcement (Third Doctor story, Treloar reader). The Mega keeps role attribution open. Ledger nine rows: 7 read by me (7 distinct source IDs), 2 relayed (rows 469 and 1322), none unread. Pointers blank, zero approved coverage. Gate 4 open.
