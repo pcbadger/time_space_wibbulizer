@@ -62,3 +62,6 @@ planetsmore.zip: 893 Tardis Wiki planet pages (829 not seen before). 673 page-to
 
 ## v5 planet-page placements (12 Dec 2026, The Dude: yes)
 doctor_NN_first_pass_v5.csv exist only for Doctors with changes (04-09, 11, 12, 13, WD, 15 as listed); other Doctors stay at v4. Rule: page category names the same Doctor, the page is cited by exactly one story among the leads, and the stored location was a default (Unnamed location / Alien world unnamed / Unknown). Location = page name, y 12, flag planet-page-lead, confidence raised from low to low-medium. Shared pages, non-default stored locations and six behind-the-scenes or already-corrected rows left as leads. Log: planets_more_applied_v5.csv.
+
+## doctor_11_first_pass_v6.csv (12 Dec 2026)
+Daleks Victorious (row1081, duplicate row1743) placed on Medruth from the Tardis Wiki page supplied by The Dude. Title typo corrected ("Victorius"); the duplicate is flagged, not deleted. Year stays the Eleventh Doctor default (flag year-placeholder).
