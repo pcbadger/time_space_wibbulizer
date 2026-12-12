@@ -96,3 +96,6 @@ audio_synopsis_reads_v8.csv supersedes v7 (kept): adds The Same Face (row1618, r
 
 ## Round 27 (synopsis reads v9)
 audio_synopsis_reads_v9.csv supersedes v8 (kept): adds The Last Post (row536, release 743, Companion Chronicles 7.4, Oct 2012, James Goss, Caroline John and Rowena Cooper; Liz and her mother; the Doctor appears only as keyword and framing, so involvement is weak at story level) and an unread row for The Many Deaths of Jo Grant (row523; page fetch failed, not a negative). Ledger 14 rows: 11 read by me, 2 relayed, 1 unread. Pointers blank, zero approved coverage. Research only.
+
+## Round 28 (Chas 7644562320)
+audio_synopsis_reads_v10.csv supersedes v9 (kept): row1712 The Mirror Matter now cites the Big Finish news item "Spore War for the Third Doctor" (read; 15 July 2025), which states the Third Doctor, Liz Shaw and the Brigadier, Kate Orman, narrator Jon Culshaw, beyond keywords; row1618 keeps Samael as an unadopted setting candidate. Chapter and scene links open, pointers blank, zero approved coverage, Gate 4 open. Chas counted 12 unique IDs at v8; v10 has 14 rows.
