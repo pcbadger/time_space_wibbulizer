@@ -33,3 +33,7 @@ These are the only two production beats that differ from `data/doctor_02.json`, 
 
 ## Update (The Dude, 12 Dec 05:45): issue numbers
 The Dude asked to trust the newer research: The Night Walkers is TV Comic #934-936 (comics row CM01-0054), so the legacy #834-837 metadata no longer applies. Beat `COM-2-TVC15` now reads era "Comic • TV Comic #934-936", year 1969 (publication year; part three dated 22 November 1969 per the story's wiki page, a publication date and not an in-story date, flagged `year-placeholder`), location "Earth", companions blank (the inherited John and Gillian cast belonged to the old identity and is not shown), transit blank, and a story-and-creation note. The y value is unchanged. `app_load_check_v2.csv` re-runs the app check on this revision.
+
+## Update (The Dude, 12 Dec 05:48)
+- The Night Walkers (`COM-2-TVC15`): The Dude has read it; it is set in England, probably the Home Counties. Location is now "England — Home Counties (probable)", y 2.5 (Home Counties band, as other Home Counties beats here), and the note says so. Cast and transit remain unknown.
+- The `echo` flag is removed from every beat that had it: `PDA-32` Heart of TARDIS, `PDA-36` Independence Day and `PDA-60` The Colony of Lies. Nothing else about those beats changed.

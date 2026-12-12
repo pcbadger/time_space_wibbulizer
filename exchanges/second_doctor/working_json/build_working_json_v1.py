@@ -437,7 +437,8 @@ nw = [i for i, b_ in enumerate(out) if b_['id'] == 'COM-2-TVC15'][0]
 nwb = out.pop(nw)
 nwb['title'] = 'The Night Walkers (TV Comic)'
 nwb['era'] = 'Comic • TV Comic #934–936'
-nwb['location'] = 'Earth'
+nwb['location'] = 'England — Home Counties (probable)'
+nwb['y'] = 2.5
 nwb['year'] = 1969
 nwb['yearLabel'] = '1969 CE (TV Comic #934–936, Nov 1969)'
 nwb['companions'] = ''
@@ -445,11 +446,15 @@ nwb['friends'] = ''
 nwb['transit'] = ''
 nwb['conformedDataset'] = True
 nwb['note'] = ('TV Comic strip, issues 934\u2013936 (Polystyle), published in November 1969, six weeks before Spearhead from Space began. '
-               'It is the only comic strip to show the moment of regeneration for a televised Doctor; part three, published 22 November 1969, ends the Second Doctor\'s life.')
+               'It is set in England, probably the Home Counties. It is the only comic strip to show the moment of regeneration for a televised Doctor; part three, published 22 November 1969, ends the Second Doctor\'s life.')
 nwb['flags'] = list(nwb['flags']) + ['year-placeholder']
 nwb['event'] = '[✦] SECOND REGENERATION (→ 3rd Doctor Exile)'
 nwb['flags'] = list(nwb['flags']) + ['regen']
 out.append(nwb)
+for b_ in out:
+    if b_['id'] in ('PDA-32', 'PDA-36', 'PDA-60'):
+        b_['flags'] = [f for f in b_['flags'] if f != 'echo']
+        OWNER_EDITS.append('%s: echo flag removed' % b_['id'])
 OWNER_EDITS.append('COM-2-TVC15: The Night Walkers moved to the end of the file and carries the regeneration')
 
 doc = collections.OrderedDict()
@@ -492,7 +497,8 @@ ids = [b['id'] for b in out]
 checks.append(('unique ids', len(ids) == len(set(ids))))
 checks.append(('no clash with production ids (candidates)', not ({b['id'] for _, b, *_ in cands} & prod_ids)))
 checks.append(('production beats in stored order apart from The Night Walkers moved last', [b['id'] for b in out if b['id'] in prod_ids and b['id'] != 'COM-2-TVC15'] == [b['id'] for b in prod['beats'] if b['id'] != 'COM-2-TVC15']))
-checks.append(('production beat content unchanged apart from the two owner edits (52, COM-2-TVC15)', all(b == prod['beats'][[x['id'] for x in prod['beats']].index(b['id'])] for b in out if b['id'] in prod_ids and b['id'] not in ('52', 'COM-2-TVC15'))))
+checks.append(('production beat content unchanged apart from the owner edits (52, COM-2-TVC15, echo flag on PDA-32, PDA-36, PDA-60)', all(b == prod['beats'][[x['id'] for x in prod['beats']].index(b['id'])] for b in out if b['id'] in prod_ids and b['id'] not in ('52', 'COM-2-TVC15', 'PDA-32', 'PDA-36', 'PDA-60'))))
+checks.append(('no echo flag left; the three PDA beats differ from production only by the missing echo flag', not any('echo' in b['flags'] for b in out) and all({k: v for k, v in b.items() if k != 'flags'} == {k: v for k, v in prod['beats'][[x['id'] for x in prod['beats']].index(b['id'])].items() if k != 'flags'} for b in out if b['id'] in ('PDA-32', 'PDA-36', 'PDA-60'))))
 checks.append(('exactly one regen beat and it is last', [b['id'] for b in out if 'regen' in b['flags']] == ['COM-2-TVC15'] and out[-1]['id'] == 'COM-2-TVC15'))
 checks.append(('beats = 155 + candidates', len(out) == 155 + len(cands)))
 checks.append(('every y within -4..14.2', all(-4.0 <= b['y'] <= 14.2 for b in out)))
