@@ -81,3 +81,6 @@ audio_synopsis_reads_v3.csv carries row489 forward with the v2 split (per Chas 7
 
 ## Round 22 (Chas 7644268651)
 audio_synopsis_reads_v4.csv supersedes v3 (kept): row469 The Blue Tooth now carries Chas's relayed listing (release 459, Jan 2007, CC 1.3, Nigel Fairs, starring Caroline John and Nicholas Briggs; Liz Shaw; the Doctor and UNIT investigate her friend's disappearance) as story-level LISTING-DERIVED. I could not read the page myself (provenance block), so it is marked relayed, unread by me. Four distinct source IDs: three read by me, one relayed. Voice and scene unresolved, pointers blank, zero approved coverage. Gate 4 open.
+
+## Round 23 (synopsis reads v5)
+audio_synopsis_reads_v5.csv supersedes v4 (kept): adds Damascus (row1584, release 1351, Short Trips 6.8, Aug 2016, Jonathan Barnes, narrated by Tim Treloar, keywords Third Doctor and UNIT) and The Blame Game (row1583, release 1350, Short Trips 6.7, July 2016, Ian Atkins, starring Rufus Hound; the Doctor exiled on Earth bargains with the Monk; Liz Shaw; keywords Third Doctor, The Monk, Liz Shaw). Both story-level, LISTING-DERIVED; narrated short stories so scene and voice unresolved. A Home from Home (row1322) not read (no page found; not a negative). Seven ledger rows (5 read by me, 1 relayed, 1 unread). Pointers blank, zero approved coverage. Research only.
