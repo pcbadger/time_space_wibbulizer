@@ -108,3 +108,6 @@ audio_synopsis_reads_v12.csv supersedes v11 (kept): adds Find and Replace (row50
 
 ## Round 31 (Chas 7644679828)
 Wording adopted for v12 rows row502, row484 and row541: headline credits leave voice attribution unresolved (my "no Third Doctor performer in the cast list" described the credit list, not who voices the Doctor). Find and Replace keeps active Doctor participation unresolved. All three need scene evidence for effective links. No data change; v12 stands. 17 distinct IDs, zero approved coverage.
+
+## Round 32 (synopsis reads v13)
+audio_synopsis_reads_v13.csv supersedes v12 (kept): adds Old Soldiers (row473, release 463, CC 2.3, Dec 2007, James Swallow, Nicholas Courtney; Brigadier-led, Doctor by keyword only), Binary (row528, release 509 bundle page, CC 6.9, Eddie Robson, Caroline John; the page I got names no Doctor and carries no synopsis, so the Doctor attribution is not corroborated there) and an unread row for Ghost in the Machine (row548; the cover news page had no article body, not a negative). Ledger 20 rows: 16 read by me (two thin), 3 relayed, 1 unread. Pointers blank, zero approved coverage. Research only.
