@@ -422,11 +422,17 @@ These rules say how to turn a multi-Doctor story into beats under the rules in s
 
 - The single `companions` column is replaced by two columns: `friends` and `foes`. Together they list only characters physically with that Doctor in that beat. They are not the story's whole cast.
 - Every character in `cast_list.csv` is tracked, whether or not they are a true companion. Each character is assigned to one side by who they are, not by how they behave in one story: allies, companions and K9 are friends; villains and adversaries are foes. The Master is always a foe, even when being friendly. K9 is always a friend.
-- Vehicles and other characters that fit neither side are assigned a side in `cast_list.csv` by the owner (see 8.6).
+- Vehicles and other characters that fit neither side are assigned a side in `cast_list.csv` by the owner (see 8.8).
 - **Adding companion-type friends to `cast_list.csv`:** the guideline for adding a companion-type friend is that the character travelled with the Doctor over the course of two or more stories (not necessarily in the TARDIS: Bret Vyon travelled on a hijacked Dalek ship). There are many exceptions, decided case by case. Sara Kingdom and Bret Vyon appear in one story and are counted. Liz Shaw never travelled in the TARDIS and has always been considered a companion. A character who is present in several stories but never travels with the Doctor (for example Sida) is not added, and a guest in only one or two stories (for example Robert in *Home Truths* and *The Drowned World*, where he is a framing character) is not added. They stay in the story notes.
 - This guideline is for adding names. It does not limit the friends and foes already in `cast_list.csv` (the Brigadier, recurring allies, K9, the Master and other recurring foes): they are tracked wherever they are physically with that Doctor in that beat, even if they never travel.
 - Only characters in `cast_list.csv` are tracked. The Dude decides additions, exclusions and sides, not per-story behaviour.
 - Companions stay with their traditional Doctor unless the story shows them travelling with someone else. Once they travel together, they stay together for the rest of the story. Example: the Brigadier joins the Second Doctor in *The Five Doctors*. Unless they are explicitly separated. Example: The third Doctor and Sarah Jane are with Bessie in the story *The Five Doctors*, but by the time they meet up with the fifth Doctor, Bessie has been left behind.
+- **Cast across the beats of one story (The Dude, 12 Dec 2026).** The Doctor's travels matter most. It is acceptable not to have a beat for every other cast member.
+  - A story with one time and one location: the story's cast is taken as the cast of the whole story. This is an inference, labelled INFERRED, owner-accepted and not verified.
+  - A story that moves between times or places: do not leave the cast blank. Carry the story's cast across all of that Doctor's beats in the story unless contradictory information appears. The same label applies.
+  - The carry applies only to story characters who are evidenced for that story. Actor credits and the cast of a whole anthology are not story characters. An explicit absence, a frame story where a character is not in the scene, or any contradicting evidence overrides the carry, and is recorded on the row.
+  - The carry stays inside one story and one Doctor. It never copies a cast to another story or to another Doctor's beats.
+- **Four things kept apart in research:** actor credit, character presence in the story, a physical shared scene with the Doctor, and companion membership (travelling with the Doctor over the course of stories). A known companion line-up is not a scene cast. A blank cast means unknown, never Solo. `Solo` needs positive evidence (5.2) and an owner ruling where the story is multi-Doctor (7.51).
 - Phantoms and avatars are not tracked, even if some sources list them (Liz, Mike Yates, Jamie and Zoe in *The Five Doctors*, and the Brigadier and the other Doctors in *Zagreus*).
 - Separate the names with a comma and a space. Use the cast list's dataset key (for example Brigadier, The Master, Jo Grant).
 
@@ -572,7 +578,7 @@ The example below shows the current stored schema, which still uses the legacy `
 * **`friends`** *(string)*: Every character from `cast_list.csv` whose fixed side is friend (companions, allies, UNIT, K9) who is physically with that Doctor in that beat (see 3.5, section 4). It is not the story's whole cast.
 * **`foes`** *(string)*: Every character from `cast_list.csv` whose fixed side is foe (villains, adversaries) who is physically with that Doctor in that beat. The Master is always a foe. Side is a fixed property of the character, not of their behaviour in one story (see 3.5, section 4).
   * `Solo` is used in `friends` only with positive evidence that the Doctor is alone, and never when a foe is physically present. Blank means unknown, not confirmed absence.
-  * Do not copy a cast list from one beat or Doctor to another without evidence from that story.
+  * Do not copy a cast list from one story or Doctor to another without evidence from that story. Within one story, carry the cast across its beats as set out in 3.5 section 4.
   * Individual characters are tracked individually, not as pair or group labels: Ian Chesterton and Barbara Wright, Ben Jackson and Polly Wright, K9 Marks I to IV, and Madame Vastra, Jenny Flint and Strax each have their own entry, so solo or partial appearances can be recorded.
   * `companions` is the legacy single column. It stays in the stored data and the app. The production files have not been migrated; `data/doctor_01.json` carries `friends` and `foes` instead (6.5).
 See cast_list.csv for a complete list of doctors, variants, companions and recurring characters. It needs a friend or foe side for each character before the split can be applied.
@@ -703,7 +709,21 @@ Steven Taylor encountered one of the Rocket Men when he was 21 (before he met th
 * Season 6b - When the second Doctor is put on trial at the end of The War Games, he is sent to work for the CIA for an extended period before being regenerated this period includes the novel "World Game", most of the second Doctors multi doctor stories and some untelevised adventures
 
 * UNIT dating - *The Web of Fear* (id 40, currently 1965.5) and *The Invasion* (id 45, currently 1969.4) use UNIT dating (see 7.3), and should carry the `unit-date` flag. The replacement dates have not been established yet, so the current dates stand until they are researched and approved.
-* Unplaced solo stories - the slot for these has not been decided. Do not assume it follows the First Doctor's *Massacre* pattern.
+* **Which stories go in Season 6B (The Dude, 11 Dec 2026).** All remaining multi-Doctor stories with the Second Doctor present go in the Season 6B block, including those where he travels without a companion (for example *The Juror's Story*). This is a placement into the block, not an exact order inside it, and it is an owner ruling, not independent chronology. A source that only tags a story Season 6B supports the block but not the sequence, and does not show whether he travels alone.
+  * Not multi-Doctor, so not Season 6B: an anthology of separate untitled stories where each story features a different Doctor in different times and places (*Where's the Doctor?*); a story that is one plot held under two source IDs (*Daleks Invade Zaos*); a crossover where the Second Doctor's own scene and the frame are not established (*Dumb Waiter*).
+  * A multi-Doctor story where a Doctor appears only as an avatar, projection or voiceover does not count (3.5 section 1).
+* **Cohort windows (personal order only).** When a source names which companions travel with the Second Doctor, the story goes in the matching window of his own timeline. A window constrains personal order only. It says nothing about the calendar year, and the order inside a window is not exact and is never re-sorted by date. Transition serials are not exact boundaries, and print dates are bearings only.
+
+  | Window | Companions | Span (TV run) |
+  | :--- | :--- | :--- |
+  | A | Ben and Polly | *The Power of the Daleks* (5 Nov to 10 Dec 1966) to *The Highlanders* (17 Dec 1966 to 7 Jan 1967); Jamie joins at the end |
+  | B | Ben, Polly and Jamie | to *The Faceless Ones* (8 Apr to 13 May 1967); Ben and Polly leave |
+  | C | Jamie alone | *The Evil of the Daleks* (20 May to 1 Jul 1967); Victoria joins at the end |
+  | D | Jamie and Victoria | to *Fury from the Deep* (16 Mar to 20 Apr 1968); Victoria leaves |
+  | E | Jamie and Zoe | *The Wheel in Space* (27 Apr to 1 Jun 1968; Zoe joins at the end) to *The War Games* (19 Apr to 21 Jun 1969) |
+  | F | Season 6B block | after *The War Games*, before the regeneration |
+
+* **Stories with no named companion.** These go in the band "Second Doctor era, unspecific (any window)". It is an owner-approved assumption and not a finding. Companions named only in a TV Comic strip's print date or in the source's era text are bearings, not scene evidence. This replaces the earlier note that the slot for unplaced solo stories was undecided. Do not assume it follows the First Doctor's *Massacre* pattern.
 
 The events of the three Doctors
 Miami Beach, 1983 - As seen in "The Name of the Doctor"
@@ -799,12 +819,19 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
 * *The Daleks* - set at 1260.
 * The invasion of Earth begins in 2164, and *The Dalek Invasion of Earth* story is set in 2174.
 * Use these as reference points for dating all other Dalek stories.
+* *Daleks Invade Zaos* - 2135, an approximate display date chosen by The Dude (12 Dec 2026), not derived from evidence. A possible relation to the Dalek plans before the 2164 invasion is only a conditional idea, and the same continuity is not established. The story is one plot held under two source IDs (a comic and a prose story); both IDs are kept.
 
 
 ### 7.51 Special Cases (confusing stories)
-Stories whose placement keeps raising the same question are recorded here with the ruling, so the question is not asked again. Add an entry only on The Dude's ruling. Each entry below is a ruling by The Dude, dated 11 Dec 2026.
+Stories whose placement keeps raising the same question are recorded here with the ruling, so the question is not asked again. Add an entry only on The Dude's ruling. Each entry below is a ruling by The Dude, dated as shown.
 
 * ***That Time I Nearly Destroyed the World Whilst Looking for a Dress*** (Short Trips: Past Tense). It is only a beat for the older Polly. The First, Second and Fifth Doctors and their companions appear in scenes that belong to stories already accounted for (for example the 1930s guest house scene with the First Doctor is from *Bide-a-Wee*), and Polly has no significant interaction with any of them. These appearances are not beats for those Doctors, and the Doctors are not given beats for this story. Some sources and older dataset rows spell the title "Looking for My Keys", which is a misquote.
+
+* ***Where's the Doctor?*** (a comic anthology). It is a set of untitled stories, each featuring a different Doctor in different times and places, so it is not a shared multi-Doctor story and the Second Doctor's own untitled story is not placed in Season 6B (The Dude, 11 Dec 2026). The owner-relayed setting (Cyberfactory, about 2300) is kept as owner evidence, and the earlier conflicting 1953 synopsis is kept as a recorded conflict.
+* ***The Juror's Story*** (Short Trips: Repercussions). It is multi-Doctor (the page lists five Doctors), but the Second Doctor is not travelling with a companion. It goes in the Season 6B block, and `Solo` is the owner ruling for this story (The Dude, 11 Dec 2026). The Susan listing is not a scene cast.
+* ***Card Conundrum*** (a comic). Nothing establishes a setting or a date. The Dude authorised a placeholder, labelled PLACEHOLDER with the location class `placeholder_unnamed_setting`, so that the beat can be ordered and drawn (11 Dec 2026). It is never read as evidence of a place or time.
+* ***Error 404*** (a game). It is set after 1996 (The Dude, 11 Dec 2026). The release year is only a display proxy, kept separate from that lower bound.
+* ***Light at the End***. Its location is likely the same as for the other Doctors' parts of the story, so neighbouring Doctors' beats are used as a bearing (The Dude, 11 Dec 2026). The bearing is labelled and not verified.
 
 * ***The Three Doctors*** (First Doctor beat `MD-1-S10`) and ***Shada*** (Fourth Doctor, the time eddy beat `MD-4-S20`). When a Doctor is trapped in a time eddy he is on his own, whoever his travelling companions were before or after. So the eddy beat is `Solo`, even where the Doctor was with a companion when he was scooped (Romana II in *Shada*). `Solo` here is positive owner evidence. Applied so far only to `data/doctor_01.json` (First Doctor, `tools/doctor_01_overrides.csv`); the Fourth Doctor data and the other production files are not changed and wait for the Fourth Doctor work.
 
@@ -848,6 +875,15 @@ Per-Doctor status is reported as gates passed out of ten. It measures research r
 | **9** | Field audit and original-ID readback |
 | **10** | Integrated candidate, partition and validation |
 
+**How gates are read (confirmed by The Dude, 11 Dec 2026).**
+* **Bounded unknowns.** A bounded, documented unknown can satisfy a research gate. It never satisfies production. Verification, coordinates and visit status are separate from the gate.
+* **Location.** Location coverage (a place class for every row), coordinate precision (no invented coordinates) and visit status (whether the Doctor's visit is independently established) are three separate things. A row can have a stated or inferred place with no coordinates and an unverified visit.
+* **Dates.** Keep three kinds of date in separate fields: the narrative date stated by the story, an inferred date (a reasoned deduction, labelled INFERRED) and the publication proxy (a display fallback, never narrative). See 8.5 and 8.7.
+* **Multi-Doctor evidence** is reused only for that Doctor's own scene, never to place another Doctor.
+* **Reporting.** Report ten-gate readiness and location and date coverage separately, each with its denominator. For example, 168 source records with a location are not 168 validated visits. Coverage is not verification, and a gate is not passed on coverage alone.
+* **Gate 7 (cast)** follows the cast rules in 3.5 section 4.
+* **Gate 8 (ordering)** passes structurally when every row is placed in a cohort window, the Season 6B block or the unspecific band (7.2). Owner rulings and Season 6B placements are recorded as rulings, not as independent chronology.
+
 ### 8.4 Mentions Register (places, events, people and species)
 A mention in dialogue or text is a clue, not a placement. If the Fourth Doctor says he once went to the planet Clom, there may be an untelevised adventure somewhere on his timeline, or on an earlier incarnation's, or "Clom" may be the name of a televised location that was never named on screen. A simple mention does not say which, so it is stored and revisited rather than plotted.
 
@@ -868,7 +904,7 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 
 * **A. A Published Story with Thin Metadata:** the Doctor's participation must itself be independently supported (8.2). Cast metadata alone does not prove it.
   * **Personal order:** a cohort window (the span of the Doctor's own timeline in which a companion line-up travels) constrains personal order only. It says nothing about the calendar year, because the same crew can travel from ancient Rome to the distant future. Mark the order inside the window as not exact.
-  * **Year:** use a midpoint only between defensible calendar anchors relevant to the story's actual setting, written with a "~" in `yearLabel` and flagged `year-placeholder` or `year-interpolated`. Otherwise use a documented, owner-approved proxy, or keep the year unknown until evidence arrives. A proposed proxy goes to the owner and is not applied unilaterally.
+  * **Year:** use a midpoint only between defensible calendar anchors relevant to the story's actual setting, written with a "~" in `yearLabel` and flagged `year-placeholder` or `year-interpolated`. Otherwise, if no other information can be found, use a labelled proxy year (The Dude, 11 Dec 2026); if information can be found, proceed with the best-supported suggestion. A proxy is a proposed fallback display candidate. It is never narrative, never verified, and never used to date another row. Keep the narrative date, the inferred date and the publication proxy in separate fields. For contemporary Earth with no past or future indication, a story is often set within a year or so of its publication. This is a bearing, labelled as such, not a ruling.
   * **Band and `y`:** use the middle of a band or region (3.2.1) only after the band has been inferred from the story's setting. Never infer a band from the companion cohort.
   * **Stacking:** offsets used to separate stories in one place are for presentation and order only. They are labelled, deterministic, never presented as evidence, and never move a coordinate across a band boundary.
   * Record a low `confidence` and state in `sourceNote` what the placement rests on and what would settle it.
@@ -879,7 +915,38 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
   * A row moves up in participation, date or location confidence only on evidence for that one. A title match, bibliography listing or boxset-level listing is not direct-participation evidence.
   * A thin placement is never evidence for another row. A proxy or neighbouring year may date a neighbouring story only as the absolute lowest priority, when no other evidence exists, tagged `year-chained` (3.1, 3.5 section 7). It is a plotting fallback, not evidence. It is never used as evidence for a row that has its own dating evidence, and a chained year never dates another row.
 
-### 8.6 Decisions & Pending Items
+### 8.6 Research Method: Research First, Then Deduce
+This is the plan agreed with The Dude (11 Dec 2026). Do a whole bunch of research and find out what can be found. When that reaches the point of diminishing returns, switch to deductions and reasonable assumptions. Once every beat of a Doctor has a location and a date, move on to the next Doctor. Patterns across Doctors are expected to emerge as the data grows, so write them down.
+
+**Priorities.** The app cannot draw a beat that has no time or place. The order of importance is: (1) the Doctor is present, (2) which Doctor, (3) location, (4) date, (5) cast, (6) placement in the Doctor's timeline.
+
+**Evidence ladder** (use the highest rung that applies, and record which one):
+1. A story or publisher page was read.
+2. A secondary synopsis, review or listing.
+3. Tags or a setting box only.
+4. Bearings from neighbours: the same title for other Doctors, other stories in the same anthology, or the stories before and after.
+5. Title or name cues (human or alien names, Earth or off-world words).
+6. A labelled proxy year (publication year, or the contemporary-Earth bearing in 8.5).
+7. Unknown, written down as unknown.
+
+**Stop rule.** Stop researching a batch when two passes each settle fewer than about one row in ten, or when every remaining row needs a page that cannot be reached, or when no held source has a setting. Then ask the owner once, in one consolidated list, for the pages that would help, and deduce the rest. A failed search or fetch is not a negative (8.7).
+
+**Deductions.**
+* Make reasonable deductions from titles, plot, name cues and neighbouring stories wherever nothing contradicts them. Do not leave a row blank when a reasonable deduction exists.
+* Label every deduction INFERRED, and mark where it came from: LISTING-DERIVED (a listing synopsis), candidate accepted (owner), or PLACEHOLDER (owner-authorised, for a story with no setting information at all, class `placeholder_unnamed_setting`). A deduction is never promoted to verified.
+* Neighbouring stories are bearings only. They are never applied as evidence for a row.
+* Candidate settings put to the owner and accepted become owner-accepted values, labelled as such. A multi-dimension or vortex setting is a valid place class (`extra_dimensional_or_vortex`); a TARDIS interior is `tardis_internal`.
+* Location classes used in research: stated place, space or planet unnamed, extra-dimensional or vortex, page tag only, TARDIS internal, placeholder and, only until researched, unknown. Transport may stay unknown where nothing is established. A TARDIS use on a page shows the TARDIS was there, not how the Doctor arrived. Coordinates are never invented.
+* Record where each row's information came from so a deduction can be replaced when evidence arrives.
+
+### 8.7 Evidence Handling and Checking
+* **Pages the owner supplies** are read directly and recorded as "page supplied by The Dude as an attachment".
+* **A failed search or fetch is not a negative.** Record it as not found and carry the participation or setting hold forward.
+* **Rulings relayed by a colleague** are recorded as relayed until the owner confirms them directly. Owner rulings are dated, and a superseded ruling is kept in the research history, not deleted.
+* **Independent readback.** Research files are checked by a second person against the files and the sources. New versions are written as new files and older versions are never overwritten.
+* **AI-assisted leads (for example Gemini with web search).** An answer from an AI tool is a lead, not a source. Record the answer raw, with the tool, the model and the date. Check each cited URL, because a cited page can be wrong (a Gemini answer for *The Houseguest* cited the wrong Big Finish release number). Record corrected provenance in a separate file and keep the raw lead unchanged. Test the tool on a story whose answer is already known before relying on it, and expect it to be confidently wrong without web search. If the owner says to assume an AI lead is accurate, apply it as an owner-accepted working assumption, labelled, and keep unknowns unknown (for example, a lead that says "no companions" does not establish `Solo`). Paid search credit is used only when other options are exhausted.
+
+### 8.8 Decisions & Pending Items
 **Decided (owner, 11 Dec 2026). The guide is updated; no data has been migrated.**
 * **Multi-Doctor rules (3.5) govern**, including the friends and foes columns (everyone from `cast_list.csv` physically with the Doctor in that beat). The legacy `companions` column is historical and is replaced by friends and foes pending migration approval and tagging antagonists with the lead Doctor. The Tardis wiki list is the primary guide for multi-Doctor stories, not a mandatory test.
 * **Chained years** are allowed as the absolute lowest dating priority, tagged `year-chained`. Thin multi-Doctor stories get a beat only for Doctors whose presence is supported.
@@ -887,12 +954,15 @@ Every plot candidate needs a location, a date and a place in the Doctor's own ti
 * **Dalek chronology:** *The Daleks* is set at 1260 (see "Daleks" in section 7).
 * **UNIT dating:** the early to mid 1970s pattern, flagged `unit-date`, overriding the 1980s intention (7.3). It applies to the Second Doctor's *The Web of Fear* and *The Invasion* (7.2).
 * **Mentions** of places, events, people and species are stored in the register, not plotted (8.4).
+* **Research method (11 Dec 2026):** research first, then deduce, then move to the next Doctor once every beat has a location and a date (8.6). Deductions are labelled and never promoted to verified. Bounded unknowns satisfy a research gate but not production (8.3).
+* **Cast across a story (12 Dec 2026):** the story cast is carried across all of that Doctor's beats in the story unless contradicted (3.5 section 4).
+* **Season 6B (11 Dec 2026):** all remaining multi-Doctor stories with the Second Doctor present go in the Season 6B block (7.2). Stories with no named companion go in the unspecific band.
+* **Proxy years (11 Dec 2026):** if nothing else can be found, use a labelled proxy year; otherwise proceed with the best-supported suggestion (8.5).
 
 **Pending.**
 * **Spatial range versus floor rule:** 3.2 and 5.2 give `y` as `-3.9` to `13.9`, but `Math.floor(y)` for a value below `-3` is `-4`, which is not a listed band. 258 beats in the current data files are below `-3`. The owner needs to decide which governs, and the app's behaviour for these values needs checking. No coordinates are edited meanwhile.
 * **Transit data:** stored values such as `summons` or `ship` have not been migrated, and the wider transit review (eddy, blank transits) is deferred.
 * **Replacement UNIT dates** for *The Web of Fear* and *The Invasion* are not established, so their current dates stand.
-* **Second Doctor solo interlude:** the slot for unplaced solo stories is undecided (7.2).
 * **Dalek data:** the 1260 anchor is not yet applied to Dalek stories in the data files.
 * **Categories (decided, not yet applied):** `short` now means short text stories and `mini` means short screen episodes under 15 minutes (5.2.1). The app needs a button for each and the data needs migrating.
 * **Animations (decided):** animations follow the length rule, measured on the whole story and not per episode. Under 15 minutes in total is `mini`, and longer is `tv`. *The Infinite Quest* is `tv`. Exactly 15 minutes is `tv` under a strict under-15 rule. Stored data is not migrated by this guide.
