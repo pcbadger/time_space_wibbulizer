@@ -37,3 +37,4 @@ The Dude asked to trust the newer research: The Night Walkers is TV Comic #934-9
 ## Update (The Dude, 12 Dec 05:48)
 - The Night Walkers (`COM-2-TVC15`): The Dude has read it; it is set in England, probably the Home Counties. Location is now "England — Home Counties (probable)", y 2.5 (Home Counties band, as other Home Counties beats here), and the note says so. Cast and transit remain unknown.
 - The `echo` flag is removed from every beat that had it: `PDA-32` Heart of TARDIS, `PDA-36` Independence Day and `PDA-60` The Colony of Lies. Nothing else about those beats changed.
+- `app_load_check_v3.csv` supersedes v2 with corrected counts (unspecific block positions 291-321, 32 touching steps, 57 vs 58 unknown cast, the COM-2-TVC15 exception, and y 2.5 as a display bearing).
