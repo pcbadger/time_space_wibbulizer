@@ -373,3 +373,6 @@ Gemini (own key, search-grounded) tested: The Farmer's Story matched the supplie
 
 ## Round 104 (Chas readback 7640205821; Gemini on Dumb Waiter and Zaos)
 houseguest_provenance_correction_v1.csv: corrected publisher release id 2812 (Gemini cited 2895); independent evidence via Chas (synopsis, interview, tardis.guide 6B tag); solo and scene cast kept unknown. Gemini lead file left raw. personal_order_window_v8.csv (v7 untouched): row1747 companions_found now "unknown (solo not verified)". gemini_web_lead_two_stories_v1.csv: Dumb Waiter and Daleks Invade Zaos leads recorded, not applied (Dumb Waiter: Chas audit stands, no 6B inference; Zaos: Gemini says prose-only 1967 Wall's book, conflicting with the one-plot-two-IDs holding; 2135 not accepted). Research only.
+
+## Round 105 (The Dude 00:44: inference and cast rules)
+date_hold_closure_v5.csv (v4 untouched): Daleks Invade Zaos (CM01-0129, P55-0003) narrative candidate 2135, INFERRED and owner-accepted (Dalek plans before the 2164 invasion; no contradicting evidence; Gemini's figure had no page); 1967 proxy kept separate. cast_rules_v1.csv records the gate 7 rules: single-setting story = story cast is scene cast (INFERRED, owner-accepted); multi-setting stories attach cast only as far as evidence goes; the Doctor's travels matter most; four distinctions kept. Research only.
