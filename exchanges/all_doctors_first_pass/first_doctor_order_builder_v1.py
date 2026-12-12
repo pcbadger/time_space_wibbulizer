@@ -1,6 +1,19 @@
 import sys,json,csv,re,heapq
 sys.path.insert(0,'/tmp/claude-0/s/043799045171/scratchpad')
 from bio1 import *
+import bio1
+def parse(f,start_marker):
+    t=open(MD+f).read();i=t.find(start_marker);t=t[i:]
+    out=[];sec='';pos=0
+    for line in t.split('\n'):
+        m=re.match(r'#{2,4} (.+)',line)
+        if m:sec=m.group(1).strip();continue
+        mm=re.search(r'\(\[([A-Z]+)\]\([^ )]*(?: "[^"]*")?\): ',line)
+        if not mm:continue
+        seg=line[mm.end():].split(' ^(')[0][:300]
+        tt=re.findall(r'\[\*([^\]]+)\*\]',seg)
+        if tt:out.append((sec,mm.group(1),tt[0].strip(),pos));pos+=1
+    return out
 N=len(B)
 # blocks
 head=[0]*N;h=0
