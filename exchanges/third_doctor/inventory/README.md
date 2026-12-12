@@ -72,3 +72,6 @@ Corrections taken: (1) The Switching audio (row1303, Big Finish 1728) is an audi
 
 ## Round 19 (synopsis reads, audio)
 audio_synopsis_reads_v1.csv: first synopsis-level read, The Prisoner of Peladon (row489). Cast lists David Troughton and Nicholas Briggs only, so no Third Doctor performer; the Third Doctor is a keyword. Class stays companion-led, scene presence not supported. Read through the fetch tool's stored copy. Research only; about 25 companion-led and keyword-only entries remain.
+
+## Round 20 (Chas 7644206198)
+audio_synopsis_reads_v2.csv supersedes v1 (kept) by splitting story-level evidence (opening narration names the Doctor as returning friend and protector; Third Doctor keyword) from scene-level evidence (none; credits cannot resolve narration or impersonation; audio or transcript needed). My v1 note that the Doctor was only "possibly referred-to" understated the narration. Class provisional, pointer blank, zero approved coverage. Gate 4 open.
