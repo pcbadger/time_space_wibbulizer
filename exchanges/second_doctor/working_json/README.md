@@ -18,4 +18,4 @@
 ## Other files
 `checks_v1.csv` (build checks), `placement_v1.csv` (where each candidate sits), `field_sources_v1.csv` (y rule, year kind, band, cast status per candidate), `notes_audit_v1.csv` (every candidate note).
 
-Not tested: loading in the app. Candidate beats are provisional candidates, not verified visits.
+App load: a headless load of a copy of the app with this file in place of data/doctor_02.json raised no JavaScript errors (the Tailwind and font CDNs were blocked in the test environment and two files returned 404); I could not confirm the beat count the app read, so plotting is not checked. Candidate beats are provisional candidates, not verified visits.
