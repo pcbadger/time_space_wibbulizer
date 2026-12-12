@@ -376,3 +376,6 @@ houseguest_provenance_correction_v1.csv: corrected publisher release id 2812 (Ge
 
 ## Round 105 (The Dude 00:44: inference and cast rules)
 date_hold_closure_v5.csv (v4 untouched): Daleks Invade Zaos (CM01-0129, P55-0003) narrative candidate 2135, INFERRED and owner-accepted (Dalek plans before the 2164 invasion; no contradicting evidence; Gemini's figure had no page); 1967 proxy kept separate. cast_rules_v1.csv records the gate 7 rules: single-setting story = story cast is scene cast (INFERRED, owner-accepted); multi-setting stories attach cast only as far as evidence goes; the Doctor's travels matter most; four distinctions kept. Research only.
+
+## Round 106 (Chas readback 7640403321)
+date_hold_closure_v6.csv (v5 untouched): Zaos 2135 relabelled "owner-selected approximate display assumption, not evidence-derived"; conditional pre-invasion relation kept separate. Cast rules accepted with Chas's provisos: single-setting story-cast inference only where story characters are evidenced (not actor credits or anthology cast); explicit absence or frame exceptions override; multi-setting casts stay scoped, unknown blank. Gate 7 draft pending.
