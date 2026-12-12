@@ -3518,7 +3518,7 @@
                 el("zoomJourneyBand").textContent=bandName(b.y);
                 el("zoomJourneyTitle").textContent=b.title;
                 el("zoomJourneyLocation").textContent=b.location+" · "+b.yearLabel;
-                el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title:
+                el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
                     (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(b.event?" · "+b.event:"");
                 el("zoomJourneyCounter").textContent=(session.index+1)+" / "+session.frames.length;
                 el("zoomJourneyPlay").textContent=session.playing?"Pause":"Play";
