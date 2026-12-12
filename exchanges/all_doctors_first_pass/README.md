@@ -91,3 +91,5 @@ Type reclassified on the new human (known space) and alien (far-out space) defin
 
 ## v9: annual OCR intake (12 Dec 2026, The Dude 13:27)
 The annual OCR and scan reads posted on this PR (comments 7652274157 and 7652361561) applied to Doctors 4 to 6 (v8 to v9): 15 rows (12 with a location or date change, 3 with a note only), with Aquatica 3999, Zoto 4000, Time Savers 3 September 1996, Time Wake 1720, Inter-Galactic Cat 2957, The Haven 2330 and others. Old values are kept in annual_ocr_applied_v9.csv. The page readers noted OCR noise and scene-scoped dates; split candidates are noted, not split. The Sleeping Beast keeps its location (the Rimba visit stated is an earlier Second Doctor visit).
+
+P31-0641 Eye Spiders of Pergross (The Dude 13:34): year set to 3000 as INFERRED in doctor_04_first_pass_v9.csv, because it is the only year on Pergross and the 1981 placeholder is certainly wrong. Chas had cautioned that 3000 is scene-scoped (the Periopolos launch and reversal).
