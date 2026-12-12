@@ -53,6 +53,17 @@ function runZoomChecks(html, raw) {
     const camera={x:1963,y:1,z:27},rot={x:.26,y:.38,z:.12};
     const cp=z.projectJourney(camera,camera,900,520,sc,rot);check("3D rotation keeps camera at exact centre",cp.x===450&&cp.y===249.6&&cp.depth===0);
     const depthNear=z.projectJourney({...camera,z:28},camera,900,520,sc,{x:0,y:Math.PI/2,z:0},32),depthFar=z.projectJourney({...camera,z:29},camera,900,520,sc,{x:0,y:Math.PI/2,z:0},32);
+    const chaseFrames=[{pos:{x:0,y:0,z:0},continuous:false},{pos:{x:100,y:10,z:1},continuous:true},{pos:{x:0,y:20,z:2},continuous:true}];
+    const heading=z.headingFor(chaseFrames,1,.5,1,sc,32,false),reverse=z.headingFor(chaseFrames,1,.5,-1,sc,32,false);
+    check("chase follows forward and reverse tangent",Math.abs(Math.abs(z.angleDelta(reverse.yaw,heading.yaw))-Math.PI)<1e-9&&heading.pitch!==reverse.pitch);
+    const startPose={yaw:0,pitch:0,bank:0},target={yaw:1.4,pitch:.7},swing=z.chaseStep(startPose,target,80);
+    check("chase turns smoothly with bounded banking",swing.yaw>0&&swing.yaw<target.yaw&&swing.pitch>0&&swing.pitch<target.pitch&&Math.abs(swing.bank)>0&&Math.abs(swing.bank)<.16);
+    let settled=swing;for(let i=0;i<100;i++)settled=z.chaseStep(settled,target,80);
+    check("chase settles behind travel with bank returning to zero",Math.abs(z.angleDelta(target.yaw,settled.yaw))<1e-6&&Math.abs(settled.pitch-target.pitch)<1e-6&&Math.abs(settled.bank)<1e-6);
+    const wrap=z.chaseStep({yaw:Math.PI-.02,pitch:0,bank:0},{yaw:-Math.PI+.02,pitch:0},80);check("chase crosses angle wrap by shortest turn",wrap.yaw>Math.PI-.02&&wrap.yaw<Math.PI+.02);
+    const snap=z.chaseStep(startPose,target,0,true);check("reduced motion snaps chase orientation",snap.yaw===target.yaw&&snap.pitch===target.pitch&&snap.bank===0);
+    const chaseRotation={x:0,y:0,z:0,chase:heading};const chaseCenter=z.projectJourney(camera,camera,900,520,sc,{...chaseRotation,chase:{...heading,bank:0}},32);check("chase rotation retains exact camera centre",chaseCenter.x===450&&chaseCenter.y===249.6&&chaseCenter.depth===0);
+    const forward=z.projectJourney(chaseFrames[1].pos,chaseFrames[0].pos,900,520,sc,{...chaseRotation,chase:{...heading,bank:0}},32);check("chase faces along travel direction from behind",forward.depth>0&&forward.y<249.6);
     check("orthographic personal depth remains linear",Math.abs(depthNear.x-482)<1e-9&&Math.abs(depthFar.x-514)<1e-9);
     const flat=z.projectJourney({x:1964,y:2,z:29},camera,900,520,sc,null);check("2D projection unchanged by depth",flat.x===451&&flat.y===189.6);
     const curveMid=z.curvePoint(frames,1,.5,true);check("personal depth interpolates with route",curveMid.z===.5);
@@ -82,7 +93,8 @@ function runZoomChecks(html, raw) {
     check("no synthetic jump across skipped Doctors",!z.buildFrames([{...r[0],isRegen:true},{...r[1],doctor:"4th Doctor",series:"4th Doctor"}],[])[1].continuous);
     check("regeneration link for next incarnation",z.buildFrames([{...r[0],isRegen:true},{...r[1],doctor:"2nd Doctor",series:"2nd Doctor"}],[])[1].continuous);
     nodes.get("btnZoomJourney").click();check("open starts at first beat and playing",z.inspect().index===0&&z.inspect().playing);
-    nodes.get("btn3D").click();check("3D toggles during active Zoom without restarting",st.threeDMode&&z.inspect().index===0&&z.inspect().playing&&nodes.get("threeDPopupPanel").style.zIndex==="50"&&st.threeDRotationY!==0);
+    nodes.get("btn3D").click();check("3D toggles during active Zoom without restarting",st.threeDMode&&z.inspect().index===0&&z.inspect().playing&&nodes.get("threeDPopupPanel").style.zIndex==="50"&&z.inspect().chase?.target!==null);
+    const chaseBefore=z.inspect().chase.pose;advance(5);check("live camera swings toward heading without changing magnification",z.inspect().chase.pose.yaw!==chaseBefore.yaw&&z.linearScale().sx===1&&z.linearScale().sy===60);
     st.horizSliderAxis="z";st.baseZFocusT=.5;z.refresh();check("Z focus label reflects combined mode",nodes.get("timeFocusVal").textContent.includes("ZOOM Z"));st.horizSliderAxis="x";st.baseZFocusT=0;
     nodes.get("btn3D").click();check("return to 2D during Zoom without restarting",!st.threeDMode&&z.inspect().index===0&&nodes.get("threeDPopupPanel").style.zIndex==="");
     check("Zoom starts curved independent of Plot preference",st.curveMode===true&&nodes.get("btnSplineCurve").className==="phys-btn state-highlight");
@@ -97,6 +109,7 @@ function runZoomChecks(html, raw) {
     advance(25);check("arrival bubble fades even when paused",nodes.get("zoomJourneyArrival").style.opacity==="0");
     const idx=z.inspect().index;nodes.get("btnPrevStepCompact").click();advance(155);check("shared previous steps back paused",z.inspect().index===idx-1&&!z.inspect().playing);
     nodes.get("btn3D").click();check("3D can enable while paused",st.threeDMode&&!z.inspect().playing&&z.inspect().index===idx-1);
+    const paused=z.inspect().index;advance(30);check("chase settles during pause without advancing",z.inspect().index===paused&&!z.inspect().playing&&Math.abs(z.angleDelta(z.inspect().chase.target.yaw,z.inspect().chase.pose.yaw))<.01);
     nodes.get("btnZoomJourney").click();check("exit cancels animation and hides panel",z.inspect()===null&&pending.size===0&&nodes.get("zoomJourneyPanel").hidden);
     check("exit restores previous telemetry selection",st.selectedBeatId==="4"&&nodes.get("stepCounter").textContent==="NORMAL");
     check("exit restores Plot curve preference",st.curveMode===false);
