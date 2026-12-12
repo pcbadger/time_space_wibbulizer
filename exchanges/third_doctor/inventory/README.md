@@ -93,3 +93,6 @@ audio_synopsis_reads_v7.csv supersedes v6 (kept): row1322 A Home from Home now c
 
 ## Round 26 (synopsis reads v8; wakeup check found no new Chas comment)
 audio_synopsis_reads_v8.csv supersedes v7 (kept): adds The Same Face (row1618, release 1928, Short Trips 9.6, June 2019, Julian Richards, starring Katy Manning, Doctor and Jo on Samael), The Mirror Matter (row1712, release 3175, Audio Novels 9, July 2025, Kate Orman, Jon Culshaw starring) and Scourge of the Cybermen (row1708, release 2443, Audio Novels 1, July 2021, Simon Guerrier, Culshaw starring; the Doctor on an undersea base on an alien world with Sarah Jane). Story-level LISTING-DERIVED; voice, scene or chapter unresolved; the Third Doctor attribution rests on page keywords. Ledger 12 rows: 10 read by me (one via stored copy), 2 relayed. Pointers blank, zero approved coverage. Research only.
+
+## Round 27 (synopsis reads v9)
+audio_synopsis_reads_v9.csv supersedes v8 (kept): adds The Last Post (row536, release 743, Companion Chronicles 7.4, Oct 2012, James Goss, Caroline John and Rowena Cooper; Liz and her mother; the Doctor appears only as keyword and framing, so involvement is weak at story level) and an unread row for The Many Deaths of Jo Grant (row523; page fetch failed, not a negative). Ledger 14 rows: 11 read by me, 2 relayed, 1 unread. Pointers blank, zero approved coverage. Research only.
