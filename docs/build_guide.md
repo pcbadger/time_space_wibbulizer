@@ -744,6 +744,8 @@ The classic series UNIT stories were mostly intended to be set in the 1980s, but
 * Flag every affected beat `unit-date`, so the dates are easy to find and change later if this decision is revisited.
 * *Mawdryn Undead* is left as 1977 and 1983, even though that is a clear contradiction. There's clearly some timey-wimey shenannigans happening. As for Jo Grants clothes, she's just really retro.
 
+* Nearby settings before *The Three Doctors* (The Dude, 12 Dec 2026). When the evidence supports a single in-story period, locations within the same England band may be treated as nearby for beat grouping. This is especially plausible during the Third Doctor's early exile, when he cannot operate the TARDIS. Label the grouping INFERRED and retain the original locations and any contradictory evidence.
+
 * The ultimate adventure - This is a case of the same events happening to two different doctors (see also The Lodger, Human Nature) Usually in this case, the later Doctor takes precedence and the earlier adventure becomes a divergent timeline. So in this particular case, the sixth Doctor is canonical and the 3rd Doctor is divergent
 
 * Seven keys to doomsday - At the start of this story, an alternate 3rd Doctor (possibly from the alternate adventure timeline) dies and regenerates into an alternate 4th Doctor as played by Trevor Martin
@@ -824,6 +826,10 @@ The Eighth Doctor's continuity splits into two timelines. Only the Eighth Doctor
 
 ### 7.51 Special Cases (confusing stories)
 Stories whose placement keeps raising the same question are recorded here with the ruling, so the question is not asked again. Add an entry only on The Dude's ruling. Each entry below is a ruling by The Dude, dated as shown.
+
+* ***Once and Future*** (The Dude, 12 Dec 2026). Attribute the main run to the War Doctor. His degeneration cycle changes the form he takes. For *Two's Company*, retain the Sixth-body description and Colin Baker credit as source evidence, with story attribution to War. *The Union* is a multi-Doctor exception. Record supported incarnations individually. The coda, *The Final Act*, features War and Fugitive.
+
+* ***The Annihilators*** (The Dude, 12 Dec 2026). Use one proposed beat per Doctor in Lewgate, England. Group Lewgate Docks and the unnamed city morgue into one assumed period and treat the morgue as being in Lewgate. The location and period grouping are owner-accepted inferences. The year remains unknown. For the Second Doctor, carry Jamie. For the Third, carry Liz Shaw and the Brigadier. Label the cast INFERRED under §3.5, record any scene evidence that overrides the carry, and retain the original locations and both source IDs (Second `row49`, Third `row50`).
 
 * ***That Time I Nearly Destroyed the World Whilst Looking for a Dress*** (Short Trips: Past Tense). It is only a beat for the older Polly. The First, Second and Fifth Doctors and their companions appear in scenes that belong to stories already accounted for (for example the 1930s guest house scene with the First Doctor is from *Bide-a-Wee*), and Polly has no significant interaction with any of them. These appearances are not beats for those Doctors, and the Doctors are not given beats for this story. Some sources and older dataset rows spell the title "Looking for My Keys", which is a misquote.
 
