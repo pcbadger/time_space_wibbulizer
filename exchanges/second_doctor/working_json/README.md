@@ -1,0 +1,21 @@
+# Second Doctor working JSON (not production)
+
+`doctor_02_working.json` is a working copy for review, built by `build_working_json_v1.py` (rerun it from the repo root). `data/doctor_02.json` and every other `data/` file are not touched; nothing here is a production beat, a merge or an approval.
+
+## What is in it
+- The 155 beats of `data/doctor_02.json`, unchanged and in their stored order.
+- 167 candidate beats (the 168 candidate rows; the two source IDs of *Daleks Invade Zaos* are one story and one beat, `sourceIds` keeps both). Each candidate beat uses its source ID as `id` and `storyId`; no production IDs are assigned.
+- `companionBranches` copied unchanged.
+
+## How a candidate beat is filled
+- `title`, `era`, `event`, `category`: from the source rows. Prose short stories use category `novel` and an era starting `Short Story`, matching the stored Second Doctor file (the app reads a stored `short` as a screen mini-episode).
+- `location`, `year`, `yearLabel`, `y`: from the location, date and band files in `exchanges/second_doctor/inventory`. `y` follows the placement rules in the guide (3.2.1) by keyword; where a story names no place it is set mid-band. Years that are only a publication bearing carry the flag `year-placeholder`, one undated story is `year-chained`, and settings not named carry `setting-inferred`.
+- `friends`, `companions`: the cast carried across the Doctor's beats in the story (INFERRED, owner-accepted rule); blank where unknown; `Solo` only for the one owner ruling. `foes` is blank (not assessed).
+- `transit`: left blank (shows as UNKNOWN in the app); the blank-transit policy is still open.
+- Order: each candidate sits after the last stored beat of its cohort window (A to E, Season 6B), in the order source ID within category. Order inside a window is not exact. Candidates with no named companion (`window: unspecific`) and those that name only Jamie (`B-E`) carry the flag `order-window-only`; the unspecific block is at the end of the file, which is an arbitrary position.
+- `note`: the story's publication or release (format, collection, publisher) and, where the setting is stated, where it is set. Nothing about how dates or places were checked. Most candidate notes say little about the plot, because the research files hold few plot summaries: 135 notes have a setting sentence and 32 give the publication line only.
+
+## Other files
+`checks_v1.csv` (build checks), `placement_v1.csv` (where each candidate sits), `field_sources_v1.csv` (y rule, year kind, band, cast status per candidate), `notes_audit_v1.csv` (every candidate note).
+
+Not tested: loading in the app. Candidate beats are provisional candidates, not verified visits.
