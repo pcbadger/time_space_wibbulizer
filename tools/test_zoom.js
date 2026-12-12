@@ -15,7 +15,7 @@ function runZoomChecks(html, raw) {
         if(id)nodes.set(id,n);return n;
     }
     const wrapper=make("canvasWrapper");
-    for(const id of ["btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter"])make(id);
+    for(const id of ["btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact"])make(id);
     const doc={createElement:()=>make(),getElementById:id=>nodes.get(id),addEventListener:(k,fn)=>(docEvents[k]??=[]).push(fn)};
     const win={devicePixelRatio:1,matchMedia:()=>({matches:reduced}),addEventListener(){}};
     const all=raw.beats.map(b=>({...b,beatId:b.id,isVariant:b.plotScope==="variant"||(b.flags||[]).includes("variant"),isEcho:(b.flags||[]).includes("echo"),isRegen:(b.flags||[]).includes("regen"),castUnknown:!b.friends&&!b.foes&&!b.companions,zoomCastKnown:Boolean(b.friends||b.foes||b.companions)}));
@@ -23,7 +23,7 @@ function runZoomChecks(html, raw) {
     const transform=y=>{const delta=y-1963.896;return Math.sign(delta)*Math.log10(1+Math.abs(delta)/50)};
     const req=fn=>{const id=nextId++;pending.set(id,fn);return id},cancel=id=>pending.delete(id);
     const advance=n=>{for(let i=0;i<n;i++){clock+=80;const callbacks=[...pending.values()];pending.clear();callbacks.forEach(f=>f(clock));}};
-    const st={pulseSpeed:1,pulseAnimId:null,threeDAutoSpin:false,selectedBeatId:"4",baseTimeFocusT:0,baseSpaceFocus:1,curveMode:false,fadeEnabled:false,soniPitch:false,soniTimbre:false,soniHarmony:false};
+    const st={pulseSpeed:1,pulseAnimId:null,threeDAutoSpin:false,selectedBeatId:"4",baseTimeFocusT:0,baseSpaceFocus:1,curveMode:false,fadeEnabled:false,soniPitch:false,soniTimbre:false,soniHarmony:false,lineWidthScale:1};
     const audio={notes:0,glides:0,stops:0,last:null,updateContinuousGlide(b){this.glides++;this.last=b;},stopContinuousGlide(){this.stops++;}};
     new Function("window","document","canvasWrapper","state","SPATIAL_BANDS","COMPANION_WORLDLINES","symlogTransform","getFilteredBeats","stopTour","togglePulse","stop3DAutoSpin","resizeAndRender","updateInspector","syncPlaybackUI","telemetrySynth","sonifyBeat","updateEffectiveFocus","requestAnimationFrame","cancelAnimationFrame","performance",source)(win,doc,wrapper,st,Array.from({length:17},(_,i)=>({band:i-3,label:"Band "+(i-3)})),[],transform,()=>filtered,()=>{},()=>{},()=>{},()=>{},b=>{st.selectedBeatId=b.beatId;},()=>{nodes.get("stepCounter").textContent="NORMAL";},audio,b=>{audio.notes++;audio.last=b;},()=>{},req,cancel,{now:()=>clock});
     const z=win.GraphLordZoom,r=z.routeOf(filtered),frames=z.buildFrames(r,[]),tests=[];
@@ -57,9 +57,13 @@ function runZoomChecks(html, raw) {
     check("smooth acceleration and deceleration",z.easeTravel(0)===0&&z.easeTravel(1)===1&&z.easeTravel(.1)<.1&&z.easeTravel(.9)>.9&&Math.abs(z.easeTravel(.5)-.5)<1e-9);
     const realA=frames[26],realB=frames[27];
     check("TV beats 27–28 retain the identical camera scale",JSON.stringify(z.linearScale(realA.pos,realB.pos))===JSON.stringify(sc)&&JSON.stringify(z.linearScale(frames[25].pos,realA.pos))===JSON.stringify(sc));
-    check("mileage special bands and origin",z.mileage(-.1)==="¯\\_(ツ)_/¯"&&z.mileage(11)==="😵‍💫"&&z.mileage(13)==="😵‍💫"&&z.mileage(0)==="0"&&z.mileage(8.5).startsWith("≈ "));
+    check("mileage special bands and origin",z.mileage(-.1)==="¯\\_(ツ)_/¯"&&z.mileage(11)==="🚀"&&z.mileage(12)==="😵‍💫"&&z.mileage(13)==="⏰"&&z.mileage(0)==="0"&&z.mileage(8.5).startsWith("≈ "));
     check("year formatting BCE and CE",z.yearText(-1234.9)==="1,234 BCE"&&z.yearText(1963.8)==="1,963 CE");
     check("manual focus independently increases linear scale",z.focusScale(.5,2).sx===10&&z.focusScale(.5,2).sy===120);
+    check("focus enlarges node and label scale in either axis with cap",z.nodeScale(0,1)===1&&z.nodeScale(.5,1)>1&&z.nodeScale(0,10)>1&&z.nodeScale(1,60)===3);
+    check("Line slider scales widths",z.trailWidth(3)===3&&(st.lineWidthScale=2.5)&&z.trailWidth(3)===7.5);st.lineWidthScale=1;
+    check("portrait filenames match node names",z.portraitFileKey("1st Doctor.jpg")===z.portraitKey("1st Doctor")&&z.portraitFileKey("Susan_Foreman.PNG")===z.portraitKey("Susan Foreman")&&z.portraitFileKey("TARDIS.webp")==="tardis"&&z.portraitFileKey("Cindy-Wu.jpg")===z.portraitKey("Cindy Wu"));
+    check("optional portrait picker exists",nodes.has("zoomPortraitPicker")&&nodes.get("zoomPortraitPicker").multiple===true);
     check("fade applies only to friends and foes",z.actorTrailAlpha("friend",20)===1&&(st.fadeEnabled=true)&&z.actorTrailAlpha("friend",20)<1&&z.actorTrailAlpha("foe",20)<1&&z.actorTrailAlpha("tardis",20)===1);st.fadeEnabled=false;
     const cf=[{pos:{x:0,y:0},continuous:false},{pos:{x:5,y:1},continuous:true},{pos:{x:20,y:9},continuous:true},{pos:{x:23,y:9},continuous:true}];
     const curved=z.curvePoint(cf,2,.25,true),straight=z.curvePoint(cf,2,.25,false);
@@ -69,8 +73,9 @@ function runZoomChecks(html, raw) {
     check("no synthetic jump across skipped Doctors",!z.buildFrames([{...r[0],isRegen:true},{...r[1],doctor:"4th Doctor",series:"4th Doctor"}],[])[1].continuous);
     check("regeneration link for next incarnation",z.buildFrames([{...r[0],isRegen:true},{...r[1],doctor:"2nd Doctor",series:"2nd Doctor"}],[])[1].continuous);
     nodes.get("btnZoomJourney").click();check("open starts at first beat and playing",z.inspect().index===0&&z.inspect().playing);
+    check("Zoom starts curved independent of Plot preference",st.curveMode===true&&nodes.get("btnSplineCurve").className==="phys-btn state-highlight");
     check("emoji button and live counters",nodes.get("btnZoomJourney").textContent==="🧐"&&nodes.get("zoomJourneyYear").textContent===z.yearText(r[0].year)&&nodes.get("zoomJourneyMiles").textContent===z.mileage(r[0].y));
-    st.baseTimeFocusT=.5;st.baseSpaceFocus=2;z.refresh();check("focus changes without resetting route",z.linearScale().sx===10&&z.linearScale().sy===120&&z.inspect().index===0);st.baseTimeFocusT=0;st.baseSpaceFocus=1;
+    st.baseTimeFocusT=.5;st.baseSpaceFocus=2;z.refresh();check("focus changes without resetting route",z.linearScale().sx===10&&z.linearScale().sy===120&&z.inspect().index===0&&parseFloat(nodes.get("zoomJourneyArrival").style.fontSize)>12);st.baseTimeFocusT=0;st.baseSpaceFocus=1;
     check("arrival bubble contains only location and date",nodes.get("zoomJourneyArrival").textContent===r[0].location+"\n"+r[0].yearLabel&&nodes.get("zoomJourneyArrival").style.opacity==="1");
     check("telemetry selection tracks arrival",st.selectedBeatId===r[0].beatId&&nodes.get("stepCounter").textContent.startsWith("ZOOM"));
     st.soniPitch=true;st.soniTimbre=true;st.soniHarmony=true;z.previewAudio();check("shared sonification receives conformed crew",audio.notes===1&&audio.last.companions===r[0].friends);st.curveMode=true;advance(20);check("curve pitch uses continuous glide",audio.glides>0);st.curveMode=false;st.soniPitch=false;st.soniTimbre=false;st.soniHarmony=false;
@@ -81,9 +86,10 @@ function runZoomChecks(html, raw) {
     const idx=z.inspect().index;nodes.get("btnPrevStepCompact").click();advance(155);check("shared previous steps back paused",z.inspect().index===idx-1&&!z.inspect().playing);
     nodes.get("btnZoomJourney").click();check("exit cancels animation and hides panel",z.inspect()===null&&pending.size===0&&nodes.get("zoomJourneyPanel").hidden);
     check("exit restores previous telemetry selection",st.selectedBeatId==="4"&&nodes.get("stepCounter").textContent==="NORMAL");
+    check("exit restores Plot curve preference",st.curveMode===false);
     nodes.get("btnZoomJourneyCompact").click();filtered=tv.slice(0,2);for(const fn of docEvents.change)fn({});check("filter change exits stale session",z.inspect()===null);
-    filtered=tv;reduced=true;nodes.get("btnZoomJourney").click();check("reduced motion opens paused",!z.inspect().playing);
-    nodes.get("btnNextStep").click();advance(1);check("reduced motion manual advance",z.inspect().index===1);z.close();
+    filtered=tv;reduced=true;st.curveMode=true;nodes.get("btnZoomJourney").click();check("reduced motion opens paused",!z.inspect().playing);
+    nodes.get("btnNextStep").click();advance(1);check("reduced motion manual advance",z.inspect().index===1);st.curveMode=false;z.refresh();z.close();check("Plot curved preference restored after straight Zoom",st.curveMode===true);
     return {tests,routeCount:r.length,canvasCalls:calls};
 }
 
