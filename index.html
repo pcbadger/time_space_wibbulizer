@@ -3396,7 +3396,7 @@
         }
 
 
-        // Zoom journey v2 — independent 2D presentation of the existing mainline data.
+        // Zoom journey v3 — independent 2D presentation of the existing mainline data.
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
@@ -3514,7 +3514,13 @@
             let session=null, raf=0, last=0;
             const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
             const speed=()=>Math.max(.12,Number(state.pulseSpeed)||.22);
-            const duration=()=>reduce()?1:Math.max(550,Math.min(3200,1050/Math.sqrt(speed())));
+            // Distance changes travel time, never the camera magnification.
+            const VIEW_SCALE=Object.freeze({sx:1,sy:60}); // CSS pixels per year / spatial band
+            function travelDuration(a,b,rate=1){
+                const distance=Math.hypot((b.x-a.x)*VIEW_SCALE.sx,(b.y-a.y)*VIEW_SCALE.sy);
+                return Math.max(450,Math.min(12000,(700+550*Math.log10(1+distance/120))/Math.sqrt(Math.max(.12,Number(rate)||1))));
+            }
+            const duration=leg=>reduce()?1:travelDuration(session.frames[leg.lo].pos,session.frames[leg.hi].pos,speed());
             const dwell=()=>Math.max(400,Math.min(1400,700/Math.sqrt(speed())));
             function bandName(y){return SPATIAL_BANDS.find(b=>b.band===bandOf(y))?.label||"Unknown band";}
             function updateReadout(){
@@ -3570,10 +3576,21 @@
                 const tag=a.name+(a.present?"":a.status==="cast unknown"?" ?":" ·");
                 g.fillText(tag,p.x+(left?-9:9),p.y);g.restore();
             }
-            // Affine, unwarped view. Fit a leg once, then keep the scale
-            // fixed for the entire journey (including reverse playback).
-            function linearScale(a,b,w,h){
-                return {sx:w*.34/Math.max(0.05,Math.abs(b.x-a.x)),sy:h*.27/Math.max(.08,Math.abs(b.y-a.y))};
+            // One fixed affine scale for all beats, both directions, and resize.
+            // The log in travelDuration affects elapsed animation time only.
+            function linearScale(){return VIEW_SCALE;}
+            function easeTravel(t){return t*t*t*(t*(t*6-15)+10);}
+            function paintTravelGrid(pos,w,h,sx,sy){
+                // World-anchored, evenly spaced guides provide movement cues even
+                // when no historical node is within the viewport.
+                const wrap=(n,m)=>((n%m)+m)%m;
+                const gx=100*sx,gy=sy;
+                const x0=wrap(w*.5-wrap(pos.x,100)*sx,gx);
+                const y0=wrap(h*.48+wrap(pos.y,1)*sy,gy);
+                g.save();g.globalAlpha=.14;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();
+                for(let x=x0;x<w;x+=gx){g.moveTo(x,0);g.lineTo(x,h);}
+                for(let y=y0;y<h;y+=gy){g.moveTo(0,y);g.lineTo(w,y);}
+                g.stroke();g.restore();
             }
             function render(){
                 if(!session||!g)return;
@@ -3581,16 +3598,15 @@
                 if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
                 g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
                 const fs=session.frames, leg=session.leg, current=fs[session.index], lo=leg?fs[leg.lo]:current,hi=leg?fs[leg.hi]:current;
-                const t=leg?(leg.p*leg.p*(3-2*leg.p)):1;
+                const t=leg?easeTravel(leg.p):1;
                 const connected=!leg||hi.continuous;
                 const pos=leg?(connected?mix(lo.pos,hi.pos,t):(t<.5?lo.pos:hi.pos)):current.pos;
-                const ref=leg?hi:fs[Math.max(1,session.scaleIndex||session.index)]||current;
-                const prev=fs[Math.max(0,ref.index-1)]||ref;
-                const {sx,sy}=linearScale(prev.pos,ref.pos,w,h);
+                const {sx,sy}=linearScale();
                 const project=p=>({x:w*.5+(p.x-pos.x)*sx,y:h*.48-(p.y-pos.y)*sy});
                 const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
                 paintBand(ba,w,h,1);
                 if(ba!==bb)paintBand(bb,w,h,t);
+                paintTravelGrid(pos,w,h,sx,sy);
                 g.save();g.globalAlpha=.16;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();g.moveTo(0,h*.48);g.lineTo(w,h*.48);g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();g.restore();
                 const end=leg?leg.lo:session.index;
                 for(let i=Math.max(1,end-120);i<=end;i++){
@@ -3631,7 +3647,6 @@
                 const to=session.index+dir;
                 if(to<0||to>=session.frames.length){session.playing=false;updateReadout();return;}
                 session.leg={lo:Math.min(session.index,to),hi:Math.max(session.index,to),p:dir>0?0:1,goal:dir>0?1:0,frozen:false,manual};
-                session.scaleIndex=session.leg.hi;
                 updateReadout();queue();
             }
             function tick(now){
@@ -3641,7 +3656,7 @@
                 const leg=session.leg;
                 if(leg&&!leg.frozen){
                     const dir=leg.goal===1?1:-1;
-                    leg.p=reduce()?leg.goal:Math.max(0,Math.min(1,leg.p+dir*dt/duration()));
+                    leg.p=reduce()?leg.goal:Math.max(0,Math.min(1,leg.p+dir*dt/duration(leg)));
                     if(leg.p===leg.goal){
                         session.index=leg.goal===1?leg.hi:leg.lo;
                         session.leg=null;session.until=now+dwell();session.arrivalUntil=now+Math.max(1100,dwell());
@@ -3657,14 +3672,14 @@
                 if(!session)return;
                 session.playing=!session.playing;
                 if(session.leg)session.leg.frozen=!session.playing;
-                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;session.scaleIndex=1;session.arrivalUntil=performance.now()+1100;}session.until=performance.now()+200;}
+                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;session.arrivalUntil=performance.now()+1100;}session.until=performance.now()+200;}
                 updateReadout();render();if(session.playing)queue();
             }
             function open(){
                 const route=routeOf(getFilteredBeats());
                 if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
                 stopTour();if(state.pulseAnimId)togglePulse();if(state.threeDAutoSpin)stop3DAutoSpin();
-                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,scaleIndex:1,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
+                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="EXIT ZOOM";});
@@ -3696,7 +3711,7 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
+            return {close,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
