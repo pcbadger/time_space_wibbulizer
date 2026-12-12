@@ -69,3 +69,6 @@ print_attribution_zodiac_v1.csv: the Zodiac contents table (tardis.wiki, a secon
 
 ## Round 18 (Chas 7644123135 readback at 48eeeb6; Gate 4 stays open)
 Corrections taken: (1) The Switching audio (row1303, Big Finish 1728) is an audio reading of the same print work (P31-0129, Zodiac); the two are distinct editions of one work, both kept, pointers blank. (2) Still Lives is the Zodiac prose item; row1341 Still Life is the audio near-title hold; my round 17 CSV line for Still Lives mixed these up and is superseded by this note (file kept, not edited). (3) Baseline DEC-4-3THa/b say Decalog 4 (1997) and credit Simon A. Forward, which conflicts with Zodiac/Guerrier; both beat links held pending scene text. (4) Audio synopsis silence about Jo is unknown, not absence; print Jo stays listing-derived. (5) Audio ledger: 65 entries/64 IDs, of which 29 Third Doctor Adventures entries/28 IDs plus two general release-level entries. Research only.
+
+## Round 19 (synopsis reads, audio)
+audio_synopsis_reads_v1.csv: first synopsis-level read, The Prisoner of Peladon (row489). Cast lists David Troughton and Nicholas Briggs only, so no Third Doctor performer; the Third Doctor is a keyword. Class stays companion-led, scene presence not supported. Read through the fetch tool's stored copy. Research only; about 25 companion-led and keyword-only entries remain.
