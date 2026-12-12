@@ -329,6 +329,7 @@
                     <button id="btnNextStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Next Step">▶</button>
                     <button id="btnPlayTourCompact" class="console-key bg-emerald-600 text-white hover:bg-emerald-500">📈</button>
                     <button id="btnPlayTourStaticCompact" class="console-key bg-teal-700 text-white hover:bg-teal-600" title="Plot Without Moving Space Anchor or Temporal Orbit">📍</button>
+                    <button type="button" id="btnZoomJourneyCompact" class="console-key bg-sky-700 text-white" aria-pressed="false" title="Follow the Doctor through time and space">ZOOM</button>
                     <button id="btnPulseTraceCompact" class="console-key bg-amber-600 text-white hover:bg-amber-500">✨</button>
                 </div>
 
@@ -511,6 +512,7 @@
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
                     <button id="btnPlayTour" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Follows Space & Time Anchors)">📈</button>
                     <button id="btnPlayTourStatic" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Keeps Space Anchor & Temporal Orbit Fixed)">📍</button>
+                    <button type="button" id="btnZoomJourney" class="phys-btn state-on" aria-pressed="false" title="Zoom journey — follow the Doctor">ZOOM</button>
                     <button id="btnPulseTrace" class="phys-btn state-on" title="Pulse Trajectory Trace with Glowing Trail">✨</button>
                     <button id="btnFade" class="phys-btn state-on" title="Gradually Fade Earlier/Distant Stories">🌘</button>
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
@@ -2539,6 +2541,7 @@
         }
 
         function applyLoadedBeatArray(rawBeats, sourceLabel, branches = []) {
+            window.GraphLordZoom?.close();
             const allBeats = rawBeats.map((b, i) => normalizeImportedBeat(b, i));
             NON_PLOT_BEATS = allBeats.filter(isNonPlotBeat);
             TIMELINE_BEATS = allBeats.filter((b) => !isNonPlotBeat(b));
@@ -3390,6 +3393,292 @@
             resizeAndRender();
             autoLoadFolderAssets();
         }
+
+
+        // Zoom journey v1 — independent 2D presentation of the existing mainline data.
+        // No dataset mutation. See docs/zoom_build_guide.md.
+        window.GraphLordZoom = (() => {
+            const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
+            const colors = {"1st Doctor":"#38bdf8","2nd Doctor":"#2dd4bf","3rd Doctor":"#fb7185","4th Doctor":"#f59e0b","5th Doctor":"#84cc16","6th Doctor":"#ec4899","7th Doctor":"#818cf8","8th Doctor":"#f43f5e","War Doctor":"#d97706","9th Doctor":"#22d3ee","10th Doctor":"#a78bfa","11th Doctor":"#fbbf24","12th Doctor":"#e2e8f0","13th Doctor":"#f472b6","Fugitive Doctor":"#c084fc","14th Doctor":"#60a5fa","15th Doctor":"#34d399"};
+            const bands = {
+                "-3":["#080b23","#6149bb","vortex"],"-2":["#1a0d2d","#aa63d6","rings"],"-1":["#101c2c","#81a1d5","mirror"],
+                0:["#14171e","#6b7c80","bricks"],1:["#111b2b","#647c98","city"],2:["#14241b","#6d9564","fields"],
+                3:["#142a26","#4d9d88","hills"],4:["#19232a","#839ca3","mountains"],5:["#292019","#bd9a62","arches"],
+                6:["#102739","#458aaf","earth"],7:["#090e20","#578fc5","orbit"],8:["#181c26","#98a3b5","moon"],
+                9:["#241912","#d17e4d","inner"],10:["#171a31","#a99ac5","outer"],11:["#102631","#42b6c7","future"],
+                12:["#23162d","#a77dc8","alien"],13:["#392016","#df8e52","gallifrey"]
+            };
+            const dash = {vortex:[9,5], local:[], space:[16,4,3,4], stationary:[2,5], scoop:[3,3], eddy:[4,3,1,3], variant:[2,4], origin:[], branch:[5,5], unknown:[1,6]};
+            const isDoctor = b => Object.prototype.hasOwnProperty.call(colors,b.doctor);
+            const routeOf = beats => beats.filter(b => isDoctor(b) && !b.isEcho && !b.isVariant && !b.branchId &&
+                !/^(non-plot|nonphysical|companion|variant)/i.test(b.plotScope || "") &&
+                Number.isFinite(+b.year) && Number.isFinite(+b.y));
+            const keyOf = b => (b.series || b.doctor) + ":" + b.beatId;
+            const signature = route => route.map(keyOf).join("|");
+            const linked = (a,b) => !!a && !!b && ((a.series || a.doctor) === (b.series || b.doctor) || a.isRegen);
+            const splitNames = s => String(s || "").split(/[,;]+/).map(x=>x.trim()).filter(x=>x && !/^(solo|unknown|none|n\/a)\b/i.test(x));
+            const point = b => ({x:symlogTransform(+b.year),y:+b.y,year:+b.year});
+            const mix = (a,b,t) => ({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+            const samePoint = (a,b) => Math.abs(a.x-b.x)<1e-8 && Math.abs(a.y-b.y)<1e-6;
+            const bandOf = y => Math.max(-3,Math.min(13,Math.floor(y)));
+            const actorColor = a => a.kind==="tardis" ? TARDIS : a.kind==="foe" ? FOE : FRIEND;
+            function castOf(b) {
+                const out = new Map();
+                const hasSplit = Boolean(b.friends || b.foes || b.castUnknown);
+                const friends = splitNames(hasSplit ? b.friends : b.companions);
+                const foes = splitNames(b.foes);
+                for (const name of friends) out.set(name.toLowerCase(),{name,kind:"friend",legacy:!hasSplit});
+                for (const name of foes) out.set(name.toLowerCase(),{name,kind:"foe",legacy:false});
+                return {out,friendKnown:!b.castUnknown && Boolean(hasSplit?b.friends:b.companions),foeKnown:Boolean(b.foes)};
+            }
+            // Only follow an existing personal branch when its ordered waypoint is
+            // anchored to the character's last known position. Never choose by year alone.
+            function nextIndependent(actor, worldlines) {
+                const w = worldlines.find(w=>String(w.id).toLowerCase()===actor.name.toLowerCase());
+                if (!w || !Array.isArray(w.points)) return null;
+                const matches=w.points.map((p,i)=>({p,i})).filter(o=>Number.isFinite(+o.p.year)&&Number.isFinite(+o.p.y)&&samePoint(point(o.p),actor.pos));
+                if(matches.length!==1) return null;
+                const next=w.points[matches[0].i+1];
+                if(!next || !Number.isFinite(+next.year)||!Number.isFinite(+next.y)) return null;
+                return point(next);
+            }
+            function explicitFarewell(b,name) {
+                const event=String(b.event||"").toLowerCase(), n=name.toLowerCase();
+                return event.includes("[-]") && (event.includes(n) || event.includes(n.split(" ")[0]));
+            }
+            // Model one snapshot per beat, and explicit segments for each actor.
+            // Missing cast is not departure; unknown movement is not a line.
+            function buildFrames(route, worldlines) {
+                const frames=[];
+                let actors=new Map(), prior=null, lane=0;
+                const lanes=new Map();
+                const laneOf=k=>{if(!lanes.has(k)) lanes.set(k,++lane);return lanes.get(k);};
+                route.forEach((b,i)=>{
+                    const p=point(b), continuous=linked(prior,b), cast=castOf(b);
+                    const before=continuous?actors:new Map();
+                    const next=new Map(), paths=[];
+                    const put=(k,a,connect,style)=>{
+                        next.set(k,a);
+                        const prev=before.get(k);
+                        if(connect && prev) paths.push({from:prev,to:a,style:style||b.transit||"unknown"});
+                    };
+                    // Keep detached characters at their last known point, or traverse a supplied branch.
+                    for(const [k,a] of before){
+                        if(k==="@tardis"||cast.out.has(k)) continue;
+                        const known=a.kind==="foe"?cast.foeKnown:cast.friendKnown;
+                        if(a.present && explicitFarewell(b,a.name)){
+                            put(k,{...a,pos:p,present:false,status:"farewell"},true);
+                        } else if(a.present && !known){
+                            put(k,{...a,present:false,status:"cast unknown"},false);
+                        } else if(a.present){
+                            put(k,{...a,present:false,status:"last seen"},false);
+                        } else {
+                            const independent=nextIndependent(a,worldlines);
+                            put(k,independent?{...a,pos:independent,status:"independent waypoint"}:a,Boolean(independent),"branch");
+                        }
+                    }
+                    for(const [k,a] of cast.out){
+                        const prev=before.get(k);
+                        put(k,{...a,lane:laneOf(k),pos:p,present:true,status:a.legacy?"legacy cast":"present"},Boolean(prev?.present));
+                    }
+                    const t=before.get("@tardis"), text=[b.location,b.event,b.note].join(" ");
+                    const explicitTardis=/\bTARDIS\b/i.test(text) && /\b(arriv|land|materialis|materializ|transport|carr|caravan|travel|journey|depart|take.?off|aboard|inside|console)/i.test(text);
+                    const localCarry=b.transit==="local" && /TARDIS.{0,65}(carried|transported|caravan|travell?ed|moved)|(?:carried|transported|caravan|moved).{0,65}TARDIS/i.test(text);
+                    const follows=!prior || !continuous || b.transit==="vortex" || localCarry || explicitTardis;
+                    const tNode={name:"TARDIS",kind:"tardis",lane:0,pos:follows?p:(t?.pos||p),present:follows,status:follows?(explicitTardis||localCarry?"source lead":"inferred position"):"last inferred position"};
+                    put("@tardis",tNode,Boolean(t&&follows&&t.present&&samePoint(t.pos,point(prior))),b.transit||"unknown");
+                    actors=next;
+                    frames.push({beat:b,pos:p,actors:next,paths,continuous,index:i});
+                    prior=b;
+                });
+                return frames;
+            }
+            const panel=document.createElement("section");
+            panel.id="zoomJourneyPanel"; panel.hidden=true;
+            panel.setAttribute("aria-label","Zoom journey");
+            panel.style.cssText="position:absolute;inset:0;z-index:45;background:#0a111e;display:none;overflow:hidden;border-radius:inherit;color:#f2f6ff;font-family:system-ui,sans-serif";
+            panel.innerHTML='<canvas id="zoomJourneyCanvas" aria-label="Animated personal timeline" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div style="position:absolute;top:10px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000"><div id="zoomJourneyBand" style="font:700 10px monospace;letter-spacing:.12em;color:#bfdbfe"></div><div id="zoomJourneyTitle" aria-live="polite" style="font-size:clamp(14px,2.5vw,22px);font-weight:750;margin-top:4px"></div><div id="zoomJourneyLocation" style="font-size:12px;margin-top:3px;color:#e2e8f0"></div><div id="zoomJourneyTransit" style="font:11px monospace;color:#fcd34d;margin-top:3px"></div></div><div style="position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:6px;background:#08101ddd;border:1px solid #456078;border-radius:8px;font-size:11px"><button type="button" id="zoomJourneyPrev" aria-label="Previous beat">◀</button><button type="button" id="zoomJourneyPlay" aria-label="Pause or resume">Pause</button><button type="button" id="zoomJourneyNext" aria-label="Next beat">▶</button><span id="zoomJourneyCounter"></span><span style="color:#62e69b">● Friends</span><span style="color:#ff656f">● Foes</span><span style="color:#438bff">▣ TARDIS*</span><span style="color:#aab8ca">* inferred where unknown</span><button type="button" id="zoomJourneyExit" style="margin-left:auto">Exit Zoom</button></div>';
+            canvasWrapper.appendChild(panel);
+            const el=id=>document.getElementById(id);
+            const c=el("zoomJourneyCanvas"), g=c.getContext("2d");
+            panel.querySelectorAll("button").forEach(b=>{b.style.cssText+=";border:1px solid #64748b;background:#1e293b;color:#f8fafc;border-radius:5px;padding:4px 8px;cursor:pointer";});
+            const buttons=[el("btnZoomJourney"),el("btnZoomJourneyCompact")].filter(Boolean);
+            let session=null, raf=0, last=0;
+            const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+            const speed=()=>Math.max(.12,Number(state.pulseSpeed)||.22);
+            const duration=()=>reduce()?1:Math.max(550,Math.min(3200,1050/Math.sqrt(speed())));
+            const dwell=()=>Math.max(400,Math.min(1400,700/Math.sqrt(speed())));
+            function bandName(y){return SPATIAL_BANDS.find(b=>b.band===bandOf(y))?.label||"Unknown band";}
+            function updateReadout(){
+                if(!session)return;
+                const f=session.frames[session.index], b=f.beat, leg=session.leg;
+                el("zoomJourneyBand").textContent=bandName(b.y);
+                el("zoomJourneyTitle").textContent=b.title;
+                el("zoomJourneyLocation").textContent=b.location+" · "+b.yearLabel;
+                el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title:
+                    (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(b.event?" · "+b.event:"");
+                el("zoomJourneyCounter").textContent=(session.index+1)+" / "+session.frames.length;
+                el("zoomJourneyPlay").textContent=session.playing?"Pause":"Play";
+                el("zoomJourneyPrev").disabled=!leg&&session.index===0;
+                el("zoomJourneyNext").disabled=!leg&&session.index===session.frames.length-1;
+            }
+            function paintBand(band,w,h,alpha){
+                const [base,ink,pattern]=bands[band]||bands[-3];
+                g.save();g.globalAlpha=alpha;g.fillStyle=base;g.fillRect(0,0,w,h);
+                g.strokeStyle=ink;g.fillStyle=ink;g.lineWidth=1;g.globalAlpha=alpha*.28;
+                if(["vortex","rings","orbit","outer","inner","earth","moon","alien","gallifrey"].includes(pattern)){
+                    for(let j=0;j<58;j++){const x=((j*137.51+37)%997)/997*w,y=((j*93.37+19)%613)/613*h;g.fillRect(x,y,j%5===0?2:1,j%5===0?2:1);}
+                    if(pattern==="vortex"||pattern==="rings"){for(let j=1;j<=10;j++){g.beginPath();g.ellipse(w*.5,h*.5,j*w*.074,j*h*.064,j*.15,0,Math.PI*2);g.stroke();}}
+                    else {g.beginPath();g.arc(w*.78,h*.63,Math.min(w,h)*.32,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(w*.78,h*.63,Math.min(w,h)*.43,Math.min(w,h)*.11,-.22,0,Math.PI*2);g.stroke();}
+                } else if(pattern==="bricks"){
+                    for(let y=22;y<h;y+=30){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();for(let x=(y%60?0:40);x<w;x+=80){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+30);g.stroke();}}
+                } else if(["city","future","arches","mirror"].includes(pattern)){
+                    for(let j=0;j<21;j++){let x=j*w/20,bh=h*(.14+((j*7)%11)/30);g.strokeRect(x,h-bh,w/24,bh);if(pattern==="future"){g.beginPath();g.moveTo(x,h-bh);g.lineTo(x+w/48,h-bh-28);g.lineTo(x+w/24,h-bh);g.stroke();}}
+                } else {
+                    for(let j=0;j<5;j++){g.beginPath();g.moveTo(0,h*.65+j*19);for(let x=0;x<=w;x+=12)g.lineTo(x,h*.65+j*19+Math.sin(x/w*8+j*.7)*h*.10);g.stroke();}
+                }
+                g.restore();
+            }
+            // Trails share world coordinates; actor lanes are screen offsets only.
+            function laneOffset(a,w,h){
+                if(a.kind==="tardis")return {x:-22,y:-26};
+                const n=a.lane||1, col=(n-1)%3, row=Math.floor((n-1)/3)%5;
+                return {x:(col-1)*28,y:26+row*18};
+            }
+            function drawLine(a,b,color,style,width,alpha,project,offset={x:0,y:0}){
+                const p=project(a),q=project(b);
+                g.save();g.strokeStyle=color;g.lineWidth=width;g.globalAlpha=alpha;g.setLineDash(dash[style]||dash.unknown);
+                g.beginPath();g.moveTo(p.x+offset.x,p.y+offset.y);g.lineTo(q.x+offset.x,q.y+offset.y);g.stroke();g.restore();
+            }
+            function drawNode(a,p,alpha,w,h){
+                if(p.x<-40||p.x>w+40||p.y<-40||p.y>h+40||alpha<.02)return;
+                g.save();g.globalAlpha=alpha;g.fillStyle=actorColor(a);g.strokeStyle="#f2f6ff";g.lineWidth=1.1;
+                if(a.kind==="tardis"){g.fillRect(p.x-6,p.y-9,12,18);g.strokeRect(p.x-6,p.y-9,12,18);g.strokeRect(p.x-4,p.y-6,8,5);}
+                else{g.beginPath();g.arc(p.x,p.y,5,0,Math.PI*2);g.fill();g.stroke();}
+                g.font="11px system-ui";g.textAlign=p.x>w*.66?"right":"left";g.textBaseline="middle";
+                g.fillStyle="#e6f0ff";g.shadowColor="#000";g.shadowBlur=3;
+                const tag=a.name+(a.present?"":a.status==="cast unknown"?" ?":" ·");
+                g.fillText(tag,p.x+(p.x>w*.66?-9:9),p.y);g.restore();
+            }
+            function render(){
+                if(!session||!g)return;
+                const rect=panel.getBoundingClientRect(), w=Math.max(1,rect.width),h=Math.max(1,rect.height), dpr=Math.min(2,window.devicePixelRatio||1);
+                if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+                g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+                const fs=session.frames, leg=session.leg, current=fs[session.index], lo=leg?fs[leg.lo]:current,hi=leg?fs[leg.hi]:current;
+                const t=leg?(leg.p*leg.p*(3-2*leg.p)):1;
+                const connected=!leg||hi.continuous;
+                const pos=leg?(connected?mix(lo.pos,hi.pos,t):(t<.5?lo.pos:hi.pos)):current.pos;
+                const refLo=leg?lo:(fs[Math.max(0,session.index-1)]||current),refHi=leg?hi:current;
+                const dx=Math.abs(refHi.pos.x-refLo.pos.x),dy=Math.abs(refHi.pos.y-refLo.pos.y);
+                const sx=Math.min(180000,Math.max(18,w*.32/Math.max(.001,dx))),sy=Math.min(260,Math.max(20,h*.25/Math.max(.12,dy)));
+                const project=p=>({x:w*.5+(p.x-pos.x)*sx,y:h*.48-(p.y-pos.y)*sy});
+                const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
+                paintBand(ba,w,h,1);
+                if(ba!==bb)paintBand(bb,w,h,t);
+                g.save();g.globalAlpha=.16;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();g.moveTo(0,h*.48);g.lineTo(w,h*.48);g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();g.restore();
+                const end=leg?leg.lo:session.index;
+                for(let i=Math.max(1,end-120);i<=end;i++){
+                    const f=fs[i],a=fs[i-1];if(!f.continuous)continue;
+                    const fade=Math.max(.18,1-(end-i)/145);
+                    for(const path of f.paths){drawLine(path.from.pos,path.to.pos,actorColor(path.to),path.style,1.5,fade*.8,project,laneOffset(path.to,w,h));}
+                    drawLine(a.pos,f.pos,colors[f.beat.doctor],f.beat.transit,3,fade,project);
+                }
+                if(leg&&connected){
+                    for(const path of hi.paths)drawLine(path.from.pos,mix(path.from.pos,path.to.pos,t),actorColor(path.to),path.style,1.7,.85,project,laneOffset(path.to,w,h));
+                    drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.transit,3.2,1,project);
+                }
+                const displayed=leg?(connected?lo.actors:(t<.5?lo.actors:hi.actors)):current.actors;
+                const drawn=new Set();
+                for(const [k,a] of displayed){
+                    const dest=leg&&connected?hi.actors.get(k):null, path=leg&&connected?hi.paths.find(v=>v.to===dest):null;
+                    const ap=path?mix(path.from.pos,path.to.pos,t):a.pos, offset=laneOffset(a,w,h),q=project(ap);
+                    let alpha=a.present?1:.58;
+                    if(leg&&connected&&!path&&dest?.present&&!a.present)alpha*=1-t;
+                    drawNode(a,{x:q.x+offset.x,y:q.y+offset.y},alpha,w,h);drawn.add(k);
+                }
+                if(leg&&connected)for(const [k,a] of hi.actors){
+                    const old=lo.actors.get(k), path=hi.paths.find(v=>v.to===a);
+                    if(drawn.has(k)&&!(a.present&&!old?.present&&!path))continue;
+                    if(!drawn.has(k)||a.present){const q=project(a.pos),o=laneOffset(a,w,h);drawNode(a,{x:q.x+o.x,y:q.y+o.y},t,w,h);}
+                }
+                const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
+                const q=project(pos);g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2;g.shadowColor=g.fillStyle;g.shadowBlur=14;
+                g.beginPath();g.arc(q.x,q.y,9,0,Math.PI*2);g.fill();g.stroke();g.shadowBlur=0;g.font="bold 12px system-ui";g.fillStyle="#fff";g.textAlign="center";g.fillText(doctor,q.x,q.y-16);g.restore();
+            }
+            function queue(){if(session&&!raf){last=0;raf=requestAnimationFrame(tick);}}
+            function begin(dir,manual){
+                if(!session)return;
+                if(manual)session.playing=false;
+                if(session.leg){session.leg.goal=dir>0?1:0;session.leg.frozen=false;session.leg.manual=manual;updateReadout();queue();return;}
+                const to=session.index+dir;
+                if(to<0||to>=session.frames.length){session.playing=false;updateReadout();return;}
+                session.leg={lo:Math.min(session.index,to),hi:Math.max(session.index,to),p:dir>0?0:1,goal:dir>0?1:0,frozen:false,manual};
+                updateReadout();queue();
+            }
+            function tick(now){
+                raf=0;if(!session)return;
+                if(signature(routeOf(getFilteredBeats()))!==session.sig){close();return;}
+                const dt=last?Math.min(80,now-last):0;last=now;
+                const leg=session.leg;
+                if(leg&&!leg.frozen){
+                    const dir=leg.goal===1?1:-1;
+                    leg.p=reduce()?leg.goal:Math.max(0,Math.min(1,leg.p+dir*dt/duration()));
+                    if(leg.p===leg.goal){
+                        session.index=leg.goal===1?leg.hi:leg.lo;
+                        session.leg=null;session.until=now+dwell();
+                        updateReadout();
+                        if(session.index===session.frames.length-1)session.playing=false;
+                        updateReadout();
+                    }
+                }else if(!leg&&session.playing&&now>=session.until){begin(1,false);}
+                render();
+                if(session&&(session.playing||(session.leg&&!session.leg.frozen))&&!raf)raf=requestAnimationFrame(tick);
+            }
+            function playPause(){
+                if(!session)return;
+                session.playing=!session.playing;
+                if(session.leg)session.leg.frozen=!session.playing;
+                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;}session.until=performance.now()+200;}
+                updateReadout();render();if(session.playing)queue();
+            }
+            function open(){
+                const route=routeOf(getFilteredBeats());
+                if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
+                stopTour();if(state.pulseAnimId)togglePulse();if(state.threeDAutoSpin)stop3DAutoSpin();
+                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),until:performance.now()+900};
+                panel.hidden=false;panel.style.display="block";
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="EXIT ZOOM";});
+                updateReadout();render();if(session.playing)queue();
+            }
+            function close(){
+                if(!session)return;
+                if(raf)cancelAnimationFrame(raf);
+                raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="ZOOM";});
+                resizeAndRender();
+            }
+            buttons.forEach(b=>b.addEventListener("click",()=>session?close():open()));
+            el("zoomJourneyPrev").addEventListener("click",()=>begin(-1,true));
+            el("zoomJourneyNext").addEventListener("click",()=>begin(1,true));
+            el("zoomJourneyPlay").addEventListener("click",playPause);
+            el("zoomJourneyExit").addEventListener("click",close);
+            for(const [id,dir] of [["btnPrevStep",-1],["btnNextStep",1],["btnPrevStepCompact",-1],["btnNextStepCompact",1]]){
+                el(id)?.addEventListener("click",e=>{if(session){e.preventDefault();e.stopImmediatePropagation();begin(dir,true);}},true);
+            }
+            for(const id of ["btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D"]){
+                el(id)?.addEventListener("click",()=>{if(session)close();},true);
+            }
+            // A paused view must also be invalidated by filter changes and imports.
+            const check=()=>{if(session&&signature(routeOf(getFilteredBeats()))!==session.sig)close();};
+            document.addEventListener("click",check);
+            document.addEventListener("change",check);
+            document.addEventListener("keydown",e=>{if(session&&e.key==="Escape")close();});
+            window.addEventListener("resize",()=>{if(session)render();});
+            if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
+            // Small read-only seam for regression tests; no mutation of the datasets.
+            return {close,routeOf,buildFrames,castOf,bandOf,dash,colors,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null}:null};
+        })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
         else bootApp();
