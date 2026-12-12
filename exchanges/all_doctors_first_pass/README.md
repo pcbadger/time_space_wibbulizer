@@ -27,3 +27,6 @@ Tardis Wiki planet pages matched by story title to v4 rows: 34 hits. Most pages 
 
 ## owner_changes_log_v1.csv (12 Dec 09:50)
 Planetoid 50 row (D10 row1110) changed to Planetoid 50, y 12 on The Dude's instruction. The Glass Princess rows for Doctors 4-8 changed from placeholder to "Unnamed planet (Clio's planet, at war with Dolmara)", y 12, from the Tardis Wiki page he supplied (one story, eight Doctors visit; year left as is). Old and new values logged.
+
+## short_stories_epub_checks_v1.csv (Short Stories zip, 6 epubs)
+None is a Third Doctor story. Continuity Errors: the Doctor appears only as a subject of a 2643 lecture (hold on both existing rows). No v4 row changed.
