@@ -413,3 +413,6 @@ Chas accepted both date proposals (1688 narrated event, frame separately unknown
 
 ## Round 117 (Chas readback 7641009198 of round 116)
 cast_draft_v4.csv (builder build_cast_draft_v4.py; v3 untouched): story_cast relabelled raw_candidate_cast (raw, never effective; rows 468, 577, 578 still list the held name there). beat_exceptions split into structured beat_scope, beat_effective_cast, beat_disposition. Echoes of Grey later frame: effective cast blank, disposition hold (no literal 'unknown (held)' key). Row468 carries a structured frame_visit_hold. Publisher URLs added to rows 468, 577, 578, 501. Effective carry identical to v3; counts 110 / 56 / 1 / 1. Chas proposes Gate 7 as bounded research closure (not comprehensive cast verification), keeping the 56 unknown and the scope holds; the gate is his to accept. Date proposals still pending integration.
+
+## Round 118 (Vortex 157 follow-up)
+vortex157_check_v1.csv: the Vortex 157 issue page and the Zoe-reunion news page were read for Phantom Piper context (Chas tip). Neither mentions Phantom Piper or a Zoe/Jamie reunion in it; the PDF page 16 could not be fetched (permission withdrawn). Row578 Zoe stays held. Not found is not a negative. No other change.
