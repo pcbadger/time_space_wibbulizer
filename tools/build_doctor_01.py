@@ -33,6 +33,8 @@ Conversion rules (see docs/build_guide.md section 6.5):
     change is listed in exchanges/first_doctor/doctor_01_build/slim_notes_audit.csv.
 """
 import csv, json, sys, os, re, argparse, io
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import confidence_rating
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "exchanges", "first_doctor", "guide_conformance", "conformed_candidate.csv")
@@ -319,6 +321,7 @@ def build():
         for k in [k for k, v in b.items() if v in (None, "", [], {})]:
             del b[k]
     BUILD_EXTRA["audit"], BUILD_EXTRA["legacy"], BUILD_EXTRA["dropped"] = audit, legacy, dropped
+    confidence_rating.apply(beats)  # dateConfidence / locationConfidence, derived from flags (The Dude, 12 Dec 2026)
     return {
         "doctorIndex": 1,
         "doctor": "1st Doctor",

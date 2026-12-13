@@ -329,6 +329,8 @@
                     <button id="btnNextStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Next Step">▶</button>
                     <button id="btnPlayTourCompact" class="console-key bg-emerald-600 text-white hover:bg-emerald-500">📈</button>
                     <button id="btnPlayTourStaticCompact" class="console-key bg-teal-700 text-white hover:bg-teal-600" title="Plot Without Moving Space Anchor or Temporal Orbit">📍</button>
+                    <button type="button" id="btnZoomJourneyCompact" class="console-key bg-sky-700 text-white" aria-pressed="false" title="Follow the Doctor through time and space">🧐</button>
+                    <button type="button" id="btnZoomPortraitsCompact" class="console-key bg-slate-800 text-slate-200" title="Load local Zoom character portraits (filenames match character names)" aria-label="Load Zoom portraits">🖼️</button>
                     <button id="btnPulseTraceCompact" class="console-key bg-amber-600 text-white hover:bg-amber-500">✨</button>
                 </div>
 
@@ -511,6 +513,8 @@
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
                     <button id="btnPlayTour" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Follows Space & Time Anchors)">📈</button>
                     <button id="btnPlayTourStatic" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Keeps Space Anchor & Temporal Orbit Fixed)">📍</button>
+                    <button type="button" id="btnZoomJourney" class="phys-btn state-on" aria-pressed="false" title="Zoom journey — follow the Doctor">🧐</button>
+                    <button type="button" id="btnZoomPortraits" class="phys-btn state-on" title="Load local Zoom character portraits (filenames match character names)" aria-label="Load Zoom portraits">🖼️</button>
                     <button id="btnPulseTrace" class="phys-btn state-on" title="Pulse Trajectory Trace with Glowing Trail">✨</button>
                     <button id="btnFade" class="phys-btn state-on" title="Gradually Fade Earlier/Distant Stories">🌘</button>
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
@@ -1676,6 +1680,7 @@
             canvas.height = h * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             drawChart(w, h);
+            window.GraphLordZoom?.refresh();
         }
 
         function drawChart(width, height) {
@@ -2484,6 +2489,7 @@
             const resolvedSeries = b.series || b.doctor || "Spin-Offs";
             return {
                 beatId: b.beatId || b.id || `B-${idx + 1}`,
+                storyId: b.storyId == null ? "" : String(b.storyId).trim(),
                 doctor: b.doctor || resolvedSeries,
                 series: resolvedSeries,
                 era: b.era || "Imported",
@@ -2497,6 +2503,7 @@
                 friends: b.friends || "",
                 foes: b.foes || "",
                 castUnknown: Boolean(b.conformedDataset && !b.companions && !b.friends && !b.foes),
+                zoomCastKnown: Boolean(b.companions || b.friends || b.foes),
                 event: b.event || "",
                 note: b.note || "",
                 category: cat,
@@ -2539,6 +2546,7 @@
         }
 
         function applyLoadedBeatArray(rawBeats, sourceLabel, branches = []) {
+            window.GraphLordZoom?.close();
             const allBeats = rawBeats.map((b, i) => normalizeImportedBeat(b, i));
             NON_PLOT_BEATS = allBeats.filter(isNonPlotBeat);
             TIMELINE_BEATS = allBeats.filter((b) => !isNonPlotBeat(b));
@@ -3286,6 +3294,7 @@
             const btn = document.getElementById(btnId);
             if (btn) btn.className = state[propKey] ? "phys-btn state-highlight" : "phys-btn state-on";
             if (!state.soniPitch) telemetrySynth.stopContinuousGlide();
+            if (window.GraphLordZoom?.inspect()) { window.GraphLordZoom.previewAudio(); return; }
             if (state[propKey]) {
                 const list = getFilteredBeats();
                 const cur = list.find((b) => b.beatId === state.selectedBeatId) || list[0];
@@ -3390,6 +3399,633 @@
             resizeAndRender();
             autoLoadFolderAssets();
         }
+
+
+        // Zoom journey v10 — independent 2D presentation of the existing mainline data.
+        // No dataset mutation. See docs/zoom_build_guide.md.
+        window.GraphLordZoom = (() => {
+            const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
+            const colors = {"1st Doctor":"#38bdf8","2nd Doctor":"#2dd4bf","3rd Doctor":"#fb7185","4th Doctor":"#f59e0b","5th Doctor":"#84cc16","6th Doctor":"#ec4899","7th Doctor":"#818cf8","8th Doctor":"#f43f5e","War Doctor":"#d97706","9th Doctor":"#22d3ee","10th Doctor":"#a78bfa","11th Doctor":"#fbbf24","12th Doctor":"#e2e8f0","13th Doctor":"#f472b6","Fugitive Doctor":"#c084fc","14th Doctor":"#60a5fa","15th Doctor":"#34d399"};
+            const bands = {
+                "-3":["#080b23","#6149bb","vortex"],"-2":["#1a0d2d","#aa63d6","rings"],"-1":["#101c2c","#81a1d5","mirror"],
+                0:["#14171e","#6b7c80","bricks"],1:["#111b2b","#647c98","city"],2:["#14241b","#6d9564","fields"],
+                3:["#142a26","#4d9d88","hills"],4:["#19232a","#839ca3","mountains"],5:["#292019","#bd9a62","arches"],
+                6:["#102739","#458aaf","earth"],7:["#090e20","#578fc5","orbit"],8:["#181c26","#98a3b5","moon"],
+                9:["#241912","#d17e4d","inner"],10:["#171a31","#a99ac5","outer"],11:["#102631","#42b6c7","future"],
+                12:["#23162d","#a77dc8","alien"],13:["#392016","#df8e52","gallifrey"]
+            };
+            const dash = {vortex:[], local:[6,4], space:[16,4,3,4], stationary:[2,5], scoop:[3,3], eddy:[4,3,1,3], variant:[2,4], origin:[], branch:[5,5], unknown:[]};
+            const isDoctor = b => Object.prototype.hasOwnProperty.call(colors,b.doctor);
+            const routeOf = beats => beats.filter(b => isDoctor(b) && !b.isEcho && !b.isVariant && !b.branchId &&
+                !/^(non-plot|nonphysical|companion|variant)/i.test(b.plotScope || "") &&
+                Number.isFinite(+b.year) && Number.isFinite(+b.y));
+            const keyOf = b => (b.series || b.doctor) + ":" + b.beatId;
+            const signature = route => route.map(keyOf).join("|");
+            const regenOrder=["1st Doctor","2nd Doctor","3rd Doctor","4th Doctor","5th Doctor","6th Doctor","7th Doctor","8th Doctor","War Doctor","9th Doctor","10th Doctor","11th Doctor","12th Doctor","13th Doctor","14th Doctor","15th Doctor"];
+            const linked = (a,b) => !!a && !!b && ((a.series || a.doctor) === (b.series || b.doctor) ||
+                (a.isRegen && regenOrder.includes(a.doctor) && regenOrder[regenOrder.indexOf(a.doctor)+1]===b.doctor));
+            const splitNames = s => String(s || "").split(/[,;]+/).map(x=>x.trim()).filter(x=>x && !/^(solo|unknown|none|n\/a)\b/i.test(x));
+            const point = b => ({x:+b.year,y:+b.y,year:+b.year});
+            const mix = (a,b,t) => ({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:(a.z||0)+((b.z||0)-(a.z||0))*t});
+            const samePoint = (a,b) => Math.abs(a.x-b.x)<1e-6 && Math.abs(a.y-b.y)<1e-6;
+            const bandOf = y => Math.max(-3,Math.min(13,Math.floor(y)));
+            const actorColor = a => a.kind==="tardis" ? TARDIS : a.kind==="foe" ? FOE : FRIEND;
+            function castOf(b) {
+                const out = new Map();
+                const hasSplit = Boolean(b.friends || b.foes || b.castUnknown);
+                const friends = b.zoomCastKnown===false ? [] : splitNames(hasSplit ? b.friends : b.companions);
+                const foes = splitNames(b.foes);
+                for (const name of friends) out.set(name.toLowerCase(),{name,kind:"friend",legacy:!hasSplit});
+                for (const name of foes) out.set(name.toLowerCase(),{name,kind:"foe",legacy:false});
+                return {out,friendKnown:b.zoomCastKnown!==false && !b.castUnknown && Boolean(hasSplit?b.friends:b.companions),foeKnown:Boolean(b.foes)};
+            }
+            // Only follow an existing personal branch when its ordered waypoint is
+            // anchored to the character's last known position. Never choose by year alone.
+            function nextIndependent(actor, worldlines) {
+                const w = worldlines.find(w=>String(w.id).toLowerCase()===actor.name.toLowerCase());
+                if (!w || !Array.isArray(w.points)) return null;
+                const matches=w.points.map((p,i)=>({p,i})).filter(o=>Number.isFinite(+o.p.year)&&Number.isFinite(+o.p.y)&&samePoint(point(o.p),actor.pos));
+                if(matches.length!==1) return null;
+                const next=w.points[matches[0].i+1];
+                if(!next || !Number.isFinite(+next.year)||!Number.isFinite(+next.y)) return null;
+                return point(next);
+            }
+            function explicitFarewell(b,name) {
+                const event=String(b.event||"").toLowerCase(), n=name.toLowerCase();
+                return event.includes("[-]") && (event.includes(n) || event.includes(n.split(" ")[0]));
+            }
+            // Model one snapshot per beat, and explicit segments for each actor.
+            // Missing cast is not departure; unknown movement is not a line.
+            // Relative personal-duration proxy, not an estimate of actual age.
+            // Explicit IDs take precedence; legacy rows may lack them.
+            function sameStory(a,b){
+                if(!a||!b||(a.series||a.doctor)!==(b.series||b.doctor)||(a.category||"")!==(b.category||""))return false;
+                const aid=String(a.storyId??"").trim(),bid=String(b.storyId??"").trim();
+                if(aid&&bid)return aid===bid;
+                const base=x=>String(x.title||"").split("(")[0].trim().toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g," ");
+                const at=base(a),bt=base(b);
+                return !!at&&at!=="untitled story"&&at===bt;
+            }
+            function personalGap(a,b){return sameStory(a,b)?.5:1;}
+            function buildFrames(route, worldlines) {
+                const frames=[];
+                let actors=new Map(), prior=null, lane=0, personal=0;
+                const lanes=new Map();
+                const laneOf=k=>{if(!lanes.has(k)) lanes.set(k,++lane);return lanes.get(k);};
+                route.forEach((b,i)=>{
+                    if(prior)personal+=personalGap(prior,b);
+                    const p={...point(b),z:personal}, continuous=linked(prior,b), cast=castOf(b);
+                    const before=continuous?actors:new Map();
+                    const next=new Map(), paths=[];
+                    const put=(k,a,connect,style)=>{
+                        next.set(k,a);
+                        const prev=before.get(k);
+                        if(connect && prev) paths.push({from:prev,to:a,style:style||b.transit||"unknown"});
+                    };
+                    // Keep detached characters at their last known point, or traverse a supplied branch.
+                    for(const [k,a] of before){
+                        if(k==="@tardis"||cast.out.has(k)) continue;
+                        const known=a.kind==="foe"?cast.foeKnown:cast.friendKnown;
+                        if(a.present && explicitFarewell(b,a.name)){
+                            put(k,{...a,pos:p,present:false,status:"farewell"},true);
+                        } else if(a.present && !known){
+                            put(k,{...a,present:false,status:"cast unknown"},false);
+                        } else if(a.present){
+                            put(k,{...a,present:false,status:"last seen"},false);
+                        } else {
+                            const independent=nextIndependent(a,worldlines);
+                            put(k,independent?{...a,pos:{...independent,z:personal},status:"independent waypoint"}:a,Boolean(independent),"branch");
+                        }
+                    }
+                    for(const [k,a] of cast.out){
+                        const prev=before.get(k);
+                        put(k,{...a,lane:laneOf(k),pos:p,present:true,status:a.legacy?"legacy cast":"present"},Boolean(prev?.present));
+                    }
+                    const t=before.get("@tardis"), text=[b.location,b.event,b.note].join(" ");
+                    const explicitTardis=/\bTARDIS\b/i.test(text) && /\b(arriv|land|materialis|materializ|transport|carr|caravan|travel|journey|depart|take.?off|aboard|inside|console)/i.test(text);
+                    const localCarry=b.transit==="local" && /TARDIS.{0,65}(carried|transported|caravan|travell?ed|moved)|(?:carried|transported|caravan|moved).{0,65}TARDIS/i.test(text);
+                    const separated=/\b(?:left|leaves?|leaving|stranded|abandoned)\s+(?:the\s+)?TARDIS\s+behind\b|\bTARDIS\s+(?:is |was )?(?:left behind|remains behind|stays behind)\b/i.test(text);
+                    const mode=b.transit||"unknown";
+                    // Missing transit is not evidence that the TARDIS was left behind.
+                    // Local movement follows by default only as a Zoom display assumption.
+                    const follows=!prior || !continuous || (!separated && (localCarry || explicitTardis || ["vortex","origin","local","stationary","unknown"].includes(mode)));
+                    const tNode={name:"TARDIS",kind:"tardis",lane:0,pos:follows?p:(t?.pos||p),present:follows,status:follows?(explicitTardis||localCarry?"source lead":"inferred position"):"last inferred position"};
+                    put("@tardis",tNode,Boolean(t&&follows&&t.present&&prior&&samePoint(t.pos,point(prior))),["vortex","origin","unknown"].includes(mode)?"vortex":mode);
+                    actors=next;
+                    frames.push({beat:b,pos:p,actors:next,paths,continuous,index:i});
+                    prior=b;
+                });
+                return frames;
+            }
+            const panel=document.createElement("section");
+            panel.id="zoomJourneyPanel"; panel.hidden=true;
+            panel.setAttribute("aria-label","Zoom journey");
+            panel.style.cssText="position:absolute;inset:0;z-index:45;background:#0a111e;display:none;overflow:hidden;border-radius:inherit;color:#f2f6ff;font-family:system-ui,sans-serif";
+            panel.innerHTML='<canvas id="zoomJourneyCanvas" aria-label="Animated personal timeline" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div style="position:absolute;top:10px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000"><div id="zoomJourneyBand" style="font:700 10px monospace;letter-spacing:.12em;color:#bfdbfe"></div><div id="zoomJourneyTitle" aria-live="polite" style="font-size:clamp(14px,2.5vw,22px);font-weight:750;margin-top:4px"></div><div id="zoomJourneyTransit" style="font:11px monospace;color:#fcd34d;margin-top:3px"></div></div><div id="zoomJourneyArrival" role="status" style="position:absolute;top:48%;left:50%;transform:translate(20px,-115%);max-width:min(40%,300px);padding:7px 10px;border:1px solid #94a3b8;border-radius:6px;background:#08101de8;color:#f1f5f9;box-shadow:0 3px 14px #0008;pointer-events:none;font-size:12px;line-height:1.35;opacity:0;transition:opacity .18s ease;white-space:pre-line;overflow-wrap:anywhere"></div><div style="position:absolute;left:12px;bottom:10px;display:flex;flex-direction:column;gap:3px;padding:6px 9px;border-radius:6px;background:#08101dd9;color:#e2e8f0;font:12px monospace;pointer-events:none"><span>YEAR: <strong id="zoomJourneyYear"></strong></span><span title="Illustrative estimate from ordinal spatial bands, not measured geography">MILES FROM TOTTER&#39;S LANE: <strong id="zoomJourneyMiles"></strong></span></div><div id="zoomJourneyCounter" style="position:absolute;right:12px;bottom:10px;font:11px monospace;color:#bac9df;pointer-events:none"></div>';
+            canvasWrapper.appendChild(panel);
+            const el=id=>document.getElementById(id);
+            const c=el("zoomJourneyCanvas"), g=c.getContext("2d");
+            const plotButtons=[el("btnPlayTour"),el("btnPlayTourCompact")].filter(Boolean);
+            let plotPresentation=[];
+            const curveButton=el("btnSplineCurve");
+            const dpad=el("threeDPopupPanel");
+            let savedDpadZ=null;
+            let previousCurvePresentation=null;
+            const buttons=[el("btnZoomJourney"),el("btnZoomJourneyCompact")].filter(Boolean);
+            const portraitButtons=[el("btnZoomPortraits"),el("btnZoomPortraitsCompact")].filter(Boolean);
+            const portraits=new Map();
+            const portraitKey=name=>String(name||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+            const portraitFileKey=name=>portraitKey(String(name||"").replace(/\.[^.]+$/,""));
+            // Local-only, optional images; no remote lookup or data edits.
+            const picker=document.createElement("input");
+            picker.id="zoomPortraitPicker";picker.type="file";picker.accept="image/png,image/jpeg,image/webp,image/gif";picker.multiple=true;picker.hidden=true;picker.setAttribute("aria-label","Select local character portraits");
+            panel.appendChild(picker);
+            portraitButtons.forEach(b=>b.addEventListener("click",()=>picker.click()));
+            picker.addEventListener("change",()=>{
+                for(const file of Array.from(picker.files||[])){
+                    const key=portraitFileKey(file.name);
+                    if(!key||!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)||file.size>10*1024*1024)continue;
+                    const img=new Image(),url=URL.createObjectURL(file);
+                    img.onload=()=>{portraits.set(key,img);URL.revokeObjectURL(url);refresh();};
+                    img.onerror=()=>URL.revokeObjectURL(url);
+                    img.src=url;
+                }
+                picker.value="";
+            });
+            function portraitFor(name){return portraits.get(portraitKey(name));}
+            function drawPortrait(name,p,r,color){
+                const img=portraitFor(name);
+                if(!img||!img.naturalWidth||!img.naturalHeight)return false;
+                const side=Math.min(img.naturalWidth,img.naturalHeight);
+                g.save();g.beginPath();g.arc(p.x,p.y,r,0,Math.PI*2);g.clip();
+                g.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,p.x-r,p.y-r,r*2,r*2);
+                g.restore();g.save();g.beginPath();g.arc(p.x,p.y,r,0,Math.PI*2);g.strokeStyle=color;g.lineWidth=2;g.stroke();g.restore();
+                return true;
+            }
+            let session=null, raf=0, last=0;
+            const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+            const speed=()=>Math.max(.12,Number(state.pulseSpeed)||.22);
+            // Distance changes travel time, never the camera magnification.
+            const VIEW_SCALE=Object.freeze({sx:1,sy:60}); // base CSS pixels per year / spatial band
+            const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+            // Ordinal bands are not geographic coordinates. Illustrative only.
+            const mileRanges=[[0,2],[2,25],[25,100],[100,350],[100,650],[100,2500],[1500,12450],[100,22000],[225000,252000],[252000,300000000],[390000000,3700000000]];
+            function mileage(y){
+                if(y<0)return "¯\\_(ツ)_/¯";
+                if(y>=13)return "⏰";
+                if(y>=12)return "😵‍💫";
+                if(y>=11)return "🚀";
+                const band=Math.floor(y),fraction=y-band,[a,b]=mileRanges[band];
+                const n=a+(b-a)*fraction;
+                if(n===0)return "0";
+                const precision=n>=100?Math.pow(10,Math.floor(Math.log10(n))-1):n>=10?1:.1;
+                return "≈ "+(Math.round(n/precision)*precision).toLocaleString("en-GB",{maximumFractionDigits:1});
+            }
+            function yearText(year){
+                return Math.trunc(Math.abs(year)).toLocaleString("en-GB")+(year<0?" BCE":" CE");
+            }
+            function focusScale(time=state.baseTimeFocusT,space=state.baseSpaceFocus){
+                return {sx:VIEW_SCALE.sx*Math.pow(100,clamp(Number(time)||0,0,1)),sy:VIEW_SCALE.sy*clamp(Number(space)||1,1,60)};
+            }
+            function nodeScale(time=state.baseTimeFocusT,space=state.baseSpaceFocus){
+                const f=focusScale(time,space);
+                return Math.min(3,Math.pow(Math.max(f.sx/VIEW_SCALE.sx,f.sy/VIEW_SCALE.sy),.30));
+            }
+            function trailWidth(width){return width*clamp(Number(state.lineWidthScale)||1,.5,2.5);}
+            function actorTrailAlpha(kind,age){
+                return kind==="tardis"||!state.fadeEnabled?1:Math.max(.12,1-age/24);
+            }
+            function travelDuration(a,b,rate=1){
+                const distance=Math.hypot((b.x-a.x)*VIEW_SCALE.sx,(b.y-a.y)*VIEW_SCALE.sy);
+                return Math.max(450,Math.min(12000,(700+550*Math.log10(1+distance/120))/Math.sqrt(Math.max(.12,Number(rate)||1))));
+            }
+            const duration=leg=>reduce()?1:travelDuration(session.frames[leg.lo].pos,session.frames[leg.hi].pos,speed());
+            const dwell=()=>Math.max(400,Math.min(1400,700/Math.sqrt(speed())));
+            function bandName(y){return SPATIAL_BANDS.find(b=>b.band===bandOf(y))?.label||"Unknown band";}
+            function updateReadout(){
+                if(!session)return;
+                const f=session.frames[session.index], b=f.beat, leg=session.leg;
+                el("zoomJourneyBand").textContent=bandName(b.y);
+                el("zoomJourneyTitle").textContent=b.title;
+                const arrival=el("zoomJourneyArrival");
+                arrival.textContent=b.location+"\n"+b.yearLabel;
+                arrival.style.opacity=leg?"0":"0.5";
+                el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
+                    (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(b.event?" · "+b.event:"");
+                el("zoomJourneyCounter").textContent=(session.index+1)+" / "+session.frames.length;
+                plotButtons.forEach(btn=>{btn.textContent=session.playing?"⏸":"▶";btn.title=session.playing?"Pause Zoom journey":"Resume Zoom journey";btn.setAttribute("aria-label",btn.title);});
+                const counter=el("stepCounter");if(counter)counter.textContent="ZOOM "+(session.index+1)+" / "+session.frames.length;
+                if(!leg)updateInspector(b);
+            }
+            function paintBand(band,w,h,alpha){
+                const [base,ink,pattern]=bands[band]||bands[-3];
+                g.save();g.globalAlpha=alpha;g.fillStyle=base;g.fillRect(0,0,w,h);
+                g.strokeStyle=ink;g.fillStyle=ink;g.lineWidth=1;g.globalAlpha=alpha*.28;
+                if(["vortex","rings","orbit","outer","inner","earth","moon","alien","gallifrey"].includes(pattern)){
+                    for(let j=0;j<58;j++){const x=((j*137.51+37)%997)/997*w,y=((j*93.37+19)%613)/613*h;g.fillRect(x,y,j%5===0?2:1,j%5===0?2:1);}
+                    if(pattern==="vortex"||pattern==="rings"){for(let j=1;j<=10;j++){g.beginPath();g.ellipse(w*.5,h*.5,j*w*.074,j*h*.064,j*.15,0,Math.PI*2);g.stroke();}}
+                    else {g.beginPath();g.arc(w*.78,h*.63,Math.min(w,h)*.32,0,Math.PI*2);g.stroke();g.beginPath();g.ellipse(w*.78,h*.63,Math.min(w,h)*.43,Math.min(w,h)*.11,-.22,0,Math.PI*2);g.stroke();}
+                } else if(pattern==="bricks"){
+                    for(let y=22;y<h;y+=30){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();for(let x=(y%60?0:40);x<w;x+=80){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+30);g.stroke();}}
+                } else if(["city","future","arches","mirror"].includes(pattern)){
+                    for(let j=0;j<21;j++){let x=j*w/20,bh=h*(.14+((j*7)%11)/30);g.strokeRect(x,h-bh,w/24,bh);if(pattern==="future"){g.beginPath();g.moveTo(x,h-bh);g.lineTo(x+w/48,h-bh-28);g.lineTo(x+w/24,h-bh);g.stroke();}}
+                } else {
+                    for(let j=0;j<5;j++){g.beginPath();g.moveTo(0,h*.65+j*19);for(let x=0;x<=w;x+=12)g.lineTo(x,h*.65+j*19+Math.sin(x/w*8+j*.7)*h*.10);g.stroke();}
+                }
+                g.restore();
+            }
+            // Trails share world coordinates; actor lanes are screen offsets only.
+            function laneOffset(a,w,h){
+                const k=nodeScale()*(portraits.size?1.8:1);
+                if(a.kind==="tardis")return {x:-11*k,y:-15*k};
+                const n=a.lane||1, col=(n-1)%2, row=Math.floor((n-1)/2)%6;
+                return {x:(col?10:-10)*k,y:(13+row*12)*k};
+            }
+            function drawLine(a,b,color,style,width,alpha,project,offset={x:0,y:0},sample=null,endT=1){
+                g.save();g.strokeStyle=color;g.lineWidth=trailWidth(width);g.globalAlpha=alpha;g.setLineDash(dash[style]||dash.unknown);
+                g.beginPath();
+                const count=sample&&state.curveMode?24:1;
+                if(project.segment){
+                    let prev=a,lastEnd=null;
+                    for(let j=1;j<=count;j++){
+                        const next=sample?sample(endT*j/count):b, seg=project.segment(prev,next);
+                        if(seg){
+                            if(!lastEnd||Math.hypot(lastEnd.x-seg[0].x,lastEnd.y-seg[0].y)>.01)g.moveTo(seg[0].x+offset.x,seg[0].y+offset.y);
+                            g.lineTo(seg[1].x+offset.x,seg[1].y+offset.y);lastEnd=seg[1];
+                        }else lastEnd=null;
+                        prev=next;
+                    }
+                }else{
+                    const p=project(a);g.moveTo(p.x+offset.x,p.y+offset.y);
+                    for(let j=1;j<=count;j++){const q=project(sample?sample(endT*j/count):b);g.lineTo(q.x+offset.x,q.y+offset.y);}
+                }
+                g.stroke();g.restore();
+            }
+            function drawNode(a,p,alpha,w,h){
+                if(p.x<-40||p.x>w+40||p.y<-40||p.y>h+40||alpha<.02)return;
+                const k=nodeScale(), portrait=portraitFor(a.name), radius=(portrait?9:3.8)*k;
+                g.save();g.globalAlpha=alpha;g.fillStyle=actorColor(a);g.strokeStyle="#f2f6ff";g.lineWidth=1.1*k;
+                if(drawPortrait(a.name,p,radius,actorColor(a))){}
+                else if(a.kind==="tardis"){g.fillRect(p.x-4*k,p.y-6*k,8*k,12*k);g.strokeRect(p.x-4*k,p.y-6*k,8*k,12*k);g.strokeRect(p.x-3*k,p.y-4*k,6*k,3*k);}
+                else{g.beginPath();g.arc(p.x,p.y,radius,0,Math.PI*2);g.fill();g.stroke();}
+                g.font=(10*k)+"px system-ui";const left=a.kind==="tardis" || ((a.lane||1)%2===1);g.textAlign=left?"right":"left";g.textBaseline="middle";
+                g.fillStyle="#e6f0ff";g.shadowColor="#000";g.shadowBlur=3;
+                const tag=a.name+(a.present?"":a.status==="cast unknown"?" ?":" ·");
+                g.fillText(tag,p.x+(left?-1:1)*(radius+5*k),p.y);g.restore();
+            }
+            // One fixed affine scale for all beats, both directions, and resize.
+            // The log in travelDuration affects elapsed animation time only.
+            function linearScale(){return focusScale();}
+            // Bounded cubic interpolation through each beat. Tangents use
+            // neighbouring waypoints but control points stay within the leg.
+            function curvePoint(frames,i,t,curves=state.curveMode){
+                const a=frames[i-1]?.pos,b=frames[i]?.pos;
+                if(!a||!b)return b||a;
+                if(t<=0)return a;if(t>=1)return b;
+                if(!curves||!frames[i].continuous)return mix(a,b,t);
+                const p=frames[i-1].continuous?frames[i-2]?.pos:a;
+                const q=frames[i+1]?.continuous?frames[i+1].pos:b;
+                const c1={},c2={};
+                for(const axis of ["x","y"]){
+                    const av=a[axis],bv=b[axis],d=bv-av,low=Math.min(av,bv),high=Math.max(av,bv);
+                    c1[axis]=clamp(av+clamp((bv-(p||a)[axis])/6,-Math.abs(d)/3,Math.abs(d)/3),low,high);
+                    c2[axis]=clamp(bv-clamp(((q||b)[axis]-av)/6,-Math.abs(d)/3,Math.abs(d)/3),low,high);
+                }
+                const u=1-t;
+                return {x:u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*b.x,y:u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*b.y,z:(a.z||0)+((b.z||0)-(a.z||0))*t};
+            }
+            function actorPoint(path,frames,i,t){
+                return samePoint(path.from.pos,frames[i-1].pos)&&samePoint(path.to.pos,frames[i].pos)&&path.from.pos.z===frames[i-1].pos.z&&path.to.pos.z===frames[i].pos.z?curvePoint(frames,i,t):mix(path.from.pos,path.to.pos,t);
+            }
+            function audioBeat(b){return {...b,companions:b.friends||b.companions||"Solo"};}
+            function previewAudio(){
+                if(!session)return;
+                if(!state.soniPitch)telemetrySynth.stopContinuousGlide();
+                if(state.soniPitch||state.soniTimbre||state.soniHarmony)sonifyBeat(audioBeat(session.frames[session.index].beat));
+            }
+            function updateAudio(){
+                if(!session)return;
+                const leg=session.leg;
+                if(leg&&!leg.frozen&&state.curveMode&&state.soniPitch&&session.frames[leg.hi].continuous){
+                    const pos=curvePoint(session.frames,leg.hi,easeTravel(leg.p));
+                    telemetrySynth.updateContinuousGlide({...audioBeat(session.frames[leg.goal===1?leg.hi:leg.lo].beat),year:pos.x,y:pos.y});
+                }else telemetrySynth.stopContinuousGlide();
+            }
+            // Zoom uses a camera-relative, fixed-scale orthographic projection.
+            // Z is the visible personal beat index, not another physical coordinate.
+            function depthScale(){return 32*Math.pow(12,clamp(Number(state.baseZFocusT)||0,0,1));}
+            // Follow the local tangent rather than the distant destination.
+            // Camera angles are in the scaled display space, not geographic bearings.
+            function angleDelta(to,from){return Math.atan2(Math.sin(to-from),Math.cos(to-from));}
+            function headingFor(frames,i,t,dir,scale=linearScale(),depth=depthScale(),curves=state.curveMode){
+                if(i<1||!frames[i]?.continuous)return null;
+                const a=curvePoint(frames,i,Math.max(0,t-.025),curves);
+                const b=curvePoint(frames,i,Math.min(1,t+.025),curves);
+                const x=(b.x-a.x)*scale.sx*dir,y=-(b.y-a.y)*scale.sy*dir,z=((b.z||0)-(a.z||0))*depth*dir;
+                const horizontal=Math.hypot(x,z);
+                if(Math.hypot(horizontal,y)<1e-9)return null;
+                return {yaw:Math.atan2(x,z)+.18,pitch:clamp(Math.atan2(y,horizontal)+.24,-1.48,1.48)};
+            }
+            function chaseStep(pose,target,dt,snap=false){
+                if(!target)return pose;
+                if(snap)return {yaw:target.yaw,pitch:target.pitch,bank:0};
+                const k=1-Math.exp(-Math.max(0,dt)/330),error=angleDelta(target.yaw,pose.yaw);
+                const bankTarget=clamp(-error*.17,-.16,.16);
+                return {yaw:pose.yaw+error*k,pitch:pose.pitch+(target.pitch-pose.pitch)*k,bank:pose.bank+(bankTarget-pose.bank)*k};
+            }
+            function chaseSettling(){
+                const c=session?.chase;
+                return !!(state.threeDMode&&c?.target&&(Math.abs(angleDelta(c.target.yaw,c.pose.yaw))>.004||Math.abs(c.target.pitch-c.pose.pitch)>.004||Math.abs(c.pose.bank)>.004));
+            }
+            function updateChase(now,frames,leg,t){
+                if(!session.chase)return null;
+                const c=session.chase;
+                const desired=leg?headingFor(frames,leg.hi,t,leg.goal===1?1:-1):
+                    (!c.target?headingFor(frames,session.index+1,0,1)||headingFor(frames,session.index,1,1):null);
+                if(desired)c.target=desired;
+                const dt=Math.max(0,Math.min(80,now-c.last));c.last=now;
+                c.pose=chaseStep(c.pose,c.target,dt,reduce());
+                return c.pose;
+            }
+            function projectJourney(p,center,w,h,scale=linearScale(),rotation=null,depth=depthScale()){
+                let x=(p.x-center.x)*scale.sx,y=-(p.y-center.y)*scale.sy,z=((p.z||0)-(center.z||0))*depth;
+                if(rotation){
+                    if(rotation.chase){
+                        const {yaw,pitch,bank}=rotation.chase;
+                        const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cb=Math.cos(bank),sb=Math.sin(bank);
+                        [x,z]=[x*cy-z*sy,x*sy+z*cy];
+                        [y,z]=[y*cp-z*sp,y*sp+z*cp];
+                        [x,y]=[x*cb-y*sb,x*sb+y*cb];
+                    }
+                    const cx=Math.cos(rotation.x),sx=Math.sin(rotation.x),cy=Math.cos(rotation.y),sy=Math.sin(rotation.y),cz=Math.cos(rotation.z),sz=Math.sin(rotation.z);
+                    [y,z]=[y*cx-z*sx,y*sx+z*cx];
+                    [x,z]=[x*cy+z*sy,-x*sy+z*cy];
+                    [x,y]=[x*cz-y*sz,x*sz+y*cz];
+                }
+                return {x:w*.5+x,y:h*.48+y,depth:z};
+            }
+            function sync3DPresentation(){
+                if(!session)return;
+                const active=Boolean(state.threeDMode);
+                if(active&&!session.was3D){
+                    session.chase={pose:{yaw:0,pitch:0,bank:0},target:null,last:performance.now(),offset:{x:state.threeDRotationX||0,y:state.threeDRotationY||0,z:state.threeDRotationZ||0}};
+                }
+                if(!active)session.chase=null;
+                session.was3D=active;
+                if(dpad)dpad.style.zIndex=active?"50":savedDpadZ||"";
+                el("zoomJourneyCounter").style.right=active?"124px":"12px";
+            }
+            // Fixed lens and follow distance: perspective creates optical flow
+            // along the viewing direction, but the Doctor's magnification is 1.
+            const LENS=650, NEAR=100, FAR=2600;
+            function lensPoint(p,w,h){
+                const distance=LENS+p.depth;
+                if(distance<NEAR-1e-5)return {x:Infinity,y:Infinity,depth:p.depth};
+                const k=LENS/Math.max(NEAR,distance);
+                return {x:w*.5+(p.x-w*.5)*k,y:h*.48+(p.y-h*.48)*k,depth:p.depth};
+            }
+            function clipCameraSegment(a,b,w,h,far=Infinity){
+                // Clip in camera space before dividing by depth. Handles
+                // multi-billion-year lines crossing or passing behind the eye.
+                const A={x:a.x-w*.5,y:a.y-h*.48,d:LENS+a.depth}, B={x:b.x-w*.5,y:b.y-h*.48,d:LENS+b.depth};
+                let lo=0,hi=1;
+                const constraints=p=>[p.d-NEAR,far-p.d,p.x+p.d*(w*.5+80)/LENS,p.d*(w*.5+80)/LENS-p.x,p.y+p.d*(h*.48+80)/LENS,p.d*(h*.52+80)/LENS-p.y];
+                const ca=constraints(A),cb=constraints(B);
+                for(let i=0;i<ca.length;i++){
+                    if(ca[i]>=0&&cb[i]>=0)continue;
+                    if(ca[i]<0&&cb[i]<0)return null;
+                    const t=ca[i]/(ca[i]-cb[i]);
+                    if(ca[i]<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);
+                    if(lo>hi)return null;
+                }
+                const at=t=>({x:w*.5+A.x+(B.x-A.x)*t,y:h*.48+A.y+(B.y-A.y)*t,depth:A.d+(B.d-A.d)*t-LENS});
+                const p=lensPoint(at(lo),w,h),q=lensPoint(at(hi),w,h);
+                return [p,q].every(v=>Number.isFinite(v.x)&&Number.isFinite(v.y))?[p,q]:null;
+            }
+            function makeJourneyProject(center,w,h,scale,rotation,depth){
+                const raw=p=>projectJourney(p,center,w,h,scale,rotation,depth);
+                if(!rotation)return raw;
+                const project=p=>lensPoint(raw(p),w,h);
+                project.segment=(a,b,far)=>clipCameraSegment(raw(a),raw(b),w,h,far);
+                return project;
+            }
+            function gridIndices(value,step,scale,radius){
+                return [Math.floor((value-radius/scale)/step),Math.ceil((value+radius/scale)/step)];
+            }
+            function gridGeometry(pos,scale,depth,radius,emit){
+                // Retain all major lines, and one quarter of the original minor
+                // lattice (half of v9's minor lines). World-index phase is fixed.
+                const [xl,xh]=gridIndices(pos.x,100,scale.sx,radius);
+                const [yl,yh]=gridIndices(pos.y,1,scale.sy,radius);
+                const [zl,zh]=gridIndices(pos.z||0,4,depth,radius);
+                const keep=(i,j,strong)=>strong||(i+j)%4===0;
+                for(let z=zl;z<=zh;z++)for(let y=yl;y<=yh;y++){
+                    const strong=y%5===0&&z%5===0;
+                    if(keep(y,z,strong))emit({x:xl*100,y,z:z*4},{x:xh*100,y,z:z*4},strong);
+                }
+                for(let z=zl;z<=zh;z++)for(let x=xl;x<=xh;x++){
+                    const strong=x%5===0&&z%5===0;
+                    if(keep(x,z,strong))emit({x:x*100,y:yl,z:z*4},{x:x*100,y:yh,z:z*4},strong);
+                }
+                for(let x=xl;x<=xh;x++)for(let y=yl;y<=yh;y++){
+                    const strong=x%5===0&&y%5===0;
+                    if(keep(x,y,strong))emit({x:x*100,y,z:zl*4},{x:x*100,y,z:zh*4},strong);
+                }
+            }
+            function paint3DTravelGrid(pos,project,w,h,sx,sy){
+                const depth=depthScale(),radius=Math.max(1500,Math.min(2600,Math.hypot(w,h)*1.6));
+                const ordinary=[],major=[];
+                gridGeometry(pos,{sx,sy},depth,radius,(a,b,strong)=>{
+                    const segment=project.segment(a,b,Math.min(FAR,radius*.85));
+                    if(segment)(strong?major:ordinary).push(segment);
+                });
+                g.save();g.strokeStyle="#c2d5f2";g.lineWidth=.85;
+                // A world-fixed major grid interrupts the repetitive pattern.
+                for(const [segments,alpha] of [[ordinary,.10],[major,.27]]){
+                    g.globalAlpha=alpha;g.beginPath();
+                    for(const [p,q] of segments){g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);}
+                    g.stroke();
+                }
+                // Mark actual calendar coordinates, not a camera-relative label.
+                g.font="10px monospace";g.fillStyle="#c2d5f2";g.globalAlpha=.55;g.textAlign="center";
+                const [xl,xh]=gridIndices(pos.x,500,sx,radius),[yl,yh]=gridIndices(pos.y,5,sy,radius),[zl,zh]=gridIndices(pos.z||0,20,depth,radius);
+                const labels=[];
+                for(let x=xl;x<=xh;x++)for(let y=yl;y<=yh;y++)for(let z=zl;z<=zh;z++){
+                    const p=project({x:x*500,y:y*5,z:z*20});
+                    if(p.x>=35&&p.x<w-35&&p.y>=25&&p.y<h-25&&p.depth+LENS<radius*.85)labels.push({p,text:yearText(x*500)});
+                }
+                labels.sort((a,b)=>a.p.depth-b.p.depth);
+                const used=[];
+                for(const item of labels){
+                    if(used.length>=12)break;
+                    if(used.some(p=>Math.abs(p.x-item.p.x)<90&&Math.abs(p.y-item.p.y)<24))continue;
+                    g.fillText(item.text,item.p.x,item.p.y-3);used.push(item.p);
+                }
+                g.restore();
+            }
+            function refresh(){
+                if(!session)return;
+                sync3DPresentation();
+                const scale=linearScale();
+                const time=el("timeFocusVal"),space=el("spaceFocusVal");
+                if(time)time.textContent=state.horizSliderAxis==="z"?(depthScale()/32).toFixed(1)+"× (ZOOM Z)":scale.sx.toFixed(1)+"× (ZOOM)";
+                if(space)space.textContent=(scale.sy/VIEW_SCALE.sy).toFixed(1)+"× (ZOOM)";
+                const arrival=el("zoomJourneyArrival");arrival.style.fontSize=(12*nodeScale())+"px";
+                render();
+                if(chaseSettling())queue();
+            }
+            function easeTravel(t){return t*t*t*(t*(t*6-15)+10);}
+            function paintTravelGrid(pos,w,h,sx,sy){
+                // World-anchored, evenly spaced guides provide movement cues even
+                // when no historical node is within the viewport.
+                const wrap=(n,m)=>((n%m)+m)%m;
+                const gx=100*sx,gy=sy;
+                const x0=wrap(w*.5-wrap(pos.x,100)*sx,gx);
+                const y0=wrap(h*.48+wrap(pos.y,1)*sy,gy);
+                g.save();g.globalAlpha=.14;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();
+                for(let x=x0;x<w;x+=gx){g.moveTo(x,0);g.lineTo(x,h);}
+                for(let y=y0;y<h;y+=gy){g.moveTo(0,y);g.lineTo(w,y);}
+                g.stroke();g.restore();
+            }
+            function render(){
+                if(!session||!g)return;
+                const rect=panel.getBoundingClientRect(), w=Math.max(1,rect.width),h=Math.max(1,rect.height), dpr=Math.min(2,window.devicePixelRatio||1);
+                if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+                g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+                const fs=session.frames, leg=session.leg, current=fs[session.index], lo=leg?fs[leg.lo]:current,hi=leg?fs[leg.hi]:current;
+                const t=leg?easeTravel(leg.p):1;
+                const connected=!leg||hi.continuous;
+                const pos=leg?(connected?curvePoint(fs,leg.hi,t):(t<.5?lo.pos:hi.pos)):current.pos;
+                el("zoomJourneyYear").textContent=yearText(pos.x);
+                el("zoomJourneyMiles").textContent=mileage(pos.y);
+                const {sx,sy}=linearScale();
+                const chase=state.threeDMode?updateChase(performance.now(),fs,leg,t):null;
+                const offset=session.chase?.offset||{x:0,y:0,z:0};
+                const rotation=state.threeDMode?{x:angleDelta(state.threeDRotationX||0,offset.x),y:angleDelta(state.threeDRotationY||0,offset.y),z:angleDelta(state.threeDRotationZ||0,offset.z),chase}:null;
+                const depth=depthScale();
+                const project=makeJourneyProject(pos,w,h,{sx,sy},rotation,depth);
+                const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
+                paintBand(ba,w,h,1);
+                if(ba!==bb)paintBand(bb,w,h,t);
+                if(rotation)paint3DTravelGrid(pos,project,w,h,sx,sy);else paintTravelGrid(pos,w,h,sx,sy);
+                if(!rotation){g.save();g.globalAlpha=.16;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();g.moveTo(0,h*.48);g.lineTo(w,h*.48);g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();g.restore();}
+                const end=leg?leg.lo:session.index;
+                for(let i=Math.max(1,end-120);i<=end;i++){
+                    const f=fs[i],a=fs[i-1];if(!f.continuous)continue;
+                    for(const path of f.paths){drawLine(path.from.pos,path.to.pos,actorColor(path.to),path.style,1.5,actorTrailAlpha(path.to.kind,end-i),project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,i,u));}
+                    drawLine(a.pos,f.pos,colors[f.beat.doctor],f.beat.transit,3,1,project,{x:0,y:0},u=>curvePoint(fs,i,u));
+                }
+                if(leg&&connected){
+                    for(const path of hi.paths)drawLine(path.from.pos,actorPoint(path,fs,leg.hi,t),actorColor(path.to),path.style,1.7,1,project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,leg.hi,u),t);
+                    drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.transit,3.2,1,project,{x:0,y:0},u=>curvePoint(fs,leg.hi,u),t);
+                }
+                const displayed=leg?(connected?lo.actors:(t<.5?lo.actors:hi.actors)):current.actors;
+                const drawn=new Set();
+                for(const [k,a] of displayed){
+                    const dest=leg&&connected?hi.actors.get(k):null, path=leg&&connected?hi.paths.find(v=>v.to===dest):null;
+                    const ap=path?actorPoint(path,fs,leg.hi,t):a.pos, offset=laneOffset(a,w,h),q=project(ap);
+                    let alpha=a.present?1:.58;
+                    if(!leg && session.index===0 && current.beat.beatId==="1a" && /^(Ian Chesterton|Barbara Wright)$/i.test(a.name))alpha*=reduce()?1:Math.min(1,Math.max(0,(performance.now()-session.started)/550));
+                    if(leg&&connected&&!path&&dest?.present&&!a.present)alpha*=1-t;
+                    drawNode(a,{x:q.x+offset.x,y:q.y+offset.y},alpha,w,h);drawn.add(k);
+                }
+                if(leg&&connected)for(const [k,a] of hi.actors){
+                    const old=lo.actors.get(k), path=hi.paths.find(v=>v.to===a);
+                    if(drawn.has(k)&&!(a.present&&!old?.present&&!path))continue;
+                    if(!drawn.has(k)||a.present){const q=project(a.pos),o=laneOffset(a,w,h);drawNode(a,{x:q.x+o.x,y:q.y+o.y},Math.max(0,(t-.72)/.28),w,h);}
+                }
+                const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
+                const q=project(pos),k=nodeScale(),radius=(portraitFor(doctor)?12:6.5)*k;g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2*k;g.shadowColor=g.fillStyle;g.shadowBlur=14;
+                if(!drawPortrait(doctor,q,radius,colors[doctor]||"#38bdf8")){g.beginPath();g.arc(q.x,q.y,radius,0,Math.PI*2);g.fill();g.stroke();}
+                g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";g.fillText(doctor,q.x,q.y-radius-5*k);g.restore();
+                if(!leg && !session.playing && performance.now()>(session.arrivalUntil||0))el("zoomJourneyArrival").style.opacity="0";
+            }
+            function queue(){if(session&&!raf){last=0;raf=requestAnimationFrame(tick);}}
+            function begin(dir,manual){
+                if(!session)return;
+                if(manual)session.playing=false;
+                if(session.leg){session.leg.goal=dir>0?1:0;session.leg.frozen=false;session.leg.manual=manual;updateReadout();queue();return;}
+                const to=session.index+dir;
+                if(to<0||to>=session.frames.length){session.playing=false;updateReadout();return;}
+                session.leg={lo:Math.min(session.index,to),hi:Math.max(session.index,to),p:dir>0?0:1,goal:dir>0?1:0,frozen:false,manual};
+                updateReadout();queue();
+            }
+            function tick(now){
+                raf=0;if(!session)return;
+                if(now-(session.checked||0)>300){session.checked=now;if(signature(routeOf(getFilteredBeats()))!==session.sig){close();return;}}
+                const dt=last?Math.min(80,now-last):0;last=now;
+                const leg=session.leg;
+                if(leg&&!leg.frozen){
+                    const dir=leg.goal===1?1:-1;
+                    leg.p=reduce()?leg.goal:Math.max(0,Math.min(1,leg.p+dir*dt/duration(leg)));
+                    if(leg.p===leg.goal){
+                        if(session.chase){
+                            const target=headingFor(session.frames,leg.hi,leg.goal,leg.goal===1?1:-1);
+                            if(target)session.chase.target=target;
+                        }
+                        session.index=leg.goal===1?leg.hi:leg.lo;
+                        session.leg=null;session.until=now+dwell();session.arrivalUntil=now+Math.max(1100,dwell());
+                        telemetrySynth.stopContinuousGlide();previewAudio();
+                        updateReadout();
+                        if(session.index===session.frames.length-1)session.playing=false;
+                        updateReadout();
+                    }
+                }else if(!leg&&session.playing&&now>=session.until){begin(1,false);}
+                render();updateAudio();
+                if(session&&(session.playing||(session.leg&&!session.leg.frozen)||(!session.leg&&now<session.arrivalUntil+100)||chaseSettling())&&!raf)raf=requestAnimationFrame(tick);
+            }
+            function playPause(){
+                if(!session)return;
+                session.playing=!session.playing;
+                if(session.leg)session.leg.frozen=!session.playing;
+                else if(session.playing){if(session.index===session.frames.length-1){session.index=0;session.arrivalUntil=performance.now()+1100;if(session.chase)session.chase.target=null;}session.until=performance.now()+200;}
+                updateReadout();render();updateAudio();if(session.playing)queue();
+            }
+            function open(){
+                const route=routeOf(getFilteredBeats());
+                if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
+                stopTour();if(state.pulseAnimId)togglePulse();
+                savedDpadZ=dpad?.style.zIndex||"";
+                previousCurvePresentation={value:state.curveMode,className:curveButton?.className,title:curveButton?.title};
+                state.curveMode=true;
+                if(curveButton){curveButton.className="phys-btn state-highlight";curveButton.title="Zoom: toggle curved or straight trajectories";}
+                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
+                plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
+                panel.hidden=false;panel.style.display="block";
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
+                updateReadout();refresh();previewAudio();queue();
+            }
+            function close(){
+                if(!session)return;
+                if(raf)cancelAnimationFrame(raf);
+                telemetrySynth.stopContinuousGlide();
+                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";
+                if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
+                if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
+                plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
+                plotPresentation=[];
+                const selected=getFilteredBeats().find(b=>b.beatId===prev);if(selected)updateInspector(selected);syncPlaybackUI();
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="🧐";b.title="Zoom journey — follow the Doctor";b.setAttribute("aria-label",b.title);});
+                updateEffectiveFocus();resizeAndRender();
+            }
+            buttons.forEach(b=>b.addEventListener("click",()=>session?close():open()));
+            plotButtons.forEach(btn=>btn.addEventListener("click",e=>{if(session){e.preventDefault();e.stopImmediatePropagation();playPause();}},true));
+            for(const [id,dir] of [["btnPrevStep",-1],["btnNextStep",1],["btnPrevStepCompact",-1],["btnNextStepCompact",1]]){
+                el(id)?.addEventListener("click",e=>{if(session){e.preventDefault();e.stopImmediatePropagation();begin(dir,true);}},true);
+            }
+            for(const id of ["btnPlayTourStatic","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact"]){
+                el(id)?.addEventListener("click",()=>{if(session)close();},true);
+            }
+            // A paused view must also be invalidated by filter changes and imports.
+            const check=()=>{if(session&&signature(routeOf(getFilteredBeats()))!==session.sig)close();};
+            document.addEventListener("click",check);
+            document.addEventListener("change",check);
+            document.addEventListener("keydown",e=>{if(session&&e.key==="Escape")close();});
+            window.addEventListener("resize",()=>{if(session)render();});
+            if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
+            // Small read-only seam for regression tests; no mutation of the datasets.
+            return {close,refresh,previewAudio,routeOf,buildFrames,sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
+        })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
         else bootApp();
