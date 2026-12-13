@@ -1,0 +1,59 @@
+# Combined Doctor Who list: eyespider + our data (v8)
+
+File: `combined_list_v8.csv` (7,028 rows, one per Doctor, title and media). Built 13 Dec 2026 by Clive under The Dude's rulings. Review requested from Chas.
+
+## What it is
+
+One list holding every story eyespider's Complete Adventures table lists, together with every story in our own data (the appearances list, `data/*.json` beats and the first-pass CSVs). Each row says which side has it.
+
+| status | rows | meaning |
+|---|---|---|
+| both | 4,439 | both lists have this Doctor + title + media |
+| mine only | 1,943 | only our data has it (fine: eyespider can be missing things) |
+| eyespider only | 630 | only eyespider has it; `needs_new_beat` = yes (not yet in our JSON or first pass) |
+| both (media differs) | 16 | same story, different media label; media follows eyespider unless eyespider says "other" |
+
+A story that exists in only one list is not an error; it only means one list is missing data.
+
+## Method, in order
+
+1. **eyespider table to CSV.** The eyespider HTML was converted to one row per Doctor/story (about 5,100 rows), with source section recorded (TV, Novels, Comic strips, Short stories, Audio, Interactive, Live, Additional video, Oddities).
+2. **Footnote rows.** Rows under "Unseen adventures and other footnotes" take the title of the story they link to. 98 duplicates (the Doctor already has a main row) and rows with no link were removed (`eyespider_footnote_rows_removed_v1.csv`); 30 no-link rows listed in `eyespider_footnote_rows_no_link.csv`; rows with several links were ignored. Remaining footnote rows (scenes inside other stories) are flagged FOOTNOTE ROW, not counted as stories.
+3. **Matching.** Titles are compared by a normalised key (ASCII, lower case, `&` as "and", brackets removed, punctuation removed, leading the/a/an dropped). Multi-part titles ("A / B / C") match on every part. Media are compared by class (TV, prose, audio, comic, game, live, other), so "Novel", "Short story" and "Prose" count as the same class.
+4. **Doctor conflicts.** Where the same title and media sit under different Doctors in the two lists, The Dude's rulings decide (see below). About half were settled by earlier rulings (`ruling_on_file`); the rest by applying the same patterns.
+5. **Spin-off and variant labels.** Spin-off sections keep their label in the doctor column (Bernice Summerfield, Torchwood, Sarah Jane Smith, UNIT, Gallifrey, Companions' adventures, Rose Tyler, Memory Tardis). Apocryphal rows are labelled "apocrypha". Variant Doctor labels (Valeyard, Curator, Alt-9th to Alt-13th, Shalka, Unbound and eyespider's variant sections) are left as they are and parked for later.
+6. **Last 23 rows.** The Dude answered the final 23 conflict rows (19:05, 13 Dec); results are in `applied_ruling`.
+
+## Rulings used
+
+- Story text takes precedence.
+- Novel (ours) vs TV (eyespider): TV is correct. Media: go with eyespider unless "other". Blank means the non-blank.
+- Both lists filled with different numbers of Doctors: fewest Doctors, unless the story is multi-Doctor by its text.
+- Duplicate-title test: search each Doctor's appearances list for title + media, then title alone; one match = valid, both = two stories with the same title.
+- TV Comic, TV Action and Countdown: one Doctor only, the earliest (later Doctors are reprints).
+- Regeneration stories (Logopolis part 4, Planet of the Spiders episode 6, The Tenth Planet episode 4, The End of Time, Seven Keys to Doomsday and similar): both Doctors valid, separate beats.
+- Novelisations and other media versions are adaptations: they are not wrong or duplicate rows and are linked to the source story (`adaptation_of`, 98 rows).
+- Imposters, manifestations, retro-regenerations and memory are not multi-Doctor.
+- A footnote "Appearance" row counts as eyespider listing that Doctor; a flashback-only one does not.
+- Scream of the Shalka and The Feast of the Stone are Shalka Doctor stories, not Eighth Doctor.
+
+## Columns
+
+`doctor, title, media, status, conflicts, eyespider_source, eyespider_publication, eyespider_seq, in_appearances_list, in_json, in_first_pass, first_pass_ids, my_titles, my_media, notes, ruling_on_file, applied_ruling, needs_new_beat, adaptation_of`
+
+## What is not settled (please review)
+
+- 340 FOOTNOTE ROW rows (scenes inside other stories) and 30 repeated footnote rows.
+- 21 rows with no title; 15 rows with the same Doctor, title and media (mostly First Doctor episodes and annuals).
+- Variant and non-standard Doctor labels (about 100 rows) and the apocrypha rows.
+- 630 `needs_new_beat` rows have not been added to the JSON or first-pass CSVs.
+- "Fewest Doctors" removals in multi-Doctor stories were applied without re-reading the stories (for example The Categorical Imperative, The Constant Doctor).
+- Mini-episodes (Night of the Doctor, Death is the Only Answer, Music of the Spheres) sit under JSON category "short".
+
+## Other files here
+
+`combined_removed_v1.csv`, `combined_removed_v2.csv` (rows removed and why), `doctor_appearances_all_v4.csv` and its `_changes.csv` (appearances list copy after the rulings; original untouched). Scripts are in `exchanges/all_doctors_first_pass/eyespider/scripts/`.
+
+## Data changes in this branch
+
+`data/*.json`: 34 beats deleted under The Dude's rulings (29 on 13 Dec 18:08, five at 19:08), no additions. `cast_list.csv` and the frozen First Doctor candidate are untouched.
