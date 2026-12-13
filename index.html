@@ -2489,6 +2489,7 @@
             const resolvedSeries = b.series || b.doctor || "Spin-Offs";
             return {
                 beatId: b.beatId || b.id || `B-${idx + 1}`,
+                storyId: b.storyId == null ? "" : String(b.storyId).trim(),
                 doctor: b.doctor || resolvedSeries,
                 series: resolvedSeries,
                 era: b.era || "Imported",
@@ -3400,7 +3401,7 @@
         }
 
 
-        // Zoom journey v9 — independent 2D presentation of the existing mainline data.
+        // Zoom journey v10 — independent 2D presentation of the existing mainline data.
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
@@ -3455,13 +3456,25 @@
             }
             // Model one snapshot per beat, and explicit segments for each actor.
             // Missing cast is not departure; unknown movement is not a line.
+            // Relative personal-duration proxy, not an estimate of actual age.
+            // Explicit IDs take precedence; legacy rows may lack them.
+            function sameStory(a,b){
+                if(!a||!b||(a.series||a.doctor)!==(b.series||b.doctor)||(a.category||"")!==(b.category||""))return false;
+                const aid=String(a.storyId??"").trim(),bid=String(b.storyId??"").trim();
+                if(aid&&bid)return aid===bid;
+                const base=x=>String(x.title||"").split("(")[0].trim().toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g," ");
+                const at=base(a),bt=base(b);
+                return !!at&&at!=="untitled story"&&at===bt;
+            }
+            function personalGap(a,b){return sameStory(a,b)?.5:1;}
             function buildFrames(route, worldlines) {
                 const frames=[];
-                let actors=new Map(), prior=null, lane=0;
+                let actors=new Map(), prior=null, lane=0, personal=0;
                 const lanes=new Map();
                 const laneOf=k=>{if(!lanes.has(k)) lanes.set(k,++lane);return lanes.get(k);};
                 route.forEach((b,i)=>{
-                    const p={...point(b),z:i}, continuous=linked(prior,b), cast=castOf(b);
+                    if(prior)personal+=personalGap(prior,b);
+                    const p={...point(b),z:personal}, continuous=linked(prior,b), cast=castOf(b);
                     const before=continuous?actors:new Map();
                     const next=new Map(), paths=[];
                     const put=(k,a,connect,style)=>{
@@ -3481,7 +3494,7 @@
                             put(k,{...a,present:false,status:"last seen"},false);
                         } else {
                             const independent=nextIndependent(a,worldlines);
-                            put(k,independent?{...a,pos:{...independent,z:i},status:"independent waypoint"}:a,Boolean(independent),"branch");
+                            put(k,independent?{...a,pos:{...independent,z:personal},status:"independent waypoint"}:a,Boolean(independent),"branch");
                         }
                     }
                     for(const [k,a] of cast.out){
@@ -3596,7 +3609,7 @@
                 el("zoomJourneyTitle").textContent=b.title;
                 const arrival=el("zoomJourneyArrival");
                 arrival.textContent=b.location+"\n"+b.yearLabel;
-                arrival.style.opacity=leg?"0":"1";
+                arrival.style.opacity=leg?"0":"0.5";
                 el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
                     (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(b.event?" · "+b.event:"");
                 el("zoomJourneyCounter").textContent=(session.index+1)+" / "+session.frames.length;
@@ -3800,13 +3813,12 @@
                 return [Math.floor((value-radius/scale)/step),Math.ceil((value+radius/scale)/step)];
             }
             function gridGeometry(pos,scale,depth,radius,emit){
-                // Retain every major line, but only half the minor lines.
-                // Checkerboard parity uses absolute world indices, never the
-                // camera-relative window, so nothing changes phase in motion.
+                // Retain all major lines, and one quarter of the original minor
+                // lattice (half of v9's minor lines). World-index phase is fixed.
                 const [xl,xh]=gridIndices(pos.x,100,scale.sx,radius);
                 const [yl,yh]=gridIndices(pos.y,1,scale.sy,radius);
                 const [zl,zh]=gridIndices(pos.z||0,4,depth,radius);
-                const keep=(i,j,strong)=>strong||(i+j)%2===0;
+                const keep=(i,j,strong)=>strong||(i+j)%4===0;
                 for(let z=zl;z<=zh;z++)for(let y=yl;y<=yh;y++){
                     const strong=y%5===0&&z%5===0;
                     if(keep(y,z,strong))emit({x:xl*100,y,z:z*4},{x:xh*100,y,z:z*4},strong);
@@ -4012,7 +4024,7 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,refresh,previewAudio,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
+            return {close,refresh,previewAudio,routeOf,buildFrames,sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
