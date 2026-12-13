@@ -53,6 +53,11 @@ for x in R:
     x['_keys']=keyset(x)
     try: x['_seq']=float(x['eyespider_seq'])
     except: x['_seq']=None
+for x in R:
+    k=x['_keys']; x['_expl']=''; x['_noanchor']=False
+    if x['doctor']=='Seventh Doctor' and ('doctorwhothemovie' in k or ('doctorwho' in k and cls(x['media'])=='tv')): x['_expl']='last'
+    if x['doctor']=='Eighth Doctor' and 'doctorwhothemovie' in k: x['_expl']='first'
+    if x['_expl'] or (x['doctor']=='Eighth Doctor' and 'doctorwho' in k and x['_seq']==1): x['_noanchor']=True
 for d,rows in groups.items():
     for x in rows:
         x['_keys']=keyset(x); x['_pos']=None; x['order_basis']=''; x['order_tags']=''
@@ -68,11 +73,12 @@ for d,rows in groups.items():
         x['_range']=rng_norm(apm[0][1] if apm else (x['_fprange'] or x['eyespider_publication']))
     anch=defaultdict(list)
     for x in rows:
-        if x['_seq'] is not None:
+        if x['_seq'] is not None and not x['_expl']:
             x['_pos']=x['_seq']; x['order_basis']='eyespider sequence'; stats['eyespider']+=1
-            for k in x['_keys']: anch[k].append(x)
+            if not x['_noanchor']:
+                for k in x['_keys']: anch[k].append(x)
     bump=Counter()
-    todo=[x for x in rows if x['_pos'] is None]
+    todo=[x for x in rows if x['_pos'] is None and not x['_expl']]
     for x in todo:   # steps 1-2: eyespider same Doctor
         hit=[(a,k) for k in x['_keys'] for a in anch.get(k,[])]
         ex=[a for a,k in hit if a['media']==x['media']]
@@ -80,7 +86,7 @@ for d,rows in groups.items():
             a=(ex or [h[0] for h in hit])[0]; bump[a['_seq']]+=1
             x['_pos']=a['_seq']+0.0001*bump[a['_seq']]
             x['order_basis']='eyespider Doctor+title+media' if ex else 'eyespider Doctor+title (beside %s)'%a['title'][:40]; stats[x['order_basis'][:28]]+=1
-    todo=[x for x in rows if x['_pos'] is None]
+    todo=[x for x in rows if x['_pos'] is None and not x['_expl']]
     for x in todo:   # steps 3-4: other Doctors, note only
         oth=[g for g,rs in groups.items() if g!=d and any(y['_seq'] is not None and y['_keys']&x['_keys'] for y in rs)]
         x['_other']=oth[:3]
@@ -99,11 +105,11 @@ for d,rows in groups.items():
             x['_pos']=(ref or 0)+0.1+idx*1e-5
             x['order_basis']='biography page (%s)'%how; stats['bio '+how]+=1
     # remaining: placeholder-chronology
-    rest=[x for x in rows if x['_pos'] is None]
+    rest=[x for x in rows if x['_pos'] is None and not x['_expl']]
     for x in rest: x['order_tags']='placeholder-chronology'
     rest.sort(key=lambda x:(x['_date'] or (9999,1,1),x['title'].lower()))
     cnt=0
-    def placed(): return [y for y in rows if y['_pos'] is not None]
+    def placed(): return [y for y in rows if y['_pos'] is not None and not y['_noanchor']]
     for x in rest:
         P=placed(); cnt+=1; done=False
         if x['_ap'] and x['_date']:
@@ -132,6 +138,10 @@ for d,rows in groups.items():
             x['_pos']=best['_pos']+0.3+1e-4*cnt
             x['order_basis']='relative bearing, same media as "%s"'%best['title'][:40]; stats['same media']+=1; continue
         x['_pos']=1e6+cnt; x['order_basis']='alphabetical'; stats['alphabetical']+=1
+    ps=[y['_pos'] for y in rows if y['_pos'] is not None]
+    for i,x in enumerate([y for y in rows if y['_expl']]):
+        x['_pos']=(max(ps)+1+i) if x['_expl']=='last' else (min(ps)-1-i)
+        x['order_basis']='explicit placement: %s story of this Doctor (The Dude 20:25)'%x['_expl']; x['order_tags']=''
     for x in rows:
         if x.get('_other') and x['order_basis'].startswith(('biography','release','relative','alphabetical')):
             x['order_tags']=(x['order_tags']+'; ' if x['order_tags'] else '')+'also in eyespider under '+', '.join(x['_other'])
