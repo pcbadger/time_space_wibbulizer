@@ -3400,7 +3400,7 @@
         }
 
 
-        // Zoom journey v7 — independent 2D presentation of the existing mainline data.
+        // Zoom journey v8 — independent 2D presentation of the existing mainline data.
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
@@ -3629,13 +3629,19 @@
                 return {x:(col?10:-10)*k,y:(13+row*12)*k};
             }
             function drawLine(a,b,color,style,width,alpha,project,offset={x:0,y:0},sample=null,endT=1){
-                const p=project(a);
                 g.save();g.strokeStyle=color;g.lineWidth=trailWidth(width);g.globalAlpha=alpha;g.setLineDash(dash[style]||dash.unknown);
-                g.beginPath();g.moveTo(p.x+offset.x,p.y+offset.y);
+                g.beginPath();
                 const count=sample&&state.curveMode?24:1;
-                for(let j=1;j<=count;j++){
-                    const q=project(sample?sample(endT*j/count):b);
-                    g.lineTo(q.x+offset.x,q.y+offset.y);
+                if(project.segment){
+                    let prev=a;
+                    for(let j=1;j<=count;j++){
+                        const next=sample?sample(endT*j/count):b, seg=project.segment(prev,next);
+                        if(seg){g.moveTo(seg[0].x+offset.x,seg[0].y+offset.y);g.lineTo(seg[1].x+offset.x,seg[1].y+offset.y);}
+                        prev=next;
+                    }
+                }else{
+                    const p=project(a);g.moveTo(p.x+offset.x,p.y+offset.y);
+                    for(let j=1;j<=count;j++){const q=project(sample?sample(endT*j/count):b);g.lineTo(q.x+offset.x,q.y+offset.y);}
                 }
                 g.stroke();g.restore();
             }
@@ -3753,20 +3759,79 @@
                 if(dpad)dpad.style.zIndex=active?"50":savedDpadZ||"";
                 el("zoomJourneyCounter").style.right=active?"124px":"12px";
             }
-            function paint3DTravelGrid(pos,project,w,h,sx,sy){
-                // A bounded, local lattice: no world-sized geometry or
-                // automatic zoom even at the most distant dates.
-                const x0=Math.floor(pos.x/100)*100,y0=Math.floor(pos.y),z0=Math.floor(pos.z||0);
-                const nx=Math.min(14,Math.ceil(w/(100*sx))+3),ny=Math.min(12,Math.ceil(h/sy)+3);
-                const line=(a,b)=>{const p=project(a),q=project(b);g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);};
-                g.save();g.globalAlpha=.14;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();
-                for(let zi=-2;zi<=2;zi++){
-                    const z=z0+zi;
-                    for(let i=-nx;i<=nx;i++)line({x:x0+i*100,y:y0-ny,z},{x:x0+i*100,y:y0+ny,z});
-                    for(let j=-ny;j<=ny;j++)line({x:x0-nx*100,y:y0+j,z},{x:x0+nx*100,y:y0+j,z});
+            // Fixed lens and follow distance: perspective creates optical flow
+            // along the viewing direction, but the Doctor's magnification is 1.
+            const LENS=650, NEAR=100, FAR=2600;
+            function lensPoint(p,w,h){
+                const distance=LENS+p.depth;
+                if(distance<NEAR)return {x:Infinity,y:Infinity,depth:p.depth};
+                const k=LENS/distance;
+                return {x:w*.5+(p.x-w*.5)*k,y:h*.48+(p.y-h*.48)*k,depth:p.depth};
+            }
+            function clipCameraSegment(a,b,w,h,far=Infinity){
+                // Clip in camera space before dividing by depth. Handles
+                // multi-billion-year lines crossing or passing behind the eye.
+                const A={x:a.x-w*.5,y:a.y-h*.48,d:LENS+a.depth}, B={x:b.x-w*.5,y:b.y-h*.48,d:LENS+b.depth};
+                let lo=0,hi=1;
+                const constraints=p=>[p.d-NEAR,far-p.d,p.x+p.d*(w*.5+80)/LENS,p.d*(w*.5+80)/LENS-p.x,p.y+p.d*(h*.48+80)/LENS,p.d*(h*.52+80)/LENS-p.y];
+                const ca=constraints(A),cb=constraints(B);
+                for(let i=0;i<ca.length;i++){
+                    if(ca[i]>=0&&cb[i]>=0)continue;
+                    if(ca[i]<0&&cb[i]<0)return null;
+                    const t=ca[i]/(ca[i]-cb[i]);
+                    if(ca[i]<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);
+                    if(lo>hi)return null;
                 }
-                for(let i=-nx;i<=nx;i+=2)for(let j=-ny;j<=ny;j+=2)line({x:x0+i*100,y:y0+j,z:z0-2},{x:x0+i*100,y:y0+j,z:z0+2});
-                g.stroke();g.restore();
+                const at=t=>({x:w*.5+A.x+(B.x-A.x)*t,y:h*.48+A.y+(B.y-A.y)*t,depth:A.d+(B.d-A.d)*t-LENS});
+                const p=lensPoint(at(lo),w,h),q=lensPoint(at(hi),w,h);
+                return [p,q].every(v=>Number.isFinite(v.x)&&Number.isFinite(v.y))?[p,q]:null;
+            }
+            function makeJourneyProject(center,w,h,scale,rotation,depth){
+                const raw=p=>projectJourney(p,center,w,h,scale,rotation,depth);
+                if(!rotation)return raw;
+                const project=p=>lensPoint(raw(p),w,h);
+                project.segment=(a,b,far)=>clipCameraSegment(raw(a),raw(b),w,h,far);
+                return project;
+            }
+            function gridIndices(value,step,scale,radius){
+                return [Math.floor((value-radius/scale)/step),Math.ceil((value+radius/scale)/step)];
+            }
+            function gridGeometry(pos,scale,depth,radius,emit){
+                // Global integer coordinate indices. Only the visible window
+                // changes: the identity, phase and spacing of every line do not.
+                const [xl,xh]=gridIndices(pos.x,100,scale.sx,radius);
+                const [yl,yh]=gridIndices(pos.y,1,scale.sy,radius);
+                const [zl,zh]=gridIndices(pos.z||0,4,depth,radius);
+                for(let z=zl;z<=zh;z++)for(let y=yl;y<=yh;y++)
+                    emit({x:xl*100,y,z:z*4},{x:xh*100,y,z:z*4},y%5===0&&z%5===0);
+                for(let z=zl;z<=zh;z++)for(let x=xl;x<=xh;x++)
+                    emit({x:x*100,y:yl,z:z*4},{x:x*100,y:yh,z:z*4},x%5===0&&z%5===0);
+                for(let x=xl;x<=xh;x++)for(let y=yl;y<=yh;y++)
+                    emit({x:x*100,y,z:zl*4},{x:x*100,y,z:zh*4},x%5===0&&y%5===0);
+            }
+            function paint3DTravelGrid(pos,project,w,h,sx,sy){
+                const depth=depthScale(),radius=Math.max(1500,Math.min(2600,Math.hypot(w,h)*1.6));
+                const ordinary=[],major=[];
+                gridGeometry(pos,{sx,sy},depth,radius,(a,b,strong)=>{
+                    const segment=project.segment(a,b,Math.min(FAR,radius*.85));
+                    if(segment)(strong?major:ordinary).push(segment);
+                });
+                g.save();g.strokeStyle="#c2d5f2";g.lineWidth=.85;
+                // A world-fixed major grid interrupts the repetitive pattern.
+                for(const [segments,alpha] of [[ordinary,.10],[major,.27]]){
+                    g.globalAlpha=alpha;g.beginPath();
+                    for(const [p,q] of segments){g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);}
+                    g.stroke();
+                }
+                // Mark actual calendar coordinates, not a camera-relative label.
+                g.font="10px monospace";g.fillStyle="#c2d5f2";g.globalAlpha=.55;g.textAlign="center";
+                const y=Math.floor(pos.y),z=Math.floor((pos.z||0)/4)*4;
+                const [xl,xh]=gridIndices(pos.x,500,sx,radius);
+                for(let x=xl;x<=xh;x++){
+                    const p=project({x:x*500,y,z});
+                    if(p.x>=20&&p.x<w-20&&p.y>=25&&p.y<h-25&&p.depth+LENS<radius*.85)g.fillText(yearText(x*500),p.x,p.y-3);
+                }
+                g.restore();
             }
             function refresh(){
                 if(!session)return;
@@ -3808,12 +3873,12 @@
                 const offset=session.chase?.offset||{x:0,y:0,z:0};
                 const rotation=state.threeDMode?{x:angleDelta(state.threeDRotationX||0,offset.x),y:angleDelta(state.threeDRotationY||0,offset.y),z:angleDelta(state.threeDRotationZ||0,offset.z),chase}:null;
                 const depth=depthScale();
-                const project=p=>projectJourney(p,pos,w,h,{sx,sy},rotation,depth);
+                const project=makeJourneyProject(pos,w,h,{sx,sy},rotation,depth);
                 const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
                 paintBand(ba,w,h,1);
                 if(ba!==bb)paintBand(bb,w,h,t);
                 if(rotation)paint3DTravelGrid(pos,project,w,h,sx,sy);else paintTravelGrid(pos,w,h,sx,sy);
-                g.save();g.globalAlpha=.16;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();g.moveTo(0,h*.48);g.lineTo(w,h*.48);g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();g.restore();
+                if(!rotation){g.save();g.globalAlpha=.16;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();g.moveTo(0,h*.48);g.lineTo(w,h*.48);g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();g.restore();}
                 const end=leg?leg.lo:session.index;
                 for(let i=Math.max(1,end-120);i<=end;i++){
                     const f=fs[i],a=fs[i-1];if(!f.continuous)continue;
@@ -3929,7 +3994,7 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,refresh,previewAudio,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
+            return {close,refresh,previewAudio,routeOf,buildFrames,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
