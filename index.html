@@ -3400,7 +3400,7 @@
         }
 
 
-        // Zoom journey v8 — independent 2D presentation of the existing mainline data.
+        // Zoom journey v9 — independent 2D presentation of the existing mainline data.
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
@@ -3800,17 +3800,25 @@
                 return [Math.floor((value-radius/scale)/step),Math.ceil((value+radius/scale)/step)];
             }
             function gridGeometry(pos,scale,depth,radius,emit){
-                // Global integer coordinate indices. Only the visible window
-                // changes: the identity, phase and spacing of every line do not.
+                // Retain every major line, but only half the minor lines.
+                // Checkerboard parity uses absolute world indices, never the
+                // camera-relative window, so nothing changes phase in motion.
                 const [xl,xh]=gridIndices(pos.x,100,scale.sx,radius);
                 const [yl,yh]=gridIndices(pos.y,1,scale.sy,radius);
                 const [zl,zh]=gridIndices(pos.z||0,4,depth,radius);
-                for(let z=zl;z<=zh;z++)for(let y=yl;y<=yh;y++)
-                    emit({x:xl*100,y,z:z*4},{x:xh*100,y,z:z*4},y%5===0&&z%5===0);
-                for(let z=zl;z<=zh;z++)for(let x=xl;x<=xh;x++)
-                    emit({x:x*100,y:yl,z:z*4},{x:x*100,y:yh,z:z*4},x%5===0&&z%5===0);
-                for(let x=xl;x<=xh;x++)for(let y=yl;y<=yh;y++)
-                    emit({x:x*100,y,z:zl*4},{x:x*100,y,z:zh*4},x%5===0&&y%5===0);
+                const keep=(i,j,strong)=>strong||(i+j)%2===0;
+                for(let z=zl;z<=zh;z++)for(let y=yl;y<=yh;y++){
+                    const strong=y%5===0&&z%5===0;
+                    if(keep(y,z,strong))emit({x:xl*100,y,z:z*4},{x:xh*100,y,z:z*4},strong);
+                }
+                for(let z=zl;z<=zh;z++)for(let x=xl;x<=xh;x++){
+                    const strong=x%5===0&&z%5===0;
+                    if(keep(x,z,strong))emit({x:x*100,y:yl,z:z*4},{x:x*100,y:yh,z:z*4},strong);
+                }
+                for(let x=xl;x<=xh;x++)for(let y=yl;y<=yh;y++){
+                    const strong=x%5===0&&y%5===0;
+                    if(keep(x,y,strong))emit({x:x*100,y,z:zl*4},{x:x*100,y,z:zh*4},strong);
+                }
             }
             function paint3DTravelGrid(pos,project,w,h,sx,sy){
                 const depth=depthScale(),radius=Math.max(1500,Math.min(2600,Math.hypot(w,h)*1.6));
