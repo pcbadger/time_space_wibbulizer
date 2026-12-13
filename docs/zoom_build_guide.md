@@ -1,6 +1,6 @@
 # Graph Lord — Zoom function build guide
 
-Status: experimental prototype v8, 12 December 2026. Chas. Review branch only; The Dude authorises merges. This document describes the current implementation, its data contracts, limitations, regression tests and next development steps. It is separate from the main build guide; the existing data and editorial rules in docs/build_guide.md remain authoritative.
+Status: experimental prototype v9, 12 December 2026. Chas. Review branch only; The Dude authorises merges. This document describes the current implementation, its data contracts, limitations, regression tests and next development steps. It is separate from the main build guide; the existing data and editorial rules in docs/build_guide.md remain authoritative.
 
 ## 1. Purpose and scope
 
@@ -87,6 +87,12 @@ The v7 orthographic projection remains the rotation/translation stage, but combi
 Clip line segments in camera space before perspective division against a 100-unit near plane and the view frustum, including extreme year differences. Grid alone has a finite far clipping distance; story trails have no additional far plane. Nodes behind the near plane are culled. Preserve contiguous visible trail subpaths so transit dashes remain meaningful. Portrait and label sizes still follow manual node focus; these are viewer-facing screen-space markers. Very rapid journeys can still produce temporal aliasing (several grid cells crossed per frame); actual browser appearance and performance need verification. No dataset changes.
 
 V8 validation: 81 simulated/model checks pass on the 50-beat First Doctor TV route. New checks verify optical flow at world-fixed landmarks, fixed centre and magnification, behind-eye rejection, near/far clipping, a trillion-year line crossing, invariant grid identity and major phase across cell boundaries, and unchanged 2D projection. Browser visual testing, actual frame rate and full existing browser regression suite remain outstanding.
+
+### 3.2.6 Reduced background grid density (v9)
+
+Owner feedback, 00:53 UK 13 December 2026: the v8 grid motion and dated axes are good, but the background contains too many lines. Preserve every major line and date-label candidate, and retain approximately half the minor lines. For each axis-aligned line, the two fixed world lattice indices determine visibility: retain it if major or if their sum is even. This checkerboard selection is anchored to absolute world indices, including negative coordinates, not to the moving rendering window. No changes to lens, camera swing, motion, scale, draw distance, major-line brightness, date labels, or actor trajectories.
+
+V9 validation: all 84 simulated/model checks pass on the 50-beat First Doctor TV route. Three new checks verify exact preservation of the major lattice, 48–52% minor-line retention over representative positive/negative/cosmic coordinates, and stable minor-line visibility across grid cell boundaries. Browser visual confirmation remains outstanding.
 
 ### 3.3 Actor model and evidence
 
