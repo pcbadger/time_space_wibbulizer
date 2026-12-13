@@ -12,7 +12,7 @@ One list holding every story eyespider's Complete Adventures table lists, togeth
 | mine only | 1,943 | only our data has it (fine: eyespider can be missing things) |
 | eyespider only | 630 | only eyespider has it; `needs_new_beat` = yes (not yet in our JSON or first pass) |
 
-In total 677 rows are marked `needs_new_beat`: the 630 eyespider-only rows plus 47 footnote-scene rows that exist only in the appearances list.
+In total 682 rows are marked `needs_new_beat`: the 635 eyespider-only rows plus 47 footnote-scene rows that exist only in the appearances list. The two groups overlap: 87 of the 635 eyespider-only rows are themselves footnote scenes. So of the 352 footnote-scene rows, 134 need a new beat (87 eyespider-only plus the 47 appearances-only), and 218 are already matched to an existing record.
 | both (media differs) | 16 | same story, different media label; media follows eyespider unless eyespider says "other" |
 
 A story that exists in only one list is not an error; it only means one list is missing data.
@@ -57,6 +57,10 @@ Every row has exactly one Doctor (or label). A story that appears under two or m
 - 677 `needs_new_beat` rows have not been added to the JSON or first-pass CSVs.
 - "Fewest Doctors" removals in multi-Doctor stories were applied without re-reading the stories (for example The Categorical Imperative, The Constant Doctor).
 - Mini-episodes (Night of the Doctor, Death is the Only Answer, Music of the Spheres) sit under JSON category "short".
+
+## Removed JSON beats
+
+`removed_json_beats_provenance_v1.csv` lists the 34 beats deleted from `data/*.json` (commit `cc89a60`). For each: beat id, file, title, the ruling and outcome, the Doctor(s) after the ruling, the eyespider Doctor(s), who ruled and when, a source or link, and the full original beat as JSON so it can be restored.
 
 ## Other files here
 
