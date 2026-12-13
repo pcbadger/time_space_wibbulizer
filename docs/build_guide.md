@@ -849,6 +849,37 @@ Stories whose placement keeps raising the same question are recorded here with t
 
 * ***The Three Doctors*** (First Doctor beat `MD-1-S10`) and ***Shada*** (Fourth Doctor, the time eddy beat `MD-4-S20`). When a Doctor is trapped in a time eddy he is on his own, whoever his travelling companions were before or after. So the eddy beat is `Solo`, even where the Doctor was with a companion when he was scooped (Romana II in *Shada*). `Solo` here is positive owner evidence. Applied so far only to `data/doctor_01.json` (First Doctor, `tools/doctor_01_overrides.csv`); the Fourth Doctor data and the other production files are not changed and wait for the Fourth Doctor work.
 
+### 7.52 Quick pass ordering (The Dude, 13 Dec 2026)
+
+This is the first-pass method for putting the stories of the v0.1.0 master story list in order. It is a basis to refine later: The Dude disagrees with some of the ordering in eyespider and in the biography dating, but both are used for this first pass. The list itself is frozen at v0.1.0 (no stories added, removed or retitled before v1.0.0); ordering only adds the columns `order_group`, `order_position`, `order_basis` and `order_tags`.
+
+**Order of groups.** The Doctors in order, then the spin-offs, then the variant Doctors (to be revisited), then apocrypha.
+
+**Method.** Pick a story and search for matches in this sequence.
+
+1. Look at the eyespider lists and search for matching stories, in this priority order:
+   1. Doctor + title + media
+   2. Doctor + title
+   3. title + media
+   4. title
+
+   Titles are matched exactly after normalising (case, punctuation, a leading "the", "a" or "an"). There are no near matches: Fugitive and Fugitives are different titles. Steps 3 and 4 name no Doctor, but a position in another Doctor's list says nothing about this Doctor's order, so a match under another Doctor is recorded as a note and does not place the story.
+2. If no match is found, search the Doctor's biography page, in this priority order:
+   1. title + media
+   2. title
+
+   A story found there is placed straight after the nearest earlier story on that page that already has an eyespider position.
+3. If no match is found, tag the story `placeholder-chronology`, then use release order to place it. Search the Doctor's appearances page, in this priority order:
+   1. title, range (the range or series it was published in, such as Main Range, EDA or a comic title)
+   2. title
+
+   The story is placed after the already-placed story with the nearest earlier release date.
+4. If no match is found, find another title in the same range that has been placed and use it as a relative bearing.
+5. If no match is found, find another title in the same media that has been placed and use it as a relative bearing (the nearest earlier title alphabetically).
+6. If no match is found, put the story alphabetically.
+
+The `order_basis` column says which step placed each row, and `order_tags` carries `placeholder-chronology` and any note that the title is also in eyespider under another Doctor. Source files: eyespider lists (`docs/eyespider_combined_list/`), biography pages (`input_data/markdown/<Doctor> Biography.md`), appearances page (`doctor_appearances_all_v4.csv`).
+
 # 8. Research Workflow & Evidence Standards
 How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
 
