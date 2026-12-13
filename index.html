@@ -3633,10 +3633,13 @@
                 g.beginPath();
                 const count=sample&&state.curveMode?24:1;
                 if(project.segment){
-                    let prev=a;
+                    let prev=a,lastEnd=null;
                     for(let j=1;j<=count;j++){
                         const next=sample?sample(endT*j/count):b, seg=project.segment(prev,next);
-                        if(seg){g.moveTo(seg[0].x+offset.x,seg[0].y+offset.y);g.lineTo(seg[1].x+offset.x,seg[1].y+offset.y);}
+                        if(seg){
+                            if(!lastEnd||Math.hypot(lastEnd.x-seg[0].x,lastEnd.y-seg[0].y)>.01)g.moveTo(seg[0].x+offset.x,seg[0].y+offset.y);
+                            g.lineTo(seg[1].x+offset.x,seg[1].y+offset.y);lastEnd=seg[1];
+                        }else lastEnd=null;
                         prev=next;
                     }
                 }else{
@@ -3764,8 +3767,8 @@
             const LENS=650, NEAR=100, FAR=2600;
             function lensPoint(p,w,h){
                 const distance=LENS+p.depth;
-                if(distance<NEAR)return {x:Infinity,y:Infinity,depth:p.depth};
-                const k=LENS/distance;
+                if(distance<NEAR-1e-5)return {x:Infinity,y:Infinity,depth:p.depth};
+                const k=LENS/Math.max(NEAR,distance);
                 return {x:w*.5+(p.x-w*.5)*k,y:h*.48+(p.y-h*.48)*k,depth:p.depth};
             }
             function clipCameraSegment(a,b,w,h,far=Infinity){
@@ -3825,11 +3828,18 @@
                 }
                 // Mark actual calendar coordinates, not a camera-relative label.
                 g.font="10px monospace";g.fillStyle="#c2d5f2";g.globalAlpha=.55;g.textAlign="center";
-                const y=Math.floor(pos.y),z=Math.floor((pos.z||0)/4)*4;
-                const [xl,xh]=gridIndices(pos.x,500,sx,radius);
-                for(let x=xl;x<=xh;x++){
-                    const p=project({x:x*500,y,z});
-                    if(p.x>=20&&p.x<w-20&&p.y>=25&&p.y<h-25&&p.depth+LENS<radius*.85)g.fillText(yearText(x*500),p.x,p.y-3);
+                const [xl,xh]=gridIndices(pos.x,500,sx,radius),[yl,yh]=gridIndices(pos.y,5,sy,radius),[zl,zh]=gridIndices(pos.z||0,20,depth,radius);
+                const labels=[];
+                for(let x=xl;x<=xh;x++)for(let y=yl;y<=yh;y++)for(let z=zl;z<=zh;z++){
+                    const p=project({x:x*500,y:y*5,z:z*20});
+                    if(p.x>=35&&p.x<w-35&&p.y>=25&&p.y<h-25&&p.depth+LENS<radius*.85)labels.push({p,text:yearText(x*500)});
+                }
+                labels.sort((a,b)=>a.p.depth-b.p.depth);
+                const used=[];
+                for(const item of labels){
+                    if(used.length>=12)break;
+                    if(used.some(p=>Math.abs(p.x-item.p.x)<90&&Math.abs(p.y-item.p.y)<24))continue;
+                    g.fillText(item.text,item.p.x,item.p.y-3);used.push(item.p);
                 }
                 g.restore();
             }
