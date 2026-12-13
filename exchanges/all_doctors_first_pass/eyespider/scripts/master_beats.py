@@ -142,7 +142,7 @@ for o in OVR:
         b.update(location=o['location'],location_status='researched: one wiki page',location_source=o['source'])
         if o['y']: b['y']=float(o['y'])
     if o['year']:
-        b.update(year=int(o['year']),yearLabel=o['yearLabel'],date_status='researched: one wiki page',date_source=o['source'])
+        b.update(year=(int(o['year']) if re.fullmatch(r'\d+',o['year']) else float(o['year'])),yearLabel=o['yearLabel'],date_status='researched: one wiki page',date_source=o['source'])
     b['notes']=(b['notes']+'; ' if b['notes'] else '')+o['note']
 H=['master_row','doctor','title','media','order_group','order_position','beat_source','source_ids','location','y','transit','location_status','location_source','year','yearLabel','date_status','date_source','notes']
 with open(D+'master_beats_v0.1.0.csv','w',newline='',encoding='utf-8-sig') as f:

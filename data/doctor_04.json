@@ -995,12 +995,44 @@
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "ANN-76-01",
-          "P31-0147"
+          "P31-0147",
+          "COM-4-TVC05"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat ANN-76-01",
         "dateStatus": "existing",
-        "dateSource": "JSON beat ANN-76-01"
+        "dateSource": "JSON beat ANN-76-01",
+        "notes": "2 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "COM-4-TVC05",
+      "doctor": "4th Doctor",
+      "era": "Comic • TV Comic #1236–1243",
+      "title": "The Sinister Sponge (Comic — TV Comic)",
+      "location": "England — Coastal Laboratory & Giant Sponge (1976)",
+      "year": 1976.33,
+      "yearLabel": "1976 CE (TV Comic #1236–1243)",
+      "y": 3.495,
+      "transit": "vortex",
+      "companions": "Sarah Jane Smith",
+      "event": "[💬] TV Comic Strip (Polystyle)",
+      "note": "4th Doctor TV Comic strip.",
+      "category": "comic",
+      "flags": [],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "COM-4-TVC05"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat COM-4-TVC05",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat COM-4-TVC05",
+        "masterRow": "Fourth Doctor #28",
+        "masterGroup": "Fourth Doctor"
       }
     },
     {
@@ -5070,13 +5102,44 @@
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "ANN-78-06",
-          "P31-0164"
+          "P31-0164",
+          "COM-4-TVC08"
         ],
         "locationStatus": "researched: one wiki page",
         "locationSource": "Tardis Fandom page 'The Sands of Tymus (short story)', supplied by The Dude 13 Dec 2026 22:12",
         "dateStatus": "existing",
         "dateSource": "JSON beat ANN-78-06",
-        "notes": "Location named Tymus (no coordinates); Annual 1978 released Sept 1977, with Sarah Jane Smith; the page gives no story date, so the existing date stands"
+        "notes": "2 JSON beats for this story; values from the first; Location named Tymus (no coordinates); Annual 1978 released Sept 1977, with Sarah Jane Smith; the page gives no story date, so the existing date stands"
+      }
+    },
+    {
+      "id": "COM-4-TVC08",
+      "doctor": "4th Doctor",
+      "era": "Comic • TV Comic #1260–1267",
+      "title": "The Sands of Tymus (Comic — TV Comic)",
+      "location": "Planet Tymus — Shifting Desert World",
+      "year": 2846,
+      "yearLabel": "~2846 CE (TV Comic #1260–1267)",
+      "y": 12.46,
+      "transit": "vortex",
+      "companions": "Sarah Jane Smith",
+      "event": "[💬] Final TV Comic 4th Doctor Strip (Polystyle)",
+      "note": "Final 4th Doctor strip in TV Comic before Doctor Who Weekly launched in 1979.",
+      "category": "comic",
+      "flags": [],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "COM-4-TVC08"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat COM-4-TVC08",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat COM-4-TVC08",
+        "masterRow": "Fourth Doctor #143",
+        "masterGroup": "Fourth Doctor"
       }
     },
     {
@@ -8277,38 +8340,37 @@
       }
     },
     {
-      "id": "row1529",
-      "era": "Audio • Short Trips 1",
-      "title": "The Death-Dealer",
-      "location": "Unnamed planet (Death-Dealer)",
-      "year": 3920.0,
-      "yearLabel": "~3920 CE (matched from JSON beat ANN-80-02; not verified)",
-      "y": 12.0,
-      "transit": "vortex",
-      "category": "audio",
+      "id": "ANN-80-02",
       "doctor": "4th Doctor",
-      "locationConfidence": "unrated",
-      "dateConfidence": "matched, not verified",
+      "era": "Short Story • 1980 Annual",
+      "title": "The Death-Dealer (1980 Annual)",
+      "location": "Deep Space — Black-Market Weapons Station",
+      "year": 3920,
+      "yearLabel": "~3920 CE (Doctor Who Annual 1980)",
+      "y": 11.755,
+      "transit": "vortex",
+      "companions": "Romana I, K9 Mark II",
+      "event": "[📖] The Doctor Who Annual 1980 Prose Story",
+      "note": "Prose story from The Doctor Who Annual 1980.",
+      "category": "novel",
       "flags": [
-        "audio",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "planet-page-lead",
-        "planet-page-authoritative"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Fourth Doctor #238",
         "masterGroup": "Fourth Doctor",
         "masterOrder": 238,
         "media": "Audio",
-        "beatSource": "first-pass row",
+        "beatSource": "existing JSON beat",
         "sourceIds": [
-          "row1529"
+          "row1529",
+          "ANN-80-02"
         ],
         "locationStatus": "existing",
-        "locationSource": "first-pass row1529",
-        "dateStatus": "matched: Doctor+title",
+        "locationSource": "JSON beat ANN-80-02",
+        "dateStatus": "existing",
         "dateSource": "JSON beat ANN-80-02"
       }
     },
@@ -8789,36 +8851,37 @@
       }
     },
     {
-      "id": "CM03-0106",
-      "era": "Comic • TV Comic 1334-1340",
-      "title": "The Orb",
+      "id": "ANN-78-03",
+      "doctor": "4th Doctor",
+      "era": "Short Story • 1978 Annual",
+      "title": "The Orb (1978 Annual)",
       "location": "Planet — Crystalline Sphere World",
-      "year": 3700.0,
-      "yearLabel": "~3700 CE (matched from JSON beat ANN-78-03; not verified)",
+      "year": 3700,
+      "yearLabel": "~3700 CE (Doctor Who Annual 1978)",
       "y": 12.455,
       "transit": "vortex",
-      "category": "comic",
-      "doctor": "4th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Leela",
+      "event": "[📖] The Doctor Who Annual 1978 Prose Story",
+      "note": "Prose story from The Doctor Who Annual 1978.",
+      "category": "novel",
       "flags": [
-        "comic",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Fourth Doctor #253",
         "masterGroup": "Fourth Doctor",
         "masterOrder": 253,
         "media": "Comic",
-        "beatSource": "first-pass row",
+        "beatSource": "existing JSON beat",
         "sourceIds": [
-          "CM03-0106"
+          "CM03-0106",
+          "ANN-78-03"
         ],
-        "locationStatus": "matched: Doctor+title",
+        "locationStatus": "existing",
         "locationSource": "JSON beat ANN-78-03",
-        "dateStatus": "matched: Doctor+title",
+        "dateStatus": "existing",
         "dateSource": "JSON beat ANN-78-03"
       }
     },
@@ -18314,36 +18377,37 @@
       }
     },
     {
-      "id": "CM04-0019",
-      "era": "Comic • Annual 1980",
-      "title": "The Weapon",
+      "id": "ANN-80-04",
+      "doctor": "4th Doctor",
+      "era": "Short Story • 1980 Annual",
+      "title": "The Weapon (1980 Annual)",
       "location": "Planet — Abandoned Arsenal World",
-      "year": 3930.0,
-      "yearLabel": "~3930 CE (matched from JSON beat ANN-80-04; not verified)",
+      "year": 3930,
+      "yearLabel": "~3930 CE (Doctor Who Annual 1980)",
       "y": 12.48,
       "transit": "vortex",
-      "category": "comic",
-      "doctor": "4th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Romana I, K9 Mark II",
+      "event": "[📖] The Doctor Who Annual 1980 Prose Story",
+      "note": "Prose story from The Doctor Who Annual 1980.",
+      "category": "novel",
       "flags": [
-        "comic",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Fourth Doctor #532",
         "masterGroup": "Fourth Doctor",
         "masterOrder": 532,
         "media": "Comic",
-        "beatSource": "first-pass row",
+        "beatSource": "existing JSON beat",
         "sourceIds": [
-          "CM04-0019"
+          "CM04-0019",
+          "ANN-80-04"
         ],
-        "locationStatus": "matched: Doctor+title",
+        "locationStatus": "existing",
         "locationSource": "JSON beat ANN-80-04",
-        "dateStatus": "matched: Doctor+title",
+        "dateStatus": "existing",
         "dateSource": "JSON beat ANN-80-04"
       }
     },
@@ -23287,12 +23351,46 @@
         "media": "Comic",
         "beatSource": "existing JSON beat",
         "sourceIds": [
-          "COM-4-ANN82A"
+          "COM-4-ANN82A",
+          "ANN-82-02"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-4-ANN82A",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-4-ANN82A"
+        "dateSource": "JSON beat COM-4-ANN82A",
+        "notes": "2 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "ANN-82-02",
+      "doctor": "4th Doctor",
+      "era": "Short Story • 1982 Annual",
+      "title": "The Day of the Dragon (1982 Annual)",
+      "location": "Pocket Universe — E-Space Feudal World",
+      "year": 1980.96,
+      "yearLabel": "~1980 CE (Doctor Who Annual 1982 — E-Space)",
+      "y": -2.61,
+      "transit": "vortex",
+      "companions": "Romana II, K9 Mark II, Adric",
+      "event": "[📖] The Doctor Who Annual 1982 Prose Story",
+      "note": "Prose story from The Doctor Who Annual 1982 (Band -02).",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "ANN-82-02"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat ANN-82-02",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat ANN-82-02",
+        "masterRow": "Fourth Doctor #673",
+        "masterGroup": "Fourth Doctor"
       }
     },
     {
@@ -26751,62 +26849,6 @@
       }
     },
     {
-      "id": "COM-4-TVC05",
-      "doctor": "4th Doctor",
-      "era": "Comic • TV Comic #1236–1243",
-      "title": "The Sinister Sponge (Comic — TV Comic)",
-      "location": "England — Coastal Laboratory & Giant Sponge (1976)",
-      "year": 1976.33,
-      "yearLabel": "1976 CE (TV Comic #1236–1243)",
-      "y": 3.495,
-      "transit": "vortex",
-      "companions": "Sarah Jane Smith",
-      "event": "[💬] TV Comic Strip (Polystyle)",
-      "note": "4th Doctor TV Comic strip.",
-      "category": "comic",
-      "flags": [],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "COM-4-TVC05"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat COM-4-TVC05",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat COM-4-TVC05"
-      }
-    },
-    {
-      "id": "COM-4-TVC08",
-      "doctor": "4th Doctor",
-      "era": "Comic • TV Comic #1260–1267",
-      "title": "The Sands of Tymus (Comic — TV Comic)",
-      "location": "Planet Tymus — Shifting Desert World",
-      "year": 2846,
-      "yearLabel": "~2846 CE (TV Comic #1260–1267)",
-      "y": 12.46,
-      "transit": "vortex",
-      "companions": "Sarah Jane Smith",
-      "event": "[💬] Final TV Comic 4th Doctor Strip (Polystyle)",
-      "note": "Final 4th Doctor strip in TV Comic before Doctor Who Weekly launched in 1979.",
-      "category": "comic",
-      "flags": [],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "COM-4-TVC08"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat COM-4-TVC08",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat COM-4-TVC08"
-      }
-    },
-    {
       "id": "ANN-77-01",
       "doctor": "4th Doctor",
       "era": "Short Story • 1977 Annual",
@@ -26957,36 +26999,6 @@
       }
     },
     {
-      "id": "ANN-78-03",
-      "doctor": "4th Doctor",
-      "era": "Short Story • 1978 Annual",
-      "title": "The Orb (1978 Annual)",
-      "location": "Planet — Crystalline Sphere World",
-      "year": 3700,
-      "yearLabel": "~3700 CE (Doctor Who Annual 1978)",
-      "y": 12.455,
-      "transit": "vortex",
-      "companions": "Leela",
-      "event": "[📖] The Doctor Who Annual 1978 Prose Story",
-      "note": "Prose story from The Doctor Who Annual 1978.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ANN-78-03"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ANN-78-03",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ANN-78-03"
-      }
-    },
-    {
       "id": "ANN-79-02",
       "doctor": "4th Doctor",
       "era": "Short Story • 1979 Annual",
@@ -27014,66 +27026,6 @@
         "locationSource": "JSON beat ANN-79-02",
         "dateStatus": "existing",
         "dateSource": "JSON beat ANN-79-02"
-      }
-    },
-    {
-      "id": "ANN-80-02",
-      "doctor": "4th Doctor",
-      "era": "Short Story • 1980 Annual",
-      "title": "The Death-Dealer (1980 Annual)",
-      "location": "Deep Space — Black-Market Weapons Station",
-      "year": 3920,
-      "yearLabel": "~3920 CE (Doctor Who Annual 1980)",
-      "y": 11.755,
-      "transit": "vortex",
-      "companions": "Romana I, K9 Mark II",
-      "event": "[📖] The Doctor Who Annual 1980 Prose Story",
-      "note": "Prose story from The Doctor Who Annual 1980.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ANN-80-02"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ANN-80-02",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ANN-80-02"
-      }
-    },
-    {
-      "id": "ANN-80-04",
-      "doctor": "4th Doctor",
-      "era": "Short Story • 1980 Annual",
-      "title": "The Weapon (1980 Annual)",
-      "location": "Planet — Abandoned Arsenal World",
-      "year": 3930,
-      "yearLabel": "~3930 CE (Doctor Who Annual 1980)",
-      "y": 12.48,
-      "transit": "vortex",
-      "companions": "Romana I, K9 Mark II",
-      "event": "[📖] The Doctor Who Annual 1980 Prose Story",
-      "note": "Prose story from The Doctor Who Annual 1980.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ANN-80-04"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ANN-80-04",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ANN-80-04"
       }
     },
     {
@@ -27344,36 +27296,6 @@
         "locationSource": "JSON beat YB-93-4TH",
         "dateStatus": "existing",
         "dateSource": "JSON beat YB-93-4TH"
-      }
-    },
-    {
-      "id": "ANN-82-02",
-      "doctor": "4th Doctor",
-      "era": "Short Story • 1982 Annual",
-      "title": "The Day of the Dragon (1982 Annual)",
-      "location": "Pocket Universe — E-Space Feudal World",
-      "year": 1980.96,
-      "yearLabel": "~1980 CE (Doctor Who Annual 1982 — E-Space)",
-      "y": -2.61,
-      "transit": "vortex",
-      "companions": "Romana II, K9 Mark II, Adric",
-      "event": "[📖] The Doctor Who Annual 1982 Prose Story",
-      "note": "Prose story from The Doctor Who Annual 1982 (Band -02).",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ANN-82-02"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ANN-82-02",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ANN-82-02"
       }
     },
     {

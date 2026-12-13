@@ -12,13 +12,13 @@ OUT = REPO + 'data/'
 os.makedirs(OUT, exist_ok=True)
 M = list(csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig')))
 S = list(csv.DictReader(open(D + 'master_beats_v0.1.0.csv', encoding='utf-8-sig')))
-assert len(M) == len(S) == 7033
+assert len(M) == len(S) == 7058
 ORDN = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth']
 SUF = ['st', 'nd', 'rd'] + ['th'] * 12
 LABEL = {ORDN[i] + ' Doctor': '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
 FILE_OF = {'%d%s Doctor' % (i + 1, SUF[i]): i + 1 for i in range(15)}
 FILE_OF.update({'War Doctor': 9, 'Fugitive Doctor': 13})
-SPIN = {'Sarah Jane Smith', 'Torchwood', 'UNIT', 'Gallifrey', 'Bernice Summerfield', "Companions' adventures", 'Rose Tyler', 'Adric', 'Memory Tardis (Tales of the Tardis)'}
+SPIN = {'Sarah Jane Smith', 'Torchwood', 'UNIT', 'Gallifrey', 'Bernice Summerfield', "Companions' adventures", 'Rose Tyler', 'Adric', 'Memory Tardis (Tales of the Tardis)', 'K9 (Australian series)'}
 CODE = {'%02d' % (i + 1): ORDN[i] + ' Doctor' for i in range(15)}
 CODE.update({'WD': 'War Doctor', 'FD': 'Fugitive Doctor'})
 ORDLAB = list(LABEL.values())
@@ -182,10 +182,12 @@ for idx, (m, s) in enumerate(zip(M, S)):
     out[fname].append(((int(FILE_OF.get(dlabel, 0)) if False else 0, idx, 0), b))
 
 # carry every old JSON beat not used as a base, so nothing is lost
+DROPPED = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_old_beats_v1.csv', encoding='utf-8-sig'))}
 carried = 0
 for i, lst in JB.items():
     for (name, ob, conf, pos) in lst:
         if (name, i, pos) in used_json: continue
+        if i in DROPPED: continue
         b = json.loads(json.dumps(ob))
         if not conf and 'y' in b and b['y'] is not None and name != 'spinoffs.json': b['y'] = round(remap(b['y']), 4)
         if not conf and b.get('category') == 'short':
@@ -193,9 +195,13 @@ for i, lst in JB.items():
         # find the master row that lists this id, if any
         row = next((k for k, s in enumerate(S) if i in re.split(r'[;\s]+', s['source_ids'])), None)
         b['id'] = uniq(b['id'], 'c')
+        if i == 'COM-7-DWM20':  # The Mark of Mandragora (DWM): setting from the Tardis Fandom page (The Dude, 13 Dec 22:34)
+            b.update(location='London (1999)', y=1.45, year=1999, yearLabel='1999 CE (setting stated on the page; DWM 170-172)', locationConfidence='researched, one wiki page', dateConfidence='researched, one wiki page')
+            b['note'] = (b.get('note', '') + ' Location and date from the Tardis Fandom page; y is the median of existing London beats (1.45), not a measured value.').strip()
         for fld in ('locationConfidence', 'dateConfidence'):
             if fld not in b: b[fld] = 'unrated'
         b['v2'] = {'beatSource': 'carried JSON beat (extra beat of a story, kept as it was)', 'sourceIds': [i], 'locationStatus': 'existing', 'locationSource': 'JSON beat ' + i, 'dateStatus': 'existing', 'dateSource': 'JSON beat ' + i}
+        if i == 'COM-7-DWM20': b['v2'].update(locationStatus='researched: one wiki page', locationSource='Tardis Fandom page, The Mark of Mandragora (comic story)', dateStatus='researched: one wiki page', dateSource='Tardis Fandom page, The Mark of Mandragora (comic story)')
         if row is not None: b['v2']['masterRow'] = S[row]['master_row']; b['v2']['masterGroup'] = S[row]['order_group']
         # file: where the master row lives, else the old file
         lab = b.get('doctor')
