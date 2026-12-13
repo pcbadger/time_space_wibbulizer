@@ -5004,14 +5004,14 @@
       "doctor": "3rd Doctor",
       "era": "Novel • BBC PDA #50",
       "title": "Rags",
-      "location": "Greater London — Swinging London Fashion Scene (1974)",
+      "location": "South-west England — punk tour: St Columb, Dartmoor, Glastonbury Tor, Bristol (1974)",
       "year": 1974.22,
       "yearLabel": "1974 CE (BBC PDA #50)",
-      "y": 1.56,
+      "y": 3.5,
       "transit": "local",
       "companions": "Sarah Jane Smith, Brigadier, Bessie",
       "event": "[📖] BBC Past Doctor Adventures #50 (Mick Lewis)",
-      "note": "Set between Invasion of the Dinosaurs and Death to the Daleks.",
+      "note": "Set between Invasion of the Dinosaurs and Death to the Daleks. Location corrected to south-west England per the novel text (previously Swinging London); owner ruling 12 Dec 2026. The text gives no year, so the stored year is kept (UNIT dating).",
       "category": "novel",
       "flags": [
         "novel"
@@ -5030,7 +5030,12 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-50",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-50"
+        "dateSource": "JSON beat PDA-50",
+        "corrected": [
+          "location",
+          "y",
+          "note"
+        ]
       }
     },
     {
@@ -6124,15 +6129,15 @@
       "id": "PDA-43b",
       "doctor": "3rd Doctor",
       "era": "Novel • BBC PDA #43",
-      "title": "Verdigris (2. 1971 London — Verdigris Confrontation)",
-      "location": "Greater London — 1971 London & UNIT HQ",
-      "year": 1971.85,
-      "yearLabel": "Late 1971 CE (BBC PDA #43 — 1971 London)",
+      "title": "Verdigris (2. 1973 London — Verdigris Confrontation)",
+      "location": "Greater London — London & UNIT HQ (1973)",
+      "year": 1973.0,
+      "yearLabel": "1973 CE (BBC PDA #43 — text states 'It's 1973'; UNIT dating)",
       "y": 1.46,
       "transit": "vortex",
       "companions": "Jo Grant, Brigadier, Bessie",
       "event": "[📖] BBC Past Doctor Adventures #43 Part 2 (1971 London)",
-      "note": "Second setting of Verdigris in 1971 London.",
+      "note": "Second setting of Verdigris in London. Year corrected to the 1973 stated in the novel text (previously 1971.85); owner ruling 12 Dec 2026: text takes precedence over stored value. UNIT dating has no consistent answer.",
       "category": "novel",
       "flags": [
         "novel"
@@ -6149,7 +6154,14 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-43b",
         "masterRow": "Third Doctor #189",
-        "masterGroup": "Third Doctor"
+        "masterGroup": "Third Doctor",
+        "corrected": [
+          "title",
+          "location",
+          "year",
+          "yearLabel",
+          "note"
+        ]
       }
     },
     {
@@ -6904,10 +6916,44 @@
       }
     },
     {
+      "id": "PDA-37a",
+      "doctor": "3rd Doctor",
+      "era": "Novel • BBC PDA #37",
+      "title": "The Suns of Caresh (1. 1972 West Sussex)",
+      "location": "England — West Sussex (Bognor and Chichester) (1972)",
+      "year": 1972.0,
+      "yearLabel": "1972 CE (BBC PDA #37; UNIT dating)",
+      "y": 3.5,
+      "transit": "local",
+      "companions": "Sarah Jane Smith",
+      "event": "[📖] BBC Past Doctor Adventures #37 (Paul Saint)",
+      "note": "Opening setting added from the novel text (Bognor/Chichester, West Sussex, 1972) before the Caresh beat; owner ruling 12 Dec 2026 (text takes precedence). Companion listing as stored for Caresh.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "existing",
+      "dateConfidence": "existing",
+      "v2": {
+        "masterRow": "Third Doctor #213",
+        "masterGroup": "Third Doctor",
+        "masterOrder": 213,
+        "media": "Novel",
+        "beatSource": "added from PR #12 (Third Doctor inventory) correction",
+        "sourceIds": [
+          "PDA-37a"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat PDA-37",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat PDA-37"
+      }
+    },
+    {
       "id": "PDA-37",
       "doctor": "3rd Doctor",
       "era": "Novel • BBC PDA #37",
-      "title": "The Suns of Caresh",
+      "title": "The Suns of Caresh (2. Caresh)",
       "location": "Planet Caresh — Binary Star System",
       "year": 3960,
       "yearLabel": "~3960 CE (BBC PDA #37)",
@@ -6934,7 +6980,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-37",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-37"
+        "dateSource": "JSON beat PDA-37",
+        "corrected": [
+          "title"
+        ]
       }
     },
     {
@@ -8493,14 +8542,14 @@
       "doctor": "3rd Doctor",
       "era": "Novel • VMA #08",
       "title": "Dancing the Code",
-      "location": "Earth — South America (1971)",
+      "location": "Earth — North Africa, fictional state of Kebir (Giltaz desert), 1970s",
       "year": 1971.75,
       "yearLabel": "1971 CE (VMA #08)",
       "y": 6.235,
       "transit": "local",
       "companions": "Jo Grant, Brigadier",
       "event": "[📖] Virgin Missing Adventures #08 (Paul Leonard)",
-      "note": "Set between Seasons 8 and 9; UNIT mission in South America involving psychic parasites.",
+      "note": "Set between Seasons 8 and 9 (UNIT dating); UNIT mission in a fictional North African state with psychic parasites. Location corrected from South America per the novel text; owner instruction 12 Dec 2026. The text gives no year, stored year kept.",
       "category": "novel",
       "flags": [
         "novel"
@@ -8519,7 +8568,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-08",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-08"
+        "dateSource": "JSON beat VMA-08",
+        "corrected": [
+          "location",
+          "note"
+        ]
       }
     },
     {
@@ -8555,17 +8608,18 @@
       "doctor": "3rd Doctor",
       "era": "Novel • VMA #22",
       "title": "Speed of Flight",
-      "location": "Planet — Alien Sky-Sail World",
+      "location": "Planet — Unnamed Aapex terraforming-experiment world (not Karfel)",
       "year": 2610,
-      "yearLabel": "~2610 CE (VMA #22)",
+      "yearLabel": "Year unknown (text gives none; 2610 is a placeholder, not a story date) (VMA #22)",
       "y": 12.42,
       "transit": "vortex",
       "companions": "Jo Grant",
       "event": "[📖] Virgin Missing Adventures #22 (Paul Leonard)",
-      "note": "Set between Planet of the Daleks and The Green Death; Jo and the Doctor test the newly restored TARDIS.",
+      "note": "Set between Planet of the Daleks and The Green Death; Jo and Mike Yates test the restored TARDIS; the Doctor aims for Karfel but they land on an unnamed world terraformed by Aapex ~4000 years earlier. Location and year basis corrected per the novel text; owner instruction 12 Dec 2026.",
       "category": "novel",
       "flags": [
-        "novel"
+        "novel",
+        "year-placeholder"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -8581,7 +8635,13 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-22",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-22"
+        "dateSource": "JSON beat VMA-22",
+        "corrected": [
+          "location",
+          "yearLabel",
+          "note",
+          "flags"
+        ]
       }
     },
     {
@@ -13662,14 +13722,14 @@
       "doctor": "3rd Doctor",
       "era": "Novel • BBC PDA #66",
       "title": "Amorality Tale",
-      "location": "Greater London — Soho, London (1973)",
-      "year": 1973.92,
-      "yearLabel": "Late 1973 CE (BBC PDA #66)",
-      "y": 1.56,
+      "location": "Greater London — Shoreditch, London (3–8 Dec 1952)",
+      "year": 1952.92,
+      "yearLabel": "3–8 Dec 1952 CE (BBC PDA #66; 1946 prologue)",
+      "y": 1.5,
       "transit": "local",
       "companions": "Sarah Jane Smith, Brigadier",
       "event": "[📖] BBC Past Doctor Adventures #66 (David Bishop)",
-      "note": "Set between The Time Warrior and Invasion of the Dinosaurs; 1970s London gangsters and alien artifacts.",
+      "note": "Corrected per the novel text (previously Soho 1973.92): Shoreditch, 3–8 December 1952, with a 1946 prologue not split out. Owner ruling 12 Dec 2026: text takes precedence.",
       "category": "novel",
       "flags": [
         "novel"
@@ -13688,7 +13748,14 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-66",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-66"
+        "dateSource": "JSON beat PDA-66",
+        "corrected": [
+          "location",
+          "year",
+          "yearLabel",
+          "y",
+          "note"
+        ]
       }
     },
     {
@@ -14708,14 +14775,14 @@
       "doctor": "3rd Doctor",
       "era": "Novel • BBC PDA #62",
       "title": "Island of Death",
-      "location": "Earth — Remote Pacific Atoll (1974)",
+      "location": "Earth — Indian Ocean island (1974); opens in London",
       "year": 1974.38,
       "yearLabel": "May 1974 CE (BBC PDA #62)",
       "y": 6.64,
       "transit": "vortex",
       "companions": "Sarah Jane Smith, Brigadier",
       "event": "[📖] BBC Past Doctor Adventures #62 (Barry Letts)",
-      "note": "Set shortly before Planet of the Spiders; returns to Earth ahead of the Metebelis III crisis.",
+      "note": "Set shortly before Planet of the Spiders. Location corrected to an Indian Ocean island per the novel text (previously Pacific atoll; the single Pacific mention is a character's guess); London opening noted, one beat only (owner ruling 12 Dec 2026).",
       "category": "novel",
       "flags": [
         "novel"
@@ -14734,7 +14801,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-62",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-62"
+        "dateSource": "JSON beat PDA-62",
+        "corrected": [
+          "location",
+          "note"
+        ]
       }
     },
     {
