@@ -878,9 +878,31 @@ This is the first-pass method for putting the stories of the v0.1.0 master story
 5. If no match is found, find another title in the same media that has been placed and use it as a relative bearing (the nearest earlier title alphabetically).
 6. If no match is found, put the story alphabetically.
 
-**Explicit placements.** A story whose place is explicit is pinned there. Pinned: the TV movie (Doctor Who: The Movie) is the Seventh Doctor's last story and the Eighth Doctor's first; Twice Upon a Time is the last story of the First Doctor's run (TV, then the novelisation), because his last scene is a reprise of his regeneration (The Dude, 13 Dec 2026, 20:25 and 20:36). A pinned story is not used as a bearing for other stories in steps 3 to 5, because a story pinned to the very end would drag every story that takes it as a bearing to the end as well. The movie's title is such an edge case that failing to match it easily is not a precedent for the method.
+**Explicit placements.** A story whose place is explicit is pinned there. Pinned: the TV movie (Doctor Who: The Movie) is the Seventh Doctor's last story and the Eighth Doctor's first; Twice Upon a Time is the last entry of the First Doctor's run (the TV episode last, with its novelisation just before it), because his last scene is a reprise of his regeneration (The Dude, 13 Dec 2026, 20:25 and 20:36). A pinned story is not used as a bearing for other stories in steps 3 to 5, because a story pinned to the very end would drag every story that takes it as a bearing to the end as well. The movie's title is such an edge case that failing to match it easily is not a precedent for the method.
 
 The `order_basis` column says which step placed each row, and `order_tags` carries `placeholder-chronology` and any note that the title is also in eyespider under another Doctor. Source files: eyespider lists (`docs/eyespider_combined_list/`), biography pages (`input_data/markdown/<Doctor> Biography.md`), appearances page (`doctor_appearances_all_v4.csv`).
+
+### 7.53 Quick pass locations and dates (The Dude, 13 Dec 2026)
+
+This is the first-pass method for giving every beat of the v0.1.0 master story list a location and a date. There is one staged beat for each row of the list (`docs/eyespider_combined_list/master_beats_v0.1.0.csv`); nothing is written to `data/*.json` by this pass.
+
+**Beats that already have values.** A beat from an existing JSON beat keeps its location and date. A first-pass row keeps a location or date only if it has a real basis. A first-pass graphical placeholder counts as having no value, and a lead-only location is kept but labelled "existing (lead only)".
+
+**Beats with no location or no date.** Search existing beats for a match, in this priority order:
+
+1. Doctor + title + media
+2. Doctor + title
+3. title + media
+4. title
+
+The existing beats searched are the JSON beats and the first-pass rows with a real basis. Titles are matched exactly after normalising. Location and date are matched separately, so a beat can take its date from one match and its location from another. If several beats match at the same level, the first is used and the number of candidates is recorded. Unlike the ordering pass, a match under another Doctor is allowed here, because where and when a story happens does not depend on which Doctor's list it sits in. When the story is a multi-Doctor story, a match from another Doctor's beat is flagged as low confidence in `notes`: the other Doctor's part often sits at a different place and time.
+
+**If no match is found, interpolate or infer a value and label it as such.**
+
+- Date: the year is interpolated between the nearest dated beats on either side in the master order (`date_status` = interpolated). With a dated beat on one side only, it takes that year (`inferred`). With none, `no date available`. The master order is a first-pass order and not strictly chronological, so an interpolated year can be far from the real date.
+- Location: the graphical placeholder, the median y of that Doctor's existing JSON beats (or of all JSON beats where the Doctor has none), with the location text "Unnamed location (inferred ...)" (`location_status` = inferred).
+
+The `location_status`, `location_source`, `date_status` and `date_source` columns record the basis for every value. A value that is not "existing" or "matched" is a placeholder to be replaced when real evidence is found.
 
 # 8. Research Workflow & Evidence Standards
 How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
