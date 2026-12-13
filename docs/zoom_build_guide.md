@@ -1,6 +1,6 @@
 # Graph Lord — Zoom function build guide
 
-Status: experimental prototype v9, 12 December 2026. Chas. Review branch only; The Dude authorises merges. This document describes the current implementation, its data contracts, limitations, regression tests and next development steps. It is separate from the main build guide; the existing data and editorial rules in docs/build_guide.md remain authoritative.
+Status: experimental prototype v10, 12 December 2026. Chas. Review branch only; The Dude authorises merges. This document describes the current implementation, its data contracts, limitations, regression tests and next development steps. It is separate from the main build guide; the existing data and editorial rules in docs/build_guide.md remain authoritative.
 
 ## 1. Purpose and scope
 
@@ -93,6 +93,16 @@ V8 validation: 81 simulated/model checks pass on the 50-beat First Doctor TV rou
 Owner feedback, 00:53 UK 13 December 2026: the v8 grid motion and dated axes are good, but the background contains too many lines. Preserve every major line and date-label candidate, and retain approximately half the minor lines. For each axis-aligned line, the two fixed world lattice indices determine visibility: retain it if major or if their sum is even. This checkerboard selection is anchored to absolute world indices, including negative coordinates, not to the moving rendering window. No changes to lens, camera swing, motion, scale, draw distance, major-line brightness, date labels, or actor trajectories.
 
 V9 validation: all 84 simulated/model checks pass on the 50-beat First Doctor TV route. Three new checks verify exact preservation of the major lattice, 48–52% minor-line retention over representative positive/negative/cosmic coordinates, and stable minor-line visibility across grid cell boundaries. Browser visual confirmation remains outstanding.
+
+### 3.2.7 Lighter arrival labels, sparser grid and relative personal lifespan (v10)
+
+Owner request, 01:07 UK 13 December 2026. The entire arrival location/date bubble now displays at 0.5 opacity rather than 1.0; its fade timing, positioning and contents are unchanged. All major gridlines and year-label candidates remain. Minor lines use the absolute world-index sum modulo four rather than modulo two: roughly half as many as v9, or one quarter as many as the original v8 minor lattice. The phase remains fixed across cell boundaries and negative coordinates. No changes to camera motion or magnification.
+
+The previous personal Z coordinate was the visible beat index. Replace it in Zoom only with a cumulative relative-duration coordinate starting at zero. Between consecutive visible beats, add 0.5 units for the same story or 1.0 unit for different/unknown stories. At default Z focus this means 16 versus 32 display pixels of depth before projection. The import normalizer now preserves existing storyId values as strings; two nonempty IDs must agree, scoped by series and category. If either ID is absent, compare the existing title-base convention (text before the first parenthesis, trimmed, case/whitespace/apostrophe normalized) within the same series and category. Empty/untitled story names do not match. This conservative heuristic can misgroup legacy titles or miss alternate titles; explicit differing IDs are never merged by title. The normalizer does not alter any stored JSON.
+
+Personal depth is cumulative across the selected route, not a calendar date or a measured number of years in the Doctor's life. Filter changes rebuild the relative axis from the visible route as before; hidden stories do not contribute to the spacing. Co-travelling nodes and independent branch steps inherit the current weighted depth, parked characters keep their last depth, and interpolation/reverse/chase heading use the weighted positions. No changes to playback duration, data order, overview Z-axis or story evidence. If reliable age/duration evidence becomes available later, it can replace the gap function without changing the renderer. Grid depth spacing remains in display units, not literal beats.
+
+V10 validation: 89 simulated/model checks pass. First Doctor TV route: 50 beats, 49 legs, 20 same-story gaps at 0.5 and 29 different-story gaps at 1.0, giving total Z span 39 instead of 49. Checked explicit story-ID precedence, legacy title fallback and scoping, missing titles, actual importer preservation, weighted interpolation, half-opacity arrival labels and 23–27% original minor-line retention across representative coordinates. Actual browser rendering and lifespan accuracy remain unverified; this is a relative display proxy, not a canonical age model.
 
 ### 3.3 Actor model and evidence
 
