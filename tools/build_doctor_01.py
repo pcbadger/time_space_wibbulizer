@@ -33,6 +33,8 @@ Conversion rules (see docs/build_guide.md section 6.5):
     change is listed in exchanges/first_doctor/doctor_01_build/slim_notes_audit.csv.
 """
 import csv, json, sys, os, re, argparse, io
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import confidence_rating
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "exchanges", "first_doctor", "guide_conformance", "conformed_candidate.csv")
@@ -319,6 +321,7 @@ def build():
         for k in [k for k, v in b.items() if v in (None, "", [], {})]:
             del b[k]
     BUILD_EXTRA["audit"], BUILD_EXTRA["legacy"], BUILD_EXTRA["dropped"] = audit, legacy, dropped
+    confidence_rating.apply(beats)  # dateConfidence / locationConfidence, derived from flags (The Dude, 12 Dec 2026)
     return {
         "doctorIndex": 1,
         "doctor": "1st Doctor",
@@ -340,7 +343,20 @@ def to_csv(header, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--force", action="store_true", help="overwrite data/doctor_01.json even though it is now a version 2 (conformed) file")
     a = ap.parse_args()
+    try:
+        current = json.load(open(OUT, encoding="utf-8")).get("datasetType")
+    except FileNotFoundError:
+        current = None
+    except (OSError, ValueError) as e:  # unreadable or malformed: fail closed, never treat as absent
+        print("cannot read the existing data/doctor_01.json (%s); not writing anything." % e)
+        sys.exit(2)
+    if current == "conformed" and not a.force and not a.check:
+        print("data/doctor_01.json is now the version 2 (conformed) file built by the all-Doctors build (eyespider/scripts/build_v2.py). "
+              "This script would replace it with the old 383-beat First Doctor file. Re-run with --force only if that is intended. "
+              "--check compares without writing and is still allowed (it will report the files as different).")
+        sys.exit(2)
     text = dump(build())
     files = {OUT: text, AUDIT: to_csv(["id", "field", "before", "after"], BUILD_EXTRA["audit"]),
              DROPPED: to_csv(["id", "field", "value"], BUILD_EXTRA["dropped"]),
