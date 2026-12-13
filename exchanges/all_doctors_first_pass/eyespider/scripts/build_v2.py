@@ -8,7 +8,7 @@ from collections import defaultdict, Counter
 
 REPO = '/home/claude/af_wt/'
 D = REPO + 'docs/eyespider_combined_list/'
-OUT = REPO + 'data_v2/'
+OUT = REPO + 'data/'
 os.makedirs(OUT, exist_ok=True)
 M = list(csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig')))
 S = list(csv.DictReader(open(D + 'master_beats_v0.1.0.csv', encoding='utf-8-sig')))
@@ -43,7 +43,7 @@ def jdoc_file(path):
 # old JSON beats, with file and conformed flag
 OLDHDR = {}
 JB = {}      # id -> list of (file, beat)  (ids can repeat across files)
-for f in sorted(glob.glob(REPO + 'data/doctor_*.json')) + [REPO + 'data/spinoffs.json']:
+for f in sorted(glob.glob(REPO + 'data/archive_v1/doctor_*.json')) + [REPO + 'data/archive_v1/spinoffs.json']:
     d = json.load(open(f, encoding='utf-8'))
     name = os.path.basename(f)
     OLDHDR[name] = {k: v for k, v in d.items() if k != 'beats'}
@@ -111,6 +111,8 @@ for idx, (m, s) in enumerate(zip(M, S)):
         name, ob, conf, pos = pick[0]
         b = json.loads(json.dumps(ob)); used_json.add((name, i, pos))
         if not conf and 'y' in b and b['y'] is not None and name != 'spinoffs.json': b['y'] = round(remap(b['y']), 4)
+        if not conf and b.get('category') == 'short':   # legacy short = screen mini episode (the app showed it as mini)
+            b['category'] = 'mini'; b['flags'] = ['mini' if x == 'short' else x for x in b.get('flags', [])]; stats['legacy short -> mini'] += 1
         oldid = b['id']
         stats['base: existing JSON beat'] += 1
     elif src == 'first-pass row' and ids and ids[0] in FPR:
@@ -125,7 +127,7 @@ for idx, (m, s) in enumerate(zip(M, S)):
         stats['base: new beat'] += 1
     b['id'] = uniq(b['id'], 'r%s' % m['order_position'] + re.sub(r'[^A-Za-z0-9]+', '', group)[:4])
     if b['id'] != oldid: stats['id suffixed (shared source)'] += 1
-    if src == 'existing JSON beat' and b.get('doctor') and b['doctor'] != dlabel and group in LABEL.values() | set(ORDN) | set(LABEL):
+    if src == 'existing JSON beat' and b.get('doctor') and b['doctor'] != dlabel and group in LABEL:
         stats['doctor label changed to the master row'] += 1
     b['title'] = b.get('title') or m['title']
     # doctor / series label
@@ -186,6 +188,8 @@ for i, lst in JB.items():
         if (name, i, pos) in used_json: continue
         b = json.loads(json.dumps(ob))
         if not conf and 'y' in b and b['y'] is not None and name != 'spinoffs.json': b['y'] = round(remap(b['y']), 4)
+        if not conf and b.get('category') == 'short':
+            b['category'] = 'mini'; b['flags'] = ['mini' if x == 'short' else x for x in b.get('flags', [])]; stats['legacy short -> mini'] += 1
         # find the master row that lists this id, if any
         row = next((k for k, s in enumerate(S) if i in re.split(r'[;\s]+', s['source_ids'])), None)
         b['id'] = uniq(b['id'], 'c')

@@ -11,8 +11,11 @@ CODE={'%02d'%(i+1):ORDN[i]+' Doctor' for i in range(15)}; CODE.update({'WD':'War
 JC={'tv':'tv','untelevised':'tv','novel':'prose','short':'prose','comic':'comic','audio':'audio','game':'game','stage':'live','spinoff':'other'}
 # JSON beats
 JB={}
-for f in sorted(glob.glob(REPO+'data/doctor_*.json')):
+for f in sorted(glob.glob(REPO+'data/archive_v1/doctor_*.json')):
     for b in json.load(open(f,encoding='utf-8'))['beats']: b['_doc']=jdoc(b['doctor']); JB[b['id']]=b
+# spin-off beats (old spinoffs.json): linked rows in the spin-off groups; media is not recorded on them
+for b in json.load(open(REPO+'data/archive_v1/spinoffs.json',encoding='utf-8'))['beats']:
+    b['_doc']=b.get('doctor') or b.get('series'); JB.setdefault(b['id'],b)
 # first-pass rows (latest versions)
 latest={}
 for f in glob.glob(REPO+'exchanges/all_doctors_first_pass/doctor_*_first_pass_v*.csv'):
