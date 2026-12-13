@@ -70,6 +70,10 @@ A beat with no location, or no date, searches existing beats in this order: Doct
 
 The first link between old JSON beats and rows missed 169 beats (mostly short stories, comics, annuals, Decalog and the Sarah Jane spin-offs), because it needed the Doctor, the title and a media class to agree and the old data uses coarse categories (legacy `short` is a screen mini episode, `novel` is any prose). A second link matched on Doctor group plus title (the bracket text breaks ties), accepting any media the old category allows. 52 beats were linked to their rows (51 rows; `first_pass_ids` and `in_json` updated, no row added, removed or retitled). The other 117 are in `carried_beats_without_master_row_v4.csv` with a reason: 89 whose title is only on rows of other Doctors or groups (possible wrong-Doctor or duplicate-title cases, needing a ruling, for example The Duke of Dominoes, Decalog 1), 21 with the same Doctor and title but a different kind of media, and 7 with no row of that title (for example The Gift (Decalog 1), K9). They stay in the version 2 JSONs as carried beats until ruled on. The old spin-off file (`spinoffs.json`) is now read as well, so spin-off beats link to their rows. The staged beats and the version 2 files were rebuilt.
 
+## Researched overrides (13 Dec 2026, 22:12)
+
+`location_date_overrides_v1.csv` holds location and date values taken from pages The Dude supplied (four Tardis Fandom pages: The Dark Planet, Secret of the Tower, The Sands of Tymus, The Genuine Article). They are applied last in the staged-beat build and labelled `researched: one wiki page`. Where the page gives a UK setting but no coordinates, `y` is the median of existing London beats (1.45) and the row says so.
+
 ## Columns
 
 `doctor, title, media, status, conflicts, eyespider_source, eyespider_publication, eyespider_seq, in_appearances_list, in_json, in_first_pass, first_pass_ids, my_titles, my_media, notes, ruling_on_file, applied_ruling, needs_new_beat, adaptation_of`

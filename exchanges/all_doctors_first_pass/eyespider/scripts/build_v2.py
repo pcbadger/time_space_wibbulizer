@@ -89,7 +89,7 @@ def uniq(i, suffix):
     used_ids.add(j); return j
 
 
-CONF = {'existing': None, 'existing (lead only)': 'lead only', 'matched': 'matched, not verified', 'interpolated': 'interpolated', 'inferred': 'inferred', 'placeholder': 'placeholder'}
+CONF = {'existing': None, 'existing (lead only)': 'lead only', 'matched': 'matched, not verified', 'interpolated': 'interpolated', 'inferred': 'inferred', 'placeholder': 'placeholder', 'researched': 'researched, one wiki page'}
 
 
 def status_class(s):

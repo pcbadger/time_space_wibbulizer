@@ -132,6 +132,18 @@ for b in beats:
         yr=2111; why='placeholder: 2111, no date clue (The Dude, 20:47)'
     b.update(year=yr,yearLabel='~%d (placeholder, not a story date)'%yr,date_status=why.split(' (The Dude')[0].split(':')[0]+': '+why.split(': ',1)[1].split(' (The Dude')[0][:60] if False else 'placeholder',date_source=why)
     if t in CLUE: b['notes']=(b['notes']+'; ' if b['notes'] else '')+CLUE[t].replace('not applied','used as the placeholder')
+# researched overrides (The Dude supplied the pages, 13 Dec 2026, 22:12)
+OVR=list(csv.DictReader(open(D+'location_date_overrides_v1.csv',encoding='utf-8-sig')))
+for o in OVR:
+    hit=[b for b in beats if b['doctor']==o['doctor'] and b['title']==o['title'] and b['_x']['media']==o['media']]
+    assert len(hit)==1,(o['title'],len(hit))
+    b=hit[0]
+    if o['location']:
+        b.update(location=o['location'],location_status='researched: one wiki page',location_source=o['source'])
+        if o['y']: b['y']=float(o['y'])
+    if o['year']:
+        b.update(year=int(o['year']),yearLabel=o['yearLabel'],date_status='researched: one wiki page',date_source=o['source'])
+    b['notes']=(b['notes']+'; ' if b['notes'] else '')+o['note']
 H=['master_row','doctor','title','media','order_group','order_position','beat_source','source_ids','location','y','transit','location_status','location_source','year','yearLabel','date_status','date_source','notes']
 with open(D+'master_beats_v0.1.0.csv','w',newline='',encoding='utf-8-sig') as f:
     w=csv.DictWriter(f,fieldnames=H,extrasaction='ignore');w.writeheader()
