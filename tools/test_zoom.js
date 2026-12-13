@@ -64,6 +64,27 @@ function runZoomChecks(html, raw) {
     const snap=z.chaseStep(startPose,target,0,true);check("reduced motion snaps chase orientation",snap.yaw===target.yaw&&snap.pitch===target.pitch&&snap.bank===0);
     const chaseRotation={x:0,y:0,z:0,chase:heading};const chaseCenter=z.projectJourney(camera,camera,900,520,sc,{...chaseRotation,chase:{...heading,bank:0}},32);check("chase rotation retains exact camera centre",chaseCenter.x===450&&chaseCenter.y===249.6&&chaseCenter.depth===0);
     const forward=z.projectJourney(chaseFrames[1].pos,chaseFrames[0].pos,900,520,sc,{...chaseRotation,chase:{...heading,bank:0}},32);check("chase faces along travel direction from behind",forward.depth>0&&forward.y<249.6);
+    const cam={x:0,y:0,z:0},view={x:0,y:0,z:0};
+    const p0=z.makeJourneyProject(cam,900,520,sc,view,32),p1=z.makeJourneyProject({...cam,z:4},900,520,sc,view,32);
+    const landmark={x:100,y:1,z:12},before=p0(landmark),after=p1(landmark);
+    check("forward travel produces optical flow of world-fixed landmarks",after.x>before.x&&after.y<before.y&&after.depth<before.depth);
+    const pc=p1({...cam,z:4});check("fixed lens retains Doctor centre and magnification",pc.x===450&&pc.y===249.6&&Math.abs(p1({x:100,y:0,z:4}).x-550)<1e-9);
+    check("behind-eye geometry is excluded",!Number.isFinite(p0({x:100,y:0,z:-100}).x)&&p0.segment({x:0,y:0,z:-100},{x:1,y:1,z:-80})===null);
+    const cross=p0.segment({x:20,y:0,z:-100},{x:20,y:0,z:10});
+    check("near-plane crossing clipped before perspective division",cross&&cross.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.depth>=-550.00001));
+    check("far grid segments clipped without clipping story trails",p0.segment({x:0,y:0,z:100},{x:1,y:0,z:101},2000)===null&&p0.segment({x:0,y:0,z:100},{x:1,y:0,z:101})!==null);
+    const hugeClip=p0.segment({x:-1e12,y:0,z:0},{x:1e12,y:0,z:0});
+    check("cosmic-length segment clips to bounded screen coordinates",hugeClip&&hugeClip.every(p=>Math.abs(p.x)<1000&&Number.isFinite(p.y)));
+    const gridSet=center=>{const m=new Map();z.gridGeometry(center,sc,32,350,(a,b,strong)=>{
+        const axis=a.x!==b.x?"x":a.y!==b.y?"y":"z";
+        const key=axis+":"+(axis==="x"?a.y+":"+a.z:axis==="y"?a.x+":"+a.z:a.x+":"+a.y);
+        m.set(key,strong);
+    });return m;};
+    const gridA=gridSet({x:99.9,y:.99,z:3.99}),gridB=gridSet({x:100.1,y:1.01,z:4.01});
+    const common=[...gridA.keys()].filter(k=>gridB.has(k));
+    check("grid identities and major-line phase remain fixed across cell boundaries",common.length>10&&common.every(k=>gridA.get(k)===gridB.get(k)));
+    const gridFlat=z.makeJourneyProject(cam,900,520,sc,null,32);
+    check("2D remains linear and unwarped",gridFlat(landmark).x===550&&gridFlat(landmark).y===189.6);
     check("orthographic personal depth remains linear",Math.abs(depthNear.x-482)<1e-9&&Math.abs(depthFar.x-514)<1e-9);
     const flat=z.projectJourney({x:1964,y:2,z:29},camera,900,520,sc,null);check("2D projection unchanged by depth",flat.x===451&&flat.y===189.6);
     const curveMid=z.curvePoint(frames,1,.5,true);check("personal depth interpolates with route",curveMid.z===.5);
