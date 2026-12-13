@@ -164,7 +164,7 @@ The Dude supplied the three Tardis pages and ruled the 1977 Annual one a ghost.
 
 ## 1976 Annual leftovers (The Dude, 13 Dec 23:29)
 
-The raw OCR text of the 1976 Annual (64 scanned pages, no contents page) has no Dalek or Ice Warrior text; comic pages are not readable by OCR, so it neither proves nor disproves a comic. `COM-4-ANN76A` (The Return of the Daleks) and `COM-4-ANN76B` (The Invasion of the Ice-Warriors) dropped as unsupported, like the 1977 beat; the mine-only master row for the second (Fourth Doctor #404) removed with it. Master list 7,058 rows. Working rule: check the raw annual OCR text in the attachments before asking for an annual's contents.
+The raw OCR text of the 1976 Annual (64 scanned pages, no contents page) has no Dalek or Ice Warrior text. The OCR does read the comic pages (speech balloons and captions come through, imperfectly), so this is conclusive for the whole book (The Dude, 13 Dec 23:41, correcting my earlier note). `COM-4-ANN76A` (The Return of the Daleks) and `COM-4-ANN76B` (The Invasion of the Ice-Warriors) dropped as unsupported, like the 1977 beat; the mine-only master row for the second (Fourth Doctor #404) removed with it. Master list 7,058 rows. Working rule: check the raw annual OCR text in the attachments before asking for an annual's contents.
 
 ## Tales of Terror ghost entries dropped (The Dude, 13 Dec 23:32)
 
@@ -173,3 +173,12 @@ Tales of Terror (2017) has 12 stories, one per Doctor, First to Twelfth (Murder 
 ## Last two carried leftovers dropped (The Dude, 13 Dec 23:36)
 
 Old beats `SS-2-CED` (Christmas Every Day, Second Doctor) and `SPIN-GAME-TLA` (The Lonely Assassins, spin-offs) dropped. The Lonely Assassins keeps its two mine-only rows (Tenth #454, Thirteenth #80), now with their own beats. The Fourth (#344) and Seventh (#142) Christmas Every Day beats both carry year 1884.98 and the Fourth one sits on Gloricious; looks like a title-only date borrow, logged for v1.0.0 (not changed).
+
+
+## Fixes after Chas's readbacks (13 Dec 23:14-23:37), done 13 Dec 23:4x
+
+- Dropped beats are no longer date or location donors (`master_beats.py` skips every ID in `dropped_old_beats_v1.csv`). Christmas Every Day (Fourth #344, Seventh #142) therefore no longer take a date or location from `SS-2-CED`.
+- Four order bearings pointed at removed or moved rows (Third #228, Fifth #191, Sixth #128, Seventh #170). They now say "relative bearing unresolved", with the old basis kept in the text.
+- The Redacted (Thirteenth Doctor #174, the 2022 BBC Sounds podcast): the link to the Twelve Angels Weeping prose IDs and the year and location they supply are marked unresolved in the row notes; both IDs are kept.
+- Return of the Daleks audio: December 2006 bonus-release date is cited with both release contexts (Hachette guide; Doctor Who News on the 2007 separate sale) and kept distinct from story chronology; the TV Comic row's inherited location and y are labelled as inherited.
+- `build_v2.py` now fails if a dropped beat ID is still cited as a source, if an order bearing names a missing row, or if an old beat ID has no disposition.

@@ -12,7 +12,7 @@ OUT = REPO + 'data/'
 os.makedirs(OUT, exist_ok=True)
 M = list(csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig')))
 S = list(csv.DictReader(open(D + 'master_beats_v0.1.0.csv', encoding='utf-8-sig')))
-assert len(M) == len(S) == 7058
+assert len(M) == len(S) == 7054
 ORDN = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth']
 SUF = ['st', 'nd', 'rd'] + ['th'] * 12
 LABEL = {ORDN[i] + ' Doctor': '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
@@ -195,6 +195,7 @@ for i, lst in JB.items():
         # find the master row that lists this id, if any
         row = next((k for k, s in enumerate(S) if i in re.split(r'[;\s]+', s['source_ids'])), None)
         b['id'] = uniq(b['id'], 'c')
+        if row is not None and 'UNRESOLVED' in S[row].get('notes', ''): b['note'] = (b.get('note', '') + ' ' + S[row]['notes'][S[row]['notes'].index('UNRESOLVED'):]).strip()
         if i == 'COM-7-DWM20':  # The Mark of Mandragora (DWM): setting from the Tardis Fandom page (The Dude, 13 Dec 22:34)
             b.update(location='London (1999)', y=1.45, year=1999, yearLabel='1999 CE (setting stated on the page; DWM 170-172)', locationConfidence='researched, one wiki page', dateConfidence='researched, one wiki page')
             b['note'] = (b.get('note', '') + ' Location and date from the Tardis Fandom page; y is the median of existing London beats (1.45), not a measured value.').strip()
@@ -259,3 +260,27 @@ ids = [b['id'] for fn in out for _, b in out[fn]]
 assert len(ids) == len(set(ids)), 'duplicate ids'
 old_total = sum(len(v) for v in JB.values())
 print('old JSON beats', old_total, 'carried or based on:', len(used_json) + carried)
+
+# ---- audit checks (Chas, 13 Dec 23:37): fail the build instead of relying on a manual check ----
+problems = []
+# 1. every old beat has a disposition: based on / carried / listed as dropped
+dropped_in_old = {i for i in JB if i in DROPPED}
+if len(used_json) + carried + len(dropped_in_old) != old_total:
+    problems.append('old beats without a disposition: %d based+carried, %d dropped, %d old' % (len(used_json) + carried, len(dropped_in_old), old_total))
+# 2. a dropped beat ID must not still be cited as a source, a date source or a location source
+for fn in out:
+    for _, b in out[fn]:
+        v = b.get('v2', {})
+        txt = ' '.join([str(v.get('dateSource', '')), str(v.get('locationSource', '')), ' '.join(v.get('sourceIds', [])) if isinstance(v.get('sourceIds'), list) else str(v.get('sourceIds', ''))])
+        for d in DROPPED:
+            if d in re.split(r'[^A-Za-z0-9_.-]+', txt) and d in JB:
+                problems.append('dropped ID %s still cited by %s (%s)' % (d, b['id'], b['title'][:40]))
+# 3. an order bearing must name a surviving row
+titles = [x['title'] for x in csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig'))]
+for x in csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig')):
+    for q in (re.findall(r'same media as "([^"]+)"', x['order_basis']) if x['order_basis'].startswith('relative bearing, ') else []):
+        if not any(t == q or t.startswith(q) for t in titles):
+            problems.append('order bearing of "%s" names a missing row "%s"' % (x['title'][:40], q))
+print('audit problems:', len(problems))
+for p in problems[:40]: print('  ', p)
+assert not problems, 'audit failed'

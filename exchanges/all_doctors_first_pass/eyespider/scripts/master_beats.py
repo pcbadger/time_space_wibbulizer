@@ -31,12 +31,15 @@ def fnum(v):
     try: return float(v)
     except: return None
 def keyset(x): return [nk(p) for p in [x['title']]+x['title'].split(' / ')+x['my_titles'].split('; ') if p]
+# beats dropped by ruling are never donors of a date or location (Chas, 13 Dec 23:37)
+DROPPED_IDS={r['beat id'] for r in csv.DictReader(open(D+'dropped_old_beats_v1.csv',encoding='utf-8-sig'))}
 # donors
 LD=defaultdict(list);DD=defaultdict(list)  # location donors / date donors
 def add(dd,doc,title,media,rec):
     k=nk(re.sub(r'\s*\((?:\d+[a-z]?\.|Part |Episode |Ep\.? |Ep\d|E\d).*\)\s*$','',title)); c=cls(media)
     dd[('1',doc,k,c)].append(rec);dd[('2',doc,k)].append(rec);dd[('3',k,c)].append(rec);dd[('4',k)].append(rec)
 for b in JB.values():
+    if b['id'] in DROPPED_IDS: continue
     if b.get('location') and b.get('y') is not None: add(LD,b['_doc'],b['title'],JC.get(b.get('category',''),'other'),('JSON beat '+b['id'],b))
     if b.get('year') is not None: add(DD,b['_doc'],b['title'],JC.get(b.get('category',''),'other'),('JSON beat '+b['id'],b))
 MEDC={'audio':'audio','prose':'prose','comics':'comic','games':'game'}
@@ -89,6 +92,7 @@ for b in beats:
         for f,lab in (('location_status','location'),('date_status','date')):
             if b[f] in ('matched: title+media','matched: title'): notes.append('%s matched from another Doctor\'s beat of a multi-Doctor story; low confidence'%lab)
     if notes: b['notes']=(b['notes']+'; ' if b['notes'] else '')+'; '.join(notes)
+    if x['notes'].startswith('UNRESOLVED'): b['notes']=(b['notes']+'; ' if b['notes'] else '')+x['notes']
 # inference
 med_all=statistics.median([float(b['y']) for b in JB.values() if b.get('y') is not None])
 meddoc={}
