@@ -143,3 +143,12 @@ The Dude was given executive permission to override the v0.1.0 freeze for these 
 
 The Tardis Fandom disambiguation page lists five: a Doctor Who Magazine comic (Sixth Doctor row, DWM 123-126, 1987), a Short Trips: The History of Christmas short story (First Doctor row, with Susan and the Brigadier), a Sarah Jane Adventures TV story (2009), the third story of Doom Coalition 2 (Eighth Doctor row) and a Twelve Doctors of Christmas short story (Eleventh Doctor row). All five are on the master list. None is a Second or Seventh Doctor story or in Decalog 1, so the old beat `DEC-1-2ND` ("The Gift (Decalog 1)") is dropped. The First and Eleventh Doctor rows were flagged as one multi-Doctor story; that flag is cleared, because they are separate stories that share a title. The Eighth Doctor beat had borrowed the First Doctor story's place and year (1990, a lake near the Brigadier's home); it is now San Francisco, 1906 (Doom Coalition 2.3). The Eleventh Doctor beat had also borrowed 1990; it now carries 2016 as a labelled plotting proxy (publication year), with its place (Lengos Four) unchanged. `SS-2-TOTC` (Tomb of the Cybermen, Tales of Terror) is dropped as a duplicate of the TV story. Lesson: a date or place matched by title alone across Doctors can come from a different story with the same title; these matches are already marked low confidence, and other same-title pairs should be checked the same way.
 
+
+## Five remaining leftovers (The Dude, 13 Dec 23:11)
+
+Searched Christmas Every Day, Categorical Imperative, The Return of the Daleks (1977 Annual), The Redacted and The Lonely Assassins.
+- Categorical Imperative (Second Doctor, old beat `MD-2-STREP`) dropped: the Second Doctor is not in the story (7th story of Short Trips: Monsters, 2004); rows for the seven Doctors in it already exist.
+- The Return of the Daleks (1977 Annual, old beat `ANN-77-01`) dropped: not in the 1977 Annual's 13 contents items (OCR contents list).
+- The Redacted (old beat `SPIN-ANTH-12AW-R`) folded into Thirteenth Doctor #174 (Redacted, BBC Sounds audio).
+- Still carried, awaiting a ruling: Christmas Every Day (`SS-2-CED`) and The Lonely Assassins (`SPIN-GAME-TLA`; mine-only rows Tenth #454 and Thirteenth #80).
+- Logged for v1.0.0: Third Doctor #227 "The Return of the Daleks (TV Comic)" may be a Fourth Doctor story (TV Comic 1215-1222, Fourth Doctor and Sarah Jane).
