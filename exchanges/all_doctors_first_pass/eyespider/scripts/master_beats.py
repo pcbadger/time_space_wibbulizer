@@ -67,7 +67,7 @@ for x in R:
         if not fp_missing_date(r): b.update(year=r['year'],yearLabel=r['yearLabel'],date_status='existing',date_source='first-pass '+r['source_id'])
     else: b['beat_source']='new beat (no JSON beat or first-pass row)'
     if rem_ids:
-        b['notes']=('removed beat %s (ruled: %s) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion'%(', '.join(rem_ids),'; '.join(sorted({REMOVED[i]['outcome'] for i in rem_ids}))))
+        b['notes']=('removed beat %s (ruled: %s) not carried as a source; %s, research record only; disposition reconciliation and scene evidence needed before promotion'%(', '.join(rem_ids),'; '.join(sorted({REMOVED[i]['outcome'] for i in rem_ids})),'the row keeps its other existing JSON beats' if jb else 'this is a new staged beat'))
     b['_x']=x; beats.append(b)
 st=Counter()
 for b in beats:
