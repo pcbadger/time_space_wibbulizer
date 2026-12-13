@@ -1,6 +1,8 @@
-# Combined Doctor Who list: eyespider + our data (v12)
+# Master story list v0.1.0: eyespider + our data
 
-File: `combined_list_v12.csv` (7,033 rows, one per Doctor, title and media). Built 13 Dec 2026 by Clive under The Dude's rulings. Review requested from Chas.
+> **Status: frozen at v0.1.0 (The Dude, 13 Dec 2026, 19:39).** This list is the v0.1.0 master story list. Until v1.0.0 no story is added, removed or retitled. Anything found (a missing story, a wrong title) is logged for v1.0.0 and the list is left unchanged. Filling in beats for stories already on the list is not a change to the list.
+
+File: `master_story_list_v0.1.0.csv` (7,033 rows, one per Doctor, title and media). Built 13 Dec 2026 by Clive under The Dude's rulings. Review requested from Chas.
 
 ## What it is
 

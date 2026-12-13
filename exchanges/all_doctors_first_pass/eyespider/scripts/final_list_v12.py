@@ -46,7 +46,7 @@ for x in R:
         c['rows']+=1
     else: x['story_doctors']=x['doctor']
 R.sort(key=lambda x:(x['doctor'],x['title'].lower()))
-with open(W+'combined_list_v12.csv','w',newline='',encoding='utf-8-sig') as f: w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(R)
+with open(W+'master_story_list_v0.1.0.csv','w',newline='',encoding='utf-8-sig') as f: w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(R)
 print(len(R),c,sum(1 for x in R if x['multi_doctor_type']),len({x['story_doctors'] for x in R if x['multi_doctor_story']}))
 print(Counter(len(x['story_doctors'].split('; ')) for x in R if x['multi_doctor_story']))
 print(sum(1 for x in R if ' ; ' in x['doctor'] or ';' in x['doctor']))
