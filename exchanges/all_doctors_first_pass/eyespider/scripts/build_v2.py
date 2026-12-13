@@ -1,0 +1,231 @@
+"""Build the version 2 working JSON files from the staged master beats.
+Run from /home/claude/af_wt:  python3 /home/claude/eyespider_scripts/build_v2.py
+Reads: docs/eyespider_combined_list/master_story_list_v0.1.0.csv, master_beats_v0.1.0.csv, data/*.json, first-pass CSVs.
+Writes: data_v2/doctor_01..15.json, spinoffs.json, variants_apocrypha.json, manifest.json, README.md
+"""
+import csv, re, glob, json, os
+from collections import defaultdict, Counter
+
+REPO = '/home/claude/af_wt/'
+D = REPO + 'docs/eyespider_combined_list/'
+OUT = REPO + 'data_v2/'
+os.makedirs(OUT, exist_ok=True)
+M = list(csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig')))
+S = list(csv.DictReader(open(D + 'master_beats_v0.1.0.csv', encoding='utf-8-sig')))
+assert len(M) == len(S) == 7033
+ORDN = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth']
+SUF = ['st', 'nd', 'rd'] + ['th'] * 12
+LABEL = {ORDN[i] + ' Doctor': '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
+FILE_OF = {'%d%s Doctor' % (i + 1, SUF[i]): i + 1 for i in range(15)}
+FILE_OF.update({'War Doctor': 9, 'Fugitive Doctor': 13})
+SPIN = {'Sarah Jane Smith', 'Torchwood', 'UNIT', 'Gallifrey', 'Bernice Summerfield', "Companions' adventures", 'Rose Tyler', 'Adric', 'Memory Tardis (Tales of the Tardis)'}
+CODE = {'%02d' % (i + 1): ORDN[i] + ' Doctor' for i in range(15)}
+CODE.update({'WD': 'War Doctor', 'FD': 'Fugitive Doctor'})
+ORDLAB = list(LABEL.values())
+
+
+def remap(v):  # the app's legacy y remap, applied to non-conformed sources
+    v = float(v)
+    if v >= 16.0: return v - 19.0
+    if v >= 15.0: return v - 17.0
+    if 14.0 <= v < 15.0: return v - 1.0
+    return v
+
+
+def fnum(v):
+    try: return float(v)
+    except Exception: return None
+
+
+def jdoc_file(path):
+    return int(re.search(r'doctor_(\d+)\.json', path).group(1))
+
+# old JSON beats, with file and conformed flag
+OLDHDR = {}
+JB = {}      # id -> list of (file, beat)  (ids can repeat across files)
+for f in sorted(glob.glob(REPO + 'data/doctor_*.json')) + [REPO + 'data/spinoffs.json']:
+    d = json.load(open(f, encoding='utf-8'))
+    name = os.path.basename(f)
+    OLDHDR[name] = {k: v for k, v in d.items() if k != 'beats'}
+    conf = str(d.get('datasetType', '')).lower() in ('conformed', 'test')
+    for i, b in enumerate(d['beats']):
+        JB.setdefault(b['id'], []).append((name, b, conf, i))
+# first-pass rows (latest version per Doctor code)
+latest = {}
+for f in glob.glob(REPO + 'exchanges/all_doctors_first_pass/doctor_*_first_pass_v*.csv'):
+    m = re.search(r'doctor_(\w+?)_first_pass_v(\d+)\.csv', f)
+    if m and (m.group(1) not in latest or int(m.group(2)) > latest[m.group(1)][0]): latest[m.group(1)] = (int(m.group(2)), f)
+FPR = {}
+for k, (v, f) in latest.items():
+    for r in csv.DictReader(open(f, encoding='utf-8-sig')):
+        r['_doc'] = CODE.get(k, k); FPR.setdefault(r['source_id'], r)
+REMOVED = {r['beat id'] for r in csv.DictReader(open(D + 'removed_json_beats_provenance_v1.csv', encoding='utf-8-sig'))}
+
+CAT = {'Audio': 'audio', 'Comic': 'comic', 'Short story': 'short', 'Prose': 'novel', 'Novel': 'novel', 'TV': 'tv', 'Interactive': 'game', 'Other': 'untelevised', 'Video': 'mini', 'Live': 'stage'}
+JC2CAT = {'novel': 'novel', 'prose': 'novel', 'audio': 'audio', 'comic': 'comic', 'game': 'game', 'tv': 'tv', 'live': 'stage', 'other': 'untelevised'}
+
+
+def route(group, doc_label):
+    """(file name, doctor label) for a master group"""
+    if group in LABEL: return 'doctor_%02d.json' % FILE_OF[LABEL[group]], LABEL[group]
+    if group == 'War Doctor': return 'doctor_09.json', 'War Doctor'
+    if group == 'Fugitive Doctor': return 'doctor_13.json', 'Fugitive Doctor'
+    if group in SPIN: return 'spinoffs.json', group
+    return 'variants_apocrypha.json', group
+
+
+VARIANT_GROUPS = {m['order_group'] for m in M} - set(LABEL) - SPIN - {'War Doctor', 'Fugitive Doctor'}
+used_ids = set()
+used_json = set()   # (file,id,index) of old beats used as a base
+out = defaultdict(list)   # file -> list of (sortkey, beat)
+stats = Counter()
+
+
+def uniq(i, suffix):
+    if i not in used_ids: used_ids.add(i); return i
+    j = i + '/' + suffix
+    n = 2
+    while j in used_ids: j = '%s/%s-%d' % (i, suffix, n); n += 1
+    used_ids.add(j); return j
+
+
+CONF = {'existing': None, 'existing (lead only)': 'lead only', 'matched': 'matched, not verified', 'interpolated': 'interpolated', 'inferred': 'inferred', 'placeholder': 'placeholder'}
+
+
+def status_class(s):
+    s = s.strip()
+    return s.split(':')[0] if s.split(':')[0] in CONF else 'inferred'
+
+
+rowbeat = {}
+for idx, (m, s) in enumerate(zip(M, S)):
+    assert m['order_group'] == s['order_group'] and m['order_position'] == s['order_position']
+    group = m['order_group']; fname, dlabel = route(group, m['doctor'])
+    ids = [i for i in re.split(r'[;\s]+', s['source_ids']) if i]
+    base = None; src = s['beat_source']
+    jhit = [(i, JB[i]) for i in ids if i in JB]
+    if src == 'existing JSON beat' and jhit:
+        # prefer an old beat from the same Doctor's file when the id exists in several files
+        i, lst = jhit[0]
+        pick = [x for x in lst if x[0] == fname] or lst
+        name, ob, conf, pos = pick[0]
+        b = json.loads(json.dumps(ob)); used_json.add((name, i, pos))
+        if not conf and 'y' in b and b['y'] is not None and name != 'spinoffs.json': b['y'] = round(remap(b['y']), 4)
+        oldid = b['id']
+        stats['base: existing JSON beat'] += 1
+    elif src == 'first-pass row' and ids and ids[0] in FPR:
+        r = FPR[ids[0]]; oldid = r['source_id']
+        b = {'id': oldid, 'era': '', 'title': m['title'], 'location': r['location'], 'year': fnum(r['year']), 'yearLabel': r['yearLabel'], 'y': fnum(r['y']), 'transit': r['transit'] or None, 'category': None}
+        fl = [x for x in r['flags'].split(';') if x]
+        b['_fl'] = fl
+        stats['base: first-pass row'] += 1
+    else:
+        oldid = 'V2-%s-%04d' % (re.sub(r'[^A-Za-z0-9]+', '', group)[:6].upper(), int(m['order_position']))
+        b = {'id': oldid, 'era': '', 'title': m['title']}
+        stats['base: new beat'] += 1
+    b['id'] = uniq(b['id'], 'r%s' % m['order_position'] + re.sub(r'[^A-Za-z0-9]+', '', group)[:4])
+    if b['id'] != oldid: stats['id suffixed (shared source)'] += 1
+    if src == 'existing JSON beat' and b.get('doctor') and b['doctor'] != dlabel and group in LABEL.values() | set(ORDN) | set(LABEL):
+        stats['doctor label changed to the master row'] += 1
+    b['title'] = b.get('title') or m['title']
+    # doctor / series label
+    if fname == 'spinoffs.json' or fname == 'variants_apocrypha.json':
+        b['series'] = dlabel
+        if fname == 'variants_apocrypha.json': b['doctor'] = dlabel
+        else: b.pop('doctor', None)
+    else:
+        b['doctor'] = dlabel
+    # category
+    cat = b.get('category') or CAT.get(m['media'])
+    if not cat:
+        mm = (m.get('my_media') or '').split(';')[0].strip().lower()
+        cat = JC2CAT.get(mm) or {'novel': 'novel'}.get(mm) or 'untelevised'
+    b['category'] = cat
+    # era
+    if not b.get('era'):
+        pub = (m.get('eyespider_publication') or '').strip()
+        b['era'] = m['media'] + (' • ' + pub if pub else '')
+    # location and date from the staged pass
+    lcl = status_class(s['location_status']); dcl = status_class(s['date_status'])
+    if lcl != 'existing' or not b.get('location'):
+        b['location'] = s['location']; b['y'] = fnum(s['y'])
+        if s['transit']: b['transit'] = s['transit']
+    if dcl != 'existing' or b.get('year') is None:
+        b['year'] = fnum(s['year'])
+        yl = s['yearLabel']
+        if dcl == 'matched': yl = '~%d CE (matched from %s; not verified)' % (round(fnum(s['year'])), s['date_source'])
+        b['yearLabel'] = yl
+    for k in ('transit',):
+        if not b.get(k): b.pop(k, None)
+    # confidence labels
+    for fld, cl in (('locationConfidence', lcl), ('dateConfidence', dcl)):
+        lab = CONF[cl]
+        if lab is None:
+            if fld not in b: b[fld] = 'unrated'
+        else: b[fld] = lab
+    fl = list(b.get('flags') or [])
+    for x in b.pop('_fl', []):
+        if x not in fl: fl.append(x)
+    if cat not in fl: fl.insert(0, cat)
+    b['flags'] = fl
+    b['v2'] = {'masterRow': s['master_row'], 'masterGroup': group, 'masterOrder': int(m['order_position']), 'media': m['media'],
+               'beatSource': {'existing JSON beat': 'existing JSON beat', 'first-pass row': 'first-pass row', 'new beat (no JSON beat or first-pass row)': 'new beat'}[src],
+               'sourceIds': ids, 'locationStatus': s['location_status'], 'locationSource': s['location_source'], 'dateStatus': s['date_status'], 'dateSource': s['date_source']}
+    if s['notes']: b['v2']['notes'] = s['notes']
+    if 'low confidence' in s['notes']: b['v2']['lowConfidence'] = True
+    if m['multi_doctor_story'] == 'yes': b['v2']['multiDoctorStory'] = True
+    if m['needs_new_beat'].lower().startswith('y'): b['v2']['newBeat'] = True
+    b = {k: v for k, v in b.items() if v is not None and v != '' and v != []}
+    rowbeat[idx] = b
+    out[fname].append(((int(FILE_OF.get(dlabel, 0)) if False else 0, idx, 0), b))
+
+# carry every old JSON beat not used as a base, so nothing is lost
+carried = 0
+for i, lst in JB.items():
+    for (name, ob, conf, pos) in lst:
+        if (name, i, pos) in used_json: continue
+        b = json.loads(json.dumps(ob))
+        if not conf and 'y' in b and b['y'] is not None and name != 'spinoffs.json': b['y'] = round(remap(b['y']), 4)
+        # find the master row that lists this id, if any
+        row = next((k for k, s in enumerate(S) if i in re.split(r'[;\s]+', s['source_ids'])), None)
+        b['id'] = uniq(b['id'], 'c')
+        for fld in ('locationConfidence', 'dateConfidence'):
+            if fld not in b: b[fld] = 'unrated'
+        b['v2'] = {'beatSource': 'carried JSON beat (extra beat of a story, kept as it was)', 'sourceIds': [i], 'locationStatus': 'existing', 'locationSource': 'JSON beat ' + i, 'dateStatus': 'existing', 'dateSource': 'JSON beat ' + i}
+        if row is not None: b['v2']['masterRow'] = S[row]['master_row']; b['v2']['masterGroup'] = S[row]['order_group']
+        # file: where the master row lives, else the old file
+        lab = b.get('doctor')
+        if lab in FILE_OF: fname = 'doctor_%02d.json' % FILE_OF[lab]
+        elif lab in VARIANT_GROUPS: fname = 'variants_apocrypha.json'
+        elif lab in SPIN or b.get('series') in SPIN or name == 'spinoffs.json': fname = 'spinoffs.json'
+        elif row is not None: fname, _ = route(S[row]['order_group'], '')
+        else: fname = name
+        # beats moved to the variants or spin-off file keep their own doctor label
+        out[fname].append(((0, row if row is not None else 10 ** 6, 1), b)); carried += 1
+stats['carried JSON beats'] = carried
+
+# write files
+hdr_label = {i + 1: '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
+manifest = []
+total = 0
+for fname in sorted(out):
+    beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
+    old = OLDHDR.get(fname, {})
+    h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
+    h['datasetType'] = 'conformed'
+    h['datasetVersion'] = 'v2 working (built from master_story_list_v0.1.0 and master_beats_v0.1.0; weak values are labelled)'
+    if fname.startswith('doctor_'):
+        n = int(fname[7:9]); h.setdefault('doctorIndex', n); h.setdefault('doctor', hdr_label[n])
+    elif fname == 'variants_apocrypha.json': h['doctor'] = 'Variant Doctors and apocrypha'
+    cb = h.pop('companionBranches', None)
+    h['beats'] = beats
+    if cb is not None: h['companionBranches'] = cb
+    json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
+    manifest.append(fname); total += len(beats)
+    print(fname, len(beats))
+json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), indent=2); open(OUT + 'manifest.json', 'a').write('\n')
+print('total', total, dict(stats))
+ids = [b['id'] for fn in out for _, b in out[fn]]
+assert len(ids) == len(set(ids)), 'duplicate ids'
+old_total = sum(len(v) for v in JB.values())
+print('old JSON beats', old_total, 'carried or based on:', len(used_json) + carried)
