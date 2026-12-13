@@ -2583,7 +2583,7 @@
 
                 const mergedBeats = [], mergedBranches = [];
                 let loadedFileCount = 0;
-                // ?data=NAME loads only ./data/NAME.json (for example doctor_01) instead of the 16 production files.
+                // ?data=NAME loads only ./data/NAME.json (for example doctor_01) instead of the 17 production files.
                 const dataParam = new URLSearchParams(window.location.search).get("data");
                 if (dataParam !== null) {
                     if (!/^[A-Za-z0-9_-]+$/.test(dataParam)) { showDataError("?data= must be a file name in ./data/ without .json (letters, digits, _ and - only)"); return; }
@@ -2614,6 +2614,18 @@
                     const spinRes = await fetch("./data/spinoffs.json", { cache: "no-store" });
                     if (spinRes.ok) {
                         const parsed = await spinRes.json();
+                        const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
+                        if (arr.length > 0) {
+                            mergedBeats.push(...arr);
+                            if (Array.isArray(parsed.companionBranches)) mergedBranches.push(...parsed.companionBranches);
+                            loadedFileCount++;
+                        }
+                    }
+                } catch (_) {}
+                try {
+                    const varRes = await fetch("./data/variants_apocrypha.json", { cache: "no-store" });
+                    if (varRes.ok) {
+                        const parsed = await varRes.json();
                         const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
                         if (arr.length > 0) {
                             mergedBeats.push(...arr);
