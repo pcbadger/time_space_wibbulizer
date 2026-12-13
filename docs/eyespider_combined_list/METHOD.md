@@ -116,3 +116,12 @@ The Dude was given executive permission to override the v0.1.0 freeze for these 
 - **Still carried, no ruling yet:** 89 old beats whose title is on rows of other Doctors (some are the same story under the wrong Doctor, some are different stories sharing a title, for example "The Iceberg" in Fifteen Doctors 15 Stories and the novel "Iceberg"). They are listed in `carried_beats_without_master_row_v4.csv`.
 - Master list is now 7,058 rows (7,033 less 1, plus 26). The version 2 files hold 7,596 beats.
 
+## ID maps and audits (13 Dec, for Chas's merge checks)
+
+- `id_map_v1_to_v2.csv`: every one of the 2,534 old beats (2,527 distinct IDs; 7 IDs appear in two old files) mapped to the version 2 beat or beats that use it, saying which output keeps the original ID and which are suffixed copies, or that it was dropped (8). No old ID is unaccounted for.
+- `id_map_first_v2_to_current.csv`: every beat ID in the first version 2 build (78b7011, 7,644 beats) mapped to its current status: 7,570 kept under the same ID, 66 replaced by another beat of the same master row or source (folded beats, new links), 8 dropped.
+- `carried_beat_changes_v1.csv`: the carried beats (538) that differ from their old beat. Only the listed ones changed in any field other than the added `v2`, `locationConfidence` and `dateConfidence`.
+- `v2.newBeat` in a beat records the flag the master row had (`needs_new_beat`); it is the original demand, not the current status. `v2.beatSource` is the current status.
+- Rollback baseline: production `main` at `256855d` (its `data/` stays untouched until the merge); `data/archive_v1/` is a snapshot of the already edited branch, not of main.
+- Year proxies: where only a decade is sourced (The Dark Planet, Secret of the Tower) the numeric year is the publication year, labelled as a plotting proxy. Distractions keeps 1990.06 from the old beat, labelled an unverified plotting proxy. London y values of 1.45 are a median, not a measurement.
+
