@@ -2052,7 +2052,7 @@
         // The legacy companions text is only shown when the split is withheld, and is labelled as unverified.
         function renderBeatCast(beat) {
             const label = document.getElementById("insCrewLabel"), foesRow = document.getElementById("insFoesRow"), foesEl = document.getElementById("insFoes");
-            const hasSplit = Boolean(beat.plotScope);
+            const hasSplit = Boolean(beat.plotScope) || Boolean(beat.friends) || Boolean(beat.foes);
             if (!hasSplit) {
                 if (label) label.textContent = "Active Crew:";
                 if (foesRow) foesRow.classList.add("hidden");

@@ -125,3 +125,7 @@ The Dude was given executive permission to override the v0.1.0 freeze for these 
 - Rollback baseline: production `main` at `256855d` (its `data/` stays untouched until the merge); `data/archive_v1/` is a snapshot of the already edited branch, not of main.
 - Year proxies: where only a decade is sourced (The Dark Planet, Secret of the Tower) the numeric year is the publication year, labelled as a plotting proxy. Distractions keeps 1990.06 from the old beat, labelled an unverified plotting proxy. London y values of 1.45 are a median, not a measurement.
 
+## Foes added (13 Dec 22:51, The Dude)
+
+`foes_additions_v1.csv` lists 18 beats that now carry a `foes` value (the Master in The Deadly Assassin, The King's Demons, The Mark of the Rani (with the Rani), Survival, the TV Movie, Utopia, Deep Water and The Power of the Doctor; Davros in Destination: Skaro; the Rani in The Reality War). The prose novelisations of the same story are tagged as well. For stories split across several beats, only the beats where the character is with the Doctor are tagged, judged from plot summaries; the rest are left blank, meaning unknown. `build_v2.py` applies the file, so a rebuild keeps them. The app only showed friends and foes for beats with a `plotScope`; `index.html` now also shows them when a beat has friends or foes.
+

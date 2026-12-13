@@ -201,6 +201,9 @@ for i, lst in JB.items():
         for fld in ('locationConfidence', 'dateConfidence'):
             if fld not in b: b[fld] = 'unrated'
         b['v2'] = {'beatSource': 'carried JSON beat (extra beat of a story, kept as it was)', 'sourceIds': [i], 'locationStatus': 'existing', 'locationSource': 'JSON beat ' + i, 'dateStatus': 'existing', 'dateSource': 'JSON beat ' + i}
+        if i == 'COM-7-DWM19':  # Distractions: the Tardis Fandom page gives no story date
+            b['yearLabel'] = '1990 CE (inherited from the old beat; unverified plotting proxy, the page gives Distractions no story date)'; b['dateConfidence'] = 'unverified plotting proxy'
+            b['v2']['dateStatus'] = 'existing (unverified plotting proxy)'; b['v2']['dateSource'] = 'JSON beat COM-7-DWM19; Tardis Fandom page, Distractions (comic story), gives no story date'
         if i == 'COM-7-DWM20': b['v2'].update(locationStatus='researched: one wiki page', locationSource='Tardis Fandom page, The Mark of Mandragora (comic story)', dateStatus='researched: one wiki page', dateSource='Tardis Fandom page, The Mark of Mandragora (comic story)')
         if row is not None: b['v2']['masterRow'] = S[row]['master_row']; b['v2']['masterGroup'] = S[row]['order_group']
         # file: where the master row lives, else the old file
@@ -214,6 +217,14 @@ for i, lst in JB.items():
         out[fname].append(((0, row if row is not None else 10 ** 6, 1), b)); carried += 1
 stats['carried JSON beats'] = carried
 
+# foes added by The Dude (13 Dec 22:51)
+FOES = list(csv.DictReader(open(D + 'foes_additions_v1.csv', encoding='utf-8-sig')))
+_seen = set()
+for fr in FOES:
+    hit = [b for _, b in out[fr['v2 file']] if b['id'] == fr['beat id']]
+    assert len(hit) == 1, fr['beat id']
+    hit[0]['foes'] = fr['foes']; hit[0]['v2']['foesSource'] = fr['source']; _seen.add(fr['beat id'])
+stats['foes added'] = len(_seen)
 # write files
 hdr_label = {i + 1: '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
 manifest = []
