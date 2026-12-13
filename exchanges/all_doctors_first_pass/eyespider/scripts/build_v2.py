@@ -213,6 +213,15 @@ for i, lst in JB.items():
         elif lab in SPIN or b.get('series') in SPIN or name == 'spinoffs.json': fname = 'spinoffs.json'
         elif row is not None: fname, _ = route(S[row]['order_group'], '')
         else: fname = name
+        if row is not None:  # a carried beat folded into a row on another Doctor moves to that row's file and takes its label
+            rf, rl = route(S[row]['order_group'], '')
+            if rf != fname:
+                fname = rf; stats['carried beats moved to their row\'s file'] += 1
+                if rf in ('spinoffs.json', 'variants_apocrypha.json'):
+                    b['series'] = rl
+                    if rf == 'variants_apocrypha.json': b['doctor'] = rl
+                    else: b.pop('doctor', None)
+                else: b['doctor'] = rl
         # beats moved to the variants or spin-off file keep their own doctor label
         out[fname].append(((0, row if row is not None else 10 ** 6, 1), b)); carried += 1
 stats['carried JSON beats'] = carried

@@ -1512,31 +1512,36 @@
       }
     },
     {
-      "id": "V2-THIRDD-0048",
-      "era": "Short story • ST: Magic",
-      "title": "The Science of Magic",
+      "id": "SS-4-SOM",
       "doctor": "3rd Doctor",
-      "category": "short",
+      "era": "Short Story • Scientific Secrets of Doctor Who (2015)",
+      "title": "The Science of Magic (Scientific Secrets of Doctor Who)",
       "location": "Planet — Technological Illusion World",
+      "year": 3918,
+      "yearLabel": "~3918 CE (Scientific Secrets of Doctor Who — BBC Books)",
       "y": 12.522,
       "transit": "vortex",
-      "year": 3918.0,
-      "yearLabel": "~3918 CE (matched from JSON beat SS-4-SOM; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Romana II, K9 Mark II",
+      "event": "[📖] Scientific Secrets of Doctor Who Anthology Story (BBC Books)",
+      "note": "4th Doctor, Romana II, and K9 Mark II in BBC Books' Scientific Secrets of Doctor Who.",
+      "category": "novel",
       "flags": [
-        "short"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Third Doctor #48",
         "masterGroup": "Third Doctor",
         "masterOrder": 48,
         "media": "Short story",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title+media",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "SS-4-SOM"
+        ],
+        "locationStatus": "existing",
         "locationSource": "JSON beat SS-4-SOM",
-        "dateStatus": "matched: title+media",
+        "dateStatus": "existing",
         "dateSource": "JSON beat SS-4-SOM"
       }
     },
@@ -2179,31 +2184,36 @@
       }
     },
     {
-      "id": "V2-THIRDD-0067",
-      "era": "Short story • Yearbook 1994",
-      "title": "Reconnaissance",
+      "id": "YB-93-7TH",
       "doctor": "3rd Doctor",
-      "category": "short",
+      "era": "Short Story • 1993 Yearbook",
+      "title": "Reconnaissance (1993 Yearbook)",
       "location": "Planet — Alien Survey Outpost",
+      "year": 2905,
+      "yearLabel": "~2905 CE (Doctor Who Yearbook 1993)",
       "y": 12.415,
       "transit": "vortex",
-      "year": 2905.0,
-      "yearLabel": "~2905 CE (matched from JSON beat YB-93-7TH; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Ace",
+      "event": "[📖] Marvel UK Doctor Who Yearbook 1993 Prose Story",
+      "note": "7th Doctor & Ace prose story from the 1993 Doctor Who Yearbook.",
+      "category": "novel",
       "flags": [
-        "short"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Third Doctor #67",
         "masterGroup": "Third Doctor",
         "masterOrder": 67,
         "media": "Short story",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title+media",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "YB-93-7TH"
+        ],
+        "locationStatus": "existing",
         "locationSource": "JSON beat YB-93-7TH",
-        "dateStatus": "matched: title+media",
+        "dateStatus": "existing",
         "dateSource": "JSON beat YB-93-7TH"
       }
     },
@@ -3249,12 +3259,46 @@
         "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
-          "SS-3-FREE"
+          "SS-3-FREE",
+          "ST-BBC-8TH-01"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat SS-3-FREE",
         "dateStatus": "existing",
-        "dateSource": "JSON beat SS-3-FREE"
+        "dateSource": "JSON beat SS-3-FREE",
+        "notes": "2 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "ST-BBC-8TH-01",
+      "doctor": "3rd Doctor",
+      "era": "Short Story • BBC Short Trips (1998)",
+      "title": "Freedom (BBC Short Trips)",
+      "location": "Earth — San Francisco & Post-Regeneration Reflections (Jan 2000)",
+      "year": 2000.01,
+      "yearLabel": "Jan 2000 CE (BBC Short Trips)",
+      "y": 6.142,
+      "transit": "local",
+      "companions": "Solo",
+      "event": "[📖] BBC Short Trips Anthology Story (Steve Lyons)",
+      "note": "8th Doctor story from the original 1998 BBC Books Short Trips anthology, set right after the TV Movie.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "ST-BBC-8TH-01"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat ST-BBC-8TH-01",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat ST-BBC-8TH-01",
+        "masterRow": "Third Doctor #101",
+        "masterGroup": "Third Doctor"
       }
     },
     {
@@ -3554,13 +3598,15 @@
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "DEC-4-3THa",
-          "DEC-4-3THb"
+          "DEC-4-3THb",
+          "DEC-3-6TH",
+          "ST-BF-01-8TH"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat DEC-4-3THa",
         "dateStatus": "existing",
         "dateSource": "JSON beat DEC-4-3THa",
-        "notes": "2 JSON beats for this story; values from the first"
+        "notes": "4 JSON beats for this story; values from the first"
       }
     },
     {
@@ -3591,6 +3637,72 @@
         "locationSource": "JSON beat DEC-4-3THb",
         "dateStatus": "existing",
         "dateSource": "JSON beat DEC-4-3THb",
+        "masterRow": "Third Doctor #111",
+        "masterGroup": "Third Doctor"
+      }
+    },
+    {
+      "id": "DEC-3-6TH",
+      "doctor": "3rd Doctor",
+      "era": "Short Story • Decalog 3 (1996)",
+      "title": "The Switching (Decalog 3)",
+      "location": "Time Vortex — Mind-Swap Paradox",
+      "year": 1985.58,
+      "yearLabel": "1985 CE (Decalog 3 — Simon A. Forward)",
+      "y": -3.12,
+      "transit": "vortex",
+      "companions": "Peri Brown",
+      "event": "[📖] Decalog 3: Consequences Anthology Story (Simon A. Forward)",
+      "note": "6th Doctor & Peri in Decalog 3: Consequences (Band -03).",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "DEC-3-6TH"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat DEC-3-6TH",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat DEC-3-6TH",
+        "masterRow": "Third Doctor #111",
+        "masterGroup": "Third Doctor"
+      }
+    },
+    {
+      "id": "ST-BF-01-8TH",
+      "doctor": "3rd Doctor",
+      "era": "Short Story • Short Trips: Zodiac (2002)",
+      "branchId": "8th-eda",
+      "title": "The Switching (Short Trips: Zodiac)",
+      "location": "Earth — Astral & Zodiacal Conjunction",
+      "year": 1999.3,
+      "yearLabel": "1999 CE (Short Trips: Zodiac)",
+      "y": 6.32,
+      "transit": "variant",
+      "companions": "Sam Jones, Fitz Kreiner",
+      "event": "[📖] Big Finish Short Trips: Zodiac Anthology Story (Simon A. Forward)",
+      "note": "8th Doctor, Sam, and Fitz in Big Finish's inaugural Short Trips: Zodiac anthology.",
+      "category": "novel",
+      "flags": [
+        "novel",
+        "variant"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "ST-BF-01-8TH"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat ST-BF-01-8TH",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat ST-BF-01-8TH",
         "masterRow": "Third Doctor #111",
         "masterGroup": "Third Doctor"
       }
@@ -5403,12 +5515,46 @@
         "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
-          "DEC-2-3TH"
+          "DEC-2-3TH",
+          "DEC-5-7TH"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat DEC-2-3TH",
         "dateStatus": "existing",
-        "dateSource": "JSON beat DEC-2-3TH"
+        "dateSource": "JSON beat DEC-2-3TH",
+        "notes": "2 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "DEC-5-7TH",
+      "doctor": "3rd Doctor",
+      "era": "Short Story • Decalog 5 (1997)",
+      "title": "Where the Heart Is (Decalog 5)",
+      "location": "Time Vortex — TARDIS Console (Pre-Lungbarrow)",
+      "year": 1999.2,
+      "yearLabel": "~1999 CE (Decalog 5 — Final Decalog)",
+      "y": -3.1,
+      "transit": "vortex",
+      "companions": "Solo",
+      "event": "[📖] Decalog 5: Wonders Anthology Story (Andy Lane)",
+      "note": "Solo 7th Doctor reflection in Virgin's fifth and final Decalog anthology (Band -03).",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "DEC-5-7TH"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat DEC-5-7TH",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat DEC-5-7TH",
+        "masterRow": "Third Doctor #170",
+        "masterGroup": "Third Doctor"
       }
     },
     {
@@ -7060,31 +7206,36 @@
       }
     },
     {
-      "id": "V2-THIRDD-0222",
-      "era": "Short story • ST: Magic",
-      "title": "Once upon a Time Machine",
+      "id": "DEC-4-7TH",
       "doctor": "3rd Doctor",
-      "category": "short",
+      "era": "Short Story • Decalog 4 (1997)",
+      "title": "Once Upon a Time Machine (Decalog 4)",
       "location": "Vortex & Dimensions — Multi-Timeline Framing Tale",
+      "year": 3028,
+      "yearLabel": "~3028 CE (Decalog 4)",
       "y": -3.18,
       "transit": "vortex",
-      "year": 3028.0,
-      "yearLabel": "~3028 CE (matched from JSON beat DEC-4-7TH; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Roz Forrester, Chris Cwej",
+      "event": "[📖] Decalog 4: Re:Collections Anthology Story (Justin Richards)",
+      "note": "7th Doctor, Roz, and Chris in Decalog 4: Re:Collections (Band -03).",
+      "category": "novel",
       "flags": [
-        "short"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Third Doctor #222",
         "masterGroup": "Third Doctor",
         "masterOrder": 222,
         "media": "Short story",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title+media",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "DEC-4-7TH"
+        ],
+        "locationStatus": "existing",
         "locationSource": "JSON beat DEC-4-7TH",
-        "dateStatus": "matched: title+media",
+        "dateStatus": "existing",
         "dateSource": "JSON beat DEC-4-7TH"
       }
     },
@@ -7236,12 +7387,75 @@
         "media": "Comic",
         "beatSource": "existing JSON beat",
         "sourceIds": [
-          "COM-3-TVC13"
+          "COM-3-TVC13",
+          "COM-4-ANN76A",
+          "COM-4-TVC02"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-3-TVC13",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-3-TVC13"
+        "dateSource": "JSON beat COM-3-TVC13",
+        "notes": "3 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "COM-4-ANN76A",
+      "doctor": "3rd Doctor",
+      "era": "Comic • 1976 Annual",
+      "title": "The Return of the Daleks (1976 Annual Comic)",
+      "location": "Planet — Dalek Outpost World",
+      "year": 2832,
+      "yearLabel": "~2832 CE (Doctor Who Annual 1976 Comic)",
+      "y": 12.337,
+      "transit": "vortex",
+      "companions": "Sarah Jane Smith",
+      "event": "[💬] The Doctor Who Annual 1976 Comic Strip",
+      "note": "Comic strip from The Doctor Who Annual 1976.",
+      "category": "comic",
+      "flags": [],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "COM-4-ANN76A"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat COM-4-ANN76A",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat COM-4-ANN76A",
+        "masterRow": "Third Doctor #227",
+        "masterGroup": "Third Doctor"
+      }
+    },
+    {
+      "id": "COM-4-TVC02",
+      "doctor": "3rd Doctor",
+      "era": "Comic • TV Comic #1212–1219",
+      "title": "Return of the Daleks (TV Comic)",
+      "location": "Planet — Dalek Assault Outpost",
+      "year": 2838,
+      "yearLabel": "~2838 CE (TV Comic #1212–1219)",
+      "y": 12.337,
+      "transit": "vortex",
+      "companions": "Sarah Jane Smith",
+      "event": "[💬] TV Comic Strip (Polystyle — Daleks)",
+      "note": "4th Doctor TV Comic strip featuring the Daleks.",
+      "category": "comic",
+      "flags": [],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "COM-4-TVC02"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat COM-4-TVC02",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat COM-4-TVC02",
+        "masterRow": "Third Doctor #227",
+        "masterGroup": "Third Doctor"
       }
     },
     {
@@ -15048,276 +15262,6 @@
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"Seven Keys to Doomsday\""
-      }
-    },
-    {
-      "id": "NOV-3-GS",
-      "doctor": "3rd Doctor",
-      "era": "Novella • Telos #07",
-      "title": "Ghost Ship (Telos Novella #7)",
-      "location": "Earth — Haunted Ocean Liner & Temporal Wake",
-      "year": 1928.6,
-      "yearLabel": "1928 CE (Telos Novella #7 — Keith Topping)",
-      "y": 6.195,
-      "transit": "vortex",
-      "companions": "Jo Grant",
-      "event": "[📖] Telos Novella #7 (Keith Topping)",
-      "note": "3rd Doctor & Jo Grant novella from Telos Publishing.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "NOV-3-GS"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-3-GS",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-3-GS"
-      }
-    },
-    {
-      "id": "DEC-3-3TH-B",
-      "doctor": "3rd Doctor",
-      "era": "Short Story • Decalog 3 (1996)",
-      "title": "UNITed We Fall (Decalog 3)",
-      "location": "Earth — United Nations Headquarters, New York City (1973)",
-      "year": 1973.22,
-      "yearLabel": "1973 CE (Decalog 3 — Keith R.A. DeCandido)",
-      "y": 6.11,
-      "transit": "vortex",
-      "companions": "Jo Grant, Brigadier",
-      "event": "[📖] Decalog 3: Consequences Anthology Story (Keith R.A. DeCandido)",
-      "note": "Written by Keith R.A. DeCandido for Decalog 3: Consequences; uncovers an alien threat at UN Headquarters in New York.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "DEC-3-3TH-B"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat DEC-3-3TH-B",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat DEC-3-3TH-B"
-      }
-    },
-    {
-      "id": "DEC-5-3TH",
-      "doctor": "3rd Doctor",
-      "era": "Short Story • Decalog 5 (1997)",
-      "title": "The Time of Your Life (Decalog 5)",
-      "location": "England — Country Manor & Temporal Stasis (1973)",
-      "year": 1973.28,
-      "yearLabel": "1973 CE (Decalog 5 — Steve Lyons)",
-      "y": 3.48,
-      "transit": "vortex",
-      "companions": "Jo Grant",
-      "event": "[📖] Decalog 5: Wonders Anthology Story (Steve Lyons)",
-      "note": "3rd Doctor & Jo Grant in Virgin's final Decalog anthology.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "DEC-5-3TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat DEC-5-3TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat DEC-5-3TH"
-      }
-    },
-    {
-      "id": "SS-3-FV",
-      "doctor": "3rd Doctor",
-      "era": "Short Story • Short Trips and Sidesteps (2000)",
-      "title": "Face Value (Short Trips and Sidesteps)",
-      "location": "Planet — Shape-Shifting Mercantile Colony",
-      "year": 2695,
-      "yearLabel": "~2695 CE (Short Trips and Sidesteps — BBC Books)",
-      "y": 12.442,
-      "transit": "vortex",
-      "companions": "Jo Grant",
-      "event": "[📖] Short Trips and Sidesteps Anthology Story (BBC Books)",
-      "note": "3rd Doctor & Jo Grant story from BBC Books' Short Trips and Sidesteps.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "SS-3-FV"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SS-3-FV",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat SS-3-FV"
-      }
-    },
-    {
-      "id": "SS-3-TWM",
-      "doctor": "3rd Doctor",
-      "era": "Short Story • The Target Storybook (2019)",
-      "title": "The Third Wise Man (The Target Storybook)",
-      "location": "Earth — Ancient Judea & Temporal Star (4 BCE)",
-      "year": -4.0,
-      "yearLabel": "~4 BCE (The Target Storybook — George Mann)",
-      "y": 6.325,
-      "transit": "vortex",
-      "companions": "Jo Grant",
-      "event": "[📖] The Target Storybook Anthology Story (George Mann)",
-      "note": "3rd Doctor short story from BBC Books' The Target Storybook.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "SS-3-TWM"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SS-3-TWM",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat SS-3-TWM"
-      }
-    },
-    {
-      "id": "YB-92-3TH",
-      "doctor": "3rd Doctor",
-      "era": "Short Story • 1992 Yearbook",
-      "title": "Scared Stiff (1992 Yearbook)",
-      "location": "England — Waxwork Museum & Alien Entities (1973)",
-      "year": 1973.36,
-      "yearLabel": "1973 CE (Doctor Who Yearbook 1992)",
-      "y": 3.492,
-      "transit": "vortex",
-      "companions": "Jo Grant",
-      "event": "[📖] Marvel UK Doctor Who Yearbook 1992 Prose Story",
-      "note": "3rd Doctor & Jo Grant prose story from the 1992 Doctor Who Yearbook.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "YB-92-3TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat YB-92-3TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat YB-92-3TH"
-      }
-    },
-    {
-      "id": "YB-95-3TH",
-      "doctor": "3rd Doctor",
-      "era": "Short Story • 1995 Yearbook",
-      "title": "The Immortals (1995 Yearbook)",
-      "location": "Planet — Immortal Aristocracy World",
-      "year": 3460,
-      "yearLabel": "~3460 CE (Doctor Who Yearbook 1995)",
-      "y": 12.645,
-      "transit": "vortex",
-      "companions": "Jo Grant",
-      "event": "[📖] Marvel UK Doctor Who Yearbook 1995 Prose Story",
-      "note": "3rd Doctor & Jo Grant prose story from the 1995 Doctor Who Yearbook.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "YB-95-3TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat YB-95-3TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat YB-95-3TH"
-      }
-    },
-    {
-      "id": "PDA-29",
-      "doctor": "3rd Doctor",
-      "era": "Novel • BBC PDA #29",
-      "title": "Independence Day (3rd Doctor Prologue)",
-      "location": "Earth — Independence Day Anomaly (1973)",
-      "year": 1973.42,
-      "yearLabel": "1973 CE (BBC PDA #29)",
-      "y": 6.12,
-      "transit": "vortex",
-      "companions": "Jo Grant",
-      "event": "[📖] BBC Past Doctor Adventures #29 (Peter Darvill-Evans)",
-      "note": "Set shortly before The Green Death.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "PDA-29"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat PDA-29",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-29"
-      }
-    },
-    {
-      "id": "MD-3-STDP",
-      "doctor": "3rd Doctor",
-      "era": "Short Story • Short Trips: Defining Patterns (Multi-Doctor)",
-      "title": "The Constant Doctor (3rd Doctor — Short Trips: Defining Patterns)",
-      "location": "Time Vortex — Temporal Pattern Nexus",
-      "year": 1974.11,
-      "yearLabel": "1974 CE (Short Trips: Defining Patterns)",
-      "y": -3.15,
-      "transit": "eddy",
-      "companions": "Sarah Jane Smith",
-      "event": "[◈] Multi-Doctor Short Story (Big Finish Short Trips)",
-      "note": "Cross-listed from doctor_who_multi_doctor_prose.csv (Band -03).",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "MD-3-STDP"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat MD-3-STDP",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat MD-3-STDP"
       }
     }
   ],

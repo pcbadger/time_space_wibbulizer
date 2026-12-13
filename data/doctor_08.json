@@ -299,37 +299,72 @@
       }
     },
     {
-      "id": "P31-0260",
-      "era": "Short story • Short Trips",
-      "title": "Model Train Set",
+      "id": "SS-6-MTS",
+      "doctor": "8th Doctor",
+      "era": "Short Story • BBC Short Trips (1998)",
+      "title": "The Model Train Set (Short Trips)",
       "location": "England — Miniature Railway & Dimensional Pocket (1985)",
       "year": 1985.59,
-      "yearLabel": "~1986 CE (matched from JSON beat SS-6-MTS (2 candidates, first used); not verified)",
+      "yearLabel": "1985 CE (Short Trips — Jonathan Blum)",
       "y": 3.495,
       "transit": "vortex",
-      "category": "short",
-      "doctor": "8th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Peri Brown",
+      "event": "[📖] BBC Short Trips Anthology Story (Jonathan Blum)",
+      "note": "6th Doctor & Peri in BBC Books' inaugural Short Trips anthology.",
+      "category": "novel",
       "flags": [
-        "short",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Eighth Doctor #7",
         "masterGroup": "Eighth Doctor",
         "masterOrder": 7,
         "media": "Short story",
-        "beatSource": "first-pass row",
+        "beatSource": "existing JSON beat",
         "sourceIds": [
-          "P31-0260"
+          "P31-0260",
+          "SS-6-MTS",
+          "SS-7-MTS"
         ],
-        "locationStatus": "matched: title+media",
-        "locationSource": "JSON beat SS-6-MTS (2 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat SS-6-MTS (2 candidates, first used)"
+        "locationStatus": "existing",
+        "locationSource": "JSON beat SS-6-MTS",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat SS-6-MTS",
+        "notes": "2 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "SS-7-MTS",
+      "doctor": "8th Doctor",
+      "era": "Short Story • Short Trips and Sidesteps (2000)",
+      "title": "Model Train Set (7th Doctor — Short Trips and Sidesteps)",
+      "location": "England — Miniature Railway & Dimensional Anomaly",
+      "year": 1990.32,
+      "yearLabel": "1990 CE (Short Trips and Sidesteps — BBC Books)",
+      "y": 3.495,
+      "transit": "vortex",
+      "companions": "Ace",
+      "event": "[📖] Short Trips and Sidesteps Anthology Story (BBC Books)",
+      "note": "7th Doctor & Ace story from BBC Books' third Short Trips anthology.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "SS-7-MTS"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat SS-7-MTS",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat SS-7-MTS",
+        "masterRow": "Eighth Doctor #7",
+        "masterGroup": "Eighth Doctor"
       }
     },
     {
@@ -1550,12 +1585,46 @@
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "EDA-03",
-          "P31-1437"
+          "P31-1437",
+          "SS-4-TOT"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat EDA-03",
         "dateStatus": "existing",
-        "dateSource": "JSON beat EDA-03"
+        "dateSource": "JSON beat EDA-03",
+        "notes": "2 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "SS-4-TOT",
+      "doctor": "8th Doctor",
+      "era": "Short Story • Tales of Terror (2017)",
+      "title": "The Body Snatchers (Tales of Terror)",
+      "location": "United Kingdom — 19th-Century Edinburgh & Grave-Robbers (1828)",
+      "year": 1828.6,
+      "yearLabel": "1828 CE (Tales of Terror — Scott Handcock)",
+      "y": 4.24,
+      "transit": "vortex",
+      "companions": "Romana II, K9 Mark II",
+      "event": "[📖] Tales of Terror Anthology Story (Scott Handcock)",
+      "note": "4th Doctor & Romana II gothic horror tale in BBC Books' Tales of Terror.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "SS-4-TOT"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat SS-4-TOT",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat SS-4-TOT",
+        "masterRow": "Eighth Doctor #42",
+        "masterGroup": "Eighth Doctor"
       }
     },
     {
@@ -5166,12 +5235,79 @@
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "EDA-63",
-          "P31-0194"
+          "P31-0194",
+          "DEC-5-4TH",
+          "SS-6-TLR"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat EDA-63",
         "dateStatus": "existing",
-        "dateSource": "JSON beat EDA-63"
+        "dateSource": "JSON beat EDA-63",
+        "notes": "3 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "DEC-5-4TH",
+      "doctor": "8th Doctor",
+      "era": "Short Story • Decalog 5 (1997)",
+      "title": "The Last Resort (Decalog 5)",
+      "location": "Planet — End-of-Season Holiday World",
+      "year": 3915,
+      "yearLabel": "~3915 CE (Decalog 5 — Paul Leonard)",
+      "y": 12.52,
+      "transit": "vortex",
+      "companions": "Romana II, K9 Mark II",
+      "event": "[📖] Decalog 5: Wonders Anthology Story",
+      "note": "4th Doctor & Romana II in Decalog 5: Wonders.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "DEC-5-4TH"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat DEC-5-4TH",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat DEC-5-4TH",
+        "masterRow": "Eighth Doctor #138",
+        "masterGroup": "Eighth Doctor"
+      }
+    },
+    {
+      "id": "SS-6-TLR",
+      "doctor": "8th Doctor",
+      "era": "Short Story • Short Trips and Sidesteps (2000)",
+      "title": "The Last Resort (BBC Short Trips — Short Trips and Sidesteps)",
+      "location": "Planet — Off-Season Galactic Spa & Anomaly",
+      "year": 3639.94,
+      "yearLabel": "~3639 CE (Short Trips and Sidesteps — BBC Books)",
+      "y": 12.634,
+      "transit": "vortex",
+      "companions": "Peri Brown",
+      "event": "[📖] Short Trips and Sidesteps Anthology Story (BBC Books)",
+      "note": "6th Doctor & Peri in BBC Books' Short Trips and Sidesteps.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "SS-6-TLR"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat SS-6-TLR",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat SS-6-TLR",
+        "masterRow": "Eighth Doctor #138",
+        "masterGroup": "Eighth Doctor"
       }
     },
     {
@@ -11003,36 +11139,37 @@
       }
     },
     {
-      "id": "P31-1251",
-      "era": "Novel • Telos novella",
-      "title": "Fallen Gods",
-      "location": "Alien world / space (unnamed)",
-      "year": 3026.0,
-      "yearLabel": "~3026 CE (matched from JSON beat NOV-7-FG; not verified)",
-      "y": 12.5,
-      "transit": "vortex",
-      "category": "novel",
+      "id": "NOV-7-FG",
       "doctor": "8th Doctor",
-      "locationConfidence": "lead only",
-      "dateConfidence": "matched, not verified",
+      "era": "Novella • Telos #10",
+      "title": "Fallen Gods (Telos Novella #10)",
+      "location": "Planet — Forgotten Pantheon World",
+      "year": 3026,
+      "yearLabel": "~3026 CE (Telos Novella #10 — Jon Blum & Kate Orman)",
+      "y": 12.41,
+      "transit": "vortex",
+      "companions": "Roz Forrester, Chris Cwej",
+      "event": "[📖] Telos Novella #10 (Jonathan Blum & Kate Orman)",
+      "note": "7th Doctor, Roz, and Chris novella from Telos Publishing.",
+      "category": "novel",
       "flags": [
-        "novel",
-        "transit-default-unverified",
-        "keyword-lead",
-        "year-placeholder"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Eighth Doctor #304",
         "masterGroup": "Eighth Doctor",
         "masterOrder": 304,
         "media": "Novel",
-        "beatSource": "first-pass row",
+        "beatSource": "existing JSON beat",
         "sourceIds": [
-          "P31-1251"
+          "P31-1251",
+          "NOV-7-FG"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass P31-1251",
-        "dateStatus": "matched: title+media",
+        "locationStatus": "existing",
+        "locationSource": "JSON beat NOV-7-FG",
+        "dateStatus": "existing",
         "dateSource": "JSON beat NOV-7-FG"
       }
     },
@@ -17455,36 +17592,37 @@
       }
     },
     {
-      "id": "P31-0386",
-      "era": "Short story • 12 Doctors of Xmas",
-      "title": "Ghost of Christmas Past",
+      "id": "SS-12-GOCP",
+      "doctor": "8th Doctor",
+      "era": "Short Story • The Wintertime Paradox (2020)",
+      "title": "The Ghost of Christmas Past (The Wintertime Paradox)",
       "location": "Greater London — Victorian Christmas Eve & Temporal Specter",
       "year": 1843.98,
-      "yearLabel": "~1844 CE (matched from JSON beat SS-12-GOCP; not verified)",
+      "yearLabel": "Dec 24, 1843 CE (The Wintertime Paradox — Dave Rudden)",
       "y": 1.56,
       "transit": "vortex",
-      "category": "short",
-      "doctor": "8th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Bill Potts, Nardole",
+      "event": "[📖] The Wintertime Paradox Anthology Story (Dave Rudden)",
+      "note": "12th Doctor, Bill, and Nardole festive story in BBC Books' The Wintertime Paradox.",
+      "category": "novel",
       "flags": [
-        "short",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Eighth Doctor #492",
         "masterGroup": "Eighth Doctor",
         "masterOrder": 492,
         "media": "Short story",
-        "beatSource": "first-pass row",
+        "beatSource": "existing JSON beat",
         "sourceIds": [
-          "P31-0386"
+          "P31-0386",
+          "SS-12-GOCP"
         ],
-        "locationStatus": "matched: title+media",
+        "locationStatus": "existing",
         "locationSource": "JSON beat SS-12-GOCP",
-        "dateStatus": "matched: title+media",
+        "dateStatus": "existing",
         "dateSource": "JSON beat SS-12-GOCP"
       }
     },
@@ -19640,316 +19778,6 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 165",
         "multiDoctorStory": true
-      }
-    },
-    {
-      "id": "ST-BBC-8TH-01",
-      "doctor": "8th Doctor",
-      "era": "Short Story • BBC Short Trips (1998)",
-      "title": "Freedom (BBC Short Trips)",
-      "location": "Earth — San Francisco & Post-Regeneration Reflections (Jan 2000)",
-      "year": 2000.01,
-      "yearLabel": "Jan 2000 CE (BBC Short Trips)",
-      "y": 6.142,
-      "transit": "local",
-      "companions": "Solo",
-      "event": "[📖] BBC Short Trips Anthology Story (Steve Lyons)",
-      "note": "8th Doctor story from the original 1998 BBC Books Short Trips anthology, set right after the TV Movie.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BBC-8TH-01"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BBC-8TH-01",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BBC-8TH-01"
-      }
-    },
-    {
-      "id": "ST-BBC-MS-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • More Short Trips (1999)",
-      "branchId": "8th-eda",
-      "title": "uPVC (More Short Trips)",
-      "location": "Greater London — Suburban Double-Glazing Anomaly (1990s)",
-      "year": 1998.4,
-      "yearLabel": "1998 CE (More Short Trips)",
-      "y": 1.655,
-      "transit": "variant",
-      "companions": "Sam Jones",
-      "event": "[📖] BBC More Short Trips Anthology Story (Paul Farnsworth)",
-      "note": "8th Doctor & Sam Jones short story from BBC Books' More Short Trips (1999).",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "variant"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BBC-MS-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BBC-MS-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BBC-MS-8TH"
-      }
-    },
-    {
-      "id": "ST-BF-01-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Short Trips: Zodiac (2002)",
-      "branchId": "8th-eda",
-      "title": "The Switching (Short Trips: Zodiac)",
-      "location": "Earth — Astral & Zodiacal Conjunction",
-      "year": 1999.3,
-      "yearLabel": "1999 CE (Short Trips: Zodiac)",
-      "y": 6.32,
-      "transit": "variant",
-      "companions": "Sam Jones, Fitz Kreiner",
-      "event": "[📖] Big Finish Short Trips: Zodiac Anthology Story (Simon A. Forward)",
-      "note": "8th Doctor, Sam, and Fitz in Big Finish's inaugural Short Trips: Zodiac anthology.",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "variant"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BF-01-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BF-01-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BF-01-8TH"
-      }
-    },
-    {
-      "id": "ST-BF-04-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Short Trips: Past Tense (2004)",
-      "branchId": "8th-eda",
-      "title": "Bide-a-Wee (Short Trips: Past Tense)",
-      "location": "United Kingdom — Scottish Highlands & Historical Echo",
-      "year": 1842.6,
-      "yearLabel": "1842 CE (Short Trips: Past Tense)",
-      "y": 4.245,
-      "transit": "variant",
-      "companions": "Fitz Kreiner, Anji Kapoor",
-      "event": "[📖] Big Finish Short Trips: Past Tense Anthology Story (Anthony Keetch)",
-      "note": "8th Doctor, Fitz, and Anji in Short Trips: Past Tense.",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "variant"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BF-04-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BF-04-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BF-04-8TH"
-      }
-    },
-    {
-      "id": "ST-BF-05-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Short Trips: Life Science (2004)",
-      "branchId": "8th-eda",
-      "title": "First Born (Short Trips: Life Science)",
-      "location": "Planet — Genetic Evolution Colony World",
-      "year": 3180,
-      "yearLabel": "~3180 CE (Short Trips: Life Science)",
-      "y": 12.44,
-      "transit": "variant",
-      "companions": "Fitz Kreiner, Anji Kapoor",
-      "event": "[📖] Big Finish Short Trips: Life Science Anthology Story (Lizzie Hopley)",
-      "note": "8th Doctor, Fitz, and Anji in Short Trips: Life Science.",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "variant"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BF-05-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BF-05-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BF-05-8TH"
-      }
-    },
-    {
-      "id": "ST-BF-16-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Short Trips: The History of Christmas (2005)",
-      "branchId": "8th-eda",
-      "title": "The Christmas Presence (Short Trips: The History of Christmas)",
-      "location": "Greater London — Victorian & Modern Christmas London",
-      "year": 1885.98,
-      "yearLabel": "Dec 25, 1885 CE (Short Trips: History of Christmas)",
-      "y": 1.56,
-      "transit": "variant",
-      "companions": "Fitz Kreiner, Trix MacMillan",
-      "event": "[📖] Big Finish Short Trips: The History of Christmas Story (Simon Barnard & Paul Morris)",
-      "note": "8th Doctor, Fitz, and Trix in Short Trips: The History of Christmas.",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "variant"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BF-16-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BF-16-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BF-16-8TH"
-      }
-    },
-    {
-      "id": "ST-BF-03-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Short Trips: A Universe of Terrors (2003)",
-      "title": "The Church of Saint Sebastian (Short Trips: A Universe of Terrors)",
-      "location": "Europe — Italian Monastery & Plague Relic (16th C.)",
-      "year": 1545.6,
-      "yearLabel": "1545 CE (Short Trips: Universe of Terrors)",
-      "y": 5.44,
-      "transit": "vortex",
-      "companions": "Charley Pollard",
-      "event": "[📖] Big Finish Short Trips: A Universe of Terrors Story (Jim Sangster)",
-      "note": "8th Doctor & Charley Pollard in Short Trips: A Universe of Terrors.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BF-03-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BF-03-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BF-03-8TH"
-      }
-    },
-    {
-      "id": "ST-BF-25-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Short Trips: Defining Patterns (2008)",
-      "title": "Lepidoptery for Beginners (Short Trips: Defining Patterns)",
-      "location": "England — Victorian Naturalist Conservatory (1895)",
-      "year": 1895.5,
-      "yearLabel": "1895 CE (Short Trips: Defining Patterns)",
-      "y": 3.495,
-      "transit": "vortex",
-      "companions": "Charley Pollard, C'rizz",
-      "event": "[📖] Big Finish Short Trips: Defining Patterns Story (John Dorney)",
-      "note": "8th Doctor, Charley, and C'rizz in Short Trips: Defining Patterns.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "ST-BF-25-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BF-25-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BF-25-8TH"
-      }
-    },
-    {
-      "id": "SS-8-12DOC",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Twelve Doctors of Christmas (2016)",
-      "title": "The Eighth Wonder of the World (Twelve Doctors of Christmas)",
-      "location": "Earth — Winter Festival & Mechanical Marvel",
-      "year": 1898.98,
-      "yearLabel": "Dec 1898 CE (Twelve Doctors of Christmas — Jacqueline Rayner)",
-      "y": 6.46,
-      "transit": "vortex",
-      "companions": "Solo",
-      "event": "[📖] Twelve Doctors of Christmas Anthology Story (Jacqueline Rayner)",
-      "note": "8th Doctor festive short story from Puffin's Twelve Doctors of Christmas.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "SS-8-12DOC"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SS-8-12DOC",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat SS-8-12DOC"
-      }
-    },
-    {
-      "id": "SS-8-TSB",
-      "doctor": "8th Doctor",
-      "era": "Short Story • The Target Storybook (2019)",
-      "title": "The Man Who Wouldn't Give Up (The Target Storybook)",
-      "location": "Planet — Besieged Colony & Temporal Echo",
-      "year": 3380,
-      "yearLabel": "~3380 CE (The Target Storybook — George Mann)",
-      "y": 12.46,
-      "transit": "vortex",
-      "companions": "Solo",
-      "event": "[📖] The Target Storybook Anthology Story (George Mann)",
-      "note": "8th Doctor short story from BBC Books' The Target Storybook.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "SS-8-TSB"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SS-8-TSB",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat SS-8-TSB"
       }
     }
   ],

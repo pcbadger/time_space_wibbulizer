@@ -1498,12 +1498,46 @@
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "NOV-WD-TSB",
-          "P31-0140"
+          "P31-0140",
+          "SS-3-TWM"
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-WD-TSB",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-WD-TSB"
+        "dateSource": "JSON beat NOV-WD-TSB",
+        "notes": "2 JSON beats for this story; values from the first"
+      }
+    },
+    {
+      "id": "SS-3-TWM",
+      "doctor": "War Doctor",
+      "era": "Short Story • The Target Storybook (2019)",
+      "title": "The Third Wise Man (The Target Storybook)",
+      "location": "Earth — Ancient Judea & Temporal Star (4 BCE)",
+      "year": -4.0,
+      "yearLabel": "~4 BCE (The Target Storybook — George Mann)",
+      "y": 6.325,
+      "transit": "vortex",
+      "companions": "Jo Grant",
+      "event": "[📖] The Target Storybook Anthology Story (George Mann)",
+      "note": "3rd Doctor short story from BBC Books' The Target Storybook.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "SS-3-TWM"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat SS-3-TWM",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat SS-3-TWM",
+        "masterRow": "War Doctor #41",
+        "masterGroup": "War Doctor"
       }
     },
     {
@@ -2368,36 +2402,37 @@
       }
     },
     {
-      "id": "P31-1309",
-      "era": "Short story • Heroes and Monsters",
-      "title": "The Stranger",
+      "id": "ANN-79-02",
+      "doctor": "War Doctor",
+      "era": "Short Story • 1979 Annual",
+      "title": "The Stranger (1979 Annual)",
       "location": "England — Isolated Country Village (1978)",
       "year": 1978.42,
-      "yearLabel": "~1978 CE (matched from JSON beat ANN-79-02; not verified)",
+      "yearLabel": "1978 CE (Doctor Who Annual 1979)",
       "y": 3.51,
       "transit": "vortex",
-      "category": "short",
-      "doctor": "War Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "companions": "Leela, K9 Mark I",
+      "event": "[📖] The Doctor Who Annual 1979 Prose Story",
+      "note": "Prose story from The Doctor Who Annual 1979.",
+      "category": "novel",
       "flags": [
-        "short",
-        "transit-default-unverified",
-        "location-unknown",
-        "year-unknown"
+        "novel"
       ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
       "v2": {
         "masterRow": "War Doctor #68",
         "masterGroup": "War Doctor",
         "masterOrder": 68,
         "media": "Short story",
-        "beatSource": "first-pass row",
+        "beatSource": "existing JSON beat",
         "sourceIds": [
-          "P31-1309"
+          "P31-1309",
+          "ANN-79-02"
         ],
-        "locationStatus": "matched: title+media",
+        "locationStatus": "existing",
         "locationSource": "JSON beat ANN-79-02",
-        "dateStatus": "matched: title+media",
+        "dateStatus": "existing",
         "dateSource": "JSON beat ANN-79-02"
       }
     },
