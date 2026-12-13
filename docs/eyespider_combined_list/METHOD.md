@@ -152,3 +152,12 @@ Searched Christmas Every Day, Categorical Imperative, The Return of the Daleks (
 - The Redacted (old beat `SPIN-ANTH-12AW-R`) folded into Thirteenth Doctor #174 (Redacted, BBC Sounds audio).
 - Still carried, awaiting a ruling: Christmas Every Day (`SS-2-CED`) and The Lonely Assassins (`SPIN-GAME-TLA`; mine-only rows Tenth #454 and Thirteenth #80).
 - Logged for v1.0.0: Third Doctor #227 "The Return of the Daleks (TV Comic)" may be a Fourth Doctor story (TV Comic 1215-1222, Fourth Doctor and Sarah Jane).
+
+## Three stories called Return of the Daleks (The Dude, 13 Dec 23:21)
+
+The Dude supplied the three Tardis pages and ruled the 1977 Annual one a ghost.
+- TV Comic, Fourth Doctor and Sarah Jane Smith, TVC 1215-1222 (Mar-May 1975): the row that sat on the Third Doctor (#227, "mine only") moved to Fourth Doctor #773, "Return of the Daleks (TV Comic)". Old Third Doctor beat `COM-3-TVC13` (1971, TVC 1012-1015) dropped; base is old beat `COM-4-TVC02` with its old unsourced location and year, labelled unverified. The wrong "also in eyespider under Seventh Doctor" tag is gone with the move.
+- Doctor Who Weekly 1-4 (11 Oct-1 Nov 1979), Steve Moore, Fourth Doctor tells a tale of Anhaut: new row Fourth Doctor #774, "The Return of the Daleks (Doctor Who Weekly)" (bracket added so the title does not collide with the TV Comic row under title matching). Year is a plotting proxy (publication date).
+- Big Finish audio, Seventh Doctor #498: the beat had taken its date (1971.66) from the old Third Doctor TV Comic beat by a title-only match. Replaced with Zaleria (formerly Spiridon) and a December 2006 plotting proxy.
+- Old beat `COM-4-ANN76A` "The Return of the Daleks (1976 Annual Comic)" used to share the Third Doctor row; it matches none of the three pages, so it is now carried on its own, unverified. Logged for v1.0.0.
+- Master list now 7,059 rows.
