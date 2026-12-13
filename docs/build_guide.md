@@ -878,6 +878,8 @@ This is the first-pass method for putting the stories of the v0.1.0 master story
 5. If no match is found, find another title in the same media that has been placed and use it as a relative bearing (the nearest earlier title alphabetically).
 6. If no match is found, put the story alphabetically.
 
+**Explicit placements.** A story whose place is explicit is pinned there and is never used as a bearing for another story. The TV movie (Doctor Who: The Movie) is the Seventh Doctor's last story and the Eighth Doctor's first (The Dude, 13 Dec 2026, 20:25). Its title is unusual and not a good guide to anything.
+
 The `order_basis` column says which step placed each row, and `order_tags` carries `placeholder-chronology` and any note that the title is also in eyespider under another Doctor. Source files: eyespider lists (`docs/eyespider_combined_list/`), biography pages (`input_data/markdown/<Doctor> Biography.md`), appearances page (`doctor_appearances_all_v4.csv`).
 
 # 8. Research Workflow & Evidence Standards
