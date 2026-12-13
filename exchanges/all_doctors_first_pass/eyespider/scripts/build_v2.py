@@ -239,6 +239,20 @@ stats['foes added'] = len(_seen)
 hdr_label = {i + 1: '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
 manifest = []
 total = 0
+# beat-level corrections and added beats from the Third Doctor inventory PR #12 (re-entered on version 2, The Dude 13 Dec 23:57)
+CORR = {}
+for r in csv.DictReader(open(D + 'beat_corrections_v1.csv', encoding='utf-8-sig')):
+    CORR.setdefault(r['beat id'], []).append((r['field'], json.loads(r['new value (JSON)'])))
+applied_corr = set()
+for fn in out:
+    for key, b in out[fn]:
+        for field, val in CORR.get(b['id'], []):
+            b[field] = val; applied_corr.add(b['id'])
+        if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
+assert applied_corr == set(CORR), 'beat corrections not applied: %s' % (set(CORR) - applied_corr)
+for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):
+    host = next((fn, key) for fn in out for key, b in out[fn] if b['v2'].get('masterRow') == ab['v2']['masterRow'] and b['id'] == 'PDA-37')
+    out[host[0]].append(((0, host[1][1], -1), ab)); stats['beats added from PR 12'] += 1
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
     old = OLDHDR.get(fname, {})

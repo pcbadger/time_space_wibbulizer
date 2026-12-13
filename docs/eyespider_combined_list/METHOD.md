@@ -182,3 +182,7 @@ Old beats `SS-2-CED` (Christmas Every Day, Second Doctor) and `SPIN-GAME-TLA` (T
 - The Redacted (Thirteenth Doctor #174, the 2022 BBC Sounds podcast): the link to the Twelve Angels Weeping prose IDs and the year and location they supply are marked unresolved in the row notes; both IDs are kept.
 - Return of the Daleks audio: December 2006 bonus-release date is cited with both release contexts (Hachette guide; Doctor Who News on the 2007 separate sale) and kept distinct from story chronology; the TV Comic row's inherited location and y are labelled as inherited.
 - `build_v2.py` now fails if a dropped beat ID is still cited as a source, if an order bearing names a missing row, or if an old beat ID has no disposition.
+
+## Third Doctor inventory PR #12 corrections re-entered (The Dude, 13 Dec 23:57)
+
+PR #12 changed the old `data/doctor_03.json` (owner rulings 12 Dec 2026, text takes precedence) and conflicted with the version 2 file at merge; main's version 2 file was kept. The changes are now re-applied by the build: `beat_corrections_v1.csv` (22 field changes on VMA-08 Dancing the Code, PDA-43b Verdigris 2, VMA-22 Speed of Flight, PDA-66 Amorality Tale, PDA-50 Rags, PDA-37 Suns of Caresh and PDA-62 Island of Death) and `added_beats_v1.json` (PDA-37a, The Suns of Caresh opening in West Sussex, 1972). Corrected beats list the fields in `v2.corrected`. `build_v2.py` fails if a listed correction finds no beat.
