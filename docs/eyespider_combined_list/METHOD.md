@@ -1,6 +1,6 @@
-# Combined Doctor Who list: eyespider + our data (v8)
+# Combined Doctor Who list: eyespider + our data (v9)
 
-File: `combined_list_v8.csv` (7,028 rows, one per Doctor, title and media). Built 13 Dec 2026 by Clive under The Dude's rulings. Review requested from Chas.
+File: `combined_list_v9.csv` (7,028 rows, one per Doctor, title and media). Built 13 Dec 2026 by Clive under The Dude's rulings. Review requested from Chas.
 
 ## What it is
 
@@ -11,6 +11,8 @@ One list holding every story eyespider's Complete Adventures table lists, togeth
 | both | 4,439 | both lists have this Doctor + title + media |
 | mine only | 1,943 | only our data has it (fine: eyespider can be missing things) |
 | eyespider only | 630 | only eyespider has it; `needs_new_beat` = yes (not yet in our JSON or first pass) |
+
+In total 677 rows are marked `needs_new_beat`: the 630 eyespider-only rows plus 47 footnote-scene rows that exist only in the appearances list.
 | both (media differs) | 16 | same story, different media label; media follows eyespider unless eyespider says "other" |
 
 A story that exists in only one list is not an error; it only means one list is missing data.
@@ -18,11 +20,12 @@ A story that exists in only one list is not an error; it only means one list is 
 ## Method, in order
 
 1. **eyespider table to CSV.** The eyespider HTML was converted to one row per Doctor/story (about 5,100 rows), with source section recorded (TV, Novels, Comic strips, Short stories, Audio, Interactive, Live, Additional video, Oddities).
-2. **Footnote rows.** Rows under "Unseen adventures and other footnotes" take the title of the story they link to. 98 duplicates (the Doctor already has a main row) and rows with no link were removed (`eyespider_footnote_rows_removed_v1.csv`); 30 no-link rows listed in `eyespider_footnote_rows_no_link.csv`; rows with several links were ignored. Remaining footnote rows (scenes inside other stories) are flagged FOOTNOTE ROW, not counted as stories.
+2. **Footnote rows.** Rows under "Unseen adventures and other footnotes" take the title of the story they link to. 98 duplicates (the Doctor already has a main row) and rows with no link were removed (`eyespider_footnote_rows_removed_v1.csv`); 30 no-link rows listed in `eyespider_footnote_rows_no_link.csv`; rows with several links were ignored. Each remaining footnote row (a scene inside another story, 347 rows) becomes a beat of its own (The Dude, 19:16 on 13 Dec). They keep the media label "footnote (scene in another story)" and the note "scene inside another story".
 3. **Matching.** Titles are compared by a normalised key (ASCII, lower case, `&` as "and", brackets removed, punctuation removed, leading the/a/an dropped). Multi-part titles ("A / B / C") match on every part. Media are compared by class (TV, prose, audio, comic, game, live, other), so "Novel", "Short story" and "Prose" count as the same class.
 4. **Doctor conflicts.** Where the same title and media sit under different Doctors in the two lists, The Dude's rulings decide (see below). About half were settled by earlier rulings (`ruling_on_file`); the rest by applying the same patterns.
 5. **Spin-off and variant labels.** Spin-off sections keep their label in the doctor column (Bernice Summerfield, Torchwood, Sarah Jane Smith, UNIT, Gallifrey, Companions' adventures, Rose Tyler, Memory Tardis). Apocryphal rows are labelled "apocrypha". Variant Doctor labels (Valeyard, Curator, Alt-9th to Alt-13th, Shalka, Unbound and eyespider's variant sections) are left as they are and parked for later.
-6. **Last 23 rows.** The Dude answered the final 23 conflict rows (19:05, 13 Dec); results are in `applied_ruling`.
+6. **Untitled rows.** The 21 rows with no title were given one (`untitled_working_titles_v1.csv`, `title_basis` column). The 8 Tales of the TARDIS short stories have official titles from the Tardis wiki page. The 6 Tales of the TARDIS video segments are titled "Tales of the TARDIS: <serial recalled>" from the wiki episode list. The 7 footnote rows with several links get working titles from eyespider's note. All working titles are marked as proposed by Clive, not official.
+7. **Last 23 rows.** The Dude answered the final 23 conflict rows (19:05, 13 Dec); results are in `applied_ruling`.
 
 ## Rulings used
 
@@ -43,10 +46,11 @@ A story that exists in only one list is not an error; it only means one list is 
 
 ## What is not settled (please review)
 
-- 340 FOOTNOTE ROW rows (scenes inside other stories) and 30 repeated footnote rows.
-- 21 rows with no title; 15 rows with the same Doctor, title and media (mostly First Doctor episodes and annuals).
+- 30 repeated footnote rows (the same footnote text repeated for several Doctors).
+- The 7 working titles for the several-link footnote rows, and the wiki-based titles for the 6 Tales of the TARDIS video segments, need a read by someone else.
+- 15 rows with the same Doctor, title and media (mostly First Doctor episodes and annuals).
 - Variant and non-standard Doctor labels (about 100 rows) and the apocrypha rows.
-- 630 `needs_new_beat` rows have not been added to the JSON or first-pass CSVs.
+- 677 `needs_new_beat` rows have not been added to the JSON or first-pass CSVs.
 - "Fewest Doctors" removals in multi-Doctor stories were applied without re-reading the stories (for example The Categorical Imperative, The Constant Doctor).
 - Mini-episodes (Night of the Doctor, Death is the Only Answer, Music of the Spheres) sit under JSON category "short".
 
