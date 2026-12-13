@@ -46,6 +46,10 @@ A story that exists in only one list is not an error; it only means one list is 
 
 Every row has exactly one Doctor (or label). A story that appears under two or more Doctors in the list is labelled `multi_doctor_story` = yes, with `story_doctors` listing every Doctor and `multi_doctor_type` filled where a type was recorded earlier (direct encounters, separate narratives, regeneration and so on). Stories are matched on normalised title and media class, for the Doctors First to Fifteenth, War and Fugitive only. 953 rows carry the label. Where the rows for one title list different publications (67 rows), `multi_doctor_check` warns that they may be separate stories sharing a title. Rows for spin-off and variant labels are not labelled.
 
+## Order (quick pass)
+
+Rows are ordered by group (the Doctors in order, War Doctor after the Eighth, Fugitive Doctor after the Fifteenth; then spin-offs; then variant Doctors, to be revisited; then apocrypha), then by position within the group. The method is in the build guide, section 7.52 "Quick pass ordering". Columns added: `order_group`, `order_position`, `order_basis`, `order_tags`. No row was added, removed or retitled. Result: 5,090 rows take eyespider's own sequence; 493 rows sit beside an eyespider row for the same Doctor and title; 513 are placed by the Doctor's biography page; 386 by release order from the appearances page (937 rows in all carry `placeholder-chronology`); 65 by the same range and 471 by the same media as a placed story; 15 are alphabetical.
+
 ## Columns
 
 `doctor, title, media, status, conflicts, eyespider_source, eyespider_publication, eyespider_seq, in_appearances_list, in_json, in_first_pass, first_pass_ids, my_titles, my_media, notes, ruling_on_file, applied_ruling, needs_new_beat, adaptation_of`
