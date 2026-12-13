@@ -1,6 +1,6 @@
-# Combined Doctor Who list: eyespider + our data (v10)
+# Combined Doctor Who list: eyespider + our data (v11)
 
-File: `combined_list_v10.csv` (7,029 rows, one per Doctor, title and media). Built 13 Dec 2026 by Clive under The Dude's rulings. Review requested from Chas.
+File: `combined_list_v11.csv` (7,035 rows, one per Doctor, title and media). Built 13 Dec 2026 by Clive under The Dude's rulings. Review requested from Chas.
 
 ## What it is
 
@@ -24,7 +24,7 @@ A story that exists in only one list is not an error; it only means one list is 
 3. **Matching.** Titles are compared by a normalised key (ASCII, lower case, `&` as "and", brackets removed, punctuation removed, leading the/a/an dropped). Multi-part titles ("A / B / C") match on every part. Media are compared by class (TV, prose, audio, comic, game, live, other), so "Novel", "Short story" and "Prose" count as the same class.
 4. **Doctor conflicts.** Where the same title and media sit under different Doctors in the two lists, The Dude's rulings decide (see below). About half were settled by earlier rulings (`ruling_on_file`); the rest by applying the same patterns.
 5. **Spin-off and variant labels.** Spin-off sections keep their label in the doctor column (Bernice Summerfield, Torchwood, Sarah Jane Smith, UNIT, Gallifrey, Companions' adventures, Rose Tyler, Memory Tardis). Apocryphal rows are labelled "apocrypha". Variant Doctor labels (Valeyard, Curator, Alt-9th to Alt-13th, Shalka, Unbound and eyespider's variant sections) are left as they are and parked for later.
-6. **Untitled rows.** The 21 rows with no title were given one (`untitled_working_titles_v2.csv`, `title_basis` column). The 8 Tales of the TARDIS short stories have official titles from the Tardis wiki page. The 6 Tales of the TARDIS video segments are titled "Tales of the TARDIS: <serial recalled>" from the wiki episode list. The 7 footnote rows with several links get working titles from eyespider's note; the War Doctor row that names two host stories is split into two rows, one per story (The Dude, 19:23). All working titles are marked as proposed by Clive, not official.
+6. **Untitled rows.** The 21 rows with no title were given one (`untitled_working_titles_v3.csv`, `title_basis` column). The 8 Tales of the TARDIS short stories have official titles from the Tardis wiki page. The 6 Tales of the TARDIS video segments are titled "Tales of the TARDIS: <serial recalled>" from the wiki episode list. The 7 footnote rows with several links get working titles from eyespider's note; every footnote row that links to two stories (War Doctor 59 and six others) is split into one row per linked story (The Dude, 19:23 and 19:24). For the two Eighth Doctor poker rows the second linked story (Remain in Light, Memory Lane) is the story the 100 Days of the Doctor scene sits next to, so those two rows need review. All working titles are marked as proposed by Clive, not official.
 7. **Last 23 rows.** The Dude answered the final 23 conflict rows (19:05, 13 Dec); results are in `applied_ruling`.
 
 ## Rulings used
