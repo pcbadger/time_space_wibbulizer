@@ -4,7 +4,7 @@ exec(open('/home/claude/eyespider_scripts/apply_open.py').read().split('P=list')
 REPO='/home/claude/af_wt/'; D=REPO+'docs/eyespider_combined_list/'
 IN=D+'master_story_list_v0.1.0.csv'
 R=list(csv.DictReader(open(IN,encoding='utf-8-sig')));keys0=list(R[0].keys())
-before=Counter((x['doctor'],x['title'],x['media'],x['eyespider_seq']) for x in R)
+before=Counter((x['doctor'],x['title'],x['eyespider_seq']) for x in R)
 ORD=['First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth','War','Ninth','Tenth','Eleventh','Twelfth','Thirteenth','Fourteenth','Fifteenth','Fugitive']
 SPIN=['Sarah Jane Smith','Torchwood','UNIT','Gallifrey','Bernice Summerfield',"Companions' adventures",'Rose Tyler','Adric','Memory Tardis (Tales of the Tardis)']
 def gkey(d):
@@ -46,6 +46,9 @@ for w in ORD[:16]:
         if m.group(1): media=TAG.get(m.group(1),'other')
         else: items.append((media,nk(m.group(2))))
     BIO[w+' Doctor']=items
+for x in R:
+    if x['doctor']=='First Doctor' and re.match(r'Dr Who and the Daleks( —|$)',x['title']):
+        x['media']='Comic'; x['notes']=(x['notes']+'; ' if x['notes'] else '')+'the Cadet sweet cigarette cards (eyespider Oddities row and our Cards 1-25 and 26-50 rows are the same item), media Comic (The Dude, 20:41)'
 groups=defaultdict(list)
 for x in R: groups[x['doctor']].append(x)
 stats=Counter()
@@ -57,6 +60,7 @@ for x in R:
     k=x['_keys']; x['_expl']=''; x['_noanchor']=False
     if x['doctor']=='Seventh Doctor' and ('doctorwhothemovie' in k or ('doctorwho' in k and cls(x['media'])=='tv')): x['_expl']='last'
     if x['doctor']=='Eighth Doctor' and 'doctorwhothemovie' in k: x['_expl']='first'
+    if x['doctor']=='First Doctor' and 'twiceuponatime' in k: x['_expl']='last'
 for d,rows in groups.items():
     for x in rows:
         x['_keys']=keyset(x); x['_pos']=None; x['order_basis']=''; x['order_tags']=''
@@ -73,13 +77,20 @@ for d,rows in groups.items():
     anch=defaultdict(list)
     for x in rows:
         if x['_expl']:
-            x['_pos']=1e5+len(x['title']) if x['_expl']=='last' else -1-len(x['title'])*1e-3
+            x['_pos']=1e5+len(x['title'])+(0.5 if cls(x['media'])=='tv' else 0) if x['_expl']=='last' else -1-len(x['title'])*1e-3
             x['order_basis']='explicit placement: %s story of this Doctor (The Dude 20:25)'%x['_expl']
         elif x['_seq'] is not None:
             x['_pos']=x['_seq']; x['order_basis']='eyespider sequence'; stats['eyespider']+=1
             if x['_seq'] is not None and not x['_expl']:
                 for k in x['_keys']: anch[k].append(x)
     bump=Counter()
+    cards=[y for y in rows if d=='First Doctor' and re.match(r'Dr Who and the Daleks( —|$)',y['title'])]
+    base=[y for y in cards if y['_seq'] is not None]
+    if base:
+        for y in cards:
+            if y['_seq'] is None:
+                bump[base[0]['_seq']]+=1; y['_pos']=base[0]['_seq']+0.0001*bump[base[0]['_seq']]
+                y['order_basis']='linked to the eyespider cigarette-card row (The Dude 20:41)'
     todo=[x for x in rows if x['_pos'] is None and not x['_expl']]
     for x in todo:   # steps 1-2: eyespider same Doctor
         hit=[(a,k) for k in x['_keys'] for a in anch.get(k,[])]
@@ -111,7 +122,7 @@ for d,rows in groups.items():
     for x in rest: x['order_tags']='placeholder-chronology'
     rest.sort(key=lambda x:(x['_date'] or (9999,1,1),x['title'].lower()))
     cnt=0
-    def placed(): return [y for y in rows if y['_pos'] is not None and not y['_noanchor']]
+    def placed(): return [y for y in rows if y['_pos'] is not None and not y['_expl']]
     for x in rest:
         P=placed(); cnt+=1; done=False
         if x['_ap'] and x['_date']:
@@ -148,7 +159,7 @@ for d in sorted(groups,key=gkey):
     rows=sorted(groups[d],key=lambda x:(x['_pos'],x['title'].lower()))
     for i,x in enumerate(rows,1): x['order_group']=d; x['order_position']=i; out.append(x)
 keys=keys0+['order_group','order_position','order_basis','order_tags']
-after=Counter((x['doctor'],x['title'],x['media'],x['eyespider_seq']) for x in out)
+after=Counter((x['doctor'],x['title'],x['eyespider_seq']) for x in out)
 assert before==after
 with open(D+'master_story_list_v0.1.0.csv','w',newline='',encoding='utf-8-sig') as f:
     w=csv.DictWriter(f,fieldnames=keys,extrasaction='ignore');w.writeheader();w.writerows(out)
