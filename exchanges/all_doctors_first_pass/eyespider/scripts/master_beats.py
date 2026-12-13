@@ -46,10 +46,14 @@ def lookup(dd,doc,keys,c):
             kk={'1':('1',doc,k,c),'2':('2',doc,k),'3':('3',k,c),'4':('4',k)}[lvl]
             if dd.get(kk): return lab,dd[kk][0],len(dd[kk])
     return None
+# removed JSON beats (provenance file): an ID removed from the JSON is not carried as a source of a staged beat
+REMOVED={r['beat id']:r for r in csv.DictReader(open('/home/claude/af_wt/docs/eyespider_combined_list/removed_json_beats_provenance_v1.csv',encoding='utf-8-sig'))}
 # build beats
 beats=[]
 for x in R:
     ids=[i for i in re.split(r'[;\s]+',x['first_pass_ids']) if i]
+    rem_ids=[i for i in ids if i in REMOVED and i not in JB]
+    ids=[i for i in ids if i not in rem_ids]
     jb=[JB[i] for i in ids if i in JB]; fp=[FPR[i] for i in ids if i in FPR and i not in JB]
     b={'master_row':x['order_group']+' #'+x['order_position'],'doctor':x['doctor'],'title':x['title'],'media':x['media'],'order_position':int(x['order_position']),'order_group':x['order_group'],
        'location':'','y':'','transit':'','year':'','yearLabel':'','location_status':'','date_status':'','location_source':'','date_source':'','beat_source':'','source_ids':'; '.join(ids),'notes':''}
@@ -62,6 +66,8 @@ for x in R:
             b.update(location=r['location'],y=r['y'],transit=r['transit'],location_status='existing (lead only)' if r['location_basis'].startswith('LEAD ONLY') else 'existing',location_source='first-pass '+r['source_id'])
         if not fp_missing_date(r): b.update(year=r['year'],yearLabel=r['yearLabel'],date_status='existing',date_source='first-pass '+r['source_id'])
     else: b['beat_source']='new beat (no JSON beat or first-pass row)'
+    if rem_ids:
+        b['notes']=('removed beat %s (ruled: %s) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion'%(', '.join(rem_ids),'; '.join(sorted({REMOVED[i]['outcome'] for i in rem_ids}))))
     b['_x']=x; beats.append(b)
 st=Counter()
 for b in beats:
