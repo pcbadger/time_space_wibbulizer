@@ -161,3 +161,7 @@ The Dude supplied the three Tardis pages and ruled the 1977 Annual one a ghost.
 - Big Finish audio, Seventh Doctor #498: the beat had taken its date (1971.66) from the old Third Doctor TV Comic beat by a title-only match. Replaced with Zaleria (formerly Spiridon) and a December 2006 plotting proxy.
 - Old beat `COM-4-ANN76A` "The Return of the Daleks (1976 Annual Comic)" used to share the Third Doctor row; it matches none of the three pages, so it is now carried on its own, unverified. Logged for v1.0.0.
 - Master list now 7,059 rows.
+
+## 1976 Annual leftovers (The Dude, 13 Dec 23:29)
+
+The raw OCR text of the 1976 Annual (64 scanned pages, no contents page) has no Dalek or Ice Warrior text; comic pages are not readable by OCR, so it neither proves nor disproves a comic. `COM-4-ANN76A` (The Return of the Daleks) and `COM-4-ANN76B` (The Invasion of the Ice-Warriors) dropped as unsupported, like the 1977 beat; the mine-only master row for the second (Fourth Doctor #404) removed with it. Master list 7,058 rows. Working rule: check the raw annual OCR text in the attachments before asking for an annual's contents.
