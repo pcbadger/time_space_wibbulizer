@@ -57,7 +57,6 @@ for x in R:
     k=x['_keys']; x['_expl']=''; x['_noanchor']=False
     if x['doctor']=='Seventh Doctor' and ('doctorwhothemovie' in k or ('doctorwho' in k and cls(x['media'])=='tv')): x['_expl']='last'
     if x['doctor']=='Eighth Doctor' and 'doctorwhothemovie' in k: x['_expl']='first'
-    if x['_expl'] or (x['doctor']=='Eighth Doctor' and 'doctorwho' in k and x['_seq']==1): x['_noanchor']=True
 for d,rows in groups.items():
     for x in rows:
         x['_keys']=keyset(x); x['_pos']=None; x['order_basis']=''; x['order_tags']=''
@@ -73,9 +72,12 @@ for d,rows in groups.items():
         x['_range']=rng_norm(apm[0][1] if apm else (x['_fprange'] or x['eyespider_publication']))
     anch=defaultdict(list)
     for x in rows:
-        if x['_seq'] is not None and not x['_expl']:
+        if x['_expl']:
+            x['_pos']=1e5+len(x['title']) if x['_expl']=='last' else -1-len(x['title'])*1e-3
+            x['order_basis']='explicit placement: %s story of this Doctor (The Dude 20:25)'%x['_expl']
+        elif x['_seq'] is not None:
             x['_pos']=x['_seq']; x['order_basis']='eyespider sequence'; stats['eyespider']+=1
-            if not x['_noanchor']:
+            if x['_seq'] is not None and not x['_expl']:
                 for k in x['_keys']: anch[k].append(x)
     bump=Counter()
     todo=[x for x in rows if x['_pos'] is None and not x['_expl']]
@@ -138,10 +140,6 @@ for d,rows in groups.items():
             x['_pos']=best['_pos']+0.3+1e-4*cnt
             x['order_basis']='relative bearing, same media as "%s"'%best['title'][:40]; stats['same media']+=1; continue
         x['_pos']=1e6+cnt; x['order_basis']='alphabetical'; stats['alphabetical']+=1
-    ps=[y['_pos'] for y in rows if y['_pos'] is not None]
-    for i,x in enumerate([y for y in rows if y['_expl']]):
-        x['_pos']=(max(ps)+1+i) if x['_expl']=='last' else (min(ps)-1-i)
-        x['order_basis']='explicit placement: %s story of this Doctor (The Dude 20:25)'%x['_expl']; x['order_tags']=''
     for x in rows:
         if x.get('_other') and x['order_basis'].startswith(('biography','release','relative','alphabetical')):
             x['order_tags']=(x['order_tags']+'; ' if x['order_tags'] else '')+'also in eyespider under '+', '.join(x['_other'])
