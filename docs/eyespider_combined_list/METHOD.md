@@ -169,3 +169,7 @@ The raw OCR text of the 1976 Annual (64 scanned pages, no contents page) has no 
 ## Tales of Terror ghost entries dropped (The Dude, 13 Dec 23:32)
 
 Tales of Terror (2017) has 12 stories, one per Doctor, First to Twelfth (Murder in the Dark ... Baby Sleepy Face); all 12 already have master rows and beats. Five old "(Tales of Terror)" beats matched none of them and are dropped: `SS-3-DVN`, `SS-4-TOT` (it had been folded into Eighth Doctor #42 The Bodysnatchers; that link is removed), `SS-5-BOS`, `SS-6-HOV`, `SS-7-COFT`. The four mine-only rows that existed only for them (Third #44, Fifth #265, Sixth #127, Seventh #169) are removed. Master list 7,054 rows. Ghost entry = a row or beat matching no identifiable real story (wrong or invented title, no source, or a real story on the wrong Doctor or date).
+
+## Last two carried leftovers dropped (The Dude, 13 Dec 23:36)
+
+Old beats `SS-2-CED` (Christmas Every Day, Second Doctor) and `SPIN-GAME-TLA` (The Lonely Assassins, spin-offs) dropped. The Lonely Assassins keeps its two mine-only rows (Tenth #454, Thirteenth #80), now with their own beats. The Fourth (#344) and Seventh (#142) Christmas Every Day beats both carry year 1884.98 and the Fourth one sits on Gloricious; looks like a title-only date borrow, logged for v1.0.0 (not changed).
