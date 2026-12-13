@@ -50,6 +50,17 @@ Every row has exactly one Doctor (or label). A story that appears under two or m
 
 Rows are ordered by group (the Doctors in order, War Doctor after the Eighth, Fugitive Doctor after the Fifteenth; then spin-offs; then variant Doctors, to be revisited; then apocrypha), then by position within the group. The method is in the build guide, section 7.52 "Quick pass ordering". Columns added: `order_group`, `order_position`, `order_basis`, `order_tags`. No row was added, removed or retitled. Result: 5,090 rows take eyespider's own sequence; 493 rows sit beside an eyespider row for the same Doctor and title; 512 are placed by the Doctor's biography page; 386 by release order from the appearances page (935 rows in all carry `placeholder-chronology`); 65 by the same range and 469 by the same media as a placed story; 15 are alphabetical; 3 are placed explicitly. The TV movie is placed explicitly (The Dude, 20:25): the Seventh Doctor's last story and the Eighth Doctor's first. They can still be used as a bearing for other stories. The title is such an edge case that failing to match it easily is not a precedent for the method (The Dude, 20:29).
 
+## Beats, locations and dates (quick pass)
+
+`master_beats_v0.1.0.csv` has one staged beat for each of the 7,033 rows, in master order. It is a staged file: nothing was written to `data/*.json`. 2,016 rows take an existing JSON beat, 3,101 a first-pass row, and 1,916 are new beats.
+
+A beat with no location, or no date, searches existing beats in this order: Doctor + title + media, Doctor + title, title + media, title. Existing beats are the JSON beats and the first-pass rows whose location or date has a real basis; first-pass graphical placeholders and lead-only locations are not used as donors. If nothing matches, the value is interpolated or inferred and labelled as such. The `location_status` and `date_status` columns say which: existing, existing (lead only), matched (with the match level), interpolated, inferred, or no date available.
+
+- Locations: 2,782 existing, 491 lead only, 690 matched, 3,070 inferred. An inferred location is the graphical placeholder (the Doctor's median y), labelled as such.
+- Dates: 2,482 existing, 738 matched, 3,471 interpolated between the nearest dated beats on either side in the master order, 284 inferred from the nearest dated beat on one side, 58 with no date available (variant groups with no dated beat).
+- 252 rows carry a low-confidence note: the match came from another Doctor's beat of a multi-Doctor story, which often sits at a different place and time (for example Prisoners of Time).
+- Interpolated years follow the master order, which is not strictly chronological (935 rows are `placeholder-chronology`), so an interpolated year can be far from the real date.
+
 ## Columns
 
 `doctor, title, media, status, conflicts, eyespider_source, eyespider_publication, eyespider_seq, in_appearances_list, in_json, in_first_pass, first_pass_ids, my_titles, my_media, notes, ruling_on_file, applied_ruling, needs_new_beat, adaptation_of`

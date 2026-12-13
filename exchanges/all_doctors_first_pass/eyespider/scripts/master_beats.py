@@ -1,0 +1,117 @@
+import csv,re,glob,json,statistics
+from collections import defaultdict,Counter
+exec(open('/home/claude/eyespider_scripts/apply_open.py').read().split('P=list')[0])  # nk, cls
+REPO='/home/claude/af_wt/'; D=REPO+'docs/eyespider_combined_list/'
+R=list(csv.DictReader(open(D+'master_story_list_v0.1.0.csv',encoding='utf-8-sig')))
+ORDN=['First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth','Ninth','Tenth','Eleventh','Twelfth','Thirteenth','Fourteenth','Fifteenth']
+def jdoc(d):
+    m=re.match(r'(\d+)(st|nd|rd|th) Doctor$',d)
+    return ORDN[int(m.group(1))-1]+' Doctor' if m else d
+CODE={'%02d'%(i+1):ORDN[i]+' Doctor' for i in range(15)}; CODE.update({'WD':'War Doctor','FD':'Fugitive Doctor'})
+JC={'tv':'tv','untelevised':'tv','novel':'prose','short':'prose','comic':'comic','audio':'audio','game':'game','stage':'live','spinoff':'other'}
+# JSON beats
+JB={}
+for f in sorted(glob.glob(REPO+'data/doctor_*.json')):
+    for b in json.load(open(f,encoding='utf-8'))['beats']: b['_doc']=jdoc(b['doctor']); JB[b['id']]=b
+# first-pass rows (latest versions)
+latest={}
+for f in glob.glob(REPO+'exchanges/all_doctors_first_pass/doctor_*_first_pass_v*.csv'):
+    m=re.search(r'doctor_(\w+?)_first_pass_v(\d+)\.csv',f)
+    if m and (m.group(1) not in latest or int(m.group(2))>latest[m.group(1)][0]): latest[m.group(1)]=(int(m.group(2)),f)
+FPR={}
+for k,(v,f) in latest.items():
+    for r in csv.DictReader(open(f,encoding='utf-8-sig')):
+        r['_doc']=CODE.get(k,k); FPR.setdefault(r['source_id'],r)
+def fp_missing_loc(r): return re.match(r'(graphical placeholder|unknown|$)',r['location_basis']) is not None or r['location'] in('','Unknown')
+def fp_missing_date(r): return re.match(r'(graphical placeholder|unknown|$)',r['date_basis']) is not None or r['year']==''
+def fnum(v):
+    try: return float(v)
+    except: return None
+def keyset(x): return [nk(p) for p in [x['title']]+x['title'].split(' / ')+x['my_titles'].split('; ') if p]
+# donors
+LD=defaultdict(list);DD=defaultdict(list)  # location donors / date donors
+def add(dd,doc,title,media,rec):
+    k=nk(re.sub(r'\s*\((?:\d+[a-z]?\.|Part |Episode |Ep\.? |Ep\d|E\d).*\)\s*$','',title)); c=cls(media)
+    dd[('1',doc,k,c)].append(rec);dd[('2',doc,k)].append(rec);dd[('3',k,c)].append(rec);dd[('4',k)].append(rec)
+for b in JB.values():
+    if b.get('location') and b.get('y') is not None: add(LD,b['_doc'],b['title'],JC.get(b.get('category',''),'other'),('JSON beat '+b['id'],b))
+    if b.get('year') is not None: add(DD,b['_doc'],b['title'],JC.get(b.get('category',''),'other'),('JSON beat '+b['id'],b))
+MEDC={'audio':'audio','prose':'prose','comics':'comic','games':'game'}
+for r in FPR.values():
+    if not fp_missing_loc(r) and not r['location_basis'].startswith('LEAD ONLY') and fnum(r['y']) is not None: add(LD,r['_doc'],r['title'],r['medium'],('first-pass '+r['source_id'],r))
+    if not fp_missing_date(r) and fnum(r['year']) is not None: add(DD,r['_doc'],r['title'],r['medium'],('first-pass '+r['source_id'],r))
+def lookup(dd,doc,keys,c):
+    for lvl,lab in (('1','Doctor+title+media'),('2','Doctor+title'),('3','title+media'),('4','title')):
+        for k in keys:
+            kk={'1':('1',doc,k,c),'2':('2',doc,k),'3':('3',k,c),'4':('4',k)}[lvl]
+            if dd.get(kk): return lab,dd[kk][0],len(dd[kk])
+    return None
+# build beats
+beats=[]
+for x in R:
+    ids=[i for i in re.split(r'[;\s]+',x['first_pass_ids']) if i]
+    jb=[JB[i] for i in ids if i in JB]; fp=[FPR[i] for i in ids if i in FPR and i not in JB]
+    b={'master_row':x['order_group']+' #'+x['order_position'],'doctor':x['doctor'],'title':x['title'],'media':x['media'],'order_position':int(x['order_position']),'order_group':x['order_group'],
+       'location':'','y':'','transit':'','year':'','yearLabel':'','location_status':'','date_status':'','location_source':'','date_source':'','beat_source':'','source_ids':'; '.join(ids),'notes':''}
+    if jb:
+        j=jb[0]; b.update(location=j['location'],y=j['y'],transit=j.get('transit',''),year=j['year'],yearLabel=j['yearLabel'],location_status='existing',date_status='existing',location_source='JSON beat '+j['id'],date_source='JSON beat '+j['id'],beat_source='existing JSON beat')
+        if len(jb)>1: b['notes']='%d JSON beats for this story; values from the first'%len(jb)
+    elif fp:
+        r=fp[0]; b['beat_source']='first-pass row'
+        if not fp_missing_loc(r) or r['location_basis'].startswith('LEAD ONLY'):
+            b.update(location=r['location'],y=r['y'],transit=r['transit'],location_status='existing (lead only)' if r['location_basis'].startswith('LEAD ONLY') else 'existing',location_source='first-pass '+r['source_id'])
+        if not fp_missing_date(r): b.update(year=r['year'],yearLabel=r['yearLabel'],date_status='existing',date_source='first-pass '+r['source_id'])
+    else: b['beat_source']='new beat (no JSON beat or first-pass row)'
+    b['_x']=x; beats.append(b)
+st=Counter()
+for b in beats:
+    x=b['_x']; keys=keyset(x); c=cls(x['media'])
+    if not b['location']:
+        m=lookup(LD,x['doctor'],keys,c)
+        if m:
+            lab,(src,rec),n=m; b.update(location=rec['location'],y=rec['y'],transit=rec.get('transit',''),location_status='matched: '+lab,location_source=src+(' (%d candidates, first used)'%n if n>1 else '')); st['loc '+lab]+=1
+    if not b['year']:
+        m=lookup(DD,x['doctor'],keys,c)
+        if m:
+            lab,(src,rec),n=m; b.update(year=rec['year'],yearLabel=rec['yearLabel'],date_status='matched: '+lab,date_source=src+(' (%d candidates, first used)'%n if n>1 else '')); st['date '+lab]+=1
+for b in beats:
+    x=b['_x']; notes=[]
+    if x['multi_doctor_story']=='yes':
+        for f,lab in (('location_status','location'),('date_status','date')):
+            if b[f] in ('matched: title+media','matched: title'): notes.append('%s matched from another Doctor\'s beat of a multi-Doctor story; low confidence'%lab)
+    if notes: b['notes']=(b['notes']+'; ' if b['notes'] else '')+'; '.join(notes)
+# inference
+med_all=statistics.median([float(b['y']) for b in JB.values() if b.get('y') is not None])
+meddoc={}
+for d in set(j['_doc'] for j in JB.values()): meddoc[d]=statistics.median([float(j['y']) for j in JB.values() if j['_doc']==d and j.get('y') is not None])
+bygroup=defaultdict(list)
+for b in beats: bygroup[b['order_group']].append(b)
+for g,bs in bygroup.items():
+    bs.sort(key=lambda b:b['order_position'])
+    known=[(i,float(b['year'])) for i,b in enumerate(bs) if b['year']!='' and b['date_status']]
+    for i,b in enumerate(bs):
+        if b['year']=='' or not b['date_status']:
+            p=[k for k in known if k[0]<i]; n=[k for k in known if k[0]>i]
+            if p and n:
+                (i1,y1),(i2,y2)=p[-1],n[0]; yr=y1+(y2-y1)*(i-i1)/(i2-i1); basis='interpolated between "%s" and "%s" in the master order'%(bs[i1]['title'][:35],bs[i2]['title'][:35])
+            elif p: yr=p[-1][1]; basis='inferred: same year as the nearest earlier dated beat "%s"'%bs[p[-1][0]]['title'][:35]
+            elif n: yr=n[0][1]; basis='inferred: same year as the nearest later dated beat "%s"'%bs[n[0][0]]['title'][:35]
+            else: yr=None;basis='no dated beat in this group'
+            if yr is not None:
+                yr=int(round(yr)); b.update(year=yr,yearLabel='~%d (inferred, not a story date)'%yr,date_status='interpolated' if p and n else 'inferred',date_source=basis); st['date '+b['date_status']]+=1
+            else: b.update(date_status='no date available',date_source=basis); st['date none']+=1
+        if b['location']=='' or not b['location_status']:
+            md=meddoc.get(b['doctor']); yv=md if md is not None else med_all
+            b.update(location="Unnamed location (inferred: this Doctor's typical placement)" if md is not None else 'Unnamed location (inferred: median of all existing beats)',y=round(yv,2),location_status='inferred',location_source="graphical placeholder: median y of "+("this Doctor's existing JSON beats" if md is not None else 'all existing JSON beats')); st['loc inferred']+=1
+H=['master_row','doctor','title','media','order_group','order_position','beat_source','source_ids','location','y','transit','location_status','location_source','year','yearLabel','date_status','date_source','notes']
+with open(D+'master_beats_v0.1.0.csv','w',newline='',encoding='utf-8-sig') as f:
+    w=csv.DictWriter(f,fieldnames=H,extrasaction='ignore');w.writeheader()
+    for g in sorted(bygroup,key=lambda g:min(b['_x']['order_position'] and 0 for b in bygroup[g])):pass
+    order=[]
+    seen=[]
+    for x in R:
+        if x['order_group'] not in seen: seen.append(x['order_group'])
+    for g in seen: w.writerows(sorted(bygroup[g],key=lambda b:b['order_position']))
+print(len(beats),Counter(b['beat_source'] for b in beats))
+print(st)
+print(Counter(b['location_status'].split(':')[0] for b in beats),Counter(b['date_status'].split(':')[0] for b in beats))
