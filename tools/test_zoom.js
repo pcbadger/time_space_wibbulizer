@@ -75,14 +75,34 @@ function runZoomChecks(html, raw) {
     check("far grid segments clipped without clipping story trails",p0.segment({x:0,y:0,z:100},{x:1,y:0,z:101},2000)===null&&p0.segment({x:0,y:0,z:100},{x:1,y:0,z:101})!==null);
     const hugeClip=p0.segment({x:-1e12,y:0,z:0},{x:1e12,y:0,z:0});
     check("cosmic-length segment clips to bounded screen coordinates",hugeClip&&hugeClip.every(p=>Math.abs(p.x)<1000&&Number.isFinite(p.y)));
-    const gridSet=center=>{const m=new Map();z.gridGeometry(center,sc,32,350,(a,b,strong)=>{
+    const gridSet=(center,radius=350)=>{const m=new Map();z.gridGeometry(center,sc,32,radius,(a,b,strong)=>{
         const axis=a.x!==b.x?"x":a.y!==b.y?"y":"z";
         const key=axis+":"+(axis==="x"?a.y+":"+a.z:axis==="y"?a.x+":"+a.z:a.x+":"+a.y);
         m.set(key,strong);
     });return m;};
+    const denseGrid=(center,radius)=>{
+        const bounds=(v,step,scale)=>[Math.floor((v-radius/scale)/step),Math.ceil((v+radius/scale)/step)];
+        const [xl,xh]=bounds(center.x,100,sc.sx),[yl,yh]=bounds(center.y,1,sc.sy),[zl,zh]=bounds(center.z,4,32);
+        const m=new Map();
+        for(let z=zl;z<=zh;z++)for(let y=yl;y<=yh;y++)m.set("x:"+y+":"+(z*4),y%5===0&&z%5===0);
+        for(let z=zl;z<=zh;z++)for(let x=xl;x<=xh;x++)m.set("y:"+(x*100)+":"+(z*4),x%5===0&&z%5===0);
+        for(let x=xl;x<=xh;x++)for(let y=yl;y<=yh;y++)m.set("z:"+(x*100)+":"+y,x%5===0&&y%5===0);
+        return m;
+    };
     const gridA=gridSet({x:99.9,y:.99,z:3.99}),gridB=gridSet({x:100.1,y:1.01,z:4.01});
     const common=[...gridA.keys()].filter(k=>gridB.has(k));
     check("grid identities and major-line phase remain fixed across cell boundaries",common.length>10&&common.every(k=>gridA.get(k)===gridB.get(k)));
+    const samples=[{x:1963.896,y:0,z:0},{x:-100000.2,y:-2.7,z:19.9},{x:1e9+99.9,y:12.5,z:49.9}];
+    const densities=samples.map(center=>{
+        const old=denseGrid(center,1500),now=gridSet(center,1500);
+        const oldMajor=[...old].filter(([,major])=>major),newMajor=[...now].filter(([,major])=>major);
+        const minorBefore=old.size-oldMajor.length,minorAfter=now.size-newMajor.length;
+        return {allMajor:oldMajor.length===newMajor.length&&oldMajor.every(([key])=>now.get(key)===true),minorRatio:minorAfter/minorBefore,subset:[...now].every(([k,v])=>old.get(k)===v)};
+    });
+    check("all dated major lattice lines preserved",densities.every(d=>d.allMajor&&d.subset));
+    check("roughly half of minor lines retained at positive and negative coordinates",densities.every(d=>d.minorRatio>.48&&d.minorRatio<.52));
+    const da=denseGrid({x:99.9,y:.99,z:3.99},350),db=denseGrid({x:100.1,y:1.01,z:4.01},350);
+    check("minor line visibility phase does not change across grid cells",[...da.keys()].filter(k=>db.has(k)).every(k=>gridA.has(k)===gridB.has(k)));
     const gridFlat=z.makeJourneyProject(cam,900,520,sc,null,32);
     check("2D remains linear and unwarped",gridFlat(landmark).x===550&&gridFlat(landmark).y===189.6);
     check("orthographic personal depth remains linear",Math.abs(depthNear.x-482)<1e-9&&Math.abs(depthFar.x-514)<1e-9);
