@@ -165,3 +165,7 @@ The Dude supplied the three Tardis pages and ruled the 1977 Annual one a ghost.
 ## 1976 Annual leftovers (The Dude, 13 Dec 23:29)
 
 The raw OCR text of the 1976 Annual (64 scanned pages, no contents page) has no Dalek or Ice Warrior text; comic pages are not readable by OCR, so it neither proves nor disproves a comic. `COM-4-ANN76A` (The Return of the Daleks) and `COM-4-ANN76B` (The Invasion of the Ice-Warriors) dropped as unsupported, like the 1977 beat; the mine-only master row for the second (Fourth Doctor #404) removed with it. Master list 7,058 rows. Working rule: check the raw annual OCR text in the attachments before asking for an annual's contents.
+
+## Tales of Terror ghost entries dropped (The Dude, 13 Dec 23:32)
+
+Tales of Terror (2017) has 12 stories, one per Doctor, First to Twelfth (Murder in the Dark ... Baby Sleepy Face); all 12 already have master rows and beats. Five old "(Tales of Terror)" beats matched none of them and are dropped: `SS-3-DVN`, `SS-4-TOT` (it had been folded into Eighth Doctor #42 The Bodysnatchers; that link is removed), `SS-5-BOS`, `SS-6-HOV`, `SS-7-COFT`. The four mine-only rows that existed only for them (Third #44, Fifth #265, Sixth #127, Seventh #169) are removed. Master list 7,054 rows. Ghost entry = a row or beat matching no identifiable real story (wrong or invented title, no source, or a real story on the wrong Doctor or date).
