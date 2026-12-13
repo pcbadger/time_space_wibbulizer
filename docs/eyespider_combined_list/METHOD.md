@@ -99,3 +99,9 @@ The first link between old JSON beats and rows missed 169 beats (mostly short st
 ## Data changes in this branch
 
 `data/*.json`: 34 beats deleted under The Dude's rulings (29 on 13 Dec 18:08, five at 19:08), no additions. `cast_list.csv` and the frozen First Doctor candidate are untouched.
+
+## Rulings on carried beats (13 Dec, 22:26)
+
+- **K9 and Company.** The show is "K9 and Company" and its single episode is "A Girl's Best Friend", so sources mix the two titles up. The old beat `SPIN-K9CO-01` ("K9 and Company: A Girl's Best Friend") is linked to the Sarah Jane Smith row "A Girl's Best Friend" and is that row's beat. My earlier match only compared the full old title, not the part after the colon.
+- **Doctor Who: The Daleks (1985 Board Game).** Dropped from the version 2 files: a Doctorless board game, with no Doctor or companion in it (The Dude). Logged in `dropped_old_beats_v1.csv`; the old file stays in `data/archive_v1/`.
+- **Australian K9 series (2009-10, set in 2050).** No row on the master list under any of its 26 episode titles. The four old beats stay carried and are logged for v1.0.0. Two of them are bundles of episodes, not stories.
