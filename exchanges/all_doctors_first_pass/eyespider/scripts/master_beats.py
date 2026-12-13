@@ -106,6 +106,8 @@ for g,bs in bygroup.items():
 # placeholders for beats with no date after interpolation (The Dude, 13 Dec 2026, 20:47)
 REL={'Dr. Who and the Daleks':1965,"Daleks' Invasion Earth 2150 A.D.":1966,'Dr Who and the House on Oldark Moor':2000,'Daleks Versus the Martians':1996,'Dr. Who & the Mechonoids':2022}
 CLUE={'Willkommen':'series clue not applied: set in 1930s Berlin (Blood and Steel)','Wulf':'series clue not applied: set in 1930s Berlin (Blood and Steel)','Übermensch':'series clue not applied: set in 1930s Berlin (Blood and Steel)','Auf Wiedersehen':'series clue not applied: set in 1930s Berlin (Blood and Steel)','Sustainable Energy':'series clue not applied: Short Trips: 2040, set in 2040','Dust Devil':'series clue not applied: set just after Genesis of the Daleks (1975), alternative timeline','Aftershocks':'series clue not applied: set just after Genesis of the Daleks (1975), alternative timeline','The Difference Office':'series clue not applied: set just after Genesis of the Daleks (1975), alternative timeline'}
+B1=('1935','set in 1930s Berlin')
+CLUEYR={'Willkommen':(1935,'1935 for 1930s Berlin (Blood and Steel)'),'Wulf':(1935,'1935 for 1930s Berlin (Blood and Steel)'),'Übermensch':(1935,'1935 for 1930s Berlin (Blood and Steel)'),'Auf Wiedersehen':(1935,'1935 for 1930s Berlin (Blood and Steel)'),'Sustainable Energy':(2040,'2040, Short Trips: 2040'),'Dust Devil':(1975,'1975, just after Genesis of the Daleks (Doctor of War: Genesis)'),'Aftershocks':(1975,'1975, just after Genesis of the Daleks (Doctor of War: Genesis)'),'The Difference Office':(1975,'1975, just after Genesis of the Daleks (Doctor of War: Genesis)')}
 for b in beats:
     if b['date_status']!='no date available': continue
     t=b['title']
@@ -115,10 +117,12 @@ for b in beats:
         yr=REL[t]; why='placeholder: release year (The Dude, 20:47)'
     elif b['order_group']=='Rose Tyler':
         yr=2008; why='placeholder: 2008 for the Rose Tyler audios, set after Doomsday (The Dude, 20:47)'
+    elif t in CLUEYR:
+        yr,cl=CLUEYR[t]; why='placeholder: '+cl+' (The Dude, 20:47 and 20:50)'
     else:
-        yr=2111; why='placeholder: 2111, no date clue used (The Dude, 20:47)'
+        yr=2111; why='placeholder: 2111, no date clue (The Dude, 20:47)'
     b.update(year=yr,yearLabel='~%d (placeholder, not a story date)'%yr,date_status=why.split(' (The Dude')[0].split(':')[0]+': '+why.split(': ',1)[1].split(' (The Dude')[0][:60] if False else 'placeholder',date_source=why)
-    if t in CLUE: b['notes']=(b['notes']+'; ' if b['notes'] else '')+CLUE[t]
+    if t in CLUE: b['notes']=(b['notes']+'; ' if b['notes'] else '')+CLUE[t].replace('not applied','used as the placeholder')
 H=['master_row','doctor','title','media','order_group','order_position','beat_source','source_ids','location','y','transit','location_status','location_source','year','yearLabel','date_status','date_source','notes']
 with open(D+'master_beats_v0.1.0.csv','w',newline='',encoding='utf-8-sig') as f:
     w=csv.DictWriter(f,fieldnames=H,extrasaction='ignore');w.writeheader()
