@@ -343,7 +343,16 @@ def to_csv(header, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--force", action="store_true", help="overwrite data/doctor_01.json even though it is now a version 2 (conformed) file")
     a = ap.parse_args()
+    try:
+        current = json.load(open(OUT, encoding="utf-8")).get("datasetType")
+    except (OSError, ValueError):
+        current = None
+    if current == "conformed" and not a.force:
+        print("data/doctor_01.json is now the version 2 (conformed) file built by the all-Doctors build (eyespider/scripts/build_v2.py). "
+              "This script would replace it with the old 383-beat First Doctor file. Re-run with --force only if that is intended.")
+        sys.exit(2)
     text = dump(build())
     files = {OUT: text, AUDIT: to_csv(["id", "field", "before", "after"], BUILD_EXTRA["audit"]),
              DROPPED: to_csv(["id", "field", "value"], BUILD_EXTRA["dropped"]),
