@@ -1423,14 +1423,14 @@
       "id": "row914",
       "era": "Audio • BF 234",
       "title": "Kingdom of Lies",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Cicero Prime (planet; Tardis Wiki planets list)",
       "year": 1884.0,
       "yearLabel": "~1884 (inferred, not a story date)",
-      "y": 6.65,
+      "y": 11.06,
       "transit": "vortex",
       "category": "audio",
       "doctor": "5th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -1447,24 +1447,26 @@
         "sourceIds": [
           "row914"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Fifth Doctor: Cicero Prime (story Kingdom of Lies) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Contingency Club\" and \"Black Orchid\" in the master order"
+        "dateSource": "interpolated between \"The Contingency Club\" and \"Black Orchid\" in the master order",
+        "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
       "id": "row915",
       "era": "Audio • BF 235",
       "title": "Ghost Walk",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Traken (planet; Tardis Wiki planets list)",
       "year": 1891.0,
       "yearLabel": "~1891 (inferred, not a story date)",
-      "y": 6.65,
+      "y": 12.96,
       "transit": "vortex",
       "category": "audio",
       "doctor": "5th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -1481,10 +1483,12 @@
         "sourceIds": [
           "row915"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Fifth Doctor: Traken (story Ghost Walk) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Contingency Club\" and \"Black Orchid\" in the master order"
+        "dateSource": "interpolated between \"The Contingency Club\" and \"Black Orchid\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction reused from an existing beat at this planet",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -2594,14 +2598,14 @@
       "id": "row728",
       "era": "Audio",
       "title": "Autumn",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Traken (planet; Tardis Wiki planets list)",
       "year": 1903.0,
       "yearLabel": "~1903 (inferred, not a story date)",
-      "y": 6.65,
+      "y": 12.96,
       "transit": "vortex",
       "category": "audio",
       "doctor": "5th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -2618,10 +2622,12 @@
         "sourceIds": [
           "row728"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Fifth Doctor: Traken (story Autumn) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time-Flight\" and \"Empire of Death\" in the master order"
+        "dateSource": "interpolated between \"Time-Flight\" and \"Empire of Death\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction reused from an existing beat at this planet",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -3955,14 +3961,14 @@
       "id": "P31-0946",
       "era": "Short story • ST: Sins",
       "title": "The 57th",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Fraternity (planet; Tardis Wiki planets list)",
       "year": 2149.0,
       "yearLabel": "~2149 (inferred, not a story date)",
-      "y": 6.65,
+      "y": 12.68,
       "transit": "vortex",
       "category": "short",
       "doctor": "5th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -3979,10 +3985,12 @@
         "sourceIds": [
           "P31-0946"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Fifth Doctor: Fraternity (story The 57th) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Game\" and \"The Church of Saint Sebastian\" in the master order"
+        "dateSource": "interpolated between \"The Game\" and \"The Church of Saint Sebastian\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -6651,8 +6659,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-57",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-57"
-      }
+        "dateSource": "JSON beat PDA-57",
+        "pass2Cast": "story text | listing: Fear of the Dark (5th Doctor) | level 3 | name counts (>=8): Tegan Jovanka 647, Nyssa 514"
+      },
+      "friends": "Tegan Jovanka; Nyssa"
     },
     {
       "id": "row606",
@@ -6925,8 +6935,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-13",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-13"
-      }
+        "dateSource": "JSON beat PDA-13",
+        "pass2Cast": "story text | listing: Zeta Major (5th Doctor) | level 3 | name counts (>=8): Nyssa 321, Tegan Jovanka 320"
+      },
+      "friends": "Nyssa; Tegan Jovanka"
     },
     {
       "id": "SS-5-SOTM",
@@ -7171,14 +7183,14 @@
       "id": "row939",
       "era": "Audio • BF 257",
       "title": "Feast of Fear",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Mars (planet; Tardis Wiki planets list)",
       "year": 980.0,
       "yearLabel": "~980 (inferred, not a story date)",
-      "y": 6.65,
+      "y": 11.1,
       "transit": "vortex",
       "category": "audio",
       "doctor": "5th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -7195,10 +7207,12 @@
         "sourceIds": [
           "row939"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Fifth Doctor: Mars (story Feast of Fear) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"No Exit\" and \"Conversion\" in the master order"
+        "dateSource": "interpolated between \"No Exit\" and \"Conversion\" in the master order",
+        "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -7937,8 +7951,10 @@
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat VMA-01a (3 candidates, first used)",
         "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat VMA-01a (3 candidates, first used)"
-      }
+        "dateSource": "JSON beat VMA-01a (3 candidates, first used)",
+        "pass2Cast": "story text | listing: Goth Opera (medium differs: Audio) | level 3 | name counts (>=8): Tegan Jovanka 380, Nyssa 292, Romana I 72"
+      },
+      "friends": "Tegan Jovanka; Nyssa; Romana I"
     },
     {
       "id": "YB-95-5TH",
@@ -9567,8 +9583,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-04-5TH",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-04-5TH"
-      }
+        "dateSource": "JSON beat VMA-04-5TH",
+        "pass2Cast": "story text | listing: The Crystal Bucephalus | level 3 | name counts (>=8): Tegan Jovanka 387, Vislor Turlough 279, Kamelion 72, The Master / Missy 12"
+      },
+      "friends": "Tegan Jovanka; Vislor Turlough; Kamelion",
+      "foes": "The Master / Missy"
     },
     {
       "id": "ANN-85-05",
@@ -10738,8 +10757,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-37-5TH",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-37-5TH"
-      }
+        "dateSource": "JSON beat PDA-37-5TH",
+        "pass2Cast": "story text | listing: The King of Terror (5th Doctor) | level 3 | name counts (>=8): Brigadier Lethbridge-Stewart 282, Tegan Jovanka 263, Vislor Turlough 165"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Tegan Jovanka; Vislor Turlough"
     },
     {
       "id": "QBD-5-02",
@@ -13831,8 +13852,10 @@
         "locationSource": "JSON beat VMA-17-5TH",
         "dateStatus": "existing",
         "dateSource": "JSON beat VMA-17-5TH",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "story text | listing: Lords of the Storm | level 3 | name counts (>=8): Vislor Turlough 246"
+      },
+      "friends": "Vislor Turlough"
     },
     {
       "id": "SS-6-LOS",
@@ -14127,8 +14150,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-34-5TH",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-34-5TH"
-      }
+        "dateSource": "JSON beat PDA-34-5TH",
+        "pass2Cast": "story text | listing: Imperial Moon (5th Doctor) | level 3 | name counts (>=8): Vislor Turlough 457, Kamelion 63"
+      },
+      "friends": "Vislor Turlough; Kamelion"
     },
     {
       "id": "row651",
@@ -15425,8 +15450,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-03",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-03"
-      }
+        "dateSource": "JSON beat PDA-03",
+        "pass2Cast": "story text | listing: The Ultimate Treasure (5th Doctor) | level 3 | name counts (>=8): Peri Brown 285, Kamelion 13"
+      },
+      "friends": "Peri Brown; Kamelion"
     },
     {
       "id": "SS-4-TCE",
@@ -15597,8 +15624,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-43-5TH",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-43-5TH"
-      }
+        "dateSource": "JSON beat PDA-43-5TH",
+        "pass2Cast": "story text | listing: Superior Beings (5th Doctor) | level 3 | name counts (>=8): Peri Brown 642"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "P31-0562",
@@ -16704,14 +16733,14 @@
       "era": "Audio • BF 104",
       "title": "The Bride of Peladon",
       "location": "The Citadel, Peladon, almost a century after the events of  The Monster of Peladon . (DiscCon)",
-      "year": 2050.0,
-      "yearLabel": "~2050 (inferred, not a story date)",
+      "year": 4035,
+      "yearLabel": "4035 CE (Tardis Wiki Theory Timeline: \"c. 4035\"; story-level date, scene not checked)",
       "y": 13.5,
       "transit": "vortex",
       "category": "audio",
       "doctor": "5th Doctor",
       "locationConfidence": "unrated",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (timeline)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -16729,8 +16758,9 @@
         ],
         "locationStatus": "existing",
         "locationSource": "first-pass row753",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Mind's Eye\" and \"The Destroyer of Delights\" in the master order"
+        "dateStatus": "pass 2: timeline",
+        "dateSource": "timeline | listing: Theory:Timeline entry \"c. 4035 - AUDIO: The Bride of Peladon\" | level 3 | theory_timeline_extract_v1.txt line 1393: SOURCE? PELLEAS: Alas, no. The last [Aggedor] died nearly a century ago, saving the life of one of my ancestors, Queen Thalira.",
+        "notes": "story-level date from a community timeline page"
       }
     },
     {
@@ -17050,8 +17080,10 @@
         "locationSource": "JSON beat PDA-52a",
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-52a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "story text | listing: Warmonger (5th Doctor) | level 3 | name counts (>=8): Peri Brown 577"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "PDA-52b",

@@ -504,8 +504,11 @@
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat VMA-24a (2 candidates, first used)",
         "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat VMA-24a (2 candidates, first used)"
-      }
+        "dateSource": "JSON beat VMA-24a (2 candidates, first used)",
+        "pass2Cast": "story text | listing: Downtime | level 3 | name counts (>=8): Brigadier Lethbridge-Stewart 332, Sarah Jane Smith 173, K9 Mark I 21, The Great Intelligence 9"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Sarah Jane Smith; K9 Mark I",
+      "foes": "The Great Intelligence"
     },
     {
       "id": "V2-SARAHJ-0018",
@@ -2511,10 +2514,10 @@
       "category": "audio",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 1.78,
-      "year": 2012.0,
-      "yearLabel": "~2012 (inferred, not a story date)",
+      "year": 2616,
+      "yearLabel": "2616 CE (Tardis Wiki Theory Timeline: \"2616\"; story-level date, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "dateConfidence": "pass 2 (timeline)",
       "flags": [
         "audio"
       ],
@@ -2527,9 +2530,10 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "inferred",
-        "dateSource": "inferred: same year as the nearest earlier dated beat \"Children of Steel\"",
-        "newBeat": true
+        "dateStatus": "pass 2: timeline",
+        "dateSource": "timeline | listing: Theory:Timeline entry \"2616 - AUDIO: Judgement Day\" | level 3 | theory_timeline_extract_v1.txt line 1125: BENNY: What year? AI INTERFACE: 2616",
+        "newBeat": true,
+        "notes": "story-level date from a community timeline page"
       }
     },
     {
@@ -6438,10 +6442,10 @@
       "category": "audio",
       "location": "Unnamed location (inferred: median of all existing beats)",
       "y": 6.14,
-      "year": 1882.0,
-      "yearLabel": "~1882 (inferred, not a story date)",
+      "year": 3653,
+      "yearLabel": "3653 CE (Tardis Wiki Theory Timeline: \"3653\"; story-level date, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "dateConfidence": "pass 2 (timeline)",
       "flags": [
         "audio"
       ],
@@ -6454,9 +6458,10 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of all existing JSON beats",
-        "dateStatus": "inferred",
-        "dateSource": "inferred: same year as the nearest later dated beat \"Evolution\"",
-        "newBeat": true
+        "dateStatus": "pass 2: timeline",
+        "dateSource": "timeline | listing: Theory:Timeline entry \"3653 - AUDIO: Weapon of Choice\" | level 3 | theory_timeline_extract_v1.txt line 1341: TORVALD: 3rd Moon of Kikrit, fourth quarter, 3653 Sensorian era, correct? NOTE: All other dates in the Sensorian Era era match the Humanian ",
+        "newBeat": true,
+        "notes": "story-level date from a community timeline page"
       }
     },
     {

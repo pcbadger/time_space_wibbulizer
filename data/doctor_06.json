@@ -555,8 +555,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-33",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-33"
-      }
+        "dateSource": "JSON beat PDA-33",
+        "pass2Cast": "story text | listing: Grave Matter (6th Doctor) | level 3 | name counts (>=8): Peri Brown 685"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "PDA-71",
@@ -690,8 +692,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-27",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-27"
-      }
+        "dateSource": "JSON beat VMA-27",
+        "pass2Cast": "story text | listing: Burning Heart | level 3 | name counts (>=8): Peri Brown 227"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "P31-0884",
@@ -1882,8 +1886,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-59",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-59"
-      }
+        "dateSource": "JSON beat PDA-59",
+        "pass2Cast": "story text | listing: Blue Box (6th Doctor) | level 3 | name counts (>=8): Peri Brown 391, Sarah Jane Smith 24"
+      },
+      "friends": "Peri Brown; Sarah Jane Smith"
     },
     {
       "id": "row680",
@@ -2651,14 +2657,14 @@
       "id": "P31-0818",
       "era": "Short story • ST: Steel Skies",
       "title": "The Ruins of Heaven",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Sheol (planet; Tardis Wiki planets list)",
       "year": 2355.0,
       "yearLabel": "~2355 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 12.76,
       "transit": "vortex",
       "category": "short",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -2675,10 +2681,12 @@
         "sourceIds": [
           "P31-0818"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Sheol (story The Ruins of Heaven) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Nightmare Fair\" and \"The Sands of Time\" in the master order"
+        "dateSource": "interpolated between \"The Nightmare Fair\" and \"The Sands of Time\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -3516,8 +3524,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-06",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-06"
-      }
+        "dateSource": "JSON beat VMA-06",
+        "pass2Cast": "story text | listing: State Of Change | level 3 | name counts (>=8): Peri Brown 322, The Rani 40, The Master / Missy 10"
+      },
+      "friends": "Peri Brown",
+      "foes": "The Rani; The Master / Missy"
     },
     {
       "id": "P31-0700",
@@ -4676,8 +4687,10 @@
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass P31-1401",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Infinite Spectrum (Scientific S\" and \"The Reaping\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Infinite Spectrum (Scientific S\" and \"The Reaping\" in the master order",
+        "pass2Cast": "story text | listing: Palace of the Red Sun (6th Doctor) | level 3 | name counts (>=8): Peri Brown 435"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "row666",
@@ -4751,14 +4764,14 @@
       "id": "row236",
       "era": "Audio • The Quin Dilemma",
       "title": "The Thousand Year Thaw",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Necros (planet; Tardis Wiki planets list)",
       "year": 2191.0,
       "yearLabel": "~2191 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 12.63,
       "transit": "vortex",
       "category": "audio",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -4775,10 +4788,12 @@
         "sourceIds": [
           "row236"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Necros (story The Thousand Year Thaw) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Infinite Spectrum (Scientific S\" and \"The Reaping\" in the master order"
+        "dateSource": "interpolated between \"The Infinite Spectrum (Scientific S\" and \"The Reaping\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction reused from an existing beat at this planet",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -6695,10 +6710,10 @@
       "category": "comic",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 11.71,
-      "year": 2480.0,
-      "yearLabel": "~2480 (inferred, not a story date)",
+      "year": 7214,
+      "yearLabel": "7214 CE (Tardis Wiki Theory Timeline: \"7214\"; story-level date, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (timeline)",
       "flags": [
         "comic"
       ],
@@ -6711,8 +6726,9 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time Bomb\" and \"Salad Daze\" in the master order"
+        "dateStatus": "pass 2: timeline",
+        "dateSource": "timeline | listing: Theory:Timeline entry \"7214 - COMIC: Façades\" | level 3 | theory_timeline_extract_v1.txt line 1566: DOCTOR: It's the year 7214... 79th century[[edit source]]",
+        "notes": "story-level date from a community timeline page"
       }
     },
     {
@@ -10994,14 +11010,14 @@
       "id": "P31-0875",
       "era": "Short story • ST: Repercussions",
       "title": "The Diplomat's Story",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Teuba (planet; Tardis Wiki planets list)",
       "year": 1849.0,
       "yearLabel": "~1849 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 11.09,
       "transit": "vortex",
       "category": "short",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -11018,10 +11034,12 @@
         "sourceIds": [
           "P31-0875"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Teuba (story The Diplomat's Story) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Medicinal Purposes\" and \"A Town Called Fortune\" in the master order"
+        "dateSource": "interpolated between \"Medicinal Purposes\" and \"A Town Called Fortune\" in the master order",
+        "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -11708,8 +11726,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-08",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-08"
-      }
+        "dateSource": "JSON beat PDA-08",
+        "pass2Cast": "story text | listing: Mission Impractical (6th Doctor) | level 3 | name counts (>=8): Frobisher 235"
+      },
+      "friends": "Frobisher"
     },
     {
       "id": "P31-0903",
@@ -14357,14 +14377,14 @@
       "id": "row244",
       "era": "Audio • Bad Terms",
       "title": "Red For Danger!",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Venus (planet; Tardis Wiki planets list)",
       "year": 2108.0,
       "yearLabel": "~2108 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 11.52,
       "transit": "vortex",
       "category": "audio",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -14381,10 +14401,12 @@
         "sourceIds": [
           "row244"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Venus (story Red For Danger!) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Masters of Earth\" and \"The Ultimate Adventure\" in the master order"
+        "dateSource": "interpolated between \"Masters of Earth\" and \"The Ultimate Adventure\" in the master order",
+        "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -15094,14 +15116,14 @@
       "id": "P31-0863",
       "era": "Short story • ST: Repercussions",
       "title": "The Inquisitor's Story",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Baspral (planet; Tardis Wiki planets list)",
       "year": 2222.0,
       "yearLabel": "~2222 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 12.2,
       "transit": "vortex",
       "category": "short",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -15118,10 +15140,12 @@
         "sourceIds": [
           "P31-0863"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Baspral (story The Inquisitor's Story) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type alien",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Face Value\" and \"The Invasion of the Ice-Warriors (1\" in the master order"
+        "dateSource": "interpolated between \"Face Value\" and \"The Invasion of the Ice-Warriors (1\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -15949,14 +15973,14 @@
       "id": "row912",
       "era": "Audio • BF 232",
       "title": "The Middle",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Formicia (planet; Tardis Wiki planets list)",
       "year": 2225.0,
       "yearLabel": "~2225 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 11.76,
       "transit": "vortex",
       "category": "audio",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -15973,10 +15997,12 @@
         "sourceIds": [
           "row912"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Formicia (story The Middle) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The End of the Line\" and \"Scorched Earth\" in the master order"
+        "dateSource": "interpolated between \"The End of the Line\" and \"Scorched Earth\" in the master order",
+        "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -16017,14 +16043,14 @@
       "id": "row949",
       "era": "Audio • BF 263",
       "title": "Cry of the Vultriss",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Cygia-Rema (planet; Tardis Wiki planets list)",
       "year": 2058.0,
       "yearLabel": "~2058 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 12.06,
       "transit": "vortex",
       "category": "audio",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -16041,10 +16067,12 @@
         "sourceIds": [
           "row949"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Cygia-Rema (story Cry of the Vultriss) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The End of the Line\" and \"Scorched Earth\" in the master order"
+        "dateSource": "interpolated between \"The End of the Line\" and \"Scorched Earth\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -16763,8 +16791,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-05",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-05"
-      }
+        "dateSource": "JSON beat PDA-05",
+        "pass2Cast": "story text | listing: Business Unusual (6th Doctor) | level 3 | name counts (>=8): Melanie Bush 436, The Master / Missy 17"
+      },
+      "friends": "Melanie Bush",
+      "foes": "The Master / Missy"
     },
     {
       "id": "V2-SIXTHD-0476",
@@ -17101,14 +17132,14 @@
       "id": "P31-0844",
       "era": "Short story • ST: Life Science",
       "title": "Mortal Thoughts",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Andron (planet; Tardis Wiki planets list)",
       "year": 2980.0,
       "yearLabel": "~2980 (inferred, not a story date)",
-      "y": 11.71,
+      "y": 11.78,
       "transit": "vortex",
       "category": "short",
       "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -17125,10 +17156,12 @@
         "sourceIds": [
           "P31-0844"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Sixth Doctor: Andron (story Mortal Thoughts) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Man Who Wouldn't Give Up\" and \"Catch-1782\" in the master order"
+        "dateSource": "interpolated between \"The Man Who Wouldn't Give Up\" and \"Catch-1782\" in the master order",
+        "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -17770,8 +17803,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-18",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-18"
-      }
+        "dateSource": "JSON beat VMA-18",
+        "pass2Cast": "story text | listing: Millennial Rites | level 3 | name counts (>=8): Melanie Bush 336, The Valeyard 110, The Great Intelligence 33"
+      },
+      "friends": "Melanie Bush",
+      "foes": "The Valeyard; The Great Intelligence"
     },
     {
       "id": "PDA-49a",
@@ -17807,8 +17843,11 @@
         "locationSource": "JSON beat PDA-49a",
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-49a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "story text | listing: The Quantum Archangel (6th Doctor) | level 3 | name counts (>=8): Melanie Bush 307, The Master / Missy 505, The Rani 17"
+      },
+      "friends": "Melanie Bush",
+      "foes": "The Master / Missy; The Rani"
     },
     {
       "id": "PDA-49b",
@@ -17872,8 +17911,11 @@
         "locationStatus": "existing",
         "locationSource": "first-pass P31-1398",
         "dateStatus": "existing",
-        "dateSource": "first-pass P31-1398"
-      }
+        "dateSource": "first-pass P31-1398",
+        "pass2Cast": "story text | listing: Instruments of Darkness (6th Doctor) | level 3 | name counts (>=8): Melanie Bush 380, The Master / Missy 8"
+      },
+      "friends": "Melanie Bush",
+      "foes": "The Master / Missy"
     },
     {
       "id": "P31-1028/r508Sixt",
@@ -17952,10 +17994,10 @@
       "location": "Yquatine (planet; Tardis Wiki planet list, owner-authoritative)",
       "y": 12.0,
       "transit": "vortex",
-      "year": 1988.0,
-      "yearLabel": "~1988 (inferred, not a story date)",
+      "year": 2950,
+      "yearLabel": "~2950 CE (text: \"Even though it was the thirtieth century\"; 30th century, 2950 is a plotting proxy)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (story text)",
       "flags": [
         "novel"
       ],
@@ -17968,9 +18010,9 @@
         "sourceIds": [],
         "locationStatus": "matched: title+media",
         "locationSource": "first-pass P31-1468",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Instruments of Darkness\" and \"The Feast of Seven... Eight (and Ni\" in the master order",
-        "notes": "removed beat PDA-75 (ruled: doctor change) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "dateStatus": "pass 2: story text",
+        "dateSource": "story text | listing: The Fall of Yquatine (Eighth Doctor Adventures novel) | level 3 | private text file (epub, not in git); quote in the label",
+        "notes": "removed beat PDA-75 (ruled: doctor change) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence; novel text; this row is on the Sixth Doctor (the novel is an Eighth Doctor story), Doctor differs; provisional: cross-Doctor or adaptation transfer (title match, same work not confirmed as same beat)",
         "lowConfidence": true,
         "multiDoctorStory": true
       }
@@ -18873,8 +18915,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-64",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-64"
-      }
+        "dateSource": "JSON beat PDA-64",
+        "pass2Cast": "story text | listing: Spiral Scratch (6th Doctor) | level 3 | name counts (>=8): Melanie Bush 546"
+      },
+      "friends": "Melanie Bush"
     },
     {
       "id": "row209",
