@@ -25,3 +25,7 @@ The pinned assignment CSV assigns date, location and cast to Chas on each of the
 | row1159, The Shadow Squad | Inferred unnamed location, y 12.42, year 2459, blank cast | Tamasan and the Dalek Time Strategist are chapter leads, with no exact cast-list entries under those names. No location established from the synopsis. |
 
 The listing supplies no diegetic year for these chapters. I retain all three dates as inferred and keep coordinates and cast unchanged. These are source findings only, with zero populated fields.
+
+## The Christmas Invasion novelisation, 14 December 2026
+
+At the pinned PR #39 head, `V2-TENTHD-0005` is the Tenth Doctor prose listing. Both cast fields are blank; the assignment export gives its cast check to Chas. [Penguin's listing for Jenny T Colgan's novelisation, ISBN 9781787531369](https://www.penguin.co.uk/books/438242/doctor-who-the-christmas-invasion-by-jenny-colgan/9781787531369) explicitly names Rose Tyler and distinguishes the work as a novelisation. The listing is for the audio reading of that prose. Rose Tyler matches the pinned cast list (Companion / Crew). Proposed friends value: Rose Tyler as a story-level lead. Preserve blank foes until a cast-list match is supported. The synopsis supports Earth and Christmas Eve at story level; it does not establish the Powell Estate coordinate or a calendar year for this beat. Retain the existing donor location, y 1.28 and year 2006.985 as provisional. No populated fields in this evidence update.
