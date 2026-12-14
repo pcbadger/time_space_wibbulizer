@@ -906,6 +906,52 @@ The existing beats searched are the JSON beats and the first-pass rows with a re
 
 The `location_status`, `location_source`, `date_status` and `date_source` columns record the basis for every value. A value that is "existing (lead only)" stays a lead. A value that is "matched" supplies a donor and an explicit basis, but it is not verified: verification needs evidence that the donor describes the same beat. Every match taken from another Doctor's beat of a multi-Doctor story is low confidence until a scene-level check (for example, a First Doctor row that borrowed its date and y from a Fifth Doctor beat). Values that are "inferred", "interpolated" or "placeholder" are to be replaced when real evidence is found.
 
+### 7.54 Date and location pass 2 (The Dude, 14 Dec 2026; proposed method, not yet run)
+
+This is the second pass at dates and locations for the version 2 working data. It is a basis to refine: later phases will add sources and do deeper checks, so pass 2 accepts the first match it finds and labels how reliable it is. It writes to the version 2 working files only through the build (`build_v2.py`), never by hand.
+
+**Which beats are in the pool.** A beat whose date or location (or both) is any of: a placeholder, interpolated, inferred, a "matched" donor value, a "lead only" location, or a proxy value (for example a publication date standing in for a story date, labelled "plotting proxy"). All of these count as placeholders in this phase. A value with a real source is never overwritten.
+
+**Matching a story to a source.** Search in this order and take the first level that finds a listing:
+
+1. Doctor + title + media
+2. Doctor + title
+3. title + media
+4. title
+5. Doctor + fuzzy title + media
+6. Doctor + fuzzy title
+7. fuzzy title + media
+8. fuzzy title
+
+Titles are normalised as in 7.52. A fuzzy match is accepted, but every value taken from it is marked `fuzzy` in its status and source note so a later phase can recheck it properly. A multi-Doctor story often matches under a different Doctor; that is expected and is not an error (see 3.5). A title-only or fuzzy match can be a different story with the same title (The Gift, Return of the Daleks and Christmas Every Day all happened), so the source note records which listing was matched and the later phase checks it against the story's media, publisher or author.
+
+**Source order, per story.** Take the beat's story and search these in order. The story text comes first because it takes precedence over every other source.
+
+1. The story text (the text sources listed below).
+2. The planets list (Tardis Wiki planets visited, see 8.7a). It gives locations only.
+3. The timeline text file (`theory_timeline_extract_v1.txt`, from the Tardis Wiki Theory Timeline pages).
+4. The fan wiki (Tardis Fandom) page for the story.
+
+For each source, once a listing for the story is found, read it for a date and a location. If it gives one, fill that field and record the source and the line or reference it came from. If it gives none, move to the next source. Carry on until both fields are filled or the sources run out. When both are filled, go to the next story. If a later source disagrees with a value already filled from an earlier source, keep the earlier value and note the disagreement in the beat's note.
+
+**Several times or places.** If a story has more than one time and place, split it into one beat per time and place, using the splitting rules in 5.3 (a new spatial band, a period of a month or more, a new planet or dimension, any TARDIS or vortex travel). Duplicate the Doctors and cast across the split beats; going scene by scene is a later refinement. Each new beat gets a new ID and a disposition in the ID maps, and the build audit checks it.
+
+**Allocating the band.** Work out the kind of place first, then the fraction, as in 3.2 and 3.2.1. Look up a name that is not obviously a place before assigning a band (planets list, then the story text, then the wiki). If it cannot be established, leave the beat's location marked unresolved and keep the labelled inferred placement.
+
+**If no source gives anything.** The story gets a status so it is not re-checked in this phase. Proposed wording: `unsourced after pass 2` (The Dude to confirm; an alternative is `pass 2: no source`). A story with only one of the two fields filled keeps the other field's old label and takes the same status for that field.
+
+**What is recorded.** For every value filled by pass 2: the source (text file, planets list, timeline, wiki page), the line or reference, whether the match was exact or `fuzzy`, and the pass (`pass 2`). The status column of a pass 2 value reads `pass 2: <source>` or `pass 2 fuzzy: <source>`.
+
+**Text sources held for pass 2 (as at 14 Dec 2026).** These are epub and OCR text files kept in the working session, not in the repository:
+
+- Doctor Who annuals, OCR text: 20 annuals (1966 to 1971 and 1973 to 1986; there is no 1972). OCR is noisy but reads comic lettering as well as prose.
+- Novels (epub): Past Doctor Adventures 76, Eighth Doctor Adventures 74, New Adventures 61, Missing Adventures 33, and New Series Adventures 31 (numbers 1 to 22 and 34 to 42 only).
+- Short stories (epub): 6 files (including Feast of the Stone, The Night after Hallowe'en, Snowfall, Blind Fury and two Steven Moffat pieces).
+
+Stories without text in these sources, such as other BBC Books ranges, Target novelisations, Short Trips and Decalogs, go straight to the planets list, the timeline and the wiki. Lance Parkin's Ahistory is not used in this phase (The Dude holds volume 1 only and it is hard to scan; later phases may add it).
+
+**Pilot.** Run it first on one Doctor, for Chas to read back, before running the rest. The Doctor to be chosen by The Dude.
+
 # 8. Research Workflow & Evidence Standards
 How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
 
