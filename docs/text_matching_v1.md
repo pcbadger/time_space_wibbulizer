@@ -11,3 +11,6 @@ New private texts (never committed): 148 BBC script PDFs converted to text (Seri
 - date: on-screen years (supers and captions) with no beat within a year; inferred-year beats with an on-screen year.
 
 Scripts: `exchanges/all_doctors_first_pass/eyespider/scripts/text_match.py` and `text_scene_check.py` (need the private text folder).
+
+## Rulings applied (The Dude, 14 Dec 2026)
+`cast_removals_v1.csv` (read by `build_v2.py`) removes six confirmed cast/monster entries: Daleks from Born Again (180a), Donna Noble from Utopia (200a), Time Lords from Deep Breath (253b) and Before the Flood (266b, 266c), Cyberleader from The Power of the Doctor (305e). Not applied: Wilfred Mott stays in Voyage of the Damned; Cyberleader stays in Rise of the Cybermen / The Age of Steel (the Cyber Controller is the same role). Legend of the Sea Devils flags are not removals: beats 304b/c (The Giggle) and 304b/c-2 (The Church on Ruby Road) sit under that story's master row, so their cast is right for the stories they show. Open data issue: those two beats are filed under the wrong master row.
