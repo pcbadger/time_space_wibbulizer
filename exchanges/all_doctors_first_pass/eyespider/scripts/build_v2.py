@@ -7,7 +7,7 @@ Writes: data_v2/doctor_01..15.json, spinoffs.json, variants_apocrypha.json, mani
 import csv, re, glob, json, os
 from collections import defaultdict, Counter
 
-REPO = '/home/claude/af_wt/'
+REPO = os.environ.get('GL_REPO', '/home/claude/af_wt').rstrip('/') + '/'
 D = REPO + 'docs/eyespider_combined_list/'
 OUT = REPO + 'data/'
 os.makedirs(OUT, exist_ok=True)
@@ -248,7 +248,7 @@ def in_pool(b, field):
     if field == 'location': return status_class(v.get('locationStatus', '')) in POOL_LOC or (v.get('locationStatus', '') or '').startswith('no ')
     return status_class(v.get('dateStatus', '')) in POOL_DATE or 'proxy' in (b.get('yearLabel') or '').lower() or 'placeholder' in (b.get('yearLabel') or '').lower()
 P2F = D + 'pass2_fills_v1.csv'
-p2_applied = collections.Counter() if 'collections' in globals() else __import__('collections').Counter()
+p2_applied = Counter() if 'collections' in globals() else __import__('collections').Counter()
 if os.path.exists(P2F):
     allb = {b['id']: b for fn in out for _, b in out[fn]}
     seen = set()
@@ -307,6 +307,7 @@ if os.path.exists(P2C):
         if r['foes']: b['foes'] = r['foes']
         b['v2']['pass2Cast'] = '%s | listing: %s | level %s | %s' % (r['source'], r['listing'], r['level'], r['locator'])
         p2_applied['cast'] += 1
+P6 = {'m': None}; p6_stats = Counter()
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
     if fname == 'doctor_01.json' and os.path.exists(D + 'first_doctor_interlude_moves_v1.csv'):
@@ -368,6 +369,47 @@ for fname in sorted(out):
             j = hi + 1
             while j < len(beats) and beats[j]['id'].startswith('SPL-%s-' % sp['host']): j += 1
             beats.insert(j, nb); stats['split beats added (pass 5)'] += 1
+    # pass 6 (14 Dec 2026): monsters (data only, never used for splitting) and the new cast names, from scene_analysis_v1.csv / pass6_*.csv
+    if P6['m'] is None:
+        P6['m'] = {r['beat id']: r for r in csv.DictReader(open(D + 'pass6_monsters_v1.csv', encoding='utf-8'))} if os.path.exists(D + 'pass6_monsters_v1.csv') else {}
+        P6['a'] = {r['beat id']: r for r in csv.DictReader(open(D + 'scene_analysis_v1.csv', encoding='utf-8'))} if os.path.exists(D + 'scene_analysis_v1.csv') else {}
+        P6['c'] = defaultdict(list)
+        if os.path.exists(D + 'pass6_cast_additions_v1.csv'):
+            for r in csv.DictReader(open(D + 'pass6_cast_additions_v1.csv', encoding='utf-8')): P6['c'][r['beat id']].append(r)
+    chasrow = not (fname.startswith('doctor_0') and fname[7:9] in ('01','02','03','04','05','06','07','08')) 
+    for b in beats:
+        a = P6['a'].get(b['id'])
+        if a is None: continue
+        b['v2']['sceneAnalysis'] = a['scope'] if a['analysed'].startswith('yes') else 'not analysed: no wiki plot, biography paragraph or story text for this beat'
+        m = P6['m'].get(b['id'])
+        if m:
+            b['monsters'] = m['monsters']; b['v2']['monstersBasis'] = m['basis'] + (' | Chas row, filled by Clive; Chas to double-check' if chasrow else '')
+            p6_stats['beats with monsters'] += 1
+        for r in P6['c'].get(b['id'], []):
+            cur = b.get(r['side']) or ''
+            if r['name'] in cur: continue
+            b[r['side']] = (cur + '; ' if cur else '') + r['name']
+            b['v2']['pass6Cast'] = (b['v2'].get('pass6Cast', '') + '; ' if b['v2'].get('pass6Cast') else '') + '%s added (%s)' % (r['name'], r['basis']) + (' | Chas row, filled by Clive; Chas to double-check' if chasrow else '')
+            p6_stats['cast names added'] += 1
+    # pass 6 rulings from The Dude (14 Dec 2026): names that do not count in a story (for example only a vision), listed in pass6_exclusions_v1.csv
+    if os.path.exists(D + 'pass6_exclusions_v1.csv'):
+        EXC = list(csv.DictReader(open(D + 'pass6_exclusions_v1.csv', encoding='utf-8')))
+        for b in beats:
+            for r in EXC:
+                if not b['title'].startswith(r['title starts with']): continue
+                nm = r['name']
+                ms = [x.strip() for x in (b.get('monsters') or '').split(';') if x.strip()]
+                if nm in ms:
+                    ms.remove(nm); p6_stats['monster tags removed by ruling'] += 1
+                    if ms: b['monsters'] = '; '.join(ms)
+                    else: b.pop('monsters', None); b['v2'].pop('monstersBasis', None)
+                for side in ('friends', 'foes'):
+                    xs = [x.strip() for x in (b.get(side) or '').split(';') if x.strip()]
+                    if nm in xs and nm in (b['v2'].get('pass6Cast') or ''):
+                        xs.remove(nm); b[side] = '; '.join(xs); p6_stats['cast additions removed by ruling'] += 1
+                        parts = [x for x in (b['v2'].get('pass6Cast') or '').split('; ') if not x.startswith(nm + ' added')]
+                        if parts: b['v2']['pass6Cast'] = '; '.join(parts)
+                        else: b['v2'].pop('pass6Cast', None)
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
     h['datasetType'] = 'conformed'
@@ -382,6 +424,7 @@ for fname in sorted(out):
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
 json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), indent=2); open(OUT + 'manifest.json', 'a').write('\n')
+print('pass 6', dict(p6_stats))
 print('total', total, dict(stats))
 ids = [b['id'] for fn in out for _, b in out[fn]]
 assert len(ids) == len(set(ids)), 'duplicate ids'
