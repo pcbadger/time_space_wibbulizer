@@ -906,7 +906,7 @@ The existing beats searched are the JSON beats and the first-pass rows with a re
 
 The `location_status`, `location_source`, `date_status` and `date_source` columns record the basis for every value. A value that is "existing (lead only)" stays a lead. A value that is "matched" supplies a donor and an explicit basis, but it is not verified: verification needs evidence that the donor describes the same beat. Every match taken from another Doctor's beat of a multi-Doctor story is low confidence until a scene-level check (for example, a First Doctor row that borrowed its date and y from a Fifth Doctor beat). Values that are "inferred", "interpolated" or "placeholder" are to be replaced when real evidence is found.
 
-### 7.54 Date and location pass 2 (The Dude, 14 Dec 2026; proposed method, not yet run)
+### 7.54 Date and location pass 2 (The Dude, 14 Dec 2026)
 
 This is the second pass at dates and locations for the version 2 working data. It is a basis to refine: later phases will add sources and do deeper checks, so pass 2 accepts the first match it finds and labels how reliable it is. It writes to the version 2 working files only through the build (`build_v2.py`), never by hand.
 
@@ -938,7 +938,9 @@ For each source, once a listing for the story is found, read it for a date and a
 
 **Allocating the band.** Work out the kind of place first, then the fraction, as in 3.2 and 3.2.1. Look up a name that is not obviously a place before assigning a band (planets list, then the story text, then the wiki). If it cannot be established, leave the beat's location marked unresolved and keep the labelled inferred placement.
 
-**If no source gives anything.** The story gets a status so it is not re-checked in this phase. Proposed wording: `unsourced after pass 2` (The Dude to confirm; an alternative is `pass 2: no source`). A story with only one of the two fields filled keeps the other field's old label and takes the same status for that field.
+**If no source gives anything.** The story gets the status `unsourced after pass 2` (The Dude, 14 Dec 2026), so it is not re-checked in this phase. A story with only one of the two fields filled keeps the other field's old label and takes the same status for that field.
+
+**If the wiki cannot be checked.** When the fan wiki is unavailable (for example a rate limit), the story is not marked `unsourced after pass 2`. It is marked `wiki not checked (rate limit)` for the fields still open, so it can be checked again later in this phase.
 
 **What is recorded.** For every value filled by pass 2: the source (text file, planets list, timeline, wiki page), the line or reference, whether the match was exact or `fuzzy`, and the pass (`pass 2`). The status column of a pass 2 value reads `pass 2: <source>` or `pass 2 fuzzy: <source>`.
 
@@ -950,7 +952,7 @@ For each source, once a listing for the story is found, read it for a date and a
 
 Stories without text in these sources, such as other BBC Books ranges, Target novelisations, Short Trips and Decalogs, go straight to the planets list, the timeline and the wiki. Lance Parkin's Ahistory is not used in this phase (The Dude holds volume 1 only and it is hard to scan; later phases may add it).
 
-**Pilot.** Run it first on one Doctor, for Chas to read back, before running the rest. The Doctor to be chosen by The Dude.
+**No pilot; division of work (The Dude, 14 Dec 2026).** Pass 2 runs live. Once Chas and Clive have agreed the method, they divide the beats between them and run it. The novels, annuals and short stories are held by Clive only, are not committed to git (they stay out of the repository), and are checked first; Chas works on the stories that have no text and on the wiki, planets list and timeline checks, and reads back Clive's fills. The split is recorded in the PR for the pass.
 
 # 8. Research Workflow & Evidence Standards
 How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
