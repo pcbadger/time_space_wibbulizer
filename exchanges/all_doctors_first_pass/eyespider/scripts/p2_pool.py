@@ -31,11 +31,13 @@ def pool(repo=None):
             rev=[f for f,st in (('location',v.get('locationStatus','')),('date',v.get('dateStatus',''))) if st.startswith('pass 2 fuzzy') or (x['id'],f) in PROV]
             if pl or pd or rev: out.append(dict(review=rev,id=x['id'],file=os.path.basename(p),doctor=x.get('doctor') or x.get('series') or '',title=x['title'],media=v.get('media',''),loc=x['location'],y=x.get('y'),year=x.get('year'),yl=x.get('yearLabel',''),pl=pl,pd=pd,row=v.get('masterRow','')))
     return out
+TARGET_TITLES={'The Abom':'The Abominable Snowmen','The Auton Invasion':'Spearhead from Space','The Cave Monsters':'Doctor Who and the Silurians','The Crusaders':'The Crusade','The Cybermen':'The Moonbase','The Daemons':'Doctor Who and the Dæmons','The Dinosaur Invasion':'Invasion of the Dinosaurs','The Doomsday Weapon':'Colony in Space','The Giant Robot':'Robot','The Loch Ness Monster':'Terror of the Zygons','The Space War':'Frontier in Space','The Threoctors':'The Three Doctors','The Zarbi':'The Web Planet','Planet o Peter Grimwade & British Broadcasting Corporation':'Planet of Fire'}
 def textfiles():
     T=[]
-    for f in glob.glob(P+'nov/*.txt')+glob.glob(P+'ss/*.txt'):
+    for f in glob.glob(P+'nov/*.txt')+glob.glob(P+'ss/*.txt')+glob.glob(P+'target/*.txt'):
         n=os.path.basename(f)[:-4].split('__',1)[1]
         n=re.sub(r'^\d+\s*-\s*','',n); n=re.sub(r'\s+-\s+[^-]+$','',n); n=re.sub(r'^Doctor Who - ','',n).replace('_',"'")
+        n=TARGET_TITLES.get(n,n)   # Target Novelisations (uploaded 14 Dec 2026): some book titles differ from the TV story title
         T.append((n,f))
     return T
 if __name__=='__main__':

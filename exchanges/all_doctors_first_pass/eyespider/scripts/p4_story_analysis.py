@@ -49,7 +49,7 @@ sib={}
 for k,v in grp.items():
     if len(v)>1:
         for x in v: sib[x['id']]=v
-rows=[];cnt=collections.Counter();fills=[]
+rows=[];cnt=collections.Counter();fills=[];adds=[]
 for b in beats.values():
     med=b['v2'].get('media') or ''; g=b.get('doctor') or b.get('series') or ''
     if med.lower().startswith('footnote'): continue
@@ -70,6 +70,8 @@ for b in beats.values():
             ok=[n for n in listed if n in src]; 
             o='confirmed (all listed names supported)' if len(ok)==len(listed) and src else 'partly supported' if ok else 'listed names not supported by wiki or text' if src else 'listed, consistent with sibling beat' if set(listed)&sibcast else 'listed, siblings differ'
         miss=[n for n in (wk or []) if n not in listed]
+        both=[n for n in miss if n in (tk or [])]   # named by the wiki page AND the story text (8 or more mentions)
+        if both: adds.append((b,both))
         rows.append([b['id'],b['title'][:50],g,med,'; '.join(listed),o,'; '.join(miss),'; '.join(sorted(sibcast-set(listed)))[:80],best[b['id']][1] if b['id'] in best else '',best[b['id']][0] if b['id'] in best else ''])
         cnt[o]+=1
         if miss and o.startswith('confirmed'): cnt['  confirmed but wiki names more']+=1
@@ -84,6 +86,10 @@ with open(D+'cast_verify_v1.csv','w',newline='',encoding='utf-8') as f:
     w=csv.writer(f,lineterminator='\r\n'); w.writerow(['beat id','title','doctor','media','cast listed (cast-list names)','outcome','names the wiki/text support but beat lacks (or proposed fill)','sibling beats name','wiki page','match tier']); w.writerows(rows)
 print(len(rows),'beats checked'); 
 for k,v in sorted(cnt.items(),key=lambda t:-t[1]): print(' ',v,k)
+print('additions supported by wiki and text:',len(adds),'beats')
+with open(D+'cast_additions_v1.csv','w',newline='',encoding='utf-8') as f:
+    w=csv.writer(f,lineterminator='\r\n'); w.writerow(['beat id','title','doctor','friends now','foes now','names to add (wiki and story text both support)','wiki page'])
+    for b,both in adds: w.writerow([b['id'],b['title'][:50],b.get('doctor') or b.get('series') or '',b.get('friends') or '',b.get('foes') or '','; '.join(both),best[b['id']][1]])
 json.dump([(b['id'],n,s) for b,n,s,_ in fills],open('/tmp/p4_fills.json','w'))
 if '--write' in sys.argv:
     P2C=D+'pass2_cast_v1.csv'; cols=['beat id','friends','foes','source','listing','level','locator','note']

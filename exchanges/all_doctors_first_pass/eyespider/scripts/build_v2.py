@@ -351,6 +351,23 @@ for fname in sorted(out):
             elif x.get('branchId') == '8th-eda':
                 x['v2']['legacyBranchId'] = x.pop('branchId'); x.pop('branchFromId', None)
         stats['Eighth Doctor timeline blocks'] = dict(Counter(tlr[x["id"]]["timeline"] for x in beats))
+    if os.path.exists(D + 'split_beats_v1.json'):
+        # Pass 5 (The Dude, 14 Dec 2026): strong split candidates become extra beats from the wiki setting segments; cast, era, flags and branch are copied from the host beat
+        import copy
+        for sp in json.load(open(D + 'split_beats_v1.json', encoding='utf-8')):
+            hi = next((i for i, x in enumerate(beats) if x['id'] == sp['host']), None)
+            if hi is None: continue
+            h0 = beats[hi]; nb = {k: copy.deepcopy(v) for k, v in h0.items() if k not in ('v2',)}
+            nb.update(id='SPL-%s-%d' % (sp['host'], sp['n']), title=sp['title'], location=sp['location'], y=sp['y'], year=sp['year'], yearLabel=sp['yearLabel'],
+                      locationConfidence='pass 5 split (fan wiki)', dateConfidence='pass 5 split (fan wiki)', transit='unknown')
+            nb.pop('branchFromId', None)
+            nv = {k: copy.deepcopy(v) for k, v in h0['v2'].items() if k in ('masterRow', 'masterGroup', 'media', 'multiDoctorStory', 'eighthTimeline', 'eighthTimelineRule', 'doctorIndex')}
+            nv.update(beatSource='split beat', sourceIds=[sp['host']], dateStatus='pass 5 split: fan wiki', dateSource=sp['page'] + ' (wiki dump) | infobox setting: "' + sp['setting'] + '" | ' + sp['source'] + ' | match: ' + sp['tier'],
+                      locationStatus='pass 5 split: fan wiki', locationSource=sp['page'] + ' (wiki dump) | infobox setting segment | ' + sp['source'], bandBasis=sp['band basis'], splitFrom=sp['host'], notes=sp['note'])
+            nb['v2'] = nv
+            j = hi + 1
+            while j < len(beats) and beats[j]['id'].startswith('SPL-%s-' % sp['host']): j += 1
+            beats.insert(j, nb); stats['split beats added (pass 5)'] += 1
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
     h['datasetType'] = 'conformed'
