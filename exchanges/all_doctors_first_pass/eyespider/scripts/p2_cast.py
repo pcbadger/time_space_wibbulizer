@@ -1,8 +1,7 @@
 import sys,csv,json,glob,re,collections
-sys.path.insert(0,'/home/claude/eyespider_scripts')
-from p2_pool import textfiles
-exec(open('/home/claude/eyespider_scripts/apply_open.py').read().split('P=list')[0])
-R='/home/claude/af_wt/'
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from p2_pool import textfiles,nk,REPO
+R=REPO
 cast=[r for r in csv.DictReader(open(R+'docs/cast_list.csv',encoding='utf-8-sig')) if not r['role_or_group'].startswith('Doctor') and r['role_or_group'] not in('Recurring Time Lord',)]
 FOES={'Recurring Adversary'}
 EXTRA={'Brigadier Lethbridge-Stewart':['Brigadier','Lethbridge-Stewart'],'Sergeant Benton':['Benton'],'Captain Mike Yates':['Yates'],'Dr. Liz Shaw':['Liz Shaw','Liz'],'Jo Grant (Jones)':['Jo Grant','Jo'],

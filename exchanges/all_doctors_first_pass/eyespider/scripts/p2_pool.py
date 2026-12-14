@@ -1,19 +1,29 @@
 # builds the pass 2 pool list (beat, statuses) from data/ and matches pool beats to the private text files
 import glob,json,os,re,csv,difflib
-exec(open('/home/claude/eyespider_scripts/apply_open.py').read().split('P=list')[0])
-P='/home/claude/private_text_sources/'
+import os,re,unicodedata
+def nk(s):
+    s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower().replace('&','and')
+    s=re.sub(r'\(.*?\)','',s); s=re.sub(r'[^a-z0-9]','',s)
+    for p in ('the','an','a'):
+        if s.startswith(p) and len(s)>len(p): s=s[len(p):];break
+    return s
+REPO=os.environ.get('GL_REPO',os.getcwd()).rstrip('/')+'/'  # run from the repo root, or set GL_REPO
+P=os.environ.get('GL_PRIVATE_TEXT','/home/claude/private_text_sources/')  # outside git (copyright); set GL_PRIVATE_TEXT
 def stat(s): return (s or '').split(':')[0].strip()
 POOL_LOC=('inferred','placeholder','matched','existing (lead only)'); POOL_DATE=('inferred','placeholder','interpolated','matched','no date available')
-def pool(repo='/home/claude/af_wt/'):
+def pool(repo=None):
+    repo=repo or REPO
     out=[]
     for p in sorted(glob.glob(repo+'data/doctor_*.json'))+[repo+'data/spinoffs.json',repo+'data/variants_apocrypha.json']:
         for x in json.load(open(p,encoding='utf-8'))['beats']:
             v=x['v2'];yl=(x.get('yearLabel') or '').lower()
             pl=stat(v.get('locationStatus')) in POOL_LOC
             pd=stat(v.get('dateStatus')) in POOL_DATE or 'proxy' in yl or 'placeholder' in yl
-            if v.get('locationStatus','').startswith('pass 2') : pl=False
-            if v.get('dateStatus','').startswith('pass 2') : pd=False
-            if pl or pd: out.append(dict(id=x['id'],file=os.path.basename(p),doctor=x.get('doctor') or x.get('series') or '',title=x['title'],media=v.get('media',''),loc=x['location'],y=x.get('y'),year=x.get('year'),yl=x.get('yearLabel',''),pl=pl,pd=pd,row=v.get('masterRow','')))
+            p2l=v.get('locationStatus','').startswith('pass 2'); p2d=v.get('dateStatus','').startswith('pass 2')
+            if p2l: pl=False
+            if p2d: pd=False
+            rev=[f for f,st in (('location',v.get('locationStatus','')),('date',v.get('dateStatus',''))) if st.startswith('pass 2 fuzzy') or 'provisional' in (v.get('notes') or '')]
+            if pl or pd or rev: out.append(dict(review=rev,id=x['id'],file=os.path.basename(p),doctor=x.get('doctor') or x.get('series') or '',title=x['title'],media=v.get('media',''),loc=x['location'],y=x.get('y'),year=x.get('year'),yl=x.get('yearLabel',''),pl=pl,pd=pd,row=v.get('masterRow','')))
     return out
 def textfiles():
     T=[]
