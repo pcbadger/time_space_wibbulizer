@@ -1,6 +1,6 @@
-# Estimating whether a name is human or alien (proposal, 14 Dec 2026)
+# Estimating whether a name is human or alien (14 Dec 2026)
 
-Status: proposal and a first test only. Nothing here writes to any data file.
+Status: scores written to three new CSVs for review. Nothing here changes any beat, planet type or data file. Run `GL_REPO=$PWD python3 -I tools/name_species_scores.py` (needs the private wiki dumps).
 
 ## Labelled material in the repo and dumps
 
@@ -16,14 +16,26 @@ Status: proposal and a first test only. Nothing here writes to any data file.
 
 Reading: person names carry real signal (alien names are more often one word: 42% against 70% of human names being two or more words, which a plain n-gram model partly picks up). Place names on this small list carry almost none: 522 names is too few and many human colonies have invented names. Place names should not be classified by their spelling alone.
 
-## Method proposed
+## Built version (The Dude 14:19: include the unnamed-planet point and place descriptions)
 
-1. Person names: character n-gram naive Bayes (or logistic regression on the same features) plus structural features (number of words, a surname-like final token, titles such as Dr or Captain, apostrophes, hyphens, doubled vowels). Train on wiki infobox species. Report a calibrated probability, not a yes or no, and hold anything between 0.3 and 0.7 as unknown.
-2. Place names: do not use spelling. Use context features: the species of characters who appear there, the planet's other visits, wiki categories (colony, Earth Empire, planet of the Daleks), and polity windows. Spelling is a weak third feature once more labelled places exist.
-3. Unknowns: positive-unlabelled learning (the labelled human or alien sets are not random samples of all names) and, if useful, semi-supervised EM over the unknown names.
-4. Exclusions: Time Lords and other time travellers stay out of the human training set (The Dude, 13:03); aliens that take human names (Autons, shape-changers) are noisy labels and are checked by hand.
-5. Evaluation: held-out folds split by story, not by name, so the same story's names are never in train and test; calibration curve; report coverage at each confidence threshold.
+Files in `docs/eyespider_combined_list/`: `name_species_people_v1.csv` (cast names: wiki label where one exists, otherwise a name-model probability, 0.7 and over = human, 0.3 and under = alien, between = held), `name_species_places_v1.csv` (every planets-list place with P(human), band and basis), `place_description_terms_v1.csv` (the 80 words that most separate human from alien place pages, with page counts; words and counts only, no wiki text).
 
-## Papers
+People: character n-gram logistic regression plus word-count, apostrophe, hyphen and title features; Time Lords, hybrids and robots excluded from training. 5-fold AUC 0.825, accuracy 80% (balanced). 110 cast names in the beats: 68 have a wiki species and keep it; 42 scored (24 human, 5 alien, 13 held).
 
-See the reply to The Dude (14 Dec 2026) for the list with sources: NamePrism (Ye et al. 2017), Ambekar et al. (KDD 2009), Cavnar and Trenkle (1994), Vatanen et al. (LREC 2010), Nigam et al. (2000), Elkan and Noto (KDD 2008), Zadrozny and Elkan (2002), Dalvean (2023).
+Places, 5-fold AUC by feature set (518 labelled named places, 498 with wiki pages):
+
+| Features | AUC |
+|---|---|
+| Name spelling only | 0.55 (nearly useless) |
+| Wiki description lead text | 0.88 |
+| Wiki categories | 0.81 |
+| Description + categories | 0.85 |
+| Infobox natives field | 0.53 |
+
+So a place's description separates human from alien places; its spelling does not. Words that lean human: human, colony, colonies, colonised, colonists, spaceport, Earth, galactic. Words that lean alien: home, inhabited, crashed, native, natives, stranded, homeworld. Words like doctor, visited, planet also lean alien but reflect how pages are written (an alien planet is described as visited by the Doctor), so they describe the page, not the place.
+
+Unnamed places (The Dude's point): the planets list has 119 placeholder rows ("unknown planet", "alien planet", "Planet (Story)"): 38 typed alien, 81 unknown, none human. Named places split 294 human and 312 alien. So an unnamed place is far likelier alien or unresolved than human, and the scoring gives unnamed placeholders a prior of P(human) = 0.03. Caveat: some placeholder rows were typed alien because they were unnamed, so this is partly circular; it supports the direction of the argument, not an exact number.
+
+Unknown planets scored (418): 10 human, 258 alien, 150 held. Calibration was fitted on the labelled places, which are about half human, so the alien lean for unknowns comes from their descriptions and not from the base rate.
+
+Limits: the planets list types came partly from wiki clues, so the description model partly rediscovers how those types were assigned; its 0.88 is an agreement with the list, not an independent check. Place names with no wiki page (44 unknowns) get a spelling-only score, which is close to a coin toss, and are held in practice. Next checks: Chas to spot-check the 10 human and 20 most alien unknowns; a story-split cross-validation; adding story-level features (species of characters in the same story).
