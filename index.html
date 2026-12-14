@@ -330,7 +330,6 @@
                     <button id="btnPlayTourCompact" class="console-key bg-emerald-600 text-white hover:bg-emerald-500">📈</button>
                     <button id="btnPlayTourStaticCompact" class="console-key bg-teal-700 text-white hover:bg-teal-600" title="Plot Without Moving Space Anchor or Temporal Orbit">📍</button>
                     <button type="button" id="btnZoomJourneyCompact" class="console-key bg-sky-700 text-white" aria-pressed="false" title="Follow the Doctor through time and space">🧐</button>
-                    <button type="button" id="btnZoomPortraitsCompact" class="console-key bg-slate-800 text-slate-200" title="Load local Zoom character portraits (filenames match character names)" aria-label="Load Zoom portraits">🖼️</button>
                     <button id="btnPulseTraceCompact" class="console-key bg-amber-600 text-white hover:bg-amber-500">✨</button>
                 </div>
 
@@ -338,6 +337,7 @@
                     <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
                     <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
                     <div id="debugDrawer" class="hidden items-center gap-1">
+                        <button type="button" id="btnZoomPortraits" class="console-key bg-slate-800 text-slate-200">🖼️ LOAD PORTRAITS</button>
                         <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
                             🎨 LOAD CSS
                         </button>
@@ -390,10 +390,10 @@
 
                 <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1.5 text-slate-200 font-mono-tech text-[10px] flex-wrap">
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <span class="text-emerald-300">CREW:</span>
+                        <span class="text-emerald-300">FRIENDS:</span>
                         <select id="companionSelect" class="bg-slate-900 border border-slate-600 rounded px-1 py-0.5 text-[9.5px] text-emerald-300 cursor-pointer max-w-[165px]">
-                            <option value="none">ALL STORIES (NO CREW FILTER)</option>
-                            <option value="all">OVERLAY ALL CREW LINES</option>
+                            <option value="none">ALL FRIENDS</option>
+                            <option value="all">OVERLAY ALL FRIEND LINES</option>
                             <option value="Ace">Ace</option>
                             <option value="Adam Mitchell">Adam Mitchell</option>
                             <option value="Adric">Adric</option>
@@ -498,10 +498,8 @@
                             <option value="Zoe Heriot">Zoe Heriot</option>
                         </select>
                     </div>
-                    <label class="flex items-center gap-1 cursor-pointer">
-                        <input id="toggleLabels" type="checkbox" checked class="accent-sky-400 rounded cursor-pointer">
-                        <span>LABELS</span>
-                    </label>
+                    <label class="flex items-center gap-1">FOES: <select id="foeSelect" class="bg-slate-900 text-red-300 max-w-[165px]"><option value="none">ALL FOES</option></select></label>
+                    <button type="button" id="toggleLabels" aria-pressed="true" aria-label="Toggle labels" title="Toggle labels" class="console-key bg-sky-700">🏷️</button><select id="labelMode" aria-label="Label density" class="bg-slate-900 text-slate-200"><option value="auto">AUTO</option><option value="key">KEY</option><option value="all">ALL</option></select>
                 </div>
             </div>
 
@@ -514,7 +512,6 @@
                     <button id="btnPlayTour" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Follows Space & Time Anchors)">📈</button>
                     <button id="btnPlayTourStatic" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Keeps Space Anchor & Temporal Orbit Fixed)">📍</button>
                     <button type="button" id="btnZoomJourney" class="phys-btn state-on" aria-pressed="false" title="Zoom journey — follow the Doctor">🧐</button>
-                    <button type="button" id="btnZoomPortraits" class="phys-btn state-on" title="Load local Zoom character portraits (filenames match character names)" aria-label="Load Zoom portraits">🖼️</button>
                     <button id="btnPulseTrace" class="phys-btn state-on" title="Pulse Trajectory Trace with Glowing Trail">✨</button>
                     <button id="btnFade" class="phys-btn state-on" title="Gradually Fade Earlier/Distant Stories">🌘</button>
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
@@ -1198,7 +1195,7 @@
             fourteenthCycle: "canon",
             catModes: { tv: "on", spinoff: "on", novel: "on", audio: "on", comic: "on", stage: "on", game: "on", short: "on", mini: "on", untelevised: "on" },
             variantMode: "on",
-            companionFilter: "none",
+            companionFilter: "none", foeFilter:"none",
             fadeEnabled: false,
             zoomMode: "full",
             baseTimeFocusT: 0.0,
@@ -1216,7 +1213,7 @@
             selectedBeatId: "1a",
             highlightedStoryName: null,
             hoveredNode: null,
-            showLabels: true,
+            showLabels: true, labelMode:"auto",
             showRainbow: false,
             curveMode: false,
             lineWidthScale: 1.0,
@@ -1480,22 +1477,23 @@
 
         function beatMatchesCompanion(beat, compFilter) {
             if (!compFilter || compFilter === "none" || compFilter === "all") return true;
-            const crewText = `${beat.companions || ""} ${beat.friends || ""} ${beat.foes || ""}`.toLowerCase();
+            const crewText = `${beat.friends || ""};${beat.companions || ""}`.toLowerCase();
             const eventText = String(beat.event || "").toLowerCase();
             const noteText = String(beat.note || "").toLowerCase();
-            const combined = `${crewText} ${eventText} ${noteText}`;
+            const combined = crewText;
 
             if (compFilter === "K9") {
                 return /\bk9\b/.test(crewText) || combined.includes("k9 mark");
             }
             const worldline = COMPANION_WORLDLINES.find((c) => c.id === compFilter);
             const tokens = worldline?.matchTokens || [compFilter];
-            return tokens.some((tok) => combined.includes(String(tok).toLowerCase()));
+            return tokens.some(tok=>{const t=String(tok).toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),re=new RegExp("(^|[^a-z0-9])"+t+"($|[^a-z0-9])");return combined.split(/[,;]/).some(n=>re.test(n.replace(/\s*\(.*?\)/g,"").trim()));});
         }
 
         function getFilteredBeats() {
             const baseList = TIMELINE_BEATS.filter((b) => {
                 if (state.variantMode === "off" && b.isVariant) return false;
+                if(state.foeFilter!=="none"&&!String(b.foes||"").split(/[,;]/).some(n=>n.trim()===state.foeFilter))return false;
                 const cat = b.category || "tv";
                 if (state.catModes[cat] === "off") return false;
 
@@ -1509,7 +1507,7 @@
 
             if (state.companionFilter !== "none" && state.companionFilter !== "all") {
                 const compBeats = baseList.filter((b) => beatMatchesCompanion(b, state.companionFilter));
-                if (compBeats.length > 0) return compBeats;
+                return compBeats;
             }
             return baseList;
         }
@@ -1984,6 +1982,7 @@
                 telemetrySynth.stopContinuousGlide();
             }
 
+            const labelCandidates=[];
             points.forEach((pt) => {
                 const isSelected = state.selectedBeatId === pt.beatId;
                 const isHovered = state.hoveredNode?.beatId === pt.beatId;
@@ -2006,15 +2005,28 @@
                 ctx.strokeStyle = isUntelevised ? pt.color : (is15th ? "#000000" : "#ffffff");
                 ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
                 ctx.stroke();
-                if (state.showLabels && (isSelected || isHovered || isStoryMatch || pt.isRegen || pt.beatId === "1a" || (pt.highlighted && pt.category !== "tv"))) {
-                    ctx.font = (isSelected || isHovered || isStoryMatch) ? `bold 10.5px ${monoFont}` : `9.5px ${monoFont}`;
-                    ctx.fillStyle = isStoryMatch ? "#fde047" : (is15th ? (isSelected ? "#ffffff" : "#fdba74") : (isSelected ? "#ffffff" : "#cbd5e1"));
-                    ctx.textAlign = "left";
-                    ctx.fillText(`${pt.beatId} ${pt.title.split("(")[0].trim()}`, pt.px + 8, pt.py - 5);
+                const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
+                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
+                if(state.showLabels && (isSelected || (pt.px>=plot.left && pt.px<=plot.right && pt.py>=plot.top && pt.py<=plot.bottom))) {
+                    labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
                 ctx.restore();
                 state.renderedNodes.push(pt);
             });
+            if(state.showLabels){
+                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(plot.right-plot.left)*(plot.bottom-plot.top)/500000)), budget=state.labelMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
+                const occupied=[];ctx.save();ctx.globalAlpha=1;ctx.textAlign="left";
+                labelCandidates.sort((a,b)=>b.priority-a.priority);
+                for(const item of labelCandidates){
+                    if(occupied.length>=budget&&!item.selected)break;
+                    if(state.labelMode==="key"&&item.priority<70)continue;
+                    const p=item.pt, text=`${p.beatId} ${p.title.split("(")[0].trim()}`;
+                    ctx.font=(item.selected?"bold 10.5px ":"9.5px ")+monoFont;
+                    const w=ctx.measureText(text).width,x=Math.max(plot.left,Math.min(p.px+8,plot.right-w)),y=Math.max(plot.top+12,Math.min(p.py-5,plot.bottom));
+                    const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13))continue;
+                    ctx.fillStyle=item.selected?"#ffffff":"#cbd5e1";ctx.fillText(text,x,y);occupied.push(box);
+                }ctx.restore();
+            }
         }
 
         function updateSpaceAnchorDisplay() {
@@ -2349,6 +2361,7 @@
         const maxFocusVal = document.getElementById("maxFocusVal");
 
         function setMaxFocusBoost(val) {
+            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(10,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);return;}
             state.maxFocusBoost = Math.max(1.0, Math.min(10.0, val));
             maxFocusPointer.style.transform = `rotate(${-135 + ((state.maxFocusBoost - 1.0) / 9.0) * 270}deg)`;
             maxFocusVal.textContent = `${state.maxFocusBoost.toFixed(1)}×`;
@@ -2358,14 +2371,14 @@
         }
 
         let dialDragging = false, dialStartY = 0, dialStartVal = 1.0;
-        maxFocusDial.addEventListener("pointerdown", (e) => { dialDragging = true; dialStartY = e.clientY; dialStartVal = state.maxFocusBoost; maxFocusDial.setPointerCapture(e.pointerId); });
+        maxFocusDial.addEventListener("pointerdown", (e) => { dialDragging = true; dialStartY = e.clientY; dialStartVal = state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost; maxFocusDial.setPointerCapture(e.pointerId); });
         maxFocusDial.addEventListener("pointermove", (e) => { if (dialDragging) setMaxFocusBoost(dialStartVal + (dialStartY - e.clientY) * 0.06); });
         maxFocusDial.addEventListener("pointerup", () => { dialDragging = false; });
-        maxFocusDial.addEventListener("wheel", (e) => { e.preventDefault(); setMaxFocusBoost(state.maxFocusBoost + (e.deltaY < 0 ? 0.5 : -0.5)); }, { passive: false });
+        maxFocusDial.addEventListener("wheel", (e) => { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) + (e.deltaY < 0 ? 0.5 : -0.5)); }, { passive: false });
         maxFocusDial.addEventListener("dblclick", () => setMaxFocusBoost(1.0));
         maxFocusDial.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); setMaxFocusBoost(state.maxFocusBoost + 0.5); }
-            else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMaxFocusBoost(state.maxFocusBoost - 0.5); }
+            if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) + 0.5); }
+            else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) - 0.5); }
         });
 
         document.getElementById("btnToggleDebug").addEventListener("click", (e) => {
@@ -3332,6 +3345,8 @@
             resizeAndRender();
         });
 
+        document.getElementById("foeSelect").addEventListener("focus",()=>{const el=document.getElementById("foeSelect"),names=new Set();for(const b of TIMELINE_BEATS)for(const n of String(b.foes||"").split(/[,;]/)){if(n.trim())names.add(n.trim());}el.replaceChildren(new Option("ALL FOES","none"),...Array.from(names).sort().map(n=>new Option(n,n)));el.value=state.foeFilter;});
+        document.getElementById("foeSelect").addEventListener("change",e=>{state.foeFilter=e.target.value;const list=getFilteredBeats();state.visibleCount=list.length;populateJumpDropdown();syncPlaybackUI();if(list.length&&!list.some(b=>b.beatId===state.selectedBeatId))updateInspector(list[0]);resizeAndRender();});
         document.getElementById("companionSelect").addEventListener("change", (e) => {
             state.companionFilter = e.target.value;
             const filtered = getFilteredBeats();
@@ -3342,8 +3357,11 @@
             resizeAndRender();
         });
 
-        document.getElementById("toggleLabels").addEventListener("change", (e) => {
-            state.showLabels = e.target.checked;
+        document.getElementById("labelMode").addEventListener("change",e=>{state.labelMode=e.target.value;resizeAndRender();});
+        document.getElementById("toggleLabels").addEventListener("click", (e) => {
+            state.showLabels = !state.showLabels;
+            e.currentTarget.setAttribute("aria-pressed",String(state.showLabels));
+            e.currentTarget.style.opacity=state.showLabels?"1":".5";
             resizeAndRender();
         });
 
@@ -3570,6 +3588,7 @@
             const buttons=[el("btnZoomJourney"),el("btnZoomJourneyCompact")].filter(Boolean);
             const portraitButtons=[el("btnZoomPortraits"),el("btnZoomPortraitsCompact")].filter(Boolean);
             const portraits=new Map();
+            window.graphPortraits=portraits;
             const portraitKey=name=>String(name||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
             const portraitFileKey=name=>portraitKey(String(name||"").replace(/\.[^.]+$/,""));
             // Local-only, optional images; no remote lookup or data edits.
@@ -3582,12 +3601,13 @@
                     const key=portraitFileKey(file.name);
                     if(!key||!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)||file.size>10*1024*1024)continue;
                     const img=new Image(),url=URL.createObjectURL(file);
-                    img.onload=()=>{portraits.set(key,img);URL.revokeObjectURL(url);refresh();};
+                    img.onload=()=>{portraits.set(key,img);URL.revokeObjectURL(url);refresh();resizeAndRender();};
                     img.onerror=()=>URL.revokeObjectURL(url);
                     img.src=url;
                 }
                 picker.value="";
             });
+            fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{if(!Array.isArray(files))return;for(const file of files){if(typeof file!=="string"||! /^[^/\\]+\.(png|jpe?g|webp|gif)$/i.test(file))continue;const key=portraitFileKey(file),img=new Image();img.onload=()=>{if(!portraits.has(key))portraits.set(key,img);refresh();resizeAndRender();};img.src="assets/portraits/"+encodeURIComponent(file);}}).catch(()=>{});
             function portraitFor(name){return portraits.get(portraitKey(name));}
             function drawPortrait(name,p,r,color){
                 const img=portraitFor(name);
@@ -3600,7 +3620,7 @@
             }
             let session=null, raf=0, last=0;
             const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
-            const speed=()=>Math.max(.12,Number(state.pulseSpeed)||.22);
+            const speed=()=>Math.max(.05,Number(state.pulseSpeed)||.22);
             // Distance changes travel time, never the camera magnification.
             const VIEW_SCALE=Object.freeze({sx:1,sy:60}); // base CSS pixels per year / spatial band
             const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -3625,7 +3645,7 @@
             }
             function nodeScale(time=state.baseTimeFocusT,space=state.baseSpaceFocus){
                 const f=focusScale(time,space);
-                return Math.min(3,Math.pow(Math.max(f.sx/VIEW_SCALE.sx,f.sy/VIEW_SCALE.sy),.30));
+                return Math.min(3,Math.pow(Math.max(f.sx/VIEW_SCALE.sx,f.sy/VIEW_SCALE.sy),.30))*(state.zoomEmbiggen||1);
             }
             function trailWidth(width){return width*clamp(Number(state.lineWidthScale)||1,.5,2.5);}
             function actorTrailAlpha(kind,age){
@@ -3697,6 +3717,7 @@
                 }
                 g.stroke();g.restore();
             }
+            let zoomLabelBoxes=[];
             function drawNode(a,p,alpha,w,h){
                 if(p.x<-40||p.x>w+40||p.y<-40||p.y>h+40||alpha<.02)return;
                 const k=nodeScale(), portrait=portraitFor(a.name), radius=(portrait?9:3.8)*k;
@@ -3707,7 +3728,7 @@
                 g.font=(10*k)+"px system-ui";const left=a.kind==="tardis" || ((a.lane||1)%2===1);g.textAlign=left?"right":"left";g.textBaseline="middle";
                 g.fillStyle="#e6f0ff";g.shadowColor="#000";g.shadowBlur=3;
                 const tag=a.name+(a.present?"":a.status==="cast unknown"?" ?":" ·");
-                g.fillText(tag,p.x+(left?-1:1)*(radius+5*k),p.y);g.restore();
+                if(state.showLabels&&state.labelMode!=="key"){const x=p.x+(left?-1:1)*(radius+5*k),tw=g.measureText(tag).width,b={x:left?x-tw:x,y:p.y,w:tw};if(state.labelMode==="all"||(!zoomLabelBoxes.some(q=>b.x<q.x+q.w+4&&b.x+b.w+4>q.x&&Math.abs(b.y-q.y)<12*k)&&zoomLabelBoxes.length<40)){g.fillText(tag,x,p.y);zoomLabelBoxes.push(b);}}g.restore();
             }
             // One fixed affine scale for all beats, both directions, and resize.
             // The log in travelDuration affects elapsed animation time only.
@@ -3895,7 +3916,7 @@
                 for(const item of labels){
                     if(used.length>=12)break;
                     if(used.some(p=>Math.abs(p.x-item.p.x)<90&&Math.abs(p.y-item.p.y)<24))continue;
-                    g.fillText(item.text,item.p.x,item.p.y-3);used.push(item.p);
+                    if(state.showLabels)g.fillText(item.text,item.p.x,item.p.y-3);used.push(item.p);
                 }
                 g.restore();
             }
@@ -3956,7 +3977,7 @@
                     drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.transit,3.2,1,project,{x:0,y:0},u=>curvePoint(fs,leg.hi,u),t);
                 }
                 const displayed=leg?(connected?lo.actors:(t<.5?lo.actors:hi.actors)):current.actors;
-                const drawn=new Set();
+                const drawn=new Set(); zoomLabelBoxes=[];
                 for(const [k,a] of displayed){
                     const dest=leg&&connected?hi.actors.get(k):null, path=leg&&connected?hi.paths.find(v=>v.to===dest):null;
                     const ap=path?actorPoint(path,fs,leg.hi,t):a.pos, offset=laneOffset(a,w,h),q=project(ap);
@@ -3973,7 +3994,7 @@
                 const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
                 const q=project(pos),k=nodeScale(),radius=(portraitFor(doctor)?12:6.5)*k;g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2*k;g.shadowColor=g.fillStyle;g.shadowBlur=14;
                 if(!drawPortrait(doctor,q,radius,colors[doctor]||"#38bdf8")){g.beginPath();g.arc(q.x,q.y,radius,0,Math.PI*2);g.fill();g.stroke();}
-                g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";g.fillText(doctor,q.x,q.y-radius-5*k);g.restore();
+                g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";if(state.showLabels){const label=doctor+" · "+current.beat.title;g.strokeStyle="#000";g.lineWidth=4;g.strokeText(label,q.x,q.y-radius-5*k);g.fillText(label,q.x,q.y-radius-5*k);}g.restore();
                 if(!leg && !session.playing && performance.now()>(session.arrivalUntil||0))el("zoomJourneyArrival").style.opacity="0";
             }
             function queue(){if(session&&!raf){last=0;raf=requestAnimationFrame(tick);}}
@@ -4025,9 +4046,10 @@
                 previousCurvePresentation={value:state.curveMode,className:curveButton?.className,title:curveButton?.title};
                 state.curveMode=true;
                 if(curveButton){curveButton.className="phys-btn state-highlight";curveButton.title="Zoom: toggle curved or straight trajectories";}
-                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:0,leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
+                session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
-                panel.hidden=false;panel.style.display="block";
+                panel.hidden=false;panel.style.display="block";state.zoomActive=true;maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
+                el("lineWidthSlider").parentElement.style.display="none";el("pulseSpeedSlider").max="15";el("pulseSpeedSlider").style.width="5.5rem";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
             }
@@ -4035,7 +4057,8 @@
                 if(!session)return;
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
-                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";
+                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
+                el("lineWidthSlider").parentElement.style.display="";el("pulseSpeedSlider").max="3";el("pulseSpeedSlider").style.width="";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;el("pulseSpeedVal").textContent=state.pulseSpeed.toFixed(2)+"×";
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
                 plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
