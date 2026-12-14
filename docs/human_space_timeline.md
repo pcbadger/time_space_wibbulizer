@@ -1,0 +1,43 @@
+# Humans in space: a first evidence timeline (14 Dec 2026)
+
+A research note by Clive, built only from material held here: 6,610 wiki story pages and the species pages in the wiki dumps, 281 story texts (novels and short stories), the planets list and the beat dates. It is evidence and leads, not a ruling: nothing in the data was changed from it. The Dude asked for references to the Human Empire, the Terran Empire and the Galactic Federation, and for conflicts with the Daleks, Cybermen, Sontarans, Rutans and others, to help build a timeline of humans in space (14 Dec 2026 13:46).
+
+Files (facts and counts only; no wiki or story text is stored): `human_space_evidence_v1.csv` (1,201 wiki story pages that name a polity or carry a species category, with the page's own date), `human_space_text_counts_v1.csv` (name counts in 281 story texts, joined to each story's dated beats), `species_events_v1.csv` (56 stories cited by a species page next to a year), `human_space_leads_v1.csv` (25 undated beats whose story names a polity, with the polity's window). Scripts: `human_space_scan.py`, `human_space_texts.py`, `species_events.py`.
+
+## What the names tell us
+
+| Name | Evidence found | Window it suggests | Strength |
+|---|---|---|---|
+| Earth Alliance | Lucifer Rising (2154 to 2155, 7 mentions), Godengine (2157, 3), The Mutant Phase (2158, wiki) | 2150s, the years around the Dalek invasion of Earth; "Death to the Daleks!" (2650) and The Human Factor (5000) use the name too | Medium, one cluster |
+| Earth Empire | Love and War 2570, Cold Fusion 2592, Prisoner of the Daleks 2585, The Havoc of Empires 2679, Ten Little Aliens 2950, The Mutants 2972, Original Sin 2974, So Vile a Sin 2982, The Sorcerer's Apprentice 2992, The Dark Path 3375 (later mention), The Cold Equations 3600 | 2550 to 3400, centre about 2900 (26th to 34th century) | Good: 157 wiki pages, 12 dated stories, 5 texts |
+| Galactic Federation | The Curse of Peladon 3885, The Monster of Peladon 3935, Legacy 3985, Placebo Effect 4000, The Dark Path 3375 (earlier mention) | 3350 to 4000 (about the 34th to 40th century), after the Earth Empire | Good for the end, thin for the start |
+| Human Empire | Out of Time (2550, 2 mentions), a few audio pages; no story text names it twice | Not established. The wiki uses the phrase loosely (62 pages, mostly for the Earth Empire or the Dalek-era Earth) | Weak. Treat "Human Empire" as the wiki's general phrase for the Earth Empire era until a page defining it is exported |
+| Terran Empire | No wiki page and no story text mention it | None | None. The name is not used in these sources; "Earth Empire" is |
+| Earth Federation / Earth Republic / Galactic Empire | 1 to 3 stories each (Uranus 4010, Pureblood 3864, The Colony of Lies 2539, Father Time 1995 as a mention) | No usable window | Too thin |
+| Cyber Wars | The Dimension Riders (2187), Infinite Requiem (2387), Last of the Cybermen (2550) | 2187 to 2550, with Cybermen stories in the future up to about 2950 | Medium |
+| Sontaran-Rutan War | Shakedown (2680, 2 mentions); the Sontaran page cites it from 1522 (War of the Sontarans) through 1605, 1609, 1916 and 2009 | Not bound to humans in space; the war runs across human history | Use for conflicts, not for human space |
+
+## Alien species against human history
+
+Counting stories by their wiki date (and real beat dates), the usual alien powers meet humans mainly on Earth in the 20th and 21st centuries (median years: Daleks about 2050, Cybermen about 2008, Sontarans about 1945, Rutans about 1958, Silurians and Sea Devils about 1950, Judoon about 2010, Autons about 1975), because most Earth-bound television stories sit there. The tails show where humans are in space: Cybermen to about 2950, Daleks to about 4050, Ice Warriors to about 3984 (Peladon, Galactic Federation), Draconians about 2588. The Draconian Empire stories sit in the same 26th century window as the Earth Empire, which fits a human empire in contact with a second one.
+
+## Humans in space: what the evidence supports so far
+
+1. Before the 1950s, human space stories in the wiki are fantasy or fiction-in-fiction (the Moon in 1590, for example), not space travel.
+2. The 2000s to 2100s: near-Earth and Sol system stories (Mars 1912 to 2033 median, Jupiter 2330, Venus 2095): the first real human spaceflight and Mars and Moon bases cluster here.
+3. The 2150s: the Earth Alliance and the Dalek invasion era, with human colony ships and the first named colonies.
+4. 2550 to 3400: the Earth Empire. Human colonies are widespread, Daleks and Cybermen both fight it, and the Doctor's stories of this window (The Mutants 2972, Original Sin 2974) are the anchor.
+5. 3350 to 4000: the Galactic Federation (Peladon stories at 3885 and 3935), with the Earth Empire gone or reduced.
+6. Beyond 4000: scattered colonies and survivors (The Invisible Enemy 5000, Pureblood 3864 to 4997); no polity is named twice.
+
+The planets list agrees in shape: of 102 human-class, non-Sol planet visits with a real story date, 23 sit before 2100, 35 between 2100 and 3000 and 38 from 3000 on, but the early ones are mostly colonies visited by 20th-century-dated beats whose dates are broadcast-era placeholders, so the early part is unreliable and I have not used it.
+
+## Conflicts and leads
+
+- Beats whose story text names the Galactic Federation, Earth Empire, Earth Alliance or Cyber Wars twice or more and that sit outside the polity's window: `human_space_leads_v1.csv` (25 rows; 15 are outside). Verdigris (PDA #43) names the Galactic Federation 23 times but is dated 1893, and Father Time names a Galactic Empire 5 times at 1995: both are mentions or visits, not settings, so no conflict is claimed.
+- Species pages that cite a story next to a year that is more than 50 years from the beat's real date (18 stories in `species_events_v1.csv`): for example The Dimension Riders (page 2387, beat 2186.9), The Ultimate Adventure (1988 against 2489), Destiny of the Doctors (1940 against 2310), Kill the Moon (1986 against 2049.5), The Janus Conjunction (2190 against 3180), Plague of the Daleks (5000 against 4450). Some are the species page mis-reading a story; each needs the story page.
+- 20 pool beats named in species pages next to a year (Sontaran, Cyberman and Dalek pages): leads only.
+
+## What would sharpen it (for the next dump)
+
+Pages not in the dumps: Human Empire, Earth Empire, Galactic Federation, Earth Alliance, Cyberwar/Cyber Wars, Dalek invasion of Earth, Sontaran-Rutan War, Rutan, Ice Warrior, Draconian Empire, and the `Dalek` and `Cyberman` history sections by century (the Dalek and Cyberman pages are in the dumps but cite few stories next to a year). Exporting them with `tardisExportTitlesV2` would let the polity windows rest on definitions, not mentions.
