@@ -1196,3 +1196,7 @@ The Dude asked for every reference to a distance or travel time from Earth, the 
 **Scene gap check (The Dude, 14 Dec 2026).** `pass6_scene_gaps_v1.csv` lists every monster or new cast name that is tagged on an earlier and a later beat of the same story but not on a beat between them, for the 101 multi-beat stories that have scene-located beats: 24 gaps in 13 stories. Nothing was removed. A name comes off a beat only when someone confirms it is not in that beat (The Dude's rule), and a name is added where confirmed present.
 
 **Ruling: Logopolis visions (The Dude, 14 Dec 2026).** Daleks, Cybermen (and Cyberleader) and the two Guardians appear in Logopolis only as a vision, so they do not count. They are removed from every Logopolis beat through `pass6_exclusions_v1.csv`, read by the pass 6 step in `build_v2.py` (3 beats changed: 117a, 117c, 117d; Time Lords stay). Add a row to that file for any later "does not count" ruling.
+
+## Seven ambiguous Eighth Doctor placements: independent research (14 Dec 2026)
+
+Chas asked for independent research on the seven beats whose two neighbours differ. `eighth_ambiguous_seven_research_v1.csv` records what the live Tardis Wiki pages say and a recommendation for each (Half Human B, The Colour of Monsters A, Gallifrey: A Rough Guide A, Sleeping Beauty B, Best Seller B, Nettles and Transmission Ends the shared opening before The Dying Days). Research only: `eighth_timeline_v1.csv` and the data files are unchanged until The Dude rules.
