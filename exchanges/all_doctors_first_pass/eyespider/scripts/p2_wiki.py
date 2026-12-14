@@ -118,6 +118,7 @@ def location_fills(M,owner_rows,tok):
         out.append({'beat id':b['id'],'field':'location','location':first,'y':str(y),'year':'','yearLabel':'','source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting: "%s"; %s; match: %s'%(st,ib.get('_src','?'),tier),'fuzzy':'no','band basis':basis,'note':note})
     return out,skip
 
+SAME_WORK={'V2-EIGHTH-0242':'The Dude, 14 Dec 2026 09:56: The Chimes of Midnight is an audio story with a novel adaptation; this row is the novel adaptation'}
 def prov_note(tier,ib,t,b):
     """provenance note: separates a blank infobox Doctor (unknown) from an explicit different Doctor, and a different medium"""
     wd=doc_of_ib(ib.get('doctor',''))
@@ -125,6 +126,7 @@ def prov_note(tier,ib,t,b):
     if tier=='title+media':
         if wd is None: n+='; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)'
         else: n+='; provisional: page is for a different Doctor than this row (same title and media)'
+    elif tier=='doctor+title' and b['id'] in SAME_WORK: n+='; same work confirmed (%s)'%SAME_WORK[b['id']]
     elif tier=='doctor+title':
         n+='; provisional: medium differs (row is %s, page is %s); same work not confirmed'%(b['media'],suffix_media(t) or 'unknown')
     elif tier=='doctor+title+media' and False: pass

@@ -32,13 +32,14 @@ if __name__=='__main__':
         for x in json.load(open(p,encoding='utf-8')).get('beats',[]): fmap[x['id']]=os.path.basename(p)
     for b in allp: b['file']=fmap.get(b['id'],'')
     M=match(W,allp)
-    A={r['beat id'] for r in csv.DictReader(open(D+'pass2_assignments_v1.csv')) if r['field']=='cast'}
+    A={r['beat id'] for r in csv.DictReader(open(D+'pass2_assignments_v1.csv'))}   # beats in the pinned pass 2 pool (any field)
     existing={r['beat id'] for r in csv.DictReader(open(D+'pass2_cast_v1.csv',encoding='utf-8'))}
     chas={r['beat id'] for r in csv.DictReader(open(D+'pass2_assignments_v1.csv')) if r['field']=='cast' and r['owner']=='Chas'}
     out={};skip=collections.Counter()
     for tier,t,ib,cs,b in M:
         x=beats[b['id']]
         if tier=='title': skip['title-only']+=1; continue
+        if b['id'] not in A: skip['outside the pass 2 pool (The Dude 09:56: do not populate every blank-cast beat)']+=1; continue
         if x.get('friends') or x.get('foes') or b['id'] in existing: skip['has cast already']+=1; continue
         if b['media'].lower().startswith('footnote'): skip['footnote row']+=1; continue
         g=b['doctor']
@@ -47,12 +48,11 @@ if __name__=='__main__':
         fr=[n for n in fr if side[n]=='friends']; fo=[n for n in dict.fromkeys(fo+[n for n in names(clean(ib.get('featuring','')),g) if side[n]=='foes'])]
         if not fr and not fo: skip['no cast-list names']+=1; continue
         note='story-level lead from the wiki infobox, not scene-checked; '+prov_note(tier,ib,t,b)
-        if b['id'] not in A: note+='; not in the pinned cast assignment (cast eligibility extends to every beat with blank friends and foes, Clive reading of The Dude 00:54 and 09:40; see build guide 7.54)'
         if b['id'] in chas: note+='; Chas row, filled by Clive at The Dude\'s request (14 Dec 2026); Chas to double-check'
         r={'beat id':b['id'],'friends':'; '.join(fr),'foes':'; '.join(fo),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox companions/featuring/enemy; %s; match: %s'%(ib.get('_src','?'),tier),'note':note}
         if b['id'] not in out or RANK.get(tier,9)<RANK.get(out[b['id']]['locator'].split('match: ')[-1],9): out[b['id']]=r
     rows=list(csv.DictReader(open(D+'pass2_cast_v1.csv',encoding='utf-8')))
-    cols=list(rows[0])
+    cols=['beat id','friends','foes','source','listing','level','locator','note']
     rows+=list(out.values())
     if '--write' in sys.argv:
         w=csv.DictWriter(open(D+'pass2_cast_v1.csv','w',newline='',encoding='utf-8'),cols);w.writeheader();w.writerows(rows)
