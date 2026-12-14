@@ -40,10 +40,11 @@ for f in sorted(glob.glob(D+'*.xml')):
         elif lts==base: cmp_='agree'
         elif 'text' in wl or wl=='uninhabited': cmp_='weak wiki clue differs (list %s, wiki %s)'%(lts,wl)
         else: cmp_='CONFLICT (list %s, wiki %s)'%(lts,wl)
-        rows[t]=[t,lts,wl,'natives: '+nat[:60] if nat else ('category' if hum_cat else ('text' if (hum_txt or alien_txt) else '')),cmp_,'; '.join(docs),'; '.join(era),stories,os.path.basename(f)+' rev '+str(w.LAST_REV.get(t,'?'))]
-w_=csv.writer(open(OUT,'w',newline='',encoding='utf-8'));w_.writerow(['planet','planets list type','wiki clue','wiki clue basis','comparison','Doctors who visited (wiki categories)','era mentioned on page (not necessarily the visit)','stories (infobox)','source'])
+        pu='E-Space' if 'E-Space planets' in cats else ''
+        rows[t]=[pu,t,lts,wl,'natives: '+nat[:60] if nat else ('category' if hum_cat else ('text' if (hum_txt or alien_txt) else '')),cmp_,'; '.join(docs),'; '.join(era),stories,os.path.basename(f)+' rev '+str(w.LAST_REV.get(t,'?'))]
+w_=csv.writer(open(OUT,'w',newline='',encoding='utf-8'));w_.writerow(['pocket universe','planet','planets list type','wiki clue','wiki clue basis','comparison','Doctors who visited (wiki categories)','era mentioned on page (not necessarily the visit)','stories (infobox)','source'])
 for t in sorted(rows): w_.writerow(rows[t])
-c=collections.Counter(r[4].split(' (')[0] for r in rows.values());print(len(rows),c)
-print(collections.Counter(r[2] for r in rows.values()))
+c=collections.Counter(r[5].split(' (')[0] for r in rows.values());print(len(rows),c)
+print(collections.Counter(r[3] for r in rows.values()))
 for r in rows.values():
-    if r[4].startswith('CONFLICT'): print(r[0],r[4],r[3])
+    if r[5].startswith('CONFLICT'): print(r[1],r[5],r[4])

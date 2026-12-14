@@ -57,12 +57,15 @@ def build(planets_path):
     if os.path.exists(cp):
         for r in csv.DictReader(open(cp,encoding='utf-8')):
             n=r['planet'].lower()
+            if r.get('pocket universe')=='E-Space':
+                G[n]=(-2,round(-2-frac_hash(n),2),'E-Space (pocket universe): band -02 (build guide 3.2); wiki planet page category E-Space planets'); continue
             if n in G or re.search(r'\(.*(?:TV|audio|comic|novel|short)',n): continue
             lt=r['planets list type']
             if lt in('human','alien'): continue
             wc=r['wiki clue']
             if wc=='human': G[n]=(11,round(11+frac_hash(n),2),'wiki planet page: human clue (%s), band 11, name-hash fraction below 0.85'%r['wiki clue basis'][:30])
             elif wc=='alien (text only)': G[n]=(12,round(12+frac_hash(n),2),'wiki planet page: alien clue (text), band 12, name-hash fraction below 0.85')
+    G['e-space']=(-2,-2.5,'E-Space (pocket universe): band -02 (build guide 3.2); generic E-Space, middle of the band')
     return G
 if __name__=='__main__':
     import sys

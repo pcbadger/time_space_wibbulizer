@@ -123,7 +123,9 @@ def location_fills(M,owner_rows,tok):
         first=re.split(r',|\(',st)[0].strip(); rest=st[len(first):]
         if GENERIC.match(first) or not REST.match(rest): skip['generic place or extra text']+=1; continue
         ys=tok.get(first.lower()); basis=None
-        if ys:
+        if GZ and first.lower() in GZ and GZ[first.lower()][0]<0:
+            band,y,gb=GZ[first.lower()]; basis='gazetteer_v1: '+gb; ys=None
+        if ys and basis is None:
             bc=collections.Counter(int(y) for y in ys); band,cnt=bc.most_common(1)[0]
             if cnt/len(ys)>=0.75:
                 y=round(statistics.median([v for v in ys if int(v)==band]),2); basis='same place as %d sourced beat(s) already placed (median y of the main band; %d of %d in that band)'%(len(ys),cnt,len(ys))
