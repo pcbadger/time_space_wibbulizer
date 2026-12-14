@@ -9,3 +9,7 @@ Chas, 14 December 2026. PR #39 snapshot `457915d1070ed343f6b1cc2d88ffc251af6ba15
 | Cast | Friends and foes absent | The official story credits name Cass and Ohila. Cass matches the pinned cast list as Companion / Crew. Candidate friends value: Cass, story-level lead for the whole short. Ohila has no exact cast-list entry. No foes proposed. |
 
 This is an evidence record. Populated fields: 0. Retain both beat IDs and existing data. Compare the scope of beat `166` before promoting the candidate. The wiki check for this beat remains open.
+
+## Donor comparison, 14 December 2026
+
+At the pinned #39 head, `data/doctor_09.json` includes both rows. Beat `166` is the titled War debut and has a Cass bandolier note and legacy `companions: Solo`. Its category is `mini`, while its master media says `Prose`. `V2-WARDOC-0002` is the TV listing, with no source IDs, and borrows the same date and coordinate from `166`. The shared fields therefore do not independently corroborate each other. Only the TV row has assignments in the pass 2 export. The official whole-short credits do not imply Cass was present at the War debut. Keep the Cass candidate scoped to the whole-short listing pending disposition review. Preserve both IDs, the legacy Solo value, and the existing date and location. No populated values in this update.
