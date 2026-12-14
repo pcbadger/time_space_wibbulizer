@@ -3901,7 +3901,8 @@
                 });
                 g.save();g.strokeStyle="#c2d5f2";g.lineWidth=.85;
                 // A world-fixed major grid interrupts the repetitive pattern.
-                for(const [segments,alpha] of [[ordinary,.10],[major,.27]]){
+                const thinned=perf.level>=2?[]:perf.level===1?ordinary.filter((_,i)=>i%2===0):ordinary;   // slow machine: half, then none, of the minor grid lines
+                for(const [segments,alpha] of [[thinned,.10],[major,.27]]){
                     g.globalAlpha=alpha;g.beginPath();
                     for(const [p,q] of segments){g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);}
                     g.stroke();
@@ -3947,9 +3948,36 @@
                 for(let y=y0;y<h;y+=gy){g.moveTo(0,y);g.lineTo(w,y);}
                 g.stroke();g.restore();
             }
+            // Adaptive quality (The Dude, 14 Dec 2026): on a slow machine Zoom lowers its canvas resolution (never below 1 pixel per CSS pixel) and thins the 3D grid.
+            // Every 30 animated frames the average frame interval is checked: above 40 ms steps down one level; below 20 ms for four checks in a row steps back up,
+            // and if a step up is immediately slow again that level becomes the floor, for 60 s of animated time or until Zoom is reopened or flips between 2D and 3D. Gaps are counted but capped at 250 ms, so a sustained slow machine (under 4 fps) still steps down while one stray spike barely moves the average; the first frame after the tab was hidden or shown is skipped.
+            const PERF_SCALE=[1,.75,.6,.5];
+            const perf={level:0,floor:0,sum:0,n:0,fast:0,justUp:false,skip:true,age:0,mode:null};
+            document.addEventListener('visibilitychange',()=>{perf.skip=true;});
+            const perfDpr=()=>{const base=Math.min(2,window.devicePixelRatio||1);return Math.max(Math.min(1,base),base*PERF_SCALE[perf.level]);};
+            function perfSample(interval){
+                if(!(interval>0))return perf.level;
+                if(perf.skip){perf.skip=false;return perf.level;}
+                interval=Math.min(250,interval);
+                if(perf.floor>0&&(perf.age+=interval)>60000){perf.floor=0;perf.age=0;}   // cooldown: allow recovery after load changes
+                perf.sum+=interval;perf.n++;
+                if(perf.n<30)return perf.level;
+                const avg=perf.sum/perf.n;perf.sum=0;perf.n=0;
+                if(avg>40){
+                    perf.fast=0;
+                    if(perf.justUp){perf.level=Math.min(PERF_SCALE.length-1,perf.level+1);perf.floor=perf.level;perf.age=0;}
+                    else if(perf.level<PERF_SCALE.length-1)perf.level++;
+                    perf.justUp=false;
+                }else if(avg<20&&perf.level>perf.floor){
+                    perf.justUp=false;
+                    if(++perf.fast>=4){perf.fast=0;perf.level--;perf.justUp=true;}
+                }else{perf.fast=0;perf.justUp=false;}
+                return perf.level;
+            }
+            function perfMode(m){if(perf.mode!==null&&perf.mode!==m){perf.floor=0;perf.age=0;perf.fast=0;perf.justUp=false;}perf.mode=m;}
             function render(){
                 if(!session||!g)return;
-                const rect=panel.getBoundingClientRect(), w=Math.max(1,rect.width),h=Math.max(1,rect.height), dpr=Math.min(2,window.devicePixelRatio||1);
+                const rect=panel.getBoundingClientRect(), w=Math.max(1,rect.width),h=Math.max(1,rect.height), dpr=perfDpr();
                 if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
                 g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
                 const fs=session.frames, leg=session.leg, current=fs[session.index], lo=leg?fs[leg.lo]:current,hi=leg?fs[leg.hi]:current;
@@ -3967,6 +3995,7 @@
                 const ba=bandOf(lo.pos.y),bb=bandOf(hi.pos.y);
                 paintBand(ba,w,h,1);
                 if(ba!==bb)paintBand(bb,w,h,t);
+                perfMode(rotation?1:0);
                 if(rotation)paint3DTravelGrid(pos,project,w,h,sx,sy);else paintTravelGrid(pos,w,h,sx,sy);
                 if(!rotation){g.save();g.globalAlpha=.16;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();g.moveTo(0,h*.48);g.lineTo(w,h*.48);g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();g.restore();}
                 const end=leg?leg.lo:session.index;
@@ -4013,6 +4042,7 @@
             function tick(now){
                 raf=0;if(!session)return;
                 if(now-(session.checked||0)>300){session.checked=now;if(signature(routeOf(getFilteredBeats()))!==session.sig){close();return;}}
+                if(last&&(session.playing||(session.leg&&!session.leg.frozen)))perfSample(now-last);
                 const dt=last?Math.min(80,now-last):0;last=now;
                 const leg=session.leg;
                 if(leg&&!leg.frozen){
@@ -4045,6 +4075,7 @@
                 const route=routeOf(getFilteredBeats());
                 if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
                 stopTour();if(state.pulseAnimId)togglePulse();
+                perf.floor=0;perf.age=0;perf.skip=true;perf.mode=null;   // a fresh Zoom session starts without an inherited floor
                 savedDpadZ=dpad?.style.zIndex||"";
                 previousCurvePresentation={value:state.curveMode,className:curveButton?.className,title:curveButton?.title};
                 state.curveMode=true;
@@ -4086,7 +4117,7 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,refresh,previewAudio,routeOf,buildFrames,sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
+            return {close,refresh,previewAudio,routeOf,buildFrames,perfSample,perf:()=>({...perf,scale:PERF_SCALE[perf.level],dpr:perfDpr()}),perfReset:()=>{Object.assign(perf,{level:0,floor:0,sum:0,n:0,fast:0,justUp:false,skip:false,age:0,mode:null});},sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
