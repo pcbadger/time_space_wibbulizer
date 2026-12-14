@@ -24,17 +24,17 @@ Counting stories by their wiki date (and real beat dates), the usual alien power
 ## Humans in space: what the evidence supports so far
 
 1. Before the 1950s, human space stories in the wiki are fantasy or fiction-in-fiction (the Moon in 1590, for example), not space travel.
-2. The 2000s to 2100s: near-Earth and Sol system stories (Mars 1912 to 2033 median, Jupiter 2330, Venus 2095): the first real human spaceflight and Mars and Moon bases cluster here.
+2. The 2000s to 2100s: near-Earth and Sol system stories (Mars stories: earliest 1912, median 2033; Sol system median 2250; Jupiter 2330; Venus 2095): the first real human spaceflight and Mars and Moon bases cluster here.
 3. The 2150s: the Earth Alliance and the Dalek invasion era, with human colony ships and the first named colonies.
 4. 2550 to 3400: the Earth Empire. Human colonies are widespread, Daleks and Cybermen both fight it, and the Doctor's stories of this window (The Mutants 2972, Original Sin 2974) are the anchor.
 5. 3350 to 4000: the Galactic Federation (Peladon stories at 3885 and 3935), with the Earth Empire gone or reduced.
 6. Beyond 4000: scattered colonies and survivors (The Invisible Enemy 5000, Pureblood 3864 to 4997); no polity is named twice.
 
-The planets list agrees in shape: of 102 human-class, non-Sol planet visits with a real story date, 23 sit before 2100, 35 between 2100 and 3000 and 38 from 3000 on, but the early ones are mostly colonies visited by 20th-century-dated beats whose dates are broadcast-era placeholders, so the early part is unreliable and I have not used it.
+The planets list agrees in shape: of 102 human-class, non-Sol planet visits with a real story date, 27 sit before 2100, 33 between 2100 and 2999 and 42 from 3000 on, but the early ones are mostly colonies visited by 20th-century-dated beats whose dates are broadcast-era placeholders, so the early part is unreliable and I have not used it.
 
 ## Conflicts and leads
 
-- Beats whose story text names the Galactic Federation, Earth Empire, Earth Alliance or Cyber Wars twice or more and that sit outside the polity's window: `human_space_leads_v1.csv` (25 rows; 15 are outside). Verdigris (PDA #43) names the Galactic Federation 23 times but is dated 1893, and Father Time names a Galactic Empire 5 times at 1995: both are mentions or visits, not settings, so no conflict is claimed.
+- Beats whose story text names the Galactic Federation, Earth Empire, Earth Alliance or Cyber Wars twice or more and that sit outside the polity's window: `human_space_leads_v1.csv` (25 rows; 12 sit inside the window and 13 outside). Verdigris (PDA #43) names the Galactic Federation 23 times but is dated 1893, and Father Time names a Galactic Empire 5 times at 1995: both are mentions or visits, not settings, so no conflict is claimed.
 - Species pages that cite a story next to a year that is more than 50 years from the beat's real date (18 stories in `species_events_v1.csv`): for example The Dimension Riders (page 2387, beat 2186.9), The Ultimate Adventure (1988 against 2489), Destiny of the Doctors (1940 against 2310), Kill the Moon (1986 against 2049.5), The Janus Conjunction (2190 against 3180), Plague of the Daleks (5000 against 4450). Some are the species page mis-reading a story; each needs the story page.
 - 20 pool beats named in species pages next to a year (Sontaran, Cyberman and Dalek pages): leads only.
 
