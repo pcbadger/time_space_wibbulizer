@@ -3428,9 +3428,33 @@
             };
             const dash = {vortex:[], local:[6,4], space:[16,4,3,4], stationary:[2,5], scoop:[3,3], eddy:[4,3,1,3], variant:[2,4], origin:[], branch:[5,5], unknown:[]};
             const isDoctor = b => Object.prototype.hasOwnProperty.call(colors,b.doctor);
-            const routeOf = beats => beats.filter(b => isDoctor(b) && !b.isEcho && !b.isVariant && !b.branchId &&
+            // Timeline branches (branchId ending in a capital letter, e.g. "eighth-A") play inside Zoom: trunk up to the divergence beat,
+            // the whole branch, then a hop back to the divergence beat and the rest of the trunk. Other branchIds stay out of Zoom.
+            const zoomBranchOf = b => /-[A-Z]$/.test(b.branchId || "") ? b.branchId : null;
+            const branchLabel = id => String(id||"").replace(/^.*-([A-Z])$/,"Timeline $1");
+            const withBranchHops = list => {
+                const groups = new Map();
+                list.forEach(b => { if (b.branchId) { if (!groups.has(b.branchId)) groups.set(b.branchId, []); groups.get(b.branchId).push(b); } });
+                if (!groups.size) return list;
+                const main = list.filter(b => !b.branchId), after = new Map(), loose = [];
+                groups.forEach((g, id) => {
+                    let anchor = main.find(m => m.beatId === g[0].branchFromId);
+                    if (!anchor) anchor = main.filter(m => list.indexOf(m) < list.indexOf(g[0])).pop() || null;
+                    if (!anchor) { loose.push(g); return; }
+                    if (!after.has(anchor)) after.set(anchor, []);
+                    after.get(anchor).push([id, g]);
+                });
+                const out = [];
+                loose.forEach(g => out.push(...g));
+                main.forEach(m => {
+                    out.push(m);
+                    (after.get(m) || []).forEach(([id, g]) => { out.push(...g); out.push({ ...m, zoomHop: true, zoomHopFrom: id }); });
+                });
+                return out;
+            };
+            const routeOf = beats => withBranchHops(beats.filter(b => isDoctor(b) && !b.isEcho && (!b.isVariant || zoomBranchOf(b)) && (!b.branchId || zoomBranchOf(b)) &&
                 !/^(non-plot|nonphysical|companion|variant)/i.test(b.plotScope || "") &&
-                Number.isFinite(+b.year) && Number.isFinite(+b.y));
+                Number.isFinite(+b.year) && Number.isFinite(+b.y)));
             const keyOf = b => (b.series || b.doctor) + ":" + b.beatId;
             const signature = route => route.map(keyOf).join("|");
             const regenOrder=["1st Doctor","2nd Doctor","3rd Doctor","4th Doctor","5th Doctor","6th Doctor","7th Doctor","8th Doctor","War Doctor","9th Doctor","10th Doctor","11th Doctor","12th Doctor","13th Doctor","14th Doctor","15th Doctor"];
@@ -3618,12 +3642,12 @@
                 if(!session)return;
                 const f=session.frames[session.index], b=f.beat, leg=session.leg;
                 el("zoomJourneyBand").textContent=bandName(b.y);
-                el("zoomJourneyTitle").textContent=b.title;
+                el("zoomJourneyTitle").textContent=(b.zoomHop?"↩ Hop back to the divergence: ":"")+b.title;
                 const arrival=el("zoomJourneyArrival");
                 arrival.textContent=b.location+"\n"+b.yearLabel;
                 arrival.style.opacity=leg?"0":"0.5";
                 el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
-                    (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(b.event?" · "+b.event:"");
+                    (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(zoomBranchOf(b)?" · "+branchLabel(b.branchId):"")+(b.zoomHop?" · back from "+branchLabel(b.zoomHopFrom):"")+(b.event?" · "+b.event:"");
                 el("zoomJourneyCounter").textContent=(session.index+1)+" / "+session.frames.length;
                 plotButtons.forEach(btn=>{btn.textContent=session.playing?"⏸":"▶";btn.title=session.playing?"Pause Zoom journey":"Resume Zoom journey";btn.setAttribute("aria-label",btn.title);});
                 const counter=el("stepCounter");if(counter)counter.textContent="ZOOM "+(session.index+1)+" / "+session.frames.length;

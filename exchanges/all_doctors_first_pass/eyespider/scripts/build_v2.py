@@ -339,6 +339,17 @@ for fname in sorted(out):
         k = 0
         for x in beats:
             if x['v2'].get('masterOrder') is not None: k += 1; x['v2']['masterOrder'] = k
+        # Timeline A is a divergent branch for the viewer and for Zoom (The Dude, 14 Dec 2026 16:20): branchId eighth-A (replaces the legacy 8th-eda), branching from the last beat of the shared opening
+        last_shared = [x for x in beats if tlr[x['id']]['timeline'] == 'shared'][-1]
+        first_a = True
+        for x in beats:
+            if tlr[x['id']]['timeline'] == 'A':
+                if x.get('branchId') and x['branchId'] != '8th-eda': continue
+                x['v2']['legacyBranchId'] = x.get('branchId'); x['branchId'] = 'eighth-A'
+                if first_a: x['branchFromId'] = last_shared['id']; first_a = False
+                else: x.pop('branchFromId', None)
+            elif x.get('branchId') == '8th-eda':
+                x['v2']['legacyBranchId'] = x.pop('branchId'); x.pop('branchFromId', None)
         stats['Eighth Doctor timeline blocks'] = dict(Counter(tlr[x["id"]]["timeline"] for x in beats))
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
