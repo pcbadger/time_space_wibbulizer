@@ -12,7 +12,8 @@ d.sort(key=lambda b:b['_eo'])
 NL=re.compile(r'\b(Fitz|Anji|Trix|Sam Jones|Izzy|Izzy Sinclair|Compassion)\b',re.I)
 TW=re.compile(r'time war|\bwar doctor\b|night of the doctor|valeyard|dalek emperor',re.I)
 SHARED=re.compile(r'^(162a-8|162b-8|163|V2-EIGHTH-0002|V2-EIGHTH-0003|EDA-01[ab]|VNA-61B[ab])$')
-def tx(b): return ' '.join(str(b.get(k) or '') for k in('title','era','location','yearLabel','note','event'))
+# The Dude 15:57: the War in Heaven (The Taking of Planet 5, Faction Paradox) is not the Time War; the old label 'Time War Preview' on that beat does not count
+def tx(b): return re.sub(r'Time War Preview','War in Heaven',' '.join(str(b.get(k) or '') for k in('title','era','location','yearLabel','note','event')),flags=re.I)
 def comp(b): return ' '.join(str(b.get(k) or '') for k in('friends','companions'))
 def dwm(era):
     m=re.search(r'DWM (\d+)',era); return int(m.group(1)) if m else None
