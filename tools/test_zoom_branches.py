@@ -45,6 +45,21 @@ with sync_playwright() as p:
         return {n: h.length, fallback: h.length && h[0].zoomHopFallback, normalFallback: GraphLordZoom.routeOf(all).filter(x => x.zoomHop).every(x => !x.zoomHopFallback), noTrunkHops: r2.filter(x => x.zoomHop).length, trunkOnlyHops: r3.filter(x => x.zoomHop).length}; }""")
     check("divergence beat filtered out: one hop to the nearest earlier trunk beat, flagged as a fallback", fb["n"] == 1 and fb["fallback"] and fb["normalFallback"], str(fb))
     check("no trunk or no branch in the route: no hop frame and no error", fb["noTrunkHops"] == 0 and fb["trunkOnlyHops"] == 0, str(fb))
+    # adaptive quality (14 Dec 2026): slow frames lower the Zoom canvas resolution and thin the 3D grid; fast frames bring them back; a failed step up sets a floor
+    pf = pg.evaluate("""() => { const Z = GraphLordZoom, out = {}; Z.close(); Z.perfReset();   // no live playback or earlier slow frames mixed into the test
+        const feed = (ms, n) => { for (let i = 0; i < n; i++) Z.perfSample(ms); return Z.perf().level; };
+        out.start = Z.perf().level; out.ignoredGap = (feed(300, 90), Z.perf().level);
+        out.slow1 = feed(60, 30); out.slow2 = feed(60, 30); out.slow3 = feed(60, 30); out.slow4 = feed(60, 30); out.cap = out.slow4;
+        out.dprFloor = Z.perf().dpr >= Math.min(1, window.devicePixelRatio || 1);
+        const win = (ms) => feed(ms, 30);
+        const before = Z.perf().level; let windows = 0; while (Z.perf().level === before && windows < 20) { win(15); windows++; }
+        out.windowsToStepUp = windows; out.afterUp = Z.perf().level; out.justUp = Z.perf().justUp;
+        win(60); out.afterSlow = Z.perf().level; out.floor = Z.perf().floor;
+        for (let i = 0; i < 12; i++) win(15); out.noRetry = Z.perf().level;
+        return out; }""")
+    check("slow frames step quality down one level per 30 frames, to a limit of 3", pf["start"] == 0 and pf["slow1"] == 1 and pf["slow2"] == 2 and pf["slow3"] == 3 and pf["cap"] == 3, str(pf))
+    check("gaps over 250 ms (hidden tab) are ignored and the canvas never drops below 1 pixel per CSS pixel", pf["ignoredGap"] == 0 and pf["dprFloor"], str(pf))
+    check("four fast checks in a row step back up; a slow window right after sets a floor that holds", pf["windowsToStepUp"] == 4 and pf["afterUp"] == 2 and pf["justUp"] and pf["afterSlow"] == 3 and pf["floor"] == 3 and pf["noRetry"] == 3, str(pf))
     pg.close()
     pg, errs = load(b, "doctor_03")
     n_main = pg.evaluate("GraphLordZoom.routeOf(getFilteredBeats()).length"); n_exp = pg.evaluate("getFilteredBeats().filter(b=>!b.branchId&&!b.isEcho&&!b.isVariant&&!/^(non-plot|nonphysical|companion|variant)/i.test(b.plotScope||'')&&Number.isFinite(+b.year)&&Number.isFinite(+b.y)&&Object.prototype.hasOwnProperty.call(GraphLordZoom.colors,b.doctor)).length")

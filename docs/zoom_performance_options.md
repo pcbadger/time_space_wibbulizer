@@ -32,3 +32,17 @@ Removing shadows, text, curves or dashes (no effect), or reducing the number of 
 ## Next steps
 
 Run `python3 tools/bench_zoom.py --dpr 2 --3d` on a real low-spec laptop and a tablet before and after options 1 and 2, and keep the numbers with the PR. An `?perf=1` on-screen frame-rate readout would make field testing easier.
+
+## Built (14 Dec 2026, on the PR for options 1 and 2)
+
+Options 1 and 2 are in `index.html`. Zoom measures the average frame interval every 30 animated frames. Above 40 ms it steps down a level (canvas scale 1, 0.75, 0.6, 0.5 of the screen's pixel ratio, never below 1 pixel per CSS pixel); at level 1 half of the minor 3D grid lines are dropped, at level 2 and beyond all of them (the major lines stay). Four fast checks (under 20 ms) in a row step back up one level; if the step up is slow again, that level becomes the floor until the page is reloaded. Gaps over 250 ms (a hidden tab) are ignored.
+
+Measured with `tools/bench_zoom.py`, software rendering, 1800 by 900, all Doctors:
+
+| Case | Before | After |
+|---|---|---|
+| 2D, pixel ratio 1 | 60 frames a second | 60 (level stays 0) |
+| 2D, pixel ratio 2 | 56 | 59 (level stays 0) |
+| 3D, pixel ratio 2 | 6.6 | settles at level 2 within about 7 s, then 40 to 50 (24 averaged over the first 8 s including the slow start) |
+
+Tests: `tools/test_zoom_branches.py` (step down, limit of 3, ignored gaps, step up after four fast checks, floor after a slow step up) and `tools/test_zoom.js` (89 checks) pass, as do the other two suites. Still to do: run the benchmark on a real low-spec machine; the thresholds (40 ms, 20 ms, 30 frames) are first guesses.

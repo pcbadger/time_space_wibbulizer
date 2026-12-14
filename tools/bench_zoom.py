@@ -24,7 +24,7 @@ with sync_playwright() as p:
     if "--3d" in sys.argv: pg.evaluate("document.getElementById('btn3D').click()"); pg.wait_for_timeout(1500)
     pg.evaluate("window.__f=0;(function l(){window.__f++;requestAnimationFrame(l)})()"); pg.wait_for_timeout(8000)
     r["stylesheet_stand_in_used"] = bool(pg.evaluate("!!window.__cssStandIn")); r["device_pixel_ratio"] = dpr; r["three_d"] = "--3d" in sys.argv
-    r["playback_fps"] = round(pg.evaluate("window.__f") / 8, 1)
+    r["adaptive_quality_level_at_end"] = pg.evaluate("GraphLordZoom.perf().level"); r["playback_fps"] = round(pg.evaluate("window.__f") / 8, 1)
     prof = c.send("Profiler.stop")["profile"]; nodes = {n["id"]: n for n in prof["nodes"]}; tot = js = 0
     for sid, d in zip(prof["samples"], prof["timeDeltas"]):
         fn = nodes[sid]["callFrame"]["functionName"]; tot += d
