@@ -600,14 +600,14 @@
       "era": "Audio • Battlegrounds",
       "title": "The Keeper of Light",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2451.0,
-      "yearLabel": "~2451 (inferred, not a story date)",
+      "year": 2450.2,
+      "yearLabel": "2450.2 (set in a dream: date of the previous story, Forged in Fire (The War Doctor Begins); Tardis Wiki category; plotting placeholder, not a story date)",
       "y": 12.42,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -625,8 +625,9 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Forged in Fire (The War Doctor Begi\" and \"He Who Fights With Monsters (The Wa\" in the master order"
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Keeper of Light (audio story) (wiki dump) | level 4 | category tag ['dream']; Tardis-categories-20261214101755.xml rev 3825546; match: title+media",
+        "notes": "wiki page \"The Keeper of Light (audio story)\" (Tardis-categories-20261214101755.xml rev 3825546); infobox doctor: War Doctor; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -2735,10 +2736,10 @@
       "category": "comic",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 12.42,
-      "year": 2014.0,
-      "yearLabel": "~2014 (inferred, not a story date)",
+      "year": 2015.4,
+      "yearLabel": "2015.4 (set entirely in the TARDIS: date of the previous story, Doctor Who: Legacy (War Doctor Chapters), neighbours not in date order; Tardis Wiki category; plotting placeholder)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic"
       ],
@@ -2751,9 +2752,10 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Doctor Who: Legacy\" and \"The Judas Goatee\" in the master order",
-        "multiDoctorStory": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Pull to Open (comic story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214100958.xml rev 3820432; match: title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"Pull to Open (comic story)\" (Tardis-categories-20261214100958.xml rev 3820432); infobox doctor: Eleventh Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -4318,14 +4320,14 @@
       "era": "Prose",
       "title": "Nine Minutes Past Four",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2463.0,
-      "yearLabel": "~2463 (inferred, not a story date)",
+      "year": 1912.5,
+      "yearLabel": "1912.5 (set entirely in the TARDIS: date of the next story, Battle Scars, neighbours not in date order; Tardis Wiki category; plotting placeholder)",
       "y": 3.52,
       "transit": "vortex",
       "category": "novel",
       "doctor": "9th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel",
         "transit-default-unverified",
@@ -4343,9 +4345,10 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "inferred",
-        "dateSource": "inferred: same year as the nearest later dated beat \"The Day of the Doctor\"",
-        "multiDoctorStory": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Nine Minutes Past Four (short story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214101510.xml rev 3861421; match: title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"Nine Minutes Past Four (short story)\" (Tardis-categories-20261214101510.xml rev 3861421); infobox doctor: Fourth Doctor, Ninth Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -7609,8 +7612,8 @@
       "era": "Short Story • Doctor Who Files (2006)",
       "title": "The Red Bicycle (Doctor Who Files: The Ninth Doctor)",
       "location": "England — Suburban Street & Childhood Bicycle (1990s / 2005)",
-      "year": 2005.18,
-      "yearLabel": "Early 2005 CE (Doctor Who Files — Justin Richards)",
+      "year": 1998.5,
+      "yearLabel": "1998 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces Early 2005 CE (Doctor Who Files — Justin Richards)",
       "y": 3.515,
       "transit": "vortex",
       "companions": "Solo",
@@ -7635,7 +7638,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat SS-9-TRB",
         "dateStatus": "existing",
-        "dateSource": "JSON beat SS-9-TRB"
+        "dateSource": "JSON beat SS-9-TRB",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -9577,8 +9584,8 @@
       "era": "Novel • BBC 9th Dr #04",
       "title": "The Deviant Strain",
       "location": "Europe — Soviet Sub Base, Barents Sea (1953)",
-      "year": 1953.6,
-      "yearLabel": "1953 CE (BBC 9th Novel #04)",
+      "year": 2006.5,
+      "yearLabel": "2006 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 1953 CE (BBC 9th Novel #04)",
       "y": 5.29,
       "transit": "vortex",
       "companions": "Rose Tyler, Captain Jack Harkness",
@@ -9603,7 +9610,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-9-04",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-9-04"
+        "dateSource": "JSON beat NOV-9-04",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {

@@ -144,10 +144,10 @@
       "location": "Time Vortex — Copper TARDIS Console (June 2010)",
       "y": -3.0,
       "transit": "vortex",
-      "year": 2010.49,
-      "yearLabel": "~2010 CE (matched from JSON beat 216b1 (2 candidates, first used); not verified)",
+      "year": 2010.5,
+      "yearLabel": "2010 CE (Tardis Wiki dump infobox setting: \"The Doctor's TARDIS; Leadworth, 25 June, 2010\"; story-level, scene not checked)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -160,9 +160,12 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat 216b1 (2 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 216b1 (2 candidates, first used)"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Meanwhile in the TARDIS (home video) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214131056-part01.xml rev 3844727; match: doctor+title",
+        "notes": "wiki page \"Meanwhile in the TARDIS (home video)\" (Tardis-categories-20261214131056-part01.xml rev 3844727); infobox doctor: Eleventh Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Meanwhile in the TARDIS (home video) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214131056-part01.xml rev 3844727; match: doctor+title"
+      },
+      "friends": "Amy Pond"
     },
     {
       "id": "216b1",
@@ -619,8 +622,8 @@
       "era": "Novel • BBC NSA #37 (11th #01)",
       "title": "Apollo 23",
       "location": "The Moon — Secret US Lunar Base (1970s)",
-      "year": 1974.5,
-      "yearLabel": "1974 CE (BBC NSA #01 — The Moon)",
+      "year": 2010.5,
+      "yearLabel": "2010 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 1974 CE (BBC NSA #01 — The Moon)",
       "y": 8.42,
       "transit": "vortex",
       "companions": "Amy Pond",
@@ -645,7 +648,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-11-NSA01",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-11-NSA01"
+        "dateSource": "JSON beat NOV-11-NSA01",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -758,8 +765,8 @@
       "era": "Short Story • Official Annual 2011",
       "title": "The Runaway Train (Official Annual 2011)",
       "location": "England — Steam Express & Temporal Track (1930s)",
-      "year": 1934.5,
-      "yearLabel": "1934 CE (Official Annual 2011)",
+      "year": 1864.5,
+      "yearLabel": "1864 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 1934 CE (Official Annual 2011)",
       "y": 3.495,
       "transit": "vortex",
       "companions": "Amy Pond",
@@ -784,7 +791,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat SS-11-ANN11",
         "dateStatus": "existing",
-        "dateSource": "JSON beat SS-11-ANN11"
+        "dateSource": "JSON beat SS-11-ANN11",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1433,8 +1444,8 @@
       "era": "Novel • BBC NSA #42 (11th #06)",
       "title": "The Glamour Chase",
       "location": "England — Country House & Alien Relics (2010)",
-      "year": 2010.51,
-      "yearLabel": "2010 CE (BBC NSA #06)",
+      "year": 1936.5,
+      "yearLabel": "1936 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 2010 CE (BBC NSA #06)",
       "y": 3.49,
       "transit": "vortex",
       "companions": "Amy Pond, Rory Williams",
@@ -1459,7 +1470,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-11-NSA06",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-11-NSA06"
+        "dateSource": "JSON beat NOV-11-NSA06",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1934,12 +1949,12 @@
       "title": "Good as Gold",
       "doctor": "11th Doctor",
       "category": "mini",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.62,
-      "year": 2246.0,
-      "yearLabel": "~2246 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
+      "year": 2012.5,
+      "yearLabel": "2012 CE (Tardis Wiki dump infobox setting: \"The Doctor's TARDIS, 2012\"; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "mini"
       ],
@@ -1950,11 +1965,15 @@
         "media": "Video",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Supernature\" and \"Vincent and the Doctor\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Good as Gold (TV story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS, 2012\"; Tardis-categories-20261214131056-part01.xml rev 3701951; match: doctor+title",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Good as Gold (TV story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214131056-part01.xml rev 3701951; match: doctor+title",
+        "notes": "wiki page \"Good as Gold (TV story)\" (Tardis-categories-20261214131056-part01.xml rev 3701951); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is TV); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Good as Gold (TV story)\" (Tardis-categories-20261214131056-part01.xml rev 3701951); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is TV); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "pass2Cast": "fan wiki | listing: Good as Gold (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214131056-part01.xml rev 3701951; match: doctor+title"
+      },
+      "friends": "Amy Pond"
     },
     {
       "id": "row1420",
@@ -2032,14 +2051,14 @@
       "era": "Comic • DWA 169",
       "title": "Money Troubles",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2069.0,
-      "yearLabel": "~2069 (inferred, not a story date)",
+      "year": 40450.0,
+      "yearLabel": "the 405th century (midpoint 40450.0; Tardis Wiki category \"Stories set in the 405th century\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 3.62,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -2057,8 +2076,9 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Supernature\" and \"Vincent and the Doctor\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Money Troubles (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3795357; match: doctor+title+media",
+        "notes": "wiki page \"Money Troubles (comic story)\" (Tardis-categories-20261214100958.xml rev 3795357); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: Money Troubles (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3795357; match: doctor+title+media"
       },
       "friends": "Amy Pond"
@@ -2411,14 +2431,14 @@
       "era": "Interactive • Adventure Games",
       "title": "Tardis",
       "location": "Hedgewick's World (planet; Tardis Wiki planets list)",
-      "year": 3392.0,
-      "yearLabel": "~3392 (inferred, not a story date)",
+      "year": 2250.0,
+      "yearLabel": "the 23rd century (midpoint 2250.0; Tardis Wiki category \"Stories set in the 23rd century\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 11.78,
       "transit": "vortex",
       "category": "game",
       "doctor": "11th Doctor",
       "locationConfidence": "pass 2 (planets list)",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "game",
         "transit-default-unverified",
@@ -2436,11 +2456,13 @@
         ],
         "locationStatus": "pass 2: planets list",
         "locationSource": "planets list | listing: planets visited by the Eleventh Doctor: Hedgewick's World (story Tardis) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Collector\" and \"The Golden Ones\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: TARDIS (video game) (wiki dump) | level 4 | category tag; Tardis-categories-20261214131056-part01.xml rev 3855787; match: doctor+title",
         "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
-        "notes": "planets list names the planet for the story, not the scene"
-      }
+        "notes": "planets list names the planet for the story, not the scene; wiki page \"TARDIS (video game)\" (Tardis-categories-20261214131056-part01.xml rev 3855787); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Interactive, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: TARDIS (video game) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214131056-part01.xml rev 3855787; match: doctor+title"
+      },
+      "friends": "Amy Pond"
     },
     {
       "id": "GL01-0029",
@@ -3594,8 +3616,8 @@
       "era": "Comic • DWA 188",
       "title": "Wave Machine",
       "location": "Smilonda (planet; Tardis Wiki planet list, owner-authoritative)",
-      "year": 2250.0,
-      "yearLabel": "the 23rd century (midpoint 2250.0; Tardis Wiki infobox setting; period only, plotting proxy; story-level, scene not checked)",
+      "year": 42250.0,
+      "yearLabel": "the 423rd century (midpoint 42250.0; Tardis Wiki category \"Stories set in the 423rd century\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 12.0,
       "transit": "vortex",
       "category": "comic",
@@ -3624,7 +3646,7 @@
         "locationStatus": "existing",
         "locationSource": "first-pass CM07-0046",
         "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Wave Machine (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3816781; match: doctor+title+media",
+        "dateSource": "fan wiki | listing: Wave Machine (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3816781; match: doctor+title+media",
         "notes": "wiki page \"Wave Machine (comic story)\" (Tardis-categories-20261214100958.xml rev 3816781); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: Wave Machine (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3816781; match: doctor+title+media"
       },
@@ -3636,8 +3658,8 @@
       "era": "Short Story • Twelve Doctors of Christmas (2016)",
       "title": "A Fairy Tale Life (Twelve Doctors of Christmas)",
       "location": "England — Winter Village & Festive Wish (2013)",
-      "year": 2013.374,
-      "yearLabel": "Dec 2013 CE (Twelve Doctors of Christmas — Jacqueline Rayner)",
+      "year": 7850.0,
+      "yearLabel": "the 79th century (midpoint 7850.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces Dec 2013 CE (Twelve Doctors of Christmas — Jacqueline Rayner",
       "y": 3.52,
       "transit": "vortex",
       "companions": "Clara Oswald",
@@ -3662,7 +3684,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat SS-11-12DOC",
         "dateStatus": "existing",
-        "dateSource": "JSON beat SS-11-12DOC"
+        "dateSource": "JSON beat SS-11-12DOC",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -4429,10 +4455,10 @@
       "location": "United Kingdom & Planet — UNIT Mount Snowdon Base & Crimson Planet (2010 — 11th Doctor Crossover)",
       "y": 4.36,
       "transit": "vortex",
-      "year": 2010.83,
-      "yearLabel": "~2011 CE (matched from JSON beat SPIN-SJA-403; not verified)",
+      "year": 1951.73,
+      "yearLabel": "1951.73 (set entirely in the TARDIS: interpolated between Vastra Investigates (The Snowm and Death of the Doctor; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -4445,9 +4471,10 @@
         "sourceIds": [],
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat SPIN-SJA-403",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat SPIN-SJA-403",
-        "newBeat": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Death of the Doctor (promotional TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3602248; match: doctor+title",
+        "newBeat": true,
+        "notes": "wiki page \"Death of the Doctor (promotional TV story)\" (Tardis-20261214095252.xml rev 3602248); infobox doctor: Eleventh Doctor; provisional: medium differs (row is footnote (scene in another story), page is TV); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -4459,10 +4486,10 @@
       "location": "The Doctor's TARDIS",
       "y": -2.12,
       "transit": "vortex",
-      "year": 2010.83,
-      "yearLabel": "~2011 CE (matched from JSON beat SPIN-SJA-403; not verified)",
+      "year": 1981.12,
+      "yearLabel": "1981.12 (set entirely in the TARDIS: interpolated between Vastra Investigates (The Snowm and Death of the Doctor; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -4475,10 +4502,10 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Death of the Doctor (promotional TV story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-20261214095252.xml rev 3602248; match: doctor+title+media",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat SPIN-SJA-403",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Death of the Doctor (promotional TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3602248; match: doctor+title+media",
         "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
-        "notes": "wiki page \"Death of the Doctor (promotional TV story)\" (Tardis-20261214095252.xml rev 3602248); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
+        "notes": "wiki page \"Death of the Doctor (promotional TV story)\" (Tardis-20261214095252.xml rev 3602248); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Death of the Doctor (promotional TV story)\" (Tardis-20261214095252.xml rev 3602248); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -4888,8 +4915,8 @@
       "era": "Novel • BBC NSA #49 (11th #13)",
       "title": "Borrowed Time",
       "location": "Greater London — City of London Financial District (2011)",
-      "year": 2011.665,
-      "yearLabel": "2011 CE (BBC NSA #13)",
+      "year": 2007.5,
+      "yearLabel": "2007 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 2011 CE (BBC NSA #13)",
       "y": 1.452,
       "transit": "vortex",
       "companions": "Amy Pond, Rory Williams",
@@ -4914,7 +4941,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-11-NSA13",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-11-NSA13"
+        "dateSource": "JSON beat NOV-11-NSA13",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -5433,8 +5464,8 @@
       "era": "Novel • 2-in-1 Series #02 (Part 2)",
       "title": "The Good, the Bad and the Alien (2-in-1 Vol. 2)",
       "location": "Earth — American Old West Frontier (1870s)",
-      "year": 1875.4,
-      "yearLabel": "1875 CE (2-in-1 Series #02)",
+      "year": 1861.5,
+      "yearLabel": "1861 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 1875 CE (2-in-1 Series #02)",
       "y": 6.535,
       "transit": "vortex",
       "companions": "Amy Pond, Rory Williams",
@@ -5459,7 +5490,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-11-2IN1-02B",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-11-2IN1-02B"
+        "dateSource": "JSON beat NOV-11-2IN1-02B",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -5537,8 +5572,8 @@
       "era": "Novel • 2-in-1 Series #02 (Part 1)",
       "title": "System Wipe (2-in-1 Vol. 2)",
       "location": "Greater London — London Data-Grid & Cyber-Code (2010)",
-      "year": 2010.512,
-      "yearLabel": "2010 CE (2-in-1 Series #02)",
+      "year": 2222.5,
+      "yearLabel": "2222 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 2010 CE (2-in-1 Series #02)",
       "y": 1.445,
       "transit": "vortex",
       "companions": "Amy Pond, Rory Williams",
@@ -5563,7 +5598,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-11-2IN1-02A",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-11-2IN1-02A"
+        "dateSource": "JSON beat NOV-11-2IN1-02A",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -5643,12 +5682,12 @@
       "title": "Bad Night",
       "doctor": "11th Doctor",
       "category": "mini",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.62,
-      "year": 5052.0,
-      "yearLabel": "~5052 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
+      "year": 1908.25,
+      "yearLabel": "1908.25 (set entirely in the TARDIS: interpolated between Ripper's Curse and Extra Time; Tardis Wiki category; plotting placeholder, not a story date)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "mini"
       ],
@@ -5659,11 +5698,15 @@
         "media": "Video",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Tales of Trenzalore (The Eleventh D\" and \"Paradox Lost\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Bad Night (home video) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214131056-part01.xml rev 3822114; match: doctor+title",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Bad Night (home video) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214131056-part01.xml rev 3822114; match: doctor+title",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"Bad Night (home video)\" (Tardis-categories-20261214131056-part01.xml rev 3822114); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Bad Night (home video)\" (Tardis-categories-20261214131056-part01.xml rev 3822114); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Bad Night (home video) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214131056-part01.xml rev 3822114; match: doctor+title"
+      },
+      "friends": "Amy Pond; Rory Williams"
     },
     {
       "id": "P31-1274",
@@ -6254,10 +6297,10 @@
       "category": "mini",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 3.62,
-      "year": 1234.0,
-      "yearLabel": "~1234 (inferred, not a story date)",
+      "year": 1994.5,
+      "yearLabel": "1994 CE (Tardis Wiki dump infobox setting: \"The TARDIS, 1994\"; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "mini"
       ],
@@ -6270,9 +6313,12 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"They Think It's All Over\" and \"The Underwater War\" in the master order"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Good Night (home video) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214131056-part01.xml rev 3822118; match: doctor+title",
+        "notes": "wiki page \"Good Night (home video)\" (Tardis-categories-20261214131056-part01.xml rev 3822118); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Good Night (home video) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214131056-part01.xml rev 3822118; match: doctor+title"
+      },
+      "friends": "Amy Pond"
     },
     {
       "id": "V2-ELEVEN-0166",
@@ -6693,8 +6739,8 @@
       "era": "Novel • BBC NSA #44 (11th #08)",
       "title": "Dead of Winter",
       "location": "Europe — Riviera Sanatorium & Zombie Plague (1926 CE)",
-      "year": 1926.1,
-      "yearLabel": "1926 CE (BBC NSA #08)",
+      "year": 1783.5,
+      "yearLabel": "1783 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 1926 CE (BBC NSA #08)",
       "y": 5.185,
       "transit": "vortex",
       "companions": "Amy Pond, Rory Williams",
@@ -6719,7 +6765,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-11-NSA08",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-11-NSA08"
+        "dateSource": "JSON beat NOV-11-NSA08",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -7837,14 +7887,14 @@
       "era": "Comic • Titan FCBD 2016",
       "title": "Obsessions",
       "location": "The Doctor's TARDIS",
-      "year": 1881.0,
-      "yearLabel": "~1881 (inferred, not a story date)",
+      "year": 1957.83,
+      "yearLabel": "1957.83 (set entirely in the TARDIS: interpolated between The Doctor Shops for Angels and Vengeance of the Stones; Tardis Wiki category; plotting placeholder, not a story date)",
       "y": -2.12,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -7862,10 +7912,10 @@
         ],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Obsessions (comic story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214100958.xml rev 3793399; match: doctor+title+media",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Comfort of the Good\" and \"The Judas Goatee / The One\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Obsessions (comic story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214100958.xml rev 3793399; match: doctor+title+media",
         "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
-        "notes": "wiki page \"Obsessions (comic story)\" (Tardis-categories-20261214100958.xml rev 3793399); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
+        "notes": "wiki page \"Obsessions (comic story)\" (Tardis-categories-20261214100958.xml rev 3793399); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Obsessions (comic story)\" (Tardis-categories-20261214100958.xml rev 3793399); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -9010,8 +9060,8 @@
       "era": "Comic • DWA 217",
       "title": "Hot Stuff!",
       "location": "Mercury (planet; Tardis Wiki planets list)",
-      "year": 6650.0,
-      "yearLabel": "the 67th century (midpoint 6650.0; Tardis Wiki infobox setting; period only, plotting proxy; story-level, scene not checked)",
+      "year": 36650.0,
+      "yearLabel": "the 367th century (midpoint 36650.0; Tardis Wiki category \"Stories set in the 367th century\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 11.57,
       "transit": "vortex",
       "category": "comic",
@@ -9037,7 +9087,7 @@
         "locationStatus": "pass 2: planets list",
         "locationSource": "planets list | listing: planets visited by the Eleventh Doctor: Mercury (story Hot Stuff!) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Hot Stuff! (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3843790; match: doctor+title+media",
+        "dateSource": "fan wiki | listing: Hot Stuff! (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3843790; match: doctor+title+media",
         "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
         "notes": "planets list names the planet for the story, not the scene; wiki page \"Hot Stuff! (comic story)\" (Tardis-categories-20261214100958.xml rev 3843790); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: Hot Stuff! (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3843790; match: doctor+title+media"
@@ -10274,12 +10324,12 @@
       "title": "Prequel to Let's Kill Hitler",
       "doctor": "11th Doctor",
       "category": "tv",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.62,
-      "year": 1745.0,
-      "yearLabel": "~1745 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
+      "year": 1805.33,
+      "yearLabel": "1805.33 (set entirely in the TARDIS: interpolated between A Good Man Goes to War (1. Pic and Hello!; Tardis Wiki category; plotting placeholder, not a story date)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -10290,11 +10340,15 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"A Good Man Goes to War\" and \"Let's Kill Hitler\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Prequel to Let's Kill Hitler (webcast) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214131056-part01.xml rev 3645838; match: doctor+title",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Prequel to Let's Kill Hitler (webcast) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214131056-part01.xml rev 3645838; match: doctor+title",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"Prequel to Let's Kill Hitler (webcast)\" (Tardis-categories-20261214131056-part01.xml rev 3645838); infobox doctor: Eleventh Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Prequel to Let's Kill Hitler (webcast)\" (Tardis-categories-20261214131056-part01.xml rev 3645838); infobox doctor: Eleventh Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Prequel to Let's Kill Hitler (webcast) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214131056-part01.xml rev 3645838; match: doctor+title"
+      },
+      "friends": "Amy Pond"
     },
     {
       "id": "V2-ELEVEN-0265",
@@ -10656,14 +10710,14 @@
       "era": "Comic • DWA 234",
       "title": "Funny Phone Call!",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2012.0,
-      "yearLabel": "~2012 (inferred, not a story date)",
+      "year": 3313.83,
+      "yearLabel": "3313.83 (set entirely in the TARDIS: interpolated between The Moon of Lost Hope and The Deadly Mutant; Tardis Wiki category; plotting placeholder, not a story date)",
       "y": 3.62,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -10681,8 +10735,9 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Let's Kill Hitler\" and \"Night Terrors\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Funny Phone Call! (comic story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214100958.xml rev 3810842; match: doctor+title+media",
+        "notes": "wiki page \"Funny Phone Call! (comic story)\" (Tardis-categories-20261214100958.xml rev 3810842); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: Funny Phone Call! (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3810842; match: doctor+title+media"
       },
       "friends": "Amy Pond; Rory Williams"
@@ -12378,14 +12433,14 @@
       "era": "Comic • DWA 263",
       "title": "Ghosts of the Never-Were",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2010.0,
-      "yearLabel": "~2010 (inferred, not a story date)",
+      "year": 1912.5,
+      "yearLabel": "1912.5 (set in a dream: date of the previous story, The Demons of Repton Abbey; Tardis Wiki category; plotting placeholder, not a story date)",
       "y": 3.62,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -12403,8 +12458,9 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Magic of the Angels\" and \"Buying Time\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Ghosts of the Never-were (comic story) (wiki dump) | level 4 | category tag ['dream']; Tardis-categories-20261214100958.xml rev 3840480; match: doctor+title+media",
+        "notes": "wiki page \"Ghosts of the Never-were (comic story)\" (Tardis-categories-20261214100958.xml rev 3840480); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: Ghosts of the Never-were (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3840480; match: doctor+title+media"
       },
       "friends": "Amy Pond; Rory Williams"
@@ -14777,10 +14833,10 @@
       "location": "The Doctor's TARDIS",
       "y": -2.12,
       "transit": "vortex",
-      "year": 2011.75,
-      "yearLabel": "~2012 CE (matched from JSON beat SHORT-11-DITOA; not verified)",
+      "year": 1999.69,
+      "yearLabel": "1999.69 (set entirely in the TARDIS: interpolated between Doctor Who and the Horror of C and Death Is the Only Answer (Conf; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "mini"
       ],
@@ -14793,10 +14849,10 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Death Is the Only Answer (TV story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-20261214095252.xml rev 3813043; match: doctor+title",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat SHORT-11-DITOA",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Death Is the Only Answer (TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3813043; match: doctor+title",
         "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
-        "notes": "wiki page \"Death Is the Only Answer (TV story)\" (Tardis-20261214095252.xml rev 3813043); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is TV); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
+        "notes": "wiki page \"Death Is the Only Answer (TV story)\" (Tardis-20261214095252.xml rev 3813043); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is TV); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Death Is the Only Answer (TV story)\" (Tardis-20261214095252.xml rev 3813043); infobox doctor: Eleventh Doctor; provisional: medium differs (row is Video, page is TV); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -15345,10 +15401,10 @@
       "category": "novel",
       "location": "The Doctor's TARDIS",
       "y": -2.12,
-      "year": 3292.0,
-      "yearLabel": "~3292 (inferred, not a story date)",
+      "year": 1829.71,
+      "yearLabel": "1829.71 (set entirely in the TARDIS: interpolated between A Delusion of Witches and Asylum of the Daleks Prequel; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -15361,10 +15417,10 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: The Fabulous, Fantastic Gallery of Characters That Nearly Made It Into Closing Time but Didn't for Some Reason (short story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214101510.xml rev 3774636; match: doctor+title+media",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Inforarium\" and \"Asylum of the Daleks Prequel\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Fabulous, Fantastic Gallery of Characters That Nearly Made It Into Closing Time but Didn't for Some Reason (short story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214101510.xml rev 3774636; match: doctor+title+media",
         "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
-        "notes": "wiki page \"The Fabulous, Fantastic Gallery of Characters That Nearly Made It Into Closing Time but Didn't for Some Reason (short story)\" (Tardis-categories-20261214101510.xml rev 3774636); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
+        "notes": "wiki page \"The Fabulous, Fantastic Gallery of Characters That Nearly Made It Into Closing Time but Didn't for Some Reason (short story)\" (Tardis-categories-20261214101510.xml rev 3774636); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Fabulous, Fantastic Gallery of Characters That Nearly Made It Into Closing Time but Didn't for Some Reason (short story)\" (Tardis-categories-20261214101510.xml rev 3774636); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -16485,14 +16541,14 @@
       "era": "Comic",
       "title": "An Ood Thing to Say",
       "location": "Outer solar system",
-      "year": 2013.0,
-      "yearLabel": "~2013 (inferred, not a story date)",
+      "year": 1972.68,
+      "yearLabel": "1972.68 (set entirely in the TARDIS: interpolated between Bus Replacement TARDIS and The Silence in the Snow (Twelv; Tardis Wiki category; plotting placeholder, not a story date)",
       "y": 10.5,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
       "locationConfidence": "lead only",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -16510,8 +16566,9 @@
         ],
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass CM28-0020",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Pond Life (Parts 1–5)\" and \"The Silence in the Snow (Twelve Ang\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: An Ood Thing to Say (comic story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214100958.xml rev 3642106; match: doctor+title+media",
+        "notes": "wiki page \"An Ood Thing to Say (comic story)\" (Tardis-categories-20261214100958.xml rev 3642106); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: An Ood Thing to Say (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3642106; match: doctor+title+media"
       },
       "friends": "Amy Pond; Rory Williams"
@@ -16558,10 +16615,10 @@
       "category": "tv",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 3.62,
-      "year": 2013.0,
-      "yearLabel": "~2013 (inferred, not a story date)",
+      "year": 1962.5,
+      "yearLabel": "1962.5 (set in a dream: date of the previous story, Bus Replacement TARDIS; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -16574,8 +16631,9 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Pond Life (Parts 1–5)\" and \"The Silence in the Snow (Twelve Ang\" in the master order"
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Prequel to Asylum of the Daleks (webcast) (wiki dump) | level 4 | category tag ['dream', 'tardis']; Tardis-categories-20261214131025-part01.xml rev 3829458; match: doctor+title",
+        "notes": "wiki page \"Prequel to Asylum of the Daleks (webcast)\" (Tardis-categories-20261214131025-part01.xml rev 3829458); infobox doctor: Eleventh Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -17422,14 +17480,14 @@
       "era": "Comic • DWA 287",
       "title": "Dawn of Time!",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2013.0,
-      "yearLabel": "~2013 (inferred, not a story date)",
+      "year": 2012.59,
+      "yearLabel": "2012.59 (set entirely in the TARDIS: interpolated between The Power of Three (1. Amy & R and The Angels Take Manhattan (1. ; Tardis Wiki category; plotting placeholder, not a story date)",
       "y": 3.62,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -17447,8 +17505,9 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Power of Three\" and \"The Angels Take Manhattan\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Dawn of Time! (comic story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214100958.xml rev 3813441; match: doctor+title+media",
+        "notes": "wiki page \"Dawn of Time! (comic story)\" (Tardis-categories-20261214100958.xml rev 3813441); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: Dawn of Time! (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3813441; match: doctor+title+media"
       },
       "friends": "Amy Pond; Rory Williams"
@@ -22445,10 +22504,10 @@
       "category": "tv",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 3.62,
-      "year": 1953.0,
-      "yearLabel": "~1953 (inferred, not a story date)",
+      "year": 2013.38,
+      "yearLabel": "2013.38 (set entirely in the TARDIS: date of the previous story, She Said, He Said (The Name of the Docto, neighbours not in date order; Tardis Wiki category; plotting placeholder)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -22461,8 +22520,9 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"She Said, He Said\" and \"Clarence and the Whispermen\" in the master order"
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: A Night with the Stars (TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3637069; match: doctor+title+media",
+        "notes": "wiki page \"A Night with the Stars (TV story)\" (Tardis-20261214095252.xml rev 3637069); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -22854,10 +22914,10 @@
       "category": "tv",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 3.62,
-      "year": 2260.0,
-      "yearLabel": "~2260 (inferred, not a story date)",
+      "year": 1997.12,
+      "yearLabel": "1997.12 (set entirely in the TARDIS: interpolated between Dead Man's Hand and Normality; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -22870,8 +22930,9 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time Trick\" and \"The Day of the Doctor\" in the master order",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The History of the Doctor (TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3631822; match: doctor+title+media",
+        "notes": "wiki page \"The History of the Doctor (TV story)\" (Tardis-20261214095252.xml rev 3631822); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "pass2Cast": "fan wiki | listing: The History of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3631822; match: doctor+title+media"
       },
       "friends": "Clara Oswald"

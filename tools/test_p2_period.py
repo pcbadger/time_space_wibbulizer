@@ -27,6 +27,7 @@ eq('1900s in 20th',w.period_from_tags(['Stories set in the 1900s','Stories set i
 eq('1900s not in 19th',w.period_from_tags(['Stories set in the 1900s','Stories set in the 19th century']),None)
 eq('two decades = range',w.period_from_tags(['Stories set in the 1960s','Stories set in the 1970s']),None)
 eq('century 20 bounds',(w.period_from_tags(['Stories set in the 20th century'])[1]>1900.0,w.period_from_tags(['Stories set in the 20th century'])[2]),(True,2000))
+eq('392nd century',sp('Morestra, 392nd century')[0],39150.0)
 # precise year tag beats a period
 eq('year tag',w.year_from_tags(['Stories set in 1975','Stories set in the 1970s','Stories set in the 20th century']),1975)
 eq('year tag disagrees with decade',w.year_from_tags(['Stories set in 1985','Stories set in the 1970s']),None)

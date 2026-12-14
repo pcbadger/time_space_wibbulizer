@@ -57,7 +57,7 @@ def year_from_tags(cs):
     """one 'Stories set in YYYY' tag, with every decade or century tag agreeing with it; otherwise None (more than one year means a likely split)"""
     ys=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in (\d{1,4})',c)] if m]
     ds=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{3,4})s',c)] if m]
-    cn=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{1,2})(?:st|nd|rd|th) century',c)] if m]
+    cn=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{1,3})(?:st|nd|rd|th) century',c)] if m]
     if len(set(ys))!=1: return None
     y=ys[0]
     if any(not(d<=y<d+10) for d in ds): return None
@@ -67,12 +67,12 @@ def ordn(n): return '%d%s'%(n,'th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.
 def period_from_tags(cs):
     """no single year: one decade tag (century tag agreeing) -> decade midpoint; else one century tag -> century midpoint; several decades or centuries (a range) -> None. Returns (mid, lo, hi, text) """
     ds=sorted({int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{3,4})s',c)] if m})
-    cn=sorted({int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{1,2})(?:st|nd|rd|th) century',c)] if m})
+    cn=sorted({int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{1,3})(?:st|nd|rd|th) century',c)] if m})
     if len(ds)==1 and len(cn)<=1 and (not cn or (cn[0]-1)*100<=ds[0]<=cn[0]*100-10): d=ds[0]; return d+5.0,d,d+9.99,'the %ds'%d
     if len(ds)==0 and len(cn)==1: c=cn[0]; return (c-1)*100+50.0,(c-1)*100+0.01,c*100,'the %s century'%ordn(c)
     return None
 QUAL=re.compile(r'\b(early|mid|late|end of|beginning of|start of|turn of)\b|prehistor|\bBC\b|stone age|dawn of',re.I)
-PER=re.compile(r'(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)\s+century|(?:the\s+)?(\d{3,4})s\b',re.I)
+PER=re.compile(r'(?:the\s+)?(\d{1,3})(?:st|nd|rd|th)\s+century|(?:the\s+)?(\d{3,4})s\b',re.I)
 def period_from_setting(st):
     """one century or decade phrase, with or without a place ("Cornwall, 1970s"). Returns (mid,lo,hi,text); None if no period phrase;
     the string 'qualifier' if the setting narrows it (early/late/mid) or names prehistory; 'several' if it names more than one period or date."""

@@ -3,6 +3,7 @@
 import sys,os,glob,csv,json,collections
 os.environ.setdefault('GL_REPO',os.getcwd()); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import p2_wiki
+from p2_pool import stat,POOL_DATE
 from p2_wiki import *
 R=os.environ['GL_REPO']+'/';D=R+'docs/eyespider_combined_list/'
 fs=sorted(glob.glob('/home/claude/private_text_sources/wiki_dumps/*.xml'))
@@ -10,7 +11,7 @@ P=[]
 for p in sorted(glob.glob(R+'data/doctor_*.json'))+[R+'data/spinoffs.json',R+'data/variants_apocrypha.json']:
     for x in json.load(open(p,encoding='utf-8'))['beats']:
         v=x['v2']; yl=(x.get('yearLabel') or '').lower(); ds=v.get('dateStatus','')
-        pd=p2_wiki.stat(ds) in p2_wiki.POOL_DATE or 'proxy' in yl or 'placeholder' in yl if hasattr(p2_wiki,'POOL_DATE') else False
+        pd=stat(ds) in POOL_DATE or 'proxy' in yl or 'placeholder' in yl
         P.append(dict(id=x['id'],file=os.path.basename(p),doctor=x.get('doctor') or '',title=x['title'],media=v.get('media',''),year=x.get('year'),yl=x.get('yearLabel',''),pd=pd,ds=ds,dsrc=v.get('dateSource','') or '',p2=ds.startswith('pass 2')))
 M=match(load(fs),P)
 out=[];seen=set()
