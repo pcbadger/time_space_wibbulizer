@@ -35,6 +35,16 @@ with sync_playwright() as p:
     ins = pg.evaluate("GraphLordZoom.inspect()")
     check("Zoom opens on the branched route with one frame per route item", ins and ins["count"] == len(r), "%s frames" % (ins and ins["count"]))
     check("no JavaScript errors in doctor_08", not errs, str(errs[:2]))
+    # hop back restores the cast of the divergence beat (14 Dec 2026): characters from Timeline A must not carry into the trunk
+    hp = pg.evaluate("""() => { const route = GraphLordZoom.routeOf(getFilteredBeats()); const fr = GraphLordZoom.buildFrames(route, []);
+        const i = route.findIndex(x => x.zoomHop); const k = fr.findIndex(f => !f.beat.zoomHop && f.beat.beatId === route[i].beatId);
+        return {before: fr[i-1].actors.size, hop: fr[i].actors.size, anchor: fr[k].actors.size, same: [...fr[i].actors.keys()].sort().join('|') === [...fr[k].actors.keys()].sort().join('|'), paths: fr[i].paths.length}; }""")
+    check("hop frame restores the divergence beat's cast and TARDIS state", hp["same"] and hp["hop"] == hp["anchor"] and hp["hop"] < hp["before"] and hp["paths"] == 0, str(hp))
+    fb = pg.evaluate("""() => { const all = getFilteredBeats(); const r = GraphLordZoom.routeOf(all.filter(b => b.beatId !== 'VNA-61Bb')); const h = r.filter(x => x.zoomHop);
+        const r2 = GraphLordZoom.routeOf(all.filter(b => b.branchId === 'eighth-A')); const r3 = GraphLordZoom.routeOf(all.filter(b => !b.branchId));
+        return {n: h.length, fallback: h.length && h[0].zoomHopFallback, normalFallback: GraphLordZoom.routeOf(all).filter(x => x.zoomHop).every(x => !x.zoomHopFallback), noTrunkHops: r2.filter(x => x.zoomHop).length, trunkOnlyHops: r3.filter(x => x.zoomHop).length}; }""")
+    check("divergence beat filtered out: one hop to the nearest earlier trunk beat, flagged as a fallback", fb["n"] == 1 and fb["fallback"] and fb["normalFallback"], str(fb))
+    check("no trunk or no branch in the route: no hop frame and no error", fb["noTrunkHops"] == 0 and fb["trunkOnlyHops"] == 0, str(fb))
     pg.close()
     pg, errs = load(b, "doctor_03")
     n_main = pg.evaluate("GraphLordZoom.routeOf(getFilteredBeats()).length"); n_exp = pg.evaluate("getFilteredBeats().filter(b=>!b.branchId&&!b.isEcho&&!b.isVariant&&!/^(non-plot|nonphysical|companion|variant)/i.test(b.plotScope||'')&&Number.isFinite(+b.year)&&Number.isFinite(+b.y)&&Object.prototype.hasOwnProperty.call(GraphLordZoom.colors,b.doctor)).length")
