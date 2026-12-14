@@ -239,6 +239,44 @@ stats['foes added'] = len(_seen)
 hdr_label = {i + 1: '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
 manifest = []
 total = 0
+# ---- date and location pass 2 (build guide 7.54): fills and no-source statuses are read from CSV; the build is the only writer ----
+POOL_LOC = ('inferred', 'placeholder', 'matched', 'existing (lead only)')
+POOL_DATE = ('inferred', 'placeholder', 'interpolated', 'matched', 'no date available')
+def in_pool(b, field):
+    v = b.get('v2', {})
+    if field == 'location': return status_class(v.get('locationStatus', '')) in POOL_LOC or (v.get('locationStatus', '') or '').startswith('no ')
+    return status_class(v.get('dateStatus', '')) in POOL_DATE or 'proxy' in (b.get('yearLabel') or '').lower() or 'placeholder' in (b.get('yearLabel') or '').lower()
+P2F = D + 'pass2_fills_v1.csv'
+p2_applied = collections.Counter() if 'collections' in globals() else __import__('collections').Counter()
+if os.path.exists(P2F):
+    allb = {b['id']: b for fn in out for _, b in out[fn]}
+    seen = set()
+    for r in csv.DictReader(open(P2F, encoding='utf-8-sig')):
+        b = allb.get(r['beat id']); assert b is not None, 'pass 2 fill for an unknown beat ' + r['beat id']
+        fld = r['field']; assert fld in ('location', 'date'), fld
+        assert (r['beat id'], fld) not in seen, 'two pass 2 fills for ' + r['beat id'] + ' ' + fld; seen.add((r['beat id'], fld))
+        assert in_pool(b, fld), 'pass 2 fill on a beat/field that is not in the pool: %s %s' % (r['beat id'], fld)
+        fz = r['fuzzy'].strip().lower() == 'yes'
+        stat = 'pass 2%s: %s' % (' fuzzy' if fz else '', r['source'])
+        ref = '%s | listing: %s | level %s | %s' % (r['source'], r['listing'], r['level'], r['locator'])
+        if fld == 'location':
+            b['location'] = r['location']; b['y'] = float(r['y']); b['locationConfidence'] = 'pass 2' + (' fuzzy' if fz else '') + ' (' + r['source'] + ')'
+            b['v2']['locationStatus'] = stat; b['v2']['locationSource'] = ref
+            if r['band basis']: b['v2']['bandBasis'] = r['band basis']
+        else:
+            b['year'] = float(r['year']) if '.' in r['year'] else int(r['year']); b['yearLabel'] = r['yearLabel']; b['dateConfidence'] = 'pass 2' + (' fuzzy' if fz else '') + ' (' + r['source'] + ')'
+            b['v2']['dateStatus'] = stat; b['v2']['dateSource'] = ref
+        if r['note']: b['v2']['notes'] = (b['v2'].get('notes', '') + '; ' if b['v2'].get('notes') else '') + r['note']
+        p2_applied[fld + (' fuzzy' if fz else '')] += 1
+P2N = D + 'pass2_nosource_v1.csv'
+if os.path.exists(P2N):
+    allb = {b['id']: b for fn in out for _, b in out[fn]}
+    for r in csv.DictReader(open(P2N, encoding='utf-8-sig')):
+        b = allb.get(r['beat id']); assert b is not None, 'pass 2 status for an unknown beat ' + r['beat id']
+        assert r['status'] in ('unsourced after pass 2', 'wiki not checked (rate limit)'), r['status']
+        assert in_pool(b, r['field']), 'pass 2 status on a field not in the pool: %s %s' % (r['beat id'], r['field'])
+        b['v2'].setdefault('pass2', {})[r['field']] = r['status']; p2_applied['status ' + r['status']] += 1
+print('pass 2', dict(p2_applied))
 # beat-level corrections and added beats from the Third Doctor inventory PR #12 (re-entered on version 2, The Dude 13 Dec 23:57)
 CORR = {}
 for r in csv.DictReader(open(D + 'beat_corrections_v1.csv', encoding='utf-8-sig')):

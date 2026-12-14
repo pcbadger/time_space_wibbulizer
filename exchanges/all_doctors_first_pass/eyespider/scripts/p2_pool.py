@@ -1,0 +1,37 @@
+# builds the pass 2 pool list (beat, statuses) from data/ and matches pool beats to the private text files
+import glob,json,os,re,csv,difflib
+exec(open('/home/claude/eyespider_scripts/apply_open.py').read().split('P=list')[0])
+P='/home/claude/private_text_sources/'
+def stat(s): return (s or '').split(':')[0].strip()
+POOL_LOC=('inferred','placeholder','matched','existing (lead only)'); POOL_DATE=('inferred','placeholder','interpolated','matched','no date available')
+def pool(repo='/home/claude/af_wt/'):
+    out=[]
+    for p in sorted(glob.glob(repo+'data/doctor_*.json'))+[repo+'data/spinoffs.json',repo+'data/variants_apocrypha.json']:
+        for x in json.load(open(p,encoding='utf-8'))['beats']:
+            v=x['v2'];yl=(x.get('yearLabel') or '').lower()
+            pl=stat(v.get('locationStatus')) in POOL_LOC
+            pd=stat(v.get('dateStatus')) in POOL_DATE or 'proxy' in yl or 'placeholder' in yl
+            if v.get('locationStatus','').startswith('pass 2') : pl=False
+            if v.get('dateStatus','').startswith('pass 2') : pd=False
+            if pl or pd: out.append(dict(id=x['id'],file=os.path.basename(p),doctor=x.get('doctor') or x.get('series') or '',title=x['title'],media=v.get('media',''),loc=x['location'],y=x.get('y'),year=x.get('year'),yl=x.get('yearLabel',''),pl=pl,pd=pd,row=v.get('masterRow','')))
+    return out
+def textfiles():
+    T=[]
+    for f in glob.glob(P+'nov/*.txt')+glob.glob(P+'ss/*.txt'):
+        n=os.path.basename(f)[:-4].split('__',1)[1]
+        n=re.sub(r'^\d+\s*-\s*','',n); n=re.sub(r'\s+-\s+[^-]+$','',n); n=re.sub(r'^Doctor Who - ','',n).replace('_',"'")
+        T.append((n,f))
+    return T
+if __name__=='__main__':
+    pl=pool(); print(len(pl), sum(x['pl'] for x in pl), sum(x['pd'] for x in pl))
+    T=textfiles(); tk={nk(n):(n,f) for n,f in T}
+    ex=[];fz=[]
+    for b in pl:
+        t=re.sub(r'\s*\(.*$','',b['title'])
+        if nk(t) in tk: ex.append((b,tk[nk(t)]))
+        else:
+            c=difflib.get_close_matches(nk(t),list(tk),n=1,cutoff=0.88)
+            if c and b['media'] in('Novel','Prose','Short story','Short Story'): fz.append((b,tk[c[0]]))
+    print('exact',len(ex),'fuzzy',len(fz))
+    json.dump([(b,t) for b,t in ex],open('/tmp/p2_exact.json','w'));json.dump([(b,t) for b,t in fz],open('/tmp/p2_fuzzy.json','w'))
+    for b,t in ex[:100]: print(b['doctor'][:9],'|',b['title'][:45],'|',b['media'],'| L',int(b['pl']),'D',int(b['pd']),'|',t[0][:30])

@@ -4106,14 +4106,14 @@
       "id": "CM05-0017",
       "era": "Comic • Hulk Presents 10",
       "title": "The Enlightenment of Ly-Chee the Wise",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Tora (planet; Tardis Wiki planets list)",
       "year": 1976.0,
       "yearLabel": "~1976 (inferred, not a story date)",
-      "y": 6.14,
+      "y": 12.18,
       "transit": "vortex",
       "category": "comic",
       "doctor": "7th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "comic",
@@ -4130,10 +4130,12 @@
         "sourceIds": [
           "CM05-0017"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Seventh Doctor: Tora (story The Enlightenment of Ly-Chee the Wise) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Seventh Doctor: Operation Volca\" and \"Stairway to Heaven\" in the master order"
+        "dateSource": "interpolated between \"The Seventh Doctor: Operation Volca\" and \"Stairway to Heaven\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -8784,14 +8786,14 @@
       "id": "P31-0880",
       "era": "Short story • ST: Monsters",
       "title": "Last Rites",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Epajaenda (planet; Tardis Wiki planets list)",
       "year": 1937.0,
       "yearLabel": "~1937 (inferred, not a story date)",
-      "y": 6.14,
+      "y": 12.46,
       "transit": "vortex",
       "category": "short",
       "doctor": "7th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -8808,10 +8810,12 @@
         "sourceIds": [
           "P31-0880"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Seventh Doctor: Epajaenda (story Last Rites) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type alien",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"Timewyrm: Genesys\" in the master order"
+        "dateSource": "interpolated between \"Time of the Daleks\" and \"Timewyrm: Genesys\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -9359,14 +9363,14 @@
       "id": "row1349",
       "era": "Audio • Short Trips 6.X",
       "title": "Forever Fallen",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Elysium 7 (planet; Tardis Wiki planets list)",
       "year": -7499034.0,
       "yearLabel": "~-7499034 (inferred, not a story date)",
-      "y": 6.14,
+      "y": 11.73,
       "transit": "vortex",
       "category": "audio",
       "doctor": "7th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -9383,10 +9387,12 @@
         "sourceIds": [
           "row1349"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Seventh Doctor: Elysium 7 (story Forever Fallen) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type human",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Grief\" and \"Cat's Cradle: Time's Crucible\" in the master order"
+        "dateSource": "interpolated between \"The Grief\" and \"Cat's Cradle: Time's Crucible\" in the master order",
+        "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -9573,10 +9579,10 @@
       "location": "England — Crook Marsham (1968)",
       "y": 3.56,
       "transit": "vortex",
-      "year": 1968.8,
-      "yearLabel": "~1969 CE (matched from JSON beat VNA-08; not verified)",
+      "year": 1968.98,
+      "yearLabel": "23 December 1968 CE (text: \"December 23, 1968\", \"Christmas 1968\")",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (story text)",
       "flags": [
         "audio"
       ],
@@ -9589,8 +9595,9 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat VNA-08",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat VNA-08"
+        "dateStatus": "pass 2: story text",
+        "dateSource": "story text | listing: Nightshade (New Adventures novel) | level 3 | private text file (epub, not in git); quote in the label",
+        "notes": "novel text; this row is the Big Finish audio adaptation (medium differs); replaces the donor year 1969"
       }
     },
     {
@@ -10375,10 +10382,10 @@
       "location": "Planet Sakkrat",
       "y": 12.19,
       "transit": "vortex",
-      "year": 2680.0,
-      "yearLabel": "~2680 CE (matched from JSON beat VNA-11 (2 candidates, first used); not verified)",
+      "year": 2680,
+      "yearLabel": "2680 CE (text: \"one ordinary day in 2680\")",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (story text)",
       "flags": [
         "audio"
       ],
@@ -10391,8 +10398,9 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat VNA-11 (2 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat VNA-11 (2 candidates, first used)"
+        "dateStatus": "pass 2: story text",
+        "dateSource": "story text | listing: The Highest Science (New Adventures novel) | level 3 | private text file (epub, not in git); quote in the label",
+        "notes": "novel text; this row is the Big Finish audio adaptation (medium differs)"
       }
     },
     {
@@ -11370,14 +11378,14 @@
       "id": "P31-0566",
       "era": "Short story • Decalog 2",
       "title": "Question Mark Pyjamas",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Ribos (planet; Tardis Wiki planets list)",
       "year": 2437.0,
       "yearLabel": "~2437 (inferred, not a story date)",
-      "y": 6.14,
+      "y": 12.61,
       "transit": "vortex",
       "category": "short",
       "doctor": "7th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (planets list)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -11394,10 +11402,12 @@
         "sourceIds": [
           "P31-0566"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Seventh Doctor: Ribos (story Question Mark Pyjamas) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type alien",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Tragedy Day\" and \"Cuckoo\" in the master order"
+        "dateSource": "interpolated between \"Tragedy Day\" and \"Cuckoo\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction reused from an existing beat at this planet",
+        "notes": "planets list names the planet for the story, not the scene"
       }
     },
     {
@@ -11640,10 +11650,10 @@
       "location": "Planet Menaxus",
       "y": 11.71,
       "transit": "vortex",
-      "year": 3985.0,
-      "yearLabel": "~3985 CE (matched from JSON beat VNA-26; not verified)",
+      "year": 3985,
+      "yearLabel": "~3985 CE (text: a character's note \"Date: 3985, or something close\")",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (story text)",
       "flags": [
         "audio"
       ],
@@ -11656,8 +11666,9 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat VNA-26 (2 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat VNA-26"
+        "dateStatus": "pass 2: story text",
+        "dateSource": "story text | listing: Theatre of War (New Adventures novel) | level 3 | private text file (epub, not in git); quote in the label",
+        "notes": "novel text; this row is the Big Finish audio adaptation (medium differs); the date is a character's estimate"
       }
     },
     {
@@ -12825,10 +12836,10 @@
       "location": "Earth — 30th-Century Earth Empire",
       "y": 11.79,
       "transit": "vortex",
-      "year": 2990.0,
-      "yearLabel": "~2990 CE (matched from JSON beat VNA-39; not verified)",
+      "year": 2959,
+      "yearLabel": "2959 CE (Tardis Wiki Theory Timeline: \"2959\"; story-level date, scene not checked)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (timeline)",
       "flags": [
         "audio"
       ],
@@ -12841,8 +12852,9 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat VNA-39 (2 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat VNA-39"
+        "dateStatus": "pass 2: timeline",
+        "dateSource": "timeline | listing: Theory:Timeline entry \"2959 - AUDIO: Original Sin\" | level 3 | theory_timeline_extract_v1.txt line 1205: DOCTOR: What about number 50300? COMPUTER: Tuesday the 5th of June, 2955.",
+        "notes": "story-level date from a community timeline page"
       }
     },
     {
@@ -13787,10 +13799,10 @@
       "location": "Greater London — 1987 Housing Estate",
       "y": 1.62,
       "transit": "vortex",
-      "year": 1987.4,
-      "yearLabel": "~1987 CE (matched from JSON beat VNA-55; not verified)",
+      "year": 1987.54,
+      "yearLabel": "17 July 1987 CE (text: \"The year is 1987\"; first dated chapter 17 July 1987)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (story text)",
       "flags": [
         "audio"
       ],
@@ -13803,8 +13815,9 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat VNA-55",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat VNA-55"
+        "dateStatus": "pass 2: story text",
+        "dateSource": "story text | listing: Damaged Goods (New Adventures novel) | level 3 | private text file (epub, not in git); quote in the label",
+        "notes": "novel text; this row is the Big Finish audio adaptation (medium differs)"
       }
     },
     {
@@ -15248,14 +15261,14 @@
       "era": "Audio • BF 268",
       "title": "The Flying Dutchman",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 3205.0,
-      "yearLabel": "~3205 (inferred, not a story date)",
+      "year": 1742,
+      "yearLabel": "1742 CE (Tardis Wiki Theory Timeline: \"1742\"; story-level date, scene not checked)",
       "y": 6.14,
       "transit": "vortex",
       "category": "audio",
       "doctor": "7th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (timeline)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -15273,8 +15286,9 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Nocturne\" and \"Order of Simplicity\" in the master order"
+        "dateStatus": "pass 2: timeline",
+        "dateSource": "timeline | listing: Theory:Timeline entry \"1742 - AUDIO: The Flying Dutchman\" | level 3 | theory_timeline_extract_v1.txt line 926: SOURCE? 8 September 1742 - PROSE: The Witch Hunters",
+        "notes": "story-level date from a community timeline page"
       }
     },
     {
