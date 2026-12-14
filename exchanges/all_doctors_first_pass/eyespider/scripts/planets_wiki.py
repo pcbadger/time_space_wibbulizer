@@ -9,6 +9,7 @@ lst=collections.defaultdict(set)
 for r in csv.DictReader(open(LIST,encoding='utf-8-sig')):
     if r['Planet'].strip(): lst[r['Planet'].strip().lower()].add(r['Type'].strip().lower())
 PLANETCATS=('Planets',)
+RULED={'Metebelis III':'ruled by The Dude 14 Dec 2026: stays alien','Alfava Metraxis':'ruled by The Dude 14 Dec 2026: unchanged (alien)','Olleril':'ruled by The Dude 14 Dec 2026: unchanged'}
 rows={}
 for f in sorted(glob.glob(D+'*.xml')):
     for t,ns,tx in w.pages(f):
@@ -31,6 +32,7 @@ for f in sorted(glob.glob(D+'*.xml')):
         stories=re.sub(r'\s+',' ',stories)[:160]
         alien_txt=bool(re.search(r"(?:home ?world|native planet|planet|world|home) (?:of|to) the (?!humans?\b)[A-Z]|inhabited by the (?!humans?\b)[A-Z]|native to",intro)) or 'Uninhabited planets' in cats
         wl='human' if (hum_cat or hum_nat) else ('human (text only)' if hum_txt else ('alien' if alien_nat else ('alien (text only)' if alien_txt and 'Uninhabited planets' not in cats else ('uninhabited' if alien_txt else ''))))
+        if 'E-Space planets' in cats: wl='alien (pocket universe)'; hum_cat=hum_nat=False
         lt=lst.get(t.lower(),set())
         lts='/'.join(sorted(lt)) if lt else ''
         base=wl.split(' ')[0]
@@ -40,11 +42,12 @@ for f in sorted(glob.glob(D+'*.xml')):
         elif lts==base: cmp_='agree'
         elif 'text' in wl or wl=='uninhabited': cmp_='weak wiki clue differs (list %s, wiki %s)'%(lts,wl)
         else: cmp_='CONFLICT (list %s, wiki %s)'%(lts,wl)
+        if t in RULED and cmp_.startswith('CONFLICT ('): cmp_=cmp_.replace('CONFLICT','CONFLICT, '+RULED[t],1)
         pu='E-Space' if 'E-Space planets' in cats else ''
-        rows[t]=[pu,t,lts,wl,'natives: '+nat[:60] if nat else ('category' if hum_cat else ('text' if (hum_txt or alien_txt) else '')),cmp_,'; '.join(docs),'; '.join(era),stories,os.path.basename(f)+' rev '+str(w.LAST_REV.get(t,'?'))]
+        rows[t]=[pu,t,lts,wl,'natives: '+nat[:60] if nat else ('category E-Space planets (pocket universe, build guide 3.2.2)' if wl=='alien (pocket universe)' else ('category' if hum_cat else ('text' if (hum_txt or alien_txt) else ''))),cmp_,'; '.join(docs),'; '.join(era),stories,os.path.basename(f)+' rev '+str(w.LAST_REV.get(t,'?'))]
 w_=csv.writer(open(OUT,'w',newline='',encoding='utf-8'));w_.writerow(['pocket universe','planet','planets list type','wiki clue','wiki clue basis','comparison','Doctors who visited (wiki categories)','era mentioned on page (not necessarily the visit)','stories (infobox)','source'])
 for t in sorted(rows): w_.writerow(rows[t])
 c=collections.Counter(r[5].split(' (')[0] for r in rows.values());print(len(rows),c)
 print(collections.Counter(r[3] for r in rows.values()))
 for r in rows.values():
-    if r[5].startswith('CONFLICT'): print(r[1],r[5],r[4])
+    if r[5].startswith('CONFLICT ('): print(r[1],r[5],r[4])
