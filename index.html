@@ -1980,6 +1980,7 @@
                 telemetrySynth.stopContinuousGlide();
             }
 
+            const labelCandidates=[];
             points.forEach((pt) => {
                 const isSelected = state.selectedBeatId === pt.beatId;
                 const isHovered = state.hoveredNode?.beatId === pt.beatId;
@@ -2002,15 +2003,25 @@
                 ctx.strokeStyle = isUntelevised ? pt.color : (is15th ? "#000000" : "#ffffff");
                 ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
                 ctx.stroke();
-                if (state.showLabels && (isSelected || isHovered || isStoryMatch || pt.isRegen || pt.beatId === "1a" || (pt.highlighted && pt.category !== "tv"))) {
-                    ctx.font = (isSelected || isHovered || isStoryMatch) ? `bold 10.5px ${monoFont}` : `9.5px ${monoFont}`;
-                    ctx.fillStyle = isStoryMatch ? "#fde047" : (is15th ? (isSelected ? "#ffffff" : "#fdba74") : (isSelected ? "#ffffff" : "#cbd5e1"));
-                    ctx.textAlign = "left";
-                    ctx.fillText(`${pt.beatId} ${pt.title.split("(")[0].trim()}`, pt.px + 8, pt.py - 5);
+                if(state.showLabels && (isSelected || (pt.px>=plot.left && pt.px<=plot.right && pt.py>=plot.top && pt.py<=plot.bottom))) {
+                    labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
                 ctx.restore();
                 state.renderedNodes.push(pt);
             });
+            if(state.showLabels){
+                const n=labelCandidates.length, budget=n<=50?n:n<=150?50:n<=500?35:20;
+                const occupied=[];ctx.save();ctx.globalAlpha=1;ctx.textAlign="left";
+                labelCandidates.sort((a,b)=>b.priority-a.priority);
+                for(const item of labelCandidates){
+                    if(occupied.length>=budget&&!item.selected)break;
+                    const p=item.pt, text=`${p.beatId} ${p.title.split("(")[0].trim()}`;
+                    ctx.font=(item.selected?"bold 10.5px ":"9.5px ")+monoFont;
+                    const w=ctx.measureText(text).width,x=Math.max(plot.left,Math.min(p.px+8,plot.right-w)),y=Math.max(plot.top+12,Math.min(p.py-5,plot.bottom));
+                    const box={x,y,w};if(!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13))continue;
+                    ctx.fillStyle=item.selected?"#ffffff":"#cbd5e1";ctx.fillText(text,x,y);occupied.push(box);
+                }ctx.restore();
+            }
         }
 
         function updateSpaceAnchorDisplay() {
