@@ -29,3 +29,15 @@ The listing supplies no diegetic year for these chapters. I retain all three dat
 ## The Christmas Invasion novelisation, 14 December 2026
 
 At the pinned PR #39 head, `V2-TENTHD-0005` is the Tenth Doctor prose listing. Both cast fields are blank; the assignment export gives its cast check to Chas. [Penguin's listing for Jenny T Colgan's novelisation, ISBN 9781787531369](https://www.penguin.co.uk/books/438242/doctor-who-the-christmas-invasion-by-jenny-colgan/9781787531369) explicitly names Rose Tyler and distinguishes the work as a novelisation. The listing is for the audio reading of that prose. Rose Tyler matches the pinned cast list (Companion / Crew). Proposed friends value: Rose Tyler as a story-level lead. Preserve blank foes until a cast-list match is supported. The synopsis supports Earth and Christmas Eve at story level; it does not establish the Powell Estate coordinate or a calendar year for this beat. Retain the existing donor location, y 1.28 and year 2006.985 as provisional. No populated fields in this evidence update.
+
+## Tenth Doctor Adventures Volume Two, 14 December 2026
+
+I checked the assigned rows against the merged first tranche (`1ad2d07`) and the [Big Finish release listing, About, episodes 2.1–2.3](https://www.bigfinish.com/releases/v/doctor-who-the-tenth-doctor-adventures-volume-02-1658). The release identifies Rose Tyler in all three adventures and its first synopsis explicitly names Jackie. Both names match the cast list as allies.
+
+| Beat | Before | Candidate and remaining evidence |
+| --- | --- | --- |
+| row1030, Infamy of the Zaross | Both cast fields blank; inferred 1818 | Friends: Rose Tyler, Jackie Tyler, story-level. The Norwich setting is corroborated and is outside my assignment. No in-story year in the synopsis. |
+| row1031, The Sword of the Chevalier | Both cast fields blank; inferred unnamed location at y 5.18 | Friends: Rose Tyler, story-level. The synopsis independently supports the existing 1791 year, which is outside my assignment. I found no precise setting in that synopsis. |
+| row1032, Cold Vengeance | Both cast fields blank; inferred 2293 | Friends: Rose Tyler, story-level. The synopsis corroborates Coldstar, which is outside my assignment. No in-story year in the synopsis. |
+
+All three cast checks are assigned to me. These are candidates for the first batch; no fill CSV or data field changed. Existing dates, coordinates and IDs are retained.
