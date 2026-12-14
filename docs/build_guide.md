@@ -942,7 +942,13 @@ For each source, once a listing for the story is found, read it for a date and a
 
 **If the wiki cannot be checked.** When the fan wiki is unavailable (for example a rate limit), the story is not marked `unsourced after pass 2`. It is marked `wiki not checked (rate limit)` for the fields still open, so it can be checked again later in this phase.
 
-**What is recorded.** For every value filled by pass 2: the source (text file, planets list, timeline, wiki page), the line or reference, whether the match was exact or `fuzzy`, and the pass (`pass 2`). The status column of a pass 2 value reads `pass 2: <source>` or `pass 2 fuzzy: <source>`.
+**What is recorded (agreed with Chas's readback, 14 Dec 2026).**
+
+- Per field. Date and location are judged and recorded separately. A value with a real source is kept when only the other field is weak. Each field records: the source, the listing matched (title and edition or medium), the matching level (1 to 8), the line or reference it came from, `fuzzy` where that applies, and the pass (`pass 2`). The status column reads `pass 2: <source>` or `pass 2 fuzzy: <source>`. A fuzzy or title-only match is accepted as marked (The Dude's ruling); if the match is ambiguous (two listings fit), keep searching and leave the field unresolved rather than choose one.
+- Planets list. An entry names a planet for the story, not a scene. It sets a beat's location when the story has one location; otherwise it is kept as a story-level lead in the note. The band and the fractional `y` are recorded as their own basis, separate from the location evidence.
+- Splits. The parent ID is kept (it stays the first beat), and each child has a new ID. The ID maps record parent and child, the scene boundary, the source locator and the before and after values. The cast is carried across the split as a labelled story-wide lead; scene-specific cast and transit stay blank until evidence supports them.
+- Baseline and manifest. A pass starts from a pinned baseline (the git commit of the data) and a source manifest (which sources were searched and which were unavailable). The pool count is published from that same baseline. `unsourced after pass 2` is per field and is defined against that manifest.
+- Rebuild checks. The build checks unique IDs, that parent and child references survive, and that no previously sourced field has changed.
 
 **Text sources held for pass 2 (as at 14 Dec 2026).** These are epub and OCR text files kept in the working session, not in the repository:
 
