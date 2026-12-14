@@ -1,5 +1,5 @@
 /*
- * Tardis wiki category exporter (browser console script).
+ * Tardis wiki category exporter, version 2 (browser console script). Functions: tardisExportV2 and tardisExportTitlesV2 (the V2 names are on purpose, so a cached older copy cannot answer).
  *
  * What it does: you give it one or more category names. It walks every sub-category (to any depth) through the
  * wiki's own API, collects the story pages, asks Special:Export for them in batches (current revision only, no
@@ -9,18 +9,18 @@
  *   1. Open https://tardis.fandom.com/wiki/Special:Export in your browser (same site, so no permission problems).
  *   2. Open the developer console (F12, then the Console tab). If the browser asks, type: allow pasting
  *   3. Paste this whole file and press Enter. Then run, for example:
- *        tardisExport(['Comic stories by Doctor'])
- *        tardisExport(['First Doctor audio stories', 'First Doctor comic stories'])
+ *        tardisExportV2(['Comic stories by Doctor'])
+ *        tardisExportV2(['First Doctor audio stories', 'First Doctor comic stories'])
  *   4. Wait for "DONE" in the console; the file Tardis-categories-<time>.xml downloads by itself.
  *
  * Chunked downloads (14 Dec 2026): pages are exported 1000 at a time. After each 1000 the script builds that part, zips it
  * (Tardis-categories-<time>-part01.zip, part02, ...), downloads it, pauses (default 20 seconds), then carries on. If the wiki
  * rate-limits it, it waits and retries (using the Retry-After header when there is one) instead of failing. If it still
  * has to stop, it prints what is left and keeps the titles in window.tardisRemaining; carry on later with
- *        tardisExportTitles(window.tardisRemaining)
+ *        tardisExportTitlesV2(window.tardisRemaining)
  *   Your browser may ask once whether this site may download multiple files: allow it.
  *
- * Options (second argument): tardisExport(['Comic stories by Doctor'], {maxPages: 20000, chunk: 1000, pause: 20000, batch: 150, namespaces: [0], includeCategoryPages: false, dryRun: true})
+ * Options (second argument): tardisExportV2(['Comic stories by Doctor'], {maxPages: 20000, chunk: 1000, pause: 20000, batch: 150, namespaces: [0], includeCategoryPages: false, dryRun: true})
  *   dryRun: true   only lists what it found (page counts per category) and downloads nothing. Use it first.
  *   namespaces     0 = ordinary pages (stories). Leave as [0] unless you want something else.
  *   includeCategoryPages  true also exports the category pages themselves (usually not wanted).
@@ -30,7 +30,7 @@
 (function () {
   const API = location.origin + '/api.php';
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const log = (...a) => console.log('[tardisExport]', ...a);
+  const log = (...a) => console.log('[tardisExportV2]', ...a);
 
   // wait before a retry: Retry-After if the wiki sends one, otherwise 15 s, 30 s, 45 s ... (rate limits clear if you wait)
   async function backoff(r, attempt, what) {
@@ -159,7 +159,7 @@
         }
       } catch (e) {
         window.tardisRemaining = titles.slice(c);
-        log('STOPPED:', e.message, '- ', window.tardisRemaining.length, 'titles left in window.tardisRemaining; carry on later with tardisExportTitles(window.tardisRemaining)');
+        log('STOPPED:', e.message, '- ', window.tardisRemaining.length, 'titles left in window.tardisRemaining; carry on later with tardisExportTitlesV2(window.tardisRemaining)');
         throw e;
       }
       state.part += 1;
@@ -175,9 +175,9 @@
   const DEFAULTS = { maxPages: 20000, chunk: 1000, pause: 20000, batch: 150, namespaces: [0], includeCategoryPages: false, dryRun: false };
   const stampNow = () => new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
 
-  window.tardisExport = async function (cats, options) {
+  window.tardisExportV2 = async function (cats, options) {
     const opt = Object.assign({}, DEFAULTS, options || {});
-    if (!Array.isArray(cats) || !cats.length) { log('give it a list, e.g. tardisExport(["Comic stories by Doctor"])'); return; }
+    if (!Array.isArray(cats) || !cats.length) { log('give it a list, e.g. tardisExportV2(["Comic stories by Doctor"])'); return; }
     log('walking categories', cats);
     const { pages, perCat } = await walk(cats, opt);
     log('found', pages.length, 'pages in', Object.keys(perCat).length, 'categories');
@@ -188,11 +188,11 @@
     return pages;
   };
   // carry on with a list of titles (for example window.tardisRemaining after a stop)
-  window.tardisExportTitles = async function (titles, options) {
+  window.tardisExportTitlesV2 = async function (titles, options) {
     const opt = Object.assign({}, DEFAULTS, options || {});
     const state = { part: 0, total: 0, stamp: stampNow() };
     await exportInChunks(titles, opt, state);
     log('DONE:', state.total, 'pages in', state.part, 'zip file(s)');
   };
-  log('ready. Try: tardisExport(["Comic stories by Doctor"], {dryRun: true})');
+  log('V2 loaded (chunked zips, 1000 pages at a time). Try: tardisExportV2(["Comic stories by Doctor"], {dryRun: true})');
 })();
