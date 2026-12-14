@@ -63,6 +63,7 @@ def year_from_tags(cs):
     if any(not(d<=y<d+10) for d in ds): return None
     if any(not((c-1)*100<y<=c*100) for c in cn): return None
     return y
+HOLD_DATE={'NEW-1-014'}  # existing Jan/Feb 1994 dating; wiki gives year only
 def date_fills(M,owner_rows):
     out=[];skip=collections.Counter()
     for tier,t,ib,cs,b in M:
@@ -70,6 +71,7 @@ def date_fills(M,owner_rows):
         if not b['pd']: continue
         if b['media'].lower().startswith('footnote'): skip['footnote row']+=1; continue
         if (b['id'],'date') not in owner_rows: skip['not Clive row']+=1; continue
+        if b['id'] in HOLD_DATE: skip['held: wiki year only, existing date more precise']+=1; continue
         raw=re.sub(r'<br\s*/?>|&lt;br\s*/?&gt;',' / ',ib.get('setting',''))
         st=clean(raw)
         if BAD.search(st): skip['setting not a single plain date']+=1; continue
