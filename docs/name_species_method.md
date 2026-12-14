@@ -39,3 +39,11 @@ Unnamed places (The Dude's point): the planets list has 119 placeholder rows ("u
 Unknown planets scored (418): 10 human, 258 alien, 150 held. Calibration was fitted on the labelled places, which are about half human, so the alien lean for unknowns comes from their descriptions and not from the base rate.
 
 Limits: the planets list types came partly from wiki clues, so the description model partly rediscovers how those types were assigned; its 0.88 is an agreement with the list, not an independent check. Place names with no wiki page (44 unknowns) get a spelling-only score, which is close to a coin toss, and are held in practice. Next checks: Chas to spot-check the 10 human and 20 most alien unknowns; a story-split cross-validation; adding story-level features (species of characters in the same story).
+
+## Story-level cast feature (tested 14 Dec 2026, no use)
+
+256 of 644 labelled places have a labelled cast member in their story. Places in stories with a non-human cast member are alien 58% of the time (32 of 55); places in stories with human cast only are alien 57% (114 of 201). The cast field is mostly companions and allies, so it does not separate the places and is not added to the model.
+
+## Earth place names to region (`tools/earth_region_scores.py`, `earth_region_scores_v1.csv`)
+
+Training labels are the 119 Earth places in the gazetteer (bands 1 to 6, merged to England, UK and Ireland, Europe, Rest of Earth). Character n-grams plus a small regional word lexicon: 4-fold CV accuracy 0.84 against a 0.55 majority baseline, but the n-gram part leans to England because most labelled places are English. The lexicon alone fires on 59 of the 119 names and is right 58 times. So only lexicon-cue proposals are kept (261 of 687 distinct place strings, 891 beats scored: 135 England, 42 Europe, 82 Rest of Earth, 2 UK and Ireland); the other 426 are held. Beat location text often holds a description ("16th-Century Korea & Alien Sorcery"), not a clean place name, so each proposal needs checking against the story. Proposals only; no beat changed.
