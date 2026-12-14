@@ -23,14 +23,19 @@ def story_beats(title, media, doctor):
     return out
 def parts(s): return [x.strip() for x in re.split(r"[;,/]|\band\b", s or "") if x.strip() and not x.strip().lower().startswith(("solo", "none", "unknown"))]
 ALIAS_MASTER = {"missy", "the master", "master", "harold saxon", "o"}
+ALIAS_TIMELORDS = {"time lord", "time lords", "timelords", "cyberlords", "cyber lords", "cyberlord", "cybermasters", "cybermaster", "cyber masters", "cyber master"}
+short_ok = set()
 def variants(name):
-    base = re.sub(r"\(.*?\)", "", name).strip(); toks = [t for t in re.split(r"\s+", base) if len(t) > 2]
+    base = re.sub(r"\(.*?\)", "", name).strip(); toks = [t for t in re.split(r"\s+", base) if len(t) >= 2 and t.lower() not in ("de", "of", "von", "van", "the", "mr", "dr")]
     v = {n(base)}
+    for t in re.split(r"\s+", base):
+        if len(t) >= 2 and n(t) not in GENERIC and not t.lower() in ("de", "of", "von", "van", "the"): short_ok.add(n(t))
     if toks: v |= {n(toks[0]), n(toks[-1])}
     if toks and len(toks[0]) >= 6: v.add(n(toks[0][:4]))   # scripts shorten names (Wilfred -> Wilf)
     if base.lower().endswith("s") and len(base) > 4: v.add(n(base[:-1]))
     if n(base) in ALIAS_MASTER: v |= ALIAS_MASTER
-    return {x for x in v if len(x) > 3}
+    if n(base) in ALIAS_TIMELORDS: v |= ALIAS_TIMELORDS   # The Dude 14 Dec: in The Power of the Doctor the Time Lords are converted into Cyberlords
+    return {x for x in v if len(x) > 3 or (len(x) >= 2 and x in short_ok)}
 ROSTER = set()
 for bl in beats.values():
     for b in bl:
