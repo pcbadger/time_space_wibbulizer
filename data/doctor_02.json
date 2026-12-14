@@ -4918,10 +4918,10 @@
       "category": "comic",
       "location": "Gallifrey — departure with Susan",
       "y": 13.5,
-      "year": 1975.0,
-      "yearLabel": "the 1970s (midpoint 1975.0; Tardis Wiki category \"Stories set in the 1970s\"; period only, plotting proxy; story-level, scene not checked)",
+      "year": 1963.0,
+      "yearLabel": "~1963 CE (matched from JSON beat COM-CM01-0034-01 (4 candidates, first used); not verified)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "matched, not verified",
       "flags": [
         "comic"
       ],
@@ -4934,9 +4934,9 @@
         "sourceIds": [],
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat COM-CM01-0034-01 (4 candidates, first used)",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Time & Time Again (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3797139; match: title+media",
-        "notes": "removed beat MD-2-COM-TTA (ruled: doctor change) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Time & Time Again (comic story)\" (Tardis-categories-20261214100958.xml rev 3797139); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "dateStatus": "matched: title+media",
+        "dateSource": "JSON beat COM-CM01-0034-01 (4 candidates, first used)",
+        "notes": "removed beat MD-2-COM-TTA (ruled: doctor change) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true
       }
@@ -11250,8 +11250,8 @@
       "era": "Audio • The Paternoster Gang",
       "title": "The Houseguest",
       "location": "Number 13 Paternoster Row in Victorian London",
-      "year": 1869,
-      "yearLabel": "~Victorian era (1837 to 1901)",
+      "year": 1895.0,
+      "yearLabel": "the 1890s (midpoint 1895.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~Victorian era (1837 to 1901)",
       "y": 1.4,
       "event": "[🎧] The Paternoster Gang: Dec 2024",
       "note": "Big Finish audio: The Paternoster Gang, Dec 2024. Set in Number 13 Paternoster Row in Victorian London.",
@@ -11278,7 +11278,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row1747",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row1747"
+        "dateSource": "JSON beat row1747",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -12906,8 +12910,8 @@
       "era": "Comic • TV Comic #796–799",
       "title": "The Kingdom Builders (TV Comic)",
       "location": "Planet — Architectural Colony World",
-      "year": 3506,
-      "yearLabel": "~3506 CE (TV Comic #796–799)",
+      "year": 2971.5,
+      "yearLabel": "2971 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~3506 CE (TV Comic #796–799)",
       "y": 12.769,
       "transit": "vortex",
       "companions": "John Who, Gillian Who",
@@ -12931,7 +12935,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-2-TVC06",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-2-TVC06"
+        "dateSource": "JSON beat COM-2-TVC06",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {

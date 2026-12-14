@@ -30,6 +30,8 @@ eq('century 20 bounds',(w.period_from_tags(['Stories set in the 20th century'])[
 eq('392nd century',sp('Morestra, 392nd century')[0],39150.0)
 eq('two dated settings',w.date_from('Pompeii, 1980; 23-24 August 79'),None)
 eq('one dated setting',w.date_from('Manchester, 28-29 February 2008')[0]>2008,True)
+eq('multi-era tags',w.tags_consistent(['Stories set in 1066','Stories set in 1980','Stories set in the 30th century'],w.period_from_tags(['Stories set in the 30th century'])),False)
+eq('consistent tags',w.tags_consistent(['Stories set in 1972','Stories set in the 1970s'],w.period_from_tags(['Stories set in the 1970s'])),True)
 # precise year tag beats a period
 eq('year tag',w.year_from_tags(['Stories set in 1975','Stories set in the 1970s','Stories set in the 20th century']),1975)
 eq('year tag disagrees with decade',w.year_from_tags(['Stories set in 1985','Stories set in the 1970s']),None)

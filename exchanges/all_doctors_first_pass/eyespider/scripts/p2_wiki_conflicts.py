@@ -26,7 +26,9 @@ for tier,t,ib,cs,b in M:
         if sp in('qualifier','several'): continue
         if ty is not None: lo=hi=ty+0.5;kind='year tag'
         else:
-            pr=sp or period_from_tags(cs)
+            tpp=period_from_tags(cs)
+            if tpp and not tags_consistent(cs,tpp): continue
+            pr=sp or tpp
             if pr: lo,hi=pr[1],pr[2];kind='period '+pr[3]
     if lo is None: continue
     if kind=='year' or kind=='year tag':

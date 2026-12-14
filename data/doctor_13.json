@@ -557,8 +557,8 @@
       "era": "Short Story • Star Tales (2019)",
       "title": "The Chimes of Midnight (Star Tales)",
       "location": "Deep Space — Celestial Bell & Astral Vigil",
-      "year": 3850,
-      "yearLabel": "~3850 CE (Star Tales — BBC Books)",
+      "year": 1906.5,
+      "yearLabel": "1906 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~3850 CE (Star Tales — BBC Books)",
       "y": 11.79,
       "transit": "vortex",
       "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
@@ -583,7 +583,11 @@
         "locationSource": "JSON beat NOV-13-ST",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-13-ST",
-        "multiDoctorStory": true
+        "multiDoctorStory": true,
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -3314,14 +3318,14 @@
       "era": "Novel • Team Tardis Diaries 1",
       "title": "Paper Moon",
       "location": "The Moon",
-      "year": 5350.0,
-      "yearLabel": "the 54th century (midpoint 5350.0; Tardis Wiki category \"Stories set in the 54th century\"; period only, plotting proxy; story-level, scene not checked)",
+      "year": 2007.0,
+      "yearLabel": "~2007 (inferred, not a story date)",
       "y": 8.5,
       "transit": "vortex",
       "category": "novel",
       "doctor": "13th Doctor",
       "locationConfidence": "lead only",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "interpolated",
       "flags": [
         "novel",
         "transit-default-unverified",
@@ -3339,9 +3343,8 @@
         ],
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass P49-0002",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Paper Moon (novel) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101947.xml rev 3645618; match: doctor+title+media",
-        "notes": "wiki page \"Paper Moon (novel)\" (Tardis-categories-20261214101947.xml rev 3645618); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Quiet Night (Adventures in Lock\" and \"Ghost Town\" in the master order",
         "pass2Cast": "fan wiki | listing: Paper Moon (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3645618; match: doctor+title+media"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"

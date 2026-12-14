@@ -2926,14 +2926,14 @@
       "era": "Prose",
       "title": "Prelude The Dimension Riders",
       "location": "Other dimension / vortex",
-      "year": 2350.0,
-      "yearLabel": "the 24th century (midpoint 2350.0; Tardis Wiki category \"Stories set in the 24th century\"; period only, plotting proxy; story-level, scene not checked)",
+      "year": 3193.0,
+      "yearLabel": "~3193 (inferred, not a story date)",
       "y": -2.8,
       "transit": "vortex",
       "category": "novel",
       "doctor": "7th Doctor",
       "locationConfidence": "lead only",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "interpolated",
       "flags": [
         "novel",
         "transit-default-unverified",
@@ -2951,9 +2951,8 @@
         ],
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass P31-1314",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Prelude The Dimension Riders (short story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101510.xml rev 3819098; match: doctor+title+media",
-        "notes": "wiki page \"Prelude The Dimension Riders (short story)\" (Tardis-categories-20261214101510.xml rev 3819098); infobox doctor: Seventh Doctor"
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Ripple Effect\" and \"A Cold Day in Hell!\" in the master order"
       }
     },
     {
@@ -9088,14 +9087,14 @@
       "era": "Audio • Short Trips 6.03",
       "title": "Washington Burns",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2150.0,
-      "yearLabel": "the 22nd century (midpoint 2150.0; Tardis Wiki category \"Stories set in the 22nd century\"; period only, plotting proxy; story-level, scene not checked)",
+      "year": 1050.0,
+      "yearLabel": "~1050 (inferred, not a story date)",
       "y": 6.14,
       "transit": "vortex",
       "category": "audio",
       "doctor": "7th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "interpolated",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -9113,9 +9112,8 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Washington Burns (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093211.xml rev 3837569; match: title+media",
-        "notes": "wiki page \"Washington Burns (audio story)\" (Tardis-20261214093211.xml rev 3837569); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"Time of the Daleks\" and \"Timewyrm: Genesys\" in the master order"
       }
     },
     {
@@ -16328,8 +16326,8 @@
       "era": "Audio • BF 162",
       "title": "Protect and Survive",
       "location": "Moscow, 1999 [owner master list]",
-      "year": 1999.0,
-      "yearLabel": "1999 (owner master list)",
+      "year": 1989.88,
+      "yearLabel": "1989 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces 1999 (owner master list)",
       "y": 5.0,
       "transit": "vortex",
       "category": "audio",
@@ -16353,7 +16351,11 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row827",
         "dateStatus": "existing",
-        "dateSource": "first-pass row827"
+        "dateSource": "first-pass row827",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {

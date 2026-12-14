@@ -76,6 +76,10 @@ def period_from_tags(cs):
     return None
 QUAL=re.compile(r'\b(early|mid|late|end of|beginning of|start of|turn of)\b|prehistor|\bBC\b|stone age|dawn of',re.I)
 PER=re.compile(r'(?:the\s+)?(\d{1,3})(?:st|nd|rd|th)\s+century|(?:the\s+)?(\d{3,4})s\b',re.I)
+def tags_consistent(cs,tp):
+    """every 'Stories set in YYYY' tag lies inside the period tp=(mid,lo,hi,text); a story tagged 1066 and 1980 and the 30th century is a split story, not a 30th century story"""
+    ys=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in (\d{1,6})',c)] if m]
+    return all(tp[1]-0.5<=y<=tp[2]+0.5 for y in ys)
 def period_from_setting(st):
     """one century or decade phrase, with or without a place ("Cornwall, 1970s"). Returns (mid,lo,hi,text); None if no period phrase;
     the string 'qualifier' if the setting narrows it (early/late/mid) or names prehistory; 'several' if it names more than one period or date."""
@@ -144,6 +148,7 @@ def date_fills(M,owner_rows):
             if sp=='qualifier': skip['held: setting narrows the period (early/late/mid) or names prehistory']+=1; continue
             if sp=='several': skip['held: setting names several periods or dates (range or split)']+=1; continue
             tp=period_from_tags(cs)
+            if tp and not tags_consistent(cs,tp): skip['held: year tags fall outside the period tag (split or multi-era story)']+=1; continue
             if ty is not None:
                 if sp and not (sp[1]<=ty<=sp[2]): skip['held: setting period and year tag disagree']+=1; continue
             elif sp and tp:
