@@ -37,8 +37,11 @@
         "locationSource": "JSON beat 147",
         "dateStatus": "existing",
         "dateSource": "JSON beat 147",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Time and the Rani (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3861502; match: doctor+title+media"
+      },
+      "friends": "Melanie Bush",
+      "foes": "The Rani"
     },
     {
       "id": "V2-SEVENT-0002",
@@ -280,8 +283,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat 148",
         "dateStatus": "existing",
-        "dateSource": "JSON beat 148"
-      }
+        "dateSource": "JSON beat 148",
+        "pass2Cast": "fan wiki | listing: Paradise Towers (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3795697; match: doctor+title"
+      },
+      "friends": "Melanie Bush"
     },
     {
       "id": "V2-SEVENT-0009",
@@ -424,15 +429,15 @@
       "id": "P31-1105",
       "era": "Prose",
       "title": "24 Crawford Street",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 3018.0,
-      "yearLabel": "~3018 (inferred, not a story date)",
-      "y": 6.14,
+      "location": "London (1935)",
+      "year": 1935,
+      "yearLabel": "1935 CE (wiki infobox setting segment \"24 Crawford Street, London, 25 December 1935 and 25 December\")",
+      "y": 1.4,
       "transit": "vortex",
       "category": "novel",
       "doctor": "7th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel",
         "transit-default-unverified",
@@ -448,13 +453,52 @@
         "sourceIds": [
           "P31-1105"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Paradise Towers\" and \"Flip-Flop\" in the master order",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: 24 Crawford Street (short story) (wiki dump) | level 4 | infobox setting: \"24 Crawford Street, London, 25 December 1935 and 25 December 1995\"; Tardis-categories-20261214101510.xml rev 3823925; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: 24 Crawford Street (short story) (wiki dump) | level 4 | infobox setting: \"24 Crawford Street, London, 25 December 1935 and 25 December 1995\"; Tardis-categories-20261214101510.xml rev 3823925; match: doctor+title+media",
+        "notes": "first segment of a multi-place wiki setting; the story is split into several beats; first segment of a multi-place wiki setting; the story is split into several beats",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
         "pass2Cast": "fan wiki | listing: 24 Crawford Street (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3823925; match: doctor+title+media"
       },
       "friends": "Melanie Bush"
+    },
+    {
+      "id": "SPL-P31-1105-2",
+      "era": "Prose",
+      "title": "24 Crawford Street (2. London — 1995)",
+      "location": "London (1995)",
+      "year": 1995,
+      "yearLabel": "1995 CE (wiki infobox setting segment \"24 Crawford Street, London, 25 December 1935 and 25 December\")",
+      "y": 1.4,
+      "transit": "unknown",
+      "category": "novel",
+      "doctor": "7th Doctor",
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "flags": [
+        "novel",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder"
+      ],
+      "friends": "Melanie Bush",
+      "v2": {
+        "masterRow": "Seventh Doctor #13",
+        "masterGroup": "Seventh Doctor",
+        "media": "Prose",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "P31-1105"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "24 Crawford Street (short story) (wiki dump) | infobox setting: \"24 Crawford Street, London, 25 December 1935 and 25 December 1995\" | Tardis-categories-20261214101510.xml rev 3823925 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "24 Crawford Street (short story) (wiki dump) | infobox setting segment | Tardis-categories-20261214101510.xml rev 3823925",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "P31-1105",
+        "notes": "wiki infobox setting segment (page \"24 Crawford Street (short story)\", Tardis-categories-20261214101510.xml rev 3823925; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
     },
     {
       "id": "row678",
@@ -490,7 +534,49 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row678",
         "dateStatus": "existing",
-        "dateSource": "first-pass row678"
+        "dateSource": "first-pass row678",
+        "pass2Cast": "fan wiki | listing: Flip-Flop (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3845786; match: doctor+title+media"
+      },
+      "friends": "Melanie Bush"
+    },
+    {
+      "id": "SPL-row678-2",
+      "era": "Audio • BF 46",
+      "title": "Flip-Flop (2. Puxatornee — 3090)",
+      "location": "Puxatornee (3090)",
+      "year": 3090,
+      "yearLabel": "3090 CE (wiki infobox setting segment \"Puxatornee, 24 and 25 December 3060 and 3090\")",
+      "y": 11.23,
+      "transit": "unknown",
+      "category": "audio",
+      "doctor": "7th Doctor",
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "flags": [
+        "audio",
+        "transit-default-unverified",
+        "disccon-location",
+        "planet-page-authoritative",
+        "additional-planet",
+        "owner-list",
+        "y-placed"
+      ],
+      "friends": "Melanie Bush",
+      "v2": {
+        "masterRow": "Seventh Doctor #14",
+        "masterGroup": "Seventh Doctor",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "row678"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Flip-Flop (audio story) (wiki dump) | infobox setting: \"Puxatornee, 24 and 25 December 3060 and 3090\" | Tardis-20261214093211.xml rev 3845786 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Flip-Flop (audio story) (wiki dump) | infobox setting segment | Tardis-20261214093211.xml rev 3845786",
+        "bandBasis": "gazetteer_v1: planets list: type human, band 11, name-hash fraction below 0.85",
+        "splitFrom": "row678",
+        "notes": "wiki infobox setting segment (page \"Flip-Flop (audio story)\", Tardis-20261214093211.xml rev 3845786; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
       }
     },
     {
@@ -668,8 +754,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row257",
         "dateStatus": "existing",
-        "dateSource": "first-pass row257"
-      }
+        "dateSource": "first-pass row257",
+        "pass2Cast": "fan wiki | listing: Bad Day in Tinseltown (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3859596; match: doctor+title+media"
+      },
+      "friends": "Melanie Bush"
     },
     {
       "id": "149",
@@ -701,8 +789,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat 149",
         "dateStatus": "existing",
-        "dateSource": "JSON beat 149"
-      }
+        "dateSource": "JSON beat 149",
+        "pass2Cast": "fan wiki | listing: Delta and the Bannermen (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3811551; match: doctor+title"
+      },
+      "friends": "Melanie Bush"
     },
     {
       "id": "V2-SEVENT-0021",
@@ -845,8 +935,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat SS-6-SW",
         "dateStatus": "existing",
-        "dateSource": "JSON beat SS-6-SW"
-      }
+        "dateSource": "JSON beat SS-6-SW",
+        "pass2Cast": "fan wiki | listing: Special Weapons (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3837172; match: doctor+title+media"
+      },
+      "friends": "Melanie Bush"
     },
     {
       "id": "P31-1162",
@@ -952,8 +1044,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row643",
         "dateStatus": "existing",
-        "dateSource": "first-pass row643"
-      }
+        "dateSource": "first-pass row643",
+        "pass2Cast": "fan wiki | listing: The Fires of Vulcan (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3854410; match: doctor+title+media"
+      },
+      "friends": "Melanie Bush"
     },
     {
       "id": "P31-0974",
@@ -1194,8 +1288,10 @@
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat 150a (2 candidates, first used)",
         "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 150a (2 candidates, first used)"
-      }
+        "dateSource": "JSON beat 150a (2 candidates, first used)",
+        "pass2Cast": "story text | listing: Dragonfire | level 3 | name counts (>=8) in the story text"
+      },
+      "friends": "Ace; Melanie Bush"
     },
     {
       "id": "row272",
@@ -1228,8 +1324,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row272",
         "dateStatus": "existing",
-        "dateSource": "first-pass row272"
-      }
+        "dateSource": "first-pass row272",
+        "pass2Cast": "fan wiki | listing: Backwards and in Heels (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3836393; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row273",
@@ -1298,8 +1396,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row274",
         "dateStatus": "existing",
-        "dateSource": "first-pass row274"
-      }
+        "dateSource": "first-pass row274",
+        "pass2Cast": "fan wiki | listing: The Ingenious Gentlemen (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3851080; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "MD-7-YB93",
@@ -1403,8 +1503,11 @@
         "locationSource": "JSON beat 151a",
         "dateStatus": "existing",
         "dateSource": "JSON beat 151a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: Remembrance of the Daleks (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3809156; match: doctor+title"
+      },
+      "friends": "Ace",
+      "foes": "Davros"
     },
     {
       "id": "151b",
@@ -1433,8 +1536,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 151b",
         "masterRow": "Seventh Doctor #39",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: Remembrance of the Daleks (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3809156; match: doctor+title"
+      },
+      "friends": "Ace",
+      "foes": "Davros"
     },
     {
       "id": "V2-SEVENT-0040",
@@ -1534,8 +1640,10 @@
         "dateSource": "fan wiki | listing: In the Community (short story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093211.xml rev 3803916; match: title+media",
         "newBeat": true,
         "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
-        "notes": "wiki page \"In the Community (short story)\" (Tardis-20261214093211.xml rev 3803916); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"In the Community (short story)\" (Tardis-20261214093211.xml rev 3803916); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
-      }
+        "notes": "wiki page \"In the Community (short story)\" (Tardis-20261214093211.xml rev 3803916); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"In the Community (short story)\" (Tardis-20261214093211.xml rev 3803916); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "pass2Cast": "fan wiki | listing: In the Community (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3803916; match: title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "152",
@@ -1567,8 +1675,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat 152",
         "dateStatus": "existing",
-        "dateSource": "JSON beat 152"
-      }
+        "dateSource": "JSON beat 152",
+        "pass2Cast": "fan wiki | listing: The Happiness Patrol (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3796214; match: doctor+title"
+      },
+      "friends": "Ace",
+      "foes": "The Kandyman"
     },
     {
       "id": "V2-SEVENT-0044",
@@ -1710,8 +1821,10 @@
         "locationSource": "JSON beat ST-BBC-MS-8TH",
         "dateStatus": "existing",
         "dateSource": "JSON beat ST-BBC-MS-8TH",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: UPVC (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3837184; match: title+media"
+      },
+      "friends": "Jamie McCrimmon"
     },
     {
       "id": "MD-7-STREP",
@@ -1843,8 +1956,10 @@
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat 153",
         "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 153"
-      }
+        "dateSource": "JSON beat 153",
+        "pass2Cast": "story text | listing: Silver Nemesis | level 3 | name counts (>=8) in the story text"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0052",
@@ -1983,8 +2098,10 @@
         "locationSource": "JSON beat SS-11-LD02",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-11-LD02",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: The Best of Days (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3826945; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "NOV-12-LD02",
@@ -2015,8 +2132,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-LD02",
         "masterRow": "Seventh Doctor #55",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: The Best of Days (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3826945; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "154a",
@@ -2051,8 +2170,10 @@
         "locationSource": "JSON beat 154a",
         "dateStatus": "existing",
         "dateSource": "JSON beat 154a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: The Greatest Show in the Galaxy (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3705705; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "154b",
@@ -2081,8 +2202,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 154b",
         "masterRow": "Seventh Doctor #56",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: The Greatest Show in the Galaxy (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3705705; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0057",
@@ -2425,8 +2548,11 @@
         "locationSource": "first-pass row1246",
         "dateStatus": "existing",
         "dateSource": "first-pass row1246",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Light at the End (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3861396; match: title+media"
+      },
+      "friends": "Ace; Peri Brown",
+      "foes": "The Master / Missy"
     },
     {
       "id": "row848",
@@ -2458,8 +2584,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row848",
         "dateStatus": "existing",
-        "dateSource": "first-pass row848"
-      }
+        "dateSource": "first-pass row848",
+        "pass2Cast": "fan wiki | listing: 1963: The Assassination Games (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3866544; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row1571",
@@ -2563,8 +2691,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass P31-0829",
         "dateStatus": "existing",
-        "dateSource": "first-pass P31-0829"
-      }
+        "dateSource": "first-pass P31-0829",
+        "pass2Cast": "fan wiki | listing: Ante Bellum (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3860439; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "P31-0859",
@@ -2883,8 +3013,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row1207",
         "dateStatus": "existing",
-        "dateSource": "first-pass row1207"
-      }
+        "dateSource": "first-pass row1207",
+        "pass2Cast": "fan wiki | listing: Shockwave (DotD audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3833410; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "NOV-7-RE",
@@ -2918,8 +3050,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-7-RE",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-7-RE"
-      }
+        "dateSource": "JSON beat NOV-7-RE",
+        "pass2Cast": "fan wiki | listing: The Ripple Effect (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3813282; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "P31-1314",
@@ -2987,6 +3121,74 @@
       "friends": "Ace"
     },
     {
+      "id": "SPL-V2-SEVENT-0081-2",
+      "era": "Prose",
+      "title": "Prelude Birthright (2. London — 1909)",
+      "doctor": "7th Doctor",
+      "category": "novel",
+      "location": "London (1909)",
+      "y": 1.4,
+      "year": 1909,
+      "yearLabel": "1909 CE (wiki infobox setting segment \"London, 1909\")",
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "flags": [
+        "novel"
+      ],
+      "friends": "Ace",
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Seventh Doctor #81",
+        "masterGroup": "Seventh Doctor",
+        "media": "Prose",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-SEVENT-0081"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Prelude Birthright (short story) (wiki dump) | infobox setting: \"{{il|The Great Rift Valley, Africa, March 1926|London, 1909|London, February 1868}}\" | Tardis-categories-20261214101510.xml rev 3804761 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Prelude Birthright (short story) (wiki dump) | infobox setting segment | Tardis-categories-20261214101510.xml rev 3804761",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "V2-SEVENT-0081",
+        "notes": "wiki infobox setting segment (page \"Prelude Birthright (short story)\", Tardis-categories-20261214101510.xml rev 3804761; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
+    },
+    {
+      "id": "SPL-V2-SEVENT-0081-3",
+      "era": "Prose",
+      "title": "Prelude Birthright (3. London — 1868)",
+      "doctor": "7th Doctor",
+      "category": "novel",
+      "location": "London (1868)",
+      "y": 1.4,
+      "year": 1868,
+      "yearLabel": "1868 CE (wiki infobox setting segment \"London, February 1868}}\")",
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "flags": [
+        "novel"
+      ],
+      "friends": "Ace",
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Seventh Doctor #81",
+        "masterGroup": "Seventh Doctor",
+        "media": "Prose",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-SEVENT-0081"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Prelude Birthright (short story) (wiki dump) | infobox setting: \"{{il|The Great Rift Valley, Africa, March 1926|London, 1909|London, February 1868}}\" | Tardis-categories-20261214101510.xml rev 3804761 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Prelude Birthright (short story) (wiki dump) | infobox setting segment | Tardis-categories-20261214101510.xml rev 3804761",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "V2-SEVENT-0081",
+        "notes": "wiki infobox setting segment (page \"Prelude Birthright (short story)\", Tardis-categories-20261214101510.xml rev 3804761; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
+    },
+    {
       "id": "COM-7-DWM01",
       "doctor": "7th Doctor",
       "era": "Comic • DWM #130–133",
@@ -3020,8 +3222,10 @@
         "locationSource": "JSON beat COM-7-DWM01",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-7-DWM01",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: A Cold Day in Hell! (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3815990; match: doctor+title+media"
+      },
+      "friends": "Frobisher"
     },
     {
       "id": "COM-2-IDW",
@@ -3050,8 +3254,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-2-IDW",
         "masterRow": "Seventh Doctor #82",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: A Cold Day in Hell! (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3815990; match: doctor+title"
+      },
+      "friends": "Frobisher"
     },
     {
       "id": "COM-7-DWM02",
@@ -3552,8 +3758,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM10",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM10"
-      }
+        "dateSource": "JSON beat COM-7-DWM10",
+        "pass2Cast": "fan wiki | listing: Follow That TARDIS! (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3837757; match: doctor+title+media"
+      },
+      "foes": "The Monk"
     },
     {
       "id": "COM-7-DWM11",
@@ -3695,8 +3903,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Nemesis of the Daleks (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3805737; match: doctor+title+media"
+      },
+      "foes": "The Dalek Emperor"
     },
     {
       "id": "P31-0434",
@@ -5007,8 +5217,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat MD-7-50th-A",
         "notes": "2 JSON beats for this story; values from the first",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Day of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3859996; match: title+media"
+      },
+      "friends": "Clara Oswald"
     },
     {
       "id": "row1458",
@@ -5120,15 +5332,15 @@
       "id": "P31-1119",
       "era": "Short story • ST: Ghosts of Xmas",
       "title": "Christmas Every Day?",
-      "location": "Gloricious",
-      "year": 2172.5,
-      "yearLabel": "2172 CE (Tardis Wiki dump infobox setting: \"Gloricious, 2172\"; story-level, scene not checked)",
+      "location": "Gloricious (planet; Tardis Wiki planet list, owner-authoritative)",
+      "year": 3038.0,
+      "yearLabel": "~3038 (inferred, not a story date)",
       "y": 12.0,
       "transit": "vortex",
       "category": "short",
       "doctor": "7th Doctor",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "locationConfidence": "matched, not verified",
+      "dateConfidence": "interpolated",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -5144,14 +5356,13 @@
         "sourceIds": [
           "P31-1119"
         ],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: Christmas Every Day (short story) (wiki dump) | level 4 | infobox setting: \"Gloricious, 2172\"; Tardis-categories-20261214101510.xml rev 3762808; match: title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Christmas Every Day (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3762808; match: title+media",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Christmas Every Day (short story)\" (Tardis-categories-20261214101510.xml rev 3762808); infobox doctor: Fourth Doctor; provisional: page is for a different Doctor than this row (same title and media); wiki page \"Christmas Every Day (short story)\" (Tardis-categories-20261214101510.xml rev 3762808); infobox doctor: Fourth Doctor; provisional: page is for a different Doctor than this row (same title and media)",
+        "locationStatus": "matched: title+media",
+        "locationSource": "first-pass P31-0083",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Sirens of Time\" and \"Train-Flight\" in the master order",
+        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
-        "multiDoctorStory": true,
-        "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)"
+        "multiDoctorStory": true
       }
     },
     {
@@ -5523,8 +5734,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat 155",
         "dateStatus": "existing",
-        "dateSource": "JSON beat 155"
-      }
+        "dateSource": "JSON beat 155",
+        "pass2Cast": "fan wiki | listing: Battlefield (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3861767; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0154",
@@ -5627,8 +5840,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat 156",
         "dateStatus": "existing",
-        "dateSource": "JSON beat 156"
-      }
+        "dateSource": "JSON beat 156",
+        "pass2Cast": "fan wiki | listing: Ghost Light (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3856208; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0157",
@@ -5725,8 +5940,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-30",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-30"
-      }
+        "dateSource": "JSON beat PDA-30",
+        "pass2Cast": "fan wiki | listing: Relative Dementias (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3830843; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "PDA-60-7TH",
@@ -5796,8 +6013,10 @@
         "locationSource": "JSON beat PDA-60-7TH",
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-60-7TH",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Colony of Lies (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3836023; match: title+media"
+      },
+      "friends": "Ace; Jamie McCrimmon"
     },
     {
       "id": "row1644",
@@ -5970,8 +6189,10 @@
         "locationSource": "JSON beat 157a",
         "dateStatus": "existing",
         "dateSource": "JSON beat 157a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: The Curse of Fenric (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3812652; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "157b",
@@ -6000,8 +6221,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 157b",
         "masterRow": "Seventh Doctor #166",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: The Curse of Fenric (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3812652; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0167",
@@ -6206,8 +6429,11 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: The Hollow Men (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3854940; match: doctor+title+media"
+      },
+      "friends": "Ace",
+      "foes": "The Master / Missy"
     },
     {
       "id": "158a",
@@ -6243,8 +6469,10 @@
         "locationSource": "JSON beat 158a",
         "dateStatus": "existing",
         "dateSource": "JSON beat 158a",
-        "notes": "3 JSON beats for this story; values from the first"
-      }
+        "notes": "3 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: Survival (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3797152; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "158b",
@@ -6305,8 +6533,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 158c",
         "masterRow": "Seventh Doctor #173",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: Survival (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3797152; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0174",
@@ -6337,9 +6567,13 @@
         "dateSource": "fan wiki | listing: Survival (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3797152; match: doctor+title+media",
         "foesSource": "The Dude, 13 Dec 2026 22:51 (story-level knowledge, scene not checked against the episode unless noted)",
         "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
-        "notes": "wiki page \"Survival (novelisation)\" (Tardis-categories-20261214101947.xml rev 3797152); infobox doctor: Seventh Doctor; wiki page \"Survival (novelisation)\" (Tardis-categories-20261214101947.xml rev 3797152); infobox doctor: Seventh Doctor; same work: novelisation of \"Survival (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 158a"
+        "notes": "wiki page \"Survival (novelisation)\" (Tardis-categories-20261214101947.xml rev 3797152); infobox doctor: Seventh Doctor; wiki page \"Survival (novelisation)\" (Tardis-categories-20261214101947.xml rev 3797152); infobox doctor: Seventh Doctor; same work: novelisation of \"Survival (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 158a",
+        "corrected": [
+          "friends"
+        ]
       },
-      "foes": "The Master"
+      "foes": "The Master",
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0175",
@@ -6406,8 +6640,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-5-COD",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-5-COD"
-      }
+        "dateSource": "JSON beat NOV-5-COD",
+        "pass2Cast": "fan wiki | listing: Citadel of Dreams (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3860640; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0177",
@@ -6889,8 +7125,11 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Stop the Pigeon (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3836141; match: doctor+title+media"
+      },
+      "friends": "Ace",
+      "foes": "The Master / Missy"
     },
     {
       "id": "row1400",
@@ -7099,8 +7338,10 @@
         "locationSource": "JSON beat PDA-29-7TH",
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-29-7TH",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: Independence Day (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3815085; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "PDA-29",
@@ -7131,8 +7372,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-29",
         "masterRow": "Seventh Doctor #196",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: Independence Day (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3815085; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row599",
@@ -7165,8 +7408,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row599",
         "dateStatus": "existing",
-        "dateSource": "first-pass row599"
-      }
+        "dateSource": "first-pass row599",
+        "pass2Cast": "fan wiki | listing: Thin Ice (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3783767; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row600",
@@ -7200,8 +7445,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row600",
         "dateStatus": "existing",
-        "dateSource": "first-pass row600"
-      }
+        "dateSource": "first-pass row600",
+        "pass2Cast": "fan wiki | listing: Crime of the Century (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3841103; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row601",
@@ -7312,8 +7559,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: The Girl Who Stole the Stars (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3795833; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "P31-0804",
@@ -7629,8 +7878,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-12",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-12"
-      }
+        "dateSource": "JSON beat PDA-12",
+        "pass2Cast": "fan wiki | listing: Illegal Alien (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3863903; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "PDA-17",
@@ -7664,8 +7915,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-17",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-17"
-      }
+        "dateSource": "JSON beat PDA-17",
+        "pass2Cast": "fan wiki | listing: Matrix (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3846116; match: doctor+title+media"
+      },
+      "friends": "Ace",
+      "foes": "The Valeyard"
     },
     {
       "id": "PDA-38",
@@ -7703,8 +7957,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Storm Harvest (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3796245; match: doctor+title+media"
+      },
+      "friends": "Ace; Roz Forrester"
     },
     {
       "id": "V2-SEVENT-0213",
@@ -7936,8 +8192,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row638",
         "dateStatus": "existing",
-        "dateSource": "first-pass row638"
-      }
+        "dateSource": "first-pass row638",
+        "pass2Cast": "fan wiki | listing: The Genocide Machine (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3853900; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "PDA-46",
@@ -7971,8 +8229,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-46",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-46"
-      }
+        "dateSource": "JSON beat PDA-46",
+        "pass2Cast": "fan wiki | listing: Prime Time (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835548; match: doctor+title+media"
+      },
+      "friends": "Ace",
+      "foes": "The Master / Missy"
     },
     {
       "id": "PDA-45",
@@ -8007,8 +8268,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-45",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-45"
-      }
+        "dateSource": "JSON beat PDA-45",
+        "pass2Cast": "fan wiki | listing: Heritage (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3804938; match: doctor+title+media"
+      },
+      "friends": "Ace; Melanie Bush"
     },
     {
       "id": "PDA-56a",
@@ -8044,8 +8307,10 @@
         "locationSource": "JSON beat PDA-56a",
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-56a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: Loving the Alien (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3843182; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "PDA-56b",
@@ -8076,8 +8341,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-56b",
         "masterRow": "Seventh Doctor #222",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: Loving the Alien (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3843182; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "P31-1124",
@@ -8216,8 +8483,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM17",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM17"
-      }
+        "dateSource": "JSON beat COM-7-DWM17",
+        "pass2Cast": "fan wiki | listing: Fellow Travellers (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3805603; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0227",
@@ -8315,8 +8584,10 @@
         "locationSource": "Tardis Fandom pages 'Darkness, Falling', 'Distractions' and 'The Mark of Mandragora' (comic stories), supplied by The Dude 13 Dec 2026 22:34",
         "dateStatus": "researched: one wiki page",
         "dateSource": "Tardis Fandom pages 'Darkness, Falling', 'Distractions' and 'The Mark of Mandragora' (comic stories), supplied by The Dude 13 Dec 2026 22:34",
-        "notes": "3 JSON beats for this story; values from the first; y is the median of existing London beats (1.45); Marvel Comics, Dan Abnett and Lee Sullivan, DWM 167 to 172, Seventh Doctor and Ace. Distractions (DWM 168) is set in the Doctor's TARDIS and has no date of its own. The old value (Eclipse Colony World, ~3856) did not match the page. The Dude: this could be counted as 3 stories"
-      }
+        "notes": "3 JSON beats for this story; values from the first; y is the median of existing London beats (1.45); Marvel Comics, Dan Abnett and Lee Sullivan, DWM 167 to 172, Seventh Doctor and Ace. Distractions (DWM 168) is set in the Doctor's TARDIS and has no date of its own. The old value (Eclipse Colony World, ~3856) did not match the page. The Dude: this could be counted as 3 stories",
+        "pass2Cast": "fan wiki | listing: Darkness, Falling (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3711465; match: title+media"
+      },
+      "friends": "Brigadier Lethbridge-Stewart"
     },
     {
       "id": "COM-7-DWM19",
@@ -8377,8 +8648,10 @@
         "dateStatus": "researched: one wiki page",
         "dateSource": "Tardis Fandom page, The Mark of Mandragora (comic story)",
         "masterRow": "Seventh Doctor #229",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: The Mark of Mandragora (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3828806; match: doctor+title"
+      },
+      "friends": "Ace"
     },
     {
       "id": "COM-7-DWM21",
@@ -8413,8 +8686,10 @@
         "locationSource": "JSON beat COM-7-DWM21",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-7-DWM21",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Party Animals (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3841531; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "COM-7-DWM23",
@@ -8448,8 +8723,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM23",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM23"
-      }
+        "dateSource": "JSON beat COM-7-DWM23",
+        "pass2Cast": "fan wiki | listing: The Chameleon Factor (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3790676; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "CM05-0029",
@@ -8524,8 +8801,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Under Pressure (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3835296; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "COM-7-DWM24",
@@ -8559,8 +8838,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM24",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM24"
-      }
+        "dateSource": "JSON beat COM-7-DWM24",
+        "pass2Cast": "fan wiki | listing: The Good Soldier (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3857545; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0235",
@@ -8659,8 +8940,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-67",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-67"
-      }
+        "dateSource": "JSON beat PDA-67",
+        "pass2Cast": "fan wiki | listing: Atom Bomb Blues (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3866568; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "COM-7-DH",
@@ -8802,8 +9085,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: The Algebra of Ice (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3855666; match: doctor+title+media"
+      },
+      "friends": "Ace; Brigadier Lethbridge-Stewart"
     },
     {
       "id": "V2-SEVENT-0242",
@@ -9256,8 +9541,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-01",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-01"
-      }
+        "dateSource": "JSON beat VNA-01",
+        "pass2Cast": "fan wiki | listing: Timewyrm: Genesys (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3832637; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "VNA-02",
@@ -9291,8 +9578,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-02",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-02"
-      }
+        "dateSource": "JSON beat VNA-02",
+        "pass2Cast": "fan wiki | listing: Timewyrm: Exodus (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3820439; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0255",
@@ -9388,8 +9677,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-03",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-03"
-      }
+        "dateSource": "JSON beat VNA-03",
+        "pass2Cast": "fan wiki | listing: Timewyrm: Apocalypse (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3817067; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "VNA-04",
@@ -9423,8 +9714,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-04",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-04"
-      }
+        "dateSource": "JSON beat VNA-04",
+        "pass2Cast": "fan wiki | listing: Timewyrm: Revelation (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3867096; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "COM-7-DWM25",
@@ -9458,8 +9751,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM25",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM25"
-      }
+        "dateSource": "JSON beat COM-7-DWM25",
+        "pass2Cast": "fan wiki | listing: A Glitch in Time (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3843571; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "CM05-0004",
@@ -9559,8 +9854,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM26",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM26"
-      }
+        "dateSource": "JSON beat COM-7-DWM26",
+        "pass2Cast": "fan wiki | listing: The Grief (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3790297; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "P31-1236",
@@ -9701,8 +9998,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-05",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-05"
-      }
+        "dateSource": "JSON beat VNA-05",
+        "pass2Cast": "fan wiki | listing: Cat's Cradle: Time's Crucible (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3790124; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "COM-7-DWM27",
@@ -9771,8 +10070,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-06",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-06"
-      }
+        "dateSource": "JSON beat VNA-06",
+        "pass2Cast": "fan wiki | listing: Cat's Cradle: Warhead (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3706636; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "VNA-07",
@@ -9810,8 +10111,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Cat's Cradle: Witch Mark (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3844799; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "VNA-08",
@@ -9845,8 +10148,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-08",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-08"
-      }
+        "dateSource": "JSON beat VNA-08",
+        "pass2Cast": "fan wiki | listing: Nightshade (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3827201; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0271",
@@ -9944,8 +10249,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM28",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM28"
-      }
+        "dateSource": "JSON beat COM-7-DWM28",
+        "pass2Cast": "fan wiki | listing: Memorial (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3810016; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "COM-7-DWM29",
@@ -10014,8 +10321,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-YB95",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-YB95"
-      }
+        "dateSource": "JSON beat COM-7-YB95",
+        "pass2Cast": "fan wiki | listing: Metamorphosis (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3711514; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "P31-0816",
@@ -10189,8 +10498,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row636",
         "dateStatus": "existing",
-        "dateSource": "first-pass row636"
-      }
+        "dateSource": "first-pass row636",
+        "pass2Cast": "fan wiki | listing: The Fearmonger (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101755.xml rev 3852407; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row652",
@@ -10225,8 +10536,11 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row652",
         "dateStatus": "existing",
-        "dateSource": "first-pass row652"
-      }
+        "dateSource": "first-pass row652",
+        "pass2Cast": "fan wiki | listing: Dust Breeding (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3847773; match: doctor+title+media"
+      },
+      "friends": "Ace",
+      "foes": "The Master / Missy"
     },
     {
       "id": "P31-1044",
@@ -10467,8 +10781,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-09",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-09"
-      }
+        "dateSource": "JSON beat VNA-09",
+        "pass2Cast": "fan wiki | listing: Love and War (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3816895; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0289",
@@ -10570,8 +10886,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM30",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM30"
-      }
+        "dateSource": "JSON beat COM-7-DWM30",
+        "pass2Cast": "fan wiki | listing: Pureblood (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3844433; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "VNA-10",
@@ -10609,8 +10927,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Transit (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3823805; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Brigadier Lethbridge-Stewart"
     },
     {
       "id": "CM05-0031",
@@ -10681,8 +11001,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-11",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-11"
-      }
+        "dateSource": "JSON beat VNA-11",
+        "pass2Cast": "fan wiki | listing: The Highest Science (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835507; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0295",
@@ -10748,8 +11070,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-12",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-12"
-      }
+        "dateSource": "JSON beat VNA-12",
+        "pass2Cast": "fan wiki | listing: The Pit (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3838689; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "SS-7-POE",
@@ -10855,8 +11179,11 @@
         "locationSource": "JSON beat COM-7-DWM31",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-7-DWM31",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Emperor of the Daleks! (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3790139; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield",
+      "foes": "Davros"
     },
     {
       "id": "CM27-0004",
@@ -10962,8 +11289,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat SS-4-CE",
         "dateStatus": "existing",
-        "dateSource": "JSON beat SS-4-CE"
-      }
+        "dateSource": "JSON beat SS-4-CE",
+        "pass2Cast": "fan wiki | listing: Continuity Errors (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3842359; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "P31-0963",
@@ -11035,8 +11364,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Deceit (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841357; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-14",
@@ -11070,8 +11401,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-14",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-14"
-      }
+        "dateSource": "JSON beat VNA-14",
+        "pass2Cast": "fan wiki | listing: Lucifer Rising (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3850669; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-15",
@@ -11109,8 +11442,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: White Darkness (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3826901; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-16",
@@ -11148,8 +11483,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Shadowmind (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3836609; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "COM-7-DWM32",
@@ -11183,8 +11520,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-DWM32",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-DWM32"
-      }
+        "dateSource": "JSON beat COM-7-DWM32",
+        "pass2Cast": "fan wiki | listing: Final Genesis (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3798528; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "MD-7-COM-TTA",
@@ -11325,8 +11664,11 @@
         "locationSource": "JSON beat VNA-17a",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-17a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: Birthright (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835298; match: title+media"
+      },
+      "friends": "Ace; Bernice Summerfield",
+      "foes": "The Master / Missy"
     },
     {
       "id": "VNA-17b",
@@ -11357,8 +11699,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-17b",
         "masterRow": "Seventh Doctor #311",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "sibling beat | listing: same story, beat(s) VNA-17a | level 3 | cast copied from another beat of the same story (no contradicting information)"
+      },
+      "friends": "Ace; Bernice Summerfield",
+      "foes": "The Master / Missy"
     },
     {
       "id": "V2-SEVENT-0312",
@@ -11428,8 +11773,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Blood Heat (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3866257; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart"
     },
     {
       "id": "VNA-20a",
@@ -11465,8 +11812,10 @@
         "locationSource": "JSON beat VNA-20a",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-20a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: The Dimension Riders (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3821755; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-20b",
@@ -11497,8 +11846,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-20b",
         "masterRow": "Seventh Doctor #314",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: The Dimension Riders (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3821755; match: doctor+title"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-21a",
@@ -11534,8 +11885,10 @@
         "locationSource": "JSON beat VNA-21a",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-21a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: The Left-Handed Hummingbird (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3866819; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart"
     },
     {
       "id": "VNA-21b",
@@ -11566,8 +11919,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-21b",
         "masterRow": "Seventh Doctor #315",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: The Left-Handed Hummingbird (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3866819; match: doctor+title"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-22",
@@ -11602,8 +11957,11 @@
         "locationSource": "JSON beat VNA-22",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-22",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Conundrum (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3832196; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Melanie Bush",
+      "foes": "The Master / Missy"
     },
     {
       "id": "VNA-23",
@@ -11637,8 +11995,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-23",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-23"
-      }
+        "dateSource": "JSON beat VNA-23",
+        "pass2Cast": "fan wiki | listing: No Future (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835392; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart",
+      "foes": "The Monk"
     },
     {
       "id": "P31-1282",
@@ -11712,8 +12073,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Tragedy Day (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3684794; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "P31-0566",
@@ -11789,8 +12152,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Cuckoo (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3791504; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0322",
@@ -11924,8 +12289,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-25",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-25"
-      }
+        "dateSource": "JSON beat VNA-25",
+        "pass2Cast": "fan wiki | listing: Legacy (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841892; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0326",
@@ -11990,8 +12357,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-26",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-26"
-      }
+        "dateSource": "JSON beat VNA-26",
+        "pass2Cast": "fan wiki | listing: Theatre of War (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3795588; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0328",
@@ -12060,8 +12429,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-27a",
         "notes": "2 JSON beats for this story; values from the first",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: All-Consuming Fire (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841422; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-27b",
@@ -12092,8 +12463,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-27b",
         "masterRow": "Seventh Doctor #329",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: All-Consuming Fire (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841422; match: doctor+title"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0330",
@@ -12157,8 +12530,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row644",
         "dateStatus": "existing",
-        "dateSource": "first-pass row644"
-      }
+        "dateSource": "first-pass row644",
+        "pass2Cast": "fan wiki | listing: The Shadow of the Scourge (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3851841; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "COM-7-YB94",
@@ -12192,8 +12567,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-7-YB94",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-7-YB94"
-      }
+        "dateSource": "JSON beat COM-7-YB94",
+        "pass2Cast": "fan wiki | listing: The Last Word (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3835295; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "P31-0765",
@@ -12437,8 +12814,10 @@
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: The Big Blue Book (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093211.xml rev 3837712; match: title+media",
-        "notes": "wiki page \"The Big Blue Book (audio story)\" (Tardis-20261214093211.xml rev 3837712); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
-      }
+        "notes": "wiki page \"The Big Blue Book (audio story)\" (Tardis-20261214093211.xml rev 3837712); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "pass2Cast": "fan wiki | listing: The Big Blue Book (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3837712; match: title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-28a",
@@ -12474,8 +12853,10 @@
         "locationSource": "JSON beat VNA-28a",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-28a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "story text | listing: Blood Harvest (1. Pocket Universe / E-Space — Vampires) | level 3 | name counts (>=8) in the story text"
+      },
+      "friends": "Ace; Bernice Summerfield; Romana I"
     },
     {
       "id": "VNA-28b",
@@ -12506,8 +12887,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-28b",
         "masterRow": "Seventh Doctor #340",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "sibling beat | listing: same story, beat(s) VNA-28a | level 3 | cast copied from another beat of the same story (no contradicting information)"
+      },
+      "friends": "Ace; Bernice Summerfield; Romana I"
     },
     {
       "id": "VNA-29",
@@ -12541,8 +12924,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-29",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-29"
-      }
+        "dateSource": "JSON beat VNA-29",
+        "pass2Cast": "fan wiki | listing: Strange England (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835570; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-30",
@@ -12580,8 +12965,11 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: First Frontier (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3812365; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield",
+      "foes": "The Master / Missy"
     },
     {
       "id": "VNA-31",
@@ -12615,8 +13003,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-31",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-31"
-      }
+        "dateSource": "JSON beat VNA-31",
+        "pass2Cast": "fan wiki | listing: St Anthony's Fire (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3817106; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-32",
@@ -12650,8 +13040,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-32",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-32"
-      }
+        "dateSource": "JSON beat VNA-32",
+        "pass2Cast": "fan wiki | listing: Falls the Shadow (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3811323; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-33",
@@ -12685,8 +13077,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-33",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-33"
-      }
+        "dateSource": "JSON beat VNA-33",
+        "pass2Cast": "fan wiki | listing: Parasite (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3823421; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "P31-1280",
@@ -12758,8 +13152,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Warlock (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3832116; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-35a",
@@ -12795,7 +13191,83 @@
         "locationSource": "JSON beat VNA-35a",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-35a",
-        "notes": "2 JSON beats for this story; values from the first"
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: Set Piece (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835276; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart"
+    },
+    {
+      "id": "SPL-VNA-35a-2",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#35)",
+      "title": "Set Piece (2. Sydney — 1995)",
+      "location": "Sydney (1995)",
+      "year": 1995,
+      "yearLabel": "1995 CE (wiki infobox setting segment \"Sydney, 1995\")",
+      "y": 6.69,
+      "transit": "unknown",
+      "companions": "Bernice Summerfield, Ace",
+      "event": "[📖] VNA #35 Part 1 (Ancient Egypt)",
+      "note": "First setting of Set Piece in Ancient Egypt.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart",
+      "v2": {
+        "masterRow": "Seventh Doctor #348",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-35a"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Set Piece (novel) (wiki dump) | infobox setting: \"{{il|Sydney, 1995|Bellatrix City, 25th century|Argolis|''Cortese'', 1815|Egypt, 1366 BC|Cairo, 1798|Paris, 1871}}\" | Tardis-categories-20261214101947.xml rev 3835276 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Set Piece (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3835276",
+        "bandBasis": "gazetteer_v1: Earth global: distance from the Near East",
+        "splitFrom": "VNA-35a",
+        "notes": "wiki infobox setting segment (page \"Set Piece (novel)\", Tardis-categories-20261214101947.xml rev 3835276; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
+    },
+    {
+      "id": "SPL-VNA-35a-3",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#35)",
+      "title": "Set Piece (3. Paris — 1871)",
+      "location": "Paris (1871)",
+      "year": 1871,
+      "yearLabel": "1871 CE (wiki infobox setting segment \"Paris, 1871}}\")",
+      "y": 5.19,
+      "transit": "unknown",
+      "companions": "Bernice Summerfield, Ace",
+      "event": "[📖] VNA #35 Part 1 (Ancient Egypt)",
+      "note": "First setting of Set Piece in Ancient Egypt.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart",
+      "v2": {
+        "masterRow": "Seventh Doctor #348",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-35a"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Set Piece (novel) (wiki dump) | infobox setting: \"{{il|Sydney, 1995|Bellatrix City, 25th century|Argolis|''Cortese'', 1815|Egypt, 1366 BC|Cairo, 1798|Paris, 1871}}\" | Tardis-categories-20261214101947.xml rev 3835276 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Set Piece (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3835276",
+        "bandBasis": "gazetteer_v1: Europe: distance from the UK",
+        "splitFrom": "VNA-35a",
+        "notes": "wiki infobox setting segment (page \"Set Piece (novel)\", Tardis-categories-20261214101947.xml rev 3835276; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
       }
     },
     {
@@ -12827,8 +13299,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-35b",
         "masterRow": "Seventh Doctor #348",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: Set Piece (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835276; match: doctor+title"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0349",
@@ -12892,7 +13366,46 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-36",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-36"
+        "dateSource": "JSON beat VNA-36",
+        "pass2Cast": "fan wiki | listing: Infinite Requiem (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3838345; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
+    },
+    {
+      "id": "SPL-VNA-36-2",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#36)",
+      "title": "Infinite Requiem (2. England — 1997)",
+      "location": "England (1997)",
+      "year": 1997,
+      "yearLabel": "1997 CE (wiki infobox setting segment \"England, 1997\")",
+      "y": 3.5,
+      "transit": "unknown",
+      "companions": "Bernice Summerfield",
+      "event": "[📖] VNA #36",
+      "note": "Virgin New Adventures #36. Year corrected per the novel text (previously ~2840); location left as stored (text sends Bernice to Gadrell Major, not re-checked). Owner ruling 12 Dec 2026.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Ace; Bernice Summerfield",
+      "v2": {
+        "masterRow": "Seventh Doctor #350",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-36"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Infinite Requiem (novel) (wiki dump) | infobox setting: \"{{il|England, 1997|Gadrell Major, 2387|Taprid}}\" | Tardis-categories-20261214101947.xml rev 3838345 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Infinite Requiem (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3838345",
+        "bandBasis": "gazetteer_v1: England: region middle (vague)",
+        "splitFrom": "VNA-36",
+        "notes": "wiki infobox setting segment (page \"Infinite Requiem (novel)\", Tardis-categories-20261214101947.xml rev 3838345; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
       }
     },
     {
@@ -13003,8 +13516,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row492",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Infinite Requiem\" and \"Sanctuary\" in the master order"
-      }
+        "dateSource": "interpolated between \"Infinite Requiem\" and \"Sanctuary\" in the master order",
+        "pass2Cast": "fan wiki | listing: Bernice Summerfield and the Criminal Code (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3832678; match: title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "VNA-37",
@@ -13042,8 +13557,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Sanctuary (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841716; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield"
     },
     {
       "id": "VNA-38",
@@ -13077,8 +13594,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-38",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-38"
-      }
+        "dateSource": "JSON beat VNA-38",
+        "pass2Cast": "fan wiki | listing: Human Nature (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3791466; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "row1588",
@@ -13111,8 +13630,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Human Nature\" and \"Original Sin\" in the master order"
-      }
+        "dateSource": "interpolated between \"Human Nature\" and \"Original Sin\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Hesitation Deviation (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3841678; match: title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "V2-SEVENT-0357",
@@ -13214,8 +13735,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-39",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-39"
-      }
+        "dateSource": "JSON beat VNA-39",
+        "pass2Cast": "fan wiki | listing: Original Sin (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3851731; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "V2-SEVENT-0360",
@@ -13281,8 +13804,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-40",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-40"
-      }
+        "dateSource": "JSON beat VNA-40",
+        "pass2Cast": "fan wiki | listing: Sky Pirates! (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3797354; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-41",
@@ -13316,8 +13841,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-41",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-41"
-      }
+        "dateSource": "JSON beat VNA-41",
+        "pass2Cast": "fan wiki | listing: Zamper (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3806876; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-42a",
@@ -13353,8 +13880,10 @@
         "locationSource": "JSON beat VNA-42a",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-42a",
-        "notes": "2 JSON beats for this story; values from the first"
-      }
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: Toy Soldiers (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3813467; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-42b",
@@ -13385,8 +13914,10 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-42b",
         "masterRow": "Seventh Doctor #363",
-        "masterGroup": "Seventh Doctor"
-      }
+        "masterGroup": "Seventh Doctor",
+        "pass2Cast": "fan wiki | listing: Toy Soldiers (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3813467; match: doctor+title"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-43",
@@ -13420,8 +13951,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-43",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-43"
-      }
+        "dateSource": "JSON beat VNA-43",
+        "pass2Cast": "fan wiki | listing: Head Games (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3861697; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart; Chris Cwej; Melanie Bush; Roz Forrester"
     },
     {
       "id": "VNA-44",
@@ -13455,8 +13988,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-44",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-44"
-      }
+        "dateSource": "JSON beat VNA-44",
+        "pass2Cast": "fan wiki | listing: The Also People (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3831032; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "P31-0948",
@@ -13526,8 +14061,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-45",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-45"
-      }
+        "dateSource": "JSON beat VNA-45",
+        "pass2Cast": "fan wiki | listing: Shakedown (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841338; match: doctor+title"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-46",
@@ -13561,8 +14098,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-46",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-46"
-      }
+        "dateSource": "JSON beat VNA-46",
+        "pass2Cast": "fan wiki | listing: Just War (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3854082; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Melanie Bush; Roz Forrester"
     },
     {
       "id": "VNA-47",
@@ -13596,8 +14135,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-47",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-47"
-      }
+        "dateSource": "JSON beat VNA-47",
+        "pass2Cast": "fan wiki | listing: Warchild (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835166; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
+      "foes": "The Master / Missy"
     },
     {
       "id": "VNA-48",
@@ -13631,8 +14173,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-48",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-48"
-      }
+        "dateSource": "JSON beat VNA-48",
+        "pass2Cast": "fan wiki | listing: SLEEPY (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3853805; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-49",
@@ -13670,8 +14214,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Death and Diplomacy (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841532; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-50",
@@ -13705,8 +14251,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-50",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-50"
-      }
+        "dateSource": "JSON beat VNA-50",
+        "pass2Cast": "fan wiki | listing: Happy Endings (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3842105; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart; Chris Cwej; Romana I; Romana II; Roz Forrester",
+      "foes": "The Master / Missy"
     },
     {
       "id": "VNA-51",
@@ -13740,8 +14289,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-51",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-51"
-      }
+        "dateSource": "JSON beat VNA-51",
+        "pass2Cast": "fan wiki | listing: GodEngine (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3866246; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "P31-0888",
@@ -13958,8 +14509,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row256",
         "dateStatus": "existing",
-        "dateSource": "first-pass row256"
-      }
+        "dateSource": "first-pass row256",
+        "pass2Cast": "fan wiki | listing: The Dread of Night (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3846751; match: doctor+title+media"
+      },
+      "friends": "Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-52",
@@ -13993,8 +14546,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-52",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-52"
-      }
+        "dateSource": "JSON beat VNA-52",
+        "pass2Cast": "fan wiki | listing: Christmas on a Rational Planet (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3844723; match: doctor+title+media"
+      },
+      "friends": "Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-53",
@@ -14028,7 +14583,83 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-53",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-53"
+        "dateSource": "JSON beat VNA-53",
+        "pass2Cast": "fan wiki | listing: Return of the Living Dad (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3825520; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Chris Cwej; Roz Forrester"
+    },
+    {
+      "id": "SPL-VNA-53-2",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#53)",
+      "title": "Return of the Living Dad (2. Sydney — 1996)",
+      "location": "Sydney (1996)",
+      "year": 1996,
+      "yearLabel": "1996 CE (wiki infobox setting segment \"Sydney, 1996\")",
+      "y": 6.69,
+      "transit": "unknown",
+      "companions": "Roz Forrester, Chris Cwej, Bernice Summerfield",
+      "event": "[📖] VNA #53",
+      "note": "Virgin New Adventures #53.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Ace; Bernice Summerfield; Chris Cwej; Roz Forrester",
+      "v2": {
+        "masterRow": "Seventh Doctor #381",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-53"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Return of the Living Dad (novel) (wiki dump) | infobox setting: \"{{il|Sydney, 1996|Youkali, 2587|''Tisiphone'', 2543|Little Caldwell, 1983}}\" | Tardis-categories-20261214101947.xml rev 3825520 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Return of the Living Dad (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3825520",
+        "bandBasis": "gazetteer_v1: Earth global: distance from the Near East",
+        "splitFrom": "VNA-53",
+        "notes": "wiki infobox setting segment (page \"Return of the Living Dad (novel)\", Tardis-categories-20261214101947.xml rev 3825520; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
+    },
+    {
+      "id": "SPL-VNA-53-3",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#53)",
+      "title": "Return of the Living Dad (3. Youkali — 2587)",
+      "location": "Youkali (2587)",
+      "year": 2587,
+      "yearLabel": "2587 CE (wiki infobox setting segment \"Youkali, 2587\")",
+      "y": 11.53,
+      "transit": "unknown",
+      "companions": "Roz Forrester, Chris Cwej, Bernice Summerfield",
+      "event": "[📖] VNA #53",
+      "note": "Virgin New Adventures #53.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Ace; Bernice Summerfield; Chris Cwej; Roz Forrester",
+      "v2": {
+        "masterRow": "Seventh Doctor #381",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-53"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Return of the Living Dad (novel) (wiki dump) | infobox setting: \"{{il|Sydney, 1996|Youkali, 2587|''Tisiphone'', 2543|Little Caldwell, 1983}}\" | Tardis-categories-20261214101947.xml rev 3825520 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Return of the Living Dad (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3825520",
+        "bandBasis": "gazetteer_v1: planets list: type human, band 11, name-hash fraction below 0.85",
+        "splitFrom": "VNA-53",
+        "notes": "wiki infobox setting segment (page \"Return of the Living Dad (novel)\", Tardis-categories-20261214101947.xml rev 3825520; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
       }
     },
     {
@@ -14090,8 +14721,11 @@
         "dateSource": "JSON beat VMA-29",
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "story text | listing: Cold Fusion | level 3 | name counts (>=8) in the story text"
+      },
+      "friends": "Chris Cwej; Roz Forrester",
+      "foes": "The Master / Missy"
     },
     {
       "id": "P31-1342",
@@ -14129,8 +14763,11 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Cold Fusion (novel)\" (Tardis-categories-20261214101947.xml rev 3867109); infobox doctor: Fifth Doctor; provisional: page is for a different Doctor than this row (same title and media); wiki page \"Cold Fusion (novel)\" (Tardis-categories-20261214101947.xml rev 3867109); infobox doctor: Fifth Doctor; provisional: page is for a different Doctor than this row (same title and media)",
         "lowConfidence": true,
         "multiDoctorStory": true,
-        "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)"
-      }
+        "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
+        "pass2Cast": "story text | listing: Cold Fusion | level 3 | name counts (>=8) in the story text"
+      },
+      "friends": "Chris Cwej; Roz Forrester",
+      "foes": "The Master / Missy"
     },
     {
       "id": "VNA-54",
@@ -14164,7 +14801,120 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-54",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-54"
+        "dateSource": "JSON beat VNA-54",
+        "pass2Cast": "fan wiki | listing: The Death of Art (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3813231; match: doctor+title+media"
+      },
+      "friends": "Chris Cwej; Roz Forrester"
+    },
+    {
+      "id": "SPL-VNA-54-2",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#54)",
+      "title": "The Death of Art (2. London — 1845)",
+      "location": "London (1845)",
+      "year": 1845,
+      "yearLabel": "1845 CE (wiki infobox setting segment \"London, 1845\")",
+      "y": 1.4,
+      "transit": "unknown",
+      "companions": "Roz Forrester, Chris Cwej",
+      "event": "[📖] VNA #54",
+      "note": "Virgin New Adventures #54.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Chris Cwej; Roz Forrester",
+      "v2": {
+        "masterRow": "Seventh Doctor #385",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-54"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "The Death of Art (novel) (wiki dump) | infobox setting: \"{{il|London, 1845|Paris, 1884, 1897 and 1995}}\" | Tardis-categories-20261214101947.xml rev 3813231 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "The Death of Art (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3813231",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "VNA-54",
+        "notes": "wiki infobox setting segment (page \"The Death of Art (novel)\", Tardis-categories-20261214101947.xml rev 3813231; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
+    },
+    {
+      "id": "SPL-VNA-54-3",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#54)",
+      "title": "The Death of Art (3. Paris — 1897)",
+      "location": "Paris (1897)",
+      "year": 1897,
+      "yearLabel": "1897 CE (wiki infobox setting segment \"Paris, 1884, 1897 and 1995}}\")",
+      "y": 5.19,
+      "transit": "unknown",
+      "companions": "Roz Forrester, Chris Cwej",
+      "event": "[📖] VNA #54",
+      "note": "Virgin New Adventures #54.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Chris Cwej; Roz Forrester",
+      "v2": {
+        "masterRow": "Seventh Doctor #385",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-54"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "The Death of Art (novel) (wiki dump) | infobox setting: \"{{il|London, 1845|Paris, 1884, 1897 and 1995}}\" | Tardis-categories-20261214101947.xml rev 3813231 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "The Death of Art (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3813231",
+        "bandBasis": "gazetteer_v1: Europe: distance from the UK",
+        "splitFrom": "VNA-54",
+        "notes": "wiki infobox setting segment (page \"The Death of Art (novel)\", Tardis-categories-20261214101947.xml rev 3813231; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
+    },
+    {
+      "id": "SPL-VNA-54-4",
+      "doctor": "7th Doctor",
+      "era": "VNA • S27 (#54)",
+      "title": "The Death of Art (4. Paris — 1995)",
+      "location": "Paris (1995)",
+      "year": 1995,
+      "yearLabel": "1995 CE (wiki infobox setting segment \"Paris, 1884, 1897 and 1995}}\")",
+      "y": 5.19,
+      "transit": "unknown",
+      "companions": "Roz Forrester, Chris Cwej",
+      "event": "[📖] VNA #54",
+      "note": "Virgin New Adventures #54.",
+      "category": "novel",
+      "flags": [
+        "novel"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "friends": "Chris Cwej; Roz Forrester",
+      "v2": {
+        "masterRow": "Seventh Doctor #385",
+        "masterGroup": "Seventh Doctor",
+        "media": "Novel",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "VNA-54"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "The Death of Art (novel) (wiki dump) | infobox setting: \"{{il|London, 1845|Paris, 1884, 1897 and 1995}}\" | Tardis-categories-20261214101947.xml rev 3813231 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "The Death of Art (novel) (wiki dump) | infobox setting segment | Tardis-categories-20261214101947.xml rev 3813231",
+        "bandBasis": "gazetteer_v1: Europe: distance from the UK",
+        "splitFrom": "VNA-54",
+        "notes": "wiki infobox setting segment (page \"The Death of Art (novel)\", Tardis-categories-20261214101947.xml rev 3813231; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
       }
     },
     {
@@ -14200,8 +14950,10 @@
         "locationSource": "JSON beat VNA-55",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-55",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Damaged Goods (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3836611; match: doctor+title+media"
+      },
+      "friends": "Chris Cwej; Roz Forrester"
     },
     {
       "id": "V2-SEVENT-0387",
@@ -14267,8 +15019,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-56",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-56"
-      }
+        "dateSource": "JSON beat VNA-56",
+        "pass2Cast": "fan wiki | listing: So Vile a Sin (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3822656; match: doctor+title+media"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "V2-SEVENT-0389",
@@ -14331,8 +15085,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-57",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-57"
-      }
+        "dateSource": "JSON beat VNA-57",
+        "pass2Cast": "fan wiki | listing: Bad Therapy (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3867107; match: doctor+title+media"
+      },
+      "friends": "Chris Cwej; Peri Brown; Roz Forrester"
     },
     {
       "id": "P31-0847",
@@ -14514,8 +15270,10 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-58",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-58"
-      }
+        "dateSource": "JSON beat VNA-58",
+        "pass2Cast": "story text | listing: Eternity Weeps | level 3 | name counts (>=8) in the story text"
+      },
+      "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester"
     },
     {
       "id": "VNA-59",
@@ -14553,8 +15311,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: The Room With No Doors (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3855598; match: doctor+title+media"
+      },
+      "friends": "Chris Cwej; Roz Forrester"
     },
     {
       "id": "SS-7-12DOC",
@@ -14656,8 +15416,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VNA-60",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VNA-60"
-      }
+        "dateSource": "JSON beat VNA-60",
+        "pass2Cast": "fan wiki | listing: Lungbarrow (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3845695; match: doctor+title+media"
+      },
+      "friends": "Ace; Bernice Summerfield; Chris Cwej; Romana I; Roz Forrester",
+      "foes": "The Master / Missy"
     },
     {
       "id": "row1737",
@@ -14902,8 +15665,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row482",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Collision Course\" and \"The Harvest\" in the master order"
-      }
+        "dateSource": "interpolated between \"Collision Course\" and \"The Harvest\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Prisoner's Dilemma (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3856888; match: title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row691",
@@ -15363,8 +16128,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row713",
         "dateStatus": "existing",
-        "dateSource": "first-pass row713"
-      }
+        "dateSource": "first-pass row713",
+        "pass2Cast": "fan wiki | listing: Night Thoughts (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3857368; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "V2-SEVENT-0420",
@@ -15494,8 +16261,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row730",
         "dateStatus": "existing",
-        "dateSource": "first-pass row730"
-      }
+        "dateSource": "first-pass row730",
+        "pass2Cast": "fan wiki | listing: Nocturne (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3856552; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "P31-1090",
@@ -15926,8 +16695,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row770",
         "dateStatus": "existing",
-        "dateSource": "first-pass row770"
-      }
+        "dateSource": "first-pass row770",
+        "pass2Cast": "fan wiki | listing: The Word Lord (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3857915; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row775",
@@ -15961,8 +16732,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row775",
         "dateStatus": "existing",
-        "dateSource": "first-pass row775"
-      }
+        "dateSource": "first-pass row775",
+        "pass2Cast": "fan wiki | listing: The Magic Mousetrap (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3862670; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row776",
@@ -16033,8 +16806,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row777",
         "dateStatus": "existing",
-        "dateSource": "first-pass row777"
-      }
+        "dateSource": "first-pass row777",
+        "pass2Cast": "fan wiki | listing: The Angel of Scutari (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3856553; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row798",
@@ -16067,8 +16842,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row798",
         "dateStatus": "existing",
-        "dateSource": "first-pass row798"
-      }
+        "dateSource": "first-pass row798",
+        "pass2Cast": "fan wiki | listing: Project Destiny (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3854411; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row799",
@@ -16103,8 +16880,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row799",
         "dateStatus": "existing",
-        "dateSource": "first-pass row799"
-      }
+        "dateSource": "first-pass row799",
+        "pass2Cast": "fan wiki | listing: A Death in the Family (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3857395; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row800",
@@ -16355,8 +17134,10 @@
         "corrected": [
           "year",
           "yearLabel"
-        ]
-      }
+        ],
+        "pass2Cast": "fan wiki | listing: Protect and Survive (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3863019; match: title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row828",
@@ -16390,8 +17171,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row828",
         "dateStatus": "existing",
-        "dateSource": "first-pass row828"
-      }
+        "dateSource": "first-pass row828",
+        "pass2Cast": "fan wiki | listing: Black and White (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101755.xml rev 3857412; match: title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row829",
@@ -16423,8 +17206,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row829",
         "dateStatus": "existing",
-        "dateSource": "first-pass row829"
-      }
+        "dateSource": "first-pass row829",
+        "pass2Cast": "fan wiki | listing: Gods and Monsters (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101755.xml rev 3857230; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row849",
@@ -16568,8 +17353,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row862",
         "dateStatus": "existing",
-        "dateSource": "first-pass row862"
-      }
+        "dateSource": "first-pass row862",
+        "pass2Cast": "fan wiki | listing: Signs and Wonders (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3845908; match: doctor+title+media"
+      },
+      "friends": "Ace"
     },
     {
       "id": "row878",
@@ -17677,8 +18464,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Kingdom of Silver\" and \"Christmas in Toronto\" in the master order"
-      }
+        "dateSource": "interpolated between \"Kingdom of Silver\" and \"Christmas in Toronto\" in the master order",
+        "pass2Cast": "fan wiki | listing: Missy (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3854040; match: title+media"
+      },
+      "foes": "The Master / Missy"
     },
     {
       "id": "P31-1193",
@@ -17849,8 +18638,10 @@
         "locationSource": "JSON beat MD-7-COM-LD",
         "dateStatus": "existing",
         "dateSource": "JSON beat MD-7-COM-LD",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Lost Dimension (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3852219; match: title+media"
+      },
+      "friends": "Romana I; Romana II"
     },
     {
       "id": "MD-7-COM-MLDW",
@@ -18468,15 +19259,15 @@
       "id": "P31-1029",
       "era": "Short story • ST: Centenarian",
       "title": "Testament",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 1943.0,
-      "yearLabel": "~1943 (inferred, not a story date)",
-      "y": 6.14,
+      "location": "London (1992)",
+      "year": 1992,
+      "yearLabel": "1992 CE (wiki infobox setting segment \"London, 1992 and 2025\")",
+      "y": 1.4,
       "transit": "vortex",
       "category": "short",
       "doctor": "7th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -18492,10 +19283,48 @@
         "sourceIds": [
           "P31-1029"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Wormery\" and \"Bullet Time\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Testament (short story) (wiki dump) | level 4 | infobox setting: \"London, 1992 and 2025\"; Tardis-categories-20261214101510.xml rev 3807047; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Testament (short story) (wiki dump) | level 4 | infobox setting: \"London, 1992 and 2025\"; Tardis-categories-20261214101510.xml rev 3807047; match: doctor+title+media",
+        "notes": "first segment of a multi-place wiki setting; the story is split into several beats; first segment of a multi-place wiki setting; the story is split into several beats",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)"
+      }
+    },
+    {
+      "id": "SPL-P31-1029-2",
+      "era": "Short story • ST: Centenarian",
+      "title": "Testament (2. London — 2025)",
+      "location": "London (2025)",
+      "year": 2025,
+      "yearLabel": "2025 CE (wiki infobox setting segment \"London, 1992 and 2025\")",
+      "y": 1.4,
+      "transit": "unknown",
+      "category": "short",
+      "doctor": "7th Doctor",
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "flags": [
+        "short",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder"
+      ],
+      "v2": {
+        "masterRow": "Seventh Doctor #508",
+        "masterGroup": "Seventh Doctor",
+        "media": "Short story",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "P31-1029"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Testament (short story) (wiki dump) | infobox setting: \"London, 1992 and 2025\" | Tardis-categories-20261214101510.xml rev 3807047 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Testament (short story) (wiki dump) | infobox setting segment | Tardis-categories-20261214101510.xml rev 3807047",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "P31-1029",
+        "notes": "wiki infobox setting segment (page \"Testament (short story)\", Tardis-categories-20261214101510.xml rev 3807047; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
       }
     },
     {
@@ -19117,8 +19946,10 @@
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: Many Happy Returns (audio story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093211.xml rev 3823331; match: title+media",
-        "notes": "wiki page \"Many Happy Returns (audio story)\" (Tardis-20261214093211.xml rev 3823331); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
-      }
+        "notes": "wiki page \"Many Happy Returns (audio story)\" (Tardis-20261214093211.xml rev 3823331); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "pass2Cast": "fan wiki | listing: Many Happy Returns (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3823331; match: title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "row1292",
@@ -19156,8 +19987,10 @@
         "locationSource": "first-pass row1292",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: The Revolution (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093211.xml rev 3828009; match: title+media",
-        "notes": "wiki page \"The Revolution (audio story)\" (Tardis-20261214093211.xml rev 3828009); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
-      }
+        "notes": "wiki page \"The Revolution (audio story)\" (Tardis-20261214093211.xml rev 3828009); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "pass2Cast": "fan wiki | listing: The Revolution (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3828009; match: title+media"
+      },
+      "friends": "Bernice Summerfield"
     },
     {
       "id": "row1293",
@@ -19410,6 +20243,42 @@
       }
     },
     {
+      "id": "SPL-row843-2",
+      "era": "Audio • BF 175",
+      "title": "Persuasion (2. London — 1990)",
+      "location": "London (1990)",
+      "year": 1990,
+      "yearLabel": "1990 CE (wiki infobox setting segment \"London, 27 September 1990Dusseldorf and Minos, May 1945\")",
+      "y": 1.4,
+      "transit": "unknown",
+      "category": "audio",
+      "doctor": "7th Doctor",
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "pass 5 split (fan wiki)",
+      "flags": [
+        "audio",
+        "transit-default-unverified",
+        "disccon-location",
+        "owner-list"
+      ],
+      "v2": {
+        "masterRow": "Seventh Doctor #534",
+        "masterGroup": "Seventh Doctor",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "row843"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Persuasion (audio story) (wiki dump) | infobox setting: \"London, 27 September 1990Dusseldorf and Minos, May 1945\" | Tardis-20261214093211.xml rev 3857419 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Persuasion (audio story) (wiki dump) | infobox setting segment | Tardis-20261214093211.xml rev 3857419",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "row843",
+        "notes": "wiki infobox setting segment (page \"Persuasion (audio story)\", Tardis-20261214093211.xml rev 3857419; match: doctor+title+media); story-level lead, not scene-checked; cast copied from the first beat of the story; split from the strong candidate list at The Dude's request (14 Dec 2026)"
+      }
+    },
+    {
       "id": "row844",
       "era": "Audio • BF 176",
       "title": "Starlight Robbery",
@@ -19476,8 +20345,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass row845",
         "dateStatus": "existing",
-        "dateSource": "first-pass row845"
-      }
+        "dateSource": "first-pass row845",
+        "pass2Cast": "fan wiki | listing: Daleks Among Us (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101755.xml rev 3856184; match: doctor+title+media"
+      },
+      "foes": "Davros"
     },
     {
       "id": "row887",
@@ -20489,8 +21360,11 @@
         "locationSource": "JSON beat MD-7-EDA01",
         "dateStatus": "existing",
         "dateSource": "JSON beat MD-7-EDA01",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "story text | listing: The Eight Doctors (7th Doctor) | level 3 | name counts (>=8) in the story text"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Jamie McCrimmon; Romana I",
+      "foes": "The Master / Missy; The Valeyard"
     },
     {
       "id": "V2-SEVENT-0565",
