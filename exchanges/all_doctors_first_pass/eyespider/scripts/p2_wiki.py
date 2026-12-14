@@ -19,6 +19,7 @@ def doc_of_beat(b):
 MON={m:i for i,m in enumerate('january february march april may june july august september october november december'.split())}
 def date_from(st):
     s=clean(st)
+    if len([x for x in s.split(';') if re.search(r'\d',x)])>1: return None   # several dated settings (a frame and a main story), not one date
     if re.search(r'century|millen|\bBC\b|BCE|\bAD\b|circa|c\.|~|\?|\d{4}s\b',s,re.I): return None
     ys=re.findall(r'(?<!\d)(\d{4})(?!\d)',s)
     if len(set(ys))!=1: return None
@@ -40,7 +41,9 @@ def match(W,P):
     for b in P: idx[nk(re.sub(r'\s*\(.*$','',b['title']))].append(b)
     out=[]
     for t,ib,cs,tx in W:
-        k=nk(re.sub(r'\s*\(.*$','',t)); med=suffix_media(t); wd=doc_of_ib(ib.get('doctor',''))
+        k=nk(re.sub(r'\s*\(.*$','',t))
+        if k in ('untitled',''): continue   # 'Untitled' names many different stories: never matched on the title
+        med=suffix_media(t); wd=doc_of_ib(ib.get('doctor',''))
         for b in idx.get(k,[]):
             bm=b['media'].lower(); same_media=bool(med) and (med.lower()==bm or (med=='Short story' and bm in('short story','prose')) or (med=='Prose' and bm=='prose') or (med=='Novel' and bm in('novel','prose')))
             same_doc=wd is not None and wd==doc_of_beat(b)
