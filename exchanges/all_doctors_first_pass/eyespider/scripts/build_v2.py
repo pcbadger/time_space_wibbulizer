@@ -251,7 +251,9 @@ p2_applied = collections.Counter() if 'collections' in globals() else __import__
 if os.path.exists(P2F):
     allb = {b['id']: b for fn in out for _, b in out[fn]}
     seen = set()
-    for r in csv.DictReader(open(P2F, encoding='utf-8-sig')):
+    P2FR = list(csv.DictReader(open(P2F, encoding='utf-8-sig')))
+    if os.path.exists(D + 'pass2_fills_chas_v1.csv'): P2FR += list(csv.DictReader(open(D + 'pass2_fills_chas_v1.csv', encoding='utf-8-sig')))
+    for r in P2FR:
         b = allb.get(r['beat id']); assert b is not None, 'pass 2 fill for an unknown beat ' + r['beat id']
         fld = r['field']; assert fld in ('location', 'date'), fld
         assert (r['beat id'], fld) not in seen, 'two pass 2 fills for ' + r['beat id'] + ' ' + fld; seen.add((r['beat id'], fld))
