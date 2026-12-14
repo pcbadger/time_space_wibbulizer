@@ -324,6 +324,22 @@ for fname in sorted(out):
         for x in beats:
             if x['v2'].get('masterOrder') is not None: k += 1; x['v2']['masterOrder'] = k
         stats['moved to the Massacre interlude'] = len(moved)
+    if fname == 'doctor_08.json' and os.path.exists(D + 'eighth_timeline_v1.csv'):
+        # The Dude, 14 Dec 2026: Eighth Doctor chronology follows build guide 7.8 (two timelines): shared opening, then Timeline A, then Timeline B (the trunk).
+        tlr = {r['beat id']: r for r in csv.DictReader(open(D + 'eighth_timeline_v1.csv', encoding='utf-8-sig'))}
+        rank = {'shared': 0, 'A': 1, 'B': 2}
+        assert all(x['id'] in tlr for x in beats), 'Eighth Doctor beat missing from eighth_timeline_v1.csv'
+        endA = lambda x: 1 if tlr[x['id']]['timeline'] == 'A' and re.search(r'Gallifrey Chronicles|Curse of Fatal Death|Scream of the Shalka', x['title']) else 0   # Timeline A ends with The Gallifrey Chronicles and its two endings
+        beats = sorted(beats, key=lambda x: (rank[tlr[x['id']]['timeline']], endA(x)))   # stable: keeps the old relative order inside each block
+        for x in beats:
+            r = tlr[x['id']]; x['v2']['masterOrderBeforeTimelineSplit'] = x['v2'].get('masterOrder')
+            x['v2']['eighthTimeline'] = r['timeline']; x['v2']['eighthTimelineRule'] = r['rule'] + ('; ' + r['note'] if r['note'] else '')
+            fl = 'eighth-timeline-' + r['timeline']
+            if fl not in x['flags']: x['flags'] = list(x['flags']) + [fl]
+        k = 0
+        for x in beats:
+            if x['v2'].get('masterOrder') is not None: k += 1; x['v2']['masterOrder'] = k
+        stats['Eighth Doctor timeline blocks'] = dict(Counter(tlr[x["id"]]["timeline"] for x in beats))
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
     h['datasetType'] = 'conformed'
