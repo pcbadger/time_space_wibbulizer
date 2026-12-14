@@ -17,6 +17,20 @@ Files (facts and counts only; no wiki or story text is stored): `human_space_evi
 | Cyber Wars | The Dimension Riders (2187), Infinite Requiem (2387), Last of the Cybermen (2550) | 2187 to 2550, with Cybermen stories in the future up to about 2950 | Medium |
 | Sontaran-Rutan War | Shakedown (2680, 2 mentions); the Sontaran page cites it from 1522 (War of the Sontarans) through 1605, 1609, 1916 and 2009 | Not bound to humans in space; the war runs across human history | Use for conflicts, not for human space |
 
+## Verified against the stories' own pages (14 Dec 2026)
+
+I read the wiki setting, year tags and story text of the polity-window stories (text held for those with a novel or short story in the private store). What the text itself says:
+
+- **Terran Federation to Earth Empire, c.2539.** The Colony of Lies (2539): "I thought you were from the Terran Federation?" / "Things change... Earth Empire has a nice ring to it." So "Terran" appears only as "Terran Federation", the predecessor name; there is no "Terran Empire".
+- **Earth Empire at its height, about 2580 to 2990.** Cold Fusion (2592) names the Divine Empress and the Empire's protectorates; Original Sin (2975) says the Empire's Wars of Acquisition have ended and it fought the Hith four years earlier; Ten Little Aliens (30th century) sits on the Earth Empire-Morphiea border; Prisoner of the Daleks (c.2580s) and Love and War (2570) are inside the window.
+- **Collapsed before 3375.** The Dark Path (3375) calls its enclave "the last enclave of the Earth Empire" and says the rest of the galaxy enjoys "the fledgling Federation": the Empire has gone and the Federation is just forming.
+- **Galactic Federation 3375 to about 4000.** Peladon stories (3885 and 3935), Legacy (3984, Peladon applying "in seventeen years"), Placebo Effect (July 3999, "Earth is the centre of the Galactic Federation").
+- **Earth Alliance (of Corporations), 2150s.** Lucifer Rising (2157) and Godengine (22nd century, Alliance at war with the Daleks; the Galactic Federation is "far in the future").
+- **Cyberwars before 2381.** The Dimension Riders (2381): "after the Cyberwars", "longest period of interplanetary peace since the Cyberwars"; Infinite Requiem (2387) says colonial incidents have occurred "since the Cyberwars". So the Cyberwars precede about 2380; later Cybermen stories (Last of the Cybermen, 26th century) are separate incursions.
+- **Corrections to the table above.** Wetworld (2108) mentions the Earth Empire as the *future* ("We have an Earth Empire?" "You will"): not a conflict. So Vile a Sin (2982) names the Cyber wars, Imperium Draco and the "final defeat of the Daleks" as twenty-sixth century history, which fits. The Cold Equations has no date ("the far future"): the earlier 3600 is withdrawn. The Mutant Phase has 2158 and 4253 and an alternate timeline, so it stays multi-era.
+
+These windows remain leads. No beat date has been changed from them.
+
 ## Alien species against human history
 
 Counting stories by their wiki date (and real beat dates), the usual alien powers meet humans mainly on Earth in the 20th and 21st centuries (median years: Daleks about 2050, Cybermen about 2008, Sontarans about 1945, Rutans about 1958, Silurians and Sea Devils about 1950, Judoon about 2010, Autons about 1975), because most Earth-bound television stories sit there. The tails show where humans are in space: Cybermen to about 2950, Daleks to about 4050, Ice Warriors to about 3984 (Peladon, Galactic Federation), Draconians about 2588. The Draconian Empire stories sit in the same 26th century window as the Earth Empire, which fits a human empire in contact with a second one.
