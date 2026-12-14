@@ -13,6 +13,12 @@ def stat(s): return (s or '').split(':')[0].strip()
 POOL_LOC=('inferred','placeholder','matched','existing (lead only)'); POOL_DATE=('inferred','placeholder','interpolated','matched','no date available')
 def pool(repo=None):
     repo=repo or REPO
+    PROV=set()
+    for fn in ('pass2_fills_v1.csv','pass2_fills_chas_v1.csv'):
+        fp=repo+'docs/eyespider_combined_list/'+fn
+        if os.path.exists(fp):
+            for r in csv.DictReader(open(fp,encoding='utf-8-sig')):
+                if 'provisional' in r['note']: PROV.add((r['beat id'],r['field']))
     out=[]
     for p in sorted(glob.glob(repo+'data/doctor_*.json'))+[repo+'data/spinoffs.json',repo+'data/variants_apocrypha.json']:
         for x in json.load(open(p,encoding='utf-8'))['beats']:
@@ -22,7 +28,7 @@ def pool(repo=None):
             p2l=v.get('locationStatus','').startswith('pass 2'); p2d=v.get('dateStatus','').startswith('pass 2')
             if p2l: pl=False
             if p2d: pd=False
-            rev=[f for f,st in (('location',v.get('locationStatus','')),('date',v.get('dateStatus',''))) if st.startswith('pass 2 fuzzy') or 'provisional' in (v.get('notes') or '')]
+            rev=[f for f,st in (('location',v.get('locationStatus','')),('date',v.get('dateStatus',''))) if st.startswith('pass 2 fuzzy') or (x['id'],f) in PROV]
             if pl or pd or rev: out.append(dict(review=rev,id=x['id'],file=os.path.basename(p),doctor=x.get('doctor') or x.get('series') or '',title=x['title'],media=v.get('media',''),loc=x['location'],y=x.get('y'),year=x.get('year'),yl=x.get('yearLabel',''),pl=pl,pd=pd,row=v.get('masterRow','')))
     return out
 def textfiles():
