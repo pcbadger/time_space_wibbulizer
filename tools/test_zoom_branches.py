@@ -48,7 +48,7 @@ with sync_playwright() as p:
     # adaptive quality (14 Dec 2026): slow frames lower the Zoom canvas resolution and thin the 3D grid; fast frames bring them back; a failed step up sets a floor
     pf = pg.evaluate("""() => { const Z = GraphLordZoom, out = {}; Z.close(); Z.perfReset();   // no live playback or earlier slow frames mixed into the test
         const feed = (ms, n) => { for (let i = 0; i < n; i++) Z.perfSample(ms); return Z.perf().level; };
-        out.start = Z.perf().level; out.ignoredGap = (feed(300, 90), Z.perf().level);
+        out.start = Z.perf().level; document.dispatchEvent(new Event('visibilitychange')); Z.perfSample(5000); out.skipped = Z.perf().n; out.skipHeld = Z.perf().skip; out.ignoredGap = (feed(300, 29), Z.perf().level); Z.perfReset();
         out.slow1 = feed(60, 30); out.slow2 = feed(60, 30); out.slow3 = feed(60, 30); out.slow4 = feed(60, 30); out.cap = out.slow4;
         out.dprFloor = Z.perf().dpr >= Math.min(1, window.devicePixelRatio || 1);
         const win = (ms) => feed(ms, 30);
@@ -56,9 +56,12 @@ with sync_playwright() as p:
         out.windowsToStepUp = windows; out.afterUp = Z.perf().level; out.justUp = Z.perf().justUp;
         win(60); out.afterSlow = Z.perf().level; out.floor = Z.perf().floor;
         for (let i = 0; i < 12; i++) win(15); out.noRetry = Z.perf().level;
+        feed(15, 4100); out.afterCooldown = Z.perf().level; out.floorAfter = Z.perf().floor;
         return out; }""")
     check("slow frames step quality down one level per 30 frames, to a limit of 3", pf["start"] == 0 and pf["slow1"] == 1 and pf["slow2"] == 2 and pf["slow3"] == 3 and pf["cap"] == 3, str(pf))
-    check("gaps over 250 ms (hidden tab) are ignored and the canvas never drops below 1 pixel per CSS pixel", pf["ignoredGap"] == 0 and pf["dprFloor"], str(pf))
+    check("the first frame after the tab is hidden or shown is skipped, and the canvas never drops below 1 pixel per CSS pixel", pf["skipped"] == 0 and not pf["skipHeld"] and pf["ignoredGap"] == 0 and pf["dprFloor"], str(pf))
+    check("a sustained very slow machine (over 250 ms per frame) still steps down", pg.evaluate("() => { const Z = GraphLordZoom; Z.close(); Z.perfReset(); for (let i = 0; i < 30; i++) Z.perfSample(400); return Z.perf().level; }") == 1)
+    check("a floor expires after 60 s of animation so quality can recover", pf["floorAfter"] == 0 and pf["afterCooldown"] < 3, str(pf))
     check("four fast checks in a row step back up; a slow window right after sets a floor that holds", pf["windowsToStepUp"] == 4 and pf["afterUp"] == 2 and pf["justUp"] and pf["afterSlow"] == 3 and pf["floor"] == 3 and pf["noRetry"] == 3, str(pf))
     pg.close()
     pg, errs = load(b, "doctor_03")
