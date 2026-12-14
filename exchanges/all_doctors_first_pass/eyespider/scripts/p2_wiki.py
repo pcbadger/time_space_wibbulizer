@@ -77,6 +77,40 @@ def period_from_setting(st):
     m=re.fullmatch(r'\s*(?:the\s+)?(\d{3,4})s\s*',st,re.I)
     if m: d=int(m.group(1)); return d+5.0,d,d+10,'the %ds'%d
     return None
+
+def _alldates(repo):
+    import json
+    A=[]
+    for p in sorted(glob.glob(repo+'data/doctor_*.json'))+[repo+'data/spinoffs.json',repo+'data/variants_apocrypha.json']:
+        for x in json.load(open(p,encoding='utf-8'))['beats']: A.append(x)
+    return A
+POOLSTAT=('interpolated','inferred','placeholder','matched','existing (lead only)')
+def same_work_fills(M,owner_rows,repo):
+    """a novelisation takes the date and place of the TV story it is a novelisation of (infobox 'novelisation of'), when that TV beat has a real, non-pool value and the novelisation beat is in the pool. Doctor+title tiers only."""
+    A=_alldates(repo); out=[];skip=collections.Counter()
+    tv=collections.defaultdict(list)
+    for x in A:
+        if (x.get('v2') or {}).get('media')=='TV': tv[nk(re.sub(r'\s*\(.*$','',x['title']))].append(x)
+    for tier,t,ib,cs,b in M:
+        nv=clean(ib.get('novelisation of',''))
+        if not nv or tier not in('doctor+title+media','doctor+title'): continue
+        cands=[x for x in tv.get(nk(re.sub(r'\s*\(.*$','',nv)),[]) if doc_of_beat({'file':x.get('doctor','')}) is not None or True]
+        for field in ('date','location'):
+            if (b['id'],field) not in owner_rows or not b['pd' if field=='date' else 'pl']: continue
+            ok=[]
+            for x in cands:
+                v=x['v2']; st=(v.get('dateStatus' if field=='date' else 'locationStatus') or '').split(':')[0]
+                lab=(x.get('yearLabel') or '').lower()
+                if st in POOLSTAT or 'placeholder' in lab or 'proxy' in lab or st.startswith('no '): continue
+                ok.append(x)
+            if not ok: skip['no real TV value']+=1; continue
+            vals={(x['year'] if field=='date' else x['y']) for x in ok}
+            if len(vals)!=1: skip['TV beats disagree']+=1; continue
+            x=ok[0]; note=prov_note(tier,ib,t,b)+'; same work: novelisation of "%s" (infobox "novelisation of"); value copied from TV beat %s'%(nv,x['id'])
+            loc='' if field=='date' else re.split(r' \(|;',x['location'])[0]
+            out.append({'beat id':b['id'],'field':field,'location':loc,'y':'' if field=='date' else str(x['y']),'year':str(x['year']) if field=='date' else '','yearLabel':('~%d CE (novelisation of the TV story %s; same date as that story)'%(round(x['year']),nv)) if field=='date' else '','source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox "novelisation of"; %s; match: %s'%(ib.get('_src','?'),tier),'fuzzy':'no','band basis':'' if field=='date' else 'same place as the TV story beat %s'%x['id'],'note':note})
+    return out,skip
+
 HOLD_DATE={'NEW-1-014'}  # existing Jan/Feb 1994 dating; wiki gives year only
 def date_fills(M,owner_rows):
     out=[];skip=collections.Counter()
@@ -99,6 +133,13 @@ def date_fills(M,owner_rows):
                 if pr is None: skip['no single year or period']+=1; continue
             if pr:
                 mid,lo,hi,txt=pr
+                bear=None
+                if txt=='the 20th century' and doc_of_ib(ib.get('doctor','')) in (2,3,4) and not re.search(r'prehistor|future|century|\d{3,4}',re.sub(r'20th century','',clean(ib.get('setting','')),flags=re.I)):
+                    cp=clean(' '.join(v for k,v in ib.items() if k.startswith(('companions','featuring'))))
+                    if re.search(r'Liz Shaw',cp): bear=(1970.0,1969,1971,'Liz Shaw bearing: Liz worked with UNIT and the Doctor in 1970')
+                    elif re.search(r'Jo Grant',cp): bear=(1972.0,1971,1974,'Jo Grant bearing: Jo worked with UNIT 1971 to 1973')
+                    elif re.search(r'Sarah Jane|Sarah\b',cp) and doc_of_ib(ib.get('doctor',''))>=3: bear=(1975.0,1974,1977,'Sarah Jane bearing: the Doctor met Sarah in 1974, so 1974 or later; Fourth Doctor era 1975 plotted')
+                if bear: mid,lo,hi,txt=bear[0],bear[1],bear[2],'the 20th century, '+bear[3]
                 if b.get('year') is not None and lo<=b['year']<=hi: skip['pool value already inside the wiki period (kept)']+=1; continue
                 d=(mid,None); src=psrc
                 ev='infobox setting' if psrc=='infobox setting' else 'category "Stories set in %s"'%txt

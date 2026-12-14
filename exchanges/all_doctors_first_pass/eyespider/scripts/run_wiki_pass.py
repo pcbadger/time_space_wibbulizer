@@ -17,8 +17,8 @@ rows=list(csv.DictReader(open(D+'pass2_fills_v1.csv',encoding='utf-8')))
 have={(r['beat id'],r['field']) for r in rows}
 print('files',len(fs),'story pages',len(W))
 for label,own in (('Clive',allr-chas),('Chas',chas)):
-    for kind,fn in (('date',date_fills),('location',lambda M,o:location_fills(M,o,tok))):
-        F,skip=fn(M,own);F=best(F)
+    for kind,fn in (('same work',lambda M,o:same_work_fills(M,o,R)),('date',date_fills),('location',lambda M,o:location_fills(M,o,tok))):
+        F,skip=fn(M,own);F=best(F) if kind!='same work' else list({(r['beat id'],r['field']):r for r in F}.values())
         new=[r for r in F if (r['beat id'],r['field']) not in have]
         if label=='Chas':
             for r in new: r['note']+='; Chas row, filled by Clive from the wiki dump at The Dude\'s request (14 Dec 2026); Chas to double-check'
