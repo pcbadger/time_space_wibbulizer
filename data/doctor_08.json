@@ -390,6 +390,39 @@
       "friends": "Sam Jones"
     },
     {
+      "id": "V2-EIGHTH-0006",
+      "era": "Other",
+      "title": "Whotopia: The Ultimate Guide to the Whoniverse",
+      "doctor": "8th Doctor",
+      "category": "untelevised",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "y": 6.14,
+      "year": 1990.0,
+      "yearLabel": "~1990 (inferred, not a story date)",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "untelevised",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #6",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 7,
+        "media": "Other",
+        "beatSource": "new beat",
+        "sourceIds": [],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Eight Doctors\" and \"Model Train Set\" in the master order",
+        "multiDoctorStory": true,
+        "masterOrderBeforeTimelineSplit": 6,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Bounty; The Model Train Set (Shor); placed from eyespider neighbours"
+      }
+    },
+    {
       "id": "SS-6-MTS",
       "doctor": "8th Doctor",
       "era": "Short Story • BBC Short Trips (1998)",
@@ -412,7 +445,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #7",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 7,
+        "masterOrder": 8,
         "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -489,7 +522,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #8",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 8,
+        "masterOrder": 9,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -505,6 +538,45 @@
         "eighthTimelineRule": "guide rule 3: novel-line companion"
       },
       "friends": "Sam Jones"
+    },
+    {
+      "id": "ST-BF-06-8TH",
+      "doctor": "8th Doctor",
+      "era": "Short Story • Short Trips: Repercussions (2004)",
+      "title": "The Price of Everything (Short Trips: Repercussions)",
+      "location": "Planet — Galactic Mercantile Exchange",
+      "year": 2620,
+      "yearLabel": "~2620 CE (Short Trips: Repercussions)",
+      "y": 12.48,
+      "transit": "vortex",
+      "companions": "Charley Pollard",
+      "event": "[📖] Big Finish Short Trips: Repercussions Story (Colin Brake)",
+      "note": "8th Doctor & Charley Pollard in Short Trips: Repercussions.",
+      "category": "novel",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "masterRow": "Eighth Doctor #9",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 10,
+        "media": "Prose",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "ST-BF-06-8TH"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat ST-BF-06-8TH",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat ST-BF-06-8TH",
+        "multiDoctorStory": true,
+        "masterOrderBeforeTimelineSplit": 9,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The People's Temple; Totem); placed from eyespider neighbours"
+      }
     },
     {
       "id": "P31-0602",
@@ -529,7 +601,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #10",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 9,
+        "masterOrder": 11,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -564,7 +636,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #14",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 10,
+        "masterOrder": 12,
         "media": "footnote (scene in another story)",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -601,7 +673,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #15",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 11,
+        "masterOrder": 13,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -615,6 +687,44 @@
         "masterOrderBeforeTimelineSplit": 15,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 1996: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "CM01-0308",
+      "era": "Comic • RT 3785-3794",
+      "title": "Descendance",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "year": 1882.0,
+      "yearLabel": "~1882 (inferred, not a story date)",
+      "y": 6.14,
+      "transit": "vortex",
+      "category": "comic",
+      "doctor": "8th Doctor",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "comic",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #16",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 14,
+        "media": "Comic",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "CM01-0308"
+        ],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"Matrix\" and \"Prisoners of Time\" in the master order",
+        "masterOrderBeforeTimelineSplit": 16,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Dreadnought; Ascendance); placed from eyespider neighbours"
       }
     },
     {
@@ -640,7 +750,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #17",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 12,
+        "masterOrder": 15,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -680,7 +790,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #18",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 13,
+        "masterOrder": 16,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -718,7 +828,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #19",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 14,
+        "masterOrder": 17,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -731,6 +841,125 @@
         "masterOrderBeforeTimelineSplit": 19,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 1997: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "CM01-0314",
+      "era": "footnote (scene in another story)",
+      "title": "Prisoners of Time",
+      "location": "London — lecture and Underground",
+      "year": 1868.0,
+      "yearLabel": "~1868 CE (matched from JSON beat COM-CM01-0036-01 (8 candidates, first used); not verified)",
+      "y": 1.4,
+      "transit": "vortex",
+      "category": "untelevised",
+      "doctor": "8th Doctor",
+      "locationConfidence": "matched, not verified",
+      "dateConfidence": "matched, not verified",
+      "flags": [
+        "untelevised",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #20",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 18,
+        "media": "footnote (scene in another story)",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "CM01-0314"
+        ],
+        "locationStatus": "matched: title",
+        "locationSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
+        "dateStatus": "matched: title",
+        "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
+        "masterOrderBeforeTimelineSplit": 20,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Coda; Rip Tide); placed from eyespider neighbours"
+      }
+    },
+    {
+      "id": "CM01-0314/r21Eigh",
+      "era": "Comic",
+      "title": "Prisoners of Time",
+      "location": "London — lecture and Underground",
+      "year": 1868.0,
+      "yearLabel": "~1868 CE (matched from JSON beat COM-CM01-0036-01 (8 candidates, first used); not verified)",
+      "y": 1.4,
+      "transit": "vortex",
+      "category": "comic",
+      "doctor": "8th Doctor",
+      "locationConfidence": "matched, not verified",
+      "dateConfidence": "matched, not verified",
+      "flags": [
+        "comic",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #21",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 19,
+        "media": "Comic",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "CM01-0314"
+        ],
+        "locationStatus": "matched: title+media",
+        "locationSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
+        "dateStatus": "matched: title+media",
+        "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
+        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "lowConfidence": true,
+        "multiDoctorStory": true,
+        "masterOrderBeforeTimelineSplit": 21,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Coda; Rip Tide); placed from eyespider neighbours"
+      }
+    },
+    {
+      "id": "P31-1140",
+      "era": "Short story • ST: Leadership",
+      "title": "From Little Acorns...",
+      "location": "Zalezna (planet; Tardis Wiki planets list)",
+      "year": 1877.0,
+      "yearLabel": "~1877 (inferred, not a story date)",
+      "y": 12.79,
+      "transit": "vortex",
+      "category": "short",
+      "doctor": "8th Doctor",
+      "locationConfidence": "pass 2 (planets list)",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "short",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #22",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 20,
+        "media": "Short story",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "P31-1140"
+        ],
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Eighth Doctor: Zalezna (story From Little Acorns...) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"Prisoners of Time\" and \"Where's the Doctor?\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene",
+        "masterOrderBeforeTimelineSplit": 22,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Coda; Rip Tide); placed from eyespider neighbours"
       }
     },
     {
@@ -756,7 +985,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #23",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 15,
+        "masterOrder": 21,
         "media": "Novel",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -795,7 +1024,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #24",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 16,
+        "masterOrder": 22,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -836,7 +1065,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #25",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 17,
+        "masterOrder": 23,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -877,7 +1106,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #38",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 18,
+        "masterOrder": 24,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -920,7 +1149,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #39",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 19,
+        "masterOrder": 25,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -933,6 +1162,39 @@
         "masterOrderBeforeTimelineSplit": 39,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 3: novel-line companion"
+      }
+    },
+    {
+      "id": "V2-EIGHTH-0040",
+      "era": "footnote (scene in another story)",
+      "title": "The Steward's Story",
+      "doctor": "8th Doctor",
+      "category": "untelevised",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "y": 6.14,
+      "year": 1943.0,
+      "yearLabel": "~1943 (inferred, not a story date)",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "untelevised",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #40",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 26,
+        "media": "footnote (scene in another story)",
+        "beatSource": "new beat",
+        "sourceIds": [],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Glass Prison\" and \"Vampire Science\" in the master order",
+        "newBeat": true,
+        "masterOrderBeforeTimelineSplit": 40,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The Glass Prison; Vampire Science (Divergen); placed from eyespider neighbours"
       }
     },
     {
@@ -961,7 +1223,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #41",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 20,
+        "masterOrder": 27,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1002,7 +1264,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #42",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 21,
+        "masterOrder": 28,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1043,7 +1305,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #43",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 22,
+        "masterOrder": 29,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1083,7 +1345,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #44",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 23,
+        "masterOrder": 30,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1124,7 +1386,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #45",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 24,
+        "masterOrder": 31,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1165,7 +1427,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #46",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 25,
+        "masterOrder": 32,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1210,7 +1472,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #47",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 26,
+        "masterOrder": 33,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1251,7 +1513,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #48",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 27,
+        "masterOrder": 34,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1291,7 +1553,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #49",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 28,
+        "masterOrder": 35,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -1328,7 +1590,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #50",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 29,
+        "masterOrder": 36,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -1368,7 +1630,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #51",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 30,
+        "masterOrder": 37,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -1410,7 +1672,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #52",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 31,
+        "masterOrder": 38,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1455,7 +1717,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #53",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 32,
+        "masterOrder": 39,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1497,7 +1759,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #55",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 33,
+        "masterOrder": 40,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1538,7 +1800,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #56",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 34,
+        "masterOrder": 41,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1579,7 +1841,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #57",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 35,
+        "masterOrder": 42,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1620,7 +1882,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #58",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 36,
+        "masterOrder": 43,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1661,7 +1923,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #59",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 37,
+        "masterOrder": 44,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1706,7 +1968,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #60",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 38,
+        "masterOrder": 45,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1747,7 +2009,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #61",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 39,
+        "masterOrder": 46,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1788,7 +2050,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #62",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 40,
+        "masterOrder": 47,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1806,6 +2068,110 @@
         "masterOrderBeforeTimelineSplit": 62,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 3: novel-line companion"
+      }
+    },
+    {
+      "id": "P31-0615",
+      "era": "Short story • More Short Trips",
+      "title": "Femme Fatale",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "year": 1991.0,
+      "yearLabel": "~1991 (inferred, not a story date)",
+      "y": 6.14,
+      "transit": "vortex",
+      "category": "short",
+      "doctor": "8th Doctor",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "short",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #63",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 48,
+        "media": "Short story",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "P31-0615"
+        ],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Face-Eater\" and \"Demontage\" in the master order",
+        "masterOrderBeforeTimelineSplit": 63,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The Face-Eater; Demontage); placed from eyespider neighbours"
+      }
+    },
+    {
+      "id": "V2-EIGHTH-0064",
+      "era": "Short story • Perfect Timing",
+      "title": "Sad Professor",
+      "doctor": "8th Doctor",
+      "category": "short",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "y": 6.14,
+      "year": 1983.0,
+      "yearLabel": "~1983 (inferred, not a story date)",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "short",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #64",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 49,
+        "media": "Short story",
+        "beatSource": "new beat",
+        "sourceIds": [],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Face-Eater\" and \"Demontage\" in the master order",
+        "newBeat": true,
+        "masterOrderBeforeTimelineSplit": 64,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The Face-Eater; Demontage); placed from eyespider neighbours"
+      }
+    },
+    {
+      "id": "V2-EIGHTH-0065",
+      "era": "Novel • BBC novel",
+      "title": "Doctor Who and the Taint",
+      "doctor": "8th Doctor",
+      "category": "novel",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "y": 6.14,
+      "year": 1974.0,
+      "yearLabel": "~1974 (inferred, not a story date)",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #65",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 50,
+        "media": "Novel",
+        "beatSource": "new beat",
+        "sourceIds": [],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Face-Eater\" and \"Demontage\" in the master order",
+        "newBeat": true,
+        "masterOrderBeforeTimelineSplit": 65,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The Face-Eater; Demontage); placed from eyespider neighbours"
       }
     },
     {
@@ -1833,7 +2199,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #66",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 41,
+        "masterOrder": 51,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1878,7 +2244,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #67",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 42,
+        "masterOrder": 52,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1919,7 +2285,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #68",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 43,
+        "masterOrder": 53,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -1964,7 +2330,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #69",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 44,
+        "masterOrder": 54,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2010,7 +2376,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #70",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 45,
+        "masterOrder": 55,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2051,7 +2417,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #71",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 46,
+        "masterOrder": 56,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2133,7 +2499,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #72",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 47,
+        "masterOrder": 57,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2212,7 +2578,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #73",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 48,
+        "masterOrder": 58,
         "media": "footnote (scene in another story)",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -2250,7 +2616,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #74",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 49,
+        "masterOrder": 59,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -2293,7 +2659,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #81",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 50,
+        "masterOrder": 60,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2334,7 +2700,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #82",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 51,
+        "masterOrder": 61,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2376,7 +2742,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #84",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 52,
+        "masterOrder": 62,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2419,7 +2785,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #85",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 53,
+        "masterOrder": 63,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2458,7 +2824,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #86",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 54,
+        "masterOrder": 64,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -2476,6 +2842,44 @@
         "eighthTimelineRule": "guide rule 3: novel-line companion"
       },
       "friends": "Fitz Kreiner"
+    },
+    {
+      "id": "P51-0004",
+      "era": "Prose",
+      "title": "Half Human",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "year": 3405.0,
+      "yearLabel": "~3405 (inferred, not a story date)",
+      "y": 6.14,
+      "transit": "vortex",
+      "category": "novel",
+      "doctor": "8th Doctor",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "novel",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #87",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 65,
+        "media": "Prose",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "P51-0004"
+        ],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"Parallel 59\" and \"The Shadows of Avalon\" in the master order",
+        "masterOrderBeforeTimelineSplit": 87,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: neighbours differ (before: A Growing Higher; after: B Lonely); takes the one before; unclear: neighbours differ, check"
+      }
     },
     {
       "id": "EDA-28",
@@ -2502,7 +2906,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #89",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 55,
+        "masterOrder": 66,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2544,7 +2948,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #90",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 56,
+        "masterOrder": 67,
         "media": "Novel",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -2586,7 +2990,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #91",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 57,
+        "masterOrder": 68,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2629,7 +3033,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #92",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 58,
+        "masterOrder": 69,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2670,7 +3074,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #93",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 59,
+        "masterOrder": 70,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2711,7 +3115,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #94",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 60,
+        "masterOrder": 71,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2752,7 +3156,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #95",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 61,
+        "masterOrder": 72,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2795,7 +3199,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #96",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 62,
+        "masterOrder": 73,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -2837,7 +3241,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #97",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 63,
+        "masterOrder": 74,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2882,7 +3286,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #98",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 64,
+        "masterOrder": 75,
         "media": "footnote (scene in another story)",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -2963,7 +3367,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #99",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 65,
+        "masterOrder": 76,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3007,7 +3411,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #100",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 66,
+        "masterOrder": 77,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3092,7 +3496,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #101",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 67,
+        "masterOrder": 78,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3132,7 +3536,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #102",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 68,
+        "masterOrder": 79,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -3173,7 +3577,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #103",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 69,
+        "masterOrder": 80,
         "media": "footnote (scene in another story)",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -3212,7 +3616,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #104",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 70,
+        "masterOrder": 81,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -3255,7 +3659,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #105",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 71,
+        "masterOrder": 82,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3295,7 +3699,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #106",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 72,
+        "masterOrder": 83,
         "media": "footnote (scene in another story)",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -3334,7 +3738,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #107",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 73,
+        "masterOrder": 84,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -3378,7 +3782,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #108",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 74,
+        "masterOrder": 85,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3419,7 +3823,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #109",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 75,
+        "masterOrder": 86,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3460,7 +3864,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #110",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 76,
+        "masterOrder": 87,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3501,7 +3905,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #111",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 77,
+        "masterOrder": 88,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3542,7 +3946,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #112",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 78,
+        "masterOrder": 89,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3587,7 +3991,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #113",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 79,
+        "masterOrder": 90,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3632,7 +4036,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #115",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 80,
+        "masterOrder": 91,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3673,7 +4077,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #116",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 81,
+        "masterOrder": 92,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3714,7 +4118,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #117",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 82,
+        "masterOrder": 93,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3755,7 +4159,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #118",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 83,
+        "masterOrder": 94,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3769,6 +4173,44 @@
         "masterOrderBeforeTimelineSplit": 118,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 3: novel-line companion"
+      }
+    },
+    {
+      "id": "SS-8-15D",
+      "doctor": "8th Doctor",
+      "era": "Short Story • Fifteen Doctors 15 Stories (2023)",
+      "title": "The Clockwork Woman (Fifteen Doctors 15 Stories)",
+      "location": "Europe — 18th-Century Automaton Salon",
+      "year": 1778.5,
+      "yearLabel": "1778 CE (Fifteen Doctors 15 Stories — Patrice Lawrence)",
+      "y": 5.24,
+      "transit": "vortex",
+      "companions": "Solo",
+      "event": "[📖] Fifteen Doctors 15 Stories Anthology Story (Patrice Lawrence)",
+      "note": "8th Doctor short story from Puffin's 60th-anniversary anthology Fifteen Doctors 15 Stories.",
+      "category": "novel",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "masterRow": "Eighth Doctor #119",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 95,
+        "media": "Prose",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "SS-8-15D"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat SS-8-15D",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat SS-8-15D",
+        "masterOrderBeforeTimelineSplit": 119,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The City of the Dead; Grimm Reality); placed from eyespider neighbours"
       }
     },
     {
@@ -3796,7 +4238,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #120",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 84,
+        "masterOrder": 96,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3841,7 +4283,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #121",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 85,
+        "masterOrder": 97,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3882,7 +4324,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #122",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 86,
+        "masterOrder": 98,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3896,6 +4338,44 @@
         "masterOrderBeforeTimelineSplit": 122,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 3: novel-line companion"
+      }
+    },
+    {
+      "id": "P53-0002",
+      "era": "Prose",
+      "title": "Mission to the Known",
+      "location": "Gallifrey",
+      "year": 2835.0,
+      "yearLabel": "~2835 (inferred, not a story date)",
+      "y": 13.5,
+      "transit": "vortex",
+      "category": "novel",
+      "doctor": "8th Doctor",
+      "locationConfidence": "lead only",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "novel",
+        "transit-default-unverified",
+        "keyword-lead",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #123",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 99,
+        "media": "Prose",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "P53-0002"
+        ],
+        "locationStatus": "existing (lead only)",
+        "locationSource": "first-pass P53-0002",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"Mad Dogs and Englishmen\" and \"Hope\" in the master order",
+        "masterOrderBeforeTimelineSplit": 123,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Mad Dogs and Englishmen; Hope); placed from eyespider neighbours"
       }
     },
     {
@@ -3923,7 +4403,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #124",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 87,
+        "masterOrder": 100,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -3964,7 +4444,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #125",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 88,
+        "masterOrder": 101,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4003,7 +4483,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #126",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 89,
+        "masterOrder": 102,
         "media": "Novel",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -4047,7 +4527,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #127",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 90,
+        "masterOrder": 103,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4092,7 +4572,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #128",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 91,
+        "masterOrder": 104,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4133,7 +4613,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #129",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 92,
+        "masterOrder": 105,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4176,7 +4656,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #131",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 93,
+        "masterOrder": 106,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4190,6 +4670,47 @@
         "masterOrderBeforeTimelineSplit": 131,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 3: novel-line companion"
+      }
+    },
+    {
+      "id": "P31-0781",
+      "era": "Short story • ST: Companions",
+      "title": "Notre Dame du Temps",
+      "location": "Paris, France (and TARDIS library)",
+      "year": 1979.5,
+      "yearLabel": "1979 CE (Tardis Wiki category \"Stories set in 1979\"; year only, midpoint used; story-level, scene not checked)",
+      "y": 5.0,
+      "transit": "vortex",
+      "category": "short",
+      "doctor": "8th Doctor",
+      "locationConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
+      "flags": [
+        "short",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #132",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 107,
+        "media": "Short story",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "P31-0781"
+        ],
+        "locationStatus": "matched: title+media",
+        "locationSource": "first-pass P31-0779",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Notre Dame du Temps (short story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101510.xml rev 3822163; match: title+media",
+        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Notre Dame du Temps (short story)\" (Tardis-categories-20261214101510.xml rev 3822163); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "lowConfidence": true,
+        "multiDoctorStory": true,
+        "masterOrderBeforeTimelineSplit": 132,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (History 101; Camera Obscura); placed from eyespider neighbours"
       }
     },
     {
@@ -4217,7 +4738,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #133",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 94,
+        "masterOrder": 108,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4258,7 +4779,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #134",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 95,
+        "masterOrder": 109,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4300,7 +4821,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #135",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 96,
+        "masterOrder": 110,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4343,7 +4864,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #136",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 97,
+        "masterOrder": 111,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4384,7 +4905,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #137",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 98,
+        "masterOrder": 112,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4425,7 +4946,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #138",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 99,
+        "masterOrder": 113,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4541,7 +5062,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #139",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 100,
+        "masterOrder": 114,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4582,7 +5103,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #140",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 101,
+        "masterOrder": 115,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4663,7 +5184,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #141",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 102,
+        "masterOrder": 116,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4704,7 +5225,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #142",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 103,
+        "masterOrder": 117,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4747,7 +5268,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #143",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 104,
+        "masterOrder": 118,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -4789,7 +5310,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #144",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 105,
+        "masterOrder": 119,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4830,7 +5351,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #145",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 106,
+        "masterOrder": 120,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4871,7 +5392,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #146",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 107,
+        "masterOrder": 121,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4912,7 +5433,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #147",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 108,
+        "masterOrder": 122,
         "media": "Novel",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -4955,7 +5476,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #148",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 109,
+        "masterOrder": 123,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -4973,6 +5494,39 @@
         "masterOrderBeforeTimelineSplit": 148,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 3: novel-line companion"
+      }
+    },
+    {
+      "id": "V2-EIGHTH-0150",
+      "era": "Short story • ST: Monsters",
+      "title": "The Colour of Monsters",
+      "doctor": "8th Doctor",
+      "category": "short",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "y": 6.14,
+      "year": 1165.0,
+      "yearLabel": "~1165 (inferred, not a story date)",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "short",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #150",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 124,
+        "media": "Short story",
+        "beatSource": "new beat",
+        "sourceIds": [],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"The Gallifrey Chronicles\" and \"The Council of Nicaea\" in the master order",
+        "newBeat": true,
+        "masterOrderBeforeTimelineSplit": 150,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: neighbours differ (before: A The Gallifrey Chronicles ; after: B The Council of Nicaea); takes the one before; unclear: neighbours differ, check"
       }
     },
     {
@@ -4998,7 +5552,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #155",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 110,
+        "masterOrder": 125,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5041,7 +5595,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #156",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 111,
+        "masterOrder": 126,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5080,7 +5634,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #157",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 112,
+        "masterOrder": 127,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5120,7 +5674,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #158",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 113,
+        "masterOrder": 128,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5161,7 +5715,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #159",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 114,
+        "masterOrder": 129,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5199,7 +5753,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #161",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 115,
+        "masterOrder": 130,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5238,7 +5792,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #162",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 116,
+        "masterOrder": 131,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5276,7 +5830,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #163",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 117,
+        "masterOrder": 132,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5317,7 +5871,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #165",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 118,
+        "masterOrder": 133,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5356,7 +5910,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #166",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 119,
+        "masterOrder": 134,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5396,7 +5950,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #167",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 120,
+        "masterOrder": 135,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5434,7 +5988,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #168",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 121,
+        "masterOrder": 136,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5472,7 +6026,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #169",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 122,
+        "masterOrder": 137,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5512,7 +6066,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #170",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 123,
+        "masterOrder": 138,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5554,7 +6108,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #171",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 124,
+        "masterOrder": 139,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5592,7 +6146,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #173",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 125,
+        "masterOrder": 140,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5605,6 +6159,39 @@
         "masterOrderBeforeTimelineSplit": 173,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2000: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "V2-EIGHTH-0174",
+      "era": "Prose",
+      "title": "Gallifrey: A Rough Guide",
+      "doctor": "8th Doctor",
+      "category": "novel",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "y": 6.14,
+      "year": 1214.0,
+      "yearLabel": "~1214 (inferred, not a story date)",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #174",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 141,
+        "media": "Prose",
+        "beatSource": "new beat",
+        "sourceIds": [],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"That Which Went Away\" and \"The Way of All Flesh\" in the master order",
+        "multiDoctorStory": true,
+        "masterOrderBeforeTimelineSplit": 174,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: neighbours differ (before: A The Autonomy Bug; after: B Death to the Doctor!); takes the one before; unclear: neighbours differ, check"
       }
     },
     {
@@ -5630,7 +6217,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #176",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 126,
+        "masterOrder": 142,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5668,7 +6255,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #177",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 127,
+        "masterOrder": 143,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5708,7 +6295,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #178",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 128,
+        "masterOrder": 144,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5742,7 +6329,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #180",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 129,
+        "masterOrder": 145,
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -5779,7 +6366,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #181",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 130,
+        "masterOrder": 146,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5818,7 +6405,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #182",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 131,
+        "masterOrder": 147,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5857,7 +6444,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #183",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 132,
+        "masterOrder": 148,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5891,7 +6478,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #184",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 133,
+        "masterOrder": 149,
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -5928,7 +6515,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #185",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 134,
+        "masterOrder": 150,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -5966,7 +6553,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #186",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 135,
+        "masterOrder": 151,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6005,7 +6592,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #187",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 136,
+        "masterOrder": 152,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6019,6 +6606,44 @@
         "masterOrderBeforeTimelineSplit": 187,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2003: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "SS-8-TLFT",
+      "doctor": "8th Doctor",
+      "era": "Short Story • Time Lord Fairy Tales (2015)",
+      "title": "Snow White and the Seven Keys to Doomsday (Time Lord Fairy Tales)",
+      "location": "Vortex & Dimensions — Storybook Mirror Realm",
+      "year": 2006.1,
+      "yearLabel": "2006 CE (Time Lord Fairy Tales — Justin Richards)",
+      "y": -3.26,
+      "transit": "vortex",
+      "companions": "Solo",
+      "event": "[📖] Time Lord Fairy Tales Anthology Story (Justin Richards)",
+      "note": "8th Doctor prose fairy tale from Puffin's Time Lord Fairy Tales (Band -03).",
+      "category": "novel",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "masterRow": "Eighth Doctor #196",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 153,
+        "media": "Prose",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "SS-8-TLFT"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat SS-8-TLFT",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat SS-8-TLFT",
+        "masterOrderBeforeTimelineSplit": 196,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The Curse of Fatal Death; The Time Lord's Story); placed from eyespider neighbours"
       }
     },
     {
@@ -6044,7 +6669,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #197",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 137,
+        "masterOrder": 154,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6089,7 +6714,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #198",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 138,
+        "masterOrder": 155,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -6129,7 +6754,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #199",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 139,
+        "masterOrder": 156,
         "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -6170,7 +6795,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #200",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 140,
+        "masterOrder": 157,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -6211,7 +6836,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #208",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 141,
+        "masterOrder": 158,
         "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -6250,7 +6875,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #215",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 142,
+        "masterOrder": 159,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6290,7 +6915,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #216",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 143,
+        "masterOrder": 160,
         "media": "footnote (scene in another story)",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6328,7 +6953,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #217",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 144,
+        "masterOrder": 161,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6368,7 +6993,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #242",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 145,
+        "masterOrder": 162,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -6408,7 +7033,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #261",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 146,
+        "masterOrder": 163,
         "media": "Interactive",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6449,7 +7074,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #262",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 147,
+        "masterOrder": 164,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6489,7 +7114,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #293",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 148,
+        "masterOrder": 165,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6529,7 +7154,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #294",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 149,
+        "masterOrder": 166,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6567,7 +7192,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #296",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 150,
+        "masterOrder": 167,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6582,6 +7207,84 @@
         "masterOrderBeforeTimelineSplit": 296,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2004: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "TLV-8TH-02",
+      "doctor": "8th Doctor",
+      "era": "Novel • Time Lord Victorious #02",
+      "title": "Time Lord Victorious: All Flesh is Grass",
+      "location": "Vortex & Dimensions — Dark Times & Eternal Death",
+      "year": -9999999990,
+      "yearLabel": "Dark Times (~10B BCE — Una McCormack)",
+      "y": -3.66,
+      "transit": "local",
+      "companions": "Solo (with 9th & 10th Doctors)",
+      "event": "[📖] Time Lord Victorious Novel #2 (Una McCormack — Dark Times)",
+      "note": "Concludes the Time Lord Victorious novel duology in the Dark Times (Band -03).",
+      "category": "novel",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "masterRow": "Eighth Doctor #297",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 168,
+        "media": "Prose",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "TLV-8TH-02"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat TLV-8TH-02",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat TLV-8TH-02",
+        "multiDoctorStory": true,
+        "masterOrderBeforeTimelineSplit": 297,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Thinking Warrior; The Ethereal); placed from eyespider neighbours"
+      }
+    },
+    {
+      "id": "TLV-8TH-01",
+      "doctor": "8th Doctor",
+      "era": "Novel • Time Lord Victorious #01",
+      "title": "Time Lord Victorious: The Knight, The Fool and The Dead",
+      "location": "Vortex & Dimensions — Dark Times & Death's Domain",
+      "year": -10000000000,
+      "yearLabel": "Dark Times (~10B BCE — Steve Cole)",
+      "y": -3.65,
+      "transit": "vortex",
+      "companions": "Solo (with 9th & 10th Doctors)",
+      "event": "[📖] Time Lord Victorious Novel #1 (Steve Cole — Dark Times)",
+      "note": "8th Doctor joins the 9th and 10th Doctors in the Dark Times to confront the Kotturuh and the Time Lord Victorious (Band -03).",
+      "category": "novel",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "masterRow": "Eighth Doctor #298",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 169,
+        "media": "Prose",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "TLV-8TH-01"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat TLV-8TH-01",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat TLV-8TH-01",
+        "multiDoctorStory": true,
+        "masterOrderBeforeTimelineSplit": 298,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Thinking Warrior; The Ethereal); placed from eyespider neighbours"
       }
     },
     {
@@ -6607,7 +7310,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #299",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 151,
+        "masterOrder": 170,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6647,7 +7350,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #300",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 152,
+        "masterOrder": 171,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6661,6 +7364,38 @@
         "masterOrderBeforeTimelineSplit": 300,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2004: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "V2-EIGHTH-0301",
+      "era": "Prose",
+      "title": "Epilogue to The Quality of Leadership",
+      "doctor": "8th Doctor",
+      "category": "novel",
+      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "y": 6.14,
+      "year": 2236.0,
+      "yearLabel": "~2236 (inferred, not a story date)",
+      "locationConfidence": "inferred",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "novel",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #301",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 172,
+        "media": "Prose",
+        "beatSource": "new beat",
+        "sourceIds": [],
+        "locationStatus": "inferred",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"...Be Forgot\" and \"Fallen Gods\" in the master order",
+        "masterOrderBeforeTimelineSplit": 301,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (...Be Forgot; The Eight Doctors of Chri); placed from eyespider neighbours"
       }
     },
     {
@@ -6686,7 +7421,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #302",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 153,
+        "masterOrder": 173,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6700,6 +7435,46 @@
         "masterOrderBeforeTimelineSplit": 302,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2004: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "P31-1152",
+      "era": "Prose",
+      "title": "Epilogue",
+      "location": "Zalezna (planet; Tardis Wiki planets list)",
+      "year": 2763.0,
+      "yearLabel": "~2763 (inferred, not a story date)",
+      "y": 12.79,
+      "transit": "vortex",
+      "category": "novel",
+      "doctor": "8th Doctor",
+      "locationConfidence": "pass 2 (planets list)",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "novel",
+        "transit-default-unverified",
+        "placeholder-location",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #303",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 174,
+        "media": "Prose",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "P31-1152"
+        ],
+        "locationStatus": "pass 2: planets list",
+        "locationSource": "planets list | listing: planets visited by the Eighth Doctor: Zalezna (story Epilogue) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"...Be Forgot\" and \"Fallen Gods\" in the master order",
+        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
+        "notes": "planets list names the planet for the story, not the scene",
+        "masterOrderBeforeTimelineSplit": 303,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (The Eight Doctors of Chri; Fallen Gods (Telos Novell); placed from eyespider neighbours"
       }
     },
     {
@@ -6725,7 +7500,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #304",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 154,
+        "masterOrder": 175,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -6739,6 +7514,44 @@
         "masterOrderBeforeTimelineSplit": 304,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2003: before 2005, most likely A); fallback"
+      }
+    },
+    {
+      "id": "P31-1095",
+      "era": "Short story • ST: Snapshots",
+      "title": "The Sorrows of Vienna",
+      "location": "Europe — central Europe",
+      "year": 2844.0,
+      "yearLabel": "~2844 (inferred, not a story date)",
+      "y": 5.5,
+      "transit": "vortex",
+      "category": "short",
+      "doctor": "8th Doctor",
+      "locationConfidence": "lead only",
+      "dateConfidence": "interpolated",
+      "flags": [
+        "short",
+        "transit-default-unverified",
+        "keyword-lead",
+        "year-placeholder",
+        "eighth-timeline-A"
+      ],
+      "v2": {
+        "masterRow": "Eighth Doctor #305",
+        "masterGroup": "Eighth Doctor",
+        "masterOrder": 176,
+        "media": "Short story",
+        "beatSource": "first-pass row",
+        "sourceIds": [
+          "P31-1095"
+        ],
+        "locationStatus": "existing (lead only)",
+        "locationSource": "first-pass P31-1095",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated between \"Fallen Gods\" and \"Collision Course\" in the master order",
+        "masterOrderBeforeTimelineSplit": 305,
+        "eighthTimeline": "A",
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline A (Fallen Gods (Telos Novell; Bafflement and Devotion); placed from eyespider neighbours"
       }
     },
     {
@@ -6760,7 +7573,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #306",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 155,
+        "masterOrder": 177,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -6798,7 +7611,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #310",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 156,
+        "masterOrder": 178,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6837,7 +7650,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #311",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 157,
+        "masterOrder": 179,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6875,7 +7688,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #312",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 158,
+        "masterOrder": 180,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6915,7 +7728,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #314",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 159,
+        "masterOrder": 181,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -6953,7 +7766,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #318",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 160,
+        "masterOrder": 182,
         "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -6994,7 +7807,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #415",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 161,
+        "masterOrder": 183,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7037,7 +7850,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #149",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 162,
+        "masterOrder": 184,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -7118,7 +7931,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #195",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 163,
+        "masterOrder": 185,
         "media": "TV",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7131,78 +7944,6 @@
         "masterOrderBeforeTimelineSplit": 195,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 5: out of scope for the audio rule, Timeline A per the endings (plan fails: Shalka; plan succeeds: Fatal Death); Shalka and Fatal Death are placed after The Gallifrey Chronicles"
-      }
-    },
-    {
-      "id": "V2-EIGHTH-0006",
-      "era": "Other",
-      "title": "Whotopia: The Ultimate Guide to the Whoniverse",
-      "doctor": "8th Doctor",
-      "category": "untelevised",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.14,
-      "year": 1990.0,
-      "yearLabel": "~1990 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #6",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 164,
-        "media": "Other",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Eight Doctors\" and \"Model Train Set\" in the master order",
-        "multiDoctorStory": true,
-        "masterOrderBeforeTimelineSplit": 6,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "ST-BF-06-8TH",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Short Trips: Repercussions (2004)",
-      "title": "The Price of Everything (Short Trips: Repercussions)",
-      "location": "Planet — Galactic Mercantile Exchange",
-      "year": 2620,
-      "yearLabel": "~2620 CE (Short Trips: Repercussions)",
-      "y": 12.48,
-      "transit": "vortex",
-      "companions": "Charley Pollard",
-      "event": "[📖] Big Finish Short Trips: Repercussions Story (Colin Brake)",
-      "note": "8th Doctor & Charley Pollard in Short Trips: Repercussions.",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Eighth Doctor #9",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 165,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "ST-BF-06-8TH"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat ST-BF-06-8TH",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat ST-BF-06-8TH",
-        "multiDoctorStory": true,
-        "masterOrderBeforeTimelineSplit": 9,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -7228,7 +7969,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #11",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 166,
+        "masterOrder": 186,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7267,7 +8008,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #12",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 167,
+        "masterOrder": 187,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7280,163 +8021,6 @@
         "masterOrderBeforeTimelineSplit": 12,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2008: from 2005, most likely B); fallback"
-      }
-    },
-    {
-      "id": "CM01-0308",
-      "era": "Comic • RT 3785-3794",
-      "title": "Descendance",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 1882.0,
-      "yearLabel": "~1882 (inferred, not a story date)",
-      "y": 6.14,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "8th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #16",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 168,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM01-0308"
-        ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Matrix\" and \"Prisoners of Time\" in the master order",
-        "masterOrderBeforeTimelineSplit": 16,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "CM01-0314",
-      "era": "footnote (scene in another story)",
-      "title": "Prisoners of Time",
-      "location": "London — lecture and Underground",
-      "year": 1868.0,
-      "yearLabel": "~1868 CE (matched from JSON beat COM-CM01-0036-01 (8 candidates, first used); not verified)",
-      "y": 1.4,
-      "transit": "vortex",
-      "category": "untelevised",
-      "doctor": "8th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "untelevised",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #20",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 169,
-        "media": "footnote (scene in another story)",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM01-0314"
-        ],
-        "locationStatus": "matched: title",
-        "locationSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
-        "masterOrderBeforeTimelineSplit": 20,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "CM01-0314/r21Eigh",
-      "era": "Comic",
-      "title": "Prisoners of Time",
-      "location": "London — lecture and Underground",
-      "year": 1868.0,
-      "yearLabel": "~1868 CE (matched from JSON beat COM-CM01-0036-01 (8 candidates, first used); not verified)",
-      "y": 1.4,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "8th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #21",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 170,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM01-0314"
-        ],
-        "locationStatus": "matched: title+media",
-        "locationSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
-        "lowConfidence": true,
-        "multiDoctorStory": true,
-        "masterOrderBeforeTimelineSplit": 21,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "P31-1140",
-      "era": "Short story • ST: Leadership",
-      "title": "From Little Acorns...",
-      "location": "Zalezna (planet; Tardis Wiki planets list)",
-      "year": 1877.0,
-      "yearLabel": "~1877 (inferred, not a story date)",
-      "y": 12.79,
-      "transit": "vortex",
-      "category": "short",
-      "doctor": "8th Doctor",
-      "locationConfidence": "pass 2 (planets list)",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "short",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #22",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 171,
-        "media": "Short story",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P31-1140"
-        ],
-        "locationStatus": "pass 2: planets list",
-        "locationSource": "planets list | listing: planets visited by the Eighth Doctor: Zalezna (story From Little Acorns...) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Prisoners of Time\" and \"Where's the Doctor?\" in the master order",
-        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
-        "notes": "planets list names the planet for the story, not the scene",
-        "masterOrderBeforeTimelineSplit": 22,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -7462,7 +8046,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #26",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 172,
+        "masterOrder": 188,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7501,7 +8085,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #27",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 173,
+        "masterOrder": 189,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7540,7 +8124,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #28",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 174,
+        "masterOrder": 190,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7552,7 +8136,7 @@
         "dateSource": "interpolated between \"Prisoners of Time\" and \"Where's the Doctor?\" in the master order",
         "masterOrderBeforeTimelineSplit": 28,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (For the Man Who Has Every; Companion); placed from eyespider neighbours"
       }
     },
     {
@@ -7574,7 +8158,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #29",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 175,
+        "masterOrder": 191,
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -7611,7 +8195,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #30",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 176,
+        "masterOrder": 192,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7623,7 +8207,7 @@
         "dateSource": "interpolated between \"Prisoners of Time\" and \"Where's the Doctor?\" in the master order",
         "masterOrderBeforeTimelineSplit": 30,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Companion; Where's the Doctor?); placed from eyespider neighbours"
       }
     },
     {
@@ -7649,7 +8233,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #31",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 177,
+        "masterOrder": 193,
         "media": "footnote (scene in another story)",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7687,7 +8271,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #32",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 178,
+        "masterOrder": 194,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7726,7 +8310,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #33",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 179,
+        "masterOrder": 195,
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -7739,7 +8323,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 33,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Where's the Doctor?; Organism 96); placed from eyespider neighbours"
       }
     },
     {
@@ -7765,7 +8349,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #34",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 180,
+        "masterOrder": 196,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7803,7 +8387,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #35",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 181,
+        "masterOrder": 197,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7839,7 +8423,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #36",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 182,
+        "masterOrder": 198,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -7875,7 +8459,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #37",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 183,
+        "masterOrder": 199,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -7888,39 +8472,6 @@
         "masterOrderBeforeTimelineSplit": 37,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 2: Big Finish audio default B"
-      }
-    },
-    {
-      "id": "V2-EIGHTH-0040",
-      "era": "footnote (scene in another story)",
-      "title": "The Steward's Story",
-      "doctor": "8th Doctor",
-      "category": "untelevised",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.14,
-      "year": 1943.0,
-      "yearLabel": "~1943 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #40",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 184,
-        "media": "footnote (scene in another story)",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Glass Prison\" and \"Vampire Science\" in the master order",
-        "newBeat": true,
-        "masterOrderBeforeTimelineSplit": 40,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -7943,7 +8494,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #54",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 185,
+        "masterOrder": 200,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -7958,110 +8509,6 @@
         "masterOrderBeforeTimelineSplit": 54,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2006: from 2005, most likely B); fallback"
-      }
-    },
-    {
-      "id": "P31-0615",
-      "era": "Short story • More Short Trips",
-      "title": "Femme Fatale",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 1991.0,
-      "yearLabel": "~1991 (inferred, not a story date)",
-      "y": 6.14,
-      "transit": "vortex",
-      "category": "short",
-      "doctor": "8th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "short",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #63",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 186,
-        "media": "Short story",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P31-0615"
-        ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Face-Eater\" and \"Demontage\" in the master order",
-        "masterOrderBeforeTimelineSplit": 63,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "V2-EIGHTH-0064",
-      "era": "Short story • Perfect Timing",
-      "title": "Sad Professor",
-      "doctor": "8th Doctor",
-      "category": "short",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.14,
-      "year": 1983.0,
-      "yearLabel": "~1983 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "short",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #64",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 187,
-        "media": "Short story",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Face-Eater\" and \"Demontage\" in the master order",
-        "newBeat": true,
-        "masterOrderBeforeTimelineSplit": 64,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "V2-EIGHTH-0065",
-      "era": "Novel • BBC novel",
-      "title": "Doctor Who and the Taint",
-      "doctor": "8th Doctor",
-      "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.14,
-      "year": 1974.0,
-      "yearLabel": "~1974 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #65",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 188,
-        "media": "Novel",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Face-Eater\" and \"Demontage\" in the master order",
-        "newBeat": true,
-        "masterOrderBeforeTimelineSplit": 65,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -8087,7 +8534,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #75",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 189,
+        "masterOrder": 201,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8125,7 +8572,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #76",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 190,
+        "masterOrder": 202,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -8137,7 +8584,7 @@
         "dateSource": "JSON beat ST-BF-19-8TH",
         "masterOrderBeforeTimelineSplit": 76,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Second Contact; The Turn of the Screw); placed from eyespider neighbours"
       }
     },
     {
@@ -8159,7 +8606,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #77",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 191,
+        "masterOrder": 203,
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -8170,7 +8617,7 @@
         "newBeat": true,
         "masterOrderBeforeTimelineSplit": 77,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Second Contact; The Turn of the Screw); placed from eyespider neighbours"
       }
     },
     {
@@ -8196,7 +8643,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #78",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 192,
+        "masterOrder": 204,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8236,7 +8683,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #79",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 193,
+        "masterOrder": 205,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8276,7 +8723,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #80",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 194,
+        "masterOrder": 206,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8318,7 +8765,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #83",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 195,
+        "masterOrder": 207,
         "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -8332,44 +8779,6 @@
         "masterOrderBeforeTimelineSplit": 83,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 3: novel-line companion but refers to the Time War"
-      }
-    },
-    {
-      "id": "P51-0004",
-      "era": "Prose",
-      "title": "Half Human",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 3405.0,
-      "yearLabel": "~3405 (inferred, not a story date)",
-      "y": 6.14,
-      "transit": "vortex",
-      "category": "novel",
-      "doctor": "8th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #87",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 196,
-        "media": "Prose",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P51-0004"
-        ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Parallel 59\" and \"The Shadows of Avalon\" in the master order",
-        "masterOrderBeforeTimelineSplit": 87,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -8395,7 +8804,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #88",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 197,
+        "masterOrder": 208,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8436,7 +8845,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #114",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 198,
+        "masterOrder": 209,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8449,82 +8858,6 @@
         "masterOrderBeforeTimelineSplit": 114,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 2: Big Finish audio default B"
-      }
-    },
-    {
-      "id": "SS-8-15D",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Fifteen Doctors 15 Stories (2023)",
-      "title": "The Clockwork Woman (Fifteen Doctors 15 Stories)",
-      "location": "Europe — 18th-Century Automaton Salon",
-      "year": 1778.5,
-      "yearLabel": "1778 CE (Fifteen Doctors 15 Stories — Patrice Lawrence)",
-      "y": 5.24,
-      "transit": "vortex",
-      "companions": "Solo",
-      "event": "[📖] Fifteen Doctors 15 Stories Anthology Story (Patrice Lawrence)",
-      "note": "8th Doctor short story from Puffin's 60th-anniversary anthology Fifteen Doctors 15 Stories.",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Eighth Doctor #119",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 199,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "SS-8-15D"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SS-8-15D",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat SS-8-15D",
-        "masterOrderBeforeTimelineSplit": 119,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "P53-0002",
-      "era": "Prose",
-      "title": "Mission to the Known",
-      "location": "Gallifrey",
-      "year": 2835.0,
-      "yearLabel": "~2835 (inferred, not a story date)",
-      "y": 13.5,
-      "transit": "vortex",
-      "category": "novel",
-      "doctor": "8th Doctor",
-      "locationConfidence": "lead only",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel",
-        "transit-default-unverified",
-        "keyword-lead",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #123",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 200,
-        "media": "Prose",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P53-0002"
-        ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass P53-0002",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Mad Dogs and Englishmen\" and \"Hope\" in the master order",
-        "masterOrderBeforeTimelineSplit": 123,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -8550,7 +8883,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #130",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 201,
+        "masterOrder": 210,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -8563,80 +8896,6 @@
         "masterOrderBeforeTimelineSplit": 130,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2008: from 2005, most likely B); fallback"
-      }
-    },
-    {
-      "id": "P31-0781",
-      "era": "Short story • ST: Companions",
-      "title": "Notre Dame du Temps",
-      "location": "Paris, France (and TARDIS library)",
-      "year": 1979.5,
-      "yearLabel": "1979 CE (Tardis Wiki category \"Stories set in 1979\"; year only, midpoint used; story-level, scene not checked)",
-      "y": 5.0,
-      "transit": "vortex",
-      "category": "short",
-      "doctor": "8th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "short",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #132",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 202,
-        "media": "Short story",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P31-0781"
-        ],
-        "locationStatus": "matched: title+media",
-        "locationSource": "first-pass P31-0779",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Notre Dame du Temps (short story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101510.xml rev 3822163; match: title+media",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Notre Dame du Temps (short story)\" (Tardis-categories-20261214101510.xml rev 3822163); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
-        "lowConfidence": true,
-        "multiDoctorStory": true,
-        "masterOrderBeforeTimelineSplit": 132,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "V2-EIGHTH-0150",
-      "era": "Short story • ST: Monsters",
-      "title": "The Colour of Monsters",
-      "doctor": "8th Doctor",
-      "category": "short",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.14,
-      "year": 1165.0,
-      "yearLabel": "~1165 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "short",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #150",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 203,
-        "media": "Short story",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Gallifrey Chronicles\" and \"The Council of Nicaea\" in the master order",
-        "newBeat": true,
-        "masterOrderBeforeTimelineSplit": 150,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -8659,7 +8918,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #151",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 204,
+        "masterOrder": 211,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -8696,7 +8955,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #152",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 205,
+        "masterOrder": 212,
         "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -8735,7 +8994,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #153",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 206,
+        "masterOrder": 213,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8748,7 +9007,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 153,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Spore (50th Anniversary); The Forgotten); placed from eyespider neighbours"
       }
     },
     {
@@ -8777,7 +9036,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #154",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 207,
+        "masterOrder": 214,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8818,7 +9077,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #160",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 208,
+        "masterOrder": 215,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8856,7 +9115,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #164",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 209,
+        "masterOrder": 216,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -8892,7 +9151,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #172",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 210,
+        "masterOrder": 217,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -8907,39 +9166,6 @@
         "masterOrderBeforeTimelineSplit": 172,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2005: from 2005, most likely B); fallback"
-      }
-    },
-    {
-      "id": "V2-EIGHTH-0174",
-      "era": "Prose",
-      "title": "Gallifrey: A Rough Guide",
-      "doctor": "8th Doctor",
-      "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.14,
-      "year": 1214.0,
-      "yearLabel": "~1214 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #174",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 211,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"That Which Went Away\" and \"The Way of All Flesh\" in the master order",
-        "multiDoctorStory": true,
-        "masterOrderBeforeTimelineSplit": 174,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -8961,7 +9187,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #175",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 212,
+        "masterOrder": 218,
         "media": "footnote (scene in another story)",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -9000,7 +9226,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #179",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 213,
+        "masterOrder": 219,
         "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9034,7 +9260,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #188",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 214,
+        "masterOrder": 220,
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -9071,7 +9297,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #189",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 215,
+        "masterOrder": 221,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9111,7 +9337,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #190",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 216,
+        "masterOrder": 222,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9146,7 +9372,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #191",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 217,
+        "masterOrder": 223,
         "media": "Video",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -9183,7 +9409,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #192",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 218,
+        "masterOrder": 224,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9222,7 +9448,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #193",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 219,
+        "masterOrder": 225,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9336,7 +9562,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #194",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 220,
+        "masterOrder": 226,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9348,45 +9574,7 @@
         "dateSource": "JSON beat SS-8-TLFT-SB",
         "masterOrderBeforeTimelineSplit": 194,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "SS-8-TLFT",
-      "doctor": "8th Doctor",
-      "era": "Short Story • Time Lord Fairy Tales (2015)",
-      "title": "Snow White and the Seven Keys to Doomsday (Time Lord Fairy Tales)",
-      "location": "Vortex & Dimensions — Storybook Mirror Realm",
-      "year": 2006.1,
-      "yearLabel": "2006 CE (Time Lord Fairy Tales — Justin Richards)",
-      "y": -3.26,
-      "transit": "vortex",
-      "companions": "Solo",
-      "event": "[📖] Time Lord Fairy Tales Anthology Story (Justin Richards)",
-      "note": "8th Doctor prose fairy tale from Puffin's Time Lord Fairy Tales (Band -03).",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Eighth Doctor #196",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 221,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "SS-8-TLFT"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SS-8-TLFT",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat SS-8-TLFT",
-        "masterOrderBeforeTimelineSplit": 196,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: neighbours differ (before: B Shada (8th Doctor Webcast; after: A The Curse of Fatal Death); takes the one before; unclear: neighbours differ, check"
       }
     },
     {
@@ -9412,7 +9600,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #201",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 222,
+        "masterOrder": 227,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9451,7 +9639,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #202",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 223,
+        "masterOrder": 228,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9491,7 +9679,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #203",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 224,
+        "masterOrder": 229,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9529,7 +9717,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #204",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 225,
+        "masterOrder": 230,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9568,7 +9756,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #205",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 226,
+        "masterOrder": 231,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9607,7 +9795,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #206",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 227,
+        "masterOrder": 232,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9650,7 +9838,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #207",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 228,
+        "masterOrder": 233,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9728,7 +9916,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #209",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 229,
+        "masterOrder": 234,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9766,7 +9954,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #210",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 230,
+        "masterOrder": 235,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9809,7 +9997,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #211",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 231,
+        "masterOrder": 236,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9848,7 +10036,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #212",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 232,
+        "masterOrder": 237,
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -9887,7 +10075,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #213",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 233,
+        "masterOrder": 238,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -9926,7 +10114,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #214",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 234,
+        "masterOrder": 239,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -9938,7 +10126,7 @@
         "dateSource": "interpolated between \"The Man Who Wasn't There\" and \"Categorical Imperative\" in the master order",
         "masterOrderBeforeTimelineSplit": 214,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: neighbours differ (before: B The Man Who Wasn't There ; after: A A Good Life); takes the one before; unclear: neighbours differ, check"
       }
     },
     {
@@ -9964,7 +10152,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #218",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 235,
+        "masterOrder": 240,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10004,7 +10192,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #219",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 236,
+        "masterOrder": 241,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10019,7 +10207,7 @@
         "pass2Cast": "fan wiki | listing: War in a Time of Peace (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3843267; match: doctor+title+media",
         "masterOrderBeforeTimelineSplit": 219,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Venus; The Mummy Speaks!); placed from eyespider neighbours"
       },
       "friends": "Charley Pollard"
     },
@@ -10046,7 +10234,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #220",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 237,
+        "masterOrder": 242,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10088,7 +10276,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #221",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 238,
+        "masterOrder": 243,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10129,7 +10317,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #222",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 239,
+        "masterOrder": 244,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10169,7 +10357,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #223",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 240,
+        "masterOrder": 245,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10209,7 +10397,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #224",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 241,
+        "masterOrder": 246,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10248,7 +10436,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #225",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 242,
+        "masterOrder": 247,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10290,7 +10478,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #226",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 243,
+        "masterOrder": 248,
         "media": "footnote (scene in another story)",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10328,7 +10516,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #227",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 244,
+        "masterOrder": 249,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10367,7 +10555,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #228",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 245,
+        "masterOrder": 250,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10407,7 +10595,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #229",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 246,
+        "masterOrder": 251,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10447,7 +10635,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #230",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 247,
+        "masterOrder": 252,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10487,7 +10675,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #231",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 248,
+        "masterOrder": 253,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10528,7 +10716,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #232",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 249,
+        "masterOrder": 254,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10570,7 +10758,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #233",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 250,
+        "masterOrder": 255,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10611,7 +10799,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #234",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 251,
+        "masterOrder": 256,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10651,7 +10839,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #235",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 252,
+        "masterOrder": 257,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10693,7 +10881,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #236",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 253,
+        "masterOrder": 258,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10733,7 +10921,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #237",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 254,
+        "masterOrder": 259,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10771,7 +10959,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #238",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 255,
+        "masterOrder": 260,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10811,7 +10999,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #239",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 256,
+        "masterOrder": 261,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -10853,7 +11041,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #240",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 257,
+        "masterOrder": 262,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -10892,7 +11080,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #241",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 258,
+        "masterOrder": 263,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -10931,7 +11119,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #243",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 259,
+        "masterOrder": 264,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -10970,7 +11158,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #244",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 260,
+        "masterOrder": 265,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11009,7 +11197,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #245",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 261,
+        "masterOrder": 266,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11048,7 +11236,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #246",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 262,
+        "masterOrder": 267,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11086,7 +11274,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #247",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 263,
+        "masterOrder": 268,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11124,7 +11312,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #248",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 264,
+        "masterOrder": 269,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11137,7 +11325,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 248,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Ahead of Time; Be Good For Goodness's Sa); placed from eyespider neighbours"
       }
     },
     {
@@ -11163,7 +11351,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #249",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 265,
+        "masterOrder": 270,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11201,7 +11389,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #250",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 266,
+        "masterOrder": 271,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11213,7 +11401,7 @@
         "dateSource": "interpolated between \"Living Legend\" and \"The End of the Beginning\" in the master order",
         "masterOrderBeforeTimelineSplit": 250,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Be Good For Goodness's Sa; Hall of the Ten Thousand); placed from eyespider neighbours"
       }
     },
     {
@@ -11239,7 +11427,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #251",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 267,
+        "masterOrder": 272,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11254,7 +11442,7 @@
         "pass2Cast": "fan wiki | listing: Lady of the Snows (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3843282; match: doctor+title+media",
         "masterOrderBeforeTimelineSplit": 251,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Be Good For Goodness's Sa; Hall of the Ten Thousand); placed from eyespider neighbours"
       },
       "friends": "Charley Pollard"
     },
@@ -11281,7 +11469,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #252",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 268,
+        "masterOrder": 273,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11294,7 +11482,7 @@
         "pass2Cast": "fan wiki | listing: They Fell (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3823941; match: doctor+title+media",
         "masterOrderBeforeTimelineSplit": 252,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Be Good For Goodness's Sa; Hall of the Ten Thousand); placed from eyespider neighbours"
       },
       "friends": "Charley Pollard"
     },
@@ -11322,7 +11510,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #253",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 269,
+        "masterOrder": 274,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11334,7 +11522,7 @@
         "dateSource": "interpolated between \"Living Legend\" and \"The End of the Beginning\" in the master order",
         "masterOrderBeforeTimelineSplit": 253,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Be Good For Goodness's Sa; Hall of the Ten Thousand); placed from eyespider neighbours"
       }
     },
     {
@@ -11360,7 +11548,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #254",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 270,
+        "masterOrder": 275,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11372,7 +11560,7 @@
         "dateSource": "interpolated between \"Living Legend\" and \"The End of the Beginning\" in the master order",
         "masterOrderBeforeTimelineSplit": 254,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Be Good For Goodness's Sa; Hall of the Ten Thousand); placed from eyespider neighbours"
       }
     },
     {
@@ -11398,7 +11586,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #255",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 271,
+        "masterOrder": 276,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11436,7 +11624,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #256",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 272,
+        "masterOrder": 277,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11476,7 +11664,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #257",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 273,
+        "masterOrder": 278,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11514,7 +11702,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #258",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 274,
+        "masterOrder": 279,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11550,7 +11738,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #259",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 275,
+        "masterOrder": 280,
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -11561,7 +11749,7 @@
         "newBeat": true,
         "masterOrderBeforeTimelineSplit": 259,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Second Chances; The Time of the Daleks); placed from eyespider neighbours"
       }
     },
     {
@@ -11587,7 +11775,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #260",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 276,
+        "masterOrder": 281,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11626,7 +11814,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #263",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 277,
+        "masterOrder": 282,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11663,7 +11851,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #264",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 278,
+        "masterOrder": 283,
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -11700,7 +11888,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #265",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 279,
+        "masterOrder": 284,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11739,7 +11927,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #266",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 280,
+        "masterOrder": 285,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11778,7 +11966,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #267",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 281,
+        "masterOrder": 286,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11817,7 +12005,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #268",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 282,
+        "masterOrder": 287,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11856,7 +12044,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #269",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 283,
+        "masterOrder": 288,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -11898,7 +12086,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #270",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 284,
+        "masterOrder": 289,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11941,7 +12129,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #271",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 285,
+        "masterOrder": 290,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -11983,7 +12171,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #272",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 286,
+        "masterOrder": 291,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12022,7 +12210,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #273",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 287,
+        "masterOrder": 292,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12060,7 +12248,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #274",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 288,
+        "masterOrder": 293,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -12099,7 +12287,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #275",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 289,
+        "masterOrder": 294,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12139,7 +12327,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #276",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 290,
+        "masterOrder": 295,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -12178,7 +12366,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #277",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 291,
+        "masterOrder": 296,
         "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12214,7 +12402,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #278",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 292,
+        "masterOrder": 297,
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -12225,7 +12413,7 @@
         "newBeat": true,
         "masterOrderBeforeTimelineSplit": 278,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Before Midnight; Scaredy Cat); placed from eyespider neighbours"
       }
     },
     {
@@ -12251,7 +12439,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #279",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 293,
+        "masterOrder": 298,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12291,7 +12479,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #280",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 294,
+        "masterOrder": 299,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12329,7 +12517,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #281",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 295,
+        "masterOrder": 300,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12368,7 +12556,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #282",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 296,
+        "masterOrder": 301,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12407,7 +12595,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #283",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 297,
+        "masterOrder": 302,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12448,7 +12636,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #284",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 298,
+        "masterOrder": 303,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12484,7 +12672,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #285",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 299,
+        "masterOrder": 304,
         "media": "footnote (scene in another story)",
         "beatSource": "new beat",
         "sourceIds": [],
@@ -12495,7 +12683,7 @@
         "newBeat": true,
         "masterOrderBeforeTimelineSplit": 285,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The 100 Days of the Docto; The Battle of Giant's Cau); placed from eyespider neighbours"
       }
     },
     {
@@ -12521,7 +12709,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #286",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 300,
+        "masterOrder": 305,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12560,7 +12748,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #287",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 301,
+        "masterOrder": 306,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12601,7 +12789,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #288",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 302,
+        "masterOrder": 307,
         "media": "Audio",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12641,7 +12829,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #289",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 303,
+        "masterOrder": 308,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12656,7 +12844,7 @@
         "pass2Cast": "fan wiki | listing: Salva Mea (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3835979; match: doctor+title+media",
         "masterOrderBeforeTimelineSplit": 289,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Peace at Last; Salvation Nine (Short Tri); placed from eyespider neighbours"
       },
       "friends": "C'rizz; Charley Pollard"
     },
@@ -12683,7 +12871,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #290",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 304,
+        "masterOrder": 309,
         "media": "Prose",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -12721,7 +12909,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #291",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 305,
+        "masterOrder": 310,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -12760,7 +12948,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #292",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 306,
+        "masterOrder": 311,
         "media": "Audio",
         "beatSource": "existing JSON beat",
         "sourceIds": [
@@ -12802,7 +12990,7 @@
       "v2": {
         "masterRow": "Eighth Doctor #295",
         "masterGroup": "Eighth Doctor",
-        "masterOrder": 307,
+        "masterOrder": 312,
         "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
@@ -12817,194 +13005,6 @@
         "masterOrderBeforeTimelineSplit": 295,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2005: from 2005, most likely B); fallback"
-      }
-    },
-    {
-      "id": "TLV-8TH-02",
-      "doctor": "8th Doctor",
-      "era": "Novel • Time Lord Victorious #02",
-      "title": "Time Lord Victorious: All Flesh is Grass",
-      "location": "Vortex & Dimensions — Dark Times & Eternal Death",
-      "year": -9999999990,
-      "yearLabel": "Dark Times (~10B BCE — Una McCormack)",
-      "y": -3.66,
-      "transit": "local",
-      "companions": "Solo (with 9th & 10th Doctors)",
-      "event": "[📖] Time Lord Victorious Novel #2 (Una McCormack — Dark Times)",
-      "note": "Concludes the Time Lord Victorious novel duology in the Dark Times (Band -03).",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Eighth Doctor #297",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 308,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "TLV-8TH-02"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat TLV-8TH-02",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat TLV-8TH-02",
-        "multiDoctorStory": true,
-        "masterOrderBeforeTimelineSplit": 297,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "TLV-8TH-01",
-      "doctor": "8th Doctor",
-      "era": "Novel • Time Lord Victorious #01",
-      "title": "Time Lord Victorious: The Knight, The Fool and The Dead",
-      "location": "Vortex & Dimensions — Dark Times & Death's Domain",
-      "year": -10000000000,
-      "yearLabel": "Dark Times (~10B BCE — Steve Cole)",
-      "y": -3.65,
-      "transit": "vortex",
-      "companions": "Solo (with 9th & 10th Doctors)",
-      "event": "[📖] Time Lord Victorious Novel #1 (Steve Cole — Dark Times)",
-      "note": "8th Doctor joins the 9th and 10th Doctors in the Dark Times to confront the Kotturuh and the Time Lord Victorious (Band -03).",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Eighth Doctor #298",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 309,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "TLV-8TH-01"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat TLV-8TH-01",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat TLV-8TH-01",
-        "multiDoctorStory": true,
-        "masterOrderBeforeTimelineSplit": 298,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "V2-EIGHTH-0301",
-      "era": "Prose",
-      "title": "Epilogue to The Quality of Leadership",
-      "doctor": "8th Doctor",
-      "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.14,
-      "year": 2236.0,
-      "yearLabel": "~2236 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #301",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 310,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"...Be Forgot\" and \"Fallen Gods\" in the master order",
-        "masterOrderBeforeTimelineSplit": 301,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "P31-1152",
-      "era": "Prose",
-      "title": "Epilogue",
-      "location": "Zalezna (planet; Tardis Wiki planets list)",
-      "year": 2763.0,
-      "yearLabel": "~2763 (inferred, not a story date)",
-      "y": 12.79,
-      "transit": "vortex",
-      "category": "novel",
-      "doctor": "8th Doctor",
-      "locationConfidence": "pass 2 (planets list)",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #303",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 311,
-        "media": "Prose",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P31-1152"
-        ],
-        "locationStatus": "pass 2: planets list",
-        "locationSource": "planets list | listing: planets visited by the Eighth Doctor: Zalezna (story Epilogue) | level 2 | planets_visited_high_confidence_v5.csv row for this Doctor and story; planet type unknown",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"...Be Forgot\" and \"Fallen Gods\" in the master order",
-        "bandBasis": "band 12 (alien world); fraction new place: fraction spread by name hash to avoid stacking",
-        "notes": "planets list names the planet for the story, not the scene",
-        "masterOrderBeforeTimelineSplit": 303,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
-      }
-    },
-    {
-      "id": "P31-1095",
-      "era": "Short story • ST: Snapshots",
-      "title": "The Sorrows of Vienna",
-      "location": "Europe — central Europe",
-      "year": 2844.0,
-      "yearLabel": "~2844 (inferred, not a story date)",
-      "y": 5.5,
-      "transit": "vortex",
-      "category": "short",
-      "doctor": "8th Doctor",
-      "locationConfidence": "lead only",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "short",
-        "transit-default-unverified",
-        "keyword-lead",
-        "year-placeholder",
-        "eighth-timeline-B"
-      ],
-      "v2": {
-        "masterRow": "Eighth Doctor #305",
-        "masterGroup": "Eighth Doctor",
-        "masterOrder": 312,
-        "media": "Short story",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P31-1095"
-        ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass P31-1095",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Fallen Gods\" and \"Collision Course\" in the master order",
-        "masterOrderBeforeTimelineSplit": 305,
-        "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
       }
     },
     {
@@ -13081,7 +13081,7 @@
         "dateSource": "JSON beat AUD-1-107",
         "masterOrderBeforeTimelineSplit": 308,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (DS al Fine; Collision Course); placed from eyespider neighbours"
       }
     },
     {
@@ -13236,7 +13236,7 @@
         "notes": "wiki page \"Nettles (short story)\" (Tardis-categories-20261214101510.xml rev 3828288); infobox doctor: Eighth Doctor",
         "masterOrderBeforeTimelineSplit": 316,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: neighbours differ (before: B Anything You Can Do; after: A The End (Short Trips: Far); takes the one before; unclear: neighbours differ, check"
       }
     },
     {
@@ -13276,7 +13276,7 @@
         "dateSource": "interpolated between \"Collision Course\" and \"The End\" in the master order",
         "masterOrderBeforeTimelineSplit": 317,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: neighbours differ (before: B Anything You Can Do; after: A The End (Short Trips: Far); takes the one before; unclear: neighbours differ, check"
       }
     },
     {
@@ -13705,7 +13705,7 @@
         "notes": "wiki page \"Remain in Light (short story)\" (Tardis-categories-20261214101510.xml rev 3835951); infobox doctor: Eighth Doctor; wiki page \"Remain in Light (short story)\" (Tardis-categories-20261214101510.xml rev 3835951); infobox doctor: Eighth Doctor",
         "masterOrderBeforeTimelineSplit": 329,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Island of the Fendahl; Faithful Friends: Part Th); placed from eyespider neighbours"
       }
     },
     {
@@ -13738,7 +13738,7 @@
         "newBeat": true,
         "masterOrderBeforeTimelineSplit": 330,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Island of the Fendahl; Faithful Friends: Part Th); placed from eyespider neighbours"
       }
     },
     {
@@ -13776,7 +13776,7 @@
         "dateSource": "interpolated between \"The Revolution Game\" and \"Dead London\" in the master order",
         "masterOrderBeforeTimelineSplit": 331,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Island of the Fendahl; Faithful Friends: Part Th); placed from eyespider neighbours"
       }
     },
     {
@@ -14119,7 +14119,7 @@
         "newBeat": true,
         "masterOrderBeforeTimelineSplit": 340,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Caves of Erith; Grand Theft Cosmos); placed from eyespider neighbours"
       }
     },
     {
@@ -15016,7 +15016,7 @@
         "dateSource": "interpolated between \"Deimos / The Resurrection of Mars\" and \"The Great War / Fugitives / Tangled\" in the master order",
         "masterOrderBeforeTimelineSplit": 363,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Relative Dimensions; The Four Doctors); placed from eyespider neighbours"
       }
     },
     {
@@ -15049,7 +15049,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 364,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Relative Dimensions; The Four Doctors); placed from eyespider neighbours"
       }
     },
     {
@@ -16705,7 +16705,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 406,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Odds Against; Whisper); placed from eyespider neighbours"
       }
     },
     {
@@ -17170,7 +17170,7 @@
         "bandBasis": "same place as the TV story beat V2-SEVENT-0571",
         "masterOrderBeforeTimelineSplit": 419,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Long Way Round; Patience); placed from eyespider neighbours"
       },
       "foes": "The Master"
     },
@@ -19333,7 +19333,7 @@
         "dateSource": "interpolated between \"The Lost Dimension\" and \"The Company of Friends: / Mary's St\" in the master order",
         "masterOrderBeforeTimelineSplit": 473,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Lost Dimension; The Time Ball); placed from eyespider neighbours"
       }
     },
     {
@@ -19567,7 +19567,7 @@
         "dateSource": "interpolated between \"The Lost Dimension\" and \"The Company of Friends: / Mary's St\" in the master order",
         "masterOrderBeforeTimelineSplit": 479,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Final Poblom; Echoes of Extinction); placed from eyespider neighbours"
       }
     },
     {
@@ -19919,7 +19919,7 @@
         "dateSource": "JSON beat MD-8-50th",
         "masterOrderBeforeTimelineSplit": 488,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Company of Friends: /; Chase); placed from eyespider neighbours"
       }
     },
     {
@@ -19959,7 +19959,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 489,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Company of Friends: /; Chase); placed from eyespider neighbours"
       }
     },
     {
@@ -19993,7 +19993,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 490,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (The Company of Friends: /; Chase); placed from eyespider neighbours"
       }
     },
     {
@@ -20262,7 +20262,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 497,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Natural Regression; The Forgotten); placed from eyespider neighbours"
       }
     },
     {
@@ -21668,7 +21668,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 533,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Previously, Next Time; Nowhere, Never); placed from eyespider neighbours"
       }
     },
     {
@@ -21708,7 +21708,7 @@
         "multiDoctorStory": true,
         "masterOrderBeforeTimelineSplit": 534,
         "eighthTimeline": "B",
-        "eighthTimelineRule": "no clue (no companion, no release year found): kept on the trunk (Timeline B); unclear: needs review"
+        "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Previously, Next Time; Nowhere, Never); placed from eyespider neighbours"
       }
     },
     {
