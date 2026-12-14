@@ -51,6 +51,18 @@ def build(planets_path):
         ty=next(iter(types))
         if ty=='human': G[n]=(11,round(11+frac_hash(n),2),'planets list: type human, band 11, name-hash fraction below 0.85')
         elif ty=='alien': G[n]=(12,round(12+frac_hash(n),2),'planets list: type alien, band 12, name-hash fraction below 0.85')
+    # wiki planet pages (planet_clues_v1.csv): only where the planets list has no single human/alien type
+    import os
+    cp=os.path.join(os.path.dirname(os.path.abspath(planets_path)),'..','..','docs','eyespider_combined_list','planet_clues_v1.csv') if False else 'docs/eyespider_combined_list/planet_clues_v1.csv'
+    if os.path.exists(cp):
+        for r in csv.DictReader(open(cp,encoding='utf-8')):
+            n=r['planet'].lower()
+            if n in G or re.search(r'\(.*(?:TV|audio|comic|novel|short)',n): continue
+            lt=r['planets list type']
+            if lt in('human','alien'): continue
+            wc=r['wiki clue']
+            if wc=='human': G[n]=(11,round(11+frac_hash(n),2),'wiki planet page: human clue (%s), band 11, name-hash fraction below 0.85'%r['wiki clue basis'][:30])
+            elif wc=='alien (text only)': G[n]=(12,round(12+frac_hash(n),2),'wiki planet page: alien clue (text), band 12, name-hash fraction below 0.85')
     return G
 if __name__=='__main__':
     import sys
