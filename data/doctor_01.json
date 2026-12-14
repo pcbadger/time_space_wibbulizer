@@ -1702,11 +1702,11 @@
       "title": "Dr. First",
       "doctor": "1st Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.54,
+      "location": "London",
+      "y": 1.44,
       "year": 2650.0,
       "yearLabel": "~2650 (inferred, not a story date)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "novel"
@@ -1718,10 +1718,12 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Dr. First (novel) (wiki dump) | level 4 | infobox setting: \"London, 20th century\"; match: doctor+title+media",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Arboreals\" and \"Time Trick\" in the master order",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page is \"Dr. First (novel)\"; infobox doctor: First Doctor",
         "pass2Cast": "fan wiki | listing: Dr. First (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; match: doctor+title+media"
       },
       "friends": "Susan Foreman"
@@ -3340,12 +3342,12 @@
       "title": "The Daleks",
       "doctor": "1st Doctor",
       "category": "audio",
-      "location": "Skaro — Dalek City",
-      "y": 12.337,
+      "location": "Mechanus",
+      "y": 11.33,
       "transit": "vortex",
       "year": 1260.0,
       "yearLabel": "~1260 CE (matched from JSON beat 2; not verified)",
-      "locationConfidence": "matched, not verified",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "matched, not verified",
       "flags": [
         "audio"
@@ -3357,10 +3359,12 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 2",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Daleks (audio story) (wiki dump) | level 4 | infobox setting: \"Mechanus\"; match: doctor+title+media",
         "dateStatus": "matched: Doctor+title",
         "dateSource": "JSON beat 2",
+        "bandBasis": "gazetteer_v1: planets list: type human, band 11, name-hash fraction below 0.85",
+        "notes": "wiki page is \"The Daleks (audio story)\"; infobox doctor: First Doctor",
         "pass2Cast": "fan wiki | listing: The Daleks (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; match: doctor+title+media"
       },
       "friends": "Barbara Wright; Ian Chesterton; Steven Taylor; Vicki Pallister"
@@ -5123,11 +5127,11 @@
       "title": "Knights of the Round Tardis",
       "doctor": "1st Doctor",
       "category": "audio",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.54,
+      "location": "Oxford",
+      "y": 2.61,
       "year": 1265,
       "yearLabel": "1265 CE (Tardis Wiki Theory Timeline: \"2-3 August 1265\"; story-level date, scene not checked)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "pass 2 (timeline)",
       "flags": [
         "audio"
@@ -5139,12 +5143,13 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Knights of the Round TARDIS (audio story) (wiki dump) | level 4 | infobox setting: \"Oxford, 13th century\"; match: doctor+title+media",
         "dateStatus": "pass 2: timeline",
         "dateSource": "timeline | listing: Theory:Timeline entry \"2-3 August 1265 - AUDIO: Knights of the Round TARDIS\" | level 3 | theory_timeline_extract_v1.txt line 632: BARBARA: From the details Miles told me, I can pin the year down to 1265. BARBARA: But then he was defeated at the Battle of Evesham, and th",
         "newBeat": true,
-        "notes": "story-level date from a community timeline page",
+        "notes": "story-level date from a community timeline page; wiki page is \"Knights of the Round TARDIS (audio story)\"; infobox doctor: First Doctor (Knights of the Round TARDIS){{!}}First Doctor",
+        "bandBasis": "gazetteer_v1: Home Counties: distance from London",
         "pass2Cast": "fan wiki | listing: Knights of the Round TARDIS (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; match: doctor+title+media"
       },
       "friends": "Barbara Wright; Ian Chesterton; Susan Foreman",
@@ -17620,12 +17625,12 @@
       "title": "Salvation",
       "doctor": "1st Doctor",
       "category": "audio",
-      "location": "Earth — New York City & Pantheon of Gods (1899)",
-      "y": 6.11,
+      "location": "Powell Estate",
+      "y": 1.28,
       "transit": "vortex",
       "year": 2022.5,
       "yearLabel": "2022 CE (Tardis Wiki dump infobox setting: \"Powell Estate, 2022\"; story-level, scene not checked)",
-      "locationConfidence": "matched, not verified",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio"
@@ -17639,11 +17644,12 @@
         "sourceIds": [
           "row1444"
         ],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat PDA-27",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Salvation (audio story) (wiki dump) | level 4 | infobox setting: \"Powell Estate, 2022\"; match: title+media",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: Salvation (audio story) (wiki dump) | level 4 | infobox setting; match: title+media",
-        "notes": "wiki page is \"Salvation (audio story)\"; infobox doctor: ; provisional: page is for a different Doctor than this row (same title and media)",
+        "notes": "wiki page is \"Salvation (audio story)\"; infobox doctor: ; provisional: page is for a different Doctor than this row (same title and media); wiki page is \"Salvation (audio story)\"; infobox doctor: ; provisional: page is for a different Doctor than this row",
+        "bandBasis": "same place as 8 sourced beat(s) already placed (median y of the main band; 7 of 8 in that band)",
         "pass2Cast": "story text | listing: Salvation (1st Doctor) (medium differs: Audio) | level 3 | name counts (>=8): Dodo Chaplet 339, Steven Taylor 287"
       },
       "friends": "Dodo Chaplet; Steven Taylor"

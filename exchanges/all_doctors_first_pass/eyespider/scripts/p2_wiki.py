@@ -92,6 +92,7 @@ def known_places(data_glob):
                 t=t.strip()
                 if 3<=len(t)<=40 and not re.search(r'unnamed|unknown',t,re.I): tok[t.lower()].append(x['y'])
     return tok
+GZ=None
 def location_fills(M,owner_rows,tok):
     import statistics
     out=[];skip=collections.Counter()
@@ -104,11 +105,15 @@ def location_fills(M,owner_rows,tok):
         if not st or BAD.search(st) or re.search(r'\band\b|&',st,re.I): skip['setting not a single place']+=1; continue
         first=re.split(r',|\(',st)[0].strip(); rest=st[len(first):]
         if GENERIC.match(first) or not REST.match(rest): skip['generic place or extra text']+=1; continue
-        ys=tok.get(first.lower())
-        if not ys: skip['place not yet placed']+=1; continue
-        if len({int(y) for y in ys})!=1: skip['place sits in two bands']+=1; continue
-        y=round(statistics.median(ys),2)
+        ys=tok.get(first.lower()); basis=None
+        if ys:
+            bc=collections.Counter(int(y) for y in ys); band,cnt=bc.most_common(1)[0]
+            if cnt/len(ys)>=0.75:
+                y=round(statistics.median([v for v in ys if int(v)==band]),2); basis='same place as %d sourced beat(s) already placed (median y of the main band; %d of %d in that band)'%(len(ys),cnt,len(ys))
+        if basis is None and GZ and first.lower() in GZ:
+            band,y,gb=GZ[first.lower()]; basis='gazetteer_v1: '+gb
+        if basis is None: skip['place not placed (not in data or gazetteer)' if not ys else 'place sits in two bands']+=1; continue
         note='wiki page is "%s"; infobox doctor: %s'%(t,clean(ib.get('doctor','')))
         if tier=='title+media': note+='; provisional: page is for a different Doctor than this row'
-        out.append({'beat id':b['id'],'field':'location','location':first,'y':str(y),'year':'','yearLabel':'','source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting: "%s"; match: %s'%(st,tier),'fuzzy':'no','band basis':'same place as %d sourced beat(s) already placed (median y)'%len(ys),'note':note})
+        out.append({'beat id':b['id'],'field':'location','location':first,'y':str(y),'year':'','yearLabel':'','source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting: "%s"; match: %s'%(st,tier),'fuzzy':'no','band basis':basis,'note':note})
     return out,skip
