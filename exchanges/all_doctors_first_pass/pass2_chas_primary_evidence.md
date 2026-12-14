@@ -41,3 +41,17 @@ I checked the assigned rows against the merged first tranche (`1ad2d07`) and the
 | row1032, Cold Vengeance | Both cast fields blank; inferred 2293 | Friends: Rose Tyler, story-level. The synopsis corroborates Coldstar, which is outside my assignment. No in-story year in the synopsis. |
 
 All three cast checks are assigned to me. These are candidates for the first batch; no fill CSV or data field changed. Existing dates, coordinates and IDs are retained.
+
+## Owner-supplied wiki exports, 14 December 2026
+
+Checked against PR #40 head `497eb2442d1d7a127f49c2792cfcd2af666b70bc`. Raw XML stays outside Git.
+
+| Export | SHA-256 | Main namespace pages | Other pages |
+| --- | --- | ---: | ---: |
+| Tardis-20261214094321.xml | `6a379c65154fbf99a169319d9199d38c5a0ab8a943336323678519644dab28c2` | 375 | 7 |
+| Tardis-20261214094418.xml | `a9299210ce8c1c9574f62ce7a49ee73c97419271e2745ae119534079a7c76eed` | 128 | 3 |
+
+All 513 page records carry a revision ID. Main namespace includes locations, games and related pages.
+
+- **GL02-0001, Attack of the Graske.** Before: London, y=1, year 1883.2 flagged as a donor estimate. The video game page, revision [3867580](https://tardis.fandom.com/wiki/Special:PermanentLink/3867580), infobox `setting` and Plot, supports London 1883 for one sequence and lists modern Earth and Griffoth separately. The 1979 Rose drop-off is another time reference. Recommend reviewing a split and retaining the parent ID. Keep the existing date provisional at whole-beat scope. No cast fill from the generic Viewer or plot-only Rose reference.
+- **V2-FIRSTD-0183 and V2-FIRSTD-0206 (Clive).** The location export's [Dido revision 3560902](https://tardis.fandom.com/wiki/Special:PermanentLink/3560902) explicitly cites the Rescue novelisation for planet identity. Its History section gives the crash as in or soon after 2493, without verifying the exact December day. [Xeros revision 3794011](https://tardis.fandom.com/wiki/Special:PermanentLink/3794011) cites the TV Space Museum for the museum on Xeros. The prose transfer and graph coordinate still require their own evidence. No applied changes.
