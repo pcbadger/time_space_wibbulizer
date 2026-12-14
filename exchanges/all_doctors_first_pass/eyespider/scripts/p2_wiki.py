@@ -63,6 +63,20 @@ def year_from_tags(cs):
     if any(not(d<=y<d+10) for d in ds): return None
     if any(not((c-1)*100<y<=c*100) for c in cn): return None
     return y
+def ordn(n): return '%d%s'%(n,'th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th'))
+def period_from_tags(cs):
+    """no single year: one decade tag (century tag agreeing) -> decade midpoint; else one century tag -> century midpoint; several decades or centuries (a range) -> None. Returns (mid, lo, hi, text) """
+    ds=sorted({int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{3,4})s',c)] if m})
+    cn=sorted({int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{1,2})(?:st|nd|rd|th) century',c)] if m})
+    if len(ds)==1 and len(cn)<=1 and (not cn or (cn[0]-1)*100<ds[0]<=cn[0]*100): d=ds[0]; return d+5.0,d,d+10,'the %ds'%d
+    if len(ds)==0 and len(cn)==1: c=cn[0]; return (c-1)*100+50.0,(c-1)*100,c*100,'the %s century'%ordn(c)
+    return None
+def period_from_setting(st):
+    m=re.fullmatch(r'\s*(?:the\s+)?(\d{1,2})(?:st|nd|rd|th) century\s*',st,re.I)
+    if m: c=int(m.group(1)); return (c-1)*100+50.0,(c-1)*100,c*100,'the %s century'%ordn(c)
+    m=re.fullmatch(r'\s*(?:the\s+)?(\d{3,4})s\s*',st,re.I)
+    if m: d=int(m.group(1)); return d+5.0,d,d+10,'the %ds'%d
+    return None
 HOLD_DATE={'NEW-1-014'}  # existing Jan/Feb 1994 dating; wiki gives year only
 def date_fills(M,owner_rows):
     out=[];skip=collections.Counter()
@@ -78,9 +92,19 @@ def date_fills(M,owner_rows):
         d=date_from(st)
         src='infobox setting'; lab=None
         if not d:
-            ty=year_from_tags(cs)
-            if ty is None: skip['no single year']+=1; continue
-            d=(ty+0.5,None); src='category tag'; lab='%d CE (Tardis Wiki category "Stories set in %d"; year only, midpoint used; story-level, scene not checked)'%(ty,ty)
+            pr=period_from_setting(st); psrc='infobox setting'
+            ty=None if pr else year_from_tags(cs)
+            if pr is None and ty is None:
+                pr=period_from_tags(cs); psrc='category tag'
+                if pr is None: skip['no single year or period']+=1; continue
+            if pr:
+                mid,lo,hi,txt=pr
+                if b.get('year') is not None and lo<=b['year']<=hi: skip['pool value already inside the wiki period (kept)']+=1; continue
+                d=(mid,None); src=psrc
+                ev='infobox setting' if psrc=='infobox setting' else 'category "Stories set in %s"'%txt
+                lab='%s (midpoint %.1f; Tardis Wiki %s; period only; story-level, scene not checked)'%(txt,mid,ev)
+            else:
+                d=(ty+0.5,None); src='category tag'; lab='%d CE (Tardis Wiki category "Stories set in %d"; year only, midpoint used; story-level, scene not checked)'%(ty,ty)
         y=round(d[0],2)
         note=prov_note(tier,ib,t,b)
         out.append({'beat id':b['id'],'field':'date','location':'','y':'','year':str(y),'yearLabel':lab or '%s (Tardis Wiki dump infobox setting: "%s"; story-level, scene not checked)'%(str(int(y))+' CE',d[1]),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'%s; %s; match: %s'%(src,ib.get('_src','?'),tier),'fuzzy':'no','band basis':'','note':note})
