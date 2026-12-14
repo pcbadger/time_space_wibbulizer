@@ -390,10 +390,10 @@
 
                 <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1.5 text-slate-200 font-mono-tech text-[10px] flex-wrap">
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <span class="text-emerald-300">CREW:</span>
+                        <span class="text-emerald-300">FRIENDS:</span>
                         <select id="companionSelect" class="bg-slate-900 border border-slate-600 rounded px-1 py-0.5 text-[9.5px] text-emerald-300 cursor-pointer max-w-[165px]">
-                            <option value="none">ALL STORIES (NO CREW FILTER)</option>
-                            <option value="all">OVERLAY ALL CREW LINES</option>
+                            <option value="none">ALL FRIENDS</option>
+                            <option value="all">OVERLAY ALL FRIEND LINES</option>
                             <option value="Ace">Ace</option>
                             <option value="Adam Mitchell">Adam Mitchell</option>
                             <option value="Adric">Adric</option>
@@ -498,6 +498,7 @@
                             <option value="Zoe Heriot">Zoe Heriot</option>
                         </select>
                     </div>
+                    <label class="flex items-center gap-1">FOES: <select id="foeSelect" class="bg-slate-900 text-red-300 max-w-[165px]"><option value="none">ALL FOES</option></select></label>
                     <button type="button" id="toggleLabels" aria-pressed="true" aria-label="Toggle labels" title="Toggle labels" class="console-key bg-sky-700">🏷️</button>
                 </div>
             </div>
@@ -1194,7 +1195,7 @@
             fourteenthCycle: "canon",
             catModes: { tv: "on", spinoff: "on", novel: "on", audio: "on", comic: "on", stage: "on", game: "on", short: "on", mini: "on", untelevised: "on" },
             variantMode: "on",
-            companionFilter: "none",
+            companionFilter: "none", foeFilter:"none",
             fadeEnabled: false,
             zoomMode: "full",
             baseTimeFocusT: 0.0,
@@ -1492,6 +1493,7 @@
         function getFilteredBeats() {
             const baseList = TIMELINE_BEATS.filter((b) => {
                 if (state.variantMode === "off" && b.isVariant) return false;
+                if(state.foeFilter!=="none"&&!String(b.foes||"").split(/[,;]/).some(n=>n.trim()===state.foeFilter))return false;
                 const cat = b.category || "tv";
                 if (state.catModes[cat] === "off") return false;
 
@@ -1505,7 +1507,7 @@
 
             if (state.companionFilter !== "none" && state.companionFilter !== "all") {
                 const compBeats = baseList.filter((b) => beatMatchesCompanion(b, state.companionFilter));
-                if (compBeats.length > 0) return compBeats;
+                return compBeats;
             }
             return baseList;
         }
@@ -2374,8 +2376,8 @@
         maxFocusDial.addEventListener("wheel", (e) => { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) + (e.deltaY < 0 ? 0.5 : -0.5)); }, { passive: false });
         maxFocusDial.addEventListener("dblclick", () => setMaxFocusBoost(1.0));
         maxFocusDial.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); setMaxFocusBoost(state.maxFocusBoost + 0.5); }
-            else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMaxFocusBoost(state.maxFocusBoost - 0.5); }
+            if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) + 0.5); }
+            else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) - 0.5); }
         });
 
         document.getElementById("btnToggleDebug").addEventListener("click", (e) => {
@@ -3342,6 +3344,8 @@
             resizeAndRender();
         });
 
+        document.getElementById("foeSelect").addEventListener("focus",()=>{const el=document.getElementById("foeSelect"),names=new Set();for(const b of TIMELINE_BEATS)for(const n of String(b.foes||"").split(/[,;]/)){if(n.trim())names.add(n.trim());}el.replaceChildren(new Option("ALL FOES","none"),...Array.from(names).sort().map(n=>new Option(n,n)));el.value=state.foeFilter;});
+        document.getElementById("foeSelect").addEventListener("change",e=>{state.foeFilter=e.target.value;const list=getFilteredBeats();state.visibleCount=list.length;populateJumpDropdown();syncPlaybackUI();if(list.length&&!list.some(b=>b.beatId===state.selectedBeatId))updateInspector(list[0]);resizeAndRender();});
         document.getElementById("companionSelect").addEventListener("change", (e) => {
             state.companionFilter = e.target.value;
             const filtered = getFilteredBeats();
