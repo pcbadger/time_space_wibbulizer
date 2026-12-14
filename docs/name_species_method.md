@@ -47,3 +47,12 @@ Limits: the planets list types came partly from wiki clues, so the description m
 ## Earth place names to region (`tools/earth_region_scores.py`, `earth_region_scores_v1.csv`)
 
 Training labels are the 119 Earth places in the gazetteer (bands 1 to 6, merged to England, UK and Ireland, Europe, Rest of Earth). Character n-grams plus a small regional word lexicon: 4-fold CV accuracy 0.84 against a 0.55 majority baseline, but the n-gram part leans to England because most labelled places are English. The lexicon alone fires on 59 of the 119 names and is right 58 times. So only lexicon-cue proposals are kept (261 of 687 distinct place strings, 891 beats scored: 135 England, 42 Europe, 82 Rest of Earth, 2 UK and Ireland); the other 426 are held. Beat location text often holds a description ("16th-Century Korea & Alien Sorcery"), not a clean place name, so each proposal needs checking against the story. Proposals only; no beat changed.
+
+## Extended pass: every person and place in the data (14 Dec 2026, 14:35; `tools/name_species_extended.py`)
+
+Sources read: all 31,298 wiki pages in the dumps (Individual and Location infoboxes, every story page's Cast, Characters, Individuals and Locations sections and Setting links), plus the planets list.
+
+- `name_species_people_all_v1.csv`: 9,318 person pages. 8,156 carry a wiki species or the Humans category (5,505 human, 1,282 alien, the rest time travellers and hybrids, kept out of training); 1,162 without one are scored by name (505 human, 167 alien, 490 held). Name model AUC 0.80, accuracy 78%. Column "stories listing them" counts story pages that list the person.
+- `story_cast_species_v1.csv`: for each of 6,591 story pages, how many linked cast and character pages are human, alien, time traveller or hybrid, and unlabelled, and how many places are linked. 6,095 stories list people and 4,624 list places.
+- `name_species_places_all_v1.csv`: 944 planets-list places plus 239 new place pages found in the wiki (location pages and story Locations or Setting links; many are Earth places, rooms and realms, not planets). 657 places to judge (unknown or not in list): 34 human, 299 alien, 324 held. Places with no usable page keep only a spelling score and are held.
+- Story-level cast feature, retested with the wiki cast lists (401 labelled places have a story cast count): AUC 0.507 on its own and it lowers the description model (0.861 to 0.844 on the same rows). It is not used. Cast species describes the story's people, not the planet visited.
