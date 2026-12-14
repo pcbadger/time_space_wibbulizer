@@ -2003,6 +2003,8 @@
                 ctx.strokeStyle = isUntelevised ? pt.color : (is15th ? "#000000" : "#ffffff");
                 ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
                 ctx.stroke();
+                const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
+                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
                 if(state.showLabels && (isSelected || (pt.px>=plot.left && pt.px<=plot.right && pt.py>=plot.top && pt.py<=plot.bottom))) {
                     labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
@@ -2356,6 +2358,7 @@
         const maxFocusVal = document.getElementById("maxFocusVal");
 
         function setMaxFocusBoost(val) {
+            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(10,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);return;}
             state.maxFocusBoost = Math.max(1.0, Math.min(10.0, val));
             maxFocusPointer.style.transform = `rotate(${-135 + ((state.maxFocusBoost - 1.0) / 9.0) * 270}deg)`;
             maxFocusVal.textContent = `${state.maxFocusBoost.toFixed(1)}×`;
@@ -2365,10 +2368,10 @@
         }
 
         let dialDragging = false, dialStartY = 0, dialStartVal = 1.0;
-        maxFocusDial.addEventListener("pointerdown", (e) => { dialDragging = true; dialStartY = e.clientY; dialStartVal = state.maxFocusBoost; maxFocusDial.setPointerCapture(e.pointerId); });
+        maxFocusDial.addEventListener("pointerdown", (e) => { dialDragging = true; dialStartY = e.clientY; dialStartVal = state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost; maxFocusDial.setPointerCapture(e.pointerId); });
         maxFocusDial.addEventListener("pointermove", (e) => { if (dialDragging) setMaxFocusBoost(dialStartVal + (dialStartY - e.clientY) * 0.06); });
         maxFocusDial.addEventListener("pointerup", () => { dialDragging = false; });
-        maxFocusDial.addEventListener("wheel", (e) => { e.preventDefault(); setMaxFocusBoost(state.maxFocusBoost + (e.deltaY < 0 ? 0.5 : -0.5)); }, { passive: false });
+        maxFocusDial.addEventListener("wheel", (e) => { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) + (e.deltaY < 0 ? 0.5 : -0.5)); }, { passive: false });
         maxFocusDial.addEventListener("dblclick", () => setMaxFocusBoost(1.0));
         maxFocusDial.addEventListener("keydown", (e) => {
             if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); setMaxFocusBoost(state.maxFocusBoost + 0.5); }
@@ -3555,6 +3558,7 @@
             const buttons=[el("btnZoomJourney"),el("btnZoomJourneyCompact")].filter(Boolean);
             const portraitButtons=[el("btnZoomPortraits"),el("btnZoomPortraitsCompact")].filter(Boolean);
             const portraits=new Map();
+            window.graphPortraits=portraits;
             const portraitKey=name=>String(name||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
             const portraitFileKey=name=>portraitKey(String(name||"").replace(/\.[^.]+$/,""));
             // Local-only, optional images; no remote lookup or data edits.
@@ -3567,12 +3571,13 @@
                     const key=portraitFileKey(file.name);
                     if(!key||!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)||file.size>10*1024*1024)continue;
                     const img=new Image(),url=URL.createObjectURL(file);
-                    img.onload=()=>{portraits.set(key,img);URL.revokeObjectURL(url);refresh();};
+                    img.onload=()=>{portraits.set(key,img);URL.revokeObjectURL(url);refresh();resizeAndRender();};
                     img.onerror=()=>URL.revokeObjectURL(url);
                     img.src=url;
                 }
                 picker.value="";
             });
+            fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{if(!Array.isArray(files))return;for(const file of files){if(typeof file!=="string"||! /^[^/\\]+\.(png|jpe?g|webp|gif)$/i.test(file))continue;const key=portraitFileKey(file),img=new Image();img.onload=()=>{if(!portraits.has(key))portraits.set(key,img);refresh();resizeAndRender();};img.src="assets/portraits/"+encodeURIComponent(file);}}).catch(()=>{});
             function portraitFor(name){return portraits.get(portraitKey(name));}
             function drawPortrait(name,p,r,color){
                 const img=portraitFor(name);
@@ -3610,7 +3615,7 @@
             }
             function nodeScale(time=state.baseTimeFocusT,space=state.baseSpaceFocus){
                 const f=focusScale(time,space);
-                return Math.min(3,Math.pow(Math.max(f.sx/VIEW_SCALE.sx,f.sy/VIEW_SCALE.sy),.30));
+                return Math.min(3,Math.pow(Math.max(f.sx/VIEW_SCALE.sx,f.sy/VIEW_SCALE.sy),.30))*(state.zoomEmbiggen||1);
             }
             function trailWidth(width){return width*clamp(Number(state.lineWidthScale)||1,.5,2.5);}
             function actorTrailAlpha(kind,age){
@@ -4012,7 +4017,7 @@
                 if(curveButton){curveButton.className="phys-btn state-highlight";curveButton.title="Zoom: toggle curved or straight trajectories";}
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
-                panel.hidden=false;panel.style.display="block";
+                panel.hidden=false;panel.style.display="block";state.zoomActive=true;maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
                 el("lineWidthSlider").parentElement.style.display="none";el("pulseSpeedSlider").max="15";el("pulseSpeedSlider").style.width="5.5rem";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
@@ -4021,7 +4026,7 @@
                 if(!session)return;
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
-                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";
+                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
                 el("lineWidthSlider").parentElement.style.display="";el("pulseSpeedSlider").max="3";el("pulseSpeedSlider").style.width="";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;el("pulseSpeedVal").textContent=state.pulseSpeed.toFixed(2)+"×";
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
