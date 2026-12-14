@@ -291,6 +291,19 @@ assert applied_corr == set(CORR), 'beat corrections not applied: %s' % (set(CORR
 for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):
     host = next((fn, key) for fn in out for key, b in out[fn] if b['v2'].get('masterRow') == ab['v2']['masterRow'] and b['id'] == 'PDA-37')
     out[host[0]].append(((0, host[1][1], -1), ab)); stats['beats added from PR 12'] += 1
+# pass 2 cast (build guide 7.54, "Cast in pass 2"): fills friends/foes only where a beat has neither; legacy companions untouched
+P2C = D + 'pass2_cast_v1.csv'
+if os.path.exists(P2C):
+    allb = {b['id']: b for fn in out for _, b in out[fn]}
+    seenc = set()
+    for r in csv.DictReader(open(P2C, encoding='utf-8-sig')):
+        b = allb.get(r['beat id']); assert b is not None, 'pass 2 cast for an unknown beat ' + r['beat id']
+        assert r['beat id'] not in seenc; seenc.add(r['beat id'])
+        assert not b.get('friends') and not b.get('foes'), 'pass 2 cast would overwrite existing friends/foes on ' + r['beat id']
+        if r['friends']: b['friends'] = r['friends']
+        if r['foes']: b['foes'] = r['foes']
+        b['v2']['pass2Cast'] = '%s | listing: %s | level %s | %s' % (r['source'], r['listing'], r['level'], r['locator'])
+        p2_applied['cast'] += 1
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
     old = OLDHDR.get(fname, {})
