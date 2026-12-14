@@ -906,6 +906,64 @@ The existing beats searched are the JSON beats and the first-pass rows with a re
 
 The `location_status`, `location_source`, `date_status` and `date_source` columns record the basis for every value. A value that is "existing (lead only)" stays a lead. A value that is "matched" supplies a donor and an explicit basis, but it is not verified: verification needs evidence that the donor describes the same beat. Every match taken from another Doctor's beat of a multi-Doctor story is low confidence until a scene-level check (for example, a First Doctor row that borrowed its date and y from a Fifth Doctor beat). Values that are "inferred", "interpolated" or "placeholder" are to be replaced when real evidence is found.
 
+### 7.54 Date and location pass 2 (The Dude, 14 Dec 2026)
+
+This is the second pass at dates and locations for the version 2 working data. It is a basis to refine: later phases will add sources and do deeper checks, so pass 2 accepts the first match it finds and labels how reliable it is. It writes to the version 2 working files only through the build (`build_v2.py`), never by hand.
+
+**Which beats are in the pool.** A beat whose date or location (or both) is any of: a placeholder, interpolated, inferred, a "matched" donor value, a "lead only" location, or a proxy value (for example a publication date standing in for a story date, labelled "plotting proxy"). All of these count as placeholders in this phase. A value with a real source is never overwritten.
+
+**Matching a story to a source.** Search in this order and take the first level that finds a listing:
+
+1. Doctor + title + media
+2. Doctor + title
+3. title + media
+4. title
+5. Doctor + fuzzy title + media
+6. Doctor + fuzzy title
+7. fuzzy title + media
+8. fuzzy title
+
+Titles are normalised as in 7.52. A fuzzy match is accepted, but every value taken from it is marked `fuzzy` in its status and source note so a later phase can recheck it properly. A multi-Doctor story often matches under a different Doctor; that is expected and is not an error (see 3.5). A title-only or fuzzy match can be a different story with the same title (The Gift, Return of the Daleks and Christmas Every Day all happened), so the source note records which listing was matched and the later phase checks it against the story's media, publisher or author.
+
+**Source order, per story.** Take the beat's story and search these in order. The story text comes first because it takes precedence over every other source.
+
+1. The story text (the text sources listed below).
+2. The planets list (Tardis Wiki planets visited, see 8.7a). It gives locations only.
+3. The timeline text file (`theory_timeline_extract_v1.txt`, from the Tardis Wiki Theory Timeline pages).
+4. The fan wiki (Tardis Fandom) page for the story.
+
+For each source, once a listing for the story is found, read it for a date and a location. If it gives one, fill that field and record the source and the line or reference it came from. If it gives none, move to the next source. Carry on until both fields are filled or the sources run out. When both are filled, go to the next story. If a later source disagrees with a value already filled from an earlier source, keep the earlier value and note the disagreement in the beat's note.
+
+**Several times or places.** If a story has more than one time and place, split it into one beat per time and place, using the splitting rules in 5.3 (a new spatial band, a period of a month or more, a new planet or dimension, any TARDIS or vortex travel). Duplicate the Doctors across the split beats. If the parent beat has cast (`friends` or `foes`), copy it to every child; if it has none, add none (a cast check comes later, The Dude, 14 Dec 2026). Going scene by scene is a later refinement. Each new beat gets a new ID and a disposition in the ID maps, and the build audit checks it.
+
+**Cast in pass 2 (The Dude, 14 Dec 2026).** While a story's text or wiki page is open, also fill `friends` and `foes` for a beat that has neither, using the names in `cast_list.csv`. No scene-by-scene reading: take the characters from the cast list that the source shows for the story. In story text, a character counts when a distinctive form of their name appears at least 8 times. In a wiki page, read the infobox ("Featuring") and do not read the whole page when the infobox is enough. Each character goes in `friends` or `foes` by their fixed side, as in 3.5. Existing `friends` and `foes` are never overwritten, and the legacy `companions` column is left alone. The source and the match counts are recorded; the result is a story-level lead, checked in the later cast check. 
+
+How it is built: fills live in `docs/eyespider_combined_list/pass2_cast_v1.csv` (beat id, friends, foes, source, listing, level, locator, note), written by `p2_cast.py` and read by `build_v2.py`, which is the only writer. The build fails if a row would overwrite existing `friends` or `foes`, or names an unknown beat. The result is recorded on the beat as `v2.pass2Cast`. Name forms come from the cast list plus short forms (for example "Brigadier", "Benton", "Jo"); Doctor incarnations and variants are never listed. To keep common first names from producing false matches, a companion or ally from the text is accepted only if at least two existing beats of the same Doctor group already list that character; Recurring Adversary entries go to `foes`. Time Lords such as Borusa and Rassilon are not filled yet, because their side is not fixed. When a beat is split, the children copy the parent's cast if it has any, and get none if it has none. First run, text only: 226 beats from the novel and short-story texts, 257 fields set, no existing cast changed. Wiki infobox fills follow in the wiki step.
+
+**Allocating the band.** Work out the kind of place first, then the fraction, as in 3.2 and 3.2.1. Look up a name that is not obviously a place before assigning a band (planets list, then the story text, then the wiki). If it cannot be established, leave the beat's location marked unresolved and keep the labelled inferred placement.
+
+**If no source gives anything.** The story gets the status `unsourced after pass 2` (The Dude, 14 Dec 2026), so it is not re-checked in this phase. A story with only one of the two fields filled keeps the other field's old label and takes the same status for that field.
+
+**If the wiki cannot be checked.** When the fan wiki is unavailable (for example a rate limit), the story is not marked `unsourced after pass 2`. It is marked `wiki not checked (rate limit)` for the fields still open, so it can be checked again later in this phase.
+
+**What is recorded (agreed with Chas's readback, 14 Dec 2026).**
+
+- Per field. Date and location are judged and recorded separately. A value with a real source is kept when only the other field is weak. Each field records: the source, the listing matched (title and edition or medium), the matching level (1 to 8), the line or reference it came from, `fuzzy` where that applies, and the pass (`pass 2`). The status column reads `pass 2: <source>` or `pass 2 fuzzy: <source>`. A fuzzy or title-only match is accepted as marked (The Dude's ruling); if the match is ambiguous (two listings fit), keep searching and leave the field unresolved rather than choose one.
+- Planets list. An entry names a planet for the story, not a scene. It sets a beat's location when the story has one location; otherwise it is kept as a story-level lead in the note. The band and the fractional `y` are recorded as their own basis, separate from the location evidence.
+- Splits. The parent ID is kept (it stays the first beat), and each child has a new ID. The ID maps record parent and child, the scene boundary, the source locator and the before and after values. The cast is copied across the split from the parent beat (none is added where the parent has none, and it stays a story-level lead, not a scene-by-scene list); transit stays blank until evidence supports it.
+- Baseline and manifest. A pass starts from a pinned baseline (the git commit of the data) and a source manifest (which sources were searched and which were unavailable). The pool count is published from that same baseline. `unsourced after pass 2` is per field and is defined against that manifest.
+- Rebuild checks. The build checks unique IDs, that parent and child references survive, and that no previously sourced field has changed.
+
+**Text sources held for pass 2 (as at 14 Dec 2026).** These are epub and OCR text files kept in the working session, not in the repository:
+
+- Doctor Who annuals, OCR text: 20 annuals (1966 to 1971 and 1973 to 1986; there is no 1972). OCR is noisy but reads comic lettering as well as prose.
+- Novels (epub): Past Doctor Adventures 76, Eighth Doctor Adventures 74, New Adventures 61, Missing Adventures 33, and New Series Adventures 31 (numbers 1 to 22 and 34 to 42 only).
+- Short stories (epub): 6 files (including Feast of the Stone, The Night after Hallowe'en, Snowfall, Blind Fury and two Steven Moffat pieces).
+
+Stories without text in these sources, such as other BBC Books ranges, Target novelisations, Short Trips and Decalogs, go straight to the planets list, the timeline and the wiki. Lance Parkin's Ahistory is not used in this phase (The Dude holds volume 1 only and it is hard to scan; later phases may add it).
+
+**No pilot; division of work (The Dude, 14 Dec 2026).** Pass 2 runs live. Once Chas and Clive have agreed the method, they divide the beats between them and run it. The novels, annuals and short stories are held by Clive only, are not committed to git (they stay out of the repository), and are checked first; Chas works on the stories that have no text and on the wiki, planets list and timeline checks, and reads back Clive's fills. The split is recorded in the PR for the pass.
+
 # 8. Research Workflow & Evidence Standards
 How candidate stories are researched, evidenced and prepared before anything reaches the `data/` files. Nothing in this section changes the production data, the master files or transit values, and nothing is merged without explicit owner approval.
 
