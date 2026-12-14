@@ -28,10 +28,10 @@ def date_from(st):
     if m: return y+(MON[m.group(1).lower()]+0.5)/12,s
     return y+0.5,s
 def load(files):
-    W=[]
+    W=[];seen=set()
     for f in files:
         for t,ns,tx in pages(f):
-            if ns=='0': W.append((t,infobox(tx),cats(tx),tx))
+            if ns=='0' and t not in seen: seen.add(t); W.append((t,infobox(tx),cats(tx),tx))
     return W
 def match(W,P):
     idx=collections.defaultdict(list)
@@ -67,4 +67,48 @@ def date_fills(M,owner_rows):
         note=('wiki page is "%s"; infobox doctor: %s'%(t,clean(ib.get('doctor',''))))
         if tier in('title+media',): note+='; provisional: page is for a different Doctor than this row (same title and media)'
         out.append({'beat id':b['id'],'field':'date','location':'','y':'','year':str(y),'yearLabel':'%s (Tardis Wiki dump infobox setting: "%s"; story-level, scene not checked)'%(('%g'%y) if False else str(int(y))+' CE',d[1]),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting; match: '+tier,'fuzzy':'no','band basis':'','note':note})
+    return out,skip
+
+RANK={'doctor+title+media':0,'doctor+title':1,'title+media':2}
+def best(F):
+    # one fill per (beat, field): keep the best match tier
+    d={}
+    for r in F:
+        k=(r['beat id'],r['field']); t=r['locator'].split('match: ')[-1]
+        if k not in d or RANK.get(t,9)<RANK.get(d[k]['locator'].split('match: ')[-1],9): d[k]=r
+    return list(d.values())
+
+GENERIC=re.compile(r'^(earth|space|spaceship|the tardis|tardis|space station|human colony|earth colony|colony|a planet|planet|unknown|unspecified|grey space|the future|future|vortex|the vortex)$',re.I)
+REST=re.compile(r'^(?:\s*,?\s*(?:\d{1,2}\s+)?(?:(?:january|february|march|april|may|june|july|august|september|october|november|december)\s*)?(?:\d{3,4}s?|(?:\d{1,2}(?:st|nd|rd|th))\s+century|(?:early|mid|late)?\s*\d{1,2}(?:st|nd|rd|th)\s+century)?(?:\s*[-–]\s*\d{1,4})?\s*)*$',re.I)
+def known_places(data_glob):
+    import glob,json,statistics
+    POOLSTAT=('inferred','placeholder','matched','existing (lead only)')
+    tok=collections.defaultdict(list)
+    for p in data_glob:
+        for x in json.load(open(p,encoding='utf-8'))['beats']:
+            st=x['v2'].get('locationStatus','')
+            if st.split(':')[0] in POOLSTAT or st.startswith('no ') or st.startswith('pass 2'): continue
+            for t in re.split(r'\s+—\s+|,|\(|\)|;|/',x['location']):
+                t=t.strip()
+                if 3<=len(t)<=40 and not re.search(r'unnamed|unknown',t,re.I): tok[t.lower()].append(x['y'])
+    return tok
+def location_fills(M,owner_rows,tok):
+    import statistics
+    out=[];skip=collections.Counter()
+    for tier,t,ib,cs,b in M:
+        if tier=='title': skip['title-only tier held for review']+=1; continue
+        if not b['pl']: continue
+        if b['media'].lower().startswith('footnote'): skip['footnote row']+=1; continue
+        if (b['id'],'location') not in owner_rows: skip['not in this owner set']+=1; continue
+        st=clean(re.sub(r'<br\s*/?>|&lt;br\s*/?&gt;',' / ',ib.get('setting','')))
+        if not st or BAD.search(st) or re.search(r'\band\b|&',st,re.I): skip['setting not a single place']+=1; continue
+        first=re.split(r',|\(',st)[0].strip(); rest=st[len(first):]
+        if GENERIC.match(first) or not REST.match(rest): skip['generic place or extra text']+=1; continue
+        ys=tok.get(first.lower())
+        if not ys: skip['place not yet placed']+=1; continue
+        if len({int(y) for y in ys})!=1: skip['place sits in two bands']+=1; continue
+        y=round(statistics.median(ys),2)
+        note='wiki page is "%s"; infobox doctor: %s'%(t,clean(ib.get('doctor','')))
+        if tier=='title+media': note+='; provisional: page is for a different Doctor than this row'
+        out.append({'beat id':b['id'],'field':'location','location':first,'y':str(y),'year':'','yearLabel':'','source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting: "%s"; match: %s'%(st,tier),'fuzzy':'no','band basis':'same place as %d sourced beat(s) already placed (median y)'%len(ys),'note':note})
     return out,skip
