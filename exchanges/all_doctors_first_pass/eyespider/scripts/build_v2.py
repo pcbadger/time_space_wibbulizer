@@ -313,7 +313,8 @@ for fname in sorted(out):
         # The Dude, 14 Dec 2026: John and Gillian stories and solo (blank-cast) First Doctor stories move to the Massacre interlude, after The Massacre.
         mv = {r['beat id']: r['class'] for r in csv.DictReader(open(D + 'first_doctor_interlude_moves_v1.csv', encoding='utf-8-sig'))}
         anchor_id = 'V2-FIRSTD-0397'
-        moved = [x for x in beats if x['id'] in mv]; rest = [x for x in beats if x['id'] not in mv]
+        mvorder = {k: i for i, k in enumerate(mv)}
+        moved = sorted([x for x in beats if x['id'] in mv], key=lambda x: mvorder[x['id']]); rest = [x for x in beats if x['id'] not in mv]
         pos = next(i for i, x in enumerate(rest) if x['id'] == anchor_id) + 1
         beats = rest[:pos] + moved + rest[pos:]
         for x in moved:
