@@ -31,6 +31,7 @@ def counts(t):
         if c>=8: out[n]=c
     return out
 if __name__=='__main__':
+    POOLSET={r['beat id'] for r in csv.DictReader(open(R+'docs/eyespider_combined_list/pass2_assignments_v1.csv'))}
     T={nk(n):(n,f) for n,f in textfiles()}
     beats=[]
     for p in sorted(glob.glob(R+'data/doctor_*.json'))+[R+'data/spinoffs.json',R+'data/variants_apocrypha.json']:
@@ -48,6 +49,7 @@ if __name__=='__main__':
     cache={}
     for x in beats:
         if x.get('friends') or x.get('foes') or x['v2'].get('multiDoctorStory'): continue
+        if x['id'] not in POOLSET: continue   # The Dude 09:56: only beats in the pass 2 pool, not every blank-cast beat
         med=x['v2'].get('media','')
         if med not in('Novel','Prose','Short story','Audio','Comic'): continue
         k=nk(re.sub(r'\s*\(.*$','',x['title']))

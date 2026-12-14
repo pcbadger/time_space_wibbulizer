@@ -74,11 +74,11 @@
       "title": "The Universe is Calling",
       "doctor": "13th Doctor",
       "category": "tv",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
+      "location": "Sheffield",
+      "y": 3.66,
       "year": 2019.0,
       "yearLabel": "~2019 (inferred, not a story date)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "tv"
@@ -90,24 +90,26 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Universe is Calling (TV story) (wiki dump) | level 4 | infobox setting: \"Sheffield\"; Tardis-20261214095252.xml rev 3718513; match: title+media",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Twice Upon a Time\" and \"The Many Lives of Doctor Who\" in the master order"
+        "dateSource": "interpolated between \"Twice Upon a Time\" and \"The Many Lives of Doctor Who\" in the master order",
+        "bandBasis": "same place as 10 sourced beat(s) already placed (median y of the main band; 10 of 10 in that band)",
+        "notes": "wiki page \"The Universe is Calling (TV story)\" (Tardis-20261214095252.xml rev 3718513); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
       "id": "CM17-0005",
       "era": "Comic • Titan 13th 0.0 / linking material",
       "title": "The Many Lives of Doctor Who",
-      "location": "Outer solar system",
+      "location": "The Doctor's TARDIS",
       "year": 2018.8,
       "yearLabel": "~2019 CE (matched from JSON beat MD-1-COM-MLDW (7 candidates, first used); not verified)",
-      "y": 10.5,
+      "y": -2.12,
       "transit": "vortex",
       "category": "comic",
       "doctor": "13th Doctor",
-      "locationConfidence": "lead only",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "matched, not verified",
       "flags": [
         "comic",
@@ -124,13 +126,14 @@
         "sourceIds": [
           "CM17-0005"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM17-0005",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Many Lives of Doctor Who (comic story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214100958.xml rev 3798784; match: title+media",
         "dateStatus": "matched: title+media",
         "dateSource": "JSON beat MD-1-COM-MLDW (7 candidates, first used)",
-        "notes": "date matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "notes": "date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"The Many Lives of Doctor Who (comic story)\" (Tardis-categories-20261214100958.xml rev 3798784); infobox doctor: Twelfth Doctor, Thirteenth Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "lowConfidence": true,
-        "multiDoctorStory": true
+        "multiDoctorStory": true,
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)"
       }
     },
     {
@@ -297,8 +300,10 @@
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass CM01-0472",
         "dateStatus": "existing",
-        "dateSource": "first-pass CM01-0472"
-      }
+        "dateSource": "first-pass CM01-0472",
+        "pass2Cast": "fan wiki | listing: A New Beginning (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3716496; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "V2-THIRTE-0010",
@@ -308,10 +313,10 @@
       "category": "novel",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 3.67,
-      "year": 3260.0,
-      "yearLabel": "~3260 (inferred, not a story date)",
+      "year": 1945.0,
+      "yearLabel": "the 1940s (midpoint 1945.0; Tardis Wiki category \"Stories set in the 1940s\"; period only, plotting proxy; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -324,23 +329,26 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"A New Beginning\" and \"Rosa\" in the master order"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Dr. Thirteenth (novel) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101947.xml rev 3862734; match: doctor+title+media",
+        "notes": "wiki page \"Dr. Thirteenth (novel)\" (Tardis-categories-20261214101947.xml rev 3862734); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Dr. Thirteenth (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3862734; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "P41-0025",
       "era": "Short story • Star Tales",
       "title": "Chasing the Dawn",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2608.0,
-      "yearLabel": "~2608 (inferred, not a story date)",
+      "year": 1935.0,
+      "yearLabel": "the 1930s (midpoint 1935.0; Tardis Wiki category \"Stories set in the 1930s\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 3.67,
       "transit": "vortex",
       "category": "short",
       "doctor": "13th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -358,10 +366,13 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"A New Beginning\" and \"Rosa\" in the master order",
-        "multiDoctorStory": true
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Chasing the Dawn (short story) (wiki dump) | level 4 | category tag; Tardis-20261214093211.xml rev 3818421; match: title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"Chasing the Dawn (short story)\" (Tardis-20261214093211.xml rev 3818421); infobox doctor: Eleventh Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Chasing the Dawn (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093211.xml rev 3818421; match: title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "286",
@@ -464,8 +475,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass CM01-0468",
         "dateStatus": "matched: title",
-        "dateSource": "JSON beat PDA-52a (2 candidates, first used)"
-      }
+        "dateSource": "JSON beat PDA-52a (2 candidates, first used)",
+        "pass2Cast": "fan wiki | listing: The Warmonger (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3817174; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "287",
@@ -533,8 +546,10 @@
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Arachnids in the UK\" and \"The Chimes of Midnight (Star Tales)\" in the master order",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: That's All Right, Mama (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3818431; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "NOV-13-ST",
@@ -542,8 +557,8 @@
       "era": "Short Story • Star Tales (2019)",
       "title": "The Chimes of Midnight (Star Tales)",
       "location": "Deep Space — Celestial Bell & Astral Vigil",
-      "year": 3850,
-      "yearLabel": "~3850 CE (Star Tales — BBC Books)",
+      "year": 1906.5,
+      "yearLabel": "1906 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~3850 CE (Star Tales — BBC Books)",
       "y": 11.79,
       "transit": "vortex",
       "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
@@ -568,7 +583,11 @@
         "locationSource": "JSON beat NOV-13-ST",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-13-ST",
-        "multiDoctorStory": true
+        "multiDoctorStory": true,
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -610,15 +629,15 @@
       "id": "CM08-0019",
       "era": "Comic • Annual 2019",
       "title": "Where's the Doctor?",
-      "location": "London — unspecified",
-      "year": 1953.416438,
-      "yearLabel": "~1953 CE (matched from JSON beat NEW-1-150 (2 candidates, first used); not verified)",
-      "y": 1.5,
+      "location": "London",
+      "year": 1953.42,
+      "yearLabel": "1953 CE (Tardis Wiki dump infobox setting: \"London, 2 June 1953\"; story-level, scene not checked)",
+      "y": 1.44,
       "transit": "vortex",
       "category": "comic",
       "doctor": "13th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -634,14 +653,17 @@
         "sourceIds": [
           "CM08-0019"
         ],
-        "locationStatus": "matched: title+media",
-        "locationSource": "JSON beat NEW-1-150 (2 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat NEW-1-150 (2 candidates, first used)",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Where's the Doctor? (comic story) (wiki dump) | level 4 | infobox setting: \"London, 2 June 1953\"; Tardis-categories-20261214100958.xml rev 3716807; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Where's the Doctor? (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3716807; match: doctor+title+media",
+        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Where's the Doctor? (comic story)\" (Tardis-categories-20261214100958.xml rev 3716807); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Where's the Doctor? (comic story)\" (Tardis-categories-20261214100958.xml rev 3716807); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "pass2Cast": "fan wiki | listing: Where's the Doctor? (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3716807; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "288",
@@ -681,15 +703,15 @@
       "id": "P31-0484",
       "era": "Short story • Twelve Angels Weeping",
       "title": "The Rhino of Twenty-Three Strand Street",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 4359.0,
-      "yearLabel": "~4359 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "Dublin",
+      "year": 1966.96,
+      "yearLabel": "1966 CE (Tardis Wiki dump infobox setting: \"Dublin, December 1966\"; story-level, scene not checked)",
+      "y": 4.63,
       "transit": "vortex",
       "category": "short",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -705,10 +727,12 @@
         "sourceIds": [
           "P31-0484"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Tsuranga Conundrum\" and \"Demons of the Punjab\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Rhino of Twenty-Three Strand Street (short story) (wiki dump) | level 4 | infobox setting: \"Dublin, December 1966\"; Tardis-categories-20261214101510.xml rev 3816315; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Rhino of Twenty-Three Strand Street (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3816315; match: doctor+title+media",
+        "bandBasis": "gazetteer_v1: UK/Ireland: nearest to England lowest",
+        "notes": "wiki page \"The Rhino of Twenty-Three Strand Street (short story)\" (Tardis-categories-20261214101510.xml rev 3816315); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Rhino of Twenty-Three Strand Street (short story)\" (Tardis-categories-20261214101510.xml rev 3816315); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -782,14 +806,14 @@
       "era": "Short story • Star Tales",
       "title": "Einstein and the Doctor",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 3484.0,
-      "yearLabel": "~3484 (inferred, not a story date)",
+      "year": 1905.0,
+      "yearLabel": "the 1900s (midpoint 1905.0; Tardis Wiki category \"Stories set in the 1900s\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 3.67,
       "transit": "vortex",
       "category": "short",
       "doctor": "13th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -807,10 +831,13 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Demons of the Punjab\" and \"Kerblam!\" in the master order",
-        "multiDoctorStory": true
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Einstein and the Doctor (short story) (wiki dump) | level 4 | category tag; Tardis-20261214093211.xml rev 3695872; match: doctor+title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"Einstein and the Doctor (short story)\" (Tardis-20261214093211.xml rev 3695872); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Einstein and the Doctor (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093211.xml rev 3695872; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "290",
@@ -914,14 +941,14 @@
       "era": "Comic • DWA Special",
       "title": "The Greatest Movie Never Made",
       "location": "Dhost (planet; Tardis Wiki planet list, owner-authoritative)",
-      "year": 1816.0,
-      "yearLabel": "~1816 (inferred, not a story date)",
+      "year": 1950.0,
+      "yearLabel": "the 20th century (midpoint 1950.0; character bearing: Tardis Wiki \"20 century individuals\" pages for characters who appear only in this story; story-level, scene not checked)",
       "y": 12.0,
       "transit": "vortex",
       "category": "comic",
       "doctor": "13th Doctor",
       "locationConfidence": "unrated",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -941,9 +968,12 @@
         ],
         "locationStatus": "existing",
         "locationSource": "first-pass CM07-0246",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Lockdown Mini-Episodes (Message fro\" and \"The Witchfinders\" in the master order"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Greatest Movie Never Made (comic story) (wiki dump, character pages) | level 4 | character pages in Tardis-categories-20261214100958.xml rev 3647959; match: doctor+title+media",
+        "notes": "wiki page \"The Greatest Movie Never Made (comic story)\" (Tardis-categories-20261214100958.xml rev 3647959); infobox doctor: Thirteenth Doctor; provisional: bearing only, from the century category of 1 character(s) who appear only in this story (Errol Flynn); not the story's own tag; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: The Greatest Movie Never Made (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3647959; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "291",
@@ -985,13 +1015,13 @@
       "title": "The Witchfinders",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "England — Bilehurst Cragg, Lancashire (1612)",
+      "location": "Bilehurst Cragg",
       "y": 3.69,
       "transit": "vortex",
       "year": 1612.5,
-      "yearLabel": "~1612 CE (matched from JSON beat 291; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1612 CE (novelisation of the TV story The Witchfinders (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -1002,11 +1032,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 291",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 291"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Witchfinders (novelisation) (wiki dump) | level 4 | infobox setting: \"Bilehurst Cragg, early 17th century\"; Tardis-categories-20261214101947.xml rev 3736766; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Witchfinders (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3736766; match: doctor+title+media",
+        "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
+        "notes": "wiki page \"The Witchfinders (novelisation)\" (Tardis-categories-20261214101947.xml rev 3736766); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Witchfinders (novelisation)\" (Tardis-categories-20261214101947.xml rev 3736766); infobox doctor: Thirteenth Doctor; same work: novelisation of \"The Witchfinders (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 291; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: The Witchfinders (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3736766; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "NOV-13-TSB1",
@@ -1146,8 +1180,8 @@
       "era": "Novel • BBC NSA #65 (13th #03)",
       "title": "Combat Magicks",
       "location": "Earth — 16th-Century Korea & Alien Sorcery (1592 CE)",
-      "year": 1592.5,
-      "yearLabel": "1592 CE (BBC NSA #03 — Steve Cole)",
+      "year": 451.5,
+      "yearLabel": "451 CE (Tardis Wiki category \"Stories set in 451\"); Tardis Wiki, story-level, scene not checked; replaces 1592 CE (BBC NSA #03 — Steve Cole)",
       "y": 6.495,
       "transit": "vortex",
       "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
@@ -1172,7 +1206,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-13-NSA03",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-NSA03"
+        "dateSource": "JSON beat NOV-13-NSA03",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1214,15 +1252,15 @@
       "id": "P31-0373",
       "era": "Short story • Star Tales",
       "title": "Who-Dini?",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 4120.0,
-      "yearLabel": "~4120 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "Chicago",
+      "year": 1926.5,
+      "yearLabel": "1926 CE (Tardis Wiki dump infobox setting: \"Chicago, 1926\"; story-level, scene not checked)",
+      "y": 6.51,
       "transit": "vortex",
       "category": "short",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -1238,12 +1276,16 @@
         "sourceIds": [
           "P31-0373"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Molten Heart\" and \"The Battle of Ranskoor Av Kolos\" in the master order",
-        "multiDoctorStory": true
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Who-Dini? (short story) (wiki dump) | level 4 | infobox setting: \"Chicago, 1926\"; Tardis-categories-20261214101510.xml rev 3769839; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Who-Dini? (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3769839; match: doctor+title+media",
+        "multiDoctorStory": true,
+        "bandBasis": "gazetteer_v1: Earth global: distance from the Near East",
+        "notes": "wiki page \"Who-Dini? (short story)\" (Tardis-categories-20261214101510.xml rev 3769839); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Who-Dini? (short story)\" (Tardis-categories-20261214101510.xml rev 3769839); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Who-Dini? (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3769839; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "P31-0518",
@@ -1278,8 +1320,10 @@
         "locationStatus": "existing",
         "locationSource": "first-pass P31-0518",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Molten Heart\" and \"The Battle of Ranskoor Av Kolos\" in the master order"
-      }
+        "dateSource": "interpolated between \"Molten Heart\" and \"The Battle of Ranskoor Av Kolos\" in the master order",
+        "pass2Cast": "fan wiki | listing: Citation Needed (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3710377; match: title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "293",
@@ -1287,8 +1331,8 @@
       "era": "Nu-Who • S11",
       "title": "The Battle of Ranskoor Av Kolos",
       "location": "Planet Ranskoor Av Kolos (Unspecified Time)",
-      "year": 5400,
-      "yearLabel": "Unspecified Time (Ranskoor Av Kolos)",
+      "year": 5425.5,
+      "yearLabel": "5425 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces Unspecified Time (Ranskoor Av Kolos)",
       "y": 12.86,
       "transit": "vortex",
       "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
@@ -1312,7 +1356,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat 293",
         "dateStatus": "existing",
-        "dateSource": "JSON beat 293"
+        "dateSource": "JSON beat 293",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1346,8 +1394,10 @@
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass CM25-0042",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order",
+        "pass2Cast": "fan wiki | listing: Meet the Fam! (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3835518; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "V2-THIRTE-0038",
@@ -1374,8 +1424,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order",
+        "pass2Cast": "fan wiki | listing: Meet the Fam! (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3835518; match: doctor+title"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "V2-THIRTE-0039",
@@ -1402,8 +1454,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order",
+        "pass2Cast": "fan wiki | listing: TARDIS Trip Reviewer (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3646762; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien"
     },
     {
       "id": "V2-THIRTE-0040",
@@ -1411,11 +1465,11 @@
       "title": "TARDIS Tour",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
       "year": 3710.0,
       "yearLabel": "~3710 (inferred, not a story date)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "novel"
@@ -1427,10 +1481,12 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: TARDIS Tour (short story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214101510.xml rev 3810102; match: doctor+title+media",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order"
+        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"TARDIS Tour (short story)\" (Tardis-categories-20261214101510.xml rev 3810102); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -1439,11 +1495,11 @@
       "title": "The Secret of the Timeless Child",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
+      "location": "Gallifrey",
+      "y": 13.15,
       "year": 3287.0,
       "yearLabel": "~3287 (inferred, not a story date)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "novel"
@@ -1455,10 +1511,12 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Secret of the Timeless Child (short story) (wiki dump) | level 4 | infobox setting: \"Gallifrey\"; Tardis-categories-20261214101510.xml rev 3648860; match: doctor+title+media",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order"
+        "dateSource": "interpolated between \"The Battle of Ranskoor Av Kolos\" and \"Resolution\" in the master order",
+        "bandBasis": "same place as 87 sourced beat(s) already placed (median y of the main band; 87 of 87 in that band)",
+        "notes": "wiki page \"The Secret of the Timeless Child (short story)\" (Tardis-categories-20261214101510.xml rev 3648860); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -1627,8 +1685,8 @@
       "era": "Novel • BBC NSA #68 (13th #06)",
       "title": "The Maze of Doom",
       "location": "Planet — Shifting Labyrinth World & Corporate Trap",
-      "year": 3740,
-      "yearLabel": "~3740 CE (BBC NSA #06 — David Solomons)",
+      "year": 2018.5,
+      "yearLabel": "2018 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~3740 CE (BBC NSA #06 — David Solomons)",
       "y": 12.53,
       "transit": "vortex",
       "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
@@ -1653,7 +1711,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-13-NSA06",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-NSA06"
+        "dateSource": "JSON beat NOV-13-NSA06",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1687,8 +1749,10 @@
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass CM01-0473",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Maze of Doom\" and \"Time Lapse\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Maze of Doom\" and \"Time Lapse\" in the master order",
+        "pass2Cast": "fan wiki | listing: Hidden Human History (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3837613; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "V2-THIRTE-0048",
@@ -1724,11 +1788,11 @@
       "title": "Space, Light, and Super Movers",
       "doctor": "13th Doctor",
       "category": "tv",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
       "year": 3095.0,
       "yearLabel": "~3095 (inferred, not a story date)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "tv"
@@ -1740,10 +1804,12 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Space, Light, and Super Movers (TV story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-20261214095252.xml rev 3603093; match: doctor+title+media",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Maze of Doom\" and \"Time Lapse\" in the master order"
+        "dateSource": "interpolated between \"The Maze of Doom\" and \"Time Lapse\" in the master order",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"Space, Light, and Super Movers (TV story)\" (Tardis-20261214095252.xml rev 3603093); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -1835,8 +1901,10 @@
         "locationSource": "first-pass CM01-0474",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Maze of Doom\" and \"Time Lapse\" in the master order",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Old Friends (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3674055; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "GL01-0033",
@@ -1984,12 +2052,12 @@
       "title": "The Runaway",
       "doctor": "13th Doctor",
       "category": "game",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
-      "year": 1985.0,
-      "yearLabel": "~1985 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
+      "year": 2019.78,
+      "yearLabel": "2019.78 (set entirely in the TARDIS: interpolated between Time Lapse and Doctor Who: Don't Blink; Tardis Wiki category; plotting placeholder, not a story date)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "game"
       ],
@@ -2000,10 +2068,12 @@
         "media": "Interactive",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Scratchman\" and \"Doctor Who: Don't Blink\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Runaway (video game) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214131056-part01.xml rev 3648800; match: doctor+title",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Runaway (video game) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214131056-part01.xml rev 3648800; match: doctor+title",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"The Runaway (video game)\" (Tardis-categories-20261214131056-part01.xml rev 3648800); infobox doctor: Thirteenth Doctor; provisional: medium differs (row is Interactive, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Runaway (video game)\" (Tardis-categories-20261214131056-part01.xml rev 3648800); infobox doctor: Thirteenth Doctor; provisional: medium differs (row is Interactive, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -2040,12 +2110,12 @@
       "title": "Christmas on the TARDIS",
       "doctor": "13th Doctor",
       "category": "tv",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
-      "year": 2003.0,
-      "yearLabel": "~2003 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
+      "year": 2020.09,
+      "yearLabel": "2020.09 (set entirely in the TARDIS: interpolated between Time Lapse and Doctor Who: Don't Blink; Tardis Wiki category; plotting placeholder, not a story date)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -2056,11 +2126,15 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Scratchman\" and \"Doctor Who: Don't Blink\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Christmas on the TARDIS (webcast) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-categories-20261214131056-part01.xml rev 3642667; match: doctor+title",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Christmas on the TARDIS (webcast) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214131056-part01.xml rev 3642667; match: doctor+title",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"Christmas on the TARDIS (webcast)\" (Tardis-categories-20261214131056-part01.xml rev 3642667); infobox doctor: Thirteenth Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Christmas on the TARDIS (webcast)\" (Tardis-categories-20261214131056-part01.xml rev 3642667); infobox doctor: Thirteenth Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Christmas on the TARDIS (webcast) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214131056-part01.xml rev 3642667; match: doctor+title"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "GL01-0101",
@@ -2537,14 +2611,14 @@
       "id": "P31-1714",
       "era": "Short story • Missy Chronicles",
       "title": "The Liar, the Glitch and the War Zone",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Venice",
       "year": 2060.0,
       "yearLabel": "~2060 (inferred, not a story date)",
-      "y": 3.67,
+      "y": 5.4,
       "transit": "vortex",
       "category": "short",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "short",
@@ -2561,10 +2635,12 @@
         "sourceIds": [
           "P31-1714"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Liar, the Glitch and the War Zone (short story) (wiki dump) | level 4 | infobox setting: \"Venice\"; Tardis-categories-20261214101510.xml rev 3806986; match: title+media",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Doctor Who: The Edge of Reality (13\" and \"Doctors Assemble!\" in the master order"
+        "dateSource": "interpolated between \"Doctor Who: The Edge of Reality (13\" and \"Doctors Assemble!\" in the master order",
+        "bandBasis": "gazetteer_v1: Europe: distance from the UK",
+        "notes": "wiki page \"The Liar, the Glitch and the War Zone (short story)\" (Tardis-categories-20261214101510.xml rev 3806986); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -2897,8 +2973,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "existing",
-        "dateSource": "first-pass CM01-0469"
-      }
+        "dateSource": "first-pass CM01-0469",
+        "pass2Cast": "fan wiki | listing: Herald of Madness (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3793707; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "CM01-0470",
@@ -2931,8 +3009,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Herald of Madness\" and \"The Starlight Messenger (Adventures\" in the master order"
-      }
+        "dateSource": "interpolated between \"Herald of Madness\" and \"The Starlight Messenger (Adventures\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Power of the Mobox (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3800068; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "V2-THIRTE-0086",
@@ -2959,8 +3039,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Herald of Madness\" and \"The Starlight Messenger (Adventures\" in the master order"
-      }
+        "dateSource": "interpolated between \"Herald of Madness\" and \"The Starlight Messenger (Adventures\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Space Lord (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3649012; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "NOV-13-AIL5",
@@ -3061,8 +3143,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The TARDIS's Lullaby (Adventures in\" and \"The Quiet Night (Adventures in Lock\" in the master order"
-      }
+        "dateSource": "interpolated between \"The TARDIS's Lullaby (Adventures in\" and \"The Quiet Night (Adventures in Lock\" in the master order",
+        "pass2Cast": "fan wiki | listing: Mistress of Chaos (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3813268; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "V2-THIRTE-0090",
@@ -3123,8 +3207,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The TARDIS's Lullaby (Adventures in\" and \"The Quiet Night (Adventures in Lock\" in the master order"
-      }
+        "dateSource": "interpolated between \"The TARDIS's Lullaby (Adventures in\" and \"The Quiet Night (Adventures in Lock\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Pythagoras Problem (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3819356; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "NOV-13-AIL7",
@@ -3164,15 +3250,15 @@
       "id": "P31-0527",
       "era": "Short story • Star Tales",
       "title": "Mission of the KaaDok",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2016.0,
-      "yearLabel": "~2016 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "Hollywood",
+      "year": 1961.5,
+      "yearLabel": "1961 CE (Tardis Wiki dump infobox setting: \"Hollywood, 1961\"; story-level, scene not checked)",
+      "y": 6.07,
       "transit": "vortex",
       "category": "short",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -3188,11 +3274,15 @@
         "sourceIds": [
           "P31-0527"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Quiet Night (Adventures in Lock\" and \"Ghost Town\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Mission of the KaaDok (short story) (wiki dump) | level 4 | infobox setting: \"Hollywood, 1961\"; Tardis-categories-20261214101510.xml rev 3819357; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Mission of the KaaDok (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3819357; match: doctor+title+media",
+        "bandBasis": "same place as 2 sourced beat(s) already placed (median y of the main band; 2 of 2 in that band)",
+        "notes": "wiki page \"Mission of the KaaDok (short story)\" (Tardis-categories-20261214101510.xml rev 3819357); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Mission of the KaaDok (short story)\" (Tardis-categories-20261214101510.xml rev 3819357); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Mission of the KaaDok (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3819357; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "V2-THIRTE-0094",
@@ -3254,22 +3344,24 @@
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass P49-0002",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Quiet Night (Adventures in Lock\" and \"Ghost Town\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Quiet Night (Adventures in Lock\" and \"Ghost Town\" in the master order",
+        "pass2Cast": "fan wiki | listing: Paper Moon (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3645618; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "P49-0003",
       "era": "Novel • Team Tardis Diaries 2",
       "title": "Ghost Town",
       "location": "Europe — War-Torn Eastern European Enclave (2002)",
-      "year": 2002.65,
-      "yearLabel": "~2003 CE (matched from JSON beat SPIN-BFSJ-104; not verified)",
+      "year": 2019.5,
+      "yearLabel": "2019 CE (Tardis Wiki category \"Stories set in 2019\"; year only, midpoint used; story-level, scene not checked)",
       "y": 5.33,
       "transit": "local",
       "category": "novel",
       "doctor": "13th Doctor",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel",
         "transit-default-unverified",
@@ -3287,9 +3379,12 @@
         ],
         "locationStatus": "matched: title",
         "locationSource": "JSON beat SPIN-BFSJ-104",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat SPIN-BFSJ-104"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Ghost Town (novel) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101947.xml rev 3752712; match: doctor+title+media",
+        "notes": "wiki page \"Ghost Town (novel)\" (Tardis-categories-20261214101947.xml rev 3752712); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Ghost Town (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3752712; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "CM10-0045",
@@ -3322,21 +3417,23 @@
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass CM10-0045",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Ghost Town\" and \"Press Play\" in the master order"
-      }
+        "dateSource": "interpolated between \"Ghost Town\" and \"Press Play\" in the master order",
+        "pass2Cast": "fan wiki | listing: Holiday Special (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3644402; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "row1391",
       "era": "Audio • BBC audiobook",
       "title": "The Romanov Project",
-      "location": "Europe — Italy",
+      "location": "North Pole",
       "year": 2011.0,
       "yearLabel": "~2011 (inferred, not a story date)",
-      "y": 5.6,
+      "y": 6.74,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
-      "locationConfidence": "lead only",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "audio",
@@ -3353,11 +3450,15 @@
         "sourceIds": [
           "row1391"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass row1391",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Romanov Project (audio story) (wiki dump) | level 4 | infobox setting: \"North Pole, late 21st century\"; Tardis-20261214093911.xml rev 3862844; match: doctor+title+media",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Ghost Town\" and \"Press Play\" in the master order"
-      }
+        "dateSource": "interpolated between \"Ghost Town\" and \"Press Play\" in the master order",
+        "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
+        "notes": "wiki page \"The Romanov Project (audio story)\" (Tardis-20261214093911.xml rev 3862844); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: The Romanov Project (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3862844; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair"
     },
     {
       "id": "V2-THIRTE-0099",
@@ -3475,8 +3576,11 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Press Play\" and \"Spyfall - Part 1\" in the master order"
-      }
+        "dateSource": "interpolated between \"Press Play\" and \"Spyfall - Part 1\" in the master order",
+        "pass2Cast": "fan wiki | listing: Spyfall (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3646585; match: doctor+title"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
+      "foes": "The Master / Missy"
     },
     {
       "id": "V2-THIRTE-0103",
@@ -3503,8 +3607,11 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Press Play\" and \"Spyfall - Part 1\" in the master order"
-      }
+        "dateSource": "interpolated between \"Press Play\" and \"Spyfall - Part 1\" in the master order",
+        "pass2Cast": "fan wiki | listing: Spyfall (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3646585; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
+      "foes": "The Master / Missy"
     },
     {
       "id": "295a1",
@@ -3868,13 +3975,13 @@
       "title": "Orphan 55",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "Parallel Earth — Tranquility Spa, Orphan 55 (Future Earth)",
+      "location": "Parallel Earth — Tranquility Spa, Orphan 55",
       "y": -1.92,
       "transit": "vortex",
-      "year": 5500.0,
-      "yearLabel": "~5500 CE (matched from JSON beat 296; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 5500,
+      "yearLabel": "~5500 CE (novelisation of the TV story Orphan 55 (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -3885,11 +3992,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 296",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 296"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Orphan 55 (DWAN short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3741143; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Orphan 55 (DWAN short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3741143; match: doctor+title+media",
+        "notes": "wiki page \"Orphan 55 (DWAN short story)\" (Tardis-categories-20261214101510.xml rev 3741143); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Orphan 55 (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 296; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Orphan 55 (DWAN short story)\" (Tardis-categories-20261214101510.xml rev 3741143); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Orphan 55 (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 296; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "bandBasis": "same place as the TV story beat 296",
+        "pass2Cast": "fan wiki | listing: Orphan 55 (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3849824; match: doctor+title"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "NOV-13-LD02b",
@@ -3897,8 +4008,8 @@
       "era": "Short Story • Doctor Who: Lockdown! (2020)",
       "title": "The Simple Things (Doctor Who: Lockdown!)",
       "location": "England — Quiet Reflection in Sheffield (2020)",
-      "year": 2020.32,
-      "yearLabel": "April 2020 CE (Doctor Who: Lockdown! — Joy Wilkinson)",
+      "year": 1896.3,
+      "yearLabel": "1896 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces April 2020 CE (Doctor Who: Lockdown! — Joy Wilkinson)",
       "y": 3.66,
       "transit": "vortex",
       "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
@@ -3923,7 +4034,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-13-LD02b",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-LD02b"
+        "dateSource": "JSON beat NOV-13-LD02b",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -4032,13 +4147,13 @@
       "title": "Nikola Tesla's Night of Terror",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "Earth — Niagara Falls, New York (1903)",
+      "location": "Earth — Niagara Falls, New York",
       "y": 6.115,
       "transit": "vortex",
       "year": 1903.49,
-      "yearLabel": "~1903 CE (matched from JSON beat 297a (2 candidates, first used); not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1903 CE (novelisation of the TV story Nikola Tesla's Night of Terror (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4049,11 +4164,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 297a (2 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 297a (2 candidates, first used)"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Nikola Tesla's Night of Terror (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645403; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Nikola Tesla's Night of Terror (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645403; match: doctor+title+media",
+        "notes": "wiki page \"Nikola Tesla's Night of Terror (short story)\" (Tardis-categories-20261214101510.xml rev 3645403); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Nikola Tesla's Night of Terror (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 297a; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Nikola Tesla's Night of Terror (short story)\" (Tardis-categories-20261214101510.xml rev 3645403); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Nikola Tesla's Night of Terror (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 297a; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "bandBasis": "same place as the TV story beat 297a",
+        "pass2Cast": "fan wiki | listing: Nikola Tesla's Night of Terror (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3645403; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "row1359",
@@ -4086,8 +4205,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Nikola Tesla's Night of Terror\" and \"Fugitive of the Judoon\" in the master order"
-      }
+        "dateSource": "interpolated between \"Nikola Tesla's Night of Terror\" and \"Fugitive of the Judoon\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Wednesday That Wasn't (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3834754; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "P49-0005",
@@ -4130,14 +4251,14 @@
       "era": "Comic • Titan 13th 2.1-2.4",
       "title": "A Little Help from My Friends",
       "location": "Sea Devil Earth (planet; Tardis Wiki planet list, owner-authoritative)",
-      "year": 1973.0,
-      "yearLabel": "~1973 (inferred, not a story date)",
+      "year": 1969.5,
+      "yearLabel": "1969 CE (Tardis Wiki dump infobox setting: \"London, 1969\"; story-level, scene not checked)",
       "y": 12.0,
       "transit": "vortex",
       "category": "comic",
       "doctor": "13th Doctor",
       "locationConfidence": "unrated",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -4158,24 +4279,27 @@
         ],
         "locationStatus": "existing",
         "locationSource": "first-pass CM10-0046",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Nikola Tesla's Night of Terror\" and \"Fugitive of the Judoon\" in the master order",
-        "multiDoctorStory": true
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: A Little Help from My Friends (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3699957; match: doctor+title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"A Little Help from My Friends (comic story)\" (Tardis-categories-20261214100958.xml rev 3699957); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: A Little Help from My Friends (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3699957; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "CM01-0476",
       "era": "Comic • Titan mini-series",
       "title": "Alternating Current",
       "location": "Sea Devil Earth (planet; Tardis Wiki planet list, owner-authoritative)",
-      "year": 1997.0,
-      "yearLabel": "~1997 (inferred, not a story date)",
+      "year": 2020.5,
+      "yearLabel": "2020 CE (Tardis Wiki category \"Stories set in 2020\"; year only, midpoint used; story-level, scene not checked)",
       "y": 12.0,
       "transit": "vortex",
       "category": "comic",
       "doctor": "13th Doctor",
       "locationConfidence": "unrated",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -4196,9 +4320,10 @@
         ],
         "locationStatus": "existing",
         "locationSource": "first-pass CM01-0476",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Nikola Tesla's Night of Terror\" and \"Fugitive of the Judoon\" in the master order",
-        "multiDoctorStory": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Alternating Current (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3789457; match: title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"Alternating Current (comic story)\" (Tardis-categories-20261214100958.xml rev 3789457); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -4274,13 +4399,13 @@
       "title": "Fugitive of the Judoon",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "England — Gloucester (2020)",
+      "location": "England — Gloucester",
       "y": 3.63,
       "transit": "vortex",
       "year": 2020.08,
-      "yearLabel": "~2020 CE (matched from JSON beat 298a1 (2 candidates, first used); not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~2020 CE (novelisation of the TV story Fugitive of the Judoon (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4291,11 +4416,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 298a1 (2 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 298a1 (2 candidates, first used)"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Fugitive of the Judoon (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3644098; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Fugitive of the Judoon (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3644098; match: doctor+title+media",
+        "notes": "wiki page \"Fugitive of the Judoon (short story)\" (Tardis-categories-20261214101510.xml rev 3644098); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Fugitive of the Judoon (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Fugitive of the Judoon (short story)\" (Tardis-categories-20261214101510.xml rev 3644098); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Fugitive of the Judoon (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "bandBasis": "same place as the TV story beat 298a1",
+        "pass2Cast": "fan wiki | listing: Fugitive of the Judoon (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3644098; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "298b1",
@@ -4431,13 +4560,13 @@
       "title": "Praxeus",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "Earth — Madagascar (2020)",
+      "location": "Earth — Madagascar",
       "y": 6.52,
       "transit": "vortex",
       "year": 2020.12,
-      "yearLabel": "~2020 CE (matched from JSON beat 298b1 (4 candidates, first used); not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~2020 CE (novelisation of the TV story Praxeus (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4448,11 +4577,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 298b1 (4 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 298b1 (4 candidates, first used)"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Praxeus (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645797; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Praxeus (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645797; match: doctor+title+media",
+        "notes": "wiki page \"Praxeus (short story)\" (Tardis-categories-20261214101510.xml rev 3645797); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Praxeus (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298b1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Praxeus (short story)\" (Tardis-categories-20261214101510.xml rev 3645797); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Praxeus (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298b1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "bandBasis": "same place as the TV story beat 298b1",
+        "pass2Cast": "fan wiki | listing: Praxeus (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3645797; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "NOV-13-NSA05",
@@ -4494,14 +4627,14 @@
       "era": "Comic • DWM 549-552",
       "title": "The Piggybackers",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2020.0,
-      "yearLabel": "~2020 (inferred, not a story date)",
+      "year": 1962.82,
+      "yearLabel": "1962 CE (Tardis Wiki dump infobox setting: \"Brideport, United States, 24-28 October 1962\"; story-level, scene not checked)",
       "y": 3.67,
       "transit": "vortex",
       "category": "comic",
       "doctor": "13th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic",
         "transit-default-unverified",
@@ -4519,9 +4652,12 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"At Childhood's End\" and \"Can You Hear Me?\" in the master order"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Piggybackers (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3786943; match: doctor+title+media",
+        "notes": "wiki page \"The Piggybackers (comic story)\" (Tardis-categories-20261214100958.xml rev 3786943); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: The Piggybackers (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3786943; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "CM06-0010",
@@ -4660,13 +4796,13 @@
       "title": "Can You Hear Me?",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "England — Sheffield (2020)",
+      "location": "England — Sheffield",
       "y": 3.66,
       "transit": "vortex",
       "year": 2020.15,
-      "yearLabel": "~2020 CE (matched from JSON beat 299a1 (3 candidates, first used); not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~2020 CE (novelisation of the TV story Can You Hear Me? (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4677,11 +4813,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 299a1 (3 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 299a1 (3 candidates, first used)"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Can You Hear Me? (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3642550; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Can You Hear Me? (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3642550; match: doctor+title+media",
+        "notes": "wiki page \"Can You Hear Me? (short story)\" (Tardis-categories-20261214101510.xml rev 3642550); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Can You Hear Me? (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Can You Hear Me? (short story)\" (Tardis-categories-20261214101510.xml rev 3642550); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Can You Hear Me? (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "bandBasis": "same place as the TV story beat 299a1",
+        "pass2Cast": "fan wiki | listing: Can You Hear Me? (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3642550; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "299b",
@@ -4723,13 +4863,13 @@
       "title": "The Haunting of Villa Diodati",
       "doctor": "13th Doctor",
       "category": "novel",
-      "location": "Europe — Villa Diodati, Lake Geneva (June 1816)",
+      "location": "Europe — Villa Diodati, Lake Geneva",
       "y": 5.24,
       "transit": "vortex",
       "year": 1816.46,
-      "yearLabel": "~1816 CE (matched from JSON beat 299b; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1816 CE (novelisation of the TV story The Haunting of Villa Diodati (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4740,11 +4880,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 299b",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 299b"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Haunting of Villa Diodati (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3648006; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Haunting of Villa Diodati (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3648006; match: doctor+title+media",
+        "notes": "wiki page \"The Haunting of Villa Diodati (short story)\" (Tardis-categories-20261214101510.xml rev 3648006); infobox doctor: Thirteenth Doctor; same work: novelisation of \"The Haunting of Villa Diodati (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299b; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Haunting of Villa Diodati (short story)\" (Tardis-categories-20261214101510.xml rev 3648006); infobox doctor: Thirteenth Doctor; same work: novelisation of \"The Haunting of Villa Diodati (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299b; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "bandBasis": "same place as the TV story beat 299b",
+        "pass2Cast": "fan wiki | listing: The Haunting of Villa Diodati (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3648006; match: doctor+title+media"
+      },
+      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan"
     },
     {
       "id": "NOV-13-15D",
@@ -5362,8 +5506,8 @@
       "era": "Novel • BBC NSA #69 (13th #07)",
       "title": "The Wonderful Doctor of Oz",
       "location": "Vortex & Dimensions — Land of Oz & Yellow Brick Road",
-      "year": 2021.35,
-      "yearLabel": "~2021 CE (BBC NSA #07 — Jacqueline Rayner)",
+      "year": 1939.62,
+      "yearLabel": "1939 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2021 CE (BBC NSA #07 — Jacqueline Rayner)",
       "y": -3.4,
       "transit": "vortex",
       "companions": "Yasmin Khan",
@@ -5388,7 +5532,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-13-NSA07",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-NSA07"
+        "dateSource": "JSON beat NOV-13-NSA07",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -5431,8 +5579,8 @@
       "era": "Short story • Adventures in Lockdown",
       "title": "Fellow Traveller",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2215.0,
-      "yearLabel": "221X (Theory timeline listing)",
+      "year": 2150.0,
+      "yearLabel": "the 22nd century (midpoint 2150.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces 221X (Theory timeline listing)",
       "y": 3.67,
       "transit": "vortex",
       "category": "short",
@@ -5457,7 +5605,11 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "existing",
-        "dateSource": "first-pass P31-0541"
+        "dateSource": "first-pass P31-0541",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -5485,8 +5637,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Fellow Traveller\" and \"The Terror of the Umpty Ums\" in the master order"
-      }
+        "dateSource": "interpolated between \"Fellow Traveller\" and \"The Terror of the Umpty Ums\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Doctor vs the Master (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3839899; match: doctor+title+media"
+      },
+      "foes": "The Master / Missy"
     },
     {
       "id": "P31-0361",
@@ -5662,12 +5816,12 @@
       "title": "Black Powder",
       "doctor": "13th Doctor",
       "category": "short",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
-      "year": 2021.0,
-      "yearLabel": "~2021 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "London",
+      "y": 1.44,
+      "year": 1605.5,
+      "yearLabel": "1605 CE (Tardis Wiki dump infobox setting: \"London, 1605\"; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short"
       ],
@@ -5678,11 +5832,15 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Triple Knife (13th Doctor & Yaz\" and \"The Window to the Stars (Adventures\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Black Powder (short story) (wiki dump) | level 4 | infobox setting: \"London, 1605\"; Tardis-categories-20261214101510.xml rev 3807584; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Black Powder (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3807584; match: doctor+title+media",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"Black Powder (short story)\" (Tardis-categories-20261214101510.xml rev 3807584); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Black Powder (short story)\" (Tardis-categories-20261214101510.xml rev 3807584); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Black Powder (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3807584; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "NOV-13-AIL6",
@@ -5885,8 +6043,10 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order",
         "bandBasis": "band 11 (human colony or known space); fraction new place: fraction spread by name hash to avoid stacking",
-        "notes": "planets list names the planet for the story, not the scene"
-      }
+        "notes": "planets list names the planet for the story, not the scene",
+        "pass2Cast": "fan wiki | listing: Vampire Weekend (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3835556; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "row1127",
@@ -5919,22 +6079,24 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Return of the Doctor (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3821252; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "P31-1767",
       "era": "Short story • The Adventures After",
       "title": "Dæmons in Levenshulme",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 3228.0,
-      "yearLabel": "~3228 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "Manchester",
+      "year": 2025.0,
+      "yearLabel": "the 2020s (midpoint 2025.0; Tardis Wiki category \"Stories set in the 2020s\"; period only, plotting proxy; story-level, scene not checked)",
+      "y": 3.54,
       "transit": "vortex",
       "category": "short",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short",
         "transit-default-unverified",
@@ -5950,25 +6112,30 @@
         "sourceIds": [
           "P31-1767"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Dæmons in Levenshulme (short story) (wiki dump) | level 4 | infobox setting: \"Manchester, 2020s\"; Tardis-categories-20261214101510.xml rev 3818429; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Dæmons in Levenshulme (short story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101510.xml rev 3818429; match: doctor+title+media",
+        "bandBasis": "same place as 6 sourced beat(s) already placed (median y of the main band; 5 of 6 in that band)",
+        "notes": "wiki page \"Dæmons in Levenshulme (short story)\" (Tardis-categories-20261214101510.xml rev 3818429); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Dæmons in Levenshulme (short story)\" (Tardis-categories-20261214101510.xml rev 3818429); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Dæmons in Levenshulme (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3818429; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan",
+      "foes": "The Master / Missy"
     },
     {
       "id": "row1128",
       "era": "Audio • BF 13DA 1.3",
       "title": "Lionesses in Winter",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 3066.0,
-      "yearLabel": "~3066 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "England",
+      "year": 1183.5,
+      "yearLabel": "1183 CE (Tardis Wiki dump infobox setting: \"England, 1183\"; story-level, scene not checked)",
+      "y": 3.5,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -5984,11 +6151,15 @@
         "sourceIds": [
           "row1128"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Lionesses in Winter (audio story) (wiki dump) | level 4 | infobox setting: \"England, 1183\"; Tardis-20261214093911.xml rev 3831594; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Lionesses in Winter (audio story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093911.xml rev 3831594; match: doctor+title+media",
+        "bandBasis": "same place as 305 sourced beat(s) already placed (median y of the main band; 282 of 305 in that band)",
+        "notes": "wiki page \"Lionesses in Winter (audio story)\" (Tardis-20261214093911.xml rev 3831594); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Lionesses in Winter (audio story)\" (Tardis-20261214093911.xml rev 3831594); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: Lionesses in Winter (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3831594; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "row1129",
@@ -6021,22 +6192,24 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order",
+        "pass2Cast": "fan wiki | listing: Ride or Die (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3843748; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "row1130",
       "era": "Audio • BF 13DA 1.5",
       "title": "The Violet Hour",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2744.0,
-      "yearLabel": "~2744 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "London",
+      "year": 1926.5,
+      "yearLabel": "1926 CE (Tardis Wiki dump infobox setting: \"London, 1926\"; story-level, scene not checked)",
+      "y": 1.44,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -6052,11 +6225,15 @@
         "sourceIds": [
           "row1130"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Violet Hour (audio story) (wiki dump) | level 4 | infobox setting: \"London, 1926\"; Tardis-20261214093911.xml rev 3843752; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Violet Hour (audio story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093911.xml rev 3843752; match: doctor+title+media",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"The Violet Hour (audio story)\" (Tardis-20261214093911.xml rev 3843752); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Violet Hour (audio story)\" (Tardis-20261214093911.xml rev 3843752); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: The Violet Hour (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3843752; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "row1131",
@@ -6089,22 +6266,24 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order",
+        "pass2Cast": "fan wiki | listing: Aegis (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3851109; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "row1132",
       "era": "Audio • BF 13DA 1.7",
       "title": "The Hallamshire Incident",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 2421.0,
-      "yearLabel": "~2421 (inferred, not a story date)",
+      "year": 2025.0,
+      "yearLabel": "the 2020s (midpoint 2025.0; Tardis Wiki category \"Stories set in the 2020s\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 3.67,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -6122,9 +6301,12 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Hallamshire Incident (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093911.xml rev 3861804; match: doctor+title+media",
+        "notes": "wiki page \"The Hallamshire Incident (audio story)\" (Tardis-20261214093911.xml rev 3861804); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: The Hallamshire Incident (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3861804; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "row1133",
@@ -6157,8 +6339,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Greatest Train Robbery (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3864344; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "row1134",
@@ -6191,8 +6375,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order"
-      }
+        "dateSource": "interpolated between \"Time of the Daleks\" and \"The Clockwork Man (Adventures in Hi\" in the master order",
+        "pass2Cast": "fan wiki | listing: Armageddon Dawn (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3864412; match: doctor+title+media"
+      },
+      "friends": "Yasmin Khan"
     },
     {
       "id": "P31-1800",
@@ -6737,12 +6923,12 @@
       "title": "The Flux is Coming...",
       "doctor": "13th Doctor",
       "category": "tv",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 3.67,
-      "year": 2022.0,
-      "yearLabel": "~2022 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "The Doctor's TARDIS",
+      "y": -2.12,
+      "year": 2021.87,
+      "yearLabel": "2021.87 (set entirely in the TARDIS: interpolated between The Halloween Apocalypse (1. K and Eve of the Daleks; Tardis Wiki category; plotting placeholder, not a story date)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -6753,11 +6939,15 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Halloween Apocalypse / War of t\" and \"Eve of the Daleks\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Flux is Coming... (TV story) (wiki dump) | level 4 | infobox setting: \"The Doctor's TARDIS\"; Tardis-20261214095252.xml rev 3660408; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Flux is Coming... (TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3660408; match: doctor+title+media",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"The Flux is Coming... (TV story)\" (Tardis-20261214095252.xml rev 3660408); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Flux is Coming... (TV story)\" (Tardis-20261214095252.xml rev 3660408); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: The Flux is Coming... (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3660408; match: doctor+title+media"
+      },
+      "friends": "Dan Lewis; Yasmin Khan"
     },
     {
       "id": "CM25-0037",
@@ -7223,8 +7413,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order",
+        "pass2Cast": "fan wiki | listing: Fear of the Future (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3833447; match: doctor+title+media"
+      },
+      "friends": "Dan Lewis; Yasmin Khan"
     },
     {
       "id": "CM25-0040",
@@ -7257,8 +7449,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Everlasting Summer (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3847794; match: doctor+title+media"
+      },
+      "friends": "Dan Lewis; Yasmin Khan"
     },
     {
       "id": "row1434",
@@ -7298,15 +7492,15 @@
       "id": "row1435",
       "era": "Audio",
       "title": "SOS",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 9818.0,
-      "yearLabel": "~9818 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "London",
+      "year": 2022.5,
+      "yearLabel": "2022 CE (Tardis Wiki dump infobox setting: \"London, 2022\"; story-level, scene not checked)",
+      "y": 1.44,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -7322,25 +7516,29 @@
         "sourceIds": [
           "row1435"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: SOS (audio story) (wiki dump) | level 4 | infobox setting: \"London, 2022\"; Tardis-20261214093911.xml rev 3850609; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: SOS (audio story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093911.xml rev 3850609; match: title+media",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"SOS (audio story)\" (Tardis-20261214093911.xml rev 3850609); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"SOS (audio story)\" (Tardis-20261214093911.xml rev 3850609); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "pass2Cast": "fan wiki | listing: SOS (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3850609; match: title+media"
+      },
+      "foes": "The Rani"
     },
     {
       "id": "row1440",
       "era": "Audio",
       "title": "Recruits",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 11766.0,
-      "yearLabel": "~11766 (inferred, not a story date)",
+      "year": 2022.5,
+      "yearLabel": "2022 CE (Tardis Wiki dump infobox setting: \"Black Archive, 2022\"; story-level, scene not checked)",
       "y": 3.67,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -7358,23 +7556,24 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order"
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Recruits (audio story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093911.xml rev 3850608; match: title+media",
+        "notes": "wiki page \"Recruits (audio story)\" (Tardis-20261214093911.xml rev 3850608); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
       "id": "row1441",
       "era": "Audio",
       "title": "Requiem",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": 13714.0,
-      "yearLabel": "~13714 (inferred, not a story date)",
-      "y": 3.67,
+      "location": "London",
+      "year": 2022.5,
+      "yearLabel": "2022 CE (Tardis Wiki dump infobox setting: \"London, 2022\"; story-level, scene not checked)",
+      "y": 1.44,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -7390,10 +7589,12 @@
         "sourceIds": [
           "row1441"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Requiem (audio story) (wiki dump) | level 4 | infobox setting: \"London, 2022\"; Tardis-20261214093911.xml rev 3805254; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Requiem (audio story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093911.xml rev 3805254; match: title+media",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"Requiem (audio story)\" (Tardis-20261214093911.xml rev 3805254); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Requiem (audio story)\" (Tardis-20261214093911.xml rev 3805254); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -7457,15 +7658,15 @@
       "id": "row1442",
       "era": "Audio",
       "title": "Ghosts",
-      "location": "Demonese 2 (haunted planet)",
-      "year": 19558.0,
-      "yearLabel": "~19558 (inferred, not a story date)",
+      "location": "Demonese 2",
+      "year": 2022.5,
+      "yearLabel": "2022 CE (Tardis Wiki dump infobox setting: \"Powell Estate, 2022\"; story-level, scene not checked)",
       "y": 12.0,
       "transit": "vortex",
       "category": "audio",
       "doctor": "13th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "interpolated",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -7481,13 +7682,14 @@
         "sourceIds": [
           "row1442"
         ],
-        "locationStatus": "matched: title+media",
-        "locationSource": "first-pass row1044",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Reality War\" and \"The Power of the Doctor\" in the master order",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Ghosts (10DA audio story) (wiki dump) | level 4 | infobox setting: \"Demonese 2\"; Tardis-20261214093610.xml rev 3790480; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Ghosts (Redacted audio story) (wiki dump) | level 4 | infobox setting; Tardis-20261214093911.xml rev 3644175; match: title+media",
+        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Ghosts (10DA audio story)\" (Tardis-20261214093610.xml rev 3790480); infobox doctor: Tenth Doctor (Ghosts){{!}}Tenth Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Ghosts (Redacted audio story)\" (Tardis-20261214093911.xml rev 3644175); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "lowConfidence": true,
-        "multiDoctorStory": true
+        "multiDoctorStory": true,
+        "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)"
       }
     },
     {
@@ -7793,14 +7995,14 @@
       "era": "Audio • Most Wanted",
       "title": "The Legend of Baba Yaga",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "year": -49532658.0,
-      "yearLabel": "~-49532658 (inferred, not a story date)",
+      "year": 1650.0,
+      "yearLabel": "the 17th century (midpoint 1650.0; Tardis Wiki category \"Stories set in the 17th century\"; period only, plotting proxy; story-level, scene not checked)",
       "y": 4.51,
       "transit": "vortex",
       "category": "audio",
       "doctor": "Fugitive Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio",
         "transit-default-unverified",
@@ -7818,8 +8020,9 @@
         ],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Fast Times\" and \"The Story and the Engine\" in the master order"
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Legend of Baba Yaga (audio story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101755.xml rev 3845216; match: title+media",
+        "notes": "wiki page \"The Legend of Baba Yaga (audio story)\" (Tardis-categories-20261214101755.xml rev 3845216); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check"
       }
     },
     {
@@ -7865,10 +8068,10 @@
       "location": "Earth — Okenna's Barbershop, Lagos, Nigeria (2025)",
       "y": 6.49,
       "transit": "vortex",
-      "year": 2025.35,
-      "yearLabel": "~2025 CE (matched from JSON beat 316; not verified)",
+      "year": 2019.5,
+      "yearLabel": "2019 CE (Tardis Wiki category \"Stories set in 2019\"; year only, midpoint used; story-level, scene not checked)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -7881,9 +8084,9 @@
         "sourceIds": [],
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat 316",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat 316",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Story & the Engine (TV story) (wiki dump) | level 4 | category tag; Tardis-20261214095252.xml rev 3843601; match: title+media",
+        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"The Story & the Engine (TV story)\" (Tardis-20261214095252.xml rev 3843601); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "lowConfidence": true,
         "multiDoctorStory": true
       }

@@ -46,13 +46,13 @@
       "title": "The Power of the Daleks",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Planet Vulcan (2120 CE)",
-      "y": 11.12,
+      "location": "Vulcan",
+      "y": 12.53,
       "transit": "vortex",
-      "year": 2120.0,
-      "yearLabel": "~2120 CE (matched from JSON beat 29; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 2120,
+      "yearLabel": "~2120 CE (novelisation of the TV story The Power of the Daleks (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -63,11 +63,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 29",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 29"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Power of the Daleks (novelisation) (wiki dump) | level 4 | infobox setting: \"Vulcan\"; Tardis-categories-20261214101947.xml rev 3763758; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Power of the Daleks (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3763758; match: doctor+title+media",
+        "bandBasis": "gazetteer_v1: planets list: type alien, band 12, name-hash fraction below 0.85",
+        "notes": "wiki page \"The Power of the Daleks (novelisation)\" (Tardis-categories-20261214101947.xml rev 3763758); infobox doctor: Second Doctor; wiki page \"The Power of the Daleks (novelisation)\" (Tardis-categories-20261214101947.xml rev 3763758); infobox doctor: Second Doctor; same work: novelisation of \"The Power of the Daleks (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 29",
+        "pass2Cast": "fan wiki | listing: The Power of the Daleks (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3848962; match: doctor+title"
+      },
+      "friends": "Ben Jackson; Polly Wright"
     },
     {
       "id": "row1241",
@@ -279,10 +283,8 @@
         "locationSource": "JSON beat VMA-13a1",
         "dateStatus": "existing",
         "dateSource": "JSON beat VMA-13a1",
-        "notes": "4 JSON beats for this story; values from the first",
-        "pass2Cast": "story text | listing: Invasion Of The Cat-People | level 3 | name counts (>=8): Polly Wright 435, Ben Jackson 280"
-      },
-      "friends": "Polly Wright; Ben Jackson"
+        "notes": "4 JSON beats for this story; values from the first"
+      }
     },
     {
       "id": "VMA-13a2",
@@ -415,8 +417,8 @@
       "era": "Audio • The Audio Novels",
       "title": "The Dead Star",
       "location": "At or near a dead star",
-      "year": 2023,
-      "yearLabel": "~2023 CE",
+      "year": 2065.0,
+      "yearLabel": "the 2060s (midpoint 2065.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2023 CE",
       "y": 11.204,
       "companions": "Ben Jackson, Polly Wright",
       "friends": "Ben Jackson; Polly Wright",
@@ -445,7 +447,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row1705",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row1705"
+        "dateSource": "JSON beat row1705",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -454,12 +460,12 @@
       "title": "The Curator's Egg",
       "doctor": "2nd Doctor",
       "category": "audio",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 2316.0,
-      "yearLabel": "~2316 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "Dorset",
+      "y": 3.43,
+      "year": 2250.0,
+      "yearLabel": "the 23rd century (midpoint 2250.0; Tardis Wiki category \"Stories set in the 23rd century\"; period only, plotting proxy; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio"
       ],
@@ -470,10 +476,12 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Dead Star\" and \"The Sour Note\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Curator's Egg (audio story) (wiki dump) | level 4 | infobox setting: \"Dorset, 23rd century\"; Tardis-20261214093326.xml rev 3824639; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Curator's Egg (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093326.xml rev 3824639; match: title+media",
+        "bandBasis": "same place as 5 sourced beat(s) already placed (median y of the main band; 5 of 5 in that band)",
+        "notes": "wiki page \"The Curator's Egg (audio story)\" (Tardis-20261214093326.xml rev 3824639); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"The Curator's Egg (audio story)\" (Tardis-20261214093326.xml rev 3824639); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
       }
     },
     {
@@ -917,10 +925,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-02",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-02",
-        "pass2Cast": "story text | listing: The Murder Game (2nd Doctor) | level 3 | name counts (>=8): Ben Jackson 576, Polly Wright 406"
-      },
-      "friends": "Ben Jackson; Polly Wright"
+        "dateSource": "JSON beat PDA-02"
+      }
     },
     {
       "id": "PDA-47",
@@ -953,10 +959,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-47",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-47",
-        "pass2Cast": "story text | listing: Dying in the Sun (2nd Doctor) | level 3 | name counts (>=8): Ben Jackson 536, Polly Wright 349"
-      },
-      "friends": "Ben Jackson; Polly Wright"
+        "dateSource": "JSON beat PDA-47"
+      }
     },
     {
       "id": "NOV-2-WON",
@@ -1071,8 +1075,8 @@
       "era": "Audio • Short Trips",
       "title": "Lost and Found",
       "location": "A department store in post-war London",
-      "year": 2016,
-      "yearLabel": "~2016 CE",
+      "year": 1948.5,
+      "yearLabel": "1948 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2016 CE",
       "y": 1.4,
       "companions": "Ben Jackson, Polly Wright",
       "friends": "Ben Jackson; Polly Wright",
@@ -1100,7 +1104,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row1582",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row1582"
+        "dateSource": "JSON beat row1582",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1143,13 +1151,13 @@
       "title": "The Highlanders",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "United Kingdom — Culloden (1746)",
+      "location": "Scotland",
       "y": 4.25,
       "transit": "vortex",
       "year": 1746.3,
-      "yearLabel": "~1746 CE (matched from JSON beat 30; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1746 CE (novelisation of the TV story The Highlanders (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -1160,11 +1168,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 30",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 30"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Highlanders (novelisation) (wiki dump) | level 4 | infobox setting: \"Scotland, 1746\"; Tardis-categories-20261214101947.xml rev 3684706; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Highlanders (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3684706; match: doctor+title+media",
+        "bandBasis": "same place as 18 sourced beat(s) already placed (median y of the main band; 17 of 18 in that band)",
+        "notes": "wiki page \"The Highlanders (novelisation)\" (Tardis-categories-20261214101947.xml rev 3684706); infobox doctor: Second Doctor; wiki page \"The Highlanders (novelisation)\" (Tardis-categories-20261214101947.xml rev 3684706); infobox doctor: Second Doctor; same work: novelisation of \"The Highlanders (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 30",
+        "pass2Cast": "fan wiki | listing: The Highlanders (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3864152; match: doctor+title"
+      },
+      "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright"
     },
     {
       "id": "SS-2-HBS",
@@ -1281,9 +1293,9 @@
       "y": 6.71,
       "transit": "vortex",
       "year": 1967.2,
-      "yearLabel": "~1967 CE (matched from JSON beat 31; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1967 CE (novelisation of the TV story The Underwater Menace (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -1294,11 +1306,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 31",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 31"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Underwater Menace (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-20261214093211.xml rev 3772358; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Underwater Menace (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-20261214093211.xml rev 3772358; match: doctor+title+media",
+        "notes": "wiki page \"The Underwater Menace (novelisation)\" (Tardis-20261214093211.xml rev 3772358); infobox doctor: Second Doctor; same work: novelisation of \"The Underwater Menace (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 31; wiki page \"The Underwater Menace (novelisation)\" (Tardis-20261214093211.xml rev 3772358); infobox doctor: Second Doctor; same work: novelisation of \"The Underwater Menace (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 31",
+        "bandBasis": "same place as the TV story beat 31",
+        "pass2Cast": "fan wiki | listing: The Underwater Menace (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093211.xml rev 3772358; match: doctor+title+media"
+      },
+      "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright"
     },
     {
       "id": "32",
@@ -1375,10 +1391,10 @@
       "location": "Human Holiday Colony",
       "y": 11.19,
       "transit": "vortex",
-      "year": 2600.0,
-      "yearLabel": "~2600 CE (matched from JSON beat 33; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 2600,
+      "yearLabel": "~2600 CE (novelisation of the TV story The Macra Terror (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -1389,11 +1405,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 33",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 33"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Macra Terror (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3845561; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Macra Terror (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3845561; match: doctor+title+media",
+        "notes": "wiki page \"The Macra Terror (novelisation)\" (Tardis-categories-20261214101947.xml rev 3845561); infobox doctor: Second Doctor; same work: novelisation of \"The Macra Terror (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 33; wiki page \"The Macra Terror (novelisation)\" (Tardis-categories-20261214101947.xml rev 3845561); infobox doctor: Second Doctor; same work: novelisation of \"The Macra Terror (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 33",
+        "bandBasis": "same place as the TV story beat 33",
+        "pass2Cast": "fan wiki | listing: The Macra Terror (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3859679; match: doctor+title"
+      },
+      "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright"
     },
     {
       "id": "row483",
@@ -1401,8 +1421,8 @@
       "era": "Audio • The Companion Chronicles",
       "title": "Resistance",
       "location": "Occupied France",
-      "year": 2009,
-      "yearLabel": "~2009 CE",
+      "year": 1944.12,
+      "yearLabel": "1944 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2009 CE",
       "y": 5.5,
       "companions": "Polly Wright",
       "friends": "Polly Wright",
@@ -1430,7 +1450,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row483",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row483"
+        "dateSource": "JSON beat row483",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1573,8 +1597,8 @@
       "era": "Audio • The Companion Chronicles",
       "title": "The Mouthless Dead",
       "location": "A railway line at a wintry dusk in England, beside a deserted station",
-      "year": 2016,
-      "yearLabel": "~2016 CE",
+      "year": 1920.88,
+      "yearLabel": "1920 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2016 CE",
       "y": 3.5,
       "companions": "Ben Jackson, Jamie McCrimmon, Polly Wright",
       "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright",
@@ -1602,7 +1626,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row561",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row561"
+        "dateSource": "JSON beat row561",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1636,11 +1664,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-06",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-06",
-        "pass2Cast": "story text | listing: The Roundheads (2nd Doctor) | level 3 | name counts (>=8): Ben Jackson 596, Polly Wright 382, Jamie McCrimmon 256, The Master / Missy 22"
-      },
-      "friends": "Ben Jackson; Polly Wright; Jamie McCrimmon",
-      "foes": "The Master / Missy"
+        "dateSource": "JSON beat PDA-06"
+      }
     },
     {
       "id": "P31-1142",
@@ -1859,8 +1884,8 @@
       "era": "Audio • Early Adventures",
       "title": "The Forsaken",
       "location": "An unnamed island",
-      "year": 2015,
-      "yearLabel": "~2015 CE",
+      "year": 1942.12,
+      "yearLabel": "1942 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2015 CE",
       "y": 6.5,
       "companions": "Ben Jackson, Jamie McCrimmon, Polly Wright",
       "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright",
@@ -1888,7 +1913,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row447",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row447"
+        "dateSource": "JSON beat row447",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1897,8 +1926,8 @@
       "era": "Audio • Early Adventures",
       "title": "The Outliers",
       "location": "A flooded underground town in a mining colony on an asteroid",
-      "year": 2017,
-      "yearLabel": "~2017 CE",
+      "year": 7691.5,
+      "yearLabel": "7691 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2017 CE",
       "y": 11.451,
       "companions": "Ben Jackson, Jamie McCrimmon, Polly Wright",
       "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright",
@@ -1927,7 +1956,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row455",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row455"
+        "dateSource": "JSON beat row455",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1936,8 +1969,8 @@
       "era": "Audio • Early Adventures",
       "title": "The Morton Legacy",
       "location": "London",
-      "year": 2017,
-      "yearLabel": "~2017 CE",
+      "year": 1865.0,
+      "yearLabel": "the 1860s (midpoint 1865.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2017 CE",
       "y": 1.4,
       "companions": "Ben Jackson, Jamie McCrimmon, Polly Wright",
       "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright",
@@ -1965,7 +1998,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row456",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row456"
+        "dateSource": "JSON beat row456",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -1993,8 +2030,11 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Morton Legacy\" and \"Card Conundrum\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Morton Legacy\" and \"Card Conundrum\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Home Guard (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3829496; match: doctor+title+media"
+      },
+      "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright",
+      "foes": "The Master / Missy"
     },
     {
       "id": "CM01-0080",
@@ -2041,12 +2081,12 @@
       "title": "Fear of the Web",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 1992.0,
-      "yearLabel": "~1992 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "London",
+      "y": 1.44,
+      "year": 1969.12,
+      "yearLabel": "1969 CE (Tardis Wiki dump infobox setting: \"London, February 1969\"; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -2057,11 +2097,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Card Conundrum\" and \"The Faceless Ones\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Fear of the Web (novel) (wiki dump) | level 4 | infobox setting: \"London, February 1969\"; Tardis-categories-20261214101947.xml rev 3815912; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Fear of the Web (novel) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101947.xml rev 3815912; match: title+media",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"Fear of the Web (novel)\" (Tardis-categories-20261214101947.xml rev 3815912); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"Fear of the Web (novel)\" (Tardis-categories-20261214101947.xml rev 3815912); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "pass2Cast": "fan wiki | listing: Fear of the Web (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3815912; match: title+media"
+      },
+      "foes": "The Great Intelligence"
     },
     {
       "id": "34",
@@ -2103,13 +2147,13 @@
       "title": "The Faceless Ones",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Home Counties — Gatwick Airport",
-      "y": 2.15,
+      "location": "London",
+      "y": 1.44,
       "transit": "vortex",
       "year": 1966.55,
-      "yearLabel": "~1967 CE (matched from JSON beat 34; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1967 CE (novelisation of the TV story The Faceless Ones (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -2120,11 +2164,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 34",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 34"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Faceless Ones (novelisation) (wiki dump) | level 4 | infobox setting: \"London, 20 July 1966\"; Tardis-categories-20261214101947.xml rev 3841885; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Faceless Ones (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3841885; match: doctor+title+media",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"The Faceless Ones (novelisation)\" (Tardis-categories-20261214101947.xml rev 3841885); infobox doctor: Second Doctor; wiki page \"The Faceless Ones (novelisation)\" (Tardis-categories-20261214101947.xml rev 3841885); infobox doctor: Second Doctor; same work: novelisation of \"The Faceless Ones (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 34",
+        "pass2Cast": "fan wiki | listing: The Faceless Ones (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3859685; match: doctor+title"
+      },
+      "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright"
     },
     {
       "id": "35a",
@@ -2229,13 +2277,13 @@
       "title": "The Evil of the Daleks",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "England — Waterfield's Mansion, Kent (1866)",
+      "location": "England — Waterfield's Mansion, Kent",
       "y": 3.25,
       "transit": "vortex",
       "year": 1866.5,
-      "yearLabel": "~1866 CE (matched from JSON beat 35a (3 candidates, first used); not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1866 CE (novelisation of the TV story The Evil of the Daleks (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -2246,11 +2294,16 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 35a (3 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 35a (3 candidates, first used)"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Evil of the Daleks (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3858480; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Evil of the Daleks (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3858480; match: doctor+title+media",
+        "notes": "wiki page \"The Evil of the Daleks (novelisation)\" (Tardis-categories-20261214101947.xml rev 3858480); infobox doctor: Second Doctor; same work: novelisation of \"The Evil of the Daleks (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 35a; wiki page \"The Evil of the Daleks (novelisation)\" (Tardis-categories-20261214101947.xml rev 3858480); infobox doctor: Second Doctor; same work: novelisation of \"The Evil of the Daleks (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 35a",
+        "bandBasis": "same place as the TV story beat 35a",
+        "pass2Cast": "fan wiki | listing: The Evil of the Daleks (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3861752; match: doctor+title"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield",
+      "foes": "The Dalek Emperor"
     },
     {
       "id": "row577",
@@ -2423,8 +2476,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Great Space Elevator\" and \"Dumb Waiter\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Great Space Elevator\" and \"Dumb Waiter\" in the master order",
+        "pass2Cast": "fan wiki | listing: Dr. Second (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3643605; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield"
     },
     {
       "id": "V2-SECOND-0066",
@@ -2766,8 +2821,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Planet from Nowhere\" and \"Atoms Infinite\" in the master order"
-      }
+        "dateSource": "interpolated between \"Planet from Nowhere\" and \"Atoms Infinite\" in the master order",
+        "pass2Cast": "fan wiki | listing: Happy as Queeg (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3845148; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield"
     },
     {
       "id": "CM04-0004",
@@ -3023,8 +3080,8 @@
       "era": "Short Story • Short Trips: The Centenarian",
       "title": "The Lost",
       "location": "New York, USA",
-      "year": 2006,
-      "yearLabel": "~2006 CE",
+      "year": 1982.5,
+      "yearLabel": "1982 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2006 CE",
       "y": 6.4,
       "companions": "Jamie McCrimmon, Victoria Waterfield",
       "friends": "Jamie McCrimmon; Victoria Waterfield",
@@ -3053,7 +3110,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat P31-1027",
         "dateStatus": "existing",
-        "dateSource": "JSON beat P31-1027"
+        "dateSource": "JSON beat P31-1027",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -3201,8 +3262,8 @@
       "era": "Audio • The Companion Chronicles",
       "title": "The Phantom Piper",
       "location": "The colony world of Sora",
-      "year": 2022,
-      "yearLabel": "~2022 CE",
+      "year": 2419.5,
+      "yearLabel": "2419 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2022 CE",
       "y": 12.311,
       "companions": "Jamie McCrimmon, Zoe Heriot",
       "friends": "Jamie McCrimmon; Zoe Heriot",
@@ -3231,7 +3292,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row578",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row578"
+        "dateSource": "JSON beat row578",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -3263,8 +3328,10 @@
         "dateSource": "JSON beat NEW-1-006",
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Deathworld (TLS audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3860588; match: title+media"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Jamie McCrimmon"
     },
     {
       "id": "P31-0901",
@@ -3406,10 +3473,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-14",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-14",
-        "pass2Cast": "story text | listing: Dreams of Empire (2nd Doctor) | level 3 | name counts (>=8): Jamie McCrimmon 478, Victoria Waterfield 298"
-      },
-      "friends": "Jamie McCrimmon; Victoria Waterfield"
+        "dateSource": "JSON beat PDA-14"
+      }
     },
     {
       "id": "PDA-55",
@@ -3442,10 +3507,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-55",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-55",
-        "pass2Cast": "story text | listing: Combat Rock (2nd Doctor) | level 3 | name counts (>=8): Jamie McCrimmon 315, Victoria Waterfield 190"
-      },
-      "friends": "Jamie McCrimmon; Victoria Waterfield"
+        "dateSource": "JSON beat PDA-55"
+      }
     },
     {
       "id": "P31-0789",
@@ -3775,12 +3838,12 @@
       "title": "The Boy and the Dalek",
       "doctor": "2nd Doctor",
       "category": "short",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 2717.0,
-      "yearLabel": "~2717 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "Skaro",
+      "y": 12.34,
+      "year": 3250.0,
+      "yearLabel": "the 33rd century (midpoint 3250.0; Tardis Wiki category \"Stories set in the 33rd century\"; period only, plotting proxy; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short"
       ],
@@ -3791,10 +3854,12 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Year of the Drex Olympics\" and \"Timewyrm: Apocalypse\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Boy and the Dalek (short story) (wiki dump) | level 4 | infobox setting: \"Skaro\"; Tardis-categories-20261214101510.xml rev 3837732; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Boy and the Dalek (short story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101510.xml rev 3837732; match: title+media",
+        "bandBasis": "same place as 13 sourced beat(s) already placed (median y of the main band; 13 of 13 in that band)",
+        "notes": "wiki page \"The Boy and the Dalek (short story)\" (Tardis-categories-20261214101510.xml rev 3837732); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"The Boy and the Dalek (short story)\" (Tardis-categories-20261214101510.xml rev 3837732); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
       }
     },
     {
@@ -4037,8 +4102,8 @@
       "era": "Short Story • Short Trips: Farewells",
       "title": "Father Figure",
       "location": "London",
-      "year": 1965.5,
-      "yearLabel": "~1965 CE",
+      "year": 1969.5,
+      "yearLabel": "1969 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~1965 CE",
       "y": -2.12,
       "companions": "Victoria Waterfield",
       "friends": "Victoria Waterfield",
@@ -4066,7 +4131,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat P31-1001",
         "dateStatus": "existing",
-        "dateSource": "JSON beat P31-1001"
+        "dateSource": "JSON beat P31-1001",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -4134,10 +4203,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-26",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-26",
-        "pass2Cast": "story text | listing: Twilight Of The Gods | level 3 | name counts (>=8): Jamie McCrimmon 328, Victoria Waterfield 268"
-      },
-      "friends": "Jamie McCrimmon; Victoria Waterfield"
+        "dateSource": "JSON beat VMA-26"
+      }
     },
     {
       "id": "VMA-32",
@@ -4170,10 +4237,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-32",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-32",
-        "pass2Cast": "story text | listing: The Dark Path | level 3 | name counts (>=8): Jamie McCrimmon 382, Victoria Waterfield 292"
-      },
-      "friends": "Jamie McCrimmon; Victoria Waterfield"
+        "dateSource": "JSON beat VMA-32"
+      }
     },
     {
       "id": "SS-2-DMD",
@@ -4254,10 +4319,10 @@
       "category": "audio",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 6.65,
-      "year": 1958.0,
-      "yearLabel": "~1958 (inferred, not a story date)",
+      "year": 1986.5,
+      "yearLabel": "1986 CE (Tardis Wiki category \"Stories set in 1986\"; year only, midpoint used; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio"
       ],
@@ -4270,8 +4335,9 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Cutty Wren\" and \"The Emperor of Eternity\" in the master order"
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Way Forwards (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093326.xml rev 3837078; match: title+media",
+        "notes": "wiki page \"The Way Forwards (audio story)\" (Tardis-20261214093326.xml rev 3837078); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
       }
     },
     {
@@ -4427,9 +4493,9 @@
       "y": 3.61,
       "transit": "vortex",
       "year": 1976.3,
-      "yearLabel": "~1976 CE (matched from JSON beat 41; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1976 CE (novelisation of the TV story Fury from the Deep (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4440,11 +4506,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 41",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 41"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Fury from the Deep (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3862726; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Fury from the Deep (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3862726; match: doctor+title+media",
+        "notes": "wiki page \"Fury from the Deep (novelisation)\" (Tardis-categories-20261214101947.xml rev 3862726); infobox doctor: Second Doctor; same work: novelisation of \"Fury from the Deep (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 41; wiki page \"Fury from the Deep (novelisation)\" (Tardis-categories-20261214101947.xml rev 3862726); infobox doctor: Second Doctor; same work: novelisation of \"Fury from the Deep (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 41",
+        "bandBasis": "same place as the TV story beat 41",
+        "pass2Cast": "fan wiki | listing: Fury from the Deep (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3862776; match: doctor+title"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield"
     },
     {
       "id": "row1351",
@@ -4452,8 +4522,8 @@
       "era": "Audio • Paul Spragg Memorial Short Trips",
       "title": "The Last Day at Work",
       "location": "Unspecified",
-      "year": 2018,
-      "yearLabel": "~2018 CE",
+      "year": 1968.5,
+      "yearLabel": "1968 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2018 CE",
       "y": 0.1,
       "companions": "Jamie McCrimmon",
       "friends": "Jamie McCrimmon",
@@ -4482,7 +4552,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row1351",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row1351"
+        "dateSource": "JSON beat row1351",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -4566,10 +4640,10 @@
       "location": "Earth's Outer Solar System — Space Station W3",
       "y": 10.29,
       "transit": "vortex",
-      "year": 2079.0,
-      "yearLabel": "~2079 CE (matched from JSON beat 42; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 2079,
+      "yearLabel": "~2079 CE (novelisation of the TV story The Wheel in Space (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4580,11 +4654,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 42",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 42"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Wheel in Space (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3858574; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Wheel in Space (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3858574; match: doctor+title+media",
+        "notes": "wiki page \"The Wheel in Space (novelisation)\" (Tardis-categories-20261214101947.xml rev 3858574); infobox doctor: Second Doctor; same work: novelisation of \"The Wheel in Space (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 42; wiki page \"The Wheel in Space (novelisation)\" (Tardis-categories-20261214101947.xml rev 3858574); infobox doctor: Second Doctor; same work: novelisation of \"The Wheel in Space (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 42",
+        "bandBasis": "same place as the TV story beat 42",
+        "pass2Cast": "fan wiki | listing: The Wheel in Space (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3858574; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "35a/r126Seco",
@@ -4738,13 +4816,13 @@
       "title": "The Dominators",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Planet Dulkis",
-      "y": 12.56,
+      "location": "Dulkis",
+      "y": 12.49,
       "transit": "vortex",
-      "year": 2700.0,
-      "yearLabel": "~2700 CE (matched from JSON beat 43; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 2700,
+      "yearLabel": "~2700 CE (novelisation of the TV story The Dominators (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4755,11 +4833,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 43",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 43"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Dominators (novelisation) (wiki dump) | level 4 | infobox setting: \"Dulkis\"; Tardis-categories-20261214101947.xml rev 3798012; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Dominators (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3798012; match: doctor+title+media",
+        "bandBasis": "gazetteer_v1: planets list: type alien, band 12, name-hash fraction below 0.85",
+        "notes": "wiki page \"The Dominators (novelisation)\" (Tardis-categories-20261214101947.xml rev 3798012); infobox doctor: Second Doctor; wiki page \"The Dominators (novelisation)\" (Tardis-categories-20261214101947.xml rev 3798012); infobox doctor: Second Doctor; same work: novelisation of \"The Dominators (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 43",
+        "pass2Cast": "fan wiki | listing: The Dominators (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3798012; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "44",
@@ -4800,13 +4882,13 @@
       "title": "The Mind Robber",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Vortex & Dimensions — Land of Fiction",
+      "location": "Land of Fiction",
       "y": -3.4,
       "transit": "vortex",
       "year": 1969.5,
-      "yearLabel": "~1970 CE (matched from JSON beat 44; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1970 CE (novelisation of the TV story The Mind Robber (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4817,11 +4899,16 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 44",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 44"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Mind Robber (novelisation) (wiki dump) | level 4 | infobox setting: \"Land of Fiction\"; Tardis-categories-20261214101947.xml rev 3772360; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Mind Robber (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3772360; match: doctor+title+media",
+        "bandBasis": "same place as 2 sourced beat(s) already placed (median y of the main band; 2 of 2 in that band)",
+        "notes": "wiki page \"The Mind Robber (novelisation)\" (Tardis-categories-20261214101947.xml rev 3772360); infobox doctor: Second Doctor; wiki page \"The Mind Robber (novelisation)\" (Tardis-categories-20261214101947.xml rev 3772360); infobox doctor: Second Doctor; same work: novelisation of \"The Mind Robber (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 44",
+        "pass2Cast": "fan wiki | listing: The Mind Robber (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3772360; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot",
+      "foes": "The Master / Missy"
     },
     {
       "id": "V2-SECOND-0133",
@@ -4897,9 +4984,9 @@
       "y": 1.45,
       "transit": "vortex",
       "year": 1969.4,
-      "yearLabel": "~1969 CE (matched from JSON beat 45; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "yearLabel": "~1969 CE (novelisation of the TV story The Invasion (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -4910,11 +4997,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 45",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 45"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Invasion (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3863714; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Invasion (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3863714; match: doctor+title+media",
+        "notes": "wiki page \"The Invasion (novelisation)\" (Tardis-categories-20261214101947.xml rev 3863714); infobox doctor: Second Doctor; same work: novelisation of \"The Invasion (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 45; wiki page \"The Invasion (novelisation)\" (Tardis-categories-20261214101947.xml rev 3863714); infobox doctor: Second Doctor; same work: novelisation of \"The Invasion (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 45",
+        "bandBasis": "same place as the TV story beat 45",
+        "pass2Cast": "fan wiki | listing: The Invasion (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3863714; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "row449",
@@ -4922,8 +5013,8 @@
       "era": "Audio • Early Adventures",
       "title": "The Isos Network",
       "location": "Unnamed alien world",
-      "year": 2016,
-      "yearLabel": "~2016 CE",
+      "year": 1950.0,
+      "yearLabel": "the 20th century (midpoint 1950.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2016 CE",
       "y": 12.066,
       "companions": "Jamie McCrimmon, Zoe Heriot",
       "friends": "Jamie McCrimmon; Zoe Heriot",
@@ -4952,7 +5043,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row449",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row449"
+        "dateSource": "JSON beat row449",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -4980,8 +5075,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Isos Network\" and \"Dalek Attack\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Isos Network\" and \"Dalek Attack\" in the master order",
+        "pass2Cast": "fan wiki | listing: Future Imperfect (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3843839; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0138",
@@ -5010,8 +5107,10 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Isos Network\" and \"Dalek Attack\" in the master order",
         "notes": "removed beat P31-0687 (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Dream a Little Dream for Me (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3808926; match: doctor+title+media"
+      },
+      "friends": "Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0139",
@@ -5179,12 +5278,12 @@
       "title": "Doctor Who and the Abominable Snowmen",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 1985.0,
-      "yearLabel": "~1985 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "Tibet",
+      "y": 6.35,
+      "year": 1935,
+      "yearLabel": "~1935 CE (novelisation of the TV story The Abominable Snowmen (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5195,11 +5294,16 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Three Doctors\" and \"The Resurrection Plant\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the Abominable Snowmen (novelisation) (wiki dump) | level 4 | infobox setting: \"Tibet, 1935\"; Tardis-categories-20261214101947.xml rev 3843867; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the Abominable Snowmen (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3843867; match: doctor+title+media",
+        "bandBasis": "same place as 4 sourced beat(s) already placed (median y of the main band; 4 of 4 in that band)",
+        "notes": "wiki page \"Doctor Who and the Abominable Snowmen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3843867); infobox doctor: Second Doctor; wiki page \"Doctor Who and the Abominable Snowmen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3843867); infobox doctor: Second Doctor; same work: novelisation of \"The Abominable Snowmen (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 37",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the Abominable Snowmen (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3843867; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield",
+      "foes": "The Great Intelligence"
     },
     {
       "id": "V2-SECOND-0145",
@@ -5207,12 +5311,12 @@
       "title": "Doctor Who and the Cybermen",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 1991.0,
-      "yearLabel": "~1991 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "The Moon — Gravitron Base",
+      "y": 8.25,
+      "year": 2070,
+      "yearLabel": "~2070 CE (novelisation of the TV story The Moonbase (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5223,11 +5327,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Three Doctors\" and \"The Resurrection Plant\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the Cybermen (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3854945; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the Cybermen (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3854945; match: doctor+title+media",
+        "bandBasis": "same place as the TV story beat 32",
+        "notes": "wiki page \"Doctor Who and the Cybermen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3854945); infobox doctor: Second Doctor; same work: novelisation of \"The Moonbase (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 32; wiki page \"Doctor Who and the Cybermen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3854945); infobox doctor: Second Doctor; same work: novelisation of \"The Moonbase (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 32",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the Cybermen (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3854945; match: doctor+title+media"
+      },
+      "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright"
     },
     {
       "id": "V2-SECOND-0146",
@@ -5254,8 +5362,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Three Doctors\" and \"The Resurrection Plant\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Three Doctors\" and \"The Resurrection Plant\" in the master order",
+        "pass2Cast": "fan wiki | listing: Briefly Noted (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3835589; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0147",
@@ -5263,12 +5373,12 @@
       "title": "Doctor Who and the Tenth Planet",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 2004.0,
-      "yearLabel": "~2004 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "Antarctica",
+      "y": 6.91,
+      "year": 2000.5,
+      "yearLabel": "2000 CE (Tardis Wiki dump infobox setting: \"Antarctica, 2000\"; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5279,12 +5389,16 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Three Doctors\" and \"The Resurrection Plant\" in the master order",
-        "multiDoctorStory": true
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the Tenth Planet (novelisation) (wiki dump) | level 4 | infobox setting: \"Antarctica, 2000\"; Tardis-categories-20261214101947.xml rev 3851105; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the Tenth Planet (novelisation) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101947.xml rev 3851105; match: title+media",
+        "multiDoctorStory": true,
+        "bandBasis": "same place as 8 sourced beat(s) already placed (median y of the main band; 8 of 8 in that band)",
+        "notes": "wiki page \"Doctor Who and the Tenth Planet (novelisation)\" (Tardis-categories-20261214101947.xml rev 3851105); infobox doctor: First Doctor; provisional: page is for a different Doctor than this row (same title and media); wiki page \"Doctor Who and the Tenth Planet (novelisation)\" (Tardis-categories-20261214101947.xml rev 3851105); infobox doctor: First Doctor; provisional: page is for a different Doctor than this row (same title and media)",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the Tenth Planet (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3851105; match: title+media"
+      },
+      "friends": "Ben Jackson; Polly Wright"
     },
     {
       "id": "V2-SECOND-0148",
@@ -5292,12 +5406,12 @@
       "title": "Doctor Who and the Ice Warriors",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 2010.0,
-      "yearLabel": "~2010 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "England — Britannicus Base",
+      "y": 3.52,
+      "year": 3000,
+      "yearLabel": "~3000 CE (novelisation of the TV story The Ice Warriors (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5308,11 +5422,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Three Doctors\" and \"The Resurrection Plant\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the Ice Warriors (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3862144; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the Ice Warriors (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3862144; match: doctor+title+media",
+        "notes": "wiki page \"Doctor Who and the Ice Warriors (novelisation)\" (Tardis-categories-20261214101947.xml rev 3862144); infobox doctor: Second Doctor; same work: novelisation of \"The Ice Warriors (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 38; wiki page \"Doctor Who and the Ice Warriors (novelisation)\" (Tardis-categories-20261214101947.xml rev 3862144); infobox doctor: Second Doctor; same work: novelisation of \"The Ice Warriors (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 38",
+        "bandBasis": "same place as the TV story beat 38",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the Ice Warriors (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3862144; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield"
     },
     {
       "id": "V2-SECOND-0149",
@@ -5320,12 +5438,12 @@
       "title": "Doctor Who and the Web of Fear",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 2016.0,
-      "yearLabel": "~2016 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "Greater London — Underground",
+      "y": 1.41,
+      "year": 1965.5,
+      "yearLabel": "~1966 CE (novelisation of the TV story The Web of Fear (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5336,11 +5454,16 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Three Doctors\" and \"The Resurrection Plant\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the Web of Fear (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3843850; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the Web of Fear (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3843850; match: doctor+title+media",
+        "notes": "wiki page \"Doctor Who and the Web of Fear (novelisation)\" (Tardis-categories-20261214101947.xml rev 3843850); infobox doctor: Second Doctor; same work: novelisation of \"The Web of Fear (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 40; wiki page \"Doctor Who and the Web of Fear (novelisation)\" (Tardis-categories-20261214101947.xml rev 3843850); infobox doctor: Second Doctor; same work: novelisation of \"The Web of Fear (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 40",
+        "bandBasis": "same place as the TV story beat 40",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the Web of Fear (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3843850; match: doctor+title+media"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Jamie McCrimmon; Victoria Waterfield",
+      "foes": "The Great Intelligence"
     },
     {
       "id": "row1381",
@@ -5386,12 +5509,12 @@
       "title": "Doctor Who and the Tomb of the Cybermen",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 2021.0,
-      "yearLabel": "~2021 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "Telos",
+      "y": 12.69,
+      "year": 2500,
+      "yearLabel": "~2500 CE (novelisation of the TV story The Tomb of the Cybermen (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5402,11 +5525,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Resurrection Plant\" and \"The Wreck of the World\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the Tomb of the Cybermen (novelisation) (wiki dump) | level 4 | infobox setting: \"Telos, 26th century\"; Tardis-categories-20261214101947.xml rev 3837640; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the Tomb of the Cybermen (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3837640; match: doctor+title+media",
+        "bandBasis": "gazetteer_v1: planets list: type alien, band 12, name-hash fraction below 0.85",
+        "notes": "wiki page \"Doctor Who and the Tomb of the Cybermen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3837640); infobox doctor: Second Doctor; wiki page \"Doctor Who and the Tomb of the Cybermen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3837640); infobox doctor: Second Doctor; same work: novelisation of \"The Tomb of the Cybermen (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 36",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the Tomb of the Cybermen (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3837640; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield"
     },
     {
       "id": "V2-SECOND-0152",
@@ -5414,12 +5541,12 @@
       "title": "Doctor Who and the War Games",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 2020.0,
-      "yearLabel": "~2020 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "War Lord Alien World",
+      "y": 12.79,
+      "year": 3800,
+      "yearLabel": "~3800 CE (novelisation of the TV story The War Games (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5430,11 +5557,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Resurrection Plant\" and \"The Wreck of the World\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the War Games (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3866087; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the War Games (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3866087; match: doctor+title+media",
+        "notes": "wiki page \"Doctor Who and the War Games (novelisation)\" (Tardis-categories-20261214101947.xml rev 3866087); infobox doctor: Second Doctor; same work: novelisation of \"The War Games (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 49a; wiki page \"Doctor Who and the War Games (novelisation)\" (Tardis-categories-20261214101947.xml rev 3866087); infobox doctor: Second Doctor; same work: novelisation of \"The War Games (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 49a",
+        "bandBasis": "same place as the TV story beat 49a",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the War Games (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3866087; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0153",
@@ -5442,12 +5573,12 @@
       "title": "Doctor Who and the Enemy of the World",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
+      "location": "Australia",
       "y": 6.65,
       "year": 2018.0,
-      "yearLabel": "~2018 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "yearLabel": "~2018 CE (novelisation of the TV story The Enemy of the World (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -5458,11 +5589,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Resurrection Plant\" and \"The Wreck of the World\" in the master order"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Doctor Who and the Enemy of the World (novelisation) (wiki dump) | level 4 | infobox setting: \"Australia, 2030\"; Tardis-categories-20261214101947.xml rev 3861338; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Doctor Who and the Enemy of the World (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3861338; match: doctor+title+media",
+        "bandBasis": "same place as 5 sourced beat(s) already placed (median y of the main band; 5 of 5 in that band)",
+        "notes": "wiki page \"Doctor Who and the Enemy of the World (novelisation)\" (Tardis-categories-20261214101947.xml rev 3861338); infobox doctor: Second Doctor; wiki page \"Doctor Who and the Enemy of the World (novelisation)\" (Tardis-categories-20261214101947.xml rev 3861338); infobox doctor: Second Doctor; same work: novelisation of \"The Enemy of the World (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 39a",
+        "pass2Cast": "fan wiki | listing: Doctor Who and the Enemy of the World (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3861338; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Victoria Waterfield"
     },
     {
       "id": "row457",
@@ -5586,8 +5721,8 @@
       "era": "Audio • AudioGO / Destiny of the Doctor",
       "title": "Shadow of Death",
       "location": "An unnamed planet",
-      "year": 2013,
-      "yearLabel": "~2013 CE",
+      "year": 2724.5,
+      "yearLabel": "2724 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2013 CE",
       "y": 12.506,
       "companions": "Jamie McCrimmon, Zoe Heriot",
       "friends": "Jamie McCrimmon; Zoe Heriot",
@@ -5616,7 +5751,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row1197",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row1197"
+        "dateSource": "JSON beat row1197",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -5878,8 +6017,8 @@
       "era": "Short Story • 1994 Yearbook",
       "title": "Fallen Angel (1994 Yearbook)",
       "location": "Planet — Fallen Sky-Station",
-      "year": 3510,
-      "yearLabel": "~3510 CE (Doctor Who Yearbook 1994)",
+      "year": 1933.5,
+      "yearLabel": "1933 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~3510 CE (Doctor Who Yearbook 1994)",
       "y": 12.77,
       "transit": "vortex",
       "companions": "Jamie McCrimmon, Zoe Heriot",
@@ -5903,7 +6042,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat YB-94-2ND",
         "dateStatus": "existing",
-        "dateSource": "JSON beat YB-94-2ND"
+        "dateSource": "JSON beat YB-94-2ND",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -6054,12 +6197,12 @@
       "title": "The Iron Maid",
       "doctor": "2nd Doctor",
       "category": "audio",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 1438.0,
-      "yearLabel": "~1438 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "France",
+      "y": 5.14,
+      "year": 1350.0,
+      "yearLabel": "the 14th century (midpoint 1350.0; Tardis Wiki category \"Stories set in the 14th century\"; period only, plotting proxy; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio"
       ],
@@ -6070,10 +6213,12 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Face of Fear\" and \"That Which Went Away\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Iron Maid (audio story) (wiki dump) | level 4 | infobox setting: \"France, 14th century\"; Tardis-20261214093326.xml rev 3824641; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Iron Maid (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093326.xml rev 3824641; match: title+media",
+        "bandBasis": "same place as 25 sourced beat(s) already placed (median y of the main band; 25 of 25 in that band)",
+        "notes": "wiki page \"The Iron Maid (audio story)\" (Tardis-20261214093326.xml rev 3824641); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"The Iron Maid (audio story)\" (Tardis-20261214093326.xml rev 3824641); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
       }
     },
     {
@@ -6120,8 +6265,8 @@
       "era": "Short Story • Short Trips: A Christmas Treasury",
       "title": "Goodwill Toward Men",
       "location": "Unspecified",
-      "year": 2004,
-      "yearLabel": "~2004 CE",
+      "year": 1950.0,
+      "yearLabel": "the 20th century (midpoint 1950.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2004 CE",
       "y": 6.5,
       "companions": "Jamie McCrimmon, Zoe Heriot",
       "friends": "Jamie McCrimmon; Zoe Heriot",
@@ -6149,7 +6294,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat P31-0931",
         "dateStatus": "existing",
-        "dateSource": "JSON beat P31-0931"
+        "dateSource": "JSON beat P31-0931",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -6476,13 +6625,13 @@
       "title": "The Krotons",
       "doctor": "2nd Doctor",
       "category": "novel",
-      "location": "Unnamed Alien World (Gonds)",
+      "location": "Unnamed Alien World",
       "y": 12.68,
       "transit": "vortex",
-      "year": 3200.0,
-      "yearLabel": "~3200 CE (matched from JSON beat 46; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 3200,
+      "yearLabel": "~3200 CE (novelisation of the TV story The Krotons (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -6493,11 +6642,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 46",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 46"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Krotons (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3800944; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Krotons (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3800944; match: doctor+title+media",
+        "notes": "wiki page \"The Krotons (novelisation)\" (Tardis-categories-20261214101947.xml rev 3800944); infobox doctor: Second Doctor; same work: novelisation of \"The Krotons (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 46; wiki page \"The Krotons (novelisation)\" (Tardis-categories-20261214101947.xml rev 3800944); infobox doctor: Second Doctor; same work: novelisation of \"The Krotons (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 46",
+        "bandBasis": "same place as the TV story beat 46",
+        "pass2Cast": "fan wiki | listing: The Krotons (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3800944; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "CM05-0006",
@@ -6682,10 +6835,8 @@
         "locationSource": "JSON beat DEC-5-2ND",
         "dateStatus": "existing",
         "dateSource": "JSON beat DEC-5-2ND",
-        "notes": "3 JSON beats for this story; values from the first",
-        "pass2Cast": "story text | listing: The Indestructible Man (2nd Doctor) | level 3 | name counts (>=8): Jamie McCrimmon 445, Zoe Heriot 286"
-      },
-      "friends": "Jamie McCrimmon; Zoe Heriot"
+        "notes": "3 JSON beats for this story; values from the first"
+      }
     },
     {
       "id": "PDA-69a",
@@ -7043,12 +7194,12 @@
       "title": "The Vampire Plants",
       "doctor": "2nd Doctor",
       "category": "audio",
-      "location": "Planet — Carnivorous Jungle World",
-      "y": 12.766,
+      "location": "Venus",
+      "y": 9.2,
       "transit": "vortex",
       "year": 3490.0,
       "yearLabel": "~3490 CE (matched from JSON beat COM-2-ANN70A; not verified)",
-      "locationConfidence": "matched, not verified",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "matched, not verified",
       "flags": [
         "audio"
@@ -7060,11 +7211,15 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat COM-2-ANN70A",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Vampire Plants (comic story) (wiki dump) | level 4 | infobox setting: \"Venus\"; Tardis-categories-20261214100958.xml rev 3823851; match: doctor+title",
         "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat COM-2-ANN70A"
-      }
+        "dateSource": "JSON beat COM-2-ANN70A",
+        "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
+        "notes": "wiki page \"The Vampire Plants (comic story)\" (Tardis-categories-20261214100958.xml rev 3823851); infobox doctor: Second Doctor; provisional: medium differs (row is Audio, page is Comic); same work not confirmed",
+        "pass2Cast": "fan wiki | listing: The Vampire Plants (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3823851; match: doctor+title"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "ANN-70-04",
@@ -7140,8 +7295,8 @@
       "era": "Comic • 1968 Annual",
       "title": "The Robot King (1968 Annual Comic)",
       "location": "Planet — Mechanical Sovereign World",
-      "year": 2640,
-      "yearLabel": "~2640 CE (Doctor Who Annual 1968 Comic)",
+      "year": 5000.5,
+      "yearLabel": "5000 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2640 CE (Doctor Who Annual 1968 Comic)",
       "y": 12.432,
       "transit": "vortex",
       "companions": "Ben Jackson, Polly Wright, Jamie McCrimmon",
@@ -7165,7 +7320,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-2-ANN68A",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-2-ANN68A"
+        "dateSource": "JSON beat COM-2-ANN68A",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -7299,8 +7458,10 @@
         "dateSource": "JSON beat AUD-1-065",
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Daughter of the Gods (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3824980; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "P31-0836",
@@ -7494,8 +7655,8 @@
       "era": "Short Story • Short Trips: Defining Patterns",
       "title": "Homework",
       "location": "London, England",
-      "year": 2008,
-      "yearLabel": "~2008 CE",
+      "year": 1978.5,
+      "yearLabel": "1978 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2008 CE",
       "y": 1.4,
       "companions": "Jamie McCrimmon, Zoe Heriot",
       "friends": "Jamie McCrimmon; Zoe Heriot",
@@ -7523,7 +7684,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat P31-1134",
         "dateStatus": "existing",
-        "dateSource": "JSON beat P31-1134"
+        "dateSource": "JSON beat P31-1134",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -7598,8 +7763,8 @@
       "era": "Audio • The Companion Chronicles",
       "title": "The Memory Cheats",
       "location": "A futuristic space casino on an arid world ruled by Fortune",
-      "year": 2011,
-      "yearLabel": "~2011 CE",
+      "year": 1919.62,
+      "yearLabel": "1919 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2011 CE",
       "y": 12.448,
       "companions": "Ben Jackson, Jamie McCrimmon, Polly Wright",
       "friends": "Ben Jackson; Jamie McCrimmon; Polly Wright",
@@ -7628,7 +7793,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row522",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row522"
+        "dateSource": "JSON beat row522",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -7739,10 +7908,10 @@
       "location": "The Moon — T-Mat Lunar Base",
       "y": 8.35,
       "transit": "vortex",
-      "year": 2090.0,
-      "yearLabel": "~2090 CE (matched from JSON beat 47; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 2090,
+      "yearLabel": "~2090 CE (novelisation of the TV story The Seeds of Death (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -7753,11 +7922,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 47",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 47"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Seeds of Death (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3826983; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Seeds of Death (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3826983; match: doctor+title+media",
+        "notes": "wiki page \"The Seeds of Death (novelisation)\" (Tardis-categories-20261214101947.xml rev 3826983); infobox doctor: Second Doctor; same work: novelisation of \"The Seeds of Death (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 47; wiki page \"The Seeds of Death (novelisation)\" (Tardis-categories-20261214101947.xml rev 3826983); infobox doctor: Second Doctor; same work: novelisation of \"The Seeds of Death (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 47",
+        "bandBasis": "same place as the TV story beat 47",
+        "pass2Cast": "fan wiki | listing: The Seeds of Death (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3826983; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "P31-0464",
@@ -7956,8 +8129,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Little Red Riding Hood and the Big \" and \"First Frontier\" in the master order"
-      }
+        "dateSource": "interpolated between \"Little Red Riding Hood and the Big \" and \"First Frontier\" in the master order",
+        "pass2Cast": "fan wiki | listing: Bazaar Adventures (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3783532; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0222",
@@ -8033,8 +8208,8 @@
       "era": "Audio • The Lost Stories",
       "title": "Operation Werewolf",
       "location": "Second World War Europe around D-Day",
-      "year": 2024,
-      "yearLabel": "~2024 CE",
+      "year": 1944.5,
+      "yearLabel": "1944 CE (Tardis Wiki category \"Stories set in 1944\"); Tardis Wiki, story-level, scene not checked; replaces ~2024 CE",
       "y": 5.5,
       "companions": "Jamie McCrimmon, Zoe Heriot",
       "friends": "Jamie McCrimmon; Zoe Heriot",
@@ -8062,7 +8237,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row624",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row624"
+        "dateSource": "JSON beat row624",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -8282,10 +8461,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat PDA-24",
         "dateStatus": "existing",
-        "dateSource": "JSON beat PDA-24",
-        "pass2Cast": "story text | listing: The Final Sanction (2nd Doctor) | level 3 | name counts (>=8): Zoe Heriot 441, Jamie McCrimmon 426"
-      },
-      "friends": "Zoe Heriot; Jamie McCrimmon"
+        "dateSource": "JSON beat PDA-24"
+      }
     },
     {
       "id": "V2-SECOND-0231",
@@ -8359,11 +8536,11 @@
       "title": "Favourite Star",
       "doctor": "2nd Doctor",
       "category": "short",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
+      "location": "London",
+      "y": 1.44,
       "year": 2005.0,
       "yearLabel": "~2005 (inferred, not a story date)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
         "short"
@@ -8375,10 +8552,12 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Favourite Star (short story) (wiki dump) | level 4 | infobox setting: \"London\"; Tardis-categories-20261214101510.xml rev 3839991; match: doctor+title+media",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Please Shut the Gate\" and \"Echoes of Grey\" in the master order"
+        "dateSource": "interpolated between \"Please Shut the Gate\" and \"Echoes of Grey\" in the master order",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"Favourite Star (short story)\" (Tardis-categories-20261214101510.xml rev 3839991); infobox doctor: Second Doctor"
       }
     },
     {
@@ -8639,10 +8818,10 @@
       "location": "Deep Space — Beacon Alpha Four",
       "y": 11.38,
       "transit": "vortex",
-      "year": 2350.0,
-      "yearLabel": "~2350 CE (matched from JSON beat 48; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "year": 2350,
+      "yearLabel": "~2350 CE (novelisation of the TV story The Space Pirates (TV story); same date as that story)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -8653,11 +8832,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 48",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 48"
-      }
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Space Pirates (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3798624; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Space Pirates (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3798624; match: doctor+title+media",
+        "notes": "wiki page \"The Space Pirates (novelisation)\" (Tardis-categories-20261214101947.xml rev 3798624); infobox doctor: Second Doctor; same work: novelisation of \"The Space Pirates (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 48; wiki page \"The Space Pirates (novelisation)\" (Tardis-categories-20261214101947.xml rev 3798624); infobox doctor: Second Doctor; same work: novelisation of \"The Space Pirates (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 48",
+        "bandBasis": "same place as the TV story beat 48",
+        "pass2Cast": "fan wiki | listing: The Space Pirates (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3798624; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "SS-2-SOTE",
@@ -8755,10 +8938,8 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat VMA-10",
         "dateStatus": "existing",
-        "dateSource": "JSON beat VMA-10",
-        "pass2Cast": "story text | listing: The Menagerie | level 3 | name counts (>=8): Jamie McCrimmon 335, Zoe Heriot 280"
-      },
-      "friends": "Jamie McCrimmon; Zoe Heriot"
+        "dateSource": "JSON beat VMA-10"
+      }
     },
     {
       "id": "V2-SECOND-0245",
@@ -8955,10 +9136,10 @@
       "category": "comic",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 6.65,
-      "year": 1970.0,
-      "yearLabel": "~1970 (inferred, not a story date)",
+      "year": 2070.5,
+      "yearLabel": "2070 CE (Tardis Wiki category \"Stories set in 2070\"; year only, midpoint used; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic"
       ],
@@ -8971,9 +9152,12 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Mind Trap\" and \"The British Invasion\" in the master order"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Prologue: The Second Doctor (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3645932; match: doctor+title+media",
+        "notes": "wiki page \"Prologue: The Second Doctor (comic story)\" (Tardis-categories-20261214100958.xml rev 3645932); infobox doctor: Second Doctor",
+        "pass2Cast": "fan wiki | listing: Prologue: The Second Doctor (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3645932; match: doctor+title+media"
+      },
+      "friends": "Polly Wright"
     },
     {
       "id": "row1596",
@@ -9018,12 +9202,12 @@
       "title": "The Tactics of Defeat",
       "doctor": "2nd Doctor",
       "category": "audio",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 1988.0,
-      "yearLabel": "~1988 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "Belize",
+      "y": 6.58,
+      "year": 2050.0,
+      "yearLabel": "the 21st century (midpoint 2050.0; Tardis Wiki category \"Stories set in the 21st century\"; period only, plotting proxy; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio"
       ],
@@ -9034,10 +9218,12 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The British Invasion\" and \"The Krillitane Feint\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: The Tactics of Defeat (audio story) (wiki dump) | level 4 | infobox setting: \"Belize, 21st century\"; Tardis-20261214093326.xml rev 3824642; match: title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Tactics of Defeat (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093326.xml rev 3824642; match: title+media",
+        "bandBasis": "gazetteer_v1: Earth global: distance from the Near East",
+        "notes": "wiki page \"The Tactics of Defeat (audio story)\" (Tardis-20261214093326.xml rev 3824642); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"The Tactics of Defeat (audio story)\" (Tardis-20261214093326.xml rev 3824642); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
       }
     },
     {
@@ -9454,8 +9640,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Final Beginning\" and \"Wrath of the Ice Warriors\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Final Beginning\" and \"Wrath of the Ice Warriors\" in the master order",
+        "pass2Cast": "fan wiki | listing: Humpty Dumpty (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3834733; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "row20",
@@ -9463,8 +9651,8 @@
       "era": "Audio • The Second Doctor Adventures",
       "title": "Wrath of the Ice Warriors",
       "location": "Cape Wrath, Scotland",
-      "year": 2022,
-      "yearLabel": "~2022 CE",
+      "year": 1950.0,
+      "yearLabel": "the 20th century (midpoint 1950.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2022 CE",
       "y": 9.4,
       "companions": "Brigadier",
       "friends": "Brigadier",
@@ -9493,7 +9681,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row20",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row20"
+        "dateSource": "JSON beat row20",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -9720,8 +9912,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Shroud\" and \"The Vanishing Point\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Shroud\" and \"The Vanishing Point\" in the master order",
+        "pass2Cast": "fan wiki | listing: Kippers (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3861889; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon"
     },
     {
       "id": "V2-SECOND-0272",
@@ -9748,8 +9942,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Shroud\" and \"The Vanishing Point\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Shroud\" and \"The Vanishing Point\" in the master order",
+        "pass2Cast": "fan wiki | listing: Catastrophe Theory (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3862007; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0273",
@@ -9777,8 +9973,10 @@
         "locationStatus": "matched: title",
         "locationSource": "JSON beat EDA-33 (2 candidates, first used)",
         "dateStatus": "matched: title",
-        "dateSource": "JSON beat EDA-33"
-      }
+        "dateSource": "JSON beat EDA-33",
+        "pass2Cast": "fan wiki | listing: The Vanishing Point (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3862059; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0274",
@@ -9805,8 +10003,11 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order",
+        "pass2Cast": "fan wiki | listing: Secret of the Daleks (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3834735; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot",
+      "foes": "The Dalek Emperor"
     },
     {
       "id": "V2-SECOND-0275",
@@ -9833,8 +10034,11 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order",
+        "pass2Cast": "fan wiki | listing: War of the Morai (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3852905; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon; Zoe Heriot",
+      "foes": "The Dalek Emperor"
     },
     {
       "id": "V2-SECOND-0276",
@@ -9890,8 +10094,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Haunted Windmill (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3853007; match: doctor+title+media"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Jamie McCrimmon; Zoe Heriot"
     },
     {
       "id": "V2-SECOND-0278",
@@ -9946,8 +10152,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order"
-      }
+        "dateSource": "interpolated between \"The Vanishing Point\" and \"Save Yourself\" in the master order",
+        "pass2Cast": "fan wiki | listing: The Hungry Glass (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3853008; match: doctor+title+media"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Jamie McCrimmon; Victoria Waterfield"
     },
     {
       "id": "SS-2-SY",
@@ -10017,10 +10225,8 @@
         "locationSource": "JSON beat PDA-72a",
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-72a",
-        "notes": "3 JSON beats for this story; values from the first",
-        "pass2Cast": "story text | listing: World Game (2nd Doctor) | level 3 | name counts (>=8): Lady Serena 41"
-      },
-      "friends": "Lady Serena"
+        "notes": "3 JSON beats for this story; values from the first"
+      }
     },
     {
       "id": "PDA-72b",
@@ -10286,8 +10492,8 @@
       "era": "Audio • The Companion Chronicles",
       "title": "Helicon Prime",
       "location": "Helicon Prime, a honeycomb-design habitat in the Parnassus Cluster",
-      "year": 2007,
-      "yearLabel": "~2007 CE",
+      "year": 1750.0,
+      "yearLabel": "the 18th century (midpoint 1750.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2007 CE",
       "y": 4.6,
       "companions": "Jamie McCrimmon",
       "friends": "Jamie McCrimmon",
@@ -10316,7 +10522,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row472",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row472"
+        "dateSource": "JSON beat row472",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -10386,8 +10596,8 @@
       "era": "Novella • 50th Anniversary (2013)",
       "title": "The Nameless City (50th Anniversary)",
       "location": "Vortex & Dimensions — The Nameless City & Library",
-      "year": 2504,
-      "yearLabel": "~2504 CE (Puffin 50th Novella — Michael Scott)",
+      "year": 1968.5,
+      "yearLabel": "1968 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~2504 CE (Puffin 50th Novella — Michael Scott)",
       "y": -3.26,
       "transit": "vortex",
       "companions": "Jamie McCrimmon, Victoria Waterfield",
@@ -10411,7 +10621,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-2-NC",
         "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-2-NC"
+        "dateSource": "JSON beat NOV-2-NC",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -10458,8 +10672,8 @@
       "era": "Short Story • Short Trips: The History of Christmas",
       "title": "The Revolutionaries",
       "location": "USA, New Jersey",
-      "year": 2005,
-      "yearLabel": "~2005 CE",
+      "year": 1750.0,
+      "yearLabel": "the 18th century (midpoint 1750.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2005 CE",
       "y": 6.4,
       "companions": "Jamie McCrimmon",
       "friends": "Jamie McCrimmon",
@@ -10488,7 +10702,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat P31-0994",
         "dateStatus": "existing",
-        "dateSource": "JSON beat P31-0994"
+        "dateSource": "JSON beat P31-0994",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -10497,8 +10715,8 @@
       "era": "Short Story • Short Trips: Destination Prague",
       "title": "The Time Eater",
       "location": "Prague",
-      "year": 2007,
-      "yearLabel": "~2007 CE",
+      "year": 950.0,
+      "yearLabel": "the 10th century (midpoint 950.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2007 CE",
       "y": 5.5,
       "companions": "Jamie McCrimmon",
       "friends": "Jamie McCrimmon",
@@ -10527,7 +10745,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat P31-1068",
         "dateStatus": "existing",
-        "dateSource": "JSON beat P31-1068"
+        "dateSource": "JSON beat P31-1068",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -10660,8 +10882,10 @@
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Lares Domestici\" and \"...'Daleks Invade Zaos'...\" in the master order"
-      }
+        "dateSource": "interpolated between \"Lares Domestici\" and \"...'Daleks Invade Zaos'...\" in the master order",
+        "pass2Cast": "fan wiki | listing: A Stain of Red in the Sand (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3796612; match: doctor+title+media"
+      },
+      "friends": "Zoe Heriot"
     },
     {
       "id": "P55-0003",
@@ -11026,8 +11250,8 @@
       "era": "Audio • The Paternoster Gang",
       "title": "The Houseguest",
       "location": "Number 13 Paternoster Row in Victorian London",
-      "year": 1869,
-      "yearLabel": "~Victorian era (1837 to 1901)",
+      "year": 1895.0,
+      "yearLabel": "the 1890s (midpoint 1895.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~Victorian era (1837 to 1901)",
       "y": 1.4,
       "event": "[🎧] The Paternoster Gang: Dec 2024",
       "note": "Big Finish audio: The Paternoster Gang, Dec 2024. Set in Number 13 Paternoster Row in Victorian London.",
@@ -11054,7 +11278,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row1747",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row1747"
+        "dateSource": "JSON beat row1747",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -11685,8 +11913,8 @@
       "era": "Comic • TV Comic #784–787",
       "title": "Space War Two (TV Comic)",
       "location": "Deep Space — Orbital Battlefleet",
-      "year": 3504,
-      "yearLabel": "~3504 CE (TV Comic #784–787)",
+      "year": 2950.0,
+      "yearLabel": "the 30th century (midpoint 2950.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~3504 CE (TV Comic #784–787)",
       "y": 11.74,
       "transit": "vortex",
       "companions": "John Who, Gillian Who",
@@ -11710,7 +11938,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-2-TVC03",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-2-TVC03"
+        "dateSource": "JSON beat COM-2-TVC03",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -11754,8 +11986,8 @@
       "era": "Comic • TV Comic #788–791",
       "title": "Egyptian Escapade (TV Comic)",
       "location": "Earth — Ancient Egypt & Pyramid Vault",
-      "year": -1350,
-      "yearLabel": "~1350 BCE (TV Comic #788–791)",
+      "year": 1880.5,
+      "yearLabel": "1880 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~1350 BCE (TV Comic #788–791)",
       "y": 6.29,
       "transit": "vortex",
       "companions": "John Who, Gillian Who",
@@ -11779,7 +12011,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-2-TVC04",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-2-TVC04"
+        "dateSource": "JSON beat COM-2-TVC04",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -12556,8 +12792,8 @@
       "era": "Comic • TV Comic Annual 1969 (Polystyle)",
       "title": "The Electrodes",
       "location": "Earth",
-      "year": 1969,
-      "yearLabel": "~1969 CE",
+      "year": 2208.5,
+      "yearLabel": "2208 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~1969 CE",
       "y": 6.5,
       "event": "[💬] TV Comic Annual 1969 (Polystyle)",
       "note": "Comic strip in TV Comic Annual 1969 (Polystyle). Set in Earth.",
@@ -12583,7 +12819,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat CM03-0039",
         "dateStatus": "existing",
-        "dateSource": "JSON beat CM03-0039"
+        "dateSource": "JSON beat CM03-0039",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -12670,8 +12910,8 @@
       "era": "Comic • TV Comic #796–799",
       "title": "The Kingdom Builders (TV Comic)",
       "location": "Planet — Architectural Colony World",
-      "year": 3506,
-      "yearLabel": "~3506 CE (TV Comic #796–799)",
+      "year": 2971.5,
+      "yearLabel": "2971 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~3506 CE (TV Comic #796–799)",
       "y": 12.769,
       "transit": "vortex",
       "companions": "John Who, Gillian Who",
@@ -12695,7 +12935,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-2-TVC06",
         "dateStatus": "existing",
-        "dateSource": "JSON beat COM-2-TVC06"
+        "dateSource": "JSON beat COM-2-TVC06",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -12796,8 +13040,10 @@
         "locationStatus": "matched: title",
         "locationSource": "JSON beat EDA-32",
         "dateStatus": "matched: title",
-        "dateSource": "JSON beat EDA-32"
-      }
+        "dateSource": "JSON beat EDA-32",
+        "pass2Cast": "fan wiki | listing: Father Time (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3830455; match: doctor+title+media"
+      },
+      "friends": "Jamie McCrimmon"
     },
     {
       "id": "CM03-0043",
@@ -12805,8 +13051,8 @@
       "era": "Comic • TV Comic #894–898 (Polystyle)",
       "title": "Martha the Mechanical Housemaid",
       "location": "New York",
-      "year": 1969,
-      "yearLabel": "~1969 CE",
+      "year": 1971.5,
+      "yearLabel": "1971 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~1969 CE",
       "y": 6.4,
       "companions": "Jamie McCrimmon",
       "friends": "Jamie McCrimmon",
@@ -12835,7 +13081,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat CM03-0043",
         "dateStatus": "existing",
-        "dateSource": "JSON beat CM03-0043"
+        "dateSource": "JSON beat CM03-0043",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -13413,10 +13663,10 @@
       "category": "novel",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 6.65,
-      "year": 1966.0,
-      "yearLabel": "~1966 (inferred, not a story date)",
+      "year": 1450.0,
+      "yearLabel": "the 15th century (midpoint 1450.0; Tardis Wiki category \"Stories set in the 15th century\"; period only, plotting proxy; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -13429,9 +13679,9 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Juror's Story\" and \"The Duellists\" in the master order",
-        "notes": "removed beat P31-0876 (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Steward's Story (short story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214101510.xml rev 3808785; match: title+media",
+        "notes": "removed beat P31-0876 (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; wiki page \"The Steward's Story (short story)\" (Tardis-categories-20261214101510.xml rev 3808785); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
         "multiDoctorStory": true
       }
     },
@@ -13441,8 +13691,8 @@
       "era": "Comic • TV Comic #899–902 (Polystyle)",
       "title": "The Duellists",
       "location": "Hekton",
-      "year": 1969,
-      "yearLabel": "~1969 CE",
+      "year": 2044.5,
+      "yearLabel": "2044 CE (Tardis Wiki infobox setting); Tardis Wiki, story-level, scene not checked; replaces ~1969 CE",
       "y": 12.172,
       "event": "[💬] TV Comic #899–902 (Polystyle)",
       "note": "Comic strip in TV Comic #899–902 (Polystyle). Set in Hekton.",
@@ -13471,7 +13721,11 @@
         "locationSource": "JSON beat CM03-0044",
         "dateStatus": "existing",
         "dateSource": "JSON beat CM03-0044",
-        "multiDoctorStory": true
+        "multiDoctorStory": true,
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -13619,10 +13873,10 @@
       "category": "comic",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 6.65,
-      "year": 1977.0,
-      "yearLabel": "~1977 (inferred, not a story date)",
+      "year": 1987.5,
+      "yearLabel": "1987 CE (Tardis Wiki category \"Stories set in 1987\"; year only, midpoint used; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic"
       ],
@@ -13635,9 +13889,10 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Test of Time\" and \"Comic Relief Comic\" in the master order",
-        "multiDoctorStory": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Doctor Who History Tour Number Nine (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3647552; match: title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"The Doctor Who History Tour Number Nine (comic story)\" (Tardis-categories-20261214100958.xml rev 3647552); infobox doctor: Sixth Doctor; provisional: page is for a different Doctor than this row (same title and media)"
       }
     },
     {
@@ -13783,8 +14038,8 @@
       "era": "Audio • The Companion Chronicles",
       "title": "The Heartless Sea",
       "location": "Warehouse 9",
-      "year": 2026,
-      "yearLabel": "~2026 CE",
+      "year": 2015.0,
+      "yearLabel": "the 2010s (midpoint 2015.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2026 CE",
       "y": 1.4,
       "event": "[🎧] The Companion Chronicles: Boxset (Feb 2026)",
       "note": "Big Finish audio: The Companion Chronicles, Boxset (Feb 2026). Set in Warehouse 9.",
@@ -13812,7 +14067,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat row586",
         "dateStatus": "existing",
-        "dateSource": "JSON beat row586"
+        "dateSource": "JSON beat row586",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -13921,8 +14180,8 @@
       "era": "Short Story • Short Trips: A Christmas Treasury",
       "title": "The Man Who (Nearly) Killed Christmas",
       "location": "England, United Kingdom",
-      "year": 2004,
-      "yearLabel": "~2004 CE",
+      "year": 1965.0,
+      "yearLabel": "the 1960s (midpoint 1965.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~2004 CE",
       "y": 3.5,
       "event": "[📖] Short Trips: A Christmas Treasury (Big Finish Productions)",
       "note": "Short story in Short Trips: A Christmas Treasury (Big Finish Productions).",
@@ -13950,7 +14209,11 @@
         "locationStatus": "existing",
         "locationSource": "JSON beat P31-0913",
         "dateStatus": "existing",
-        "dateSource": "JSON beat P31-0913"
+        "dateSource": "JSON beat P31-0913",
+        "corrected": [
+          "year",
+          "yearLabel"
+        ]
       }
     },
     {
@@ -13959,12 +14222,12 @@
       "title": "Death Race",
       "doctor": "2nd Doctor",
       "category": "comic",
-      "location": "Unnamed location (inferred: this Doctor's typical placement)",
-      "y": 6.65,
-      "year": 1987.0,
-      "yearLabel": "~1987 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "location": "London",
+      "y": 1.44,
+      "year": 2053.5,
+      "yearLabel": "2053 CE (Tardis Wiki dump infobox setting: \"London, 2053\"; story-level, scene not checked)",
+      "locationConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "comic"
       ],
@@ -13975,10 +14238,12 @@
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Man Who (Nearly) Killed Christm\" and \"Test Flight\" in the master order"
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Death Race (comic story) (wiki dump) | level 4 | infobox setting: \"London, 2053\"; Tardis-categories-20261214100958.xml rev 3847524; match: doctor+title+media",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Death Race (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3847524; match: doctor+title+media",
+        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
+        "notes": "wiki page \"Death Race (comic story)\" (Tardis-categories-20261214100958.xml rev 3847524); infobox doctor: Second Doctor; wiki page \"Death Race (comic story)\" (Tardis-categories-20261214100958.xml rev 3847524); infobox doctor: Second Doctor"
       }
     },
     {
@@ -14127,9 +14392,9 @@
       "y": 6.91,
       "transit": "vortex",
       "year": 1986.96,
-      "yearLabel": "~1987 CE (matched from JSON beat 28a (2 candidates, first used); not verified)",
+      "yearLabel": "1986 CE (Tardis Wiki dump infobox setting: \"Snowcap, Antarctica, December 1986\"; story-level, scene not checked)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -14142,12 +14407,14 @@
         "sourceIds": [],
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat 28a (2 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat 28a (2 candidates, first used)",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Tenth Planet (TV story) (wiki dump) | level 4 | infobox setting; Tardis-20261214095252.xml rev 3863598; match: title+media",
+        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"The Tenth Planet (TV story)\" (Tardis-20261214095252.xml rev 3863598); infobox doctor: First Doctor; provisional: page is for a different Doctor than this row (same title and media)",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Tenth Planet (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3863598; match: title+media"
+      },
+      "friends": "Ben Jackson; Polly Wright"
     },
     {
       "id": "V2-SECOND-0398",
@@ -14158,10 +14425,10 @@
       "location": "Planet Trenzalore — TARDIS Tomb (Far Future)",
       "y": 12.97,
       "transit": "vortex",
-      "year": 5200.0,
-      "yearLabel": "~5200 CE (matched from JSON beat 247a (2 candidates, first used); not verified)",
+      "year": 1986.96,
+      "yearLabel": "1986.96 (set in a dream: date of the previous story, The Tenth Planet (episode 4); Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -14174,12 +14441,14 @@
         "sourceIds": [],
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat 247a (2 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat 247a (2 candidates, first used)",
-        "notes": "removed beat 50.5a, 50.5b (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Name of the Doctor (TV story) (wiki dump) | level 4 | category tag ['dream']; Tardis-20261214095252.xml rev 3859988; match: title+media",
+        "notes": "removed beat 50.5a, 50.5b (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"The Name of the Doctor (TV story)\" (Tardis-20261214095252.xml rev 3859988); infobox doctor: Eleventh Doctor; provisional: page is for a different Doctor than this row (same title and media)",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Name of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3859988; match: title+media"
+      },
+      "foes": "The Great Intelligence"
     },
     {
       "id": "YB-92-2ND",
@@ -14244,8 +14513,11 @@
         "dateSource": "JSON beat NEW-1-004 (3 candidates, first used)",
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Dimensions in Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3857546; match: title+media"
+      },
+      "friends": "Brigadier Lethbridge-Stewart; Victoria Waterfield",
+      "foes": "The Rani"
     },
     {
       "id": "V2-SECOND-0401",
@@ -14321,10 +14593,10 @@
       "category": "short",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 6.65,
-      "year": 1574.0,
-      "yearLabel": "~1574 (inferred, not a story date)",
+      "year": 1950.0,
+      "yearLabel": "the 20th century (midpoint 1950.0; Tardis Wiki category \"Stories set in the 20th century\"; period only, plotting proxy; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "short"
       ],
@@ -14337,9 +14609,10 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Mother's Little Helper\" and \"Five Card Draw\" in the master order",
-        "multiDoctorStory": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Reunion (ST short story) (wiki dump) | level 4 | category tag; Tardis-20261214093211.xml rev 3833464; match: doctor+title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"Reunion (ST short story)\" (Tardis-20261214093211.xml rev 3833464); infobox doctor: Second Doctor"
       }
     },
     {
@@ -14664,10 +14937,10 @@
       "category": "audio",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 6.65,
-      "year": 2008.0,
-      "yearLabel": "~2008 (inferred, not a story date)",
+      "year": 1957.5,
+      "yearLabel": "1957 CE (Tardis Wiki category \"Stories set in 1957\"; year only, midpoint used; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "audio"
       ],
@@ -14680,9 +14953,10 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Myriapod Mutiny\" and \"Scientific Adviser\" in the master order",
-        "newBeat": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: 1957: Double Agent (audio story) (wiki dump) | level 4 | category tag; Tardis-20261214093326.xml rev 3844856; match: title+media",
+        "newBeat": true,
+        "notes": "wiki page \"1957: Double Agent (audio story)\" (Tardis-20261214093326.xml rev 3844856); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)"
       }
     },
     {
