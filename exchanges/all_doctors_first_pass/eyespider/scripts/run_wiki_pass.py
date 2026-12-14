@@ -24,6 +24,7 @@ for label,own in (('Clive',allr-chas),('Chas',chas)):
             for r in new: r['note']+='; Chas row, filled by Clive from the wiki dump at The Dude\'s request (14 Dec 2026); Chas to double-check'
         for r in new: have.add((r['beat id'],r['field']))
         rows+=new; print(label,kind,len(new))
+print('ambiguous (held, same tier different values):',sorted(set(p2_wiki.AMBIG)))
 w=csv.DictWriter(open(D+'pass2_fills_v1.csv','w',newline='',encoding='utf-8'),cols);w.writeheader();w.writerows(rows)
 m=csv.writer(open(D+'wiki_dumps_v1.csv','w',newline='',encoding='utf-8'));m.writerow(['file','sha256','story pages','category pages','note'])
 for f in fs:

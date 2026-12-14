@@ -68,16 +68,26 @@ def period_from_tags(cs):
     """no single year: one decade tag (century tag agreeing) -> decade midpoint; else one century tag -> century midpoint; several decades or centuries (a range) -> None. Returns (mid, lo, hi, text) """
     ds=sorted({int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{3,4})s',c)] if m})
     cn=sorted({int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{1,2})(?:st|nd|rd|th) century',c)] if m})
-    if len(ds)==1 and len(cn)<=1 and (not cn or (cn[0]-1)*100<ds[0]<=cn[0]*100): d=ds[0]; return d+5.0,d,d+10,'the %ds'%d
-    if len(ds)==0 and len(cn)==1: c=cn[0]; return (c-1)*100+50.0,(c-1)*100,c*100,'the %s century'%ordn(c)
+    if len(ds)==1 and len(cn)<=1 and (not cn or (cn[0]-1)*100<=ds[0]<=cn[0]*100-10): d=ds[0]; return d+5.0,d,d+9.99,'the %ds'%d
+    if len(ds)==0 and len(cn)==1: c=cn[0]; return (c-1)*100+50.0,(c-1)*100+0.01,c*100,'the %s century'%ordn(c)
     return None
+QUAL=re.compile(r'\b(early|mid|late|end of|beginning of|start of|turn of)\b|prehistor|\bBC\b|stone age|dawn of',re.I)
+PER=re.compile(r'(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)\s+century|(?:the\s+)?(\d{3,4})s\b',re.I)
 def period_from_setting(st):
-    m=re.fullmatch(r'\s*(?:the\s+)?(\d{1,2})(?:st|nd|rd|th) century\s*',st,re.I)
-    if m: c=int(m.group(1)); return (c-1)*100+50.0,(c-1)*100,c*100,'the %s century'%ordn(c)
-    m=re.fullmatch(r'\s*(?:the\s+)?(\d{3,4})s\s*',st,re.I)
-    if m: d=int(m.group(1)); return d+5.0,d,d+10,'the %ds'%d
-    return None
-
+    """one century or decade phrase, with or without a place ("Cornwall, 1970s"). Returns (mid,lo,hi,text); None if no period phrase;
+    the string 'qualifier' if the setting narrows it (early/late/mid) or names prehistory; 'several' if it names more than one period or date."""
+    ms=list(PER.finditer(st))
+    rest=PER.sub(' ',st)
+    yrs=set(re.findall(r'(?<![\d.])(\d{3,4})(?![\d])',rest))
+    if len(ms)+len(yrs)>1: return 'several'
+    if QUAL.search(st): return 'qualifier'
+    if not ms: return None
+    m=ms[0]
+    if m.group(1): c=int(m.group(1)); return (c-1)*100+50.0,(c-1)*100+0.01,c*100,'the %s century'%ordn(c)
+    d=int(m.group(2)); return d+5.0,d,d+9.99,'the %ds'%d
+def within(a,b):
+    """period a lies inside period b"""
+    return a[1]>=b[1]-0.5 and a[2]<=b[2]+0.5
 def _alldates(repo):
     import json
     A=[]
@@ -126,11 +136,20 @@ def date_fills(M,owner_rows):
         d=date_from(st)
         src='infobox setting'; lab=None
         if not d:
-            pr=period_from_setting(st); psrc='infobox setting'
-            ty=None if pr else year_from_tags(cs)
-            if pr is None and ty is None:
-                pr=period_from_tags(cs); psrc='category tag'
-                if pr is None: skip['no single year or period']+=1; continue
+            ty=year_from_tags(cs); pr=None; psrc='infobox setting'
+            sp=period_from_setting(st)
+            if sp=='qualifier': skip['held: setting narrows the period (early/late/mid) or names prehistory']+=1; continue
+            if sp=='several': skip['held: setting names several periods or dates (range or split)']+=1; continue
+            tp=period_from_tags(cs)
+            if ty is not None:
+                if sp and not (sp[1]<=ty<=sp[2]): skip['held: setting period and year tag disagree']+=1; continue
+            elif sp and tp:
+                if within(tp,sp): pr=tp; psrc='category tag'
+                elif within(sp,tp): pr=sp
+                else: skip['held: setting period and category tags disagree (conflict surfaced)']+=1; continue
+            elif sp: pr=sp
+            elif tp: pr=tp; psrc='category tag'
+            else: skip['no single year or period']+=1; continue
             if pr:
                 mid,lo,hi,txt=pr
                 bear=None
@@ -143,7 +162,7 @@ def date_fills(M,owner_rows):
                 if b.get('year') is not None and lo<=b['year']<=hi: skip['pool value already inside the wiki period (kept)']+=1; continue
                 d=(mid,None); src=psrc
                 ev='infobox setting' if psrc=='infobox setting' else 'category "Stories set in %s"'%txt
-                lab='%s (midpoint %.1f; Tardis Wiki %s; period only; story-level, scene not checked)'%(txt,mid,ev)
+                lab='%s (midpoint %.1f; Tardis Wiki %s; period only, plotting proxy; story-level, scene not checked)'%(txt,mid,ev)
             else:
                 d=(ty+0.5,None); src='category tag'; lab='%d CE (Tardis Wiki category "Stories set in %d"; year only, midpoint used; story-level, scene not checked)'%(ty,ty)
         y=round(d[0],2)
@@ -152,13 +171,17 @@ def date_fills(M,owner_rows):
     return out,skip
 
 RANK={'doctor+title+media':0,'doctor+title':1,'title+media':2}
+AMBIG=[]
 def best(F):
-    # one fill per (beat, field): keep the best match tier
-    d={}
+    # one fill per (beat, field): keep the best match tier; two different values at the same best tier = ambiguous, held (listed in AMBIG)
+    d={};amb=set()
+    val=lambda r:(r['year'],r['location'],r['y'])
     for r in F:
-        k=(r['beat id'],r['field']); t=r['locator'].split('match: ')[-1]
-        if k not in d or RANK.get(t,9)<RANK.get(d[k]['locator'].split('match: ')[-1],9): d[k]=r
-    return list(d.values())
+        k=(r['beat id'],r['field']); t=RANK.get(r['locator'].split('match: ')[-1],9)
+        if k not in d or t<d[k][0]: d[k]=(t,r); amb.discard(k)
+        elif t==d[k][0] and val(r)!=val(d[k][1]): amb.add(k)
+    AMBIG.extend(sorted(amb))
+    return [v[1] for k,v in d.items() if k not in amb]
 
 GENERIC=re.compile(r'^(earth|space|spaceship|the tardis|tardis|space station|human colony|earth colony|colony|a planet|planet|unknown|unspecified|grey space|the future|future|vortex|the vortex)$',re.I)
 REST=re.compile(r'^(?:\s*,?\s*(?:\d{1,2}\s+)?(?:(?:january|february|march|april|may|june|july|august|september|october|november|december)\s*)?(?:\d{3,4}s?|(?:\d{1,2}(?:st|nd|rd|th))\s+century|(?:early|mid|late)?\s*\d{1,2}(?:st|nd|rd|th)\s+century)?(?:\s*[-–]\s*\d{1,4})?\s*)*$',re.I)
