@@ -274,6 +274,18 @@
             50% { opacity: 1; transform: translateY(-2px); }
         }
         .hex-crystal-pulse { animation: rotorPulse 3.2s ease-in-out infinite; }
+
+        .edge-tab { background:#334155; color:#7dd3fc; border:1px solid rgba(148,163,184,.6); font-size:10px; line-height:1; cursor:pointer; padding:0; touch-action:none; user-select:none; z-index:40; }
+        .edge-tab:hover { background:#475569; }
+        .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
+        .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
+        #mainGrid { position:relative; }
+        @media (min-width:1280px) {
+            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,25%); }
+            #mainGrid.tele-var > section, #mainGrid.tele-var > aside { grid-column:auto; }
+            #mainGrid.tele-var.tele-off { grid-template-columns:minmax(0,1fr); }
+        }
+        @media (max-width:1279px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-2 sm:p-2.5 lg:p-3 select-none">
@@ -345,18 +357,6 @@
                             📂 LOAD JSON
                         </button>
                     </div>
-                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2" title="Toggle Debug Tools (Load CSS / Load JSON)">
-                        <span class="relative inline-flex items-center justify-center leading-none">
-                            <span>🐞</span>
-                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
-                        </span>
-                    </button>
-                    <button id="btnToggleControls" class="console-key bg-slate-700 text-sky-300 hover:bg-slate-600 border border-slate-500/70">
-                        HIDE CONTROLS ▲
-                    </button>
-                    <button id="btnToggleSidebar" class="console-key bg-slate-700 text-amber-300 hover:bg-slate-600 border border-slate-500/70">
-                        HIDE TELEMETRY ⇥
-                    </button>
                 </div>
             </div>
         </div>
@@ -498,11 +498,26 @@
                             <option value="Zoe Heriot">Zoe Heriot</option>
                         </select>
                     </div>
+                    <div id="searchBox" class="relative flex items-center gap-1" style="position:relative">
+                        <input id="searchInput" type="search" role="combobox" aria-label="Search places, people, dates, stories and notes" aria-expanded="false" aria-controls="searchList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="🔎 Search places, people, dates, stories, notes" class="bg-slate-900 text-slate-100 text-[11px] px-2 py-1 rounded w-[230px] border border-slate-600">
+                        <button type="button" id="searchPrev" class="console-key bg-slate-800 text-slate-200" title="Previous match" aria-label="Previous match" hidden>◀</button>
+                        <span id="searchCount" class="font-mono-tech text-[10px] text-cyan-300" aria-live="polite" hidden></span>
+                        <button type="button" id="searchNext" class="console-key bg-slate-800 text-slate-200" title="Next match" aria-label="Next match" hidden>▶</button>
+                        <button type="button" id="searchClear" class="console-key bg-slate-800 text-slate-200" title="Clear search (Esc)" aria-label="Clear search" hidden>✕</button>
+                        <ul id="searchList" role="listbox" aria-label="Search suggestions" hidden style="position:absolute;top:100%;left:0;z-index:60;min-width:340px;max-width:460px;max-height:380px;overflow:auto;margin:2px 0 0;padding:4px 0;list-style:none;background:#0b1220;border:1px solid #475569;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);font:11px system-ui,sans-serif;color:#e2e8f0"></ul>
+                    </div>
                     <label class="flex items-center gap-1">FOES: <select id="foeSelect" class="bg-slate-900 text-red-300 max-w-[165px]"><option value="none">ALL FOES</option></select></label>
                     <button type="button" id="toggleLabels" aria-pressed="true" aria-label="Toggle labels" title="Toggle labels" class="console-key bg-sky-700">🏷️</button><select id="labelMode" aria-label="Label density" class="bg-slate-900 text-slate-200"><option value="auto">AUTO</option><option value="key">KEY</option><option value="all">ALL</option></select>
                 </div>
             </div>
+        </div>
 
+        <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
+        <div class="flex justify-center -my-0.5">
+            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click or press Enter to hide or show the controls; drag up or down (or use the arrow keys) to slide them" aria-label="Controls panel">▲</button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
             <div class="flex flex-wrap items-stretch gap-1.5">
                 <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap shrink-0">
@@ -531,6 +546,12 @@
                         <input id="lineWidthSlider" type="range" min="0.5" max="2.5" step="0.1" value="1.0" class="w-11 accent-sky-400 cursor-pointer h-1.5">
                         <span id="lineWidthVal" class="font-mono-tech text-[9px] text-sky-300 w-6 text-right">1.0×</span>
                     </div>
+                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2" title="Toggle Debug Tools (Load CSS / Load JSON)">
+                        <span class="relative inline-flex items-center justify-center leading-none">
+                            <span>🐞</span>
+                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
+                        </span>
+                    </button>
                 </div>
 
                 <!-- Full-Size Era-Specific Interactive Console Greeblie Strips Filling Remaining Row Space -->
@@ -854,7 +875,7 @@
         </div>
     </header>
 
-    <main class="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch">
+    <main id="mainGrid" class="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch tele-var">
         <section id="chartSection" class="xl:col-span-9 console-facia rounded-xl p-2 sm:p-2.5 flex flex-col gap-1.5 min-h-[430px] lg:min-h-0">
             <div class="flex items-stretch gap-2 flex-1 min-h-0">
                 <div class="recess-bay rounded-lg px-1.5 py-1.5 flex flex-col items-center justify-between shrink-0 w-24 gap-1">
@@ -974,6 +995,7 @@
             </div>
         </section>
 
+        <button type="button" id="telemetryTab" class="edge-tab edge-tab-v" aria-expanded="true" aria-controls="telemetrySidebar" title="Click or press Enter to hide or show the telemetry; drag left or right (or use the arrow keys) to slide it" aria-label="Telemetry panel">⇥</button>
         <aside id="telemetrySidebar" class="xl:col-span-3 flex flex-col gap-2 min-h-0 overflow-y-auto">
             <div class="console-facia rounded-xl p-2.5 flex-1 flex flex-col justify-between gap-2">
                 <div class="space-y-2">
@@ -1212,6 +1234,8 @@
             visibleCount: TIMELINE_BEATS.length,
             selectedBeatId: "1a",
             highlightedStoryName: null,
+            searchIds: null,      // Set of beatIds chosen in the search box (null = no search)
+            searchLabel: "",
             hoveredNode: null,
             showLabels: true, labelMode:"auto",
             showRainbow: false,
@@ -1531,6 +1555,7 @@
         function getStoryBaseName(title) { return String(title || "").split("(")[0].trim().toLowerCase(); }
 
         function isBeatHighlighted(beat) {
+            if (state.searchIds) return state.searchIds.has(beat.beatId);
             if (state.highlightedStoryName) return getStoryBaseName(beat.title) === state.highlightedStoryName;
             const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight";
             if (!anyCatHighlight) return true;
@@ -1987,10 +2012,12 @@
                 const isSelected = state.selectedBeatId === pt.beatId;
                 const isHovered = state.hoveredNode?.beatId === pt.beatId;
                 const isStoryMatch = state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
+                const isSearchMatch = Boolean(state.searchIds && state.searchIds.has(pt.beatId));
                 const isUntelevised = pt.category === "untelevised";
                 const depthScale = state.threeDMode ? Math.max(0.75, 1 - pt.zNorm * 0.22) : 1.0;
                 ctx.save();
                 ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
+                if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * depthScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
                 if (isSelected || isHovered || isStoryMatch) {
                     ctx.beginPath();
                     ctx.arc(pt.px, pt.py, (isStoryMatch && !isSelected ? 9 : 10) * depthScale, 0, Math.PI * 2);
@@ -2008,7 +2035,7 @@
                 const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
                 if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
                 if(state.showLabels && (isSelected || (pt.px>=plot.left && pt.px<=plot.right && pt.py>=plot.top && pt.py<=plot.bottom))) {
-                    labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
+                    labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
                 ctx.restore();
                 state.renderedNodes.push(pt);
@@ -2250,6 +2277,7 @@
             if (!cur) return;
             const base = getStoryBaseName(cur.title);
             state.highlightedStoryName = state.highlightedStoryName === base ? null : base;
+            if (state.highlightedStoryName) { state.searchIds = null; state.searchLabel = ""; if (window.GraphLordSearch) window.GraphLordSearch.refreshUI(); }
             updateInspector(cur);
             resizeAndRender();
         });
@@ -2391,27 +2419,109 @@
                 : "console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2";
         });
 
-        document.getElementById("btnToggleControls").addEventListener("click", (e) => {
-            state.controlsCollapsed = !state.controlsCollapsed;
-            document.getElementById("collapsibleControlsBody").classList.toggle("hidden", state.controlsCollapsed);
-            document.getElementById("themeControlBay").classList.toggle("hidden", state.controlsCollapsed);
-            document.getElementById("doctorControlBay").classList.toggle("hidden", state.controlsCollapsed);
-            document.getElementById("mediaControlBay").classList.toggle("hidden", state.controlsCollapsed);
+        // ---- Edge tabs: click toggles, drag slides ----
+        (function () {
+            const body = document.getElementById("collapsibleControlsBody");
+            const tab = document.getElementById("controlsTab");
+            const bays = ["themeControlBay", "doctorControlBay"].map((id) => document.getElementById(id));
             const compact = document.getElementById("compactPlaybackGroup");
-            compact.classList.toggle("hidden", !state.controlsCollapsed);
-            compact.classList.toggle("flex", state.controlsCollapsed);
-            e.currentTarget.textContent = state.controlsCollapsed ? "RESTORE CONTROLS ▼" : "HIDE CONTROLS ▲";
-            resizeAndRender();
-        });
+            const setBays = (hide) => bays.forEach((b) => b && b.classList.toggle("hidden", hide));
+            function setControls(h) {   // h = px height, or null for natural (open)
+                const full = h === null || h >= body.scrollHeight - 2;
+                if (full) { body.style.height = ""; body.style.overflow = ""; body.classList.remove("hidden"); }
+                else { body.style.overflow = "hidden"; body.style.height = Math.max(0, h) + "px"; body.classList.toggle("hidden", h <= 2); }
+                state.controlsCollapsed = !full && h <= 2;
+                setBays(state.controlsCollapsed);
+                tab.textContent = full ? "▲" : "▼";
+                tab.setAttribute("aria-expanded", full ? "true" : "false");
+                if (compact) { compact.classList.add("hidden"); compact.classList.remove("flex"); }
+            }
+            let drag = null;
+            tab.addEventListener("pointerdown", (e) => {
+                body.classList.remove("hidden");
+                drag = { y: e.clientY, h0: body.offsetHeight, moved: false, wasHidden: state.controlsCollapsed };
+                if (drag.wasHidden) { body.style.overflow = "hidden"; body.style.height = "0px"; }
+                try { tab.setPointerCapture(e.pointerId); } catch (_) {}
+            });
+            tab.addEventListener("pointermove", (e) => {
+                if (!drag) return;
+                if (!drag.moved && Math.abs(e.clientY - drag.y) < 4) return;
+                drag.moved = true;
+                setControls(drag.h0 + (e.clientY - drag.y));
+                resizeAndRender();
+            });
+            tab.addEventListener("pointerup", (e) => {
+                if (!drag) return;
+                const d = drag; drag = null;
+                if (!d.moved) {
+                    if (body.style.height !== "") setControls(null);   // collapsed or part-slid: open fully
+                    else setControls(0);
+                }
+                resizeAndRender();
+            });
+            tab.addEventListener("pointercancel", () => { drag = null; resizeAndRender(); });
+            // Keyboard: Enter/Space arrive as a click with detail 0 (a mouse click has detail >= 1 and was already handled on pointerup, so no double toggle).
+            tab.addEventListener("click", (e) => { if (e.detail === 0) setControls(body.style.height !== "" ? null : 0); resizeAndRender(); });
+            tab.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    const full = body.scrollHeight, cur = body.style.height === "" ? full : body.offsetHeight;
+                    setControls(cur + (e.key === "ArrowDown" ? 40 : -40)); resizeAndRender();
+                }
+            });
+            window.GraphLordPanels = Object.assign(window.GraphLordPanels || {}, { setControls });
 
-        document.getElementById("btnToggleSidebar").addEventListener("click", (e) => {
-            const sidebar = document.getElementById("telemetrySidebar"), chart = document.getElementById("chartSection");
-            const hidden = sidebar.classList.toggle("hidden");
-            chart.classList.toggle("xl:col-span-9", !hidden);
-            chart.classList.toggle("xl:col-span-12", hidden);
-            e.currentTarget.textContent = hidden ? "⇤ RESTORE TELEMETRY" : "HIDE TELEMETRY ⇥";
-            resizeAndRender();
-        });
+            const main = document.getElementById("mainGrid");
+            const side = document.getElementById("telemetrySidebar");
+            const ttab = document.getElementById("telemetryTab");
+            let teleW = 25;   // percent of the grid
+            const place = () => {
+                const off = side.classList.contains("hidden");
+                const w = off ? 0 : teleW;
+                main.style.setProperty("--tele-w", teleW + "%");
+                main.classList.toggle("tele-off", off);
+                ttab.style.right = off ? "0px" : "calc(" + w + "% - 0px)";
+                ttab.style.borderRadius = off ? "8px 0 0 8px" : "8px 0 0 8px";
+                ttab.textContent = off ? "⇤" : "⇥";
+                ttab.setAttribute("aria-expanded", off ? "false" : "true");
+                // sidebar is in the grid: when shown the tab sits on its left edge
+                if (!off) { const sr = side.getBoundingClientRect(), mr = main.getBoundingClientRect(); if (sr.width) ttab.style.right = (mr.right - sr.left + 1) + "px"; }
+            };
+            const setTele = (off, w) => {
+                if (w != null) teleW = Math.min(60, Math.max(15, w));
+                side.classList.toggle("hidden", !!off);
+                const chart = document.getElementById("chartSection");
+                chart.classList.toggle("xl:col-span-9", !off); chart.classList.toggle("xl:col-span-12", !!off);
+                place(); resizeAndRender(); requestAnimationFrame(place);
+            };
+            let td = null;
+            ttab.addEventListener("pointerdown", (e) => { td = { x: e.clientX, w0: teleW, moved: false, wasOff: side.classList.contains("hidden") }; try { ttab.setPointerCapture(e.pointerId); } catch (_) {} });
+            ttab.addEventListener("pointermove", (e) => {
+                if (!td) return;
+                if (!td.moved && Math.abs(e.clientX - td.x) < 4) return;
+                td.moved = true;
+                const mw = main.getBoundingClientRect().width || 1;
+                const w = td.w0 - ((e.clientX - td.x) / mw) * 100;   // dragging left widens
+                if (td.wasOff) { td.wasOff = false; td.w0 = 15; td.x = e.clientX; teleW = 15; }
+                setTele(false, w);
+            });
+            ttab.addEventListener("pointerup", () => {
+                if (!td) return;
+                const d = td; td = null;
+                if (!d.moved) setTele(!side.classList.contains("hidden"));
+            });
+            ttab.addEventListener("pointercancel", () => { td = null; });
+            ttab.addEventListener("click", (e) => { if (e.detail === 0) setTele(!side.classList.contains("hidden")); });
+            ttab.addEventListener("keydown", (e) => {
+                if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                e.preventDefault();
+                if (side.classList.contains("hidden")) { if (e.key === "ArrowLeft") setTele(false, teleW); return; }
+                setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
+            });
+            window.addEventListener("resize", place);
+            window.GraphLordPanels.setTelemetry = setTele;
+            place();
+        })();
 
         function updateDoctorButtonsUI() {
             const docBtnMap = [
@@ -2515,6 +2625,7 @@
                 companions: (b.conformedDataset && !b.companions) ? "" : (b.companions || "Solo"),
                 friends: b.friends || "",
                 foes: b.foes || "",
+                monsters: b.monsters || "",
                 castUnknown: Boolean(b.conformedDataset && !b.companions && !b.friends && !b.foes),
                 zoomCastKnown: Boolean(b.companions || b.friends || b.foes),
                 event: b.event || "",
@@ -3344,6 +3455,154 @@
             document.getElementById("lineWidthVal").textContent = `${state.lineWidthScale.toFixed(1)}×`;
             resizeAndRender();
         });
+
+        // ---- Search (The Dude, 14 Dec 2026) ----
+        // One box finds story titles, places, people (companions, friends, foes), monsters, dates (a year such as 1997, a range such as 1990-2000, or a date label) and any text in
+        // the notes, events, eras and titles. Choosing a suggestion highlights every node it relates to and dims the rest; the arrows step through the matches; Esc or the cross clears.
+        window.GraphLordSearch = (() => {
+            const input = document.getElementById("searchInput"), list = document.getElementById("searchList"), count = document.getElementById("searchCount");
+            const prev = document.getElementById("searchPrev"), next = document.getElementById("searchNext"), clear = document.getElementById("searchClear");
+            const GROUPS = [["story", "Story titles"], ["place", "Places"], ["person", "People"], ["monster", "Monsters"], ["date", "Dates"]];
+            const PER_GROUP = 5;
+            const norm = (t) => String(t || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+            let index = null, indexKey = "", shown = [], active = -1, stepPos = -1;
+            function build() {
+                const key = TIMELINE_BEATS.length + ":" + (TIMELINE_BEATS[0]?.beatId || "") + ":" + (TIMELINE_BEATS[TIMELINE_BEATS.length - 1]?.beatId || "");
+                if (index && key === indexKey) return index;
+                const maps = { story: new Map(), place: new Map(), person: new Map(), monster: new Map(), date: new Map() };
+                const add = (g, name, id) => {
+                    const n = String(name || "").trim();
+                    if (n.length < 2 || /^(solo|unknown|none|n\/a|—|-)$/i.test(n)) return;
+                    const k = norm(n); let e = maps[g].get(k);
+                    if (!e) { e = { g, name: n, key: k, ids: new Set() }; maps[g].set(k, e); }
+                    e.ids.add(id);
+                    if (g === "place" || g === "person") { const base = n.replace(/\s*\(.*$/, "").trim(); if (base.length >= 2 && base !== n) add(g, base, id); }   // "Cardiff (1960)" also counts as "Cardiff"
+                };
+                const hay = [];
+                for (const b of TIMELINE_BEATS) {
+                    const id = b.beatId;
+                    add("story", String(b.title || "").split("(")[0], id);
+                    add("place", b.location, id);
+                    for (const seg of String(b.location || "").split(/\s+[—–]\s+|;/)) add("place", seg, id);
+                    for (const f of [b.companions, b.friends, b.foes]) for (const n of String(f || "").split(/[;,]/)) add("person", n, id);
+                    for (const n of String(b.monsters || "").split(/[;,]/)) add("monster", n, id);
+                    add("date", b.yearLabel, id);
+                    const yr = Math.floor(Number(b.year));
+                    if (Number.isFinite(yr)) add("date", "Year " + yr, id);
+                    hay.push({ id, year: Number(b.year), text: norm([b.title, b.location, b.yearLabel, b.era, b.doctor, b.event, b.note, b.companions, b.friends, b.foes, b.monsters].join(" | ")) });
+                }
+                index = { maps, hay }; indexKey = key;
+                return index;
+            }
+            const rank = (k, q) => k === "year " + q ? -1 : k.startsWith(q) ? 0 : (k.includes(" " + q) ? 1 : 2);
+            function suggest(raw) {
+                const q = norm(raw).trim();
+                if (q.length < 2) return [];
+                const ix = build(), out = [];
+                const range = q.match(/^(-?\d{1,6})\s*(?:-|–|to)\s*(-?\d{1,6})$/);
+                if (range) {
+                    const a = Math.min(+range[1], +range[2]), z = Math.max(+range[1], +range[2]);
+                    const ids = new Set(ix.hay.filter((h) => h.year >= a && h.year <= z).map((h) => h.id));
+                    if (ids.size) out.push({ g: "date", label: "Years " + a + " to " + z, ids, count: ids.size });
+                }
+                const byGroup = GROUPS.map(([g], order) => {
+                    const hits = [];
+                    for (const e of ix.maps[g].values()) if (e.key.includes(q)) hits.push(e);
+                    hits.sort((x, y) => rank(x.key, q) - rank(y.key, q) || y.ids.size - x.ids.size || x.key.localeCompare(y.key));
+                    return { g, hits, order, best: hits.length ? (hits[0].key === q ? -2 : rank(hits[0].key, q)) : 9 };
+                }).sort((x, y) => x.best - y.best || x.order - y.order);   // a group with an exact name match comes first
+                for (const { g, hits } of byGroup) {
+                    for (const e of hits.slice(0, PER_GROUP)) out.push({ g, label: e.name, ids: e.ids, count: e.ids.size, more: hits.length > PER_GROUP && e === hits[PER_GROUP - 1] ? hits.length - PER_GROUP : 0 });
+                }
+                const words = q.split(/\s+/).filter(Boolean);
+                const tids = new Set(ix.hay.filter((h) => words.every((w) => h.text.includes(w))).map((h) => h.id));
+                if (tids.size) out.push({ g: "text", label: "Anything containing “" + raw.trim() + "”", ids: tids, count: tids.size });
+                return out;
+            }
+            const groupName = (g) => g === "text" ? "Text in titles, places, notes and events" : (GROUPS.find((x) => x[0] === g) || [0, g])[1];
+            function visibleIds() { return new Set(getFilteredBeats().map((b) => b.beatId)); }
+            function orderedMatches() { return getFilteredBeats().filter((b) => state.searchIds && state.searchIds.has(b.beatId)); }
+            function refreshUI() {
+                const on = Boolean(state.searchIds);
+                for (const el of [prev, next, clear, count]) el.hidden = !on;
+                if (on) {
+                    const vis = orderedMatches().length, total = state.searchIds.size;
+                    count.textContent = vis + (vis === total ? "" : "/" + total) + " nodes";
+                    count.title = state.searchLabel + (vis === total ? "" : " — " + (total - vis) + " hidden by the current filters");
+                } else count.textContent = "";
+            }
+            // The list is fixed-position so a part-slid (overflow hidden) controls block cannot clip it.
+            function positionList() {
+                if (list.hidden) return;
+                const r = (input.closest("#searchBox") || input).getBoundingClientRect();
+                list.style.position = "fixed"; list.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 350)) + "px"; list.style.top = r.bottom + 2 + "px";
+                list.style.maxHeight = Math.max(120, window.innerHeight - r.bottom - 16) + "px";
+            }
+            window.addEventListener("resize", positionList);
+            function closeList() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; input.removeAttribute("aria-activedescendant"); }
+            function render() {
+                const raw = input.value;
+                shown = suggest(raw);
+                list.textContent = "";
+                if (norm(raw).trim().length < 2) { closeList(); return; }
+                if (!shown.length) {
+                    const li = document.createElement("li"); li.textContent = "Nothing matches “" + raw.trim() + "”"; li.style.cssText = "padding:6px 10px;color:#94a3b8"; list.appendChild(li);
+                } else {
+                    let last = "";
+                    shown.forEach((s, i) => {
+                        if (s.g !== last) { last = s.g; const h = document.createElement("li"); h.setAttribute("role", "presentation"); h.textContent = groupName(s.g); h.style.cssText = "padding:5px 10px 2px;color:#7dd3fc;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px"; list.appendChild(h); }
+                        const li = document.createElement("li"); li.id = "searchOpt" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false"); li.dataset.index = i;
+                        li.style.cssText = "padding:4px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px";
+                        const a = document.createElement("span"); a.textContent = s.label; a.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+                        const c = document.createElement("span"); c.textContent = s.count + (s.count === 1 ? " node" : " nodes"); c.style.cssText = "color:#67e8f9;white-space:nowrap";
+                        li.append(a, c); list.appendChild(li);
+                    });
+                }
+                list.hidden = false; positionList(); input.setAttribute("aria-expanded", "true"); setActive(shown.length ? 0 : -1);
+            }
+            function setActive(i) {
+                active = i;
+                for (const li of list.querySelectorAll("[role=option]")) { const on = Number(li.dataset.index) === i; li.setAttribute("aria-selected", on ? "true" : "false"); li.style.background = on ? "#1e3a5f" : ""; if (on) { li.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", li.id); } }
+            }
+            function choose(s) {
+                if (!s) return;
+                state.searchIds = new Set(s.ids); state.searchLabel = groupName(s.g) + ": " + s.label; stepPos = -1;
+                state.highlightedStoryName = null;
+                input.value = s.label.replace(/^Anything containing “(.*)”$/, "$1");
+                closeList(); refreshUI();
+                const vis = orderedMatches();
+                if (vis.length && !state.searchIds.has(state.selectedBeatId)) updateInspector(vis[0]);
+                resizeAndRender();
+                return vis.length;
+            }
+            function clearSearch(keepText) {
+                state.searchIds = null; state.searchLabel = ""; stepPos = -1;
+                if (!keepText) input.value = "";
+                closeList(); refreshUI(); resizeAndRender();
+            }
+            function step(dir) {
+                const m = orderedMatches(); if (!m.length) return;
+                const cur = m.findIndex((b) => b.beatId === state.selectedBeatId);
+                stepPos = ((cur >= 0 ? cur : (dir > 0 ? -1 : 0)) + dir + m.length) % m.length;
+                const b = m[stepPos]; updateInspector(b); focusOnBeat(b); resizeAndRender();
+            }
+            input.addEventListener("input", render);
+            input.addEventListener("focus", () => { if (norm(input.value).trim().length >= 2 && list.hidden) render(); });
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) render(); else setActive(Math.min(shown.length - 1, active + 1)); }
+                else if (e.key === "ArrowUp") { e.preventDefault(); setActive(Math.max(0, active - 1)); }
+                else if (e.key === "Enter") { e.preventDefault(); if (!list.hidden && shown[active]) choose(shown[active]); else if (state.searchIds) step(e.shiftKey ? -1 : 1); }
+                else if (e.key === "Escape") { if (!list.hidden) closeList(); else clearSearch(); }
+                e.stopPropagation();
+            });
+            list.addEventListener("mousedown", (e) => e.preventDefault());
+            list.addEventListener("click", (e) => { const li = e.target.closest("[role=option]"); if (li) choose(shown[Number(li.dataset.index)]); });
+            document.addEventListener("click", (e) => { if (!document.getElementById("searchBox").contains(e.target)) closeList(); });
+            prev.addEventListener("click", () => step(-1)); next.addEventListener("click", () => step(1)); clear.addEventListener("click", () => clearSearch());
+            let refreshTimer = 0; const later = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(refreshUI, 150); };
+            document.addEventListener("change", later); document.addEventListener("click", later);   // filters change what "visible" means
+            return { suggest, choose, clear: clearSearch, step, refreshUI, state: () => ({ ids: state.searchIds ? [...state.searchIds] : null, label: state.searchLabel, shown: orderedMatches().length }) };
+        })();
 
         document.getElementById("foeSelect").addEventListener("focus",()=>{const el=document.getElementById("foeSelect"),names=new Set();for(const b of TIMELINE_BEATS)for(const n of String(b.foes||"").split(/[,;]/)){if(n.trim())names.add(n.trim());}el.replaceChildren(new Option("ALL FOES","none"),...Array.from(names).sort().map(n=>new Option(n,n)));el.value=state.foeFilter;});
         document.getElementById("foeSelect").addEventListener("change",e=>{state.foeFilter=e.target.value;const list=getFilteredBeats();state.visibleCount=list.length;populateJumpDropdown();syncPlaybackUI();if(list.length&&!list.some(b=>b.beatId===state.selectedBeatId))updateInspector(list[0]);resizeAndRender();});
