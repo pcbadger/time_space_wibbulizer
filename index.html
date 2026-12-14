@@ -512,10 +512,7 @@
             </div>
         </div>
 
-        <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
-        <div class="flex justify-center -my-0.5">
-            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click or press Enter to hide or show the controls; drag up or down (or use the arrow keys) to slide them" aria-label="Controls panel">▲</button>
-        </div>
+
 
         <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
@@ -872,6 +869,10 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
+        <div class="flex justify-center -my-0.5">
+            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click or press Enter to hide or show the controls; drag up or down (or use the arrow keys) to slide them" aria-label="Controls panel">▲</button>
         </div>
     </header>
 
@@ -2424,10 +2425,11 @@
             const body = document.getElementById("collapsibleControlsBody");
             const tab = document.getElementById("controlsTab");
             const bays = ["themeControlBay", "doctorControlBay"].map((id) => document.getElementById(id));
+            bays.push(document.getElementById("statusLed").parentElement, document.getElementById("debugDrawer").parentElement);
             const compact = document.getElementById("compactPlaybackGroup");
             const setBays = (hide) => bays.forEach((b) => b && b.classList.toggle("hidden", hide));
             function setControls(h) {   // h = px height, or null for natural (open)
-                const full = h === null || h >= body.scrollHeight - 2;
+                const full = h === null || (h > 2 && h >= body.scrollHeight - 2);
                 if (full) { body.style.height = ""; body.style.overflow = ""; body.classList.remove("hidden"); }
                 else { body.style.overflow = "hidden"; body.style.height = Math.max(0, h) + "px"; body.classList.toggle("hidden", h <= 2); }
                 state.controlsCollapsed = !full && h <= 2;
@@ -2495,15 +2497,14 @@
                 place(); resizeAndRender(); requestAnimationFrame(place);
             };
             let td = null;
-            ttab.addEventListener("pointerdown", (e) => { td = { x: e.clientX, w0: teleW, moved: false, wasOff: side.classList.contains("hidden") }; try { ttab.setPointerCapture(e.pointerId); } catch (_) {} });
+            ttab.addEventListener("pointerdown", (e) => { td = { x: e.clientX, w0: side.classList.contains("hidden") ? 0 : teleW, moved: false, wasOff: side.classList.contains("hidden") }; try { ttab.setPointerCapture(e.pointerId); } catch (_) {} });
             ttab.addEventListener("pointermove", (e) => {
                 if (!td) return;
                 if (!td.moved && Math.abs(e.clientX - td.x) < 4) return;
                 td.moved = true;
                 const mw = main.getBoundingClientRect().width || 1;
                 const w = td.w0 - ((e.clientX - td.x) / mw) * 100;   // dragging left widens
-                if (td.wasOff) { td.wasOff = false; td.w0 = 15; td.x = e.clientX; teleW = 15; }
-                setTele(false, w);
+                if (w <= 2) setTele(true); else setTele(false, w);
             });
             ttab.addEventListener("pointerup", () => {
                 if (!td) return;
@@ -2516,7 +2517,7 @@
                 if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
                 e.preventDefault();
                 if (side.classList.contains("hidden")) { if (e.key === "ArrowLeft") setTele(false, teleW); return; }
-                setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
+                if (e.key === "ArrowRight" && teleW <= 15) setTele(true); else setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
             });
             window.addEventListener("resize", place);
             window.GraphLordPanels.setTelemetry = setTele;
@@ -3858,18 +3859,38 @@
             picker.id="zoomPortraitPicker";picker.type="file";picker.accept="image/png,image/jpeg,image/webp,image/gif";picker.multiple=true;picker.hidden=true;picker.setAttribute("aria-label","Select local character portraits");
             panel.appendChild(picker);
             portraitButtons.forEach(b=>b.addEventListener("click",()=>picker.click()));
+            // Decode sequentially, retain only bounded static thumbnails, redraw once per batch.
+            let portraitQueue=Promise.resolve();
+            const manualKeys=new Set();
+            function enqueuePortraits(entries,manual){
+                if(manual) entries.forEach(e=>manualKeys.add(e.key));
+                portraitQueue=portraitQueue.then(async()=>{
+                    for(const entry of entries){
+                        if(!manual && manualKeys.has(entry.key))continue;
+                        let url, img;
+                        try {
+                            url=entry.file?URL.createObjectURL(entry.file):entry.url;
+                            img=new Image();img.src=url;await img.decode();
+                            const side=Math.min(img.naturalWidth,img.naturalHeight);
+                            if(!side)continue;
+                            const thumb=document.createElement("canvas");thumb.width=thumb.height=128;
+                            thumb.getContext("2d").drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);
+                            Object.defineProperties(thumb,{naturalWidth:{value:128},naturalHeight:{value:128}});
+                            if(manual||!manualKeys.has(entry.key))portraits.set(entry.key,thumb);
+                        }catch(_){ }finally{if(entry.file&&url)URL.revokeObjectURL(url);if(img)img.removeAttribute("src");}
+                        await new Promise(resolve=>setTimeout(resolve,0));
+                    }
+                    refresh();resizeAndRender();
+                }).catch(()=>{});
+            }
             picker.addEventListener("change",()=>{
-                for(const file of Array.from(picker.files||[])){
-                    const key=portraitFileKey(file.name);
-                    if(!key||!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)||file.size>10*1024*1024)continue;
-                    const img=new Image(),url=URL.createObjectURL(file);
-                    img.onload=()=>{portraits.set(key,img);URL.revokeObjectURL(url);refresh();resizeAndRender();};
-                    img.onerror=()=>URL.revokeObjectURL(url);
-                    img.src=url;
-                }
-                picker.value="";
+                const entries=Array.from(picker.files||[]).filter(file=>/^image\/(png|jpeg|webp|gif)$/i.test(file.type)&&file.size<=10*1024*1024).map(file=>({file,key:portraitFileKey(file.name)})).filter(e=>e.key);
+                enqueuePortraits(entries,true);picker.value="";
             });
-            fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{if(!Array.isArray(files))return;for(const file of files){if(typeof file!=="string"||! /^[^/\\]+\.(png|jpe?g|webp|gif)$/i.test(file))continue;const key=portraitFileKey(file),img=new Image();img.onload=()=>{if(!portraits.has(key))portraits.set(key,img);refresh();resizeAndRender();};img.src="assets/portraits/"+encodeURIComponent(file);}}).catch(()=>{});
+            fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{
+                if(!Array.isArray(files))return;
+                enqueuePortraits(files.filter(file=>typeof file==="string"&&/^[^/\\]+\.(png|jpe?g|webp|gif)$/i.test(file)).map(file=>({key:portraitFileKey(file),url:"assets/portraits/"+encodeURIComponent(file)})),false);
+            }).catch(()=>{});
             function portraitFor(name){return portraits.get(portraitKey(name));}
             function drawPortrait(name,p,r,color){
                 const img=portraitFor(name);
@@ -3918,7 +3939,7 @@
                 return Math.max(450,Math.min(12000,(700+550*Math.log10(1+distance/120))/Math.sqrt(Math.max(.12,Number(rate)||1))));
             }
             const duration=leg=>reduce()?1:travelDuration(session.frames[leg.lo].pos,session.frames[leg.hi].pos,speed());
-            const dwell=()=>Math.max(400,Math.min(1400,700/Math.sqrt(speed())));
+            const dwell=()=>Math.max(45,Math.min(1400,700/speed()));
             function bandName(y){return SPATIAL_BANDS.find(b=>b.band===bandOf(y))?.label||"Unknown band";}
             function updateReadout(){
                 if(!session)return;
@@ -4285,7 +4306,7 @@
                 const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
                 const q=project(pos),k=nodeScale(),radius=(portraitFor(doctor)?12:6.5)*k;g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2*k;g.shadowColor=g.fillStyle;g.shadowBlur=14;
                 if(!drawPortrait(doctor,q,radius,colors[doctor]||"#38bdf8")){g.beginPath();g.arc(q.x,q.y,radius,0,Math.PI*2);g.fill();g.stroke();}
-                g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";if(state.showLabels){const label=doctor+" · "+current.beat.title;g.strokeStyle="#000";g.lineWidth=4;g.strokeText(label,q.x,q.y-radius-5*k);g.fillText(label,q.x,q.y-radius-5*k);}g.restore();
+                g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";if(state.showLabels){const label=doctor;g.strokeStyle="#000";g.lineWidth=4;g.strokeText(label,q.x,q.y-radius-5*k);g.fillText(label,q.x,q.y-radius-5*k);}g.restore();
                 if(!leg && !session.playing && performance.now()>(session.arrivalUntil||0))el("zoomJourneyArrival").style.opacity="0";
             }
             function queue(){if(session&&!raf){last=0;raf=requestAnimationFrame(tick);}}
