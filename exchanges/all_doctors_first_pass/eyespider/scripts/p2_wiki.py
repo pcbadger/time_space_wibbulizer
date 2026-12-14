@@ -32,7 +32,7 @@ def load(files):
     W=[];seen=set()
     for f in files:
         for t,ns,tx in pages(f):
-            if ns=='0' and t not in seen:
+            if ns=='0' and t not in seen and ('{{Infobox Story' in tx or suffix_media(t)):
                 seen.add(t); ib=infobox(tx); ib['_src']='%s rev %s'%(os.path.basename(f),wiki_parse.LAST_REV.get(t,'?')); W.append((t,ib,cats(tx),tx))
     return W
 def match(W,P):
@@ -53,6 +53,16 @@ if __name__=='__main__':
     c=collections.Counter(m[0] for m in M); print('pages',len(W),'matches',len(M),dict(c))
 
 BAD=re.compile(r'post-|pre-|alternate|parallel|dream|mind|simulat|virtual|\{\{|/|circa|approx|unknown|unspecified',re.I)
+def year_from_tags(cs):
+    """one 'Stories set in YYYY' tag, with every decade or century tag agreeing with it; otherwise None (more than one year means a likely split)"""
+    ys=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in (\d{1,4})',c)] if m]
+    ds=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{3,4})s',c)] if m]
+    cn=[int(m.group(1)) for c in cs for m in [re.fullmatch(r'Stories set in the (\d{1,2})(?:st|nd|rd|th) century',c)] if m]
+    if len(set(ys))!=1: return None
+    y=ys[0]
+    if any(not(d<=y<d+10) for d in ds): return None
+    if any(not((c-1)*100<y<=c*100) for c in cn): return None
+    return y
 def date_fills(M,owner_rows):
     out=[];skip=collections.Counter()
     for tier,t,ib,cs,b in M:
@@ -64,10 +74,14 @@ def date_fills(M,owner_rows):
         st=clean(raw)
         if BAD.search(st): skip['setting not a single plain date']+=1; continue
         d=date_from(st)
-        if not d: skip['no single year']+=1; continue
+        src='infobox setting'; lab=None
+        if not d:
+            ty=year_from_tags(cs)
+            if ty is None: skip['no single year']+=1; continue
+            d=(ty+0.5,None); src='category tag'; lab='%d CE (Tardis Wiki category "Stories set in %d"; year only, midpoint used; story-level, scene not checked)'%(ty,ty)
         y=round(d[0],2)
         note=prov_note(tier,ib,t,b)
-        out.append({'beat id':b['id'],'field':'date','location':'','y':'','year':str(y),'yearLabel':'%s (Tardis Wiki dump infobox setting: "%s"; story-level, scene not checked)'%(('%g'%y) if False else str(int(y))+' CE',d[1]),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting; %s; match: %s'%(ib.get('_src','?'),tier),'fuzzy':'no','band basis':'','note':note})
+        out.append({'beat id':b['id'],'field':'date','location':'','y':'','year':str(y),'yearLabel':lab or '%s (Tardis Wiki dump infobox setting: "%s"; story-level, scene not checked)'%(str(int(y))+' CE',d[1]),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'%s; %s; match: %s'%(src,ib.get('_src','?'),tier),'fuzzy':'no','band basis':'','note':note})
     return out,skip
 
 RANK={'doctor+title+media':0,'doctor+title':1,'title+media':2}
