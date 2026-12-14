@@ -57,3 +57,13 @@ Existing dates on first-pass beats often came from the Doctor's era or a compani
 ## Still open when this guide was written
 
 Four HOLD rows in `wiki_conflict_decisions_v1.csv` (The Dark Planet, Suitors Inc., Visiting Hours, The Story & the Engine) and the pool gaps in `pass2_gaps_v1.csv` (see build guide 7.54, "Gaps after the dumps so far").
+
+## Text date recheck (14 Dec 2026, `p3_text_dates.py`, `p3_text_report.py`, `date_recheck_text_v1.csv`)
+
+Every year in each of the 279 story texts is collected with its context (publication boilerplate near "copyright", "first published", ISBN and similar is dropped) and scored by a model trained on the 109 novels and short stories whose wiki page gives a single-year setting. Findings:
+
+- The first year found is right (within a year of the wiki setting) only 37% of the time; the most frequent year 53%; the model's top pick 74% of the time when the true year appears in the text at all. The true year appears in the text for 73% of these stories, so about a quarter never state it.
+- The model's probability is calibrated on held-out texts: P of 0.7 or more is right 94% of the time (32 texts), 0.5 to 0.7 is right 67%, below 0.5 is right 21 to 39%. A year with only one or two mentions is right just 36% of the time, so "high" also needs three or more mentions.
+- Result over the 226 story-level beat rows with a text (scene rows, footnote rows and non-prose media excluded): 64 text agrees with the existing date, 1 pool beat gets a text-only proposal, 13 existing dates are contradicted by a high-confidence text year (kept, listed for review), 8 medium and 21 weak are held, 119 held because the existing date is not contradicted or the text is not decisive.
+- Of the 13, four also have a single-year wiki setting that agrees with the text (Business Unusual 1989, Atom Bomb Blues, The Turing Test, Empire of Death 1863); several others are multi-era stories (Time Zero, The Shadows of Avalon) where one text year cannot decide, and The Book of the Still is a text error (the wiki and the existing date agree on 4009).
+- Nothing in the data was changed. A text year is a story-level pick, so it never replaces the date of a scene beat.
