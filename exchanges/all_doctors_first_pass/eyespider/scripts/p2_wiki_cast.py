@@ -46,10 +46,10 @@ if __name__=='__main__':
         fo=names(clean(ib.get('enemy','')),g)
         fr=[n for n in fr if side[n]=='friends']; fo=[n for n in dict.fromkeys(fo+[n for n in names(clean(ib.get('featuring','')),g) if side[n]=='foes'])]
         if not fr and not fo: skip['no cast-list names']+=1; continue
-        note='story-level lead from the wiki infobox, not scene-checked; wiki page "%s"'%t
-        if tier=='title+media': note+='; provisional: page is for a different Doctor than this row'
+        note='story-level lead from the wiki infobox, not scene-checked; '+prov_note(tier,ib,t,b)
+        if b['id'] not in A: note+='; not in the pinned cast assignment (cast eligibility extends to every beat with blank friends and foes, Clive reading of The Dude 00:54 and 09:40; see build guide 7.54)'
         if b['id'] in chas: note+='; Chas row, filled by Clive at The Dude\'s request (14 Dec 2026); Chas to double-check'
-        r={'beat id':b['id'],'friends':'; '.join(fr),'foes':'; '.join(fo),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox companions/featuring/enemy; match: '+tier,'note':note}
+        r={'beat id':b['id'],'friends':'; '.join(fr),'foes':'; '.join(fo),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox companions/featuring/enemy; %s; match: %s'%(ib.get('_src','?'),tier),'note':note}
         if b['id'] not in out or RANK.get(tier,9)<RANK.get(out[b['id']]['locator'].split('match: ')[-1],9): out[b['id']]=r
     rows=list(csv.DictReader(open(D+'pass2_cast_v1.csv',encoding='utf-8')))
     cols=list(rows[0])

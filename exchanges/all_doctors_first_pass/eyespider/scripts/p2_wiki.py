@@ -1,6 +1,7 @@
 # pass 2 wiki-dump step: match wiki dump story pages to pool beats and propose date fills (run from the repo root; dump XML files are untrusted data, parsed with python -I)
 import sys,os,re,csv,collections,json,glob
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import wiki_parse
 from wiki_parse import pages,infobox,clean,cats
 from p2_pool import pool,nk
 SUF={'audio story':'Audio','tv story':'TV','comic story':'Comic','short story':'Short story','novel':'Novel','novelisation':'Prose'}
@@ -31,7 +32,8 @@ def load(files):
     W=[];seen=set()
     for f in files:
         for t,ns,tx in pages(f):
-            if ns=='0' and t not in seen: seen.add(t); W.append((t,infobox(tx),cats(tx),tx))
+            if ns=='0' and t not in seen:
+                seen.add(t); ib=infobox(tx); ib['_src']='%s rev %s'%(os.path.basename(f),wiki_parse.LAST_REV.get(t,'?')); W.append((t,ib,cats(tx),tx))
     return W
 def match(W,P):
     idx=collections.defaultdict(list)
@@ -64,9 +66,8 @@ def date_fills(M,owner_rows):
         d=date_from(st)
         if not d: skip['no single year']+=1; continue
         y=round(d[0],2)
-        note=('wiki page is "%s"; infobox doctor: %s'%(t,clean(ib.get('doctor',''))))
-        if tier in('title+media',): note+='; provisional: page is for a different Doctor than this row (same title and media)'
-        out.append({'beat id':b['id'],'field':'date','location':'','y':'','year':str(y),'yearLabel':'%s (Tardis Wiki dump infobox setting: "%s"; story-level, scene not checked)'%(('%g'%y) if False else str(int(y))+' CE',d[1]),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting; match: '+tier,'fuzzy':'no','band basis':'','note':note})
+        note=prov_note(tier,ib,t,b)
+        out.append({'beat id':b['id'],'field':'date','location':'','y':'','year':str(y),'yearLabel':'%s (Tardis Wiki dump infobox setting: "%s"; story-level, scene not checked)'%(('%g'%y) if False else str(int(y))+' CE',d[1]),'source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting; %s; match: %s'%(ib.get('_src','?'),tier),'fuzzy':'no','band basis':'','note':note})
     return out,skip
 
 RANK={'doctor+title+media':0,'doctor+title':1,'title+media':2}
@@ -113,7 +114,18 @@ def location_fills(M,owner_rows,tok):
         if basis is None and GZ and first.lower() in GZ:
             band,y,gb=GZ[first.lower()]; basis='gazetteer_v1: '+gb
         if basis is None: skip['place not placed (not in data or gazetteer)' if not ys else 'place sits in two bands']+=1; continue
-        note='wiki page is "%s"; infobox doctor: %s'%(t,clean(ib.get('doctor','')))
-        if tier=='title+media': note+='; provisional: page is for a different Doctor than this row'
-        out.append({'beat id':b['id'],'field':'location','location':first,'y':str(y),'year':'','yearLabel':'','source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting: "%s"; match: %s'%(st,tier),'fuzzy':'no','band basis':basis,'note':note})
+        note=prov_note(tier,ib,t,b)
+        out.append({'beat id':b['id'],'field':'location','location':first,'y':str(y),'year':'','yearLabel':'','source':'fan wiki','listing':t+' (wiki dump)','level':'4','locator':'infobox setting: "%s"; %s; match: %s'%(st,ib.get('_src','?'),tier),'fuzzy':'no','band basis':basis,'note':note})
     return out,skip
+
+def prov_note(tier,ib,t,b):
+    """provenance note: separates a blank infobox Doctor (unknown) from an explicit different Doctor, and a different medium"""
+    wd=doc_of_ib(ib.get('doctor',''))
+    n='wiki page "%s" (%s); infobox doctor: %s'%(t,ib.get('_src','?'),clean(ib.get('doctor','')) or 'blank')
+    if tier=='title+media':
+        if wd is None: n+='; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)'
+        else: n+='; provisional: page is for a different Doctor than this row (same title and media)'
+    elif tier=='doctor+title':
+        n+='; provisional: medium differs (row is %s, page is %s); same work not confirmed'%(b['media'],suffix_media(t) or 'unknown')
+    elif tier=='doctor+title+media' and False: pass
+    return n

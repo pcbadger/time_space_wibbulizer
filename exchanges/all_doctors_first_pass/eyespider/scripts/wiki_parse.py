@@ -1,11 +1,13 @@
 import sys,re,collections
 import xml.etree.ElementTree as ET
+LAST_REV={}
 def pages(path):
     ns='{http://www.mediawiki.org/xml/export-0.11/}'
     for ev,el in ET.iterparse(path):
         if el.tag==ns+'page':
             t=el.find(ns+'title').text; n=el.find(ns+'ns').text
             r=el.find(ns+'revision'); tx=r.find(ns+'text').text or ''
+            rid=r.find(ns+'id'); LAST_REV[t]=rid.text if rid is not None else ''
             yield t,n,tx
             el.clear()
 if __name__=='__main__':
