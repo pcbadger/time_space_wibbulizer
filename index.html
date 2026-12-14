@@ -3466,7 +3466,7 @@
                 loose.forEach(g => out.push(...g));
                 main.forEach(m => {
                     out.push(m);
-                    (after.get(m) || []).forEach(([id, g]) => { out.push(...g); out.push({ ...m, zoomHop: true, zoomHopFrom: id }); });
+                    (after.get(m) || []).forEach(([id, g]) => { out.push(...g); out.push({ ...m, zoomHop: true, zoomHopFrom: id, zoomHopFallback: m.beatId !== g[0].branchFromId }); });
                 });
                 return out;
             };
@@ -3529,7 +3529,9 @@
                 route.forEach((b,i)=>{
                     if(prior)personal+=personalGap(prior,b);
                     const p={...point(b),z:personal}, continuous=linked(prior,b), cast=castOf(b);
-                    const before=continuous?actors:new Map();
+                    // A hop back to the divergence beat restores the cast and TARDIS state that beat had, so characters from the branch we just left do not carry into the trunk.
+                    const hopAnchor=b.zoomHop?[...frames].reverse().find(f=>!f.beat.zoomHop&&keyOf(f.beat)===keyOf(b)):null;
+                    const before=hopAnchor?new Map(hopAnchor.actors):(continuous?actors:new Map());
                     const next=new Map(), paths=[];
                     const put=(k,a,connect,style)=>{
                         next.set(k,a);
@@ -3566,6 +3568,7 @@
                     const tNode={name:"TARDIS",kind:"tardis",lane:0,pos:follows?p:(t?.pos||p),present:follows,status:follows?(explicitTardis||localCarry?"source lead":"inferred position"):"last inferred position"};
                     put("@tardis",tNode,Boolean(t&&follows&&t.present&&prior&&samePoint(t.pos,point(prior))),["vortex","origin","unknown"].includes(mode)?"vortex":mode);
                     actors=next;
+                    if(hopAnchor)paths.length=0;
                     frames.push({beat:b,pos:p,actors:next,paths,continuous,index:i});
                     prior=b;
                 });
@@ -3662,7 +3665,7 @@
                 if(!session)return;
                 const f=session.frames[session.index], b=f.beat, leg=session.leg;
                 el("zoomJourneyBand").textContent=bandName(b.y);
-                el("zoomJourneyTitle").textContent=(b.zoomHop?"↩ Hop back to the divergence: ":"")+b.title;
+                el("zoomJourneyTitle").textContent=(b.zoomHop?(b.zoomHopFallback?"↩ Hop back (divergence beat filtered out; nearest earlier trunk beat): ":"↩ Hop back to the divergence: "):"")+b.title;
                 const arrival=el("zoomJourneyArrival");
                 arrival.textContent=b.location+"\n"+b.yearLabel;
                 arrival.style.opacity=leg?"0":"0.5";
@@ -3970,11 +3973,11 @@
                 for(let i=Math.max(1,end-120);i<=end;i++){
                     const f=fs[i],a=fs[i-1];if(!f.continuous)continue;
                     for(const path of f.paths){drawLine(path.from.pos,path.to.pos,actorColor(path.to),path.style,1.5,actorTrailAlpha(path.to.kind,end-i),project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,i,u));}
-                    drawLine(a.pos,f.pos,colors[f.beat.doctor],f.beat.transit,3,1,project,{x:0,y:0},u=>curvePoint(fs,i,u));
+                    drawLine(a.pos,f.pos,colors[f.beat.doctor],f.beat.zoomHop?"branch":f.beat.transit,3,1,project,{x:0,y:0},u=>curvePoint(fs,i,u));
                 }
                 if(leg&&connected){
                     for(const path of hi.paths)drawLine(path.from.pos,actorPoint(path,fs,leg.hi,t),actorColor(path.to),path.style,1.7,1,project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,leg.hi,u),t);
-                    drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.transit,3.2,1,project,{x:0,y:0},u=>curvePoint(fs,leg.hi,u),t);
+                    drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.zoomHop?"branch":hi.beat.transit,3.2,1,project,{x:0,y:0},u=>curvePoint(fs,leg.hi,u),t);
                 }
                 const displayed=leg?(connected?lo.actors:(t<.5?lo.actors:hi.actors)):current.actors;
                 const drawn=new Set(); zoomLabelBoxes=[];
