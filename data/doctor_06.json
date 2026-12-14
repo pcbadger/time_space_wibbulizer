@@ -66,8 +66,10 @@
         "dateSource": "JSON beat 137",
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Caves of Androzani (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3864848; match: title+media"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "S23-PLAN-6",
@@ -146,10 +148,10 @@
       "location": "Planet Jaconda",
       "y": 12.44,
       "transit": "vortex",
-      "year": 3300.0,
-      "yearLabel": "~3300 CE (matched from JSON beat 138; not verified)",
+      "year": 2310.5,
+      "yearLabel": "2310 CE (Tardis Wiki dump infobox setting: \"Titan III and Jaconda, 2310\"; story-level, scene not checked)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "novel"
       ],
@@ -162,9 +164,12 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat 138",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 138"
-      }
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: The Twin Dilemma (TV story) (wiki dump) | level 4 | infobox setting; Tardis-20261214095252.xml rev 3864896; match: doctor+title",
+        "notes": "wiki page \"The Twin Dilemma (TV story)\" (Tardis-20261214095252.xml rev 3864896); infobox doctor: Sixth Doctor; provisional: medium differs (row is Prose, page is TV); same work not confirmed",
+        "pass2Cast": "fan wiki | listing: The Twin Dilemma (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3864896; match: doctor+title"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "139a",
@@ -258,8 +263,10 @@
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat 139a (2 candidates, first used)",
         "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 139a (2 candidates, first used)"
-      }
+        "dateSource": "JSON beat 139a (2 candidates, first used)",
+        "pass2Cast": "fan wiki | listing: Attack of the Cybermen (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3861272; match: doctor+title"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "V2-SIXTHD-0008",
@@ -432,12 +439,12 @@
       "title": "Vengeance on Varos",
       "doctor": "6th Doctor",
       "category": "novel",
-      "location": "Planet Varos — Punishment Dome",
-      "y": 12.52,
+      "location": "Remembered TARDIS",
+      "y": -3.0,
       "transit": "vortex",
       "year": 3400.0,
       "yearLabel": "~3400 CE (matched from JSON beat 140; not verified)",
-      "locationConfidence": "matched, not verified",
+      "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "matched, not verified",
       "flags": [
         "novel"
@@ -449,11 +456,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 140",
+        "locationStatus": "pass 2: fan wiki",
+        "locationSource": "fan wiki | listing: Vengeance on Varos (TotT TV story) (wiki dump) | level 4 | infobox setting: \"Remembered TARDIS\"; Tardis-20261214095252.xml rev 3781752; match: doctor+title",
         "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 140"
-      }
+        "dateSource": "JSON beat 140",
+        "bandBasis": "same place as 2 sourced beat(s) already placed (median y of the main band; 2 of 2 in that band)",
+        "notes": "wiki page \"Vengeance on Varos (TotT TV story)\" (Tardis-20261214095252.xml rev 3781752); infobox doctor: Sixth Doctor; provisional: medium differs (row is Prose, page is TV); same work not confirmed",
+        "pass2Cast": "fan wiki | listing: Vengeance on Varos (TotT TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3781752; match: doctor+title"
+      },
+      "friends": "Peri Brown"
     },
     {
       "id": "S23-PLAN-5",
@@ -1262,8 +1273,10 @@
         "locationSource": "JSON beat 142a (2 candidates, first used)",
         "dateStatus": "matched: Doctor+title",
         "dateSource": "JSON beat 142a (2 candidates, first used)",
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Two Doctors (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3867535; match: doctor+title"
+      },
+      "friends": "Jamie McCrimmon; Peri Brown"
     },
     {
       "id": "row1547",
@@ -6948,10 +6961,10 @@
       "category": "tv",
       "location": "Unnamed location (inferred: this Doctor's typical placement)",
       "y": 11.71,
-      "year": 2987.0,
-      "yearLabel": "~2987 (inferred, not a story date)",
+      "year": 2024.5,
+      "yearLabel": "2024 CE (Tardis Wiki dump infobox setting: \"2024\"; story-level, scene not checked)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
         "tv"
       ],
@@ -6964,9 +6977,10 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Supremacy of the Cybermen (6th Doct\" and \"Changes\" in the master order",
-        "multiDoctorStory": true
+        "dateStatus": "pass 2: fan wiki",
+        "dateSource": "fan wiki | listing: Untitled (2024 TV story) (wiki dump) | level 4 | infobox setting; Tardis-20261214095252.xml rev 3780210; match: title+media",
+        "multiDoctorStory": true,
+        "notes": "wiki page \"Untitled (2024 TV story)\" (Tardis-20261214095252.xml rev 3780210); infobox doctor: Fifteenth Doctor; provisional: page is for a different Doctor than this row (same title and media)"
       }
     },
     {
@@ -12168,8 +12182,11 @@
         "dateSource": "JSON beat NEW-1-004 (3 candidates, first used)",
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
-        "multiDoctorStory": true
-      }
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: Dimensions in Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3857546; match: title+media"
+      },
+      "friends": "K9 Mark I; Melanie Bush; Peri Brown; Sarah Jane Smith",
+      "foes": "The Rani"
     },
     {
       "id": "GL05-0007",
