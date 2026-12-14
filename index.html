@@ -285,7 +285,7 @@
             #mainGrid.tele-var > section, #mainGrid.tele-var > aside { grid-column:auto; }
             #mainGrid.tele-var.tele-off { grid-template-columns:minmax(0,1fr); }
         }
-        @media (max-width:1279px) { .edge-tab-v { display:none; } }
+        @media (max-width:1279px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-2 sm:p-2.5 lg:p-3 select-none">
@@ -514,7 +514,7 @@
 
         <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
         <div class="flex justify-center -my-0.5">
-            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click to hide or show the controls; drag up or down to slide them">▲</button>
+            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click or press Enter to hide or show the controls; drag up or down (or use the arrow keys) to slide them" aria-label="Controls panel">▲</button>
         </div>
 
         <div class="flex flex-col gap-1.5">
@@ -995,7 +995,7 @@
             </div>
         </section>
 
-        <button type="button" id="telemetryTab" class="edge-tab edge-tab-v" aria-expanded="true" aria-controls="telemetrySidebar" title="Click to hide or show the telemetry; drag left or right to slide it">⇥</button>
+        <button type="button" id="telemetryTab" class="edge-tab edge-tab-v" aria-expanded="true" aria-controls="telemetrySidebar" title="Click or press Enter to hide or show the telemetry; drag left or right (or use the arrow keys) to slide it" aria-label="Telemetry panel">⇥</button>
         <aside id="telemetrySidebar" class="xl:col-span-3 flex flex-col gap-2 min-h-0 overflow-y-auto">
             <div class="console-facia rounded-xl p-2.5 flex-1 flex flex-col justify-between gap-2">
                 <div class="space-y-2">
@@ -2459,7 +2459,16 @@
                 }
                 resizeAndRender();
             });
-            tab.addEventListener("pointercancel", () => { drag = null; });
+            tab.addEventListener("pointercancel", () => { drag = null; resizeAndRender(); });
+            // Keyboard: Enter/Space arrive as a click with detail 0 (a mouse click has detail >= 1 and was already handled on pointerup, so no double toggle).
+            tab.addEventListener("click", (e) => { if (e.detail === 0) setControls(body.style.height !== "" ? null : 0); resizeAndRender(); });
+            tab.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    const full = body.scrollHeight, cur = body.style.height === "" ? full : body.offsetHeight;
+                    setControls(cur + (e.key === "ArrowDown" ? 40 : -40)); resizeAndRender();
+                }
+            });
             window.GraphLordPanels = Object.assign(window.GraphLordPanels || {}, { setControls });
 
             const main = document.getElementById("mainGrid");
@@ -2502,6 +2511,13 @@
                 if (!d.moved) setTele(!side.classList.contains("hidden"));
             });
             ttab.addEventListener("pointercancel", () => { td = null; });
+            ttab.addEventListener("click", (e) => { if (e.detail === 0) setTele(!side.classList.contains("hidden")); });
+            ttab.addEventListener("keydown", (e) => {
+                if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+                e.preventDefault();
+                if (side.classList.contains("hidden")) { if (e.key === "ArrowLeft") setTele(false, teleW); return; }
+                setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
+            });
             window.addEventListener("resize", place);
             window.GraphLordPanels.setTelemetry = setTele;
             place();
@@ -3515,6 +3531,14 @@
                     count.title = state.searchLabel + (vis === total ? "" : " — " + (total - vis) + " hidden by the current filters");
                 } else count.textContent = "";
             }
+            // The list is fixed-position so a part-slid (overflow hidden) controls block cannot clip it.
+            function positionList() {
+                if (list.hidden) return;
+                const r = (input.closest("#searchBox") || input).getBoundingClientRect();
+                list.style.position = "fixed"; list.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 350)) + "px"; list.style.top = r.bottom + 2 + "px";
+                list.style.maxHeight = Math.max(120, window.innerHeight - r.bottom - 16) + "px";
+            }
+            window.addEventListener("resize", positionList);
             function closeList() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; input.removeAttribute("aria-activedescendant"); }
             function render() {
                 const raw = input.value;
@@ -3534,7 +3558,7 @@
                         li.append(a, c); list.appendChild(li);
                     });
                 }
-                list.hidden = false; input.setAttribute("aria-expanded", "true"); setActive(shown.length ? 0 : -1);
+                list.hidden = false; positionList(); input.setAttribute("aria-expanded", "true"); setActive(shown.length ? 0 : -1);
             }
             function setActive(i) {
                 active = i;
