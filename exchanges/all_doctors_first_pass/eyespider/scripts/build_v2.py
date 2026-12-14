@@ -1,3 +1,4 @@
+import os
 """Build the version 2 working JSON files from the staged master beats.
 Run from /home/claude/af_wt:  python3 /home/claude/eyespider_scripts/build_v2.py
 Reads: docs/eyespider_combined_list/master_story_list_v0.1.0.csv, master_beats_v0.1.0.csv, data/*.json, first-pass CSVs.
@@ -308,6 +309,20 @@ if os.path.exists(P2C):
         p2_applied['cast'] += 1
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
+    if fname == 'doctor_01.json' and os.path.exists(D + 'first_doctor_interlude_moves_v1.csv'):
+        # The Dude, 14 Dec 2026: John and Gillian stories and solo (blank-cast) First Doctor stories move to the Massacre interlude, after The Massacre.
+        mv = {r['beat id']: r['class'] for r in csv.DictReader(open(D + 'first_doctor_interlude_moves_v1.csv', encoding='utf-8-sig'))}
+        anchor_id = 'V2-FIRSTD-0397'
+        moved = [x for x in beats if x['id'] in mv]; rest = [x for x in beats if x['id'] not in mv]
+        pos = next(i for i, x in enumerate(rest) if x['id'] == anchor_id) + 1
+        beats = rest[:pos] + moved + rest[pos:]
+        for x in moved:
+            x['v2']['masterOrderBeforeMove'] = x['v2'].get('masterOrder'); x['v2']['interludeMove'] = mv[x['id']]
+            if 'massacre-interlude' not in x['flags']: x['flags'] = list(x['flags']) + ['massacre-interlude']
+        k = 0
+        for x in beats:
+            if x['v2'].get('masterOrder') is not None: k += 1; x['v2']['masterOrder'] = k
+        stats['moved to the Massacre interlude'] = len(moved)
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
     h['datasetType'] = 'conformed'
