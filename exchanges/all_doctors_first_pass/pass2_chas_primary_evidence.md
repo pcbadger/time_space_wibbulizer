@@ -13,3 +13,15 @@ This is an evidence record. Populated fields: 0. Retain both beat IDs and existi
 ## Donor comparison, 14 December 2026
 
 At the pinned #39 head, `data/doctor_09.json` includes both rows. Beat `166` is the titled War debut and has a Cass bandolier note and legacy `companions: Solo`. Its category is `mini`, while its master media says `Prose`. `V2-WARDOC-0002` is the TV listing, with no source IDs, and borrows the same date and coordinate from `166`. The shared fields therefore do not independently corroborate each other. Only the TV row has assignments in the pass 2 export. The official whole-short credits do not imply Cass was present at the War debut. Keep the Cass candidate scoped to the whole-short listing pending disposition review. Preserve both IDs, the legacy Solo value, and the existing date and location. No populated values in this update.
+
+## Forged in Fire, 14 December 2026
+
+The pinned assignment CSV assigns date, location and cast to Chas on each of the three rows below. I matched the audio titles and War Doctor to the [Big Finish release, About, chapters 1.1–1.3](https://www.bigfinish.com/releases/v/doctor-who-the-war-doctor-begins-forged-in-fire-2363). The June 2021 release date is publication metadata.
+
+| Beat | Before | Evidence and disposition |
+| --- | --- | --- |
+| row1157, Light the Flame | Inferred unnamed location, y 12.42, year 2462, blank cast | Karn is a location candidate from the chapter synopsis. Check the episode or excerpt for the opening location and scope before assigning a coordinate. |
+| row1158, Lion Hearts | Inferred unnamed location, y 12.42, year 2460, blank cast | Gallifrey is a reference to faction or origin in the synopsis. The mission setting remains unresolved. Biroc and Tamasan are named, but neither has an exact cast-list entry. |
+| row1159, The Shadow Squad | Inferred unnamed location, y 12.42, year 2459, blank cast | Tamasan and the Dalek Time Strategist are chapter leads, with no exact cast-list entries under those names. No location established from the synopsis. |
+
+The listing supplies no diegetic year for these chapters. I retain all three dates as inferred and keep coordinates and cast unchanged. These are source findings only, with zero populated fields.
