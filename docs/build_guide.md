@@ -1218,3 +1218,7 @@ Chas asked for independent research on the seven beats whose two neighbours diff
 ## Search box (index.html, `GraphLordSearch`)
 
 A search box sits in the controls row before the FOES selector. Typing two or more characters suggests, in groups, Story titles, Places, People, Monsters and Dates (a year, or a range such as `1990-2000`), plus "Anything containing" a text search over title, location, date label, era, Doctor, event, note, cast and monsters (every word must match). A group with an exact name match is listed first. Place and person names are also indexed by base name, so "Cardiff (1960)" counts under "Cardiff". Choosing a suggestion (click, or Arrow keys and Enter) highlights every matching node with a cyan ring and dims the rest; the counter shows "N nodes" (N of M when filters hide some), the arrows step through matches, and the cross or Esc clears. Choosing a story from the inspector clears the search. Matches highlight in the main plot only, not in Zoom. Tests: `tools/test_search.py`.
+
+## Edge tabs (index.html, `GraphLordPanels`)
+
+The old HIDE CONTROLS and HIDE TELEMETRY buttons are gone. A tab with an arrow sits centred under the controls rows (▲/▼) and another on the left edge of the telemetry panel (⇥/⇤, wide screens only). Click hides or shows; dragging slides (controls up/down, telemetry left/right, 15 to 60 percent of the width). The plot control bar (step, plot, zoom, pulse and sonification buttons, SPD, LINE and the debug button) is outside the collapsible block and always visible. Tests: `tools/test_panels.py`.

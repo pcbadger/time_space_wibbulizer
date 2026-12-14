@@ -274,6 +274,18 @@
             50% { opacity: 1; transform: translateY(-2px); }
         }
         .hex-crystal-pulse { animation: rotorPulse 3.2s ease-in-out infinite; }
+
+        .edge-tab { background:#334155; color:#7dd3fc; border:1px solid rgba(148,163,184,.6); font-size:10px; line-height:1; cursor:pointer; padding:0; touch-action:none; user-select:none; z-index:40; }
+        .edge-tab:hover { background:#475569; }
+        .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
+        .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
+        #mainGrid { position:relative; }
+        @media (min-width:1280px) {
+            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,25%); }
+            #mainGrid.tele-var > section, #mainGrid.tele-var > aside { grid-column:auto; }
+            #mainGrid.tele-var.tele-off { grid-template-columns:minmax(0,1fr); }
+        }
+        @media (max-width:1279px) { .edge-tab-v { display:none; } }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-2 sm:p-2.5 lg:p-3 select-none">
@@ -345,18 +357,6 @@
                             📂 LOAD JSON
                         </button>
                     </div>
-                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2" title="Toggle Debug Tools (Load CSS / Load JSON)">
-                        <span class="relative inline-flex items-center justify-center leading-none">
-                            <span>🐞</span>
-                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
-                        </span>
-                    </button>
-                    <button id="btnToggleControls" class="console-key bg-slate-700 text-sky-300 hover:bg-slate-600 border border-slate-500/70">
-                        HIDE CONTROLS ▲
-                    </button>
-                    <button id="btnToggleSidebar" class="console-key bg-slate-700 text-amber-300 hover:bg-slate-600 border border-slate-500/70">
-                        HIDE TELEMETRY ⇥
-                    </button>
                 </div>
             </div>
         </div>
@@ -510,7 +510,14 @@
                     <button type="button" id="toggleLabels" aria-pressed="true" aria-label="Toggle labels" title="Toggle labels" class="console-key bg-sky-700">🏷️</button><select id="labelMode" aria-label="Label density" class="bg-slate-900 text-slate-200"><option value="auto">AUTO</option><option value="key">KEY</option><option value="all">ALL</option></select>
                 </div>
             </div>
+        </div>
 
+        <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
+        <div class="flex justify-center -my-0.5">
+            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click to hide or show the controls; drag up or down to slide them">▲</button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
             <div class="flex flex-wrap items-stretch gap-1.5">
                 <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap shrink-0">
@@ -539,6 +546,12 @@
                         <input id="lineWidthSlider" type="range" min="0.5" max="2.5" step="0.1" value="1.0" class="w-11 accent-sky-400 cursor-pointer h-1.5">
                         <span id="lineWidthVal" class="font-mono-tech text-[9px] text-sky-300 w-6 text-right">1.0×</span>
                     </div>
+                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2" title="Toggle Debug Tools (Load CSS / Load JSON)">
+                        <span class="relative inline-flex items-center justify-center leading-none">
+                            <span>🐞</span>
+                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
+                        </span>
+                    </button>
                 </div>
 
                 <!-- Full-Size Era-Specific Interactive Console Greeblie Strips Filling Remaining Row Space -->
@@ -862,7 +875,7 @@
         </div>
     </header>
 
-    <main class="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch">
+    <main id="mainGrid" class="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch tele-var">
         <section id="chartSection" class="xl:col-span-9 console-facia rounded-xl p-2 sm:p-2.5 flex flex-col gap-1.5 min-h-[430px] lg:min-h-0">
             <div class="flex items-stretch gap-2 flex-1 min-h-0">
                 <div class="recess-bay rounded-lg px-1.5 py-1.5 flex flex-col items-center justify-between shrink-0 w-24 gap-1">
@@ -982,6 +995,7 @@
             </div>
         </section>
 
+        <button type="button" id="telemetryTab" class="edge-tab edge-tab-v" aria-expanded="true" aria-controls="telemetrySidebar" title="Click to hide or show the telemetry; drag left or right to slide it">⇥</button>
         <aside id="telemetrySidebar" class="xl:col-span-3 flex flex-col gap-2 min-h-0 overflow-y-auto">
             <div class="console-facia rounded-xl p-2.5 flex-1 flex flex-col justify-between gap-2">
                 <div class="space-y-2">
@@ -2405,27 +2419,93 @@
                 : "console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2";
         });
 
-        document.getElementById("btnToggleControls").addEventListener("click", (e) => {
-            state.controlsCollapsed = !state.controlsCollapsed;
-            document.getElementById("collapsibleControlsBody").classList.toggle("hidden", state.controlsCollapsed);
-            document.getElementById("themeControlBay").classList.toggle("hidden", state.controlsCollapsed);
-            document.getElementById("doctorControlBay").classList.toggle("hidden", state.controlsCollapsed);
-            document.getElementById("mediaControlBay").classList.toggle("hidden", state.controlsCollapsed);
+        // ---- Edge tabs: click toggles, drag slides ----
+        (function () {
+            const body = document.getElementById("collapsibleControlsBody");
+            const tab = document.getElementById("controlsTab");
+            const bays = ["themeControlBay", "doctorControlBay"].map((id) => document.getElementById(id));
             const compact = document.getElementById("compactPlaybackGroup");
-            compact.classList.toggle("hidden", !state.controlsCollapsed);
-            compact.classList.toggle("flex", state.controlsCollapsed);
-            e.currentTarget.textContent = state.controlsCollapsed ? "RESTORE CONTROLS ▼" : "HIDE CONTROLS ▲";
-            resizeAndRender();
-        });
+            const setBays = (hide) => bays.forEach((b) => b && b.classList.toggle("hidden", hide));
+            function setControls(h) {   // h = px height, or null for natural (open)
+                const full = h === null || h >= body.scrollHeight - 2;
+                if (full) { body.style.height = ""; body.style.overflow = ""; body.classList.remove("hidden"); }
+                else { body.style.overflow = "hidden"; body.style.height = Math.max(0, h) + "px"; body.classList.toggle("hidden", h <= 2); }
+                state.controlsCollapsed = !full && h <= 2;
+                setBays(state.controlsCollapsed);
+                tab.textContent = full ? "▲" : "▼";
+                tab.setAttribute("aria-expanded", full ? "true" : "false");
+                if (compact) { compact.classList.add("hidden"); compact.classList.remove("flex"); }
+            }
+            let drag = null;
+            tab.addEventListener("pointerdown", (e) => {
+                body.classList.remove("hidden");
+                drag = { y: e.clientY, h0: body.offsetHeight, moved: false, wasHidden: state.controlsCollapsed };
+                if (drag.wasHidden) { body.style.overflow = "hidden"; body.style.height = "0px"; }
+                try { tab.setPointerCapture(e.pointerId); } catch (_) {}
+            });
+            tab.addEventListener("pointermove", (e) => {
+                if (!drag) return;
+                if (!drag.moved && Math.abs(e.clientY - drag.y) < 4) return;
+                drag.moved = true;
+                setControls(drag.h0 + (e.clientY - drag.y));
+                resizeAndRender();
+            });
+            tab.addEventListener("pointerup", (e) => {
+                if (!drag) return;
+                const d = drag; drag = null;
+                if (!d.moved) {
+                    if (body.style.height !== "") setControls(null);   // collapsed or part-slid: open fully
+                    else setControls(0);
+                }
+                resizeAndRender();
+            });
+            tab.addEventListener("pointercancel", () => { drag = null; });
+            window.GraphLordPanels = Object.assign(window.GraphLordPanels || {}, { setControls });
 
-        document.getElementById("btnToggleSidebar").addEventListener("click", (e) => {
-            const sidebar = document.getElementById("telemetrySidebar"), chart = document.getElementById("chartSection");
-            const hidden = sidebar.classList.toggle("hidden");
-            chart.classList.toggle("xl:col-span-9", !hidden);
-            chart.classList.toggle("xl:col-span-12", hidden);
-            e.currentTarget.textContent = hidden ? "⇤ RESTORE TELEMETRY" : "HIDE TELEMETRY ⇥";
-            resizeAndRender();
-        });
+            const main = document.getElementById("mainGrid");
+            const side = document.getElementById("telemetrySidebar");
+            const ttab = document.getElementById("telemetryTab");
+            let teleW = 25;   // percent of the grid
+            const place = () => {
+                const off = side.classList.contains("hidden");
+                const w = off ? 0 : teleW;
+                main.style.setProperty("--tele-w", teleW + "%");
+                main.classList.toggle("tele-off", off);
+                ttab.style.right = off ? "0px" : "calc(" + w + "% - 0px)";
+                ttab.style.borderRadius = off ? "8px 0 0 8px" : "8px 0 0 8px";
+                ttab.textContent = off ? "⇤" : "⇥";
+                ttab.setAttribute("aria-expanded", off ? "false" : "true");
+                // sidebar is in the grid: when shown the tab sits on its left edge
+                if (!off) { const sr = side.getBoundingClientRect(), mr = main.getBoundingClientRect(); if (sr.width) ttab.style.right = (mr.right - sr.left + 1) + "px"; }
+            };
+            const setTele = (off, w) => {
+                if (w != null) teleW = Math.min(60, Math.max(15, w));
+                side.classList.toggle("hidden", !!off);
+                const chart = document.getElementById("chartSection");
+                chart.classList.toggle("xl:col-span-9", !off); chart.classList.toggle("xl:col-span-12", !!off);
+                place(); resizeAndRender(); requestAnimationFrame(place);
+            };
+            let td = null;
+            ttab.addEventListener("pointerdown", (e) => { td = { x: e.clientX, w0: teleW, moved: false, wasOff: side.classList.contains("hidden") }; try { ttab.setPointerCapture(e.pointerId); } catch (_) {} });
+            ttab.addEventListener("pointermove", (e) => {
+                if (!td) return;
+                if (!td.moved && Math.abs(e.clientX - td.x) < 4) return;
+                td.moved = true;
+                const mw = main.getBoundingClientRect().width || 1;
+                const w = td.w0 - ((e.clientX - td.x) / mw) * 100;   // dragging left widens
+                if (td.wasOff) { td.wasOff = false; td.w0 = 15; td.x = e.clientX; teleW = 15; }
+                setTele(false, w);
+            });
+            ttab.addEventListener("pointerup", () => {
+                if (!td) return;
+                const d = td; td = null;
+                if (!d.moved) setTele(!side.classList.contains("hidden"));
+            });
+            ttab.addEventListener("pointercancel", () => { td = null; });
+            window.addEventListener("resize", place);
+            window.GraphLordPanels.setTelemetry = setTele;
+            place();
+        })();
 
         function updateDoctorButtonsUI() {
             const docBtnMap = [
