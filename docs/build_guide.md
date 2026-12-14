@@ -928,9 +928,11 @@ Titles are normalised as in 7.52. A fuzzy match is accepted, but every value tak
 **Source order, per story.** Take the beat's story and search these in order. The story text comes first because it takes precedence over every other source.
 
 1. The story text (the text sources listed below).
-2. The planets list (Tardis Wiki planets visited, see 8.7a). It gives locations only.
-3. The timeline text file (`theory_timeline_extract_v1.txt`, from the Tardis Wiki Theory Timeline pages).
-4. The fan wiki (Tardis Fandom) page for the story.
+2. The fan wiki page for the story, read from a wiki dump (Special:Export wikitext: infobox `setting`, `doctor`, `companions`, `featuring`, `enemy`, the page's century, place and story tags, and the plot text) or, where no dump page exists, from the live page on tardis.wiki.
+3. The planets list (Tardis Wiki planets visited, see 8.7a). It gives locations only.
+4. The timeline text file (`theory_timeline_extract_v1.txt`, from the Tardis Wiki Theory Timeline pages).
+
+Trust ranking (The Dude, 14 Dec 2026, 09:29): the story text is the most trusted source; outside the story text, the wiki dumps are the most trusted sources available, because the people who write them are careful researchers. That is why the wiki dump now sits second. Earlier pass 2 fills from the planets list or the timeline (the first tranche, before the wiki step) are provisional: where the wiki dump disagrees with one, the wiki value replaces it and the beat's note records the old value and its source. A wiki value that is only a century or a range does not replace a precise value from the planets list or the timeline unless the two disagree; it is recorded as a lead instead.
 
 For each source, once a listing for the story is found, read it for a date and a location. If it gives one, fill that field and record the source and the line or reference it came from. If it gives none, move to the next source. Carry on until both fields are filled or the sources run out. When both are filled, go to the next story. If a later source disagrees with a value already filled from an earlier source, keep the earlier value and note the disagreement in the beat's note.
 
@@ -960,7 +962,7 @@ How it is built: fills live in `docs/eyespider_combined_list/pass2_cast_v1.csv` 
 - Novels (epub): Past Doctor Adventures 76, Eighth Doctor Adventures 74, New Adventures 61, Missing Adventures 33, and New Series Adventures 31 (numbers 1 to 22 and 34 to 42 only).
 - Short stories (epub): 6 files (including Feast of the Stone, The Night after Hallowe'en, Snowfall, Blind Fury and two Steven Moffat pieces).
 
-Stories without text in these sources, such as other BBC Books ranges, Target novelisations, Short Trips and Decalogs, go straight to the planets list, the timeline and the wiki. Lance Parkin's Ahistory is not used in this phase (The Dude holds volume 1 only and it is hard to scan; later phases may add it).
+Stories without text in these sources, such as other BBC Books ranges, Target novelisations, Short Trips and Decalogs, go straight to the wiki, the planets list and the timeline. Lance Parkin's Ahistory is not used in this phase (The Dude holds volume 1 only and it is hard to scan; later phases may add it).
 
 **No pilot; division of work (The Dude, 14 Dec 2026).** Pass 2 runs live. Once Chas and Clive have agreed the method, they divide the beats between them and run it. The novels, annuals and short stories are held by Clive only, are not committed to git (they stay out of the repository), and are checked first; Chas works on the stories that have no text and on the wiki, planets list and timeline checks, and reads back Clive's fills. The split is recorded in the PR for the pass.
 
