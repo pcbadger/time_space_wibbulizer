@@ -1477,7 +1477,7 @@
 
         function beatMatchesCompanion(beat, compFilter) {
             if (!compFilter || compFilter === "none" || compFilter === "all") return true;
-            const crewText = String(beat.friends ?? beat.companions ?? "").toLowerCase();
+            const crewText = `${beat.friends || ""};${beat.companions || ""}`.toLowerCase();
             const eventText = String(beat.event || "").toLowerCase();
             const noteText = String(beat.note || "").toLowerCase();
             const combined = crewText;
@@ -1487,7 +1487,7 @@
             }
             const worldline = COMPANION_WORLDLINES.find((c) => c.id === compFilter);
             const tokens = worldline?.matchTokens || [compFilter];
-            return tokens.some(tok=>combined.split(/[,;]/).some(n=>n.trim()===String(tok).toLowerCase().trim()));
+            return tokens.some(tok=>{const t=String(tok).toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),re=new RegExp("(^|[^a-z0-9])"+t+"($|[^a-z0-9])");return combined.split(/[,;]/).some(n=>re.test(n.replace(/\s*\(.*?\)/g,"").trim()));});
         }
 
         function getFilteredBeats() {
