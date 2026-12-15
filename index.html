@@ -281,12 +281,18 @@
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
         @media (min-width:1280px) {
-            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,25%); }
+            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,13.75%); }
             #mainGrid.tele-var > section, #mainGrid.tele-var > aside { grid-column:auto; }
             #mainGrid.tele-var.tele-off { grid-template-columns:minmax(0,1fr); }
         }
         @media (max-width:1279px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
-    </style>
+    
+        header.console-facia { position:relative; }
+        #controlsTab { position:absolute; left:50%; top:100%; transform:translateX(-50%); z-index:45; }
+        .era-strip { position:relative; }
+        .greeblie-bank { position:absolute; right:0; top:50%; transform:translateY(-50%); visibility:hidden; }
+        .greeblie-bank.greeblie-fits { visibility:visible; }
+</style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-2 sm:p-2.5 lg:p-3 select-none">
 
@@ -875,7 +881,7 @@
             </div>
         </div>
         <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
-        <div class="flex justify-center -my-0.5">
+        <div style="display:contents">
             <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click or press Enter to hide or show the controls; drag up or down (or use the arrow keys) to slide them" aria-label="Controls panel">▲</button>
         </div>
     </header>
@@ -1558,6 +1564,7 @@
             return map[beat.doctor] || map[beat.series] || "#38bdf8";
         }
 
+        function displayStoryTitle(title) { return String(title || "").trim(); }
         function getStoryBaseName(title) { return String(title || "").split("(")[0].trim().toLowerCase(); }
 
         function isBeatHighlighted(beat) {
@@ -2053,7 +2060,7 @@
                 for(const item of labelCandidates){
                     if(occupied.length>=budget&&!item.selected)break;
                     if(state.labelMode==="key"&&item.priority<70)continue;
-                    const p=item.pt, text=`${p.beatId} ${p.title.split("(")[0].trim()}`;
+                    const p=item.pt, text=`${displayStoryTitle(p.title).split("(")[0].trim()}`;
                     ctx.font=(item.selected?"bold 10.5px ":"9.5px ")+monoFont;
                     const w=ctx.measureText(text).width,x=Math.max(plot.left,Math.min(p.px+8,plot.right-w)),y=Math.max(plot.top+12,Math.min(p.py-5,plot.bottom));
                     const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13))continue;
@@ -2172,7 +2179,7 @@
             document.getElementById("insEra").textContent = beat.era;
             const titleEl = document.getElementById("insTitle");
             const isStoryActive = state.highlightedStoryName && getStoryBaseName(beat.title) === state.highlightedStoryName;
-            titleEl.textContent = isStoryActive ? `★ ${beat.beatId}. ${beat.title}` : `${beat.beatId}. ${beat.title}`;
+            titleEl.textContent = isStoryActive ? `★ ${displayStoryTitle(beat.title)}` : displayStoryTitle(beat.title);
             titleEl.classList.toggle("text-amber-300", Boolean(isStoryActive));
             titleEl.classList.toggle("text-white", !isStoryActive);
             document.getElementById("insLocation").textContent = beat.location;
@@ -2224,7 +2231,7 @@
             list.forEach((b) => {
                 const opt = document.createElement("option");
                 opt.value = b.beatId;
-                opt.textContent = `[${b.beatId}] ${b.title} (${compactYearLabel(b)})`;
+                opt.textContent = `${displayStoryTitle(b.title)} (${compactYearLabel(b)})`;
                 select.appendChild(opt);
             });
             if (list.length > 0 && list.some((b) => b.beatId === state.selectedBeatId)) select.value = state.selectedBeatId;
@@ -2263,7 +2270,7 @@
                 tooltip.classList.remove("hidden");
                 document.getElementById("ttBadge").textContent = hit.series || hit.doctor;
                 document.getElementById("ttCoords").textContent = `Y: ${Number(hit.y ?? 0).toFixed(3)}`;
-                document.getElementById("ttTitle").textContent = `${hit.beatId}. ${hit.title}`;
+                document.getElementById("ttTitle").textContent = displayStoryTitle(hit.title);
                 document.getElementById("ttSub").textContent = `${hit.location} • ${compactYearLabel(hit)}`;
                 document.getElementById("ttComp").textContent = `Crew: ${hit.castUnknown ? "unknown" : (hit.friends || hit.companions)}`;
             } else {
@@ -2491,7 +2498,7 @@
             const main = document.getElementById("mainGrid");
             const side = document.getElementById("telemetrySidebar");
             const ttab = document.getElementById("telemetryTab");
-            let teleW = 25;   // percent of the grid
+            let teleW = 13.75;   // percent of the grid
             const place = () => {
                 const off = side.classList.contains("hidden");
                 const w = off ? 0 : teleW;
@@ -2505,7 +2512,7 @@
                 if (!off) { const sr = side.getBoundingClientRect(), mr = main.getBoundingClientRect(); if (sr.width) ttab.style.right = (mr.right - sr.left + 1) + "px"; }
             };
             const setTele = (off, w) => {
-                if (w != null) teleW = Math.min(60, Math.max(15, w));
+                if (w != null) teleW = Math.min(60, Math.max(10, w));
                 side.classList.toggle("hidden", !!off);
                 const chart = document.getElementById("chartSection");
                 chart.classList.toggle("xl:col-span-9", !off); chart.classList.toggle("xl:col-span-12", !!off);
@@ -2532,7 +2539,7 @@
                 if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
                 e.preventDefault();
                 if (side.classList.contains("hidden")) { if (e.key === "ArrowLeft") setTele(false, teleW); return; }
-                if (e.key === "ArrowRight" && teleW <= 15) setTele(true); else setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
+                if (e.key === "ArrowRight" && teleW <= 10) setTele(true); else setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
             });
             window.addEventListener("resize", place);
             window.GraphLordPanels.setTelemetry = setTele;
@@ -2980,6 +2987,24 @@
                     el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();el.click();}});
                 });
             });
+            // Fit decoration into unused horizontal gaps, never into a new row.
+            const fitBanks=()=>{
+                strips.forEach(strip=>{
+                    const bank=strip.querySelector(".greeblie-bank");
+                    if(!bank||!strip.getClientRects().length)return;
+                    const bounds=strip.getBoundingClientRect();
+                    const children=[...strip.children].filter(el=>el!==bank&&el.getClientRects().length).map(el=>el.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
+                    let left=bounds.left+8,best=null;
+                    for(const rect of children.concat([{left:bounds.right-8,right:bounds.right-8}])){
+                        if(rect.left-left>=bank.offsetWidth+8)best=left+4;
+                        left=Math.max(left,rect.right);
+                    }
+                    bank.classList.toggle("greeblie-fits",best!==null);
+                    if(best!==null){bank.style.left=(best-bounds.left)+"px";bank.style.right="auto";}
+                });
+            };
+            const observer=new ResizeObserver(fitBanks);strips.forEach(strip=>observer.observe(strip));
+            window.addEventListener("resize",fitBanks);requestAnimationFrame(fitBanks);
             const reduced=matchMedia("(prefers-reduced-motion: reduce)");
             setInterval(()=>{
                 const visible=strips.filter(el=>el.getClientRects().length);
