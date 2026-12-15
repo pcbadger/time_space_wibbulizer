@@ -181,7 +181,7 @@ Caveats: the title matching was checked by hand for the 51 matches where the fil
 
 Manifest audit (17:30): 40 accepted files drawn at random (seed 11) were checked by hand against their story: all 40 map to the right story (classic serials, series 5 to 12 episodes, two-part stories to their combined rows). Zero faults in 40 gives only a loose bound (the true fault rate could be up to about 7% at 95% confidence), so a larger sample stays on the list. Still to do from the review: keep the cue timestamps privately, and handle inline caption tags explicitly (they are stripped, text kept; sound-description lines are dropped and counted).
 
-### 3.15 Present-day classifier v1, after Chas's 16:43 review (15 Dec 2026, 17:03)
+### 3.15 Present-day classifier (v1 text; superseded by v2 below), after Chas's 16:43 review (15 Dec 2026, 17:03)
 
 `scripts/presentday_v1.py` replaces v0 (section 3.11 is superseded). It reads plot sections only (plot, summary, publisher's summary, synopsis, parts), drops the introduction, notes, continuity, categories and timeline sections, masks all digits, number words, ordinals, months, weekdays and relative-date words, and reports PR-AUC, Brier score, reliability bins and a bootstrap interval, with grouped folds and a fold-local baseline. Fewer stories qualify because many pages have no plot section.
 
@@ -191,6 +191,21 @@ Manifest audit (17:30): 40 accepted files drawn at random (seed 11) were checked
 | Weak (also one source agrees, dependent) | 520 (84) | 0.76 (0.70 to 0.82) | 0.46 (0.16) | 0.172 (0.135) | 85% (84%) |
 
 Reading it: with plot sections only, the ranking signal on the weak labels stays (AUC 0.76) and the strong-label result is not distinguishable from chance (the interval includes 0.5). The Brier score is worse than a constant guess in both sets, and the reliability bins show observed present-day rates of 8%, 28% and 80% for predicted bands 0.2 to 0.4, 0.4 to 0.6 and 0.6 to 0.8: the probabilities are not calibrated (class weighting inflates them). So these numbers are a ranking aid only. As Chas said, the weak result is exploratory (labels depend on our own dates and the wiki), and nothing uncalibrated goes into a date fit. Still to do: calibration on a held-out fold, and a proper audit of masked text samples.
+
+### 3.16 Notes from The Dude (15 Dec 2026, 17:31)
+
+**The Giggle is a multi-Doctor story, not a regular regeneration story (corrected 17:34).** In a normal regeneration story the change comes at the very end or beginning, so the two Doctors are never on screen together and one has a single scene or less. In The Giggle the bi-generation comes about 75% of the way through and both Doctors are on screen together for several scenes in different places, so it follows the multi-Doctor rules, not the regeneration rules. In the app one beat has one Doctor, but one story can have several Doctors, with a beat for each of them. So The Giggle needs a beat per Doctor for the scenes where both appear (the data already has a Fourteenth Doctor row and Fifteenth Doctor rows for it, and PR 61 only moves the two misfiled scenes onto their own Doctors' rows). My first version of this note said a scene can belong to two Doctors; that was wrong, a beat cannot. The bi-generated Fourteenth Doctor is technically not a variant either. Whether every scene already has its beat for each Doctor is a separate check, parked for now; no data was changed for it. Consequence for the date method: the Doctor feature in the prior (section 5) must be taken per beat, not per story, and a multi-Doctor story's beats share one story date.
+
+**More texts are coming.** The Dude is preparing OCR of comics and Doctor Who Magazine, possibly the text of some audio stories, and it will be a good while. They will be added to the private store in the same way (never committed), and the extractor and the text screen rerun when they arrive. They matter for the method because comics, magazines and audios are the large block of stories with no held text (the table in section 3.2).
+
+**Calibration, redone after Chas's 18:00 review (18:10); `presentday_v2.py` replaces v1.** The vectorizer is fitted inside every fit; the inner splits for calibration are family-grouped and use the outer training part only (a Platt map on out-of-fold scores); the uncalibrated unweighted model is reported beside the calibrated one; the constant baseline is the outer-training prevalence in each fold; the intervals bootstrap whole families; bins run to 1.0.
+
+| Label set | Rows (present-day, families) | AUC unweighted / balanced / calibrated | Brier constant / unweighted / balanced / calibrated | Brier gain of calibrated over constant, 95% (families) |
+|---|---|---|---|---|
+| Weak (dependent) | 520 (84, 508) | 0.72 / 0.76 / 0.74 (0.68 to 0.80) | 0.136 / 0.128 / 0.172 / 0.120 | 0.010 to 0.024 |
+| Strong | 99 (15, 96) | 0.50 / 0.62 / 0.37 (0.22 to 0.55) | 0.131 / 0.129 / 0.186 / 0.132 | -0.004 to 0.002 |
+
+Weak labels: the calibrated probabilities beat the fold-local constant by a small margin whose interval stays above zero; most of the gain is in the unweighted model (0.128) and calibration adds about 0.008. Observed present-day rates by predicted band: 6% (0.0 to 0.1), 12%, 27%, 57% (0.3 to 0.4), 80% (0.4 to 0.5, 5 stories), and a handful above (counts of 1 or 2, not interpretable). Strong labels: no signal at all (calibrated AUC 0.37 is below chance, not a result); the strong set is too small. So the earlier "0.118 and 0.75" in my 17:47 note is replaced by these figures. Everything stays exploratory (dependent weak labels), and nothing goes into a date fit.
 
 ### 3.16 Notes from The Dude (15 Dec 2026, 17:31)
 
