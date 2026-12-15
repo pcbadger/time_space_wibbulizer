@@ -423,3 +423,15 @@ Scripts: `docs/clive_method/scripts/classify_tiers.py` (the provisional tier tab
 5. Run the frozen method once on the final test set, then on New Earth, Gridlock and The Beast Below.
 6. Try the undatable stories (Galaxy 4 first) as an abstention test.
 7. Write the derived table. Propose any display or data change only after The Dude has seen the results.
+
+### 3.17 First combination test: text clues plus prior (round 188, exploratory)
+
+`docs/clive_method/scripts/combine_v0.py` multiplies the text extractor's top-5 by the prior's top-5 (weighted product, prior weight w, unseen years get a floor of 2%) on the 122 gold-candidate rows that have both. Counts only; the weights were not fitted, the grid below is a sensitivity check and no setting is chosen. Nothing enters a date fit.
+
+| Rows | Text only (w=0) | w=0.25 | w=0.5 | w=1.0 | Prior only |
+|---|---|---|---|---|---|
+| All 122, top answer / in top 5 | 41% / 67% | 43% / 73% | 43% / 75% | 44% / 77% | 19% / 25% |
+| 42 hand-confirmed | 81% / 100% | 81% / 100% | 79% / 100% | 74% / 98% | 0% / 2% |
+| 34 TV | 26% / 50% | 29% / 62% | 29% / 71% | 35% / 74% | 32% / 41% |
+
+Reading: the prior helps most where the text is thin (TV, top 5 rises 50% to 74%) and hurts where the text is already clear (hand-confirmed top answer falls 81% to 74%). The "text only" top-5 figure is higher than the earlier 61% because the union with the prior's years adds candidates. Present-day probability is not in this test (it is exploratory and has no per-story output yet). Not yet done: family-grouped weight fitting on a dev part with a untouched test, and calibration of the combined percentages.
