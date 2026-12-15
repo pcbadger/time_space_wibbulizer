@@ -133,6 +133,9 @@ while idx < len(lines):
     if kind in ("question", "titleonly"): date, title = ("?" if kind == "question" else ""), header
     else: date, title = split_header(header)
     title = clean_title(title)
+    if kind == "dated" and ("|" in date or len(date) > 45):          # two-column bleed: keep only the trailing date phrase
+        mt = re.search(r"((?:c\.?\s*)?\d[\d,]*(?:\s*(?:BC|AD))?(?:\s*\([^)]*\))?)\s*$", date)
+        if mt: date = mt.group(1)
     if len(title) < 2 or len(title) > 90 or (len(re.findall(r"[A-Za-z]", title)) < 3 and not re.fullmatch(r"\d{1,3}", title)) or (re.match(r"^[\d, \-]*$", title) and not (kind == "dated" and am and re.fullmatch(r"\d{1,3}", title))) or title.startswith("(") or re.match(r"^(DWM|DWW|p\d+)\b", title):
         idx += 1; continue
     ys = years_of(date) if kind == "dated" else []

@@ -66,9 +66,15 @@ def wiki_intervals(text):
         v = int(m.group(1).replace(",", "")); out.append(((-v if m.group(2).upper().startswith("B") else v),) * 2 + ("era",)); used.append(m.span())
     for m in re.finditer(r"(?<![\d,.])(\d{3,4})s\b", s):
         if free(m.start()): v = int(m.group(1)); out.append((v, v + 9, "decade")); used.append(m.span())
-    for m in re.finditer(r"(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d{3,4})(?![\d,]*\s*(?:st|nd|rd|th)\b)(?!\d)", s):
-        if free(m.start()): v = int(m.group(1).replace(",", "")); out.append((v, v, "year"))
+    for m in re.finditer(r"(?<![\d,.])(?<![A-Za-z]-)(?<![A-Za-z])(\d{1,3}(?:,\d{3})+|\d{3,4})(?![\d,]*\s*(?:st|nd|rd|th)\b)(?!\d)", s):
+        if not free(m.start()): continue
+        v = int(m.group(1).replace(",", "")); pre = s[max(0, m.start() - 14):m.start()].lower()
+        if re.search(r"(post|after|since|from)[\s-]*$", pre): out.append((v, v + 200, "bound"))          # "post-1968": a lower bound, not a date
+        elif re.search(r"(pre|before|until)[\s-]*$", pre): out.append((v - 200, v, "bound"))
+        elif re.search(r"(circa|c\.|approx\w*|around|about|roughly)\s*$", pre): out.append((v - 2 * tol(v), v + 2 * tol(v), "approx"))
+        else: out.append((v, v, "year"))
     return out
+STRONG = {"year", "era", "deep"}
 def near_interval(y, lo, hi):
     if lo <= y <= hi: return True
     edge = lo if y < lo else hi
@@ -165,7 +171,7 @@ def text_held(k):
 media_by_title = collections.defaultdict(set)      # media in which a title is a distinct work (an adaptation of the same-titled story is the same work)
 for (media, k) in stories:
     if fam.get((k, media)) == k: continue
-    media_by_title[k].add(media)
+    media_by_title[k].add("Novel" if media == "Prose" else media)
 for k, ms in media_by_title.items():                  # a prose or video row with the same title as a TV story is taken to be that story's adaptation, not a different work
     if "TV" in ms: ms -= {"Prose", "Novel", "Video"}
 
@@ -181,7 +187,7 @@ for (media, k), s in sorted(stories.items()):
     if cand:
         ok = [e for e in cand if (media in CAPS_MEDIA) == ah_caps(e)]
         same_style = {m for m in media_by_title[k] if (m in CAPS_MEDIA) == (media in CAPS_MEDIA)}
-        if len(same_style) > 1 and (media in same_style): ah_status = "ambiguous medium"
+        if len(same_style) > 1 and (("Novel" if media == "Prose" else media) in same_style): ah_status = "ambiguous medium"
         elif not ok: ah_status = "none"
         else:
             for e in ok:
@@ -198,13 +204,20 @@ for (media, k), s in sorted(stories.items()):
     ah_ok = bool(ahy) and any(near_interval(y, a, a) for y in ours for a in ahy)
     wk_ok = bool(wiv) and ours_in_iv(wiv)
     mutual = bool(ahy) and bool(wiv) and any(near_interval(a, lo, hi) for a in ahy for lo, hi, _ in wiv)
+    strong = mutual and any(kd in STRONG and near_interval(a, lo, hi) for a in ahy for lo, hi, kd in wiv) and any(kd in STRONG and near_interval(y, lo, hi) for y in ours for lo, hi, kd in wiv)
+    ahc = 1                                                       # clusters of AHistory years: a title AHistory dates in several places is not one clean label
+    for a_, b_ in zip(sorted(set(ahy)), sorted(set(ahy))[1:]):
+        if b_ - a_ > 2 * tol(a_): ahc += 1
+    if ahc > 1 and ah_status == "matched": ah_status = "several dates"
     th, via = text_held(k)
     prov = collections.Counter(s["prov"]).most_common(1)[0][0] if s["prov"] else "unknown"
     u = [x for x in und_by.get(k, []) if media in UND.get(x["medium_group"], set())]
     # tier
     if ah_status == "ambiguous medium" or wk_status == "ambiguous pages": tier = "quarantined (ambiguous match)"
+    elif ah_status == "several dates" and clusters == 1: tier = "AHistory several periods, ours one"     # a possible missing scene of ours, or two different works with one title
     elif u: tier = "AHistory undatable" + (" (part)" if u[0]["scope"].startswith("part") else "")
     elif clusters > 1: tier = "multi-period (needs scene work)"
+    elif mutual and (ah_ok and wk_ok) and not strong: tier = "agree at coarse level only"
     elif mutual and (ah_ok and wk_ok): tier = "gold candidate" if th else ("silver candidate" if pw >= 150 else "agreeing, thin wiki page")
     elif mutual: tier = "sources agree, ours differs"
     elif ahy and wiv: tier = "sources conflict"
@@ -213,7 +226,7 @@ for (media, k), s in sorted(stories.items()):
     rows.append({"story_id": media + "|" + k, "title": sorted(s["titles"])[0], "media": media, "doctors": "; ".join(sorted(s["doctors"]))[:60], "master_rows": len(s["rows"]),
                  "family": ";".join(sorted(alias.get(k, set())))[:60], "ours_years": ";".join(str(round(y)) for y in ours[:6]), "ours_provenance": prov, "periods": clusters,
                  "ahistory_status": ah_status, "ahistory_ids": ";".join(ah_ids[:4]), "ahistory_years": ";".join(map(str, ahy[:5])), "ahistory_matches_ours": ah_ok,
-                 "wiki_status": wk_status, "wiki_page": pg, "wiki_intervals": ";".join(f"{a}..{b}" for a, b, _ in wiv[:5]), "wiki_matches_ours": wk_ok, "ahistory_wiki_agree": mutual,
+                 "wiki_status": wk_status, "wiki_page": pg, "wiki_intervals": ";".join(f"{a}..{b}" for a, b, _ in wiv[:5]), "wiki_matches_ours": wk_ok, "ahistory_wiki_agree": mutual, "agreement_strength": ("year-level" if strong else "coarse" if mutual else ""),
                  "plot_words": pw, "text_held": th, "text_via_alias": ";".join(via), "text_checked": s["text_checked"], "ahistory_undatable": bool(u), "tier": tier})
     if tier.startswith("quarantined"): quarantine.append([media + "|" + k, ah_status, wk_status, ";".join(pages)[:120]])
 

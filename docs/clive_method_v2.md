@@ -61,28 +61,32 @@ Three kinds of label, kept apart:
 
 Only the first two can be a test label. Text held on disk is not text confirmed: gold needs a recorded reading of the relevant scene.
 
-### 3.2 Tier counts from the rebuilt classifier (version 2, 15 Dec 2026, 13:48)
+### 3.2 Tier counts from the rebuilt classifier (version 2, audited once, 15 Dec 2026, 13:55)
 
-Built on the new AHistory parse (925 dated headings, 708 titles) and the rebuilt classifier (`docs/clive_method/scripts/classify_tiers_v2.py`, output `docs/clive_method/story_tiers_v2.csv`, run record `story_tiers_v2_run.json`). These are still candidates, not verified labels: the classifier has been run, but it has not yet been audited by hand against sampled stories, and no text reading has been recorded (zero stories are text-checked). They supersede the first-pass counts (173, 29, 53, 71, 548, 1,368 and 4,101), which came from `story_tiers_v1.csv` and are kept only for the record.
+Built on the new AHistory parse (925 dated headings, 708 titles) and the rebuilt classifier (`docs/clive_method/scripts/classify_tiers_v2.py`; output `docs/clive_method/story_tiers_v2.csv`, `story_tiers_v2_quarantine.csv`, run record `story_tiers_v2_run.json`). These are still candidates, not verified labels: no text reading has been recorded (no gold candidate is text-checked except one story whose date already came from its text). They supersede the first-pass counts (173, 29, 53, 71, 548, 1,368 and 4,101), which came from `story_tiers_v1.csv` and are kept only for the record.
 
 | Tier | Meaning | Stories |
 |---|---|---|
-| Gold candidate | AHistory and the wiki agree with each other and with our date, one period, a text held | 149 |
-| Silver candidate | The same, no text, wiki plot of 150 or more words | 36 |
-| Agreeing, thin wiki page | The same, no text, wiki plot under 150 words | 56 |
+| Gold candidate | AHistory and the wiki agree with each other at year level and with our date, one period, a text held | 125 |
+| Silver candidate | The same, no text, wiki plot of 150 or more words | 30 |
+| Agreeing, thin wiki page | The same, no text, wiki plot under 150 words | 36 |
+| Agree at coarse level only | The sources agree only through a century, decade, bound or "circa" wiki range | 36 |
 | Sources agree, ours differs | AHistory and the wiki agree with each other, our date is outside tolerance | 33 |
-| Sources conflict | Both give a date and they disagree with each other | 18 |
-| One source agrees | Only one of the two has a date, and ours matches it | 1,568 |
-| One source differs | Only one of the two has a date, and ours does not match | 311 |
-| AHistory undatable | The book's own "None of the Above" list (74 stories, 18 of them whole TV stories, plus partial entries) | 68 whole, 6 part |
-| Multi-period | Our beats fall in several periods, so no single label | 298 |
-| Quarantined | Ambiguous medium or two wiki pages for one title and medium | 141 |
-| No external date | Neither source has a date | 3,397 |
+| Sources conflict | Both give a date and they disagree with each other | 17 |
+| One source agrees | Only one of the two has a date, and ours matches it | 1,551 |
+| One source differs | Only one of the two has a date, and ours does not match | 298 |
+| AHistory undatable | The book's own "None of the Above" list | 68 whole, 6 part |
+| Multi-period | Our beats fall in several periods, so no single label | 303 |
+| AHistory several periods, ours one | AHistory dates the title in more than one place and we have one period: a possible missing scene of ours, or two works sharing a title | 70 |
+| Quarantined | Ambiguous medium or two wiki pages for one title and medium | 107 |
+| No external date | Neither source has a date | 3,401 |
 | Total | | 6,081 |
 
-Reading the numbers: the stricter rule gives fewer gold candidates (149, against 173), and the old "one source conflicts" group (548) is now split into "one source differs" (311), multi-period (298) and quarantined (141) stories, which overlap with other tiers, so the groups are not directly comparable. A mutual AHistory and wiki agreement exists for 298 stories, of which 274 are single-period. Of the 149 gold candidates, our own date has unknown provenance for 103, depends on the wiki for 25 and on AHistory for 21, so our date is a comparison and not an independent witness. The label is the AHistory and wiki agreement, which is itself a dependence risk, because wiki editors often cite AHistory. That risk is why gold stays "candidate" until a recorded reading of the text confirms the scene.
+Of the 125 gold candidates, our own date has unknown provenance for 94, depends on the wiki for 17 and on AHistory for 13, and was read from the story text for 1. So our date is a comparison and not an independent witness. The label is the AHistory and wiki agreement, which is itself a dependence risk, because wiki editors often cite AHistory. That is why gold stays "candidate" until a recorded reading of the text confirms the scene.
 
-Year-band spread of the 274 single-period mutual agreements: before 1 CE 6; 1 to 1499, 8; 1500 to 1899, 41; 1900 to 1959, 24; 1960 to 2030, 105; 2031 to 2299, 30; 2300 to 2999, 25; 3000 to 9999, 27; 10,000 and later, 8. The spread is less skewed than the first-pass pool (which had 715 of 1,623 in 1960 to 2030) but still leans to the present.
+Year-band spread of the 221 single-period stories where AHistory and the wiki agree at year level: before 1 CE 5; 1 to 1499, 7; 1500 to 1899, 36; 1900 to 1959, 25; 1960 to 2030, 94; 2031 to 2299, 18; 2300 to 2999, 20; 3000 to 9999, 9; 10,000 and later, 7. It is less skewed than the first-pass pool (715 of 1,623 in 1960 to 2030) but still leans to the present, and the far future (3000 to 9999) is thin at 9.
+
+**Audit of version 2 (15 Dec 2026).** Two hand audits, 60 and 62 sampled rows across the tiers, checked each row's AHistory heading, wiki page, years and medium against the source locators. The first round found six faults: wide wiki ranges (a century, "25th century") counting as agreement; "post-1968" and "circa" read as exact years; a title that AHistory dates in several places passing as one label (The Witch Hunters, The Rescue); and one two-column parse that left prose in a date label (The Tenth Planet). All six were fixed. The second round found a wiki setting name ("UX-4732") read as a year, which is fixed, and that a story with two real AHistory periods and one of ours (The Evil of the Daleks, Mawdryn Undead) belongs in its own tier, now added. Of the 22 gold candidates in the second sample, all 22 had the right story, medium and years. The audit is a sample, not proof, and the log is `docs/clive_method/story_tiers_v2_audit.csv`.
 
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
