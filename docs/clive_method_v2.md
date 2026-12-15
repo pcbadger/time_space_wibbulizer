@@ -107,6 +107,20 @@ Year-band spread of the 221 single-period stories where AHistory and the wiki ag
 
 **Deduction test candidates.** `deduction_test_candidates_v1.csv` lists the 54 stories where AHistory and the wiki agree at year level but the held text screens as silent or does not contain the label year (23 novels, 21 TV, 9 prose, 1 comic). They are the masked deduction test set The Dude suggested. They are screened only (automated), not hand-confirmed as silent; New Earth and Gridlock are hand-confirmed silent.
 
+### 3.8 First extraction test (extractor v0, 15 Dec 2026)
+
+`docs/clive_method/scripts/extractor_v0.py` reads each held text and collects year clues with weights fixed in advance and not tuned on any story: encoded date, era-marked year and dated heading 3.0, caption 3.0, year after "in", "year" or an opening bracket 2.0, century 1.5, any other year 1.0. Clues within the tolerance of each other are clustered and the weights become percentages. It abstains (the K9 line) when the total weight is under 2. This is an unmasked extraction test: it asks whether the date that is in the text can be found, not whether a date can be deduced. Scored with the piecewise tolerance. Dev and holdout halves are split by adaptation family (so a novelisation and its TV story stay on the same side). The holdout half has not been used to change anything, and nothing has been changed after seeing it. Output: `extraction_test_v0.csv`, `extraction_test_v0_summary.json`.
+
+| Set | Stories | Abstained | Top answer right (of all) | Top answer right (of answered) | Right year in top 5 |
+|---|---|---|---|---|---|
+| All 125 gold candidates and gold (text confirmed), all held texts | 125 | 22 | 42% | 52% | 62% |
+| Dev half | 60 | 12 | 48% | 60% | 67% |
+| Holdout half | 65 | 10 | 37% | 44% | 59% |
+| 44 hand-confirmed only | 44 | 0 | 82% | 82% | 100% |
+| TV only (mostly scripts) | 32 | 13 | 28% | 47% | 38% |
+
+The tier counts in section 3.2 apply: the 44 confirmed stories are the ones where the year is known to be in the text; for the other 81 candidates it may not be, so the lower rate there is partly a ceiling set by the texts, not by the extractor. A plain year-count extractor finds the right year in the top 5 for every confirmed story but names it first for 82%, so ranking the clues (who is speaking, which scene, which passage) is where the next work is, as the review said. TV scripts do worst because a script has few spoken or captioned years and many other numbers.
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
