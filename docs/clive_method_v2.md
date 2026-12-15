@@ -138,6 +138,18 @@ Reading it honestly: the prior is weak on its own, which is what The Dude expect
 
 **Present-day flag check (14:31).** I tried the wiki infobox setting field as a present-day flag (21st century, present day, contemporary). Only 1 of 131 labelled stories with a release year carries such a flag, so the field cannot separate present-day stories. The flag has to come from the text or the plot summary instead, which is next.
 
+### 3.10 Prior v1 after Chas's 14:38 review, and a correction (15 Dec 2026)
+
+**Correction.** Section 3.9 said the prior "only modestly beats" a release-year guess. That comparison used different row sets (13% overall against 15% on a subset), which does not show an improvement. Chas was right.
+
+**Fixes in `prior_v1.py`:** the exact wiki page the classifier resolved is used (not a title-only first match); families are connected components over title and family links (169 families over 182 labelled stories, largest 2); zero-similarity neighbours are dropped (no 0.05 floor); ties break deterministically towards the present, not the future; baselines are scored on identical rows.
+
+**Result on identical rows** (133 labelled stories that have a release year): prior top answer right 15 (11%); release-year guess right 23 (17%); fold-local most common 50-year bucket right 4 (3%). So the prior is better than an unconditional guess, but **worse than guessing the release year**. Over all 182: top answer 15%, top 5 21%. TV 29% and 39%; novels 9% and 15%; audio 10%; comics 5% and 20%. The release-year feature carries most of the usable signal, and the neighbour method dilutes it. Two consequences: a present-day versus far-time split (release year only for the first class) must come before the neighbour step, and the prior must not be offered as a result in its present form.
+
+**Still open from the review (not done):** use the text interval as the target for confirmed rows (the labels here are AHistory years), held-out calibration so that cluster mass becomes a probability of correctness, disjoint ranges, a stored residual probability outside the top five, masking explicit date and century clues when present-day features come from summaries, and a final test set kept untouched with family counts reported. The `v2.dateEstimate` fields Chas listed (working candidate, range, probability, method and version, reliability flag, residual) are adopted as the design.
+
+**The Beast Below, restated.** Our row is 3295. The script's "29th century" would mean 2801 to 2900 if it describes the current setting, which differs from 3295 by about four centuries, not by a few years. Scene context still needs verifying before any ruling; the Dude's decision stands open and the beat is unchanged.
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
