@@ -312,6 +312,10 @@
                         <div id="themeDrumReel" class="theme-drum-reel"></div>
                         <div class="theme-drum-aperture"></div>
                     </div>
+                    <div class="theme-stepper" style="display:flex;flex-direction:column;gap:2px">
+                        <button type="button" id="themeStepUp" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Previous console theme" title="Previous console theme">▲</button>
+                        <button type="button" id="themeStepDown" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Next console theme" title="Next console theme">▼</button>
+                    </div>
                 </div>
 
                 <div id="doctorControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
@@ -2388,6 +2392,8 @@
                 setThemeByDrumIndex(state.drumIndex + (e.clientY - rect.top < rect.height * 0.5 ? -1 : 1));
             } else renderThemeDrum(0);
         });
+        document.getElementById("themeStepUp").addEventListener("click",()=>setThemeByDrumIndex(state.drumIndex-1));
+        document.getElementById("themeStepDown").addEventListener("click",()=>setThemeByDrumIndex(state.drumIndex+1));
         drumEl.addEventListener("wheel", (e) => { e.preventDefault(); setThemeByDrumIndex(state.drumIndex + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
         drumEl.addEventListener("keydown", (e) => {
             if (e.key === "ArrowDown") { e.preventDefault(); setThemeByDrumIndex(state.drumIndex + 1); }
@@ -2952,6 +2958,7 @@
         (() => {
             const style=document.createElement("style");
             style.textContent=".greeblie-bank{display:inline-flex;align-items:center;gap:5px;padding:3px 5px;border:1px solid #888;border-radius:5px;background:#222}.greeblie-switch{width:15px;height:22px;border:1px solid #aaa;border-radius:3px;background:#444;position:relative;cursor:pointer}.greeblie-switch::after{content:'';position:absolute;left:3px;top:3px;width:7px;height:8px;border-radius:2px;background:var(--lamp);transition:transform .2s}.greeblie-switch[aria-pressed=true]::after{transform:translateY(8px);box-shadow:0 0 8px var(--lamp)}.greeblie-lamp{width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:0 0 5px var(--lamp)}.greeblie-dim{opacity:.2}.greeblie-key{cursor:pointer}.greeblie-key[aria-pressed=true]{filter:brightness(1.7);scale:.85}.greeblie-switch:focus-visible,.greeblie-key:focus-visible{outline:2px solid cyan}@media(prefers-reduced-motion:reduce){.greeblie-switch::after{transition:none}}";
+            style.textContent += "\n.strip-1960s .greeblie-bank{background:linear-gradient(#d9ded7,#aab4ac);border:1px solid #65736c;border-radius:2px;box-shadow:inset 0 1px 2px #fff}\n.strip-1960s .greeblie-switch{background:#e5e4d9;border-color:#777;border-radius:2px}\n.strip-1960s .greeblie-switch::after{background:linear-gradient(#eee,#555);width:5px;left:4px;box-shadow:none}\n.strip-1975 .greeblie-bank{background:linear-gradient(#b9bfc2,#737b80);border-color:#454c50;border-radius:2px}\n.strip-1975 .greeblie-switch{background:#222;border-color:#ddd}\n.strip-1975 .greeblie-switch::after{width:9px;left:2px;border-radius:1px}\n.strip-wood .greeblie-bank{background:linear-gradient(100deg,#4a2413,#804d26,#3c2014);border:2px ridge #b88a40}\n.strip-wood .greeblie-switch,.strip-8th .greeblie-switch{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#f4dba1,#95713a 55%,#3c2512);border-color:#c9a35a}\n.strip-wood .greeblie-switch::after,.strip-8th .greeblie-switch::after{left:8px;top:2px;width:2px;height:7px;background:#2d1c10;transform-origin:50% 7px;box-shadow:none}\n.strip-wood .greeblie-switch[aria-pressed=true]::after,.strip-8th .greeblie-switch[aria-pressed=true]::after{transform:rotate(110deg);box-shadow:none}\n.strip-8th .greeblie-bank{background:linear-gradient(#422d1b,#1d1510);border:2px ridge #a17b40;border-radius:12px}\n.strip-9th .greeblie-bank{background:linear-gradient(135deg,#3c4540,#202b28);border:1px dashed #75928a;border-radius:8px 2px}\n.strip-9th .greeblie-switch{background:#665b43;border-color:#a49b7c;border-radius:50% 50% 3px 3px}\n.strip-11th .greeblie-bank{background:repeating-linear-gradient(90deg,#492619 0 4px,#855235 5px 7px);border:2px ridge #bc804d}\n.strip-11th .greeblie-switch{background:#38281d;border-color:#d69a58;border-radius:8px}\n.strip-13th .greeblie-bank{background:#382b20;border:1px solid #ae7841;border-radius:10px 2px}\n.strip-13th .greeblie-switch{background:#926027;border-color:#e4b66b;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}\n.strip-15th .greeblie-bank{background:linear-gradient(#e8eef1,#aebbc6);border:1px solid #718b9d;border-radius:14px}\n.strip-15th .greeblie-switch{background:#eaf7ff;border-color:#648fa6;border-radius:7px}\n.strip-15th .greeblie-switch::after{background:#22d3ee}\n";
             document.head.append(style);
             const strips=[...document.querySelectorAll(".era-strip")];
             const colors=["#f87171","#fbbf24","#34d399","#38bdf8"];
