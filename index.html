@@ -2390,7 +2390,7 @@
         const maxFocusVal = document.getElementById("maxFocusVal");
 
         function setMaxFocusBoost(val) {
-            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(10,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);return;}
+            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(10,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);GraphLordZoom.refresh();return;}
             state.maxFocusBoost = Math.max(1.0, Math.min(10.0, val));
             maxFocusPointer.style.transform = `rotate(${-135 + ((state.maxFocusBoost - 1.0) / 9.0) * 270}deg)`;
             maxFocusVal.textContent = `${state.maxFocusBoost.toFixed(1)}×`;
