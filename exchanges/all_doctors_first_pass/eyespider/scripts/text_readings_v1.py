@@ -15,7 +15,7 @@ def n(s):
     s = "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]", "", re.sub(r"^(the|a|an) ", "", re.sub(r"\s*\([^)]*\)\s*$", "", s)))
 paths = collections.defaultdict(list)
-for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual"):
+for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual", "subs_stories"):
     p = PRIVATE + sd
     if not os.path.isdir(p): continue
     for fn in sorted(os.listdir(p)):
@@ -56,7 +56,7 @@ for r in csv.DictReader(open(OUT + "story_tiers_v2.csv", encoding="utf-8")):
     for sd, full in fl:
         t = open(full, encoding="utf-8", errors="replace").read(); size += len(t)
         # drop front and back matter and any line that is about publication, so a copyright or draft year is not read as a story date
-        t = t[600:] if sd == "scripts" else t[3000:-1500]
+        t = t[600:] if sd == "scripts" else (t if sd == "subs_stories" else t[3000:-1500])
         t = "\n".join(l for l in t.split("\n") if not re.search(r"(?i)copyright|©|isbn|first published|published by|all rights reserved|reprinted|printed in|revisions?\b|draft\b|shooting script", l))
         a, d, s_ = scan(t); allc += a; dated += d; sup += s_
     label = set()

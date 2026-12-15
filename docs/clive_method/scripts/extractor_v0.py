@@ -58,7 +58,7 @@ def clusters(c):
 tiers = {r["story_id"]: r for r in csv.DictReader(open(OUT + "story_tiers_v2.csv", encoding="utf-8"))}
 rd = {r["story_id"]: r for r in csv.DictReader(open(OUT + "text_readings_v1.csv", encoding="utf-8"))}
 paths = collections.defaultdict(list)
-for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual"):
+for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual", "subs_stories"):
     p = PRIVATE + sd
     if not os.path.isdir(p): continue
     for fn in sorted(os.listdir(p)):
@@ -78,7 +78,7 @@ for sid, r in tiers.items():
     cc = collections.defaultdict(float)
     for sd, full in fl:
         t = open(full, encoding="utf-8", errors="replace").read()
-        t = t[600:] if sd == "scripts" else t[3000:-1500]
+        t = t[600:] if sd == "scripts" else (t if sd == "subs_stories" else t[3000:-1500])
         t = "\n".join(l for l in t.split("\n") if not re.search(r"(?i)copyright|©|isbn|first published|published by|all rights reserved|reprinted|printed in|revisions?\b|draft\b|shooting script", l))
         for k, w in extract(t).items(): cc[k] += w
     label = [int(v) for v in rd[sid]["label_years"].split(";") if v.lstrip("-").isdigit()]

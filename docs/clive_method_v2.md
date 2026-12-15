@@ -167,6 +167,14 @@ Reading it honestly: with the strong labels there are too few present-day storie
 
 The masked deduction candidates (the stories where the text is silent) have been scored with the prior alone, no text clues, on the stories that have a label: 51 stories, prior top answer right for 16 (31%), right year in the top 5 for 21 (41%). On the 30 of them that have a release year, the prior's top answer is right for 8, a plain release-year guess for 10, and the right year is in the prior's top 5 for 10. So on the deduction track too the release year alone is as good as the prior. Combining the present-day probability with the prior, held-out calibration and a family-count report are still to do, and no reliability threshold can be proposed from these numbers.
 
+### 3.13 Subtitles merged (15 Dec 2026, 16:40)
+
+The Dude supplied subtitle files for the TV stories: 1,033 English files in the private store, which stays out of the repo. They are spoken dialogue only (no captions, stage directions or sound descriptions), so they are a second-best text, and a date shown only on screen will not appear in them. `scripts/subs_merge_v1.py` drops the 9 behind-the-scenes "featurette" files, strips timing and markup, matches each file to one of our TV story titles by normalised title (series names are excluded as titles) and joins the parts of a story in order. 796 files matched; 228 did not (Hartnell season 2 and 3 episode-only names, Torchwood, The Sarah Jane Adventures, Class, files named only by number, and a few titles that the stripping broke). 277 stories now have a subtitle text, counts in `subs_merge_v1_report.csv`.
+
+Effect: stories with a held text rise from 725 to 864; gold candidates plus gold (text confirmed) from 125 to 135 (44 confirmed by hand, 91 candidates). Extraction test v0 rerun with the same fixed weights: top answer right 42% of all (35% on the holdout half), right year in the top 5 for 61%; TV only 28% and 40% over 40 stories. The extractor is unchanged, so the TV figures are lower than the novel figures, because dialogue rarely says a year. Spoken text also never carries encoded dates or captions.
+
+Caveats: the alias and title matching has not been hand-checked; the "featurette" exclusion is by file name only; the unmatched 228 files could add stories after a manual mapping.
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:

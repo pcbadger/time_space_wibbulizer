@@ -136,7 +136,7 @@ def plotwords(x):
 
 # ---------- text store and aliases
 files = collections.defaultdict(set)
-for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual"):
+for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual", "subs_stories"):
     p = PRIVATE + sd
     if not os.path.isdir(p): continue
     for fn in os.listdir(p):
