@@ -1226,3 +1226,22 @@ The old HIDE CONTROLS and HIDE TELEMETRY buttons are gone. A tab with an arrow s
 
 ### Interface refinement (December 2026)
 Portraits are decoded sequentially into static 128×128 square thumbnails; original files are unchanged. Redraw once per batch; manual selections take precedence over manifest entries. Telemetry drag closes at 2% and retains its reopen tab. Controls tab sits at the bottom of the header; collapsed controls hide the title and debug drawer while retaining playback. Zoom node labels show the Doctor only; story title remains in the readout. Zoom dwell is 700 ms divided by speed, bounded to 45–1400 ms. Browser performance and panel layout require review before merge.
+## AHistory dates, date precision and cameo rows (The Dude, 15 Dec 2026)
+
+**Source order for dates.** Story text first, then the high-credibility sources (AHistory by Parkin and Pearson, rated on a par with the wiki), then our earlier values. Never overwrite a sourced value except as ruled. Where a wiki setting gives only a century or a range (for example "early 17th century"), any date inside it is acceptable and ours is kept if it is inside. Outside 1900 to 2099 a difference of 3 years or less is ignored. A date of ours that is near the release date or a multiple of 50 is probably inferred. Extra AHistory dates for a story with fewer beats of ours mean missing beats, not a conflict. Large years (above 20,000) follow AHistory when the wiki agrees (Dragonfire 2,000,000; Frontios 10,000,000).
+
+**How AHistory dates are applied.** `docs/eyespider_combined_list/ahistory_dates_applied_v1.csv` holds one row per beat; `build_v2.py` sets `year`, `yearLabel` ("<label> (AHistory dating)") and `dateConfidence` "AHistory". Corrections that need a stated reason go in `beat_corrections_v1.csv`, which also accepts nested `v2.` fields (for example `v2.dateSource`, `v2.dateBeforeCorrection`, `v2.castBeforeCorrection`). The earlier value is always kept in a `...BeforeCorrection` field. A correction row for a beat made later in the build (a pass 5 split beat) does not work; put its fields in `split_beats_v1.json`.
+
+**Date precision.** Every beat carries `v2.datePrecision` (`day`, `month`, `year` or `approximate`) and `v2.dateOffsetDerived`. Use the most precise date a source gives; if dates are under a month apart and there is no reason to split into beats, use the earliest day. Round years and AHistory-only years are `approximate`; a correction can force it with `v2.datePrecisionForced`. The app must show only the precision supported (a year-only beat shows a year, never "1 January"). Details: `docs/date_precision_v1.md`.
+
+**What is a beat.**
+- A flashback that only reprises a scene already accounted for in another story is not a beat. A genuinely new flashback is.
+- A scene that is only talk in the TARDIS in flight, with no change of cast, no notable event and no stated place or time, is part of the transit between the stories around it, not a beat.
+- A reference to an earlier event (1935 in Downtime; the Fifth Doctor's recalled visits in The Hollow Men) is not dated into the story that mentions it.
+- Rows from the master list marked "footnote (scene in another story)" are an earlier Doctor's appearance in someone else's story. Date them from their own scene in the text, never by copying the main story's date by title. If the text has no scene, give an inferred placeholder, not the main story's date.
+- A prelude or tie-in with its own wiki page (Prelude White Darkness, DWM 201) is a separate story.
+- Where a novelisation of a production differs from the original (Downtime, Shakedown), the novel is canonical.
+
+**Rulings recorded.** Full list with reasons: `docs/ahistory_rulings_15dec_v1.md`. Downtime (Missing Adventures 18): Tibet strand August / September 1984, London strand 1995 (year only), 1935 a reference, Jamie only in the opening TARDIS scene and in memories (so not on the Tibet or London beats), the opening scene is not a beat. All-Consuming Fire: First Doctor March 1843, the earlier Doctor at the Diogenes Club in 1887.
+
+**Parked.** The AHistory parser, apply scripts, intermediate files and the 66 unresolved conflicts are on branch `ahistory-clive` (PR 53), not applied. See `docs/ahistory_notes_v1.md`.
