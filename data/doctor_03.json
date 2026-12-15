@@ -2772,13 +2772,13 @@
       "title": "White Darkness",
       "doctor": "3rd Doctor",
       "category": "untelevised",
-      "location": "Earth — Haiti (1920s)",
-      "y": 6.24,
+      "location": "Unnamed location (Third Doctor and the Brigadier in Prelude White Darkness; not in the novel)",
+      "y": 3.55,
       "transit": "vortex",
-      "year": 1926.4,
-      "yearLabel": "~1926 CE (matched from JSON beat VNA-15; not verified)",
+      "year": 1970.0,
+      "yearLabel": "~1970 (inferred, not a story date; same placeholder as the Prelude White Darkness row)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "interpolated",
       "flags": [
         "untelevised"
       ],
@@ -2791,12 +2791,23 @@
         "sourceIds": [],
         "locationStatus": "matched: title",
         "locationSource": "JSON beat VNA-15",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat VNA-15",
+        "dateStatus": "interpolated",
+        "dateSource": "Same inferred placeholder as the Prelude White Darkness row V2-THIRDD-0021 (DWM 201 gives no year); the row is the Third Doctor's scene in that Prelude, not in the novel White Darkness",
         "newBeat": true,
+        "dateBeforeCorrection": "1926.4 ~1926 CE (matched from JSON beat VNA-15; not verified); location was Earth — Haiti (1920s)",
+        "corrected": [
+          "year",
+          "y",
+          "yearLabel",
+          "dateConfidence",
+          "location",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateBeforeCorrection"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
-        "dateOffsetDerived": true
+        "dateOffsetDerived": false
       }
     },
     {
