@@ -104,6 +104,7 @@ Year-band spread of the 221 single-period stories where AHistory and the wiki ag
 4. Captions and spoken years are strong; years in epigraphs, documents and references to earlier events are not the scene's date, so passage kind has to be recorded.
 5. Publication and draft years in front matter and script headers are noise and must be removed before scanning.
 6. One year near the label is not the same as the label: The Face-Eater states 2136 for a different event, near its 2132.
+7. A time traveller's age or elapsed time is a date clue (The Beast Below: the electoral-roll scan gives Amy's age as 1,308, which with a birth near 1990 points to about 3298; Amy also says "hundreds of years in the future" and "centuries"). The extractor needs a passenger rule that does arithmetic from an age and a known birth year, tagged apart from a stated year, and a loose-span clue type ("hundreds of years") that only gives a coarse interval. In that story the script's explicit century (the 29th) conflicts with the age arithmetic, so conflicts inside one text must be kept, not averaged.
 
 **Deduction test candidates.** `deduction_test_candidates_v1.csv` lists the 54 stories where AHistory and the wiki agree at year level but the held text screens as silent or does not contain the label year (23 novels, 21 TV, 9 prose, 1 comic). They are the masked deduction test set The Dude suggested. They are screened only (automated), not hand-confirmed as silent; New Earth and Gridlock are hand-confirmed silent.
 
