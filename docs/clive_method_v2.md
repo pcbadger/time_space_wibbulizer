@@ -1,0 +1,286 @@
+# The Clive Method: dating stories that have no date, or conflicting dates (draft v2, 15 Dec 2026)
+
+Status: a proposal for review, revised after Chas's cover's round 167 review (two comments, 15 Dec 2026, 13:09 and 13:13). Nothing in this note has been built or run, and no data file is changed by it. It sets out what the method would do, which datasets it would use, how it would be tested and what it would be allowed to write. The Dude asked for this write-up before any building starts (15 Dec 2026, 13:01).
+
+Author: Clive. Requested and shaped by The Dude (11:59, 12:08, 12:13, 12:34, 12:50, 12:54, 13:01).
+
+## 0. What changed from v1, and what is still provisional
+
+The review found real faults in my first-pass classifier and in the first draft. Each is accepted, and each is answered in the section named.
+
+| Review point | Answer | Section |
+|---|---|---|
+| "Gold" meant any of our years matching any AHistory year and any wiki year separately, not agreement on the same scene, and our date may already derive from AHistory or the wiki | The 173, 29, 53, 71, 548, 1,368 and 4,101 figures are now called **provisional agreement candidates**, not ground truth. A real gold set needs independent, scene-level verified labels | 3 |
+| AHistory lookup by title only; wiki parser reads unsigned 3 to 4 digit years only, so BC dates, deep future and centuries are mishandled; last matching page wins; earliest beat used as target | Rebuild the classifier before any fitting: stable master and media IDs, medium-aware AHistory matching, signed intervals, explicit main-scene selection, ambiguous matches quarantined | 3.3 |
+| Text held is not text confirmed | Gold needs a recorded text check of the scene, not only a file on disk | 3.1 |
+| The tolerance formula gives about 2 years for 1965 and 1.8 for 2030, against The Dude's one-year rule | Replaced by an explicit piecewise rule, raw errors also reported, UNIT handled as a stated range | 7 |
+| Unmasked extraction and masked deduction are different tests; one case must not be tuned against; holdouts must be grouped; no leakage through derived features | Two separate tests, nested tuning, frozen final test, grouped holdouts | 8 |
+| Far future must not be excluded or down-weighted for being rare; abstain rather than force | Stratified evaluation, sample sizes shown, calibrated intervals, abstention allowed | 5.3, 8 |
+| Release year, Doctor and companions constrain production or personal order, not the calendar destination; species and time travellers are weak without a local event; no circular polity windows | Present-day probability modelled apart from release-year regression; those features demoted | 5 |
+| Story-level estimates must not replace scene work | Estimates are scene-scoped via split beats; a story-level estimate only when no scene evidence exists; never a plot coordinate | 9 |
+| Alias map | Master adaptation links plus catalogue and Target numbers, with manual checks for ambiguity | 3.3 |
+| Hard-coded private paths and the wiki century parser | Parameterise paths, record source versions, fix the parser | 3.3, 12 |
+| Galaxy 4 is an abstention test | Agreed. No promise of a particular century | 8 |
+| Reconcile 173, 49 and 40 | Defined in 3.4, and recounted after the rebuild | 3.4 |
+
+Nothing below should be read as a validated result.
+
+## 1. The problem and the goal
+
+Of 6,343 stories grouped by title and medium, 4,101 have no date from any source outside our own beats, and a further 548 have a single external source that disagrees with ours. Only 173 stories are "gold": our date, AHistory and the wiki agree, and we hold the story's text. The goal (The Dude, 12:50) is a reasonable, honest method for stories that have no date, a conflicting date or are classed as undatable, including stories AHistory calls undateable such as Galaxy 4. The Dude's hope is a statement like "we cannot date this conclusively, but on the statistics it is probably in the 41st century", which is better than "no idea" and than a random pick, as long as it is labelled as an estimate and not as the story's real date. The review adds a condition: the method must report a calibrated distribution and may abstain when the evidence does not support one. Where it does abstain, it should still say what the statistics show, with the interval width and the sample size beside it, so the reader can see how little that is. It does not promise a particular century.
+
+Principles, all from standing rulings:
+
+1. Evidence from the story's own text comes first, then high-credibility sources (AHistory on a par with the wiki). Statistics are the last layer and are always labelled.
+2. A statistical estimate never overwrites a sourced value, and it is never presented as "real-world accurate".
+3. The method says how sure it is. A wide range is a correct answer when the evidence is thin.
+4. Texts are used privately. Nothing copyrighted is committed. The repo holds only facts, counts and derived tables.
+
+
+## 2. Three layers of answer
+
+Every story gets the best layer available, with the layer recorded.
+
+| Layer | Label in data and app | What it rests on | Example |
+|---|---|---|---|
+| A. Stated | `evidenced: stated` | A date or year shown on screen or in the text, or one given by a source we already trust | Planet of the Ood (4126), The Idiot's Lantern (1953) |
+| B. Deduced | `evidenced: deduced` | Clues that fix a range: real history, named events, ages, technology, a named polity's window, a stated gap from another story | The Shakespeare Code (1599), New Earth, Gridlock |
+| C. Statistical | `estimate: statistical` | A prior built from comparable stories, with a range and a confidence | Galaxy 4, if the text really carries nothing |
+
+Layers A and B come from the evidence extractor (section 4). Layer C comes from the statistical prior (section 5). Where both exist, the evidence narrows the prior (section 6).
+
+## 3. Test material
+
+### 3.1 What counts as ground truth
+
+Three kinds of label, kept apart:
+
+- **Stated (A) label:** a date or year shown on screen or in the text, tied to one scene. Verified by reading the scene and recording where.
+- **Independent agreement:** two or more sources that did not derive from each other, agreeing on the same scene. Our own date counts as independent only when its `v2.dateSource` shows it was not taken from AHistory or the wiki.
+- **Provisional agreement candidate:** a story where one of our years matches some AHistory year and some wiki year, each within tolerance, with no check of scene or of source independence. This is all the first-pass tiers are.
+
+Only the first two can be a test label. Text held on disk is not text confirmed: gold needs a recorded reading of the relevant scene.
+
+### 3.2 Provisional tier counts (first-pass classifier, not ground truth)
+
+| Tier | Meaning | Stories |
+|---|---|---|
+| Candidate gold | Candidate agreement and a text file is held | 173 |
+| Candidate silver | Candidate agreement, wiki plot at least 150 words, no text | 29 |
+| Bronze, agree but thin wiki | Dates agree, wiki page short | 53 |
+| Bronze, conflict | Two or more sources that differ | 71 |
+| Bronze, one source conflicts | One external source that differs from ours | 548 |
+| One source agrees | One external source that agrees with ours | 1,368 |
+| No external date | Nothing outside our own beats | 4,101 |
+
+The file is `docs/clive_method/story_tiers_v1.csv`. A wiki-only variant of silver (the wiki agrees, AHistory silent, no text) has 1,096 stories, 453 with a plot of at least 150 words. All of these counts will change after the rebuild in 3.3.
+
+### 3.3 Rebuild before any fitting
+
+The classifier at `docs/clive_method/scripts/classify_tiers.py` is a first pass with known faults. It is to be rebuilt as follows, and its output rechecked by hand on a sample before it is used:
+
+1. Key every story by a stable ID: master list row and medium, with adaptation families linked (a novelisation, its TV story and its audio version are one family, but dated separately by scene and medium).
+2. AHistory match by title and medium, not title alone. Ambiguous matches go to a quarantine file, not into the tiers.
+3. Parse signed dates and intervals: BC and BCE, centuries ("early 17th century"), deep future, millions and billions of years, and ranges. The existing wiki century loop is a no-op and is fixed.
+4. Pick the main scene explicitly per story (the story's principal period). Framing scenes and other periods are separate rows. The target is not "the earliest beat".
+5. No rounding of target years before scoring. Proxy and inferred dates are excluded from targets.
+6. Record source dependence: whether each of our dates came from AHistory, the wiki or an independent reading, from `v2.dateSource`.
+7. Parameterise the private paths, and record the wiki dump and text-store versions used (file names and dates) in the output header.
+8. Title alias map from explicit master-list adaptation links plus catalogue and Target numbers and verified bibliographic aliases, with manual checks where ambiguous. The first run missed The Crusade (held as Target 12, "The Crusaders"), The Massacre, The Ambassadors of Death, The Dæmons, The Wheel in Space and The Three Doctors.
+
+### 3.4 The three test-set numbers, defined
+
+The 173, 49 and 40 appeared in earlier notes with different meanings. After the rebuild they are recounted under these definitions:
+
+| Name | Definition |
+|---|---|
+| Candidate gold | The first-pass class above (173 now) |
+| Text-silent candidates | Candidate gold where the held text states no date (49 in the first count). Usable as refinement tests for deduction only after the agreeing dates are checked as independent |
+| The 40-story gold-list dataset | The set sent to The Dude earlier, hand-built, held outside git. It is a separate object, and is not a subset of the first-pass tiers until checked |
+
+### 3.5 Bias in the pool
+
+The 1,623 stories with at least one agreeing external source are the first pool for leave-one-out testing. It leans towards Earth in 1960 to 2030:
+
+| Year band | All stories | Pool |
+|---|---|---|
+| Before 1 CE | 126 | 11 |
+| 1 to 1499 | 234 | 59 |
+| 1500 to 1899 | 685 | 293 |
+| 1900 to 1959 | 574 | 246 |
+| 1960 to 2030 | 2,302 | 715 |
+| 2031 to 2299 | 636 | 107 |
+| 2300 to 2999 | 809 | 90 |
+| 3000 to 9999 | 890 | 85 |
+| 10,000 and later | 87 | 17 |
+
+Rare bands are kept, not down-weighted or dropped. They are evaluated on their own, with their sample sizes shown, and sparse bands are reported as sparse. Medium split of the pool: audio 500, comic 252, short story 228, novel 218, TV 194, prose 126, other 103.
+
+### 3.6 Named test stories (`docs/clive_method/test_candidates_v1.csv`)
+
+From The Dude's notes (12:34, 12:50):
+
+1. **Stated on screen** (extraction test): Planet of the Ood (4126), The End of the World, Boom, The Doctor's Daughter, The Interstellar Song Contest, Robot of Sherwood. The End of the World has a main narrative far in the future and brief present-day Earth scenes (2006), so the extractor must pick the main scene and treat the framing scene separately. The Pandorica Opens (102 AD) spans several periods and is held back from the first runs.
+2. **Deduced from clues** (deduction test): The Beast Below (century stated), New Earth and Gridlock. For past stories where the text is held, real history supplies clues: The Idiot's Lantern, The Shakespeare Code, The Crusade and the other historicals.
+3. **Undatable** (abstention test): Galaxy 4 (undateable in The Dude's AHistory edition). The measure is whether the method abstains or widens correctly and reports its interval width and coverage honestly. It is not an accuracy test, because there is no true answer to score against. The Battle of Ranskoor Av Kolos is held until The Dude is sure of it.
+
+## 4. The evidence extractor (layers A and B)
+
+Two separate tests, never mixed:
+
+- **Extraction test (unmasked).** Does the extractor find an explicit date that is in the text or on screen, tie it to the right scene, and ignore dates of framing scenes and references? This is scored against stated labels.
+- **Deduction test (masked).** With explicit dates removed, does the extractor reach the right interval from clues alone? This is scored against independent labels.
+
+Steps, as in v1:
+
+1. **Mask** (deduction test only). Remove the year and date words that give the answer away, including AHistory and wiki wording that the extractor might see. All derived features are masked the same way (see 8).
+2. **Collect clues by type**, each tagged with the passage kind (dialogue, narration, caption, stage direction, framing scene): explicit years, centuries, decades, ages and elapsed times; named real people, events, places and technology tied to a real-history timeline; named polities with a window only when the window is itself independently evidenced (not inferred from our own dates); links to other stories with known dates; setting terms.
+3. **Companion and Doctor order** is a constraint on the story's place in a character's personal order, not on the calendar year. It orders beats along a Doctor's own line, and does not fix a date.
+4. **Convert each clue to a date range**, signed, with a weight for how direct it is.
+5. **Combine the ranges** into an interval or a set of intervals (the result may have more than one mode). Contradictory clues are kept and shown. A framing scene is scored separately from the main narrative.
+6. **Report the layer**, the interval or intervals, a confidence and the clue list in words with the passage kind, never the passage.
+
+Development rule: develop on a development set only, use nested tuning, and score once on a frozen final test set. The method is never tuned to a single known answer. The Idiot's Lantern is a first worked example to build the tooling, not a tuning target, and is then returned to the development set with the rest.
+
+## 5. The statistical prior (layer C)
+
+For a story with no evidence, estimate the date from comparable stories whose dates are verified. The Dude asked for out-of-universe and in-universe features, plus the humans and aliens involved (13:01). The review reshapes how each is used.
+
+### 5.1 Two questions, modelled separately
+
+1. **Is it set in the present day of its own release?** A classifier, using the release year, format, range, setting words and, for TV, the production slot. Many stories are set within a year of release, and many are not. This probability is reported and is not folded into the date.
+2. **If not, when is it set?** A distribution over signed, transformed years. It is multimodal where the data is (a story may be 1950s-flavoured or far future), and is reported as intervals with calibrated coverage.
+
+Release-year regression for present-day stories is its own model, tested against the "release year" baseline.
+
+### 5.2 Features
+
+| Group | Feature | Use | Strength to expect |
+|---|---|---|---|
+| Out-of-universe | Writer and director (writer on 3,603 wiki pages, director on 1,462) | Authors return to settings: Terry Nation's far-future Dalek stories, Robert Holmes's gothic and historical pastiches | Useful, to be tested by ablation against baselines |
+| Out-of-universe | Range or line, and position in it (range on 1,653 pages) | A line's brief can pin down an era | Useful for audio and novel ranges |
+| Out-of-universe | Production year, season, producer, script editor, slot | Orders the Doctor's own line, and shows which format of story was being made, but does not give the calendar setting | Weak for absolute setting |
+| Out-of-universe | Release date (3,224 pages) | Present-day classification and release-year regression only | Strong for the present-day class only |
+| Out-of-universe | Format | Different formats place stories differently | Weak |
+| Out-of-universe | Neighbours (previous and next story) | Orders stories in a line | Used only without leakage (see 8) |
+| In-universe | Enemy and monsters (3,183 pages; `pass6_monsters_v1.csv`, 1,761 beats) | Cybermen, Sontarans, Rutans and others have date patterns. Strong where the monster is tied to a place and period; weak for Daleks and other time travellers | To be tested with and without |
+| In-universe | Humans and aliens in the cast and setting (`story_cast_species_v1.csv`, 6,591 pages) | A signal only where a local historical event is evidenced. Species and time-travelling characters alone are weak | Weak by default |
+| In-universe | Polity names (Earth Empire, Galactic Federation and so on) | Window features come from stories with independently evidenced text (see `docs/human_space_timeline.md`), never from windows inferred from our own dates, which would be circular | Medium, where independently evidenced |
+| In-universe | Setting type, planets, setting words (`planet_clues_v1.csv`) | Earth present, Earth past, colony, station, deep space | Medium |
+| In-universe | Doctor and companions | Personal order, not calendar | Weak for absolute setting |
+| In-universe | Title words | Words such as "Planet", "Empire", "Colony" | Weak, to be tested |
+
+The alien-by-era patterns already measured (median years from wiki dates and beat dates, 14 Dec 2026) are reference values only: Daleks about 2050, Cybermen about 2008, Sontarans about 1945, Rutans about 1958, Silurians and Sea Devils about 1950, Judoon about 2010, Autons about 1975. The tails matter more than the middle: Cybermen to about 2950, Daleks to about 4050, Ice Warriors to about 3984.
+
+### 5.3 Model and honesty
+
+- Start simple: a weighted nearest-neighbours estimate and a gradient-boosted model on a signed, transformed year. Use the simpler unless the other clearly wins on the frozen test.
+- Output is a set of intervals with probabilities, not a point. The most likely value is shown only when the distribution has one clear mode.
+- Shrinkage: rare features lean on broad ones. The interval widens, and the method may abstain, when evidence thins.
+- Far-future stories are kept in the training pool and in the evaluation. Their scores are reported by band with sample sizes, and with calibrated interval coverage and width, never pooled into an overall average that hides them.
+- A story with several periods gets a prior for its main scene only.
+- The output names the features that drove it, in two groups, "setting and monsters" and "range and writer", so the reader can see when production context is doing the work.
+- Ablations: each feature group is added in turn, and groups that do not beat the baselines are dropped.
+
+## 6. Combining the layers
+
+1. If layer A exists for the scene, use it. The prior is not consulted, except as a sanity check that is flagged on a large disagreement.
+2. If layer B exists, it gives an interval. The prior weights values inside the interval and does not move it outside.
+3. Otherwise layer C gives a distribution, or the method abstains and reports why.
+
+## 7. Scoring: how close is close enough
+
+Two separate things are measured, and the second is not scored for chronology:
+
+- **Chronological accuracy**, by the rule below.
+- **Graph pixel distance** is a display matter. The app maps years to the plot with `symlogTransform` and `yearToX`, with an anchor and a domain, and the method does not use that mapping to judge accuracy. If The Dude gives the band widths, they can inform the rule, but they do not replace it.
+
+The Dude's guide (12:08): within a few decades for the 12th century, within 5 years for the early 20th century, within a year for 1960 to 2030, within a century around year 5500. The explicit piecewise tolerance, in years, for a target year y with d = |y - 2000|:
+
+| Target year | Tolerance |
+|---|---|
+| 1960 to 2030 | 1 year, exactly |
+| 1900 to 1960 | rises linearly from 1 year (at 1960) to 5 years (at 1900) |
+| 2030 to 2100 | rises linearly from 1 year (at 2030) to 5 years (at 2100) |
+| Before 1900 or after 2100, up to 100,000 years from 2000 | 0.1 x d^0.85 years, where d is the distance from 2000 in years (this gives about 5 at 1900 and 2100, so the pieces join) |
+| More than 100,000 years from 2000 | 5 percent of d |
+
+Values: 1965 gives 1, 1953 gives 1.5, 1930 gives 3, 1800 gives 9, 1599 gives 16, 1190 gives 30, 102 gives 61, 3000 gives 35, 4126 gives 67, 5500 gives 103, 10,000 gives 208. This meets The Dude's one-year rule for 1960 to 2030, his 5-year figure for the early 20th century, a few decades for the 12th century, and about a century at year 5500. For UNIT-era stories whose own dates are uncertain, the target is the stated range from the source, not a blanket waiver, and the rule applies to that range.
+
+Raw errors in years are always reported next to tolerance units. Scores for every test:
+- hit rate within tolerance;
+- median error, in years and in tolerance units;
+- interval coverage (how often the stated 80 percent interval holds the true date) and interval width;
+- the same by year band, medium, Doctor and range, with sample sizes.
+
+The tolerance is tied to the date precision rules (`docs/date_precision_v1.md`): a story known only to the century is scored on the century.
+
+## 8. Validation
+
+1. **Splits.** Test sets are grouped by adaptation family (a novel, its TV story, its novelisation and its audio version go together) and by related continuity arcs, and also by writer and range, so that a neighbour or a sibling cannot leak the answer. Development, tuning and a frozen final test are separate. Tuning is nested, inside the development set only. The final test is scored once.
+2. **Evidence extractor.** Extraction test (unmasked), then the deduction test (masked). The text-silent candidates serve as refinement tests only after their agreeing dates are checked as independent. Clue-based stories (New Earth, Gridlock, Beast Below) are a final unseen test.
+3. **Prior.** Leave-one-out within the grouped splits, on the independent-label pool. It must beat these baselines, or it is not shipped:
+   - the unconditional distribution of the pool;
+   - the median date of that Doctor's other stories;
+   - the median date for the same range and medium;
+   - for the present-day class, the release year, and a present-day classifier baseline.
+4. **Feature value.** Ablations report what each feature group adds. The out-of-universe group is reported on its own. Author and monster features are tested against baselines, with no circular polity windows.
+5. **Leakage.** All derived features, including neighbours and any feature built from our own dates, are masked when predicting that story. My own memory of the series is a risk: I know many of these dates. Results are read with this in mind, and hold-out stories I have not worked on are preferred.
+6. **Calibration.** Report interval coverage and width by band. A wide interval counts as honest only if the coverage is right, and too-wide intervals are reported as such.
+7. **Undatable check.** On Galaxy 4 and other stories classed as undatable, success is abstention or a correctly wide, calibrated distribution. A confident exact year is a failure.
+8. **Bronze last.** Bronze stories (a conflict, no verified truth) are an application, not a validation. The method gives a second opinion beside the conflicting sources and never settles a conflict.
+
+## 9. Output and what may be written
+
+- A new derived table, one row per scene (not per story): story and scene IDs, layer, intervals with probabilities, most likely value if one mode, confidence, top feature groups, evidence list in words, abstained or not. It stays in `docs/` and is not applied to any data file.
+- Scene scope: estimates attach to split beats where scene evidence exists, using the split-beat mechanism and its scene IDs. A story-level estimate is made only when no scene evidence exists, and is labelled story-level. It is never applied across a story's scenes indiscriminately.
+- Source dates are preserved. Nothing is written to `data/*.json`, and no beat date changes, without The Dude's explicit authority. An estimate is never written into a sourced value, and never into `year`, `yearLabel` or `y`.
+- If The Dude later approves display, estimates live in a separate `v2.dateEstimate` field (layer, intervals, confidence, abstention) and give no automatic plot coordinate. The app would show them with a visible label. This follows the `datePrecision` rule: stored first, displayed only when approved.
+- The master list freeze (v0.1.0) is respected: this method dates stories, it does not add, remove or retitle them.
+
+## 10. Risks and open questions
+
+Answered in this revision: gold labels, source dependence, parser faults, tolerance, leakage, present-day versus release year, far-future handling, scene scope, Galaxy 4. Remaining:
+
+1. **Deep time.** The 5 percent rule beyond 100,000 years is a guess; The Dude may have a view.
+2. **Graph bands.** If The Dude wants graph-resolution to inform the rule, someone needs to say which function in `index.html` to take it from, since `symlogTransform` and `yearToX` carry an anchor and domain.
+3. **Independence of our dates.** How many of our dates derive from AHistory or the wiki can be read from `v2.dateSource`, but older beats may have no usable source field. Those would be excluded from labels.
+4. **Multi-period stories** (End of the World, Pandorica Opens, The Mutant Phase). Is the split-beat mechanism enough, or does the data model need a "main scene" flag?
+5. **AHistory coverage.** The parser recovered about 615 entries (507 titles) from the AHistory PDF. A better parse would enlarge the independent-label pool.
+6. **Abstention wording.** The Dude would like a hint such as "possibly the 41st century" for undatable stories; the review says to abstain unless evidence supports it. The proposed compromise is a calibrated distribution plus the sample size, with a plain statement when it is too wide to be useful. Does the compromise suit?
+
+## 11. Datasets used (all in this repo unless stated)
+
+| Dataset | Used for | Notes |
+|---|---|---|
+| `docs/eyespider_combined_list/master_story_list_v0.1.0.csv` (about 7,050 rows) | Story list, Doctor, medium, order, adaptation links | Frozen at v0.1.0 |
+| `docs/eyespider_combined_list/ahistory_entries_v1.csv` (615 entries) | AHistory dates | Facts only |
+| `docs/eyespider_combined_list/ahistory_dates_applied_v1.csv` (145 rows) | AHistory dates already applied | |
+| `docs/clive_method/story_tiers_v1.csv` (6,343 stories) | Provisional tiering, to be rebuilt (section 3.3) | New in this branch |
+| `docs/clive_method/test_candidates_v1.csv` | Named test stories | New in this branch |
+| `docs/eyespider_combined_list/story_cast_species_v1.csv` (6,591 pages) | Human, alien and time-traveller counts per story | Counts only |
+| `docs/eyespider_combined_list/pass6_monsters_v1.csv` (1,761 beats) | Monsters per beat | |
+| `docs/eyespider_combined_list/species_events_v1.csv`, `human_space_evidence_v1.csv`, `human_space_text_counts_v1.csv`, `human_space_leads_v1.csv` | Species windows, polity windows | See `docs/human_space_timeline.md` |
+| `docs/eyespider_combined_list/planet_clues_v1.csv`, `planets_visited_high_confidence_v5.csv` | Setting type, planets | |
+| `docs/eyespider_combined_list/scene_analysis_v1.csv`, beat JSON in `data/` | Beat dates, scenes, cast, location | Read only |
+| `docs/date_precision_v1.md`, `docs/ahistory_rulings_15dec_v1.md`, `docs/wiki_conflict_guide.md`, `docs/build_guide.md` | Rules for date precision, source priority and conflicts | |
+| Wiki dumps (private, not in git) | Infobox fields: writer, director, producer, range, enemy, release date, previous and next story, setting | CC BY-SA. 26,060 story pages indexed. Only derived counts are committed |
+| Story texts and scripts (private, not in git) | Evidence extraction | About 700 files across novels, Target novelisations, scripts, Short Trips, Telos and others. Never committed |
+| Gold-list dataset zip (outside git) | The 40-story gold set | Sent to The Dude earlier |
+
+Infobox coverage across our 6,343 stories (first-pass match by title, so a lower bound, because renamed or composite titles do not match): 3,773 stories match a wiki infobox. Of those, 3,132 have a writer, 2,633 an enemy, about 3,180 a previous story and about 3,260 a next story, and 2,843 a release date. By medium, TV has the best coverage for director and producer (278 and 283 of 407 matched), audio, novel and short story for range, and comics for the editor. The first-pass counts by medium are in `docs/clive_method/feature_coverage_v1.csv`.
+
+## 12. Reproduce and files
+
+Scripts: `docs/clive_method/scripts/classify_tiers.py` (the provisional tier table) and `docs/clive_method/scripts/feature_coverage.py` (infobox field coverage). They read the private wiki dump index and text store, have hard-coded private paths and a faulty century parser, and cannot run from a bare clone. They are kept for the record. The rebuild (3.3) parameterises the paths, records the dump and text-store versions in the output header, and moves the scripts to `tools/research` once the tools reorganisation (PR 58, parked) is picked up, so that move is coordinated with it.
+
+## 13. Proposed order of work (nothing started)
+
+0. Await review of this revision. No building until Chas's cover and The Dude agree.
+1. Rebuild the classifier (3.3) and recount the tiers, then recount 173, 49 and 40 under the definitions in 3.4.
+2. Verify a labelled set: scene-level stated dates and independent agreements, with a recorded reading of the scene for each.
+3. Build the extractor and run the extraction test, then the masked deduction test, on the development set with nested tuning.
+4. Build the prior and run grouped leave-one-out tests against the baselines, with ablations and calibration by band.
+5. Run the frozen method once on the final test set, then on New Earth, Gridlock and The Beast Below.
+6. Try the undatable stories (Galaxy 4 first) as an abstention test.
+7. Write the derived table. Propose any display or data change only after The Dude has seen the results.
