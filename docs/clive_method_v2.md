@@ -61,7 +61,7 @@ Three kinds of label, kept apart:
 
 Only the first two can be a test label. Text held on disk is not text confirmed: gold needs a recorded reading of the relevant scene.
 
-### 3.2 Tier counts from the rebuilt classifier (version 2, 15 Dec 2026, 13:50)
+### 3.2 Tier counts from the rebuilt classifier (version 2, 15 Dec 2026, 13:48)
 
 Built on the new AHistory parse (925 dated headings, 708 titles) and the rebuilt classifier (`docs/clive_method/scripts/classify_tiers_v2.py`, output `docs/clive_method/story_tiers_v2.csv`, run record `story_tiers_v2_run.json`). These are still candidates, not verified labels: the classifier has been run, but it has not yet been audited by hand against sampled stories, and no text reading has been recorded (zero stories are text-checked). They supersede the first-pass counts (173, 29, 53, 71, 548, 1,368 and 4,101), which came from `story_tiers_v1.csv` and are kept only for the record.
 
@@ -84,7 +84,7 @@ Reading the numbers: the stricter rule gives fewer gold candidates (149, against
 
 Year-band spread of the 274 single-period mutual agreements: before 1 CE 6; 1 to 1499, 8; 1500 to 1899, 41; 1900 to 1959, 24; 1960 to 2030, 105; 2031 to 2299, 30; 2300 to 2999, 25; 3000 to 9999, 27; 10,000 and later, 8. The spread is less skewed than the first-pass pool (which had 715 of 1,623 in 1960 to 2030) but still leans to the present.
 
-### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:50, not yet audited)
+### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
 
