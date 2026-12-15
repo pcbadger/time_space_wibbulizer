@@ -11,7 +11,7 @@ def n(s):
     s = "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]", "", re.sub(r"^(the|a|an) ", "", s.strip()))
 rows = [r for r in csv.DictReader(open(REPO + "/docs/clive_method/story_tiers_v2.csv", encoding="utf-8")) if r["media"] == "TV"]
-GENERIC = {"doctorwho", "torchwood", "class", "thedoctor", "doctor"}   # series names are not story titles
+GENERIC = {"doctorwho", "torchwood", "class", "thedoctor", "doctor", "shada"}   # series names are not story titles
 ttl = {}
 for r in rows:
     for part in r["title"].split("|"):
