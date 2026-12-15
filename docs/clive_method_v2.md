@@ -15,7 +15,7 @@ The review found real faults in my first-pass classifier and in the first draft.
 | Text held is not text confirmed | Gold needs a recorded text check of the scene, not only a file on disk | 3.1 |
 | The tolerance formula gives about 2 years for 1965 and 1.8 for 2030, against The Dude's one-year rule | Replaced by an explicit piecewise rule, raw errors also reported, UNIT handled as a stated range | 7 |
 | Unmasked extraction and masked deduction are different tests; one case must not be tuned against; holdouts must be grouped; no leakage through derived features | Two separate tests, nested tuning, frozen final test, grouped holdouts | 8 |
-| Far future must not be excluded or down-weighted for being rare; abstain rather than force | Stratified evaluation, sample sizes shown, calibrated intervals, abstention allowed | 5.3, 8 |
+| Far future must not be excluded or down-weighted for being rare; low confidence is flagged, not forced | Stratified evaluation, sample sizes shown, calibrated percentages, "Insufficient data" line allowed | 5.3, 8 |
 | Release year, Doctor and companions constrain production or personal order, not the calendar destination; species and time travellers are weak without a local event; no circular polity windows | Present-day probability modelled apart from release-year regression; those features demoted | 5 |
 | Story-level estimates must not replace scene work | Estimates are scene-scoped via split beats; a story-level estimate only when no scene evidence exists; never a plot coordinate | 9 |
 | Alias map | Master adaptation links plus catalogue and Target numbers, with manual checks for ambiguity | 3.3 |
@@ -27,7 +27,7 @@ Nothing below should be read as a validated result.
 
 ## 1. The problem and the goal
 
-Of 6,343 stories grouped by title and medium, 4,101 have no date from any source outside our own beats, and a further 548 have a single external source that disagrees with ours. Only 173 stories are "gold": our date, AHistory and the wiki agree, and we hold the story's text. The goal (The Dude, 12:50) is a reasonable, honest method for stories that have no date, a conflicting date or are classed as undatable, including stories AHistory calls undateable such as Galaxy 4. The Dude's hope is a statement like "we cannot date this conclusively, but on the statistics it is probably in the 41st century", which is better than "no idea" and than a random pick, as long as it is labelled as an estimate and not as the story's real date. The review adds a condition: the method must report a calibrated distribution and may abstain when the evidence does not support one. Where it does abstain, it should still say what the statistics show, with the interval width and the sample size beside it, so the reader can see how little that is. It does not promise a particular century.
+Of 6,343 stories grouped by title and medium, 4,101 have no date from any source outside our own beats, and a further 548 have a single external source that disagrees with ours. Only 173 stories are "gold": our date, AHistory and the wiki agree, and we hold the story's text. The goal (The Dude, 12:50) is a reasonable, honest method for stories that have no date, a conflicting date or are classed as undatable, including stories AHistory calls undateable such as Galaxy 4. The Dude's hope is a statement like "we cannot date this conclusively, but on the statistics it is probably in the 41st century", which is better than "no idea" and than a random pick, as long as it is labelled as an estimate and not as the story's real date. The Dude's ruling (15 Dec, 13:34) is that every story must end up with a date, and that the output stays simple. Every story therefore gets a most likely date, and every estimate shows its top five most likely dates or ranges, each with a percentage confidence. Where the confidence is below a reliability threshold (still to be set, see section 10), the story is also marked with the line "Insufficient data to estimate a calendar period reliably." (The Dude's wording; "insufficient data" was K9's catchphrase.) The review adds a condition that the percentages must be calibrated, meaning that when the method says 60 percent it is right about 60 percent of the time, and that no particular century is promised.
 
 Principles, all from standing rulings:
 
@@ -122,7 +122,7 @@ From The Dude's notes (12:34, 12:50):
 
 1. **Stated on screen** (extraction test): Planet of the Ood (4126), The End of the World, Boom, The Doctor's Daughter, The Interstellar Song Contest, Robot of Sherwood. The End of the World has a main narrative far in the future and brief present-day Earth scenes (2006), so the extractor must pick the main scene and treat the framing scene separately. The Pandorica Opens (102 AD) spans several periods and is held back from the first runs.
 2. **Deduced from clues** (deduction test): The Beast Below (century stated), New Earth and Gridlock. For past stories where the text is held, real history supplies clues: The Idiot's Lantern, The Shakespeare Code, The Crusade and the other historicals.
-3. **Undatable** (abstention test): Galaxy 4 (undateable in The Dude's AHistory edition). The measure is whether the method abstains or widens correctly and reports its interval width and coverage honestly. It is not an accuracy test, because there is no true answer to score against. The Battle of Ranskoor Av Kolos is held until The Dude is sure of it.
+3. **Undatable** (low-confidence test): Galaxy 4 (undateable in The Dude's AHistory edition). The measure is whether the method flags low confidence and spreads its five percentages honestly. It is not an accuracy test, because there is no true answer to score against. The Battle of Ranskoor Av Kolos is held until The Dude is sure of it.
 
 ## 4. The evidence extractor (layers A and B)
 
@@ -175,8 +175,8 @@ The alien-by-era patterns already measured (median years from wiki dates and bea
 ### 5.3 Model and honesty
 
 - Start simple: a weighted nearest-neighbours estimate and a gradient-boosted model on a signed, transformed year. Use the simpler unless the other clearly wins on the frozen test.
-- Output is a set of intervals with probabilities, not a point. The most likely value is shown only when the distribution has one clear mode.
-- Shrinkage: rare features lean on broad ones. The interval widens, and the method may abstain, when evidence thins.
+- Output is kept simple (The Dude, 13:34): the top five most likely dates or ranges, each with a percentage confidence, best first. The percentages come from the calibrated distribution and are checked for calibration (section 8). The best of the five is the story's working date, so every story has one, and it is labelled as an estimate, never as a sourced date.
+- Shrinkage: rare features lean on broad ones. The ranges widen, and the top confidence falls, when evidence thins. Below the reliability threshold the "Insufficient data" line is added.
 - Far-future stories are kept in the training pool and in the evaluation. Their scores are reported by band with sample sizes, and with calibrated interval coverage and width, never pooled into an overall average that hides them.
 - A story with several periods gets a prior for its main scene only.
 - The output names the features that drove it, in two groups, "setting and monsters" and "range and writer", so the reader can see when production context is doing the work.
@@ -186,7 +186,7 @@ The alien-by-era patterns already measured (median years from wiki dates and bea
 
 1. If layer A exists for the scene, use it. The prior is not consulted, except as a sanity check that is flagged on a large disagreement.
 2. If layer B exists, it gives an interval. The prior weights values inside the interval and does not move it outside.
-3. Otherwise layer C gives a distribution, or the method abstains and reports why.
+3. Otherwise layer C gives the top five dates or ranges with percentages. The best is the working date. If its confidence is below the reliability threshold, the "Insufficient data to estimate a calendar period reliably." line is attached.
 
 ## 7. Scoring: how close is close enough
 
@@ -226,12 +226,12 @@ The tolerance is tied to the date precision rules (`docs/date_precision_v1.md`):
 4. **Feature value.** Ablations report what each feature group adds. The out-of-universe group is reported on its own. Author and monster features are tested against baselines, with no circular polity windows.
 5. **Leakage.** All derived features, including neighbours and any feature built from our own dates, are masked when predicting that story. My own memory of the series is a risk: I know many of these dates. Results are read with this in mind, and hold-out stories I have not worked on are preferred.
 6. **Calibration.** Report interval coverage and width by band. A wide interval counts as honest only if the coverage is right, and too-wide intervals are reported as such.
-7. **Undatable check.** On Galaxy 4 and other stories classed as undatable, success is abstention or a correctly wide, calibrated distribution. A confident exact year is a failure.
+7. **Undatable check.** On Galaxy 4 and other stories classed as undatable, success is the "Insufficient data" line with calibrated, spread-out percentages across the five dates or ranges. A single confident year is a failure.
 8. **Bronze last.** Bronze stories (a conflict, no verified truth) are an application, not a validation. The method gives a second opinion beside the conflicting sources and never settles a conflict.
 
 ## 9. Output and what may be written
 
-- A new derived table, one row per scene (not per story): story and scene IDs, layer, intervals with probabilities, most likely value if one mode, confidence, top feature groups, evidence list in words, abstained or not. It stays in `docs/` and is not applied to any data file.
+- A new derived table, one row per scene (not per story): story and scene IDs, layer, top five dates or ranges with percentage confidence, working date (the best of the five), whether the "Insufficient data" line applies, top feature groups, evidence list in words. It stays in `docs/` and is not applied to any data file.
 - Scene scope: estimates attach to split beats where scene evidence exists, using the split-beat mechanism and its scene IDs. A story-level estimate is made only when no scene evidence exists, and is labelled story-level. It is never applied across a story's scenes indiscriminately.
 - Source dates are preserved. Nothing is written to `data/*.json`, and no beat date changes, without The Dude's explicit authority. An estimate is never written into a sourced value, and never into `year`, `yearLabel` or `y`.
 - If The Dude later approves display, estimates live in a separate `v2.dateEstimate` field (layer, intervals, confidence, abstention) and give no automatic plot coordinate. The app would show them with a visible label. This follows the `datePrecision` rule: stored first, displayed only when approved.
@@ -246,7 +246,7 @@ Answered in this revision: gold labels, source dependence, parser faults, tolera
 3. **Independence of our dates.** How many of our dates derive from AHistory or the wiki can be read from `v2.dateSource`, but older beats may have no usable source field. Unknown provenance counts as dependent or unknown, never as independent, so those dates are excluded from labels.
 4. **Multi-period stories** (End of the World, Pandorica Opens, The Mutant Phase). Periods are split by scene evidence with the existing split beats, once scene identity is verified, and no main date is forced.
 5. **AHistory parse.** The parser recovered about 615 entries (507 titles) from the AHistory PDF. An improved parse, recording edition and page locators and checked against a manual sample audit, is the first thing to do after authorisation, because it sets the size of the independent-label pool.
-6. **Abstention wording.** The Dude would like a hint such as "possibly the 41st century" for undatable stories. The review says to abstain unless evidence supports it, and gives the wording "Insufficient evidence to estimate a calendar period reliably." The proposed compromise: that sentence is the headline when the distribution is too wide, and the calibrated distribution with its sample size sits beneath it for anyone who wants it. Does the compromise suit The Dude?
+6. **Reliability threshold.** The Dude's ruling: every story gets a date, the output is the top five dates or ranges with percentages, and low-confidence stories carry the line "Insufficient data to estimate a calendar period reliably." The threshold for "reliable" is still to be set. It should be chosen from the calibration results, for example the confidence above which the best date is within tolerance at least some stated share of the time, and approved by The Dude.
 
 ## 11. Datasets used (all in this repo unless stated)
 
