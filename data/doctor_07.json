@@ -1333,8 +1333,8 @@
       "era": "Classic • S24",
       "title": "Dragonfire (1. Iceworld — Planet Svartos)",
       "location": "Planet Svartos — Iceworld Trading Colony",
-      "year": 3750,
-      "yearLabel": "~3750 CE (Iceworld)",
+      "year": 2000000,
+      "yearLabel": "2000000 (AHistory dating)",
       "y": 12.74,
       "transit": "vortex",
       "companions": "Melanie Bush, Ace",
@@ -1345,7 +1345,7 @@
         "tv"
       ],
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "AHistory",
       "v2": {
         "masterRow": "Seventh Doctor #32",
         "masterGroup": "Seventh Doctor",
@@ -1358,9 +1358,14 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat 150a",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 150a",
+        "dateStatus": "sourced",
+        "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: The Dude, 15 Dec 2026: for the two large years, go with AHistory; wiki agrees (TV page: Iceworld, Svartos, c. 2,000,000); The Dude 15 Dec 2026",
         "notes": "2 JSON beats for this story; values from the first",
+        "datePrecisionForced": "approximate",
+        "corrected": [
+          "v2.datePrecisionForced"
+        ],
+        "dateBeforeAHistory": 3750,
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false
@@ -1372,8 +1377,8 @@
       "era": "Classic • S24",
       "title": "Dragonfire (2. Nosferatu II Starship — Mel Departs & Ace Joins)",
       "location": "Deep Space — Nosferatu II Starship",
-      "year": 3750.01,
-      "yearLabel": "~3750 CE (Nosferatu II)",
+      "year": 2000000.01,
+      "yearLabel": "2000000 (AHistory dating)",
       "y": 11.86,
       "transit": "local",
       "companions": "Ace",
@@ -1382,7 +1387,7 @@
       "category": "tv",
       "flags": [],
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "AHistory",
       "v2": {
         "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
         "sourceIds": [
@@ -1390,10 +1395,15 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat 150b",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 150b",
+        "dateStatus": "sourced",
+        "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: The Dude, 15 Dec 2026: for the two large years, go with AHistory; wiki agrees (same story; .01 keeps the beat order); The Dude 15 Dec 2026",
         "masterRow": "Seventh Doctor #32",
         "masterGroup": "Seventh Doctor",
+        "datePrecisionForced": "approximate",
+        "corrected": [
+          "v2.datePrecisionForced"
+        ],
+        "dateBeforeAHistory": 3750.01,
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true
@@ -1408,10 +1418,10 @@
       "location": "Planet Svartos — Iceworld Trading Colony",
       "y": 12.74,
       "transit": "vortex",
-      "year": 3750.0,
-      "yearLabel": "~3750 CE (matched from JSON beat 150a (2 candidates, first used); not verified)",
+      "year": 2000000,
+      "yearLabel": "2000000 (AHistory dating)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "AHistory",
       "flags": [
         "novel"
       ],
@@ -1424,9 +1434,14 @@
         "sourceIds": [],
         "locationStatus": "matched: Doctor+title",
         "locationSource": "JSON beat 150a (2 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 150a (2 candidates, first used)",
+        "dateStatus": "sourced",
+        "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: The Dude, 15 Dec 2026: for the two large years, go with AHistory; wiki agrees (novelisation row of the same story); The Dude 15 Dec 2026",
+        "datePrecisionForced": "approximate",
+        "corrected": [
+          "v2.datePrecisionForced"
+        ],
         "pass2Cast": "story text | listing: Dragonfire | level 3 | name counts (>=8) in the story text",
+        "dateBeforeAHistory": 3750.0,
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false

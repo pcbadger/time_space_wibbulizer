@@ -350,7 +350,7 @@ if os.path.exists(AHD):
     for r in csv.DictReader(open(AHD, encoding='utf-8')):
         bl = allb2.get(r['beat id']); assert bl and len(bl) == 1, 'AHistory date for an unknown or duplicated beat ' + r['beat id']
         b = bl[0]; old = b.get('year')
-        b['year'] = int(r['year']); b['yearLabel'] = '%s (AHistory dating%s)' % (r['ahistory_date_label'], ', arbitrary year' if r['arbitrary'] else '')
+        b['year'] = (float(r['year']) if '.' in r['year'] else int(r['year'])); b['yearLabel'] = '%s (AHistory dating%s)' % (r['ahistory_date_label'], ', arbitrary year' if r['arbitrary'] else '')
         b['dateConfidence'] = 'AHistory'
         b['v2']['dateStatus'] = 'sourced'; b['v2']['dateSource'] = 'AHistory (Parkin and Pearson 2007), %s; basis: %s; The Dude 15 Dec 2026' % (r['footnote_reasoning_kind'], r['basis'])
         b['v2']['dateBeforeAHistory'] = old
