@@ -202,12 +202,11 @@ The Dude's guide (12:08): within a few decades for the 12th century, within 5 ye
 | 1960 to 2030 | 1 year, exactly |
 | 1900 to 1960 | rises linearly from 1 year (at 1960) to 5 years (at 1900) |
 | 2030 to 2100 | rises linearly from 1 year (at 2030) to 5 years (at 2100) |
-| Before 1900 or after 2100, up to 100,000 years from 2000 | 0.1 x d^0.85 years, where d is the distance from 2000 in years (this gives about 5 at 1900 and 2100, so the pieces join) |
-| More than 100,000 years from 2000 | 5 percent of d |
+| Before 1900 or after 2100 | 0.1 x d^0.85 years, where d is the distance from 2000 in years (this gives about 5 at 1900 and 2100, so the pieces join). One continuous formula, with no separate deep-time threshold |
 
 Values: 1965 gives 1, 1953 gives 1.5, 1930 gives 3, 1800 gives 9, 1599 gives 16, 1190 gives 30, 102 gives 61, 3000 gives 35, 4126 gives 67, 5500 gives 103, 10,000 gives 208. This meets The Dude's one-year rule for 1960 to 2030, his 5-year figure for the early 20th century, a few decades for the 12th century, and about a century at year 5500. For UNIT-era stories whose own dates are uncertain, the target is the stated range from the source, not a blanket waiver, and the rule applies to that range.
 
-Raw errors in years are always reported next to tolerance units. Scores for every test:
+For deep time (beyond about 100,000 years) the relative error is reported separately, and no pass or fail threshold is set until The Dude approves one. Raw errors in years are always reported next to tolerance units. Scores for every test:
 - hit rate within tolerance;
 - median error, in years and in tolerance units;
 - interval coverage (how often the stated 80 percent interval holds the true date) and interval width;
@@ -242,12 +241,12 @@ The tolerance is tied to the date precision rules (`docs/date_precision_v1.md`):
 
 Answered in this revision: gold labels, source dependence, parser faults, tolerance, leakage, present-day versus release year, far-future handling, scene scope, Galaxy 4. Remaining:
 
-1. **Deep time.** The 5 percent rule beyond 100,000 years is a guess; The Dude may have a view.
+1. **Deep time and the tolerance.** The formula is continuous, with relative error reported separately beyond about 100,000 years. The Dude's approval of the tolerance is needed before it is used (Chas's cover, 13:17).
 2. **Graph bands.** If The Dude wants graph-resolution to inform the rule, someone needs to say which function in `index.html` to take it from, since `symlogTransform` and `yearToX` carry an anchor and domain.
-3. **Independence of our dates.** How many of our dates derive from AHistory or the wiki can be read from `v2.dateSource`, but older beats may have no usable source field. Those would be excluded from labels.
-4. **Multi-period stories** (End of the World, Pandorica Opens, The Mutant Phase). Is the split-beat mechanism enough, or does the data model need a "main scene" flag?
-5. **AHistory coverage.** The parser recovered about 615 entries (507 titles) from the AHistory PDF. A better parse would enlarge the independent-label pool.
-6. **Abstention wording.** The Dude would like a hint such as "possibly the 41st century" for undatable stories; the review says to abstain unless evidence supports it. The proposed compromise is a calibrated distribution plus the sample size, with a plain statement when it is too wide to be useful. Does the compromise suit?
+3. **Independence of our dates.** How many of our dates derive from AHistory or the wiki can be read from `v2.dateSource`, but older beats may have no usable source field. Unknown provenance counts as dependent or unknown, never as independent, so those dates are excluded from labels.
+4. **Multi-period stories** (End of the World, Pandorica Opens, The Mutant Phase). Periods are split by scene evidence with the existing split beats, once scene identity is verified, and no main date is forced.
+5. **AHistory parse.** The parser recovered about 615 entries (507 titles) from the AHistory PDF. An improved parse, recording edition and page locators and checked against a manual sample audit, is the first thing to do after authorisation, because it sets the size of the independent-label pool.
+6. **Abstention wording.** The Dude would like a hint such as "possibly the 41st century" for undatable stories. The review says to abstain unless evidence supports it, and gives the wording "Insufficient evidence to estimate a calendar period reliably." The proposed compromise: that sentence is the headline when the distribution is too wide, and the calibrated distribution with its sample size sits beneath it for anyone who wants it. Does the compromise suit The Dude?
 
 ## 11. Datasets used (all in this repo unless stated)
 
@@ -272,12 +271,12 @@ Infobox coverage across our 6,343 stories (first-pass match by title, so a lower
 
 ## 12. Reproduce and files
 
-Scripts: `docs/clive_method/scripts/classify_tiers.py` (the provisional tier table) and `docs/clive_method/scripts/feature_coverage.py` (infobox field coverage). They read the private wiki dump index and text store, have hard-coded private paths and a faulty century parser, and cannot run from a bare clone. They are kept for the record. The rebuild (3.3) parameterises the paths, records the dump and text-store versions in the output header, and moves the scripts to `tools/research` once the tools reorganisation (PR 58, parked) is picked up, so that move is coordinated with it.
+Scripts: `docs/clive_method/scripts/classify_tiers.py` (the provisional tier table) and `docs/clive_method/scripts/feature_coverage.py` (infobox field coverage). They read the private wiki dump index (a pickle, trusted local use only) and text store, have hard-coded private paths and a faulty century parser, and cannot run from a bare clone. They are kept for the record. The rebuild (3.3) parameterises the paths, records the dump and text-store versions in the output header, and moves the scripts to `tools/research` once the tools reorganisation (PR 58, parked) is picked up, so that move is coordinated with it.
 
 ## 13. Proposed order of work (nothing started)
 
-0. Await review of this revision. No building until Chas's cover and The Dude agree.
-1. Rebuild the classifier (3.3) and recount the tiers, then recount 173, 49 and 40 under the definitions in 3.4.
+0. Await review of this revision. The classifier rebuild and an audited pilot start only when The Dude authorises them. No production writes.
+1. Improve the AHistory parse with edition and page locators and a manual sample audit, then rebuild the classifier (3.3) and recount the tiers, then recount 173, 49 and 40 under the definitions in 3.4.
 2. Verify a labelled set: scene-level stated dates and independent agreements, with a recorded reading of the scene for each.
 3. Build the extractor and run the extraction test, then the masked deduction test, on the development set with nested tuning.
 4. Build the prior and run grouped leave-one-out tests against the baselines, with ablations and calibration by band.
