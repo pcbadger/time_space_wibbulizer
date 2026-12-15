@@ -3,13 +3,13 @@
   python3 tools/test_pr52_interface.py [--data doctor_03]
 Checks: compact date readouts vs telemetry detail; Embiggen redraw while paused measured from draw calls
 (label font size and node radius, not canvas hashes); Zoom stays paused; controls tab hide/reopen by click, Enter and drag.
-Needs playwright. Note: it needs the Tailwind stylesheet (cdn.tailwindcss.com); without it the xl: grid classes do not apply,
+Needs playwright. Note: it needs the Tailwind Play CDN script (cdn.tailwindcss.com), or a local copy passed with --tailwind-js; without it the xl: grid classes do not apply,
 the telemetry sidebar stacks under the chart, and the telemetry-tab and timing checks are skipped (reported SKIP).
 Exit code 0 = pass."""
 import argparse, functools, http.server, os, re, socketserver, sys, threading
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--data', default='doctor_03'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--data', default='doctor_03'); ap.add_argument('--tailwind-js', default='', help='local copy of the Tailwind Play CDN script, served in place of cdn.tailwindcss.com (offline layout)'); a = ap.parse_args()
     from playwright.sync_api import sync_playwright
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(s, *x, **k): pass
@@ -21,6 +21,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1600, 'height': 1000}); pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.add_init_script("window.__t=[];const P=CanvasRenderingContext2D.prototype;const o=P.fillText;P.fillText=function(...x){if(this.canvas&&this.canvas.id==='zoomJourneyCanvas')window.__t.push({t:x[0],f:this.font});return o.apply(this,x)}")
+        if a.tailwind_js: pg.route('https://cdn.tailwindcss.com/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=open(a.tailwind_js, encoding='utf-8').read()))
         pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?data={a.data}', wait_until='load')
         pg.wait_for_function('TIMELINE_BEATS.length>50', timeout=30000); pg.wait_for_timeout(1500)
         # 1. compact dates
