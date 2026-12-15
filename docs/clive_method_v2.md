@@ -121,6 +121,21 @@ Year-band spread of the 221 single-period stories where AHistory and the wiki ag
 
 The tier counts in section 3.2 apply: the 44 confirmed stories are the ones where the year is known to be in the text; for the other 81 candidates it may not be, so the lower rate there is partly a ceiling set by the texts, not by the extractor. A plain year-count extractor finds the right year in the top 5 for every confirmed story but names it first for 82%, so ranking the clues (who is speaking, which scene, which passage) is where the next work is, as the review said. TV scripts do worst because a script has few spoken or captioned years and many other numbers.
 
+### 3.9 First statistical prior test (prior v0, 15 Dec 2026)
+
+`docs/clive_method/scripts/prior_v0.py` is a nearest-neighbour prior over the wiki infobox fields (writer, director, range, enemy, producer), medium, Doctor and release year, with fixed weights set in advance and no tuning. Neighbours come from the stories with a year-level AHistory and wiki agreement (182 with a single year), and a story's own adaptation family is never used as a neighbour (leave-one-family-out). Output is the top 5 clusters with percentages. Results (`prior_test_v0.csv`, `prior_test_v0_summary.json`), scored with the piecewise tolerance:
+
+| Set | Stories | Top answer right | Right year in top 5 |
+|---|---|---|---|
+| All labelled stories | 182 | 13% | 21% |
+| The 51 deduction test candidates in this label set | 51 | 29% | 39% |
+| TV | 41 | 22% | 37% |
+| Novels | 68 | 9% | 13% |
+| Audio | 30 | 10% | 10% |
+| Comics | 20 | 5% | 20% |
+
+Reading it honestly: the prior is weak on its own, which is what The Dude expected for a prior (it should rank, not decide). It is clearly above chance on TV and on the deduction candidates. The deduction candidates do better than the whole set mainly because many are present-day stories where the release year is close to the story year; for the 131 labelled stories with a release year, simply guessing the release year is right for 20 (15%), and for 9 of the 26 deduction candidates that have one. So the prior beats that release-year guess only modestly. Novels and audio, which are the bulk of the data, are where it does worst. No reliability threshold can be proposed from this yet. The next steps are a proper present-day versus far-time split before the date fit, and combining text clues with the prior (the masked deduction test).
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
