@@ -307,6 +307,20 @@ if os.path.exists(P2C):
         if r['foes']: b['foes'] = r['foes']
         b['v2']['pass2Cast'] = '%s | listing: %s | level %s | %s' % (r['source'], r['listing'], r['level'], r['locator'])
         p2_applied['cast'] += 1
+# AHistory dates (The Dude, 15 Dec 2026: go with AHistory's dates; Power of the Daleks keeps 2120): ahistory_dates_applied_v1.csv, one row per beat
+AHD = D + 'ahistory_dates_applied_v1.csv'
+if os.path.exists(AHD):
+    allb2 = {}
+    for fn in out:
+        for _, b in out[fn]: allb2.setdefault(b['id'], []).append(b)
+    for r in csv.DictReader(open(AHD, encoding='utf-8')):
+        bl = allb2.get(r['beat id']); assert bl and len(bl) == 1, 'AHistory date for an unknown or duplicated beat ' + r['beat id']
+        b = bl[0]; old = b.get('year')
+        b['year'] = int(r['year']); b['yearLabel'] = '%s (AHistory dating%s)' % (r['ahistory_date_label'], ', arbitrary year' if r['arbitrary'] else '')
+        b['dateConfidence'] = 'AHistory'
+        b['v2']['dateStatus'] = 'sourced'; b['v2']['dateSource'] = 'AHistory (Parkin and Pearson 2007), %s; basis: %s; The Dude 15 Dec 2026' % (r['footnote_reasoning_kind'], r['basis'])
+        b['v2']['dateBeforeAHistory'] = old
+        stats['AHistory dates applied'] += 1
 P6 = {'m': None}; p6_stats = Counter()
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
