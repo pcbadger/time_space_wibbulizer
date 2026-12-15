@@ -181,6 +181,17 @@ Caveats: the title matching was checked by hand for the 51 matches where the fil
 
 Still to do from the review: audit the manifest by hand (a sample), keep the cue timestamps privately, and handle inline caption tags explicitly (they are stripped, text kept; sound-description lines are dropped and counted).
 
+### 3.15 Present-day classifier v1, after Chas's 16:43 review (15 Dec 2026, 17:03)
+
+`scripts/presentday_v1.py` replaces v0 (section 3.11 is superseded). It reads plot sections only (plot, summary, publisher's summary, synopsis, parts), drops the introduction, notes, continuity, categories and timeline sections, masks all digits, number words, ordinals, months, weekdays and relative-date words, and reports PR-AUC, Brier score, reliability bins and a bootstrap interval, with grouped folds and a fold-local baseline. Fewer stories qualify because many pages have no plot section.
+
+| Label set | Rows (present-day) | AUC (95% interval) | PR-AUC (chance) | Brier (constant-rate) | Accuracy (majority) |
+|---|---|---|---|---|---|
+| Strong (AHistory and wiki agree) | 99 (15) | 0.62 (0.43 to 0.80) | 0.28 (0.15) | 0.186 (0.129) | 84% (85%) |
+| Weak (also one source agrees, dependent) | 520 (84) | 0.76 (0.70 to 0.82) | 0.46 (0.16) | 0.172 (0.135) | 85% (84%) |
+
+Reading it: with plot sections only, the ranking signal on the weak labels stays (AUC 0.76) and the strong-label result is not distinguishable from chance (the interval includes 0.5). The Brier score is worse than a constant guess in both sets, and the reliability bins show observed present-day rates of 8%, 28% and 80% for predicted bands 0.2 to 0.4, 0.4 to 0.6 and 0.6 to 0.8: the probabilities are not calibrated (class weighting inflates them). So these numbers are a ranking aid only. As Chas said, the weak result is exploratory (labels depend on our own dates and the wiki), and nothing uncalibrated goes into a date fit. Still to do: calibration on a held-out fold, and a proper audit of masked text samples.
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
