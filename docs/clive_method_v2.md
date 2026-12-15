@@ -63,11 +63,12 @@ Only the first two can be a test label. Text held on disk is not text confirmed:
 
 ### 3.2 Tier counts from the rebuilt classifier (version 2, audited once, 15 Dec 2026, 13:55)
 
-Built on the new AHistory parse (925 dated headings, 708 titles) and the rebuilt classifier (`docs/clive_method/scripts/classify_tiers_v2.py`; output `docs/clive_method/story_tiers_v2.csv`, `story_tiers_v2_quarantine.csv`, run record `story_tiers_v2_run.json`). These are still candidates, not verified labels: no text reading has been recorded (no gold candidate is text-checked except one story whose date already came from its text). They supersede the first-pass counts (173, 29, 53, 71, 548, 1,368 and 4,101), which came from `story_tiers_v1.csv` and are kept only for the record.
+Built on the new AHistory parse (925 dated headings, 708 titles) and the rebuilt classifier (`docs/clive_method/scripts/classify_tiers_v2.py`; output `docs/clive_method/story_tiers_v2.csv`, `story_tiers_v2_quarantine.csv`, run record `story_tiers_v2_run.json`). These are still candidates, not verified labels, except the 44 whose held text was hand-read (section 3.7). They supersede the first-pass counts (173, 29, 53, 71, 548, 1,368 and 4,101), which came from `story_tiers_v1.csv` and are kept only for the record.
 
 | Tier | Meaning | Stories |
 |---|---|---|
-| Gold candidate | AHistory and the wiki agree with each other at year level and with our date, one period, a text held | 125 |
+| Gold (text confirmed) | The row below, and a hand reading of the held text confirmed the year in the scene (section 3.7) | 44 |
+| Gold candidate | AHistory and the wiki agree with each other at year level and with our date, one period, a text held, not yet hand-read | 81 |
 | Silver candidate | The same, no text, wiki plot of 150 or more words | 30 |
 | Agreeing, thin wiki page | The same, no text, wiki plot under 150 words | 36 |
 | Agree at coarse level only | The sources agree only through a century, decade, bound or "circa" wiki range | 36 |
@@ -87,6 +88,24 @@ Of the 125 gold candidates, our own date has unknown provenance for 94, depends 
 Year-band spread of the 221 single-period stories where AHistory and the wiki agree at year level: before 1 CE 5; 1 to 1499, 7; 1500 to 1899, 36; 1900 to 1959, 25; 1960 to 2030, 94; 2031 to 2299, 18; 2300 to 2999, 20; 3000 to 9999, 9; 10,000 and later, 7. It is less skewed than the first-pass pool (715 of 1,623 in 1960 to 2030) but still leans to the present, and the far future (3000 to 9999) is thin at 9.
 
 **Audit of version 2 (15 Dec 2026).** Two hand audits, 60 and 54 sampled rows across the tiers, checked each row's AHistory heading, wiki page, years and medium against the source locators. The first round found six faults: wide wiki ranges (a century, "25th century") counting as agreement; "post-1968" and "circa" read as exact years; a title that AHistory dates in several places passing as one label (The Witch Hunters, The Rescue); and one two-column parse that left prose in a date label (The Tenth Planet). All six were fixed. The second round found a wiki setting name ("UX-4732") read as a year, which is fixed, and that a story with two real AHistory periods and one of ours (The Evil of the Daleks, Mawdryn Undead) belongs in its own tier, now added. Of the 22 gold candidates in the second sample, all 22 had the right story, medium and years. The audit is a sample, not proof, and the log is `docs/clive_method/story_tiers_v2_audit.csv`.
+
+### 3.7 Text readings (15 Dec 2026, 14:05)
+
+**Screen.** `docs/clive_method/scripts/text_readings_v1.py` scans every held text (725 stories) for year mentions and writes counts only to `text_readings_v1.csv`: how often the label year appears, how often in a dated or caption context, and the top years. It drops front and back matter and any line about publication, so a copyright or draft year is not read as a story date. Result for the 725 stories: 243 have no label year to look for; 197 state the label year in a dated or caption context; 42 show it without a dated context; 40 show it once or near it; 99 do not show it; 98 are silent on any dated year; 6 have another year dominant. For the 125 gold candidates: 55 stated in a dated context, 16 without, 15 once or near, 20 not found, 19 silent.
+
+**Hand readings.** `text_readings_confirmed_v1.csv` records 60 readings by hand: for each, the context of the label year was read in the held text and the story's date was confirmed as stated in the scene, or not. 44 gold candidates are confirmed. 13 readings are recorded as not confirmed, with the reason (an epigraph, a decade only, a reference to another event, or several periods). The test stories from The Dude's list were read too: Planet of the Ood (4126 spoken twice), Robot of Sherwood (1190 spoken and in a caption line), The Shakespeare Code (1599 in a caption and spoken), The Idiot's Lantern (1953 in a caption), The Crusade (the held text is the novelisation, which states 1190 and 1192), The Doctor's Daughter (the date is shown as an eight-digit code in the script, 6012), and Gridlock and New Earth (silent, as The Dude said).
+
+**A conflict for The Dude.** The Beast Below: the script has the Doctor say the 29th century. Our date is 3295, and the wiki gives 3290 to 3299. The text states a century that disagrees with both. It needs a ruling (story text takes precedence), and the beat should not be changed until he decides.
+
+**What the readings teach the extractor** (these go into the evidence extractor design):
+1. Dates can be encoded, not spelled: The Doctor's Daughter shows 60120717 on screen, which reads as 6012-07-17. A year scan misses it.
+2. A century may be the only statement (The Beast Below, 29th century), so centuries need their own clue type with a coarse interval.
+3. Years can be spelled out in words ("the year five billion and ...", as in Gridlock). A digit scan is blind to them, and the extractor needs a number-word reader.
+4. Captions and spoken years are strong; years in epigraphs, documents and references to earlier events are not the scene's date, so passage kind has to be recorded.
+5. Publication and draft years in front matter and script headers are noise and must be removed before scanning.
+6. One year near the label is not the same as the label: The Face-Eater states 2136 for a different event, near its 2132.
+
+**Deduction test candidates.** `deduction_test_candidates_v1.csv` lists the 54 stories where AHistory and the wiki agree at year level but the held text screens as silent or does not contain the label year (23 novels, 21 TV, 9 prose, 1 comic). They are the masked deduction test set The Dude suggested. They are screened only (automated), not hand-confirmed as silent; New Earth and Gridlock are hand-confirmed silent.
 
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 

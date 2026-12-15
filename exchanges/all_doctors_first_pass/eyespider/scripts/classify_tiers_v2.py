@@ -230,6 +230,17 @@ for (media, k), s in sorted(stories.items()):
                  "plot_words": pw, "text_held": th, "text_via_alias": ";".join(via), "text_checked": s["text_checked"], "ahistory_undatable": bool(u), "tier": tier})
     if tier.startswith("quarantined"): quarantine.append([media + "|" + k, ah_status, wk_status, ";".join(pages)[:120]])
 
+# recorded hand readings of the held text (text_readings_confirmed_v1.csv): a story whose scene was read and whose date is stated becomes text-checked
+cf = OUT + "text_readings_confirmed_v1.csv"
+if os.path.exists(cf):
+    conf = {(r["media"], n(r["title"])): r["reading_verdict"] for r in csv.DictReader(open(cf, encoding="utf-8"))}
+    for r in rows:
+        v = conf.get((r["media"], n(r["title"])))
+        if v:
+            r["text_checked"] = v.startswith("confirmed: year stated") or v.startswith("confirmed: encoded") or v.startswith("confirmed: two periods")
+            r["text_reading"] = v
+            if r["tier"] == "gold candidate" and r["text_checked"] and "two periods" not in v: r["tier"] = "gold (text confirmed)"
+for r in rows: r.setdefault("text_reading", "")
 os.makedirs(OUT, exist_ok=True)
 with open(OUT + "story_tiers_v2.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
