@@ -1028,6 +1028,7 @@
                             </div>
                         </div>
 
+                        <div id="insDateDetail" hidden class="text-[11px] text-slate-300 break-words"></div>
                         <div class="bg-black/35 border border-slate-800 rounded p-1.5 space-y-1 text-[10.5px]">
                             <div class="flex justify-between gap-2">
                                 <span class="text-slate-400">Category / Transit:</span>
@@ -2152,6 +2153,11 @@
             });
         }
 
+        // Keep provenance in the telemetry inspector, not the compact console readouts.
+        function compactYearLabel(beat) {
+            return String(beat.yearLabel || "").replace(/\s*\([\s\S]*$/, "").trim() || formatAnchorYear(beat.year);
+        }
+
         function updateInspector(beat) {
             if (!beat) return;
             state.selectedBeatId = beat.beatId;
@@ -2166,7 +2172,10 @@
             titleEl.classList.toggle("text-amber-300", Boolean(isStoryActive));
             titleEl.classList.toggle("text-white", !isStoryActive);
             document.getElementById("insLocation").textContent = beat.location;
-            document.getElementById("insTime").textContent = beat.yearLabel;
+            document.getElementById("insTime").textContent = compactYearLabel(beat);
+            const dateDetail = document.getElementById("insDateDetail");
+            dateDetail.textContent = beat.yearLabel || "";
+            dateDetail.hidden = dateDetail.textContent === compactYearLabel(beat);
             document.getElementById("insSpace").textContent = `${Number(beat.y ?? 0).toFixed(3)} (Band ${Math.floor(Number(beat.y ?? 0))})`;
             const catTag = CATEGORY_LABELS[beat.category || "tv"] || "📺 TV STORY";
             document.getElementById("insTransit").textContent = `${catTag} • ${(beat.transit || "unknown").toUpperCase()}`;
@@ -2176,7 +2185,7 @@
 
             ["readout1983", "readout8th", "readout9th", "readout11th", "readout12th", "readout13th", "readout15th"].forEach((id) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = `${beat.yearLabel} • BAND ${Number(beat.y ?? 0).toFixed(3)}`;
+                if (el) el.textContent = `${compactYearLabel(beat)} • BAND ${Number(beat.y ?? 0).toFixed(3)}`;
             });
             const timeNorm = symlogTransform(beat.year) / 9.5;
             const timeDeg = Math.max(-58, Math.min(58, timeNorm * 58));
@@ -2188,15 +2197,15 @@
 
             const galvoT = document.getElementById("galvoTimeReadout");
             const galvoS = document.getElementById("galvoSpaceReadout");
-            if (galvoT) galvoT.textContent = beat.yearLabel;
+            if (galvoT) galvoT.textContent = compactYearLabel(beat);
             if (galvoS) galvoS.textContent = `BAND ${Number(beat.y ?? 0).toFixed(3)}`;
             const bakerT = document.getElementById("bakerTimeReadout");
             const bakerS = document.getElementById("bakerSpaceReadout");
-            if (bakerT) bakerT.textContent = beat.yearLabel;
+            if (bakerT) bakerT.textContent = compactYearLabel(beat);
             if (bakerS) bakerS.textContent = `BAND ${Number(beat.y ?? 0).toFixed(3)}`;
             const woodT = document.getElementById("woodTimeReadout");
             const woodS = document.getElementById("woodSpaceReadout");
-            if (woodT) woodT.textContent = beat.yearLabel;
+            if (woodT) woodT.textContent = compactYearLabel(beat);
             if (woodS) woodS.textContent = `BAND ${Number(beat.y ?? 0).toFixed(3)}`;
 
             const jumpSelect = document.getElementById("jumpSelect");
@@ -2211,7 +2220,7 @@
             list.forEach((b) => {
                 const opt = document.createElement("option");
                 opt.value = b.beatId;
-                opt.textContent = `[${b.beatId}] ${b.title} (${b.yearLabel})`;
+                opt.textContent = `[${b.beatId}] ${b.title} (${compactYearLabel(b)})`;
                 select.appendChild(opt);
             });
             if (list.length > 0 && list.some((b) => b.beatId === state.selectedBeatId)) select.value = state.selectedBeatId;
@@ -2251,7 +2260,7 @@
                 document.getElementById("ttBadge").textContent = hit.series || hit.doctor;
                 document.getElementById("ttCoords").textContent = `Y: ${Number(hit.y ?? 0).toFixed(3)}`;
                 document.getElementById("ttTitle").textContent = `${hit.beatId}. ${hit.title}`;
-                document.getElementById("ttSub").textContent = `${hit.location} • ${hit.yearLabel}`;
+                document.getElementById("ttSub").textContent = `${hit.location} • ${compactYearLabel(hit)}`;
                 document.getElementById("ttComp").textContent = `Crew: ${hit.castUnknown ? "unknown" : (hit.friends || hit.companions)}`;
             } else {
                 canvas.style.cursor = "crosshair";
@@ -3947,7 +3956,7 @@
                 el("zoomJourneyBand").textContent=bandName(b.y);
                 el("zoomJourneyTitle").textContent=(b.zoomHop?(b.zoomHopFallback?"↩ Hop back (divergence beat filtered out; nearest earlier trunk beat): ":"↩ Hop back to the divergence: "):"")+b.title;
                 const arrival=el("zoomJourneyArrival");
-                arrival.textContent=b.location+"\n"+b.yearLabel;
+                arrival.textContent=b.location+"\n"+compactYearLabel(b);
                 arrival.style.opacity=leg?"0":"0.5";
                 el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
                     (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(zoomBranchOf(b)?" · "+branchLabel(b.branchId):"")+(b.zoomHop?" · back from "+branchLabel(b.zoomHopFrom):"")+(b.event?" · "+b.event:"");
