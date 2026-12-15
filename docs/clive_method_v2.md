@@ -456,3 +456,22 @@ Reading: the prior helps most where the text is thin (TV, top 5 rises 50% to 74%
 | Brier: constant (training rate) / raw combined / calibrated | 0.250 / 0.214 / 0.221 |
 
 Reliability of the calibrated probability (pooled story-folds): 25% predicted / 19% observed (587); 39% / 40% (1,070); 59% / 65% (508); 78% / 61% (275). Calibration again did not beat the raw probability. The earlier single 61/61 split looked worse in every band; with repeated folds the middle bands are close and the overconfidence is in the top band (about 17 points) and the lowest band (about 6). The lowest band in the single split (4 stories) is a noisy cell and should not be quoted. Gains: the prior moves the top answer by about one point and the top 5 by nine, so it is a candidate re-ranker, not an answerer. Still exploratory, no untouched final test, labels depend on AHistory and the wiki, and the percentages are not to be shown as probabilities.
+
+### 3.21 Draft design note: `v2.dateEstimate` (round 195, design only, no data write)
+
+Nothing here is written to `data/*.json`; that needs The Dude's explicit authorisation, and no estimate is shown as a probability until a calibrated, held-out test supports it (3.19, 3.20 say it does not yet).
+
+Per beat (scene-scoped through split beats), stored beside, never over, the sourced year:
+
+| Field | Meaning |
+|---|---|
+| `candidates` | up to five disjoint ranges, each with `from`, `to`, and a `score` |
+| `score` | the combined-ranker score; labelled "rank score" until calibrated, then a probability |
+| `residualOutsideTop5` | mass left outside the five ranges, stored not discarded |
+| `workingCandidate` | the top range, used by the graph only when `reliable` is true |
+| `reliable` | false unless the reliability threshold (proposed from calibration, approved by The Dude) is met; otherwise the text "Insufficient data. Unable to estimate time period reliably." |
+| `evidence` | per-layer provenance: A stated (text, with source id), B deduced (clue type), C statistical (prior neighbours' family keys only) |
+| `method`, `version` | `clive-method` and the script versions (extractor, prior, combiner) |
+| `sourceDateNote` | where a source gives a date the evidence cannot support (for example a wiki year with nothing behind it), shown beside the probabilities |
+
+Rules carried over from the review rounds: ranges are disjoint (merge overlapping candidates before scoring); the tolerance defines a hit, not a candidate width; the statistical layer sees only out-of-universe features and never a masked explicit date; a beat with a sourced year keeps it; a story with several Doctors gets an estimate per beat; present-day probability is a separate exploratory input and not part of the fit. Open: whether `score` is per beat or per story and copied to beats (stories first, because the texts are story-level); the reliability threshold; the untouched final test (a sealed set of families with counts recorded before it is opened).
