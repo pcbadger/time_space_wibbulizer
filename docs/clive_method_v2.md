@@ -466,8 +466,10 @@ Per beat (scene-scoped through split beats), stored beside, never over, the sour
 | Field | Meaning |
 |---|---|
 | `candidates` | up to five disjoint ranges, each with `from`, `to`, and a `score` |
-| `score` | the combined-ranker score; labelled "rank score" until calibrated, then a probability |
-| `residualOutsideTop5` | mass left outside the five ranges, stored not discarded |
+| `rankScore` | the combined-ranker score of that range; never shown as a probability. Even a successful calibration of the top answer (3.19) would not calibrate each range, so any later top-answer confidence is a separate field, `topAnswerConfidence`, absent until a held-out test supports it |
+| `rankDenominator` | what the scores were normalised over (today: the union of the extractor's and the prior's saved top-five lists), recorded with every estimate |
+| `residualOutsideTop5` | omitted score inside that denominator; left absent until the model can account for dates outside the union |
+| `scope`, `storyRef` | `story` or `scene`; a stable story reference (story id) so a story-level estimate is traceable |
 | `workingCandidate` | the top range, used by the graph only when `reliable` is true |
 | `reliable` | false unless the reliability threshold (proposed from calibration, approved by The Dude) is met; otherwise the text "Insufficient data. Unable to estimate time period reliably." |
 | `evidence` | per-layer provenance: A stated (text, with source id), B deduced (clue type), C statistical (prior neighbours' family keys only) |
@@ -475,3 +477,5 @@ Per beat (scene-scoped through split beats), stored beside, never over, the sour
 | `sourceDateNote` | where a source gives a date the evidence cannot support (for example a wiki year with nothing behind it), shown beside the probabilities |
 
 Rules carried over from the review rounds: ranges are disjoint (merge overlapping candidates before scoring); the tolerance defines a hit, not a candidate width; the statistical layer sees only out-of-universe features and never a masked explicit date; a beat with a sourced year keeps it; a story with several Doctors gets an estimate per beat; present-day probability is a separate exploratory input and not part of the fit. Open: whether `score` is per beat or per story and copied to beats (stories first, because the texts are story-level); the reliability threshold; the untouched final test (a sealed set of families with counts recorded before it is opened).
+
+Scene rule (from the 19:45 review): a story-level estimate may not drive a split beat's placement on the graph until scene-level provenance exists for that beat; until then split beats keep their sourced or existing dates.
