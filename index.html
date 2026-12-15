@@ -3003,6 +3003,30 @@
                     if(best!==null){bank.style.left=(best-bounds.left)+"px";bank.style.right="auto";}
                 });
             };
+            const analogue=document.querySelector(".strip-1960s");
+            const circuit=document.getElementById("analogueCircuitLabel").parentElement;
+            const header=document.getElementById("controlsTab").closest("header");
+            const topRow=header.firstElementChild;
+            Object.assign(circuit.style,{position:"absolute",width:"max-content",maxWidth:"none",flex:"none",visibility:"hidden",whiteSpace:"nowrap"});
+            const fitCircuit=()=>{
+                circuit.style.visibility="hidden";
+                if(!analogue.getClientRects().length||!topRow.getClientRects().length)return;
+                const row=topRow.getBoundingClientRect(), origin=analogue.getBoundingClientRect();
+                const occupied=[...topRow.children].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
+                const width=circuit.offsetWidth,height=circuit.offsetHeight;
+                let x=row.left+8,best=null;
+                for(const rect of occupied.concat([{left:row.right-8,right:row.right-8}])){
+                    if(rect.left-x>=width+8)best=x+4;
+                    x=Math.max(x,rect.right);
+                }
+                if(best===null||height>row.height)return;
+                circuit.style.left=(best-origin.left-analogue.clientLeft)+"px";
+                circuit.style.top=(row.top+(row.height-height)/2-origin.top-analogue.clientTop)+"px";
+                circuit.style.visibility="visible";
+            };
+            const circuitObserver=new ResizeObserver(fitCircuit);
+            circuitObserver.observe(topRow);circuitObserver.observe(analogue);
+            window.addEventListener("resize",fitCircuit);requestAnimationFrame(fitCircuit);
             const observer=new ResizeObserver(fitBanks);strips.forEach(strip=>observer.observe(strip));
             window.addEventListener("resize",fitBanks);requestAnimationFrame(fitBanks);
             const reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -3018,7 +3042,7 @@
                         if(counters.length){const el=counters[Math.floor(Math.random()*counters.length)];el.textContent=String((Number(el.textContent)+1)%100).padStart(2,"0");}
                     }
                     if(Math.random()<.55){
-                        const needles=[...strip.querySelectorAll(".galvo-dial > div[id], [title='Manifold Pressure Gauge'] > span")];
+                        const needles=[...strip.querySelectorAll("#needleHelmic, [title='Manifold Pressure Gauge'] > span")];
                         if(needles.length)needles[Math.floor(Math.random()*needles.length)].animate([{rotate:"0deg"},{rotate:"7deg"},{rotate:"-4deg"},{rotate:"0deg"}],{duration:650});
                     }
                 });
