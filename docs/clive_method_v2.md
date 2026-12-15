@@ -506,3 +506,9 @@ Alias note (The Dude, 15 Dec 2026): part one of Invasion of the Dinosaurs was ti
 ### 3.25 Disjoint ranges (round 205)
 
 `combine_v5.py` merges each story's five candidate years into disjoint ranges (years closer than the tolerance at the earlier year join one range; the range's rank score is the sum of its members) and writes `docs/clive_method/combined_candidates_v1.csv`. Only 6 of 122 stories had candidates close enough to merge, so the top-range and any-range hit counts equal the single-year counts (53 and 95 of 122), as expected. The file keeps `reliable` false everywhere, `rankDenominator` as the union of the two saved top-5 lists, and empty `residualOutsideTop5` and `topAnswerConfidence`. Development-set counts, not a performance claim.
+
+### 3.26 Remaining text gaps and what to do when new texts arrive (round 206)
+
+Still missing as subtitles: Hartnell season 1 episodes 2 to 6 of The Reign of Terror, and the season 2 and 3 files where only an episode subtitle is given; season 23 (The Trial of a Time Lord); the Caretaker; most of series 9; all of series 10; The Snowmen, The Day of the Doctor and several Smith and Capaldi Christmas specials; the minisodes; and the 234 files that matched no story (Torchwood, Sarah Jane Adventures, Class, number-only names). Subtitles carry spoken dialogue only, so the dated captions and stage directions that scripts and novels have are absent for these.
+
+When the Doctor Who Magazine and comic OCR and the audio texts arrive: put them in the private store only (never committed); run the existing text screen and extractor on the new files; add them to the labelled pool only where AHistory and the wiki agree; seal the final-test families first (3.22), then rerun the folds (3.20) and the calibration (3.19). OCR text needs its own noise check (misread digits in years are the main risk) before any year count is trusted.
