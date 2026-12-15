@@ -566,8 +566,8 @@
                     <div class="era-strip strip-1983 w-full flex-wrap items-center justify-between gap-2 px-3 py-1 rounded-lg recess-bay">
                         <div class="flex items-center gap-2">
                             <div class="flex items-center gap-1">
-                                <span class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest">40</span>
-                                <span class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest text-amber-400">21</span>
+                                <span data-decor-counter class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest">40</span>
+                                <span data-decor-counter class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest text-amber-400">21</span>
                             </div>
                             <div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/50 border border-slate-700/80">
                                 <svg class="w-4 h-4 hex-crystal-pulse" viewBox="0 0 36 32" fill="none">
@@ -2228,10 +2228,28 @@
             if (!select) return;
             const list = getFilteredBeats();
             select.innerHTML = "";
+            // Keep the concise title/year for unique beats; distinguish repeated scenes
+            // without exposing technical beat IDs. Number against the full timeline,
+            // not the current filter, so the same entry keeps its label.
+            const baseLabel = b => `${displayStoryTitle(b.title)} (${compactYearLabel(b)})`;
+            const groups = new Map();
+            for (const beat of TIMELINE_BEATS) {
+                const key = baseLabel(beat);
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(beat);
+            }
+            const labels = new Map();
+            for (const [label, beats] of groups) {
+                beats.forEach((beat, index) => {
+                    const context = [beat.location, beat.doctor || beat.series].filter(Boolean).join(" · ");
+                    labels.set(beat, beats.length === 1 ? label :
+                        `${label} — ${context || "Scene"} · ${index + 1}/${beats.length}`);
+                });
+            }
             list.forEach((b) => {
                 const opt = document.createElement("option");
                 opt.value = b.beatId;
-                opt.textContent = `${displayStoryTitle(b.title)} (${compactYearLabel(b)})`;
+                opt.textContent = labels.get(b) || baseLabel(b);
                 select.appendChild(opt);
             });
             if (list.length > 0 && list.some((b) => b.beatId === state.selectedBeatId)) select.value = state.selectedBeatId;
@@ -2355,6 +2373,7 @@
         }
 
         function setTheme(mode) {
+            if (mode !== "2023-15th" && jukeboxAudio.playing) jukeboxAudio.stop();
             state.theme = mode;
             document.body.classList.remove("theme-1963", "theme-1970", "theme-1975", "theme-1976-wood", "theme-1996-8th", "theme-2005-9th", "theme-2010-11th", "theme-2014-12th", "theme-2018-13th", "theme-2023-15th");
             const led = document.getElementById("statusLed");
@@ -2877,6 +2896,9 @@
         const jukeboxAudio = {
             ctx: null,
             timerId: null,
+            output: null,
+            echoDelay: null,
+            echoGain: null,
             step: 0,
             playing: false,
             bassNotes: [82.41, 82.41, 164.81, 82.41, 82.41, 123.47, 82.41, 146.83],
@@ -2889,7 +2911,7 @@
                 if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
             },
             triggerStep() {
-                if (!this.ctx || !this.playing) return;
+                if (!this.ctx || !this.playing || !this.output) return;
                 const now = this.ctx.currentTime;
                 const stepSec = 0.19;
                 const i = this.step % this.bassNotes.length;
@@ -2906,7 +2928,7 @@
                 bassGain.gain.exponentialRampToValueAtTime(0.0008, now + stepSec * 0.95);
                 bassOsc.connect(bassFilter);
                 bassFilter.connect(bassGain);
-                bassGain.connect(this.ctx.destination);
+                bassGain.connect(this.output);
                 bassOsc.start(now);
                 bassOsc.stop(now + stepSec);
 
@@ -2921,7 +2943,9 @@
                     leadGain.gain.linearRampToValueAtTime(0.045, now + 0.025);
                     leadGain.gain.exponentialRampToValueAtTime(0.0008, now + stepSec * 0.9);
                     leadOsc.connect(leadGain);
-                    leadGain.connect(this.ctx.destination);
+                    leadGain.connect(this.output);
+                    // One quiet repeat of the pitch-swept lead, no feedback loop.
+                    leadGain.connect(this.echoDelay);
                     leadOsc.start(now);
                     leadOsc.stop(now + stepSec);
                 }
@@ -2936,15 +2960,23 @@
             start() {
                 try {
                     this.ensureContext();
-                    this.stopLoopOnly();
+                    this.stop();
+                    if (!this.ctx) return;
+                    this.output = this.ctx.createGain();
+                    this.output.connect(this.ctx.destination);
+                    this.echoDelay = this.ctx.createDelay(0.4);
+                    this.echoDelay.delayTime.value = 0.24;
+                    this.echoGain = this.ctx.createGain();
+                    this.echoGain.gain.value = 0.24;
+                    this.echoDelay.connect(this.echoGain);
+                    this.echoGain.connect(this.output);
                     this.playing = true;
                     this.step = 0;
                     this.syncButtonUI();
                     this.triggerStep();
                     this.timerId = setInterval(() => this.triggerStep(), 190);
                 } catch (_) {
-                    this.playing = false;
-                    this.syncButtonUI();
+                    this.stop();
                 }
             },
             stopLoopOnly() {
@@ -2952,6 +2984,12 @@
             },
             stop() {
                 this.stopLoopOnly();
+                // Mute/disconnect only the jukebox, never the shared audio context
+                // used by graph sonification. Already scheduled notes/echoes stop audibly.
+                if (this.output) this.output.disconnect();
+                if (this.echoDelay) this.echoDelay.disconnect();
+                if (this.echoGain) this.echoGain.disconnect();
+                this.output = this.echoDelay = this.echoGain = null;
                 this.playing = false;
                 this.syncButtonUI();
             },
@@ -2982,7 +3020,9 @@
                 }
                 strip.append(bank);
                 strip.querySelectorAll(".wood-btn,.wood-typewriter-key,.tl-orb,.amber-facet-tile").forEach(el=>{
-                    el.classList.add("greeblie-key");el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label","Decorative console key");el.setAttribute("aria-pressed","false");
+                    // Keep the pointer effect and button semantics, but do not
+                    // put purely decorative keys into sequential keyboard navigation.
+                    el.classList.add("greeblie-key");el.tabIndex=-1;el.setAttribute("role","button");el.setAttribute("aria-label","Decorative console key");el.setAttribute("aria-pressed","false");
                     el.addEventListener("click",()=>el.setAttribute("aria-pressed",String(el.getAttribute("aria-pressed")!=="true")));
                     el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();el.click();}});
                 });
@@ -3038,7 +3078,7 @@
                     const lamps=[...strip.querySelectorAll(".greeblie-lamp,.dome-lamp,.dome-lamp-red,.dome-lamp-green")];
                     if(lamps.length)lamps[Math.floor(Math.random()*lamps.length)].classList.toggle("greeblie-dim");
                     if(Math.random()<.4){
-                        const counters=[...strip.querySelectorAll(".led-8seg")].filter(el=>/^\d+$/.test(el.textContent.trim())&&!el.id);
+                        const counters=[...strip.querySelectorAll("[data-decor-counter]")].filter(el=>/^\d+$/.test(el.textContent.trim())&&!el.id);
                         if(counters.length){const el=counters[Math.floor(Math.random()*counters.length)];el.textContent=String((Number(el.textContent)+1)%100).padStart(2,"0");}
                     }
                     if(Math.random()<.55){
