@@ -479,3 +479,16 @@ Per beat (scene-scoped through split beats), stored beside, never over, the sour
 Rules carried over from the review rounds: ranges are disjoint (merge overlapping candidates before scoring); the tolerance defines a hit, not a candidate width; the statistical layer sees only out-of-universe features and never a masked explicit date; a beat with a sourced year keeps it; a story with several Doctors gets an estimate per beat; present-day probability is a separate exploratory input and not part of the fit. Open: whether `score` is per beat or per story and copied to beats (stories first, because the texts are story-level); the reliability threshold; the untouched final test (a sealed set of families with counts recorded before it is opened).
 
 Scene rule (from the 19:45 review): a story-level estimate may not drive a split beat's placement on the graph until scene-level provenance exists for that beat; until then split beats keep their sourced or existing dates.
+
+### 3.22 Sealed final-test plan (round 198, plan only)
+
+State today: the 122 stories with an extractor reading and a prior (110 families: 98 single-story, 12 with two stories) have all been used for development: the extractor weights, the weight grid, the dev/holdout split and the repeated folds (3.8 to 3.20). They cannot serve as an untouched final test. By medium: 64 novels, 23 prose, 34 TV, 1 comic; the comic and the audio and the whole OCR material are missing from the labelled set, so the 122 are not representative of what the method will be asked to date.
+
+Plan:
+1. The final test is drawn from rows that are new at the time of sealing: texts that arrive later (OCR of comics and Doctor Who Magazine, audio texts, the remaining subtitles) with an AHistory and wiki agreement label, plus any gold candidate not yet in the 122.
+2. Before anything is scored, a manifest is committed: family key (story id of the union-find root), medium, the rule and the seed. Selection: whole families, 20% of eligible families drawn with a fixed seed, stratified by medium, at least 15 families per reported medium or that medium is reported as "too few".
+3. No sealed family is used for the extractor weights, the prior neighbours, the weight grid, the calibration, the threshold or any hand reading until the test is run once. Prior neighbours and the wiki index exclude the sealed families.
+4. Reported once, with counts of stories and families, top answer and top-5 hit rates against the tolerance, and the calibration table. The reliability threshold (The Dude to approve) is fixed before the test is opened.
+5. Labels remain dependent (AHistory and the wiki often cite each other); a small hand-read subset of the sealed families, read after scoring, estimates label noise.
+
+Not possible yet: a sealed set of enough families. The plan waits for the OCR and audio texts and the remaining subtitles.
