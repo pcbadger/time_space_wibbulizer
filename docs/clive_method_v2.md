@@ -83,7 +83,7 @@ Built on the new AHistory parse (925 dated headings, 708 titles) and the rebuilt
 | No external date | Neither source has a date | 3,401 |
 | Total | | 6,081 |
 
-Of the 125 gold candidates, our own date has unknown provenance for 94, depends on the wiki for 17 and on AHistory for 13, and was read from the story text for 1. So our date is a comparison and not an independent witness. The label is the AHistory and wiki agreement, which is itself a dependence risk, because wiki editors often cite AHistory. That is why gold stays "candidate" until a recorded reading of the text confirms the scene.
+**Update (round 192):** after the subtitle merge (3.14) and the hand readings (3.7), the held-text counts are 135 stories in the gold group: 44 hand-confirmed (gold, text confirmed) and 91 candidates; the table above is the 13:55 run and is not recomputed. Of the 125 gold candidates in that run, our own date has unknown provenance for 94, depends on the wiki for 17 and on AHistory for 13, and was read from the story text for 1. So our date is a comparison and not an independent witness. The label is the AHistory and wiki agreement, which is itself a dependence risk, because wiki editors often cite AHistory. That is why gold stays "candidate" until a recorded reading of the text confirms the scene.
 
 Year-band spread of the 221 single-period stories where AHistory and the wiki agree at year level: before 1 CE 5; 1 to 1499, 7; 1500 to 1899, 36; 1900 to 1959, 25; 1960 to 2030, 94; 2031 to 2299, 18; 2300 to 2999, 20; 3000 to 9999, 9; 10,000 and later, 7. It is less skewed than the first-pass pool (715 of 1,623 in 1960 to 2030) but still leans to the present, and the far future (3000 to 9999) is thin at 9.
 
@@ -443,3 +443,16 @@ Reading: the prior helps most where the text is thin (TV, top 5 rises 50% to 74%
 ### 3.19 Calibration of the combined top answer (round 191, exploratory)
 
 `combine_v2.py`. Target: the top answer is a hit under the current tolerance (not top five). Platt fit on the 61 dev rows only; scored on the 61 holdout rows only, so no scored story is in the fit. Dev top-answer rate 49%, holdout 38%. Holdout Brier: constant (dev rate) 0.248, raw combined probability 0.194, calibrated 0.211. The dev fit (slope 1.00, intercept +0.47) pushes probabilities up, but the holdout is harder than dev, so calibration made it worse than raw. Observed against predicted on holdout: 0.28 predicted / 0% observed (4 stories), 0.39 / 26% (27), 0.59 / 47% (19), 0.78 / 64% (11): the combined percentages are overconfident by about 10 to 15 points in every band. Conclusion: with 61 + 61 rows the calibration is not stable, so the combined percentages must not be shown as probabilities yet. Needs a larger labelled set (more texts as OCR and subtitles arrive) and repeated family-grouped folds rather than one split.
+
+
+### 3.20 Repeated family-grouped folds, weight and calibration fitted inside training folds (round 192, exploratory)
+
+`combine_v3.py`. 122 stories in 110 families (same union-find families as the prior). 20 repeats of 5 family-grouped folds (seeded; `combine_v3_family_folds.csv` records repeat, story, family key and fold; the script asserts no family in both training and test). Inside each training part only: the prior weight is chosen from {0, 0.25, 0.5, 0.75, 1.0} (chosen 0.75 in 59 of 100 fits, 1.0 in 36, 0.5 in 5) and the Platt calibration is fitted. Target: top answer is a hit under the tolerance. Pooled over the 20 repeats (rows are re-scored, so these are not 2,440 independent stories; the effective count is 122):
+
+| Measure | Result |
+|---|---|
+| Top answer, combined / text scored on the union | 42% / 41% |
+| In top 5, combined / text scored on the union | 76% / 67% |
+| Brier: constant (training rate) / raw combined / calibrated | 0.250 / 0.214 / 0.221 |
+
+Reliability of the calibrated probability (pooled story-folds): 25% predicted / 19% observed (587); 39% / 40% (1,070); 59% / 65% (508); 78% / 61% (275). Calibration again did not beat the raw probability. The earlier single 61/61 split looked worse in every band; with repeated folds the middle bands are close and the overconfidence is in the top band (about 17 points) and the lowest band (about 6). The lowest band in the single split (4 stories) is a noisy cell and should not be quoted. Gains: the prior moves the top answer by about one point and the top 5 by nine, so it is a candidate re-ranker, not an answerer. Still exploratory, no untouched final test, labels depend on AHistory and the wiki, and the percentages are not to be shown as probabilities.
