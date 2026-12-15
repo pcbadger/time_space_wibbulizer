@@ -15,7 +15,12 @@ def n(s):
     s = "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]", "", re.sub(r"^(the|a|an) ", "", re.sub(r"\s*\([^)]*\)\s*$", "", s)))
 paths = collections.defaultdict(list)
-for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual", "subs_stories"):
+_ix = PRIVATE + "subs_index.csv"          # private index written by subs_merge_v2.py
+def _load_subs():
+    if os.path.exists(_ix):
+        for _r in csv.DictReader(open(_ix, encoding="utf-8")):
+            for _p in re.split(r" / |\|", _r["title"]): paths[n(re.sub(r"\(.*?\)", "", _p))].append(("subs_stories", PRIVATE + "subs_stories/" + _r["file"]))
+for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual"):
     p = PRIVATE + sd
     if not os.path.isdir(p): continue
     for fn in sorted(os.listdir(p)):
@@ -43,6 +48,7 @@ def scan(text):
         if era or DATED.search(pre) or re.search(r"(?i)\b(?:year|a\.?d\.?)\s*$", pre): dated[v] += 1
         if re.search(r"(?i)(?:super|caption|title card|date)[^\n]{0,40}$", text[max(0, m.start() - 60):m.start()]): sup[v] += 1
     return allc, dated, sup
+_load_subs()
 rows = []
 for r in csv.DictReader(open(OUT + "story_tiers_v2.csv", encoding="utf-8")):
     if r["text_held"] != "True": continue

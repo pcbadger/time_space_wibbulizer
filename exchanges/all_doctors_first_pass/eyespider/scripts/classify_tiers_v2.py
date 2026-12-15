@@ -136,7 +136,7 @@ def plotwords(x):
 
 # ---------- text store and aliases
 files = collections.defaultdict(set)
-for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual", "subs_stories"):
+for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual"):
     p = PRIVATE + sd
     if not os.path.isdir(p): continue
     for fn in os.listdir(p):
@@ -144,6 +144,10 @@ for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "
         for part in re.split(r" - ", base): files[n(re.sub(r"\(.*?\)", "", part))].add(sd)
         ms = re.search(r"episode-\d+-(.+?)-(?:shooting|blue|yellow|green|pink|white|goldenrod|salmon|cherry|buff|rev|script|draft|production|final|transmission)", base)   # script file names carry the title as a slug
         if ms: files[n(ms.group(1).replace("-", " "))].add(sd)
+_ix = PRIVATE + "subs_index.csv"          # private index written by subs_merge_v2.py: story title -> subtitle text
+if os.path.exists(_ix):
+    for _r in csv.DictReader(open(_ix, encoding="utf-8")):
+        for _p in re.split(r" / |\|", _r["title"]): files[n(re.sub(r"\(.*?\)", "", _p))].add("subs_stories")
 alias = collections.defaultdict(set)      # normalised title -> other normalised titles of the same work
 def link(a, b):
     if a and b and a != b: alias[a].add(b); alias[b].add(a)

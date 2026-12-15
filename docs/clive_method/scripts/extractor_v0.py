@@ -58,7 +58,12 @@ def clusters(c):
 tiers = {r["story_id"]: r for r in csv.DictReader(open(OUT + "story_tiers_v2.csv", encoding="utf-8"))}
 rd = {r["story_id"]: r for r in csv.DictReader(open(OUT + "text_readings_v1.csv", encoding="utf-8"))}
 paths = collections.defaultdict(list)
-for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual", "subs_stories"):
+_ix = PRIVATE + "subs_index.csv"          # private index written by subs_merge_v2.py
+def _load_subs():
+    if os.path.exists(_ix):
+        for _r in csv.DictReader(open(_ix, encoding="utf-8")):
+            for _p in re.split(r" / |\|", _r["title"]): paths[n(re.sub(r"\(.*?\)", "", _p))].append(("subs_stories", PRIVATE + "subs_stories/" + _r["file"]))
+for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "benny_nas", "short_trips", "decalogs", "benny_audio_prose", "ss", "annual"):
     p = PRIVATE + sd
     if not os.path.isdir(p): continue
     for fn in sorted(os.listdir(p)):
@@ -66,6 +71,7 @@ for sd in ("nov", "target", "target_novelisations", "scripts", "telos", "nsa", "
         for part in re.split(r" - ", base): paths[n(re.sub(r"\(.*?\)", "", part))].append((sd, full))
         ms = re.search(r"episode-\d+-(.+?)-(?:shooting|blue|yellow|green|pink|white|goldenrod|salmon|cherry|buff|rev|script|draft|production|final|transmission)", base)
         if ms: paths[n(ms.group(1).replace("-", " "))].append((sd, full))
+_load_subs()
 KEEP = ("gold candidate", "gold (text confirmed)", "silver candidate", "agreeing, thin wiki page")
 rows = []
 for sid, r in tiers.items():
