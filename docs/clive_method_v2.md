@@ -173,7 +173,7 @@ The Dude supplied subtitle files for the TV stories: 1,033 English files in the 
 
 Effect: stories with a held text rise from 725 to 864; gold candidates plus gold (text confirmed) from 125 to 135 (44 confirmed by hand, 91 candidates). Extraction test v0 rerun with the same fixed weights: top answer right 42% of all (35% on the holdout half), right year in the top 5 for 61%; TV only 28% and 40% over 40 stories. The extractor is unchanged, so the TV figures are lower than the novel figures, because dialogue rarely says a year. Spoken text also never carries encoded dates or captions.
 
-Caveats: the alias and title matching has not been hand-checked; the "featurette" exclusion is by file name only; the unmatched 228 files could add stories after a manual mapping.
+Caveats: the title matching was checked by hand for the 51 matches where the file's title differs from our full title (16:42): all 51 are the right story (the two-part stories join both parts correctly), with one oddity in our data, the row "Shada / The Five Doctors", which takes the six Shada files as one text although the two stories are separate; the exact alias map for other media is still unchecked; the "featurette" exclusion is by file name only; the unmatched 228 files could add stories after a manual mapping.
 
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
