@@ -184,6 +184,8 @@ for idx, (m, s) in enumerate(zip(M, S)):
 
 # carry every old JSON beat not used as a base, so nothing is lost
 DROPPED = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_old_beats_v1.csv', encoding='utf-8-sig'))}
+CARRIED_ROW = {(r['archive_file'], r['old_id'], int(r['old_index'])): r['target_master_row'] for r in csv.DictReader(open(D + 'carried_beat_rows_v1.csv', encoding='utf-8-sig'))}
+applied_carried = set()
 carried = 0
 for i, lst in JB.items():
     for (name, ob, conf, pos) in lst:
@@ -195,6 +197,11 @@ for i, lst in JB.items():
             b['category'] = 'mini'; b['flags'] = ['mini' if x == 'short' else x for x in b.get('flags', [])]; stats['legacy short -> mini'] += 1
         # find the master row that lists this id, if any
         row = next((k for k, s in enumerate(S) if i in re.split(r'[;\s]+', s['source_ids'])), None)
+        ov = CARRIED_ROW.get((name, i, pos))     # carried_beat_rows_v1.csv (The Dude, 15 Dec 2026): the first-match row is wrong for this beat
+        if ov is not None:
+            row = next((k for k, s in enumerate(S) if s['master_row'] == ov), None)
+            assert row is not None, 'carried_beat_rows_v1.csv names an unknown master row: ' + ov
+            applied_carried.add((name, i, pos)); stats['carried beats assigned by carried_beat_rows_v1.csv'] += 1
         b['id'] = uniq(b['id'], 'c')
         if row is not None and 'UNRESOLVED' in S[row].get('notes', ''): b['note'] = (b.get('note', '') + ' ' + S[row]['notes'][S[row]['notes'].index('UNRESOLVED'):]).strip()
         if i == 'COM-7-DWM20':  # The Mark of Mandragora (DWM): setting from the Tardis Fandom page (The Dude, 13 Dec 22:34)
@@ -226,6 +233,7 @@ for i, lst in JB.items():
                 else: b['doctor'] = rl
         # beats moved to the variants or spin-off file keep their own doctor label
         out[fname].append(((0, row if row is not None else 10 ** 6, 1), b)); carried += 1
+assert applied_carried == set(CARRIED_ROW), 'carried_beat_rows_v1.csv has rows that were not applied: %s' % (set(CARRIED_ROW) - applied_carried)
 stats['carried JSON beats'] = carried
 
 # foes added by The Dude (13 Dec 22:51)
