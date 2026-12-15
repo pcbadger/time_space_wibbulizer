@@ -198,6 +198,8 @@ Reading it: with plot sections only, the ranking signal on the weak labels stays
 
 **More texts are coming.** The Dude is preparing OCR of comics and Doctor Who Magazine, possibly the text of some audio stories, and it will be a good while. They will be added to the private store in the same way (never committed), and the extractor and the text screen rerun when they arrive. They matter for the method because comics, magazines and audios are the large block of stories with no held text (the table in section 3.2).
 
+**Calibration added (17:47).** The probability is now a calibrated one: the same model with a sigmoid map fitted on inner folds of the training part only (nested; no class weighting). Weak labels (520 rows): Brier 0.118 against 0.135 for a constant guess and 0.172 before calibration; AUC 0.75. Observed present-day rate by predicted band: 6% (0.0 to 0.1), 12% (0.1 to 0.2), 27% (0.2 to 0.3), 54% (0.3 to 0.4), 71% (0.4 to 0.5, 7 stories), so it is monotone and roughly honest at the low end and under-predicts at the high end. Strong labels (99 rows): Brier 0.124 against 0.129 constant, AUC 0.63, so no real gain. Still exploratory (dependent weak labels, small counts at the top), and nothing is fed to a date fit.
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
