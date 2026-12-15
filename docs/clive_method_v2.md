@@ -435,3 +435,7 @@ Scripts: `docs/clive_method/scripts/classify_tiers.py` (the provisional tier tab
 | 34 TV | 26% / 50% | 29% / 62% | 29% / 71% | 35% / 74% | 32% / 41% |
 
 Reading: the prior helps most where the text is thin (TV, top 5 rises 50% to 74%) and hurts where the text is already clear (hand-confirmed top answer falls 81% to 74%). The "text only" top-5 figure is higher than the earlier 61% because the union with the prior's years adds candidates. Present-day probability is not in this test (it is exploratory and has no per-story output yet). Not yet done: family-grouped weight fitting on a dev part with a untouched test, and calibration of the combined percentages.
+
+### 3.18 Prior weight chosen on dev, read once on holdout (round 189, exploratory)
+
+`combine_v1.py` picks the prior weight on the 61 dev rows only (grid 0 to 1.5; chosen 0.75) and reads the 61 holdout rows once. Holdout, text only: top answer 36%, in top 5 64%. Holdout at w=0.75: 38% and 79%. The gain is in the top-5 list, not the top answer (+1.6 points, one story). This holdout is the extractor's earlier family-split holdout, already seen in the v0 extractor test, so it is not the untouched final test; the splits are by story family but the rows are small (61). Combined percentages are not calibrated yet.
