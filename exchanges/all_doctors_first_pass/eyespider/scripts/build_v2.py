@@ -288,7 +288,9 @@ applied_corr = set()
 for fn in out:
     for key, b in out[fn]:
         for field, val in CORR.get(b['id'], []):
-            b[field] = val; applied_corr.add(b['id'])
+            if field.startswith('v2.'): b.setdefault('v2', {})[field[3:]] = val   # nested v2 field, e.g. v2.dateSource
+            else: b[field] = val
+            applied_corr.add(b['id'])
         if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
 assert applied_corr == set(CORR), 'beat corrections not applied: %s' % (set(CORR) - applied_corr)
 for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):

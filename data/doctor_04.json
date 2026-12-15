@@ -18999,7 +18999,7 @@
       "category": "novel",
       "doctor": "4th Doctor",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "text (story-level, not scene-verified)",
       "flags": [
         "novel",
         "transit-default-unverified",
@@ -19018,15 +19018,20 @@
         ],
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat VMA-24a (2 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat VMA-24a (2 candidates, first used)",
+        "dateStatus": "sourced: novel text, story-level (not scene-verified)",
+        "dateSource": "Downtime (Missing Adventures #18) novel text: dated London section 8 May 1984 (also 13 May 1984); story-level, not scene-verified; earlier inherited source VMA-24a (matched:title+media) kept in v2.dateBeforeCorrection",
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "dateBeforeCorrection": "1935.05 ~1935 CE (matched from JSON beat VMA-24a (2 candidates, first used); not verified); 1935 is only a reference to The Abominable Snowmen",
         "corrected": [
           "location",
           "year",
-          "yearLabel"
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateBeforeCorrection"
         ],
         "pass2Cast": "fan wiki | listing: Downtime (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3866144; match: title+media",
         "sceneAnalysis": "story level (scene not located)",

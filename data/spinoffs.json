@@ -508,7 +508,7 @@
       "year": 1984.35,
       "yearLabel": "8 May 1984 CE (Downtime novel text, story-level)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "text (story-level, not scene-verified)",
       "flags": [
         "novel"
       ],
@@ -523,12 +523,17 @@
         ],
         "locationStatus": "matched: title+media",
         "locationSource": "JSON beat VMA-24a (2 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat VMA-24a (2 candidates, first used)",
+        "dateStatus": "sourced: novel text, story-level (not scene-verified)",
+        "dateSource": "Downtime (Missing Adventures #18) novel text: dated London section 8 May 1984 (also 13 May 1984); story-level, not scene-verified; earlier inherited source VMA-24a (matched:title+media) kept in v2.dateBeforeCorrection",
+        "dateBeforeCorrection": "1935.05 ~1935 CE (matched from JSON beat VMA-24a (2 candidates, first used); not verified); 1935 is only a reference to The Abominable Snowmen",
         "corrected": [
           "location",
           "year",
-          "yearLabel"
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateBeforeCorrection"
         ],
         "pass2Cast": "story text | listing: Downtime | level 3 | name counts (>=8): Brigadier Lethbridge-Stewart 332, Sarah Jane Smith 173, K9 Mark I 21, The Great Intelligence 9",
         "sceneAnalysis": "whole story",
