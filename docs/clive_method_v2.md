@@ -192,6 +192,12 @@ Manifest audit (17:30): 40 accepted files drawn at random (seed 11) were checked
 
 Reading it: with plot sections only, the ranking signal on the weak labels stays (AUC 0.76) and the strong-label result is not distinguishable from chance (the interval includes 0.5). The Brier score is worse than a constant guess in both sets, and the reliability bins show observed present-day rates of 8%, 28% and 80% for predicted bands 0.2 to 0.4, 0.4 to 0.6 and 0.6 to 0.8: the probabilities are not calibrated (class weighting inflates them). So these numbers are a ranking aid only. As Chas said, the weak result is exploratory (labels depend on our own dates and the wiki), and nothing uncalibrated goes into a date fit. Still to do: calibration on a held-out fold, and a proper audit of masked text samples.
 
+### 3.16 Notes from The Dude (15 Dec 2026, 17:31)
+
+**The Giggle is a special case, not a regular regeneration story.** In a normal regeneration story the change comes at the very end or beginning, so the two Doctors are never on screen together and one has a single scene or less. In The Giggle the bi-generation comes about 75% of the way through, and both Doctors are on screen together for several scenes in different places. The usual regeneration rules cannot be applied as they stand and it needs a special adjudication. The bi-generated Fourteenth Doctor is, technically, not even a variant. This is parked for now and no data was changed for it (PR 61 only moves the two misfiled scenes to their own Doctors' rows). Consequence for the date method: a story like this has scenes that belong to two Doctors at the same time, so the Doctor feature in the prior (section 5) must not assume one Doctor per story.
+
+**More texts are coming.** The Dude is preparing OCR of comics and Doctor Who Magazine, possibly the text of some audio stories, and it will be a good while. They will be added to the private store in the same way (never committed), and the extractor and the text screen rerun when they arrive. They matter for the method because comics, magazines and audios are the large block of stories with no held text (the table in section 3.2).
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
