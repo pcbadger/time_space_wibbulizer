@@ -58,7 +58,8 @@ def clean(t):
 # Manual decisions (each recorded in the private manifest as "manual override"). Pattern on the file name -> story IDs.
 # Hartnell seasons 2 and 3 name some files by episode subtitle only; three collide with other stories' titles (found by the round 201 hand audit): The Dalek Invasion of Earth ep "The Daleks", The Romans ep "Inferno", The Web Planet ep "Invasion".
 REJECT = [r"\(1963\) - 02x05 - The Daleks\.", r"\(1963\) - 02x15 - Inferno\.", r"\(1963\) - 02x20 - Invasion\."]
-OVERRIDE = {r"The Daleks - The Rescue": ["TV|daleks"], r"The Five Doctors\.DVD": ["TV|fivedoctors"]}
+# Invasion of the Dinosaurs part one was titled just "Invasion" on screen, to hide the dinosaurs (The Dude, 15 Dec 2026).
+OVERRIDE = {r"\(1963\) - 11x05 - Invasion\.": ["TV|invasionofthedinosaurs"], r"The Daleks - The Rescue": ["TV|daleks"], r"The Five Doctors\.DVD": ["TV|fivedoctors"]}
 man = []; byep = collections.defaultdict(list); skipped = collections.Counter()
 for fn in sorted(os.listdir(SRC)):
     if not fn.lower().endswith(".srt"): skipped["not srt"] += 1; continue
