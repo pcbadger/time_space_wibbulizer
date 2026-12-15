@@ -61,32 +61,41 @@ Three kinds of label, kept apart:
 
 Only the first two can be a test label. Text held on disk is not text confirmed: gold needs a recorded reading of the relevant scene.
 
-### 3.2 Provisional tier counts (first-pass classifier, not ground truth)
+### 3.2 Tier counts from the rebuilt classifier (version 2, 15 Dec 2026, 13:50)
+
+Built on the new AHistory parse (925 dated headings, 708 titles) and the rebuilt classifier (`docs/clive_method/scripts/classify_tiers_v2.py`, output `docs/clive_method/story_tiers_v2.csv`, run record `story_tiers_v2_run.json`). These are still candidates, not verified labels: the classifier has been run, but it has not yet been audited by hand against sampled stories, and no text reading has been recorded (zero stories are text-checked). They supersede the first-pass counts (173, 29, 53, 71, 548, 1,368 and 4,101), which came from `story_tiers_v1.csv` and are kept only for the record.
 
 | Tier | Meaning | Stories |
 |---|---|---|
-| Candidate gold | Candidate agreement and a text file is held | 173 |
-| Candidate silver | Candidate agreement, wiki plot at least 150 words, no text | 29 |
-| Bronze, agree but thin wiki | Dates agree, wiki page short | 53 |
-| Bronze, conflict | Two or more sources that differ | 71 |
-| Bronze, one source conflicts | One external source that differs from ours | 548 |
-| One source agrees | One external source that agrees with ours | 1,368 |
-| No external date | Nothing outside our own beats | 4,101 |
+| Gold candidate | AHistory and the wiki agree with each other and with our date, one period, a text held | 149 |
+| Silver candidate | The same, no text, wiki plot of 150 or more words | 36 |
+| Agreeing, thin wiki page | The same, no text, wiki plot under 150 words | 56 |
+| Sources agree, ours differs | AHistory and the wiki agree with each other, our date is outside tolerance | 33 |
+| Sources conflict | Both give a date and they disagree with each other | 18 |
+| One source agrees | Only one of the two has a date, and ours matches it | 1,568 |
+| One source differs | Only one of the two has a date, and ours does not match | 311 |
+| AHistory undatable | The book's own "None of the Above" list (74 stories, 18 of them whole TV stories, plus partial entries) | 68 whole, 6 part |
+| Multi-period | Our beats fall in several periods, so no single label | 298 |
+| Quarantined | Ambiguous medium or two wiki pages for one title and medium | 141 |
+| No external date | Neither source has a date | 3,397 |
+| Total | | 6,081 |
 
-The file is `docs/clive_method/story_tiers_v1.csv`. A wiki-only variant of silver (the wiki agrees, AHistory silent, no text) has 1,096 stories, 453 with a plot of at least 150 words. All of these counts will change after the rebuild in 3.3.
+Reading the numbers: the stricter rule gives fewer gold candidates (149, against 173), and the old "one source conflicts" group (548) is now split into "one source differs" (311), multi-period (298) and quarantined (141) stories, which overlap with other tiers, so the groups are not directly comparable. A mutual AHistory and wiki agreement exists for 298 stories, of which 274 are single-period. Of the 149 gold candidates, our own date has unknown provenance for 103, depends on the wiki for 25 and on AHistory for 21, so our date is a comparison and not an independent witness. The label is the AHistory and wiki agreement, which is itself a dependence risk, because wiki editors often cite AHistory. That risk is why gold stays "candidate" until a recorded reading of the text confirms the scene.
 
-### 3.3 Rebuild before any fitting
+Year-band spread of the 274 single-period mutual agreements: before 1 CE 6; 1 to 1499, 8; 1500 to 1899, 41; 1900 to 1959, 24; 1960 to 2030, 105; 2031 to 2299, 30; 2300 to 2999, 25; 3000 to 9999, 27; 10,000 and later, 8. The spread is less skewed than the first-pass pool (which had 715 of 1,623 in 1960 to 2030) but still leans to the present.
 
-The classifier at `docs/clive_method/scripts/classify_tiers.py` is a first pass with known faults. It is to be rebuilt as follows, and its output rechecked by hand on a sample before it is used:
+### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:50, not yet audited)
 
-1. Key every story by a stable ID: master list row and medium, with adaptation families linked (a novelisation, its TV story and its audio version are one family, but dated separately by scene and medium).
-2. AHistory match by title and medium, not title alone. Ambiguous matches go to a quarantine file, not into the tiers.
-3. Parse signed dates and intervals: BC and BCE, centuries ("early 17th century"), deep future, millions and billions of years, and ranges. The existing wiki century loop is a no-op and is fixed.
-4. Pick the main scene explicitly per story (the story's principal period). Framing scenes and other periods are separate rows. The target is not "the earliest beat".
+The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
+
+1. Key every story by a stable ID: medium and normalised master list title, with the master rows kept and adaptation families linked from the master list's `adaptation_of` column and the wiki's novelisation pages. (Built. Beat titles are no longer used, which fixed the composite titles such as "The Massacre (TV story)|The Massacre".)
+2. AHistory match by title and medium, not title alone. AHistory prints TV, novel and audio headings in capitals and comic and short-story headings in quotes, which gives a medium hint. Ambiguous matches go to a quarantine file, not into the tiers. (Built: `story_tiers_v2_quarantine.csv`.)
+3. Parse signed dates and intervals: BC and BCE, centuries ("early 17th century"), decades, deep future, millions and billions of years, and ranges. (Built; the wiki century parser now works. Spot-checked on Galaxy 4, The Idiot's Lantern and The End of the World, not yet audited at scale.)
+4. Pick the main scene explicitly per story. Not built: a story whose beats fall in several periods is instead put in a "multi-period" tier with no label, until its scenes are verified one by one. The target is no longer "the earliest beat".
 5. No rounding of target years before scoring. Proxy and inferred dates are excluded from targets.
-6. Record source dependence: whether each of our dates came from AHistory, the wiki or an independent reading, from `v2.dateSource`.
-7. Parameterise the private paths, and record the wiki dump and text-store versions used (file names and dates) in the output header.
-8. Title alias map from explicit master-list adaptation links plus catalogue and Target numbers and verified bibliographic aliases, with manual checks where ambiguous. The first run missed The Crusade (held as Target 12, "The Crusaders"), The Massacre, The Ambassadors of Death, The Dæmons, The Wheel in Space and The Three Doctors.
+6. Record source dependence from `v2.dateStatus` and `v2.dateSource`: independent (story text), dependent on AHistory, dependent on the wiki, weak (inferred or interpolated), or unknown. (Built. Unknown counts as dependent, as Chas's cover asked.)
+7. Parameterise the private paths, and record the wiki dump and text-store versions used in the output header. (Built: environment variables `GL_REPO`, `WIKI_INDEX`, `PRIVATE_TEXT`, `OUT_DIR`, and a run record with input hashes.)
+8. Title alias map from explicit master-list adaptation links plus the wiki's novelisation pages, a hand-listed alias for The Crusade (Target 12, "The Crusaders", The Dude 12:34), and slug matching for script file names. (Built: 48 stories gained a text through an alias. Catalogue and Target numbers are not yet used, and the alias pairs are not yet checked by hand.)
 
 ### 3.4 The three test-set numbers, defined
 
@@ -122,7 +131,7 @@ From The Dude's notes (12:34, 12:50):
 
 1. **Stated on screen** (extraction test): Planet of the Ood (4126), The End of the World, Boom, The Doctor's Daughter, The Interstellar Song Contest, Robot of Sherwood. The End of the World has a main narrative far in the future and brief present-day Earth scenes (2006), so the extractor must pick the main scene and treat the framing scene separately. The Pandorica Opens (102 AD) spans several periods and is held back from the first runs.
 2. **Deduced from clues** (deduction test): The Beast Below (century stated), New Earth and Gridlock. For past stories where the text is held, real history supplies clues: The Idiot's Lantern, The Shakespeare Code, The Crusade and the other historicals.
-3. **Undatable** (low-confidence test): Galaxy 4 (undateable in The Dude's AHistory edition). The measure is whether the method flags low confidence and spreads its five percentages honestly. It is not an accuracy test, because there is no true answer to score against. The Battle of Ranskoor Av Kolos is held until The Dude is sure of it.
+3. **Undatable** (low-confidence test): Galaxy 4 (undateable in The Dude's AHistory edition). The measure is whether the method flags low confidence and spreads its five percentages honestly. It is not an accuracy test, because there is no true answer to score against. The AHistory "None of the Above" list (printed pages 414 to 415) gives a wider set: 107 rows (22 TV, 14 novels, 27 audios, 44 comics), recorded in `docs/eyespider_combined_list/ahistory_undatable_v2.csv`. 74 of them matched a story of ours. The Battle of Ranskoor Av Kolos is held until The Dude is sure of it.
 
 ## 4. The evidence extractor (layers A and B)
 
