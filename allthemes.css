@@ -928,3 +928,29 @@ body.theme-2005-9th .coral-sticky-note { display: block; }
     border-radius: 8px 8px 2px 2px;
     box-shadow: 0 0 8px rgba(249, 115, 22, 0.7);
 }
+/* Console authenticity study: surface treatments only, no layout or state changes.
+   Existing control colors, selected states, dimensions and hit targets are retained. */
+body.theme-1963 { --chassis-bg:#b8bab4; --panel-bg:#e3e4d9; --panel-highlight:#f5f4e9; --panel-shadow:#a9aca3; }
+body.theme-1963 .console-facia { background-image:linear-gradient(155deg,#f4f3e8,#d5d8ce 75%,#b9bdb5); border-color:#858b82; border-radius:3px; box-shadow:inset 0 0 0 2px #f9f8ee,0 2px 4px #0005; }
+body.theme-1963 .recess-bay { border-color:#858a80; border-radius:2px; box-shadow:inset 0 1px 4px #0009,0 0 0 1px #f1f1df; }
+body.theme-1963 .galvo-dial { background:repeating-conic-gradient(from 270deg at 50% 100%,#3338 0deg 1deg,transparent 1deg 15deg),radial-gradient(ellipse at bottom,#fdfdf2,#d6d8ca); }
+body.theme-1970 { --chassis-bg:#9daea1; --panel-bg:#c5d5c2; --panel-highlight:#e0e7d4; --panel-shadow:#91a48f; }
+body.theme-1970 .console-facia { background-image:linear-gradient(145deg,#dce6d3,#b6c9b5 70%,#99af9c); border-color:#677c6b; border-radius:5px; box-shadow:inset 0 0 0 2px #e4ebdb,0 3px 6px #0004; }
+body.theme-1970 .recess-bay { border-color:#718779; box-shadow:inset 0 2px 5px #0009,0 0 0 1px #d9e2d2; }
+body.theme-1970 .galvo-dial { background:repeating-conic-gradient(from 270deg at 50% 100%,#30483b88 0deg 1deg,transparent 1deg 12deg),radial-gradient(ellipse at bottom,#f2f6dd,#b9d2ad); }
+body.theme-1975 .console-facia { background-image:linear-gradient(135deg,#e5e4d7,#b8bcb0 60%,#d3d5c9); border-color:#727a70; border-radius:4px; box-shadow:inset 0 0 0 2px #f0f0e5,0 3px 5px #0005; }
+body.theme-1975 .recess-bay { border-color:#b8bdb5; box-shadow:inset 0 2px 5px #000a,0 0 0 1px #777f75; }
+body.theme-1976-wood .console-facia { background-image:repeating-linear-gradient(87deg,#2b130b22 0 2px,transparent 3px 11px,#c18a4922 12px 14px),linear-gradient(125deg,#825334,#4b2818 45%,#694127 75%,#3a1e12); border-color:#ac8240; border-radius:5px; box-shadow:inset 0 0 0 2px #32180d,inset 0 0 0 4px #bc914855,0 4px 9px #0008; }
+body.theme-1976-wood .recess-bay { border-color:#ad864b; border-radius:3px; }
+body.theme-1996-8th .console-facia { background-image:repeating-linear-gradient(90deg,#12090733 0 2px,transparent 3px 17px),linear-gradient(135deg,#63452d,#271910 55%,#51351f); border-color:#987343; border-radius:12px; box-shadow:inset 0 0 0 2px #21150e,inset 0 0 0 4px #c4a16b55,0 5px 12px #0009; }
+body.theme-1996-8th .recess-bay { border-color:#b18b50; border-radius:9px; box-shadow:inset 0 2px 8px #000b,0 0 0 1px #4b321c; }
+body.theme-2005-9th .console-facia { background-image:radial-gradient(ellipse at 12% 30%,#b4a18a88,transparent 40%),radial-gradient(ellipse at 85% 80%,#5e463788,transparent 45%),repeating-linear-gradient(115deg,transparent 0 23px,#493e3222 24px 25px,transparent 26px 47px),linear-gradient(145deg,#aa9479,#76634e); border-color:#74634d; border-radius:15px 8px; box-shadow:inset 0 0 0 2px #b8a28b66,0 4px 8px #0008; }
+body.theme-2005-9th .recess-bay { border-color:#678c80; border-radius:9px 4px; box-shadow:inset 0 2px 7px #000b,0 0 0 1px #3d554d; }
+body.theme-2010-11th .console-facia { background-image:repeating-linear-gradient(105deg,#fff1 0 1px,transparent 2px 8px),linear-gradient(130deg,#c48a58,#8b4729 35%,#bd7848 65%,#6a351f); border-color:#b98552; border-radius:14px; box-shadow:inset 0 0 0 2px #e2b18466,0 4px 8px #0008; }
+body.theme-2010-11th .recess-bay { border-color:#c29460; border-radius:8px; box-shadow:inset 0 2px 6px #000b,0 0 0 1px #653d25; }
+body.theme-2014-12th .console-facia { background-image:linear-gradient(120deg,#ffffff12 0 18%,transparent 18% 82%,#0003 82%),linear-gradient(155deg,#60666c,#343a41 55%,#51565c); border-color:#818a92; border-radius:4px; box-shadow:inset 0 0 0 2px #222a32,0 3px 8px #0009; }
+body.theme-2014-12th .recess-bay { border-color:#697c89; border-radius:3px; box-shadow:inset 0 2px 6px #000b,0 0 0 1px #303b44; }
+body.theme-2018-13th .console-facia { background-image:linear-gradient(125deg,#bd813822 0 18%,transparent 18% 70%,#bc772b22 70%),linear-gradient(155deg,#504033,#252b32 55%,#634529); border-color:#8b673e; border-radius:12px 4px; box-shadow:inset 0 0 0 2px #e6a44833,0 4px 10px #0009; }
+body.theme-2018-13th .recess-bay { border-color:#a47743; border-radius:7px 2px; box-shadow:inset 0 2px 6px #000b,0 0 5px #e9a34b33; }
+body.theme-2023-15th .console-facia { background-image:linear-gradient(145deg,#fafcfc,#e1e7e9 65%,#cbd5da); border-color:#b3c4cc; border-radius:18px; box-shadow:inset 0 0 0 2px #fff,0 3px 8px #49657544; }
+body.theme-2023-15th .recess-bay { border-color:#a3bbc7; border-radius:12px; box-shadow:inset 0 2px 5px #0007,0 0 0 1px #f7fcff; }
