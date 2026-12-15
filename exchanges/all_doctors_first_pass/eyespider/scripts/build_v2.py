@@ -286,6 +286,8 @@ print('pass 2', dict(p2_applied))
 import re as _re
 _MON = r'(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?'
 def date_precision(b):
+    _f = (b.get('v2') or {}).get('datePrecisionForced')
+    if _f: return _f   # set by a correction row with a stated reason
     lab = str(b.get('yearLabel') or ''); main = lab.split('(')[0]
     inner = ' '.join(_re.findall(r'\(([^)]*)\)', lab)) if _re.search(r'infobox|setting', lab, _re.I) else ''
     for txt in (main, inner):
@@ -410,7 +412,7 @@ for fname in sorted(out):
             nb.pop('branchFromId', None)
             nv = {k: copy.deepcopy(v) for k, v in h0['v2'].items() if k in ('masterRow', 'masterGroup', 'media', 'multiDoctorStory', 'eighthTimeline', 'eighthTimelineRule', 'doctorIndex')}
             nv.update(beatSource='split beat', sourceIds=[sp['host']], dateStatus='pass 5 split: fan wiki', dateSource=sp['page'] + ' (wiki dump) | infobox setting: "' + sp['setting'] + '" | ' + sp['source'] + ' | match: ' + sp['tier'],
-                      locationStatus='pass 5 split: fan wiki', locationSource=sp['page'] + ' (wiki dump) | infobox setting segment | ' + sp['source'], bandBasis=sp['band basis'], splitFrom=sp['host'], notes=sp['note'])
+                      locationStatus='pass 5 split: fan wiki', locationSource=sp['page'] + ' (wiki dump) | infobox setting segment | ' + sp['source'], bandBasis=sp['band basis'], splitFrom=sp['host'], notes=sp['note'], **({'datePrecisionForced': sp['datePrecisionForced']} if sp.get('datePrecisionForced') else {}))
             nb['v2'] = nv
             j = hi + 1
             while j < len(beats) and beats[j]['id'].startswith('SPL-%s-' % sp['host']): j += 1
