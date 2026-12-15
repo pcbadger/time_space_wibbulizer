@@ -56,11 +56,14 @@ def clean(t):
         out.append(l)
     return "\n".join(out), cues
 # Manual decisions (each recorded in the private manifest as "manual override"). Pattern on the file name -> story IDs.
+# Hartnell seasons 2 and 3 name some files by episode subtitle only; three collide with other stories' titles (found by the round 201 hand audit): The Dalek Invasion of Earth ep "The Daleks", The Romans ep "Inferno", The Web Planet ep "Invasion".
+REJECT = [r"\(1963\) - 02x05 - The Daleks\.", r"\(1963\) - 02x15 - Inferno\.", r"\(1963\) - 02x20 - Invasion\."]
 OVERRIDE = {r"The Daleks - The Rescue": ["TV|daleks"], r"The Five Doctors\.DVD": ["TV|fivedoctors"]}
 man = []; byep = collections.defaultdict(list); skipped = collections.Counter()
 for fn in sorted(os.listdir(SRC)):
     if not fn.lower().endswith(".srt"): skipped["not srt"] += 1; continue
     if "featurette" in fn.lower(): man.append([fn, "", "", "", "rejected: featurette"]); skipped["featurette"] += 1; continue
+    if any(re.search(pat, fn) for pat in REJECT): man.append([fn, "", "", "", "rejected: episode-subtitle collision (hand audit)"]); skipped["collision"] += 1; continue
     season, ep, part = codes(fn); ch = chunks(fn); hits = [(c, alias[n(c)]) for c in ch if n(c) in alias]
     if not hits: man.append([fn, "", "", f"{season},{ep},{part}", "rejected: no title match"]); skipped["no title match"] += 1; continue
     ids = set.union(*[h[1] for h in hits]); sids = None
