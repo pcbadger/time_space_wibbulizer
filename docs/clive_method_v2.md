@@ -502,3 +502,7 @@ Alias note (The Dude, 15 Dec 2026): part one of Invasion of the Dinosaurs was ti
 ### 3.24 Per-story combined candidates, first file (round 204)
 
 `combine_v4.py` writes `docs/clive_method/combined_candidates_v0.csv`: 122 stories, five candidate years each with a rank score, laid out in the 3.21 fields (`scope` story, `rankDenominator` the union of the two saved top-5 lists, `residualOutsideTop5` empty, `reliable` false for every row, `topAnswerConfidence` empty). Years are single years, not yet disjoint ranges. Last two columns are label checks (top answer right 53 of 122, in top 5 95 of 122) and are development-set numbers (weight 0.75 chosen on dev rows; same stories used throughout), so they are not a performance claim. No data write; the file is counts and years only.
+
+### 3.25 Disjoint ranges (round 205)
+
+`combine_v5.py` merges each story's five candidate years into disjoint ranges (years closer than the tolerance at the earlier year join one range; the range's rank score is the sum of its members) and writes `docs/clive_method/combined_candidates_v1.csv`. Only 6 of 122 stories had candidates close enough to merge, so the top-range and any-range hit counts equal the single-year counts (53 and 95 of 122), as expected. The file keeps `reliable` false everywhere, `rankDenominator` as the union of the two saved top-5 lists, and empty `residualOutsideTop5` and `topAnswerConfidence`. Development-set counts, not a performance claim.
