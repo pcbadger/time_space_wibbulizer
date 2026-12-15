@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Edge tabs (14 Dec 2026): the Hide Controls / Hide Telemetry buttons are gone, the debug button lives in the plot control bar,
 the controls tab and telemetry tab click-toggle and drag-slide, and the plot control bar stays visible when controls are hidden.
-Usage (repo root): python3 tools/test_panels.py   Needs Python Playwright with Chromium."""
+Usage (repo root): python3 tests/test_panels.py   Needs Python Playwright with Chromium."""
 import functools, http.server, os, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

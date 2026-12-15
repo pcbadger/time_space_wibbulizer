@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Zoom plays timeline branches: trunk to the divergence beat, the whole branch, a hop back to the divergence beat, then the rest of the trunk.
-Usage (repo root): python3 tools/test_zoom_branches.py   Needs Python Playwright with Chromium. Exit code 0 = pass.
+Usage (repo root): python3 tests/test_zoom_branches.py   Needs Python Playwright with Chromium. Exit code 0 = pass.
 Checks on doctor_08 (Timeline A is branchId eighth-A) and doctor_03 (no timeline branch: Zoom route unchanged, legacy branches stay out)."""
 import functools, http.server, json, os, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
