@@ -954,3 +954,7 @@ body.theme-2018-13th .console-facia { background-image:linear-gradient(125deg,#b
 body.theme-2018-13th .recess-bay { border-color:#a47743; border-radius:7px 2px; box-shadow:inset 0 2px 6px #000b,0 0 5px #e9a34b33; }
 body.theme-2023-15th .console-facia { background-image:linear-gradient(145deg,#fafcfc,#e1e7e9 65%,#cbd5da); border-color:#b3c4cc; border-radius:18px; box-shadow:inset 0 0 0 2px #fff,0 3px 8px #49657544; }
 body.theme-2023-15th .recess-bay { border-color:#a3bbc7; border-radius:12px; box-shadow:inset 0 2px 5px #0007,0 0 0 1px #f7fcff; }
+
+/* Fifth Doctor is the unclassed default theme. */
+body:not([class*="theme-"]) .console-facia { background-image:linear-gradient(135deg,#aeb1b4,#777d83 55%,#969ba0); border-color:#545b62; border-radius:3px; box-shadow:inset 0 0 0 2px #c6c9cb66,0 3px 7px #0007; }
+body:not([class*="theme-"]) .recess-bay { border-color:#4d5359; border-radius:2px; box-shadow:inset 0 2px 5px #000a,0 0 0 1px #b7bdc1; }
