@@ -1905,7 +1905,7 @@
                 }
             });
 
-            state.trajectorySegments = segPaths.map((sg) => [sg.p1.beatId, sg.p2.beatId]); // read by tools/test_graph.py
+            state.trajectorySegments = segPaths.map((sg) => [sg.p1.beatId, sg.p2.beatId]); // read by tests/test_graph.py
 
             // Link 4-point windows (p0, p1, p2, p3) for Centripetal Catmull-Rom splines
             for (let i = 0; i < segPaths.length; i++) {

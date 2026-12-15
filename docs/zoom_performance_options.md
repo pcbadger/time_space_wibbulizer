@@ -45,4 +45,4 @@ Measured with `tools/bench_zoom.py`, software rendering, 1800 by 900, all Doctor
 | 2D, pixel ratio 2 | 56 | 59 (level stays 0) |
 | 3D, pixel ratio 2 | 6.6 | settles at level 2 within about 7 s, then 40 to 50 (24 averaged over the first 8 s including the slow start) |
 
-Tests: `tools/test_zoom_branches.py` (step down, limit of 3, ignored gaps, step up after four fast checks, floor after a slow step up) and `tools/test_zoom.js` (89 checks) pass, as do the other two suites. Still to do: run the benchmark on a real low-spec machine; the thresholds (40 ms, 20 ms, 30 frames) are first guesses.
+Tests: `tests/test_zoom_branches.py` (step down, limit of 3, ignored gaps, step up after four fast checks, floor after a slow step up) and `tools/test_zoom.js` (89 checks) pass, as do the other two suites. Still to do: run the benchmark on a real low-spec machine; the thresholds (40 ms, 20 ms, 30 frames) are first guesses.

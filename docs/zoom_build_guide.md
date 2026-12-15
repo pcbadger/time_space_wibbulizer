@@ -162,7 +162,7 @@ These are distinct palette/pattern combinations, not literal scene illustrations
 
 Run:
     node tools/test_zoom.js
-    python3 tools/test_graph.py
+    python3 tests/test_graph.py
 
 The first is a dependency-free model and simulated DOM/Canvas/RAF check. It reads actual index.html and the current First Doctor JSON. The second is the existing app regression suite; run it in the normal repository environment with its browser dependencies. Do not claim browser layout validation from a fake canvas.
 
@@ -175,7 +175,7 @@ Manual browser acceptance:
 - Verify high-DPI canvas, text overlap, contrast, keyboard access, reduced motion, cross-doctor boundaries and no browser console errors.
 - Run existing regression suite and inspect actual browser screenshots before merge.
 
-Not yet executed: real browser rendering, tools/test_graph.py and performance benchmark on all loaded datasets. Mock tests do not establish visual quality. No readiness change to the Doctor research.
+Not yet executed: real browser rendering, tests/test_graph.py and performance benchmark on all loaded datasets. Mock tests do not establish visual quality. No readiness change to the Doctor research.
 
 ## 5. Follow-up work
 
