@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Targeted browser checks for the interface controls added in PR 41 (Friends/Foes filters, label modes,
-portrait manifest, Zoom start, Embiggen, speed). Run from the repo root: python3 tools/test_interface_controls.py [--data doctor_03]
+portrait manifest, Zoom start, Embiggen, speed). Run from the repo root: python3 tests/test_interface_controls.py [--data doctor_03]
 Works on a temporary copy of the repo, so the portrait fixtures never touch assets/. Exit code 0 = pass."""
 import argparse, functools, http.server, os, shutil, socketserver, struct, sys, tempfile, threading, zlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -1,4 +1,4 @@
-"""Regression tests for the pass 2 wiki period rules (p2_wiki.py). Run: GL_REPO=$PWD python3 -I tools/test_p2_period.py"""
+"""Regression tests for the pass 2 wiki period rules (p2_wiki.py). Run: GL_REPO=$PWD python3 -I tests/test_p2_period.py"""
 import sys,os
 os.environ.setdefault('GL_REPO',os.getcwd())
 sys.path.insert(0,os.path.join(os.getcwd(),'exchanges/all_doctors_first_pass/eyespider/scripts'))

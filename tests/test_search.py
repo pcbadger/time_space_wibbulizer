@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Search box (14 Dec 2026): suggestions by group, choosing one highlights every matching node and dims the rest, stepping through matches, clearing.
-Usage (repo root): python3 tools/test_search.py   Needs Python Playwright with Chromium. Exit code 0 = pass."""
+Usage (repo root): python3 tests/test_search.py   Needs Python Playwright with Chromium. Exit code 0 = pass."""
 import functools, http.server, os, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
