@@ -281,6 +281,36 @@ if os.path.exists(P2N):
         b['v2'].setdefault('pass2', {})[r['field']] = r['status']; p2_applied['status ' + r['status']] += 1
 print('pass 2', dict(p2_applied))
 # beat-level corrections and added beats from the Third Doctor inventory PR #12 (re-entered on version 2, The Dude 13 Dec 23:57)
+# Date precision (The Dude, 15 Dec 2026): say how precise each date really is, so a year is never read as a month or day.
+# day / month / year / approximate; v2.dateOffsetDerived marks a decimal that is only a sort offset inside the year.
+import re as _re
+_MON = r'(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?'
+def date_precision(b):
+    lab = str(b.get('yearLabel') or ''); main = lab.split('(')[0]
+    inner = ' '.join(_re.findall(r'\(([^)]*)\)', lab)) if _re.search(r'infobox|setting', lab, _re.I) else ''
+    for txt in (main, inner):
+        if _re.search(r'\b\d{1,2}(?:st|nd|rd|th)?(?:[-–]\d{1,2})?\s+' + _MON + r'\b|\b' + _MON + r'\s+\d{1,2}(?:st|nd|rd|th)?\b(?!\s*\d{3})', txt): return 'day'
+    for txt in (main, inner):
+        if _re.search(r'\b' + _MON + r'\b', txt) and _re.search(r'\b\d{3,4}\b', txt): return 'month'
+    if _re.search(r'~|\bc\.|\bcirca\b|approx|\?|\b\d{3,4}s\b|\bcentury\b|\bdecade\b|\bearly\b|\blate\b|\bmid\b', main, _re.I): return 'approximate'
+    if _re.search(r'inferr|midpoint|interpolat|placeholder', lab, _re.I): return 'approximate'
+    v2 = b.get('v2', {}); st = str(v2.get('dateStatus') or '') + ' ' + str(b.get('dateConfidence') or '')
+    if _re.search(r'inferred|interpolated|weak|placeholder|unverified', st, _re.I): return 'approximate'
+    try:
+        y = float(b['year'])
+        if y == int(y) and int(y) % 50 == 0 and not v2.get('dateStatus', '').startswith('sourced'): return 'approximate'
+    except Exception: pass
+    return 'year'
+def apply_precision(bs):
+    cnt = Counter()
+    for b in bs:
+        pr = date_precision(b); b.setdefault('v2', {})['datePrecision'] = pr; cnt[pr] += 1
+        try: fr = abs(float(b['year']) - round(float(b['year']))) > 1e-9
+        except Exception: fr = False
+        b['v2']['dateOffsetDerived'] = bool(fr and pr in ('year', 'approximate'))
+    return cnt
+PREC = Counter()
+
 CORR = {}
 for r in csv.DictReader(open(D + 'beat_corrections_v1.csv', encoding='utf-8-sig')):
     CORR.setdefault(r['beat id'], []).append((r['field'], json.loads(r['new value (JSON)'])))
@@ -426,6 +456,7 @@ for fname in sorted(out):
                         parts = [x for x in (b['v2'].get('pass6Cast') or '').split('; ') if not x.startswith(nm + ' added')]
                         if parts: b['v2']['pass6Cast'] = '; '.join(parts)
                         else: b['v2'].pop('pass6Cast', None)
+    PREC.update(apply_precision(beats))
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
     h['datasetType'] = 'conformed'
@@ -440,6 +471,7 @@ for fname in sorted(out):
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
 json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), indent=2); open(OUT + 'manifest.json', 'a').write('\n')
+print('date precision', dict(PREC))
 print('pass 6', dict(p6_stats))
 print('total', total, dict(stats))
 ids = [b['id'] for fn in out for _, b in out[fn]]
