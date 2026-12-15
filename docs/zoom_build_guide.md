@@ -21,7 +21,7 @@ The existing speed slider controls travel duration; longer legs take longer at t
 ## 3. Architecture and files
 
 - index.html: isolated window.GraphLordZoom module, two buttons and one import invalidation hook. The module mounts a Canvas 2D overlay inside canvasWrapper, with its own readout but shared telemetry playback controls. It is inline so the existing single-file/offline HTML workflow does not gain an external script dependency. No external artwork, fonts or network dependency is added by Zoom.
-- tools/test_zoom.js: dependency-free Node test of the model and simulated DOM/Canvas/requestAnimationFrame playback using data/doctor_01.json.
+- tests/test_zoom.js: dependency-free Node test of the model and simulated DOM/Canvas/requestAnimationFrame playback using data/doctor_01.json.
 - docs/zoom_build_guide.md: this document.
 
 The existing telemetryCanvas, Plot route drawing, timeline domains and controls remain the normal graph. Zoom has its own session and animation frame, stops competing Plot/Pulse/3D auto playback when opened, and leaves the regular graph's visible count and focal coordinates unchanged. The telemetry inspector follows each arrival; exit restores the previous selected beat when it remains in the filtered route, and restores the normal step counter and Plot buttons. Exit does not restart previously stopped playback. No JSON, master CSV, cast catalogue, transit values, CSS themes or production packaging rules are changed.
@@ -161,7 +161,7 @@ These are distinct palette/pattern combinations, not literal scene illustrations
 ## 4. Validation
 
 Run:
-    node tools/test_zoom.js
+    node tests/test_zoom.js
     python3 tests/test_graph.py
 
 The first is a dependency-free model and simulated DOM/Canvas/RAF check. It reads actual index.html and the current First Doctor JSON. The second is the existing app regression suite; run it in the normal repository environment with its browser dependencies. Do not claim browser layout validation from a fake canvas.

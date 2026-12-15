@@ -12,4 +12,4 @@ Python and browser tests for the app (`index.html`). Run each from the repositor
 
 `test_graph_output_2026-12-11.txt` is a saved run of `test_graph.py`.
 
-Not moved (still in `tools/`): `test_zoom.js` (Node test of the Zoom model) and `test_p2_period.py` (data pipeline rules, not the app). CI: `.github/workflows/interface-regression.yml` runs `test_graph.py` and `test_interface_controls.py`.
+Also here: `test_zoom.js` (Node test of the Zoom model: `node tests/test_zoom.js`) and `test_p2_period.py` (data pipeline wiki period rules: `GL_REPO=$PWD python3 -I tests/test_p2_period.py`). CI: `.github/workflows/interface-regression.yml` runs `test_graph.py` and `test_interface_controls.py`.
