@@ -136,6 +136,8 @@ The tier counts in section 3.2 apply: the 44 confirmed stories are the ones wher
 
 Reading it honestly: the prior is weak on its own, which is what The Dude expected for a prior (it should rank, not decide). It is clearly above chance on TV and on the deduction candidates. The deduction candidates do better than the whole set mainly because many are present-day stories where the release year is close to the story year; for the 131 labelled stories with a release year, simply guessing the release year is right for 20 (15%), and for 9 of the 26 deduction candidates that have one. So the prior beats that release-year guess only modestly. Novels and audio, which are the bulk of the data, are where it does worst. No reliability threshold can be proposed from this yet. The next steps are a proper present-day versus far-time split before the date fit, and combining text clues with the prior (the masked deduction test).
 
+**Present-day flag check (14:31).** I tried the wiki infobox setting field as a present-day flag (21st century, present day, contemporary). Only 1 of 131 labelled stories with a release year carries such a flag, so the field cannot separate present-day stories. The flag has to come from the text or the plot summary instead, which is next.
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
