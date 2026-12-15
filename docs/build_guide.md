@@ -1222,3 +1222,7 @@ A search box sits in the controls row before the FOES selector. Typing two or mo
 ## Edge tabs (index.html, `GraphLordPanels`)
 
 The old HIDE CONTROLS and HIDE TELEMETRY buttons are gone. A tab with an arrow sits centred under the controls rows (▲/▼) and another on the left edge of the telemetry panel (⇥/⇤, wide screens only). Click hides or shows; dragging slides (controls up/down, telemetry left/right, 15 to 60 percent of the width). The plot control bar (step, plot, zoom, pulse and sonification buttons, SPD, LINE and the debug button) is outside the collapsible block and always visible. Tests: `tools/test_panels.py`.
+
+
+### Interface refinement (December 2026)
+Portraits are decoded sequentially into static 128×128 square thumbnails; original files are unchanged. Redraw once per batch; manual selections take precedence over manifest entries. Telemetry drag closes at 2% and retains its reopen tab. Controls tab sits at the bottom of the header; collapsed controls hide the title and debug drawer while retaining playback. Zoom node labels show the Doctor only; story title remains in the readout. Zoom dwell is 700 ms divided by speed, bounded to 45–1400 ms. Browser performance and panel layout require review before merge.
