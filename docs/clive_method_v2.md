@@ -163,6 +163,10 @@ Reading it honestly: the prior is weak on its own, which is what The Dude expect
 
 Reading it honestly: with the strong labels there are too few present-day stories to learn anything (AUC 0.55 is chance). With the weak labels the words rank stories usefully (AUC 0.78) but the yes or no answer is no more accurate than the majority guess. So the text of the plot summary carries some signal about present-day versus far-time, enough to use as a probability that feeds the date fit, not enough to make a hard split. The weak labels are dependent on our own dates and the wiki, so this is a development result, not a validated one. Calibration, the untouched final test and family counts are still to do.
 
+### 3.12 Masked deduction test, baseline only (15:36)
+
+The masked deduction candidates (the stories where the text is silent) have been scored with the prior alone, no text clues, on the stories that have a label: 51 stories, prior top answer right for 16 (31%), right year in the top 5 for 21 (41%). On the 30 of them that have a release year, the prior's top answer is right for 8, a plain release-year guess for 10, and the right year is in the prior's top 5 for 10. So on the deduction track too the release year alone is as good as the prior. Combining the present-day probability with the prior, held-out calibration and a family-count report are still to do, and no reliability threshold can be proposed from these numbers.
+
 ### 3.3 Rebuild before any fitting (built 15 Dec 2026, 13:48, not yet audited)
 
 The first-pass classifier (`classify_tiers.py`) had known faults. The rebuild, `classify_tiers_v2.py`, does the following. Its output is to be rechecked by hand on a sample before anything is fitted on it:
