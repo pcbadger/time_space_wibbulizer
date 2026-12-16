@@ -2,7 +2,7 @@
 Run from docs/clive_method. DATA_DIR env var = folder holding the current data/*.json (default ../../data)."""
 import csv, math, collections, json, glob, os, re
 DATA=os.environ.get('DATA_DIR','../../data')
-W={'text_stated':1.0,'other_canon':0.8,'wiki':0.6,'wiki_circa':0.35,'wiki_local_calendar':0.3,'text_partial':0.3,'wiki_range':0.15,'ahistory':0.5,'ahistory_old':0.25,'extra_text':0.4,'data':0.1}
+W={'text_stated':1.0,'other_canon':0.8,'wiki':0.6,'wiki_circa':0.35,'wiki_local_calendar':0.3,'text_partial':0.3,'wiki_range':0.15,'ahistory':0.5,'ahistory_old':0.25,'dwm':0.3,'data':0.1}
 def tol(y):
     y=abs(y)
     if y<1900: return 0.1*abs(y-2000)**0.85/3
@@ -16,7 +16,7 @@ T={r['story_id']:r for r in csv.DictReader(open('story_tiers_v2.csv',encoding='u
 R={r['story_id']:r for r in csv.DictReader(open('text_readings_v1.csv',encoding='utf-8'))}
 CONF={r[0] for r in csv.reader(open('text_readings_confirmed_v1.csv',encoding='utf-8'))}
 EX=collections.defaultdict(list)
-for r in csv.DictReader(open('extra_text_set_in_years_v0.csv',encoding='utf-8')): EX[r['story_id']].append(float(r['year stated']))
+for r in csv.DictReader(open('dwm_set_in_years_v1.csv',encoding='utf-8')): EX[r['story_id']].append(float(r['year stated']))
 # tardis.wiki values read live on 16 Dec 2026 (only where differing from the Fandom page)
 TW0={'TV|kinda':[(3984,'wiki'),(3026,'ahistory'),(2782,'ahistory_old')],'TV|snakedance':[(3426,'wiki_local_calendar')],'TV|christmascarol':[(4398,'wiki')],
     'TV|tombofthecybermen':[(2570,'wiki_circa')],'TV|enlightenment':[(1901,'text_partial')],'TV|twindilemma':[(2310,'other_canon')],'TV|piratePlanet'.lower():[(1978,'other_canon')],'TV|revelationofthedaleks':[(4590,'wiki')]}
@@ -45,7 +45,7 @@ for sid,r in T.items():
         st=nums(rd.get('label_years',''));  src+= [(y,'text_stated') for y in st]
     for y,c in TW.get(sid.lower(),[]): src.append((y,c))
     if sid=='TV|enlightenment': src=[(y,'text_partial' if c=='wiki' else c) for y,c in src if not (c=='text_partial')]  # 1901 is the crew's period only
-    for y in EX.get(sid,[]): src.append((y,'extra_text'))
+    for y in EX.get(sid,[]): src.append((y,'dwm'))
     cands=sorted({y for y,_ in src}); 
     if not cands: continue
     sc={y:sum(W[c]*K(y-yy,y) for yy,c in src) for y in cands}
@@ -59,6 +59,6 @@ for sid,r in T.items():
     ok=conf>=0.5
     out.append([sid,r['title'],r['doctors'],';'.join(f'{y:g}' for y in ours),lvl,';'.join(f'{y:g}' for y in sorted(set(wk))),';'.join(f'{y:g}' for y in sorted(set(ahy))),';'.join(f'{y:g}' for y in st),';'.join(f'{y:g}' for y,c in TW.get(sid.lower(),[])),';'.join(f'{y:g}' for y in EX.get(sid,[])),
         f'{est:.0f}' if ok else '', f'{round(conf*100)}%', '' if ok else 'Insufficient data. Unable to estimate time period reliably.', 'agrees with ours' if any(abs(est-y)<=max(tol(y),1) for y in ours) else 'differs from ours'])
-hdr=['story id','title','doctors','our year (current data)','our evidence level','wiki years (Fandom page)','AHistory (2nd ed) years','year stated in held text','tardis.wiki / other canon checked 16 Dec 2026','other held text (magazines, comics, audio)','estimated date','confidence','note','estimate versus our year']
+hdr=['story id','title','doctors','our year (current data)','our evidence level','wiki years (Fandom page)','AHistory (2nd ed) years','year stated in held text','tardis.wiki / other canon checked 16 Dec 2026','Doctor Who Magazine statement','estimated date','confidence','note','estimate versus our year']
 csv.writer(open('tv_dates_estimate_v1.csv','w',encoding='utf-8',newline=''),lineterminator='\n').writerows([hdr]+out)
 c=collections.Counter(o[13] for o in out if o[10]); print(len(out),'stories;',sum(1 for o in out if o[10]),'with an estimate;',dict(c))
