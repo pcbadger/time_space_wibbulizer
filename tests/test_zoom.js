@@ -15,8 +15,8 @@ function runZoomChecks(html, raw) {
         if(id)nodes.set(id,n);return n;
     }
     const wrapper=make("canvasWrapper");
-    for(const id of ["pulseSpeedVal","lineWidthSlider","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal"])make(id);
-    for(const id of ["lineWidthSlider","pulseSpeedSlider"]){const n=nodes.get(id);if(n&&!n.parentElement)n.parentElement={style:{display:""}};}
+    for(const id of ["pulseSpeedVal","lineWidthToggle","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal"])make(id);
+    for(const id of ["lineWidthToggle","pulseSpeedSlider"]){const n=nodes.get(id);if(n&&!n.parentElement)n.parentElement={style:{display:""}};}
     const doc={createElement:()=>make(),getElementById:id=>nodes.get(id),addEventListener:(k,fn)=>(docEvents[k]??=[]).push(fn)};
     const win={devicePixelRatio:1,matchMedia:()=>({matches:reduced}),addEventListener(){}};
     const all=raw.beats.map(b=>({...b,beatId:b.id,isVariant:b.plotScope==="variant"||(b.flags||[]).includes("variant"),isEcho:(b.flags||[]).includes("echo"),isRegen:(b.flags||[]).includes("regen"),castUnknown:!b.friends&&!b.foes&&!b.companions,zoomCastKnown:Boolean(b.friends||b.foes||b.companions)}));

@@ -342,7 +342,7 @@
             top: min(50%, var(--lever-position));
             bottom: calc(100% - max(50%, var(--lever-position)));
             border-radius: 4px;
-            background: linear-gradient(90deg, #49535a, #e1eef1 38%, #a6b7bf 65%, #455057);
+            background: linear-gradient(90deg, var(--panel-shadow), var(--panel-highlight) 38%, var(--panel-bg) 65%, var(--panel-shadow));
             clip-path: polygon(
                 var(--lever-shaft-top-inset) 0,
                 calc(100% - var(--lever-shaft-top-inset)) 0,
@@ -352,7 +352,8 @@
             mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #00000028 5%, #0008 10%, #000000d9 15%, #000 20%);
         }
         .magnify-lever input {
-            --lever-knob: radial-gradient(circle at 32% 24%, #ffc0a4 0%, #ed4e38 30%, #c91d16 65%, #730d0c 100%);
+            --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
+            --lever-knob-rim: color-mix(in srgb, var(--seam-accent), black 45%);
             position: absolute;
             inset: 0;
             width: 100%;
@@ -373,7 +374,7 @@
             width: 24px;
             height: 24px;
             margin-left: 4px;
-            border: 1px solid #9c2119;
+            border: 1px solid var(--lever-knob-rim);
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
@@ -383,7 +384,7 @@
             box-sizing: border-box;
             width: 24px;
             height: 24px;
-            border: 1px solid #9c2119;
+            border: 1px solid var(--lever-knob-rim);
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
@@ -468,19 +469,6 @@
                     <button id="btnPulseTraceCompact" class="console-key bg-amber-600 text-white hover:bg-amber-500">✨</button>
                 </div>
 
-                <div class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1">
-                    <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
-                    <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
-                    <div id="debugDrawer" class="hidden items-center gap-1">
-                        <button type="button" id="btnZoomPortraits" class="console-key bg-slate-800 text-slate-200">🖼️ LOAD PORTRAITS</button>
-                        <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
-                            🎨 LOAD CSS
-                        </button>
-                        <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
-                            📂 LOAD JSON
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -621,6 +609,11 @@
                             <option value="Zoe Heriot">Zoe Heriot</option>
                         </select>
                     </div>
+                    <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
+                        <span class="text-red-300">FOES:</span>
+                        <select id="foeSelect" class="bg-slate-900 border border-slate-600 rounded px-1 py-0.5 text-[9.5px] text-red-300 cursor-pointer max-w-[165px]"><option value="none">ALL FOES</option></select>
+                    </div>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: click to cycle auto, all, none" class="console-key bg-sky-700 text-white">LABELS: AUTO</button>
                     <div id="searchBox" class="relative flex items-center gap-1" style="position:relative">
                         <input id="searchInput" type="search" role="combobox" aria-label="Search places, people, dates, stories and notes" aria-expanded="false" aria-controls="searchList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="🔎 Search places, people, dates, stories, notes" class="bg-slate-900 text-slate-100 text-[11px] px-2 py-1 rounded w-[230px] border border-slate-600">
                         <button type="button" id="searchPrev" class="console-key bg-slate-800 text-slate-200" title="Previous match" aria-label="Previous match" hidden>◀</button>
@@ -629,8 +622,6 @@
                         <button type="button" id="searchClear" class="console-key bg-slate-800 text-slate-200" title="Clear search (Esc)" aria-label="Clear search" hidden>✕</button>
                         <ul id="searchList" role="listbox" aria-label="Search suggestions" hidden style="position:absolute;top:100%;left:0;z-index:60;min-width:340px;max-width:460px;max-height:380px;overflow:auto;margin:2px 0 0;padding:4px 0;list-style:none;background:#0b1220;border:1px solid #475569;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);font:11px system-ui,sans-serif;color:#e2e8f0"></ul>
                     </div>
-                    <label class="flex items-center gap-1">FOES: <select id="foeSelect" class="bg-slate-900 text-red-300 max-w-[165px]"><option value="none">ALL FOES</option></select></label>
-                    <button type="button" id="toggleLabels" aria-pressed="true" aria-label="Toggle labels" title="Toggle labels" class="console-key bg-sky-700">🏷️</button><select id="labelMode" aria-label="Label density" class="bg-slate-900 text-slate-200"><option value="auto">AUTO</option><option value="key">KEY</option><option value="all">ALL</option></select>
                 </div>
             </div>
         </div>
@@ -663,15 +654,8 @@
                     </div>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
                         <span class="font-mono-tech text-[9px] text-sky-300">LINE:</span>
-                        <input id="lineWidthSlider" type="range" min="0.5" max="2.5" step="0.1" value="1.0" class="w-11 accent-sky-400 cursor-pointer h-1.5">
-                        <span id="lineWidthVal" class="font-mono-tech text-[9px] text-sky-300 w-6 text-right">1.0×</span>
+                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: click to cycle thin, medium, thick" class="console-key bg-slate-800 text-sky-300 w-14">MEDIUM</button>
                     </div>
-                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2" title="Toggle Debug Tools (Load CSS / Load JSON)">
-                        <span class="relative inline-flex items-center justify-center leading-none">
-                            <span>🐞</span>
-                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
-                        </span>
-                    </button>
                 </div>
 
                 <!-- Full-Size Era-Specific Interactive Console Greeblie Strips Filling Remaining Row Space -->
@@ -1065,6 +1049,27 @@
                         </svg>
                     </div>
                     <div id="canvasWrapper" class="crt-screen rounded-lg flex-1 w-full h-full min-h-[340px] relative overflow-hidden">
+                    <!-- Debug tools overlay (The Dude, 16 Dec 2026): a small corner button opens the tools over the graph, so the controls area keeps no empty bay -->
+                    <div id="debugOverlay" class="absolute flex flex-col items-end gap-1" style="position:absolute;right:6px;bottom:6px;z-index:35">
+                    <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
+                    <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
+                    <div id="debugDrawer" class="hidden flex-col items-stretch gap-1 p-1 rounded-lg border border-slate-600" style="background:rgba(2,6,23,.88)">
+                        <button type="button" id="btnZoomPortraits" class="console-key bg-slate-800 text-slate-200">🖼️ LOAD PORTRAITS</button>
+                        <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
+                            🎨 LOAD CSS
+                        </button>
+                        <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
+                            📂 LOAD JSON
+                        </button>
+                    </div>
+                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Toggle Debug Tools (Load CSS / Load JSON)">
+                        <span class="relative inline-flex items-center justify-center leading-none">
+                            <span>🐞</span>
+                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
+                        </span>
+                    </button>
+                    </div>
+                    <div id="lastControl" class="absolute font-mono-tech text-[10px] text-slate-200 pointer-events-none" style="position:absolute;left:36px;bottom:5px;z-index:30;padding:1px 6px;border-radius:4px;background:rgba(2,6,23,.62);max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" aria-live="polite" hidden></div>
                         <canvas id="telemetryCanvas" class="w-full h-full block cursor-crosshair"></canvas>
                         <div class="crt-scanlines absolute inset-0"></div>
 
@@ -2300,6 +2305,8 @@
             }
 
             const labelCandidates=[];
+            // Auto labels: key labels only at rest, the full auto budget once the view is magnified (The Dude, 16 Dec 2026)
+            const lblMode = state.labelMode === "auto" && scale <= 1 ? "key" : state.labelMode;
             const nodeMargin = 30 * (markerScale || 1);
             points.forEach((pt) => {
                 const isSelected = state.selectedBeatId === pt.beatId;
@@ -2343,16 +2350,16 @@
                 state.renderedNodes.push(pt);
             });
             if(state.showLabels){
-                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(viewport.right-viewport.left)*(viewport.bottom-viewport.top)/500000)), budget=state.labelMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
+                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(viewport.right-viewport.left)*(viewport.bottom-viewport.top)/500000)), budget=lblMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
                 const occupied=[];ctx.save();ctx.globalAlpha=1;ctx.textAlign="left";
                 labelCandidates.sort((a,b)=>b.priority-a.priority);
                 for(const item of labelCandidates){
                     if(occupied.length>=budget&&!item.selected)break;
-                    if(state.labelMode==="key"&&item.priority<70)continue;
+                    if(lblMode==="key"&&item.priority<70)continue;
                     const p=item.pt, text=`${displayStoryTitle(p.title).split("(")[0].trim()}`;
                     ctx.font = item.selected ? `bold ${10.5 * markerScale}px ${monoFont}` : `${9.5 * markerScale}px ${monoFont}`;
                     const w=ctx.measureText(text).width,x=Math.max(viewport.left,Math.min(p.px+8*markerScale,viewport.right-w)),y=Math.max(viewport.top+12*markerScale,Math.min(p.py-5*markerScale,viewport.bottom));
-                    const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13*markerScale))continue;
+                    const box={x,y,w};if(lblMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13*markerScale))continue;
                     ctx.fillStyle=item.selected?"#ffffff":"#cbd5e1";ctx.fillText(text,x,y);occupied.push(box);
                 }ctx.restore();
             }
@@ -2751,16 +2758,47 @@
             drawer.classList.toggle("hidden", !state.debugOpen);
             drawer.classList.toggle("flex", state.debugOpen);
             e.currentTarget.className = state.debugOpen
-                ? "console-key bg-amber-500 text-slate-950 font-bold border border-amber-200 relative inline-flex items-center justify-center px-2"
-                : "console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-2";
+                ? "console-key bg-amber-500 text-slate-950 font-bold border border-amber-200 relative inline-flex items-center justify-center px-1.5"
+                : "console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5";
+            e.currentTarget.style.opacity = state.debugOpen ? "1" : ".7";
         });
+
+        // Last-control readout (The Dude, 16 Dec 2026): a small strip over the bottom of the graph names the control just used and its new state.
+        (function () {
+            const box = document.getElementById("lastControl");
+            const pretty = (id) => id.replace(/^btn/, "").replace(/Slider$|Toggle$/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toUpperCase();
+            const show = (name, value) => { box.hidden = false; box.textContent = name + (value ? ": " + value : ""); };
+            const stateOf = (el) => {
+                if (el.id === "toggleLabels") return el.dataset.mode.toUpperCase();
+                if (el.id === "lineWidthToggle") return el.dataset.width.toUpperCase();
+                if (el.classList.contains("state-highlight")) return "HIGHLIGHT";
+                if (el.classList.contains("state-off")) return "OFF";
+                if (el.classList.contains("state-on")) return "ON";
+                if (el.hasAttribute("aria-pressed")) return el.getAttribute("aria-pressed") === "true" ? "ON" : "OFF";
+                return "";
+            };
+            const nameOf = (el) => (el.getAttribute("data-ctl-name") || el.getAttribute("title") || el.getAttribute("aria-label") || el.textContent || pretty(el.id || "control")).split(/ — | - |: Click|: click/)[0].trim().toUpperCase().slice(0, 40);
+            document.addEventListener("input", (e) => {
+                const el = e.target; if (!el || !el.closest) return;
+                if (el.type === "range" && el.id !== "pulseSpeedSlider") { const v = document.getElementById(el.id.replace(/Slider$/, "Val")) || document.getElementById("magnifyValue"); show(el.id === "magnifySlider" ? "MAGNIFY" : pretty(el.id), v ? (v.textContent || v.value) : el.value); }
+            }, true);
+            document.addEventListener("change", (e) => {
+                const el = e.target; if (el && el.tagName === "SELECT" && el.closest("#collapsibleControlsBody")) show(el.id === "foeSelect" ? "FOES" : el.id === "companionSelect" ? "FRIENDS" : pretty(el.id), el.selectedOptions[0] ? el.selectedOptions[0].textContent : "");
+            }, true);
+            document.addEventListener("click", (e) => {
+                const el = e.target && e.target.closest && e.target.closest("button, [role=button]"); if (!el || !el.closest("#collapsibleControlsBody, #debugOverlay")) return;
+                setTimeout(() => show(nameOf(el), stateOf(el)), 0);
+            }, true);
+            const dial = document.getElementById("maxFocusDial");
+            if (dial) { const f = () => show("MAX FOCUS", document.getElementById("maxFocusVal").textContent); dial.addEventListener("pointermove", (e) => { if (e.buttons) f(); }); dial.addEventListener("wheel", f, { passive: true }); dial.addEventListener("keydown", f); }
+        })();
 
         // ---- Edge tabs: click toggles, drag slides ----
         (function () {
             const body = document.getElementById("collapsibleControlsBody");
             const tab = document.getElementById("controlsTab");
             const bays = ["themeControlBay", "doctorControlBay"].map((id) => document.getElementById(id));
-            bays.push(document.getElementById("statusLed").parentElement, document.getElementById("debugDrawer").parentElement);
+            bays.push(document.getElementById("statusLed").parentElement);
             const compact = document.getElementById("compactPlaybackGroup");
             const setBays = (hide) => bays.forEach((b) => b && b.classList.toggle("hidden", hide));
             function setControls(h) {   // h = px height, or null for natural (open)
@@ -3898,9 +3936,14 @@
             }
         });
 
-        document.getElementById("lineWidthSlider").addEventListener("input", (e) => {
-            state.lineWidthScale = parseFloat(e.target.value);
-            document.getElementById("lineWidthVal").textContent = `${state.lineWidthScale.toFixed(1)}×`;
+        // Line width is a three-state toggle (The Dude, 16 Dec 2026): thin, medium, thick (scale 0.6, 1.0, 1.8)
+        const LINE_WIDTHS = [["thin", 0.6, "THIN"], ["medium", 1.0, "MEDIUM"], ["thick", 1.8, "THICK"]];
+        document.getElementById("lineWidthToggle").addEventListener("click", (e) => {
+            const cur = LINE_WIDTHS.findIndex((w) => w[0] === e.currentTarget.dataset.width);
+            const next = LINE_WIDTHS[(cur + 1) % LINE_WIDTHS.length];
+            e.currentTarget.dataset.width = next[0]; e.currentTarget.textContent = next[2];
+            e.currentTarget.setAttribute("aria-label", "Line width: " + next[0]);
+            state.lineWidthScale = next[1];
             resizeAndRender();
         });
 
@@ -4064,11 +4107,14 @@
             resizeAndRender();
         });
 
-        document.getElementById("labelMode").addEventListener("change",e=>{state.labelMode=e.target.value;resizeAndRender();});
+        // One labels button (The Dude, 16 Dec 2026): auto -> all -> none -> auto. Auto shows key labels at rest and more as the view is magnified or zoomed.
         document.getElementById("toggleLabels").addEventListener("click", (e) => {
-            state.showLabels = !state.showLabels;
-            e.currentTarget.setAttribute("aria-pressed",String(state.showLabels));
-            e.currentTarget.style.opacity=state.showLabels?"1":".5";
+            const order = ["auto", "all", "none"], next = order[(order.indexOf(e.currentTarget.dataset.mode) + 1) % 3];
+            e.currentTarget.dataset.mode = next;
+            state.showLabels = next !== "none"; state.labelMode = next === "none" ? "auto" : next;
+            e.currentTarget.textContent = "LABELS: " + next.toUpperCase();
+            e.currentTarget.setAttribute("aria-label", "Labels: " + next);
+            e.currentTarget.style.opacity = state.showLabels ? "1" : ".6";
             resizeAndRender();
         });
 
@@ -4810,7 +4856,7 @@
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
-                el("lineWidthSlider").parentElement.style.display="none";el("pulseSpeedSlider").max="15";el("pulseSpeedSlider").style.width="5.5rem";
+                el("lineWidthToggle").parentElement.style.display="none";el("pulseSpeedSlider").max="15";el("pulseSpeedSlider").style.width="5.5rem";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
             }
@@ -4819,7 +4865,7 @@
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
                 const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;magnifySlider.disabled=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
-                el("lineWidthSlider").parentElement.style.display="";el("pulseSpeedSlider").max="3";el("pulseSpeedSlider").style.width="";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;el("pulseSpeedVal").textContent=state.pulseSpeed.toFixed(2)+"×";
+                el("lineWidthToggle").parentElement.style.display="";el("pulseSpeedSlider").max="3";el("pulseSpeedSlider").style.width="";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;el("pulseSpeedVal").textContent=state.pulseSpeed.toFixed(2)+"×";
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
                 plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});

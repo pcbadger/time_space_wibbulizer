@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000); pg.wait_for_timeout(1500)
     check("old buttons removed", pg.evaluate("!document.getElementById('btnToggleControls') && !document.getElementById('btnToggleSidebar')"))
-    check("debug button is inside the plot control bar", pg.evaluate("!!document.getElementById('btnPrevStep').closest('.recess-bay').contains(document.getElementById('btnToggleDebug'))"))
+    check("debug button is a small overlay in the graph corner (no bay in the controls)", pg.evaluate("document.getElementById('canvasWrapper').contains(document.getElementById('btnToggleDebug')) && !document.getElementById('btnPrevStep').closest('.recess-bay').contains(document.getElementById('btnToggleDebug'))"))
     pg.click("#btnToggleDebug"); check("debug button still opens the debug drawer", pg.evaluate("!document.getElementById('debugDrawer').classList.contains('hidden')"))
     pg.click("#btnToggleDebug")
     vis = "id=>{const e=document.getElementById(id);const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'}"

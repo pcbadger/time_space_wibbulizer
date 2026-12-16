@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Console controls (16 Dec 2026): foes dropdown, one labels button, line width toggle, last-control readout, debug overlay, themed lever. Earlier note, edge tabs (14 Dec 2026): the Hide Controls / Hide Telemetry buttons are gone, the debug button lives in the plot control bar,
+the controls tab and telemetry tab click-toggle and drag-slide, and the plot control bar stays visible when controls are hidden.
+Usage (repo root): python3 tests/test_panels.py   Needs Python Playwright with Chromium."""
+import functools, http.server, os, socketserver, sys, threading
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT); H.log_message = lambda *a, **k: None
+srv = socketserver.TCPServer(("127.0.0.1", 0), H); port = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start()
+fails = []
+def check(name, ok, info=""):
+    print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % info if info else ""))
+    if not ok: fails.append(name)
+STAND_IN = """document.addEventListener('DOMContentLoaded',()=>{if(typeof tailwind==='undefined'){const s=document.createElement('style');s.textContent='.w-full{width:100%}.h-full{height:100%}.block{display:block}.relative{position:relative}.overflow-hidden{overflow:hidden}.hidden{display:none!important}.flex{display:flex}.flex-col{flex-direction:column}.grid{display:grid}.gap-2\\\\.5{gap:10px}.xl\\\\:col-span-9{}#canvasWrapper{height:500px;width:900px}#telemetryCanvas{width:100%;height:100%;display:block}#mainGrid{min-height:600px}';document.head.appendChild(s)}});"""
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1600, "height": 1000}); errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
+    pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000); pg.wait_for_timeout(1500)
+    check("foes control matches friends: labelled box, red text, same select styling", pg.evaluate("(()=>{const f=document.getElementById('foeSelect'),c=document.getElementById('companionSelect');return f.className.replace('text-red-300','X')===c.className.replace('text-emerald-300','X')&&f.parentElement.className===c.parentElement.className&&f.previousElementSibling.className.includes('text-red-300')})()"))
+    check("labels is one button and the density dropdown is gone", pg.evaluate("!!document.getElementById('toggleLabels')&&!document.getElementById('labelMode')"))
+    seq = []
+    for _ in range(3): pg.click("#toggleLabels"); seq.append(pg.get_attribute("#toggleLabels", "data-mode"))
+    check("labels cycle all, none, auto", seq == ["all", "none", "auto"], str(seq))
+    seq = []
+    for _ in range(3): pg.click("#lineWidthToggle"); seq.append((pg.get_attribute("#lineWidthToggle", "data-width"), pg.evaluate("state.lineWidthScale")))
+    check("line width cycles thick, thin, medium", seq == [("thick", 1.8), ("thin", 0.6), ("medium", 1.0)], str(seq))
+    pg.click("#btnVariants"); pg.wait_for_timeout(100)
+    check("readout names the control and its state", pg.evaluate("!document.getElementById('lastControl').hidden") and "ON" in pg.text_content("#lastControl") or "OFF" in pg.text_content("#lastControl") or "HIGHLIGHT" in pg.text_content("#lastControl"), pg.text_content("#lastControl"))
+    pg.evaluate("s=document.getElementById('spaceFocusSlider');s.value=3;s.dispatchEvent(new Event('input',{bubbles:true}))")
+    check("readout follows a slider", "SPACE FOCUS" in pg.text_content("#lastControl"), pg.text_content("#lastControl"))
+    pg.click("#btnToggleDebug")
+    check("debug overlay opens over the graph", pg.evaluate("(()=>{const d=document.getElementById('debugDrawer'),w=document.getElementById('canvasWrapper');return !d.classList.contains('hidden')&&w.contains(d)&&getComputedStyle(document.getElementById('debugOverlay')).position==='absolute'})()"))
+    check("lever colours come from theme variables", pg.evaluate("(()=>{const t=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).map(r=>r.cssText).join('');return t.includes('var(--seam-accent)')&&!t.includes('#ed4e38')})()"))
+    check("no JavaScript errors", not errs, str(errs[:3]))
+    b.close()
+print("RESULT:", "FAIL" if fails else "PASS"); sys.exit(1 if fails else 0)
