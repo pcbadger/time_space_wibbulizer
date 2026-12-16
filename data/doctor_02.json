@@ -2639,8 +2639,8 @@
       "era": "Classic • S5",
       "title": "The Tomb of the Cybermen",
       "location": "Planet Telos — Cyberman Tombs",
-      "year": 2500,
-      "yearLabel": "~2500 CE",
+      "year": 2486.7,
+      "yearLabel": "~2486 CE",
       "y": 12.41,
       "transit": "vortex",
       "companions": "Jamie McCrimmon, Victoria Waterfield",
@@ -2649,7 +2649,7 @@
       "flags": [
         "tv"
       ],
-      "dateConfidence": "medium",
+      "dateConfidence": "confident",
       "locationConfidence": "medium",
       "v2": {
         "masterRow": "Second Doctor #62",
@@ -2662,12 +2662,19 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat 36",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 36",
+        "dateStatus": "sourced",
+        "dateSource": "sources: AHistory (2nd edition): 2486, September; sequel bound: Attack of the Cybermen (Telos scenes) and Earthshock 2526 come after; tardis.wiki circa 2570 excluded (checked 16 Dec 2026)",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none",
         "datePrecision": "approximate",
-        "dateOffsetDerived": false
+        "dateOffsetDerived": true
       },
       "monsters": "Cybermen"
     },
@@ -6226,10 +6233,10 @@
       "category": "novel",
       "location": "Telos",
       "y": 12.69,
-      "year": 2500,
-      "yearLabel": "~2500 CE (novelisation of the TV story The Tomb of the Cybermen (TV story); same date as that story)",
+      "year": 2486.7,
+      "yearLabel": "~2486 CE (same date as the TV story)",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "confident",
       "flags": [
         "novel"
       ],
@@ -6242,15 +6249,22 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Doctor Who and the Tomb of the Cybermen (novelisation) (wiki dump) | level 4 | infobox setting: \"Telos, 26th century\"; Tardis-categories-20261214101947.xml rev 3837640; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Doctor Who and the Tomb of the Cybermen (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3837640; match: doctor+title+media",
+        "dateStatus": "sourced",
+        "dateSource": "sources: AHistory (2nd edition): 2486, September; sequel bound: Attack of the Cybermen (Telos scenes) and Earthshock 2526 come after; tardis.wiki circa 2570 excluded (checked 16 Dec 2026)",
         "bandBasis": "gazetteer_v1: planets list: type alien, band 12, name-hash fraction below 0.85",
         "notes": "wiki page \"Doctor Who and the Tomb of the Cybermen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3837640); infobox doctor: Second Doctor; wiki page \"Doctor Who and the Tomb of the Cybermen (novelisation)\" (Tardis-categories-20261214101947.xml rev 3837640); infobox doctor: Second Doctor; same work: novelisation of \"The Tomb of the Cybermen (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 36",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
+        ],
         "pass2Cast": "fan wiki | listing: Doctor Who and the Tomb of the Cybermen (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3837640; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Doctor Who and the Tomb of the Cybermen (novelisation); text: none",
         "datePrecision": "approximate",
-        "dateOffsetDerived": false
+        "dateOffsetDerived": true
       },
       "friends": "Jamie McCrimmon; Victoria Waterfield",
       "monsters": "Cybermen"
