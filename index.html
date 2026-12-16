@@ -1643,6 +1643,7 @@
         function wobbleY(beat) {
             const y = Number(beat?.y ?? 0);
             if (!beat || !beat.v2 || beat.v2.placement !== "default") return y;
+            if (beat._wobY !== undefined && beat._wobBase === y) return beat._wobY;
             const key = String(beat.beatId ?? beat.id ?? "");
             let h = 2166136261;
             for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -1650,7 +1651,9 @@
             const base = Math.floor(y);
             const atBottom = y - base < 0.05;
             const off = atBottom ? r * 0.1 : (r * 2 - 1) * 0.05;
-            return Math.min(base + 0.995, Math.max(atBottom ? base : base + 0.0001, y + off));
+            const out = Math.min(base + 0.995, Math.max(atBottom ? base : base + 0.0001, y + off));
+            try { Object.defineProperty(beat, "_wobY", { value: out, writable: true, enumerable: false, configurable: true }); Object.defineProperty(beat, "_wobBase", { value: y, writable: true, enumerable: false, configurable: true }); } catch (e) {}
+            return out;
         }
 
         function spaceToY(yVal, rect) {
@@ -1763,10 +1766,7 @@
             return baseList;
         }
 
-        function getBeatColor(beat, mainIdx, mainTotal) {
-            if (state.theme === "2023-15th" && !state.showRainbow) return beat.isVariant ? "#fde047" : (beat.isEcho ? "#fdba74" : "#f97316");
-            if (state.showRainbow && !beat.isEcho && !beat.isVariant) return `hsl(${Math.round((mainTotal > 1 ? mainIdx / (mainTotal - 1) : 0) * 286)}, 90%, 56%)`;
-            const map = {
+        const BEAT_COLOR_MAP = {
                 "1st Doctor": "#38bdf8", "2nd Doctor": "#2dd4bf", "3rd Doctor": "#fb7185", "4th Doctor": "#f59e0b",
                 "5th Doctor": "#84cc16", "6th Doctor": "#ec4899", "7th Doctor": "#818cf8", "8th Doctor": "#f43f5e",
                 "War Doctor": "#d97706", "9th Doctor": "#22d3ee", "10th Doctor": "#a78bfa", "11th Doctor": "#fbbf24",
@@ -1774,9 +1774,12 @@
                 "14th Doctor (Post-Bi-Gen)": "#fb923c", "15th Doctor": "#34d399",
                 "Sarah Jane Smith": "#fb7185", "Harry Sullivan": "#38bdf8", "K9 (Australian Series)": "#22d3ee"
             };
+        function getBeatColor(beat, mainIdx, mainTotal) {
+            if (state.theme === "2023-15th" && !state.showRainbow) return beat.isVariant ? "#fde047" : (beat.isEcho ? "#fdba74" : "#f97316");
+            if (state.showRainbow && !beat.isEcho && !beat.isVariant) return `hsl(${Math.round((mainTotal > 1 ? mainIdx / (mainTotal - 1) : 0) * 286)}, 90%, 56%)`;
             if (beat.isVariant) return "#fb923c";
             if (beat.isEcho) return "#e879f9";
-            return map[beat.doctor] || map[beat.series] || "#38bdf8";
+            return BEAT_COLOR_MAP[beat.doctor] || BEAT_COLOR_MAP[beat.series] || "#38bdf8";
         }
 
         function displayStoryTitle(title) { return String(title || "").trim(); }
@@ -2280,9 +2283,12 @@
             }
 
             const labelCandidates=[];
+            const nodeMargin = 30 * (markerScale || 1);
             points.forEach((pt) => {
                 const isSelected = state.selectedBeatId === pt.beatId;
                 const isHovered = state.hoveredNode?.beatId === pt.beatId;
+                // Magnified: nodes wholly outside the drawing area are not painted (they stay in renderedNodes for lookups)
+                if (scale > 1 && !isSelected && !isHovered && (pt.px < viewport.left - nodeMargin || pt.px > viewport.right + nodeMargin || pt.py < viewport.top - nodeMargin || pt.py > viewport.bottom + nodeMargin)) { state.renderedNodes.push(pt); return; }
                 const isStoryMatch = state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
                 const isSearchMatch = Boolean(state.searchIds && state.searchIds.has(pt.beatId));
                 const isUntelevised = pt.category === "untelevised";
@@ -2304,7 +2310,7 @@
                 ctx.strokeStyle = isUntelevised ? pt.color : (is15th ? "#000000" : "#ffffff");
                 ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
                 ctx.stroke();
-                const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
+                const portrait=(isSelected||isHovered||pt.isRegen)&&window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
                 if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*nodeScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
                 if(state.showLabels && (isSelected || (pt.px>=viewport.left && pt.px<=viewport.right && pt.py>=viewport.top && pt.py<=viewport.bottom))) {
                     labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
