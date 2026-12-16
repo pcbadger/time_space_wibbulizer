@@ -391,6 +391,9 @@
             transform: scale(var(--lever-knob-scale));
         }
         .magnify-lever input:disabled { opacity: .45; cursor: default; }
+        /* Emoji toggle states (The Dude, 16 Dec 2026): resting = normal, lit = illuminated, dim = faded */
+        .tog-dim { opacity: .38; filter: grayscale(.7); }
+        .tog-lit { opacity: 1; filter: drop-shadow(0 0 4px #fde047) brightness(1.3); }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
@@ -414,7 +417,7 @@
         <!-- Row 1: Title, Console Drum Picker, Doctor Incarnation Filters & System Controls -->
         <div class="flex flex-wrap items-center justify-between gap-1.5">
             <div class="flex items-center gap-1.5 flex-wrap">
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-2">
+                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-2" style="position:relative">
                     <span id="statusLed" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
                     <div>
                         <h1 class="font-display text-xs sm:text-sm font-bold tracking-wider text-white leading-tight">
@@ -423,6 +426,18 @@
                         <p id="subtitleEra" class="font-mono-tech text-[9px] text-slate-300 leading-tight">
                             DOCTORS 1–15 + SPIN-OFFS • 9 CATEGORIES + 3D BRAID
                         </p>
+                    </div>
+                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Debug tools (Load CSS / Load JSON / portraits)">🐞</button>
+                    <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
+                    <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
+                    <div id="debugDrawer" class="hidden flex-col items-stretch gap-1 p-1 rounded-lg border border-slate-600" style="position:absolute;left:0;top:100%;margin-top:4px;z-index:70;background:rgba(2,6,23,.95);min-width:11rem">
+                        <button type="button" id="btnZoomPortraits" class="console-key bg-slate-800 text-slate-200">🖼️ LOAD PORTRAITS</button>
+                        <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
+                            🎨 LOAD CSS
+                        </button>
+                        <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
+                            📂 LOAD JSON
+                        </button>
                     </div>
                 </div>
                 <div class="recess-bay px-2 py-1 rounded-lg flex items-center" style="min-width:12rem;max-width:22rem" title="The control you just used and its new state">
@@ -649,14 +664,14 @@
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
                     <button id="btnSoniHarmony" class="phys-btn state-on" title="Sonification: Crew Chords & Regeneration/Event Swells (Plot & Pulse)">🎶</button>
-                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: click to cycle auto, all, none" class="console-key bg-sky-700 text-white">🏷️✨</button>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: click to cycle auto, all, none" class="console-key bg-sky-700 text-white">🏷️</button>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
                         <span class="font-mono-tech text-[9px] text-amber-300">SPD:</span>
                         <input id="pulseSpeedSlider" type="range" min="0.05" max="3.0" step="0.05" value="0.22" class="w-11 accent-amber-400 cursor-pointer h-1.5">
                         <span id="pulseSpeedVal" class="font-mono-tech text-[9px] text-amber-300 w-7 text-right">0.22×</span>
                     </div>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: click to cycle thin, medium, thick" class="console-key bg-slate-800 text-sky-300">🖊️</button>
+                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: click to cycle thin, medium, thick" class="console-key bg-slate-800 text-sky-300">✏️</button>
                     </div>
                 </div>
 
@@ -1051,25 +1066,6 @@
                         </svg>
                     </div>
                     <div id="canvasWrapper" class="crt-screen rounded-lg flex-1 w-full h-full min-h-[340px] relative overflow-hidden">
-                    <!-- Debug tools overlay (The Dude, 16 Dec 2026): a small corner button opens the tools over the graph, so the controls area keeps no empty bay -->
-                    <div id="debugOverlay" class="absolute flex flex-col items-end gap-1" style="position:absolute;right:6px;top:6px;z-index:35">
-                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Toggle Debug Tools (Load CSS / Load JSON)">
-                        <span class="relative inline-flex items-center justify-center leading-none">
-                            <span>🐞</span>
-                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
-                        </span>
-                    </button>
-                    <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
-                    <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
-                    <div id="debugDrawer" class="hidden flex-col items-stretch gap-1 p-1 rounded-lg border border-slate-600" style="background:rgba(2,6,23,.88)">
-                        <button type="button" id="btnZoomPortraits" class="console-key bg-slate-800 text-slate-200">🖼️ LOAD PORTRAITS</button>
-                        <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
-                            🎨 LOAD CSS
-                        </button>
-                        <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
-                            📂 LOAD JSON
-                        </button>
-                    </div>
                     </div>
                         <canvas id="telemetryCanvas" class="w-full h-full block cursor-crosshair"></canvas>
                         <div class="crt-scanlines absolute inset-0"></div>
@@ -2784,12 +2780,14 @@
                 if (el.type === "range" && el.id !== "pulseSpeedSlider") { const v = document.getElementById(el.id.replace(/Slider$/, "Val")) || document.getElementById("magnifyValue"); show(el.id === "magnifySlider" ? "MAGNIFY" : pretty(el.id), v ? (v.textContent || v.value) : el.value); }
             }, true);
             document.addEventListener("change", (e) => {
-                const el = e.target; if (el && el.tagName === "SELECT" && el.closest("#collapsibleControlsBody")) show(el.id === "foeSelect" ? "FOES" : el.id === "companionSelect" ? "FRIENDS" : pretty(el.id), el.selectedOptions[0] ? el.selectedOptions[0].textContent : "");
+                const el = e.target; if (el && el.tagName === "SELECT" && el.id !== "jumpSelect") show(el.id === "foeSelect" ? "FOES" : el.id === "companionSelect" ? "FRIENDS" : pretty(el.id), el.selectedOptions[0] ? el.selectedOptions[0].textContent : "");
             }, true);
             document.addEventListener("click", (e) => {
-                const el = e.target && e.target.closest && e.target.closest("button, [role=button]"); if (!el || !el.closest("#collapsibleControlsBody, #debugOverlay")) return;
+                const el = e.target && e.target.closest && e.target.closest("button, [role=button]"); if (!el || el.closest("#lastControl, #zoomJourneyPanel, #searchList") || el.id === "btnToggleDebug") return;
                 setTimeout(() => show(nameOf(el), stateOf(el)), 0);
             }, true);
+            const drum = document.getElementById("themeDrumPicker");
+            if (drum) { const g = () => setTimeout(() => show("THEME", (CONSOLE_DRUM_ITEMS[state.drumIndex] || {}).desc || ""), 60); ["pointerup", "wheel", "keydown"].forEach((ev) => drum.addEventListener(ev, g, { passive: true })); }
             const dial = document.getElementById("maxFocusDial");
             if (dial) { const f = () => show("MAX FOCUS", document.getElementById("maxFocusVal").textContent); dial.addEventListener("pointermove", (e) => { if (e.buttons) f(); }); dial.addEventListener("wheel", f, { passive: true }); dial.addEventListener("keydown", f); }
         })();
@@ -3144,15 +3142,19 @@
             if (files.length === 0) return;
             files.sort((a, b) => a.name.localeCompare(b.name));
             const merged = [], branches = [];
+            let jsonFailed = 0;
             for (const file of files) {
                 try {
                     const parsed = JSON.parse(await file.text());
                     const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
                     merged.push(...arr);
                     if (Array.isArray(parsed.companionBranches)) branches.push(...parsed.companionBranches);
-                } catch (_) {}
+                } catch (_) { jsonFailed++; }
             }
             if (merged.length > 0) applyLoadedBeatArray(merged, files.length === 1 ? files[0].name.toUpperCase() : `${files.length} DOCTOR JSON FILES`, branches);
+            const lc = document.getElementById("lastControl");
+            if (lc) lc.textContent = merged.length > 0 ? `LOAD JSON: ${merged.length} beats from ${files.length - jsonFailed} file(s)` + (jsonFailed ? `, ${jsonFailed} unreadable` : "") : "LOAD JSON: no beats found in the chosen file(s)";
+            e.target.value = "";
         });
 
         const btnLoadCss = document.getElementById("btnLoadCss"), cssFileInput = document.getElementById("cssFileInput");
@@ -3938,11 +3940,11 @@
         });
 
         // Line width is a three-state toggle (The Dude, 16 Dec 2026): thin, medium, thick (scale 0.6, 1.0, 1.8)
-        const LINE_WIDTHS = [["thin", 0.6, "✏️"], ["medium", 1.0, "🖊️"], ["thick", 1.8, "🖌️"]];
+        const LINE_WIDTHS = [["thin", 0.6, "tog-dim"], ["medium", 1.0, ""], ["thick", 1.8, "tog-lit"]];
         document.getElementById("lineWidthToggle").addEventListener("click", (e) => {
             const cur = LINE_WIDTHS.findIndex((w) => w[0] === e.currentTarget.dataset.width);
             const next = LINE_WIDTHS[(cur + 1) % LINE_WIDTHS.length];
-            e.currentTarget.dataset.width = next[0]; e.currentTarget.textContent = next[2];
+            e.currentTarget.dataset.width = next[0]; e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next[2]) e.currentTarget.classList.add(next[2]);
             e.currentTarget.setAttribute("aria-label", "Line width: " + next[0]);
             state.lineWidthScale = next[1];
             resizeAndRender();
@@ -4113,10 +4115,9 @@
             const order = ["auto", "all", "none"], next = order[(order.indexOf(e.currentTarget.dataset.mode) + 1) % 3];
             e.currentTarget.dataset.mode = next;
             state.showLabels = next !== "none"; state.labelMode = next === "none" ? "auto" : next;
-            e.currentTarget.textContent = { auto: "🏷️✨", all: "🏷️💯", none: "🏷️🚫" }[next];
+            e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next === "all") e.currentTarget.classList.add("tog-lit"); if (next === "none") e.currentTarget.classList.add("tog-dim");
             e.currentTarget.setAttribute("aria-label", "Labels: " + next);
-            e.currentTarget.style.opacity = state.showLabels ? "1" : ".6";
-            resizeAndRender();
+                        resizeAndRender();
         });
 
         document.getElementById("jumpSelect").addEventListener("change", (e) => {

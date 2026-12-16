@@ -187,6 +187,17 @@ Media category buttons (`📺` through `📜`) and the Variant toggle (`⑂`) cy
 2. **`state-highlight` (Amber Illuminated):** Glowing amber/gold cap; matching beats are drawn at full opacity/enlarged halos while all non-highlighted categories dim to `0.16`–`0.18` alpha.
 3. **`state-off` (Depressed Dark):** Recessed dark cap (`opacity: 0.45`); beats in this category are filtered out of the active plot entirely.
 
+### 2.4.1 Emoji toggles (The Dude, 16 Dec 2026)
+
+Most toggles are single emoji buttons, not text. The emoji names the control and its state is shown by how the emoji is drawn, so a control never needs a text label on the console:
+
+* **Resting state** is the emoji as it is (the default or middle state).
+* **Illuminated** (`.tog-lit`: full opacity with a warm glow) is the "more" or "on" end: for example all labels, or a thick line.
+* **Faded** (`.tog-dim`: reduced opacity and desaturated) is the "less" or "off" end: for example no labels, or a thin line.
+* A two-state toggle uses resting and illuminated, or illuminated and faded. A three-state toggle uses all three (the middle one is the default).
+* The button keeps a text `title` and `aria-label` that name the control and its state, because emoji alone is not accessible. The last-control readout in the control panel header shows the same words.
+* Current uses: Labels (`🏷️`: auto resting, all lit, none faded; auto shows key labels at rest and more once the view is magnified) and Line width (`✏️`: thin faded, medium resting, thick lit). New toggles follow this convention.
+
 ### 2.5 Multi-Variant Incarnation Cycle Buttons
 Four Doctor buttons in Row 1 cycle through sub-filters on repeated clicks while active:
 * **`9` (9th Doctor):** `canon` (Eccleston) $\rightarrow$ `all` (Eccleston + Shalka) $\rightarrow$ `shalka` (Richard E. Grant).
