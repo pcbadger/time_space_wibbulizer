@@ -458,6 +458,21 @@ for fname in sorted(out):
                         parts = [x for x in (b['v2'].get('pass6Cast') or '').split('; ') if not x.startswith(nm + ' added')]
                         if parts: b['v2']['pass6Cast'] = '; '.join(parts)
                         else: b['v2'].pop('pass6Cast', None)
+    # cast removals confirmed by The Dude (14 Dec 2026) after the script check: one row per beat id, field and name (cast_removals_v1.csv)
+    if os.path.exists(D + 'cast_removals_v1.csv'):
+        for r in csv.DictReader(open(D + 'cast_removals_v1.csv', encoding='utf-8')):
+            for b in beats:
+                if b.get('id') != r['beat id']: continue
+                fld = r['field']; val = b.get(fld) or ''
+                sep = ';' if ';' in val else ','
+                xs = [x.strip() for x in val.split(sep) if x.strip()]
+                assert r['name'] in xs, 'cast_removals_v1.csv: %s not in %s of beat %s' % (r['name'], fld, r['beat id'])
+                xs.remove(r['name'])
+                if xs: b[fld] = ('; ' if sep == ';' else ', ').join(xs)
+                else: b.pop(fld, None)
+                b.setdefault('v2', {}).setdefault('castRemovals', []).append('%s: %s removed (%s)' % (fld, r['name'], r['ruling']))
+                p6_stats['cast removals by ruling (cast_removals_v1.csv)'] += 1
+
     PREC.update(apply_precision(beats))
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
