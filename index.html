@@ -425,6 +425,9 @@
                         </p>
                     </div>
                 </div>
+                <div class="recess-bay px-2 py-1 rounded-lg flex items-center" style="min-width:12rem;max-width:22rem" title="The control you just used and its new state">
+                    <div id="lastControl" class="font-mono-tech text-[10px] text-amber-300 leading-tight" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%" aria-live="polite">LAST CONTROL: —</div>
+                </div>
 
                 <div id="themeControlBay" class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1.5">
                     <span class="font-mono-tech text-[10px] uppercase text-amber-300 font-semibold">ᘛ⁐̤ᕐᐷ :</span>
@@ -613,7 +616,6 @@
                         <span class="text-red-300">FOES:</span>
                         <select id="foeSelect" class="bg-slate-900 border border-slate-600 rounded px-1 py-0.5 text-[9.5px] text-red-300 cursor-pointer max-w-[165px]"><option value="none">ALL FOES</option></select>
                     </div>
-                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: click to cycle auto, all, none" class="console-key bg-sky-700 text-white">LABELS: AUTO</button>
                     <div id="searchBox" class="relative flex items-center gap-1" style="position:relative">
                         <input id="searchInput" type="search" role="combobox" aria-label="Search places, people, dates, stories and notes" aria-expanded="false" aria-controls="searchList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="🔎 Search places, people, dates, stories, notes" class="bg-slate-900 text-slate-100 text-[11px] px-2 py-1 rounded w-[230px] border border-slate-600">
                         <button type="button" id="searchPrev" class="console-key bg-slate-800 text-slate-200" title="Previous match" aria-label="Previous match" hidden>◀</button>
@@ -647,14 +649,14 @@
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
                     <button id="btnSoniHarmony" class="phys-btn state-on" title="Sonification: Crew Chords & Regeneration/Event Swells (Plot & Pulse)">🎶</button>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: click to cycle auto, all, none" class="console-key bg-sky-700 text-white">🏷️✨</button>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
                         <span class="font-mono-tech text-[9px] text-amber-300">SPD:</span>
                         <input id="pulseSpeedSlider" type="range" min="0.05" max="3.0" step="0.05" value="0.22" class="w-11 accent-amber-400 cursor-pointer h-1.5">
                         <span id="pulseSpeedVal" class="font-mono-tech text-[9px] text-amber-300 w-7 text-right">0.22×</span>
                     </div>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <span class="font-mono-tech text-[9px] text-sky-300">LINE:</span>
-                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: click to cycle thin, medium, thick" class="console-key bg-slate-800 text-sky-300 w-14">MEDIUM</button>
+                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: click to cycle thin, medium, thick" class="console-key bg-slate-800 text-sky-300">🖊️</button>
                     </div>
                 </div>
 
@@ -1069,7 +1071,6 @@
                         </button>
                     </div>
                     </div>
-                    <div id="lastControl" class="absolute font-mono-tech text-[10px] text-slate-200 pointer-events-none" style="position:absolute;left:36px;bottom:5px;z-index:30;padding:1px 6px;border-radius:4px;background:rgba(2,6,23,.62);max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" aria-live="polite" hidden></div>
                         <canvas id="telemetryCanvas" class="w-full h-full block cursor-crosshair"></canvas>
                         <div class="crt-scanlines absolute inset-0"></div>
 
@@ -2767,7 +2768,7 @@
         (function () {
             const box = document.getElementById("lastControl");
             const pretty = (id) => id.replace(/^btn/, "").replace(/Slider$|Toggle$/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toUpperCase();
-            const show = (name, value) => { box.hidden = false; box.textContent = name + (value ? ": " + value : ""); };
+            const show = (name, value) => { box.textContent = name + (value ? ": " + value : ""); };
             const stateOf = (el) => {
                 if (el.id === "toggleLabels") return el.dataset.mode.toUpperCase();
                 if (el.id === "lineWidthToggle") return el.dataset.width.toUpperCase();
@@ -3937,7 +3938,7 @@
         });
 
         // Line width is a three-state toggle (The Dude, 16 Dec 2026): thin, medium, thick (scale 0.6, 1.0, 1.8)
-        const LINE_WIDTHS = [["thin", 0.6, "THIN"], ["medium", 1.0, "MEDIUM"], ["thick", 1.8, "THICK"]];
+        const LINE_WIDTHS = [["thin", 0.6, "✏️"], ["medium", 1.0, "🖊️"], ["thick", 1.8, "🖌️"]];
         document.getElementById("lineWidthToggle").addEventListener("click", (e) => {
             const cur = LINE_WIDTHS.findIndex((w) => w[0] === e.currentTarget.dataset.width);
             const next = LINE_WIDTHS[(cur + 1) % LINE_WIDTHS.length];
@@ -4112,7 +4113,7 @@
             const order = ["auto", "all", "none"], next = order[(order.indexOf(e.currentTarget.dataset.mode) + 1) % 3];
             e.currentTarget.dataset.mode = next;
             state.showLabels = next !== "none"; state.labelMode = next === "none" ? "auto" : next;
-            e.currentTarget.textContent = "LABELS: " + next.toUpperCase();
+            e.currentTarget.textContent = { auto: "🏷️✨", all: "🏷️💯", none: "🏷️🚫" }[next];
             e.currentTarget.setAttribute("aria-label", "Labels: " + next);
             e.currentTarget.style.opacity = state.showLabels ? "1" : ".6";
             resizeAndRender();

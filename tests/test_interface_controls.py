@@ -65,7 +65,7 @@ def main():
         chk('Label modes ordered KEY <= AUTO <= ALL', m['key'] <= m['auto'] <= m['all'], m)
         pg.evaluate("state.labelMode='auto';state.showLabels=true"); on = draws()
         pg.click('#toggleLabels'); pg.click('#toggleLabels'); pg.wait_for_timeout(150); off = draws()
-        chk('Labels button cycles auto, all, none; none draws fewer labels', off < on and pg.get_attribute('#toggleLabels', 'data-mode') == 'none' and pg.text_content('#toggleLabels') == 'LABELS: NONE', (on, off))
+        chk('Labels button cycles auto, all, none; none draws fewer labels', off < on and pg.get_attribute('#toggleLabels', 'data-mode') == 'none' and pg.get_attribute('#toggleLabels', 'aria-label') == 'Labels: none', (on, off))
         pg.click('#toggleLabels'); pg.wait_for_timeout(150)
         chk('Labels button returns to auto', pg.get_attribute('#toggleLabels', 'data-mode') == 'auto' and pg.evaluate('state.showLabels') is True)
         pg.evaluate('window.__c.drawImage=0;resizeAndRender()'); chk('Portrait is drawn on the selected beat', pg.evaluate('window.__c.drawImage') >= 1)
