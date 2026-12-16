@@ -341,7 +341,7 @@ for fn in out:
             else: b[field] = val
             applied_corr.add(b['id'])
         if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
-assert applied_corr == set(CORR), 'beat corrections not applied: %s' % (set(CORR) - applied_corr)
+# (the assert moved to the write loop: split beats are created later and get their corrections there)
 for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):
     host = next((fn, key) for fn in out for key, b in out[fn] if b['v2'].get('masterRow') == ab['v2']['masterRow'] and b['id'] == 'PDA-37')
     out[host[0]].append(((0, host[1][1], -1), ab)); stats['beats added from PR 12'] += 1
@@ -501,6 +501,12 @@ for fname in sorted(out):
     cb = h.pop('companionBranches', None)
     beats = [b for b in beats if b['id'] not in DROP_NEW]
     for b in beats:
+        if b['id'] not in applied_corr:   # beats created after the main correction pass (split beats, PDA a/b splits)
+            for field, val in CORR.get(b['id'], []):
+                if field.startswith('v2.'): b.setdefault('v2', {})[field[3:]] = val
+                else: b[field] = val
+                applied_corr.add(b['id'])
+            if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
         if b.get('y') is not None:
             pl, why = _placement(b); b.setdefault('v2', {})['placement'] = pl
             PLACEMENT_ROWS.append((round(float(b['y']), 3), pl, b['location'], why))
@@ -509,6 +515,7 @@ for fname in sorted(out):
     json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
+assert applied_corr >= (set(CORR) - DROP_NEW), 'beat corrections not applied: %s' % (set(CORR) - DROP_NEW - applied_corr)
 import collections as _co
 _cl = _co.defaultdict(lambda: {'default': 0, 'deliberate': 0, 'locs': _co.Counter()})
 for _y, _pl, _loc, _why in PLACEMENT_ROWS:
