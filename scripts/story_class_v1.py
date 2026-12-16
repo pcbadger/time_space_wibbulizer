@@ -188,6 +188,12 @@ def main():
         c = classify_text("", body, ptypes, limit=60000)
         if c["setting"] in ("earth", "space", "outside"):
             r.update(setting=c["setting"], species=c["species"], era=c["era"], mid=c["mid"], conf="low (story text)", evidence="story text: " + "; ".join(c["ev"]), page=r["page"] or "(text: " + lab[:60] + ")")
+    # The Dude's rulings override everything (docs/eyespider_combined_list/broad_class_rulings_v1.csv)
+    rul = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(OUT, "broad_class_rulings_v1.csv")))}
+    for r in rows:
+        for bid in r["beats"].split("; "):
+            if bid in rul:
+                g = rul[bid]; r.update(setting=g["setting"], species=g["species"], era=g["era"], conf="ruling", evidence=g["source"] + ": " + g["note"][:90], mid="")
     C = collections.Counter((r["setting"], r["species"], r["era"]) for r in rows)
     hdr = ["title", "media", "group", "beat ids", "wiki page", "match", "setting", "species", "era", "midpoint year", "confidence", "evidence"]
     with open(os.path.join(OUT, "broad_class_stories_v1.csv"), "w", newline="") as f:
@@ -198,6 +204,10 @@ def main():
         w = csv.writer(f); w.writerow(["beat id", "title as listed", "media", "group", "series / era string", "Doctor", "friends", "foes", "monsters", "year label", "location"])
         for b in untitled:
             w.writerow([b["id"], b["title"], b["v2"].get("media"), b["v2"]["masterGroup"], b["era"], b.get("doctor"), b.get("friends") or "", b.get("foes") or "", b.get("monsters") or "", b.get("yearLabel"), b.get("location")])
+    open_set = [r for r in rows if r["setting"] in ("earth", "space") and not ((r["setting"] == "earth" and r["era"] in ("past", "present", "future")) or (r["setting"] == "space" and r["species"] == "human") or (r["setting"] == "space" and r["species"] == "alien" and r["era"] in ("past", "present", "future")))]
+    with open(os.path.join(OUT, "broad_class_setting_only_v1.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["title", "media", "group", "beat ids", "setting", "species", "era", "midpoint year", "wiki page", "confidence", "evidence"])
+        for r in sorted(open_set, key=lambda r: (r["setting"], r["species"], r["title"])): w.writerow([r["title"], r["media"], r["group"], r["beats"], r["setting"], r["species"], r["era"], r["mid"], r["page"], r["conf"], r["evidence"]])
     resolved = lambda r: r["setting"] == "outside" or (r["setting"] == "earth" and r["era"] in ("past", "present", "future")) or (r["setting"] == "space" and r["species"] == "human") or (r["setting"] == "space" and r["species"] == "alien" and r["era"] in ("past", "present", "future"))
     nb = lambda r: len(r["beats"].split("; "))
     L = ["# Story-level broad-class pass v1 (read-only)", "",
