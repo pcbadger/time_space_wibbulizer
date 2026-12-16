@@ -23,6 +23,7 @@ TW0={'TV|kinda':[(3984,'wiki'),(3026,'ahistory'),(2782,'ahistory_old')],'TV|snak
 TW={k.lower():v for k,v in TW0.items()}
 NS=collections.defaultdict(list)
 for r in csv.DictReader(open('text_stated_new_subs_v1.csv',encoding='utf-8')): NS[r['story_id']].append(float(r['year stated']))
+EDIT={'The Curse of Fenric - The Special Edition':'The Curse of Fenric','Battlefield: Special Edition':'Battlefield','The Five Doctors: Special Edition':'The Five Doctors','Planet of Fire The Movie':'Planet of Fire','The Wheel in Space: Episode 1':'The Wheel in Space'}
 MM=collections.defaultdict(set)
 for r in list(csv.reader(open(os.environ.get('MASTER','../../docs/eyespider_combined_list/doctor_appearances_all_v4.csv'),encoding='utf-8')))[1:]: MM[nk(r[1])].add(r[2])
 beats=collections.defaultdict(list)
@@ -32,7 +33,7 @@ for f in sorted(glob.glob(DATA+'/doctor_*.json')):
             base=re.sub(r'\s*\((Debut|Regeneration|Finale|[^)]*)\)\s*$','',b['title']); beats[nk(base)].append((float(b['year']),b['dateConfidence']))
 def nums(s):
     return [float(x) for x in s.split(';') if x.strip().lstrip('-').replace('.','',1).isdigit()]
-out=[]
+out=[]; FEAT=[]; ED=collections.defaultdict(list)
 for sid,r in T.items():
     mine=beats.get(nk(r['title']),[])
     ours=sorted({y for y,_ in mine}) or nums(r['ours_years']); lvl=';'.join(sorted({c for _,c in mine}))
@@ -64,9 +65,16 @@ for sid,r in T.items():
     ok=conf>=0.5
     ms=set().union(*[MM.get(nk(p),set()) for p in re.split(r'\s*/\s*',r['title'])]) or {'not in master list (spinoff or double-bill title)'}
     mm='TV' if 'TV' in ms else sorted(ms)[0]
+    parent=EDIT.get(r['title'],'')
     kind='edition or re-release of a story already listed (merge candidate)' if mm=='Home video' else 'non-fiction feature or promo (not a story)' if mm=='Feature' else 'story or episode'
+    if mm=='Feature': FEAT.append(r['title']); continue
+    if parent: ED[parent].append(r['title']); continue
     out.append([sid,r['title'],r['doctors'],';'.join(f'{y:g}' for y in ours),lvl,';'.join(f'{y:g}' for y in sorted(set(wk))),';'.join(f'{y:g}' for y in sorted(set(ahy))),';'.join(f'{y:g}' for y in st),';'.join(f'{y:g}' for y,c in TW.get(sid.lower(),[])),';'.join(f'{y:g}' for y in EX.get(sid,[])),
         f'{est:.0f}' if ok else '', f'{round(conf*100)}%', '' if ok else 'Insufficient data. Unable to estimate time period reliably.', 'agrees with ours' if any(abs(est-y)<=max(tol(y),1) for y in ours) else 'differs from ours',mm,kind])
-hdr=['story id','title','doctors','our year (current data)','our evidence level','wiki years (Fandom page)','AHistory (2nd ed) years','year stated in held text','tardis.wiki / other canon checked 16 Dec 2026','Doctor Who Magazine statement','estimated date','confidence','note','estimate versus our year','master list medium','treat as']
+for o in out:
+    o.append('; '.join(ED.get(o[1],[])))
+hdr=['story id','title','doctors','our year (current data)','our evidence level','wiki years (Fandom page)','AHistory (2nd ed) years','year stated in held text','tardis.wiki / other canon checked 16 Dec 2026','Doctor Who Magazine statement','estimated date','confidence','note','estimate versus our year','master list medium','treat as','linked home-video editions (adaptations, same date)']
 csv.writer(open('tv_dates_estimate_v1.csv','w',encoding='utf-8',newline=''),lineterminator='\n').writerows([hdr]+out)
-c=collections.Counter(o[13] for o in out if o[10]); print(len(out),'stories;',sum(1 for o in out if o[10]),'with an estimate;',dict(c))
+c=collections.Counter(o[13] for o in out if o[10]); print(len(FEAT),'features removed:',FEAT)
+print(sum(len(v) for v in ED.values()),'editions linked:',dict(ED))
+print(len(out),'stories;',sum(1 for o in out if o[10]),'with an estimate;',dict(c))
