@@ -281,12 +281,18 @@
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
         @media (min-width:1280px) {
-            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,25%); }
+            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,13.75%); }
             #mainGrid.tele-var > section, #mainGrid.tele-var > aside { grid-column:auto; }
             #mainGrid.tele-var.tele-off { grid-template-columns:minmax(0,1fr); }
         }
         @media (max-width:1279px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
-    </style>
+    
+        header.console-facia { position:relative; }
+        #controlsTab { position:absolute; left:50%; top:100%; transform:translateX(-50%); z-index:45; }
+        .era-strip { position:relative; }
+        .greeblie-bank { position:absolute; right:0; top:50%; transform:translateY(-50%); visibility:hidden; }
+        .greeblie-bank.greeblie-fits { visibility:visible; }
+</style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-2 sm:p-2.5 lg:p-3 select-none">
 
@@ -298,7 +304,7 @@
                     <span id="statusLed" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
                     <div>
                         <h1 class="font-display text-xs sm:text-sm font-bold tracking-wider text-white leading-tight">
-                            GRAPH LORD v11 // TELEMETRY
+                            Graph Lord V0.1.0
                         </h1>
                         <p id="subtitleEra" class="font-mono-tech text-[9px] text-slate-300 leading-tight">
                             DOCTORS 1–15 + SPIN-OFFS • 9 CATEGORIES + 3D BRAID
@@ -311,6 +317,10 @@
                     <div id="themeDrumPicker" role="spinbutton" aria-label="Console Theme Drum Picker" tabindex="0" class="theme-drum-housing" title="Drag vertically, scroll wheel, or use Up/Down arrows to roll Console Theme drum (1, 3, 4, 42, 5, 8, 9, 11, 12, 13, 15)">
                         <div id="themeDrumReel" class="theme-drum-reel"></div>
                         <div class="theme-drum-aperture"></div>
+                    </div>
+                    <div class="theme-stepper" style="display:flex;flex-direction:column;gap:2px">
+                        <button type="button" id="themeStepUp" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Previous console theme" title="Previous console theme">▲</button>
+                        <button type="button" id="themeStepDown" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Next console theme" title="Next console theme">▼</button>
                     </div>
                 </div>
 
@@ -512,10 +522,7 @@
             </div>
         </div>
 
-        <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
-        <div class="flex justify-center -my-0.5">
-            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click or press Enter to hide or show the controls; drag up or down (or use the arrow keys) to slide them" aria-label="Controls panel">▲</button>
-        </div>
+
 
         <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
@@ -559,8 +566,8 @@
                     <div class="era-strip strip-1983 w-full flex-wrap items-center justify-between gap-2 px-3 py-1 rounded-lg recess-bay">
                         <div class="flex items-center gap-2">
                             <div class="flex items-center gap-1">
-                                <span class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest">40</span>
-                                <span class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest text-amber-400">21</span>
+                                <span data-decor-counter class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest">40</span>
+                                <span data-decor-counter class="led-8seg px-1.5 py-0 rounded text-[9.5px] font-bold tracking-widest text-amber-400">21</span>
                             </div>
                             <div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/50 border border-slate-700/80">
                                 <svg class="w-4 h-4 hex-crystal-pulse" viewBox="0 0 36 32" fill="none">
@@ -873,6 +880,10 @@
                 </div>
             </div>
         </div>
+        <!-- Tab: click hides/shows the controls above, drag up/down slides them -->
+        <div style="display:contents">
+            <button type="button" id="controlsTab" class="edge-tab edge-tab-h" aria-expanded="true" aria-controls="collapsibleControlsBody" title="Click or press Enter to hide or show the controls; drag up or down (or use the arrow keys) to slide them" aria-label="Controls panel">▲</button>
+        </div>
     </header>
 
     <main id="mainGrid" class="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch tele-var">
@@ -1027,6 +1038,7 @@
                             </div>
                         </div>
 
+                        <div id="insDateDetail" hidden class="text-[11px] text-slate-300 break-words"></div>
                         <div class="bg-black/35 border border-slate-800 rounded p-1.5 space-y-1 text-[10.5px]">
                             <div class="flex justify-between gap-2">
                                 <span class="text-slate-400">Category / Transit:</span>
@@ -1552,6 +1564,7 @@
             return map[beat.doctor] || map[beat.series] || "#38bdf8";
         }
 
+        function displayStoryTitle(title) { return String(title || "").trim(); }
         function getStoryBaseName(title) { return String(title || "").split("(")[0].trim().toLowerCase(); }
 
         function isBeatHighlighted(beat) {
@@ -1905,7 +1918,7 @@
                 }
             });
 
-            state.trajectorySegments = segPaths.map((sg) => [sg.p1.beatId, sg.p2.beatId]); // read by tools/test_graph.py
+            state.trajectorySegments = segPaths.map((sg) => [sg.p1.beatId, sg.p2.beatId]); // read by tests/test_graph.py
 
             // Link 4-point windows (p0, p1, p2, p3) for Centripetal Catmull-Rom splines
             for (let i = 0; i < segPaths.length; i++) {
@@ -2047,7 +2060,7 @@
                 for(const item of labelCandidates){
                     if(occupied.length>=budget&&!item.selected)break;
                     if(state.labelMode==="key"&&item.priority<70)continue;
-                    const p=item.pt, text=`${p.beatId} ${p.title.split("(")[0].trim()}`;
+                    const p=item.pt, text=`${displayStoryTitle(p.title).split("(")[0].trim()}`;
                     ctx.font=(item.selected?"bold 10.5px ":"9.5px ")+monoFont;
                     const w=ctx.measureText(text).width,x=Math.max(plot.left,Math.min(p.px+8,plot.right-w)),y=Math.max(plot.top+12,Math.min(p.py-5,plot.bottom));
                     const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13))continue;
@@ -2151,6 +2164,11 @@
             });
         }
 
+        // Keep provenance in the telemetry inspector, not the compact console readouts.
+        function compactYearLabel(beat) {
+            return String(beat.yearLabel || "").replace(/\s*\([\s\S]*$/, "").trim() || formatAnchorYear(beat.year);
+        }
+
         function updateInspector(beat) {
             if (!beat) return;
             state.selectedBeatId = beat.beatId;
@@ -2161,11 +2179,14 @@
             document.getElementById("insEra").textContent = beat.era;
             const titleEl = document.getElementById("insTitle");
             const isStoryActive = state.highlightedStoryName && getStoryBaseName(beat.title) === state.highlightedStoryName;
-            titleEl.textContent = isStoryActive ? `★ ${beat.beatId}. ${beat.title}` : `${beat.beatId}. ${beat.title}`;
+            titleEl.textContent = isStoryActive ? `★ ${displayStoryTitle(beat.title)}` : displayStoryTitle(beat.title);
             titleEl.classList.toggle("text-amber-300", Boolean(isStoryActive));
             titleEl.classList.toggle("text-white", !isStoryActive);
             document.getElementById("insLocation").textContent = beat.location;
-            document.getElementById("insTime").textContent = beat.yearLabel;
+            document.getElementById("insTime").textContent = compactYearLabel(beat);
+            const dateDetail = document.getElementById("insDateDetail");
+            dateDetail.textContent = beat.yearLabel || "";
+            dateDetail.hidden = dateDetail.textContent === compactYearLabel(beat);
             document.getElementById("insSpace").textContent = `${Number(beat.y ?? 0).toFixed(3)} (Band ${Math.floor(Number(beat.y ?? 0))})`;
             const catTag = CATEGORY_LABELS[beat.category || "tv"] || "📺 TV STORY";
             document.getElementById("insTransit").textContent = `${catTag} • ${(beat.transit || "unknown").toUpperCase()}`;
@@ -2175,7 +2196,7 @@
 
             ["readout1983", "readout8th", "readout9th", "readout11th", "readout12th", "readout13th", "readout15th"].forEach((id) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = `${beat.yearLabel} • BAND ${Number(beat.y ?? 0).toFixed(3)}`;
+                if (el) el.textContent = `${compactYearLabel(beat)} • BAND ${Number(beat.y ?? 0).toFixed(3)}`;
             });
             const timeNorm = symlogTransform(beat.year) / 9.5;
             const timeDeg = Math.max(-58, Math.min(58, timeNorm * 58));
@@ -2187,15 +2208,15 @@
 
             const galvoT = document.getElementById("galvoTimeReadout");
             const galvoS = document.getElementById("galvoSpaceReadout");
-            if (galvoT) galvoT.textContent = beat.yearLabel;
+            if (galvoT) galvoT.textContent = compactYearLabel(beat);
             if (galvoS) galvoS.textContent = `BAND ${Number(beat.y ?? 0).toFixed(3)}`;
             const bakerT = document.getElementById("bakerTimeReadout");
             const bakerS = document.getElementById("bakerSpaceReadout");
-            if (bakerT) bakerT.textContent = beat.yearLabel;
+            if (bakerT) bakerT.textContent = compactYearLabel(beat);
             if (bakerS) bakerS.textContent = `BAND ${Number(beat.y ?? 0).toFixed(3)}`;
             const woodT = document.getElementById("woodTimeReadout");
             const woodS = document.getElementById("woodSpaceReadout");
-            if (woodT) woodT.textContent = beat.yearLabel;
+            if (woodT) woodT.textContent = compactYearLabel(beat);
             if (woodS) woodS.textContent = `BAND ${Number(beat.y ?? 0).toFixed(3)}`;
 
             const jumpSelect = document.getElementById("jumpSelect");
@@ -2207,10 +2228,28 @@
             if (!select) return;
             const list = getFilteredBeats();
             select.innerHTML = "";
+            // Keep the concise title/year for unique beats; distinguish repeated scenes
+            // without exposing technical beat IDs. Number against the full timeline,
+            // not the current filter, so the same entry keeps its label.
+            const baseLabel = b => `${displayStoryTitle(b.title)} (${compactYearLabel(b)})`;
+            const groups = new Map();
+            for (const beat of TIMELINE_BEATS) {
+                const key = baseLabel(beat);
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(beat);
+            }
+            const labels = new Map();
+            for (const [label, beats] of groups) {
+                beats.forEach((beat, index) => {
+                    const context = [beat.location, beat.doctor || beat.series].filter(Boolean).join(" · ");
+                    labels.set(beat, beats.length === 1 ? label :
+                        `${label} — ${context || "Scene"} · ${index + 1}/${beats.length}`);
+                });
+            }
             list.forEach((b) => {
                 const opt = document.createElement("option");
                 opt.value = b.beatId;
-                opt.textContent = `[${b.beatId}] ${b.title} (${b.yearLabel})`;
+                opt.textContent = labels.get(b) || baseLabel(b);
                 select.appendChild(opt);
             });
             if (list.length > 0 && list.some((b) => b.beatId === state.selectedBeatId)) select.value = state.selectedBeatId;
@@ -2249,8 +2288,8 @@
                 tooltip.classList.remove("hidden");
                 document.getElementById("ttBadge").textContent = hit.series || hit.doctor;
                 document.getElementById("ttCoords").textContent = `Y: ${Number(hit.y ?? 0).toFixed(3)}`;
-                document.getElementById("ttTitle").textContent = `${hit.beatId}. ${hit.title}`;
-                document.getElementById("ttSub").textContent = `${hit.location} • ${hit.yearLabel}`;
+                document.getElementById("ttTitle").textContent = displayStoryTitle(hit.title);
+                document.getElementById("ttSub").textContent = `${hit.location} • ${compactYearLabel(hit)}`;
                 document.getElementById("ttComp").textContent = `Crew: ${hit.castUnknown ? "unknown" : (hit.friends || hit.companions)}`;
             } else {
                 canvas.style.cursor = "crosshair";
@@ -2334,6 +2373,7 @@
         }
 
         function setTheme(mode) {
+            if (mode !== "2023-15th" && jukeboxAudio.playing) jukeboxAudio.stop();
             state.theme = mode;
             document.body.classList.remove("theme-1963", "theme-1970", "theme-1975", "theme-1976-wood", "theme-1996-8th", "theme-2005-9th", "theme-2010-11th", "theme-2014-12th", "theme-2018-13th", "theme-2023-15th");
             const led = document.getElementById("statusLed");
@@ -2378,6 +2418,8 @@
                 setThemeByDrumIndex(state.drumIndex + (e.clientY - rect.top < rect.height * 0.5 ? -1 : 1));
             } else renderThemeDrum(0);
         });
+        document.getElementById("themeStepUp").addEventListener("click",()=>setThemeByDrumIndex(state.drumIndex-1));
+        document.getElementById("themeStepDown").addEventListener("click",()=>setThemeByDrumIndex(state.drumIndex+1));
         drumEl.addEventListener("wheel", (e) => { e.preventDefault(); setThemeByDrumIndex(state.drumIndex + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
         drumEl.addEventListener("keydown", (e) => {
             if (e.key === "ArrowDown") { e.preventDefault(); setThemeByDrumIndex(state.drumIndex + 1); }
@@ -2389,7 +2431,7 @@
         const maxFocusVal = document.getElementById("maxFocusVal");
 
         function setMaxFocusBoost(val) {
-            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(10,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);return;}
+            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(10,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);GraphLordZoom.refresh();return;}
             state.maxFocusBoost = Math.max(1.0, Math.min(10.0, val));
             maxFocusPointer.style.transform = `rotate(${-135 + ((state.maxFocusBoost - 1.0) / 9.0) * 270}deg)`;
             maxFocusVal.textContent = `${state.maxFocusBoost.toFixed(1)}×`;
@@ -2424,10 +2466,11 @@
             const body = document.getElementById("collapsibleControlsBody");
             const tab = document.getElementById("controlsTab");
             const bays = ["themeControlBay", "doctorControlBay"].map((id) => document.getElementById(id));
+            bays.push(document.getElementById("statusLed").parentElement, document.getElementById("debugDrawer").parentElement);
             const compact = document.getElementById("compactPlaybackGroup");
             const setBays = (hide) => bays.forEach((b) => b && b.classList.toggle("hidden", hide));
             function setControls(h) {   // h = px height, or null for natural (open)
-                const full = h === null || h >= body.scrollHeight - 2;
+                const full = h === null || (h > 2 && h >= body.scrollHeight - 2);
                 if (full) { body.style.height = ""; body.style.overflow = ""; body.classList.remove("hidden"); }
                 else { body.style.overflow = "hidden"; body.style.height = Math.max(0, h) + "px"; body.classList.toggle("hidden", h <= 2); }
                 state.controlsCollapsed = !full && h <= 2;
@@ -2474,7 +2517,7 @@
             const main = document.getElementById("mainGrid");
             const side = document.getElementById("telemetrySidebar");
             const ttab = document.getElementById("telemetryTab");
-            let teleW = 25;   // percent of the grid
+            let teleW = 13.75;   // percent of the grid
             const place = () => {
                 const off = side.classList.contains("hidden");
                 const w = off ? 0 : teleW;
@@ -2488,22 +2531,21 @@
                 if (!off) { const sr = side.getBoundingClientRect(), mr = main.getBoundingClientRect(); if (sr.width) ttab.style.right = (mr.right - sr.left + 1) + "px"; }
             };
             const setTele = (off, w) => {
-                if (w != null) teleW = Math.min(60, Math.max(15, w));
+                if (w != null) teleW = Math.min(60, Math.max(10, w));
                 side.classList.toggle("hidden", !!off);
                 const chart = document.getElementById("chartSection");
                 chart.classList.toggle("xl:col-span-9", !off); chart.classList.toggle("xl:col-span-12", !!off);
                 place(); resizeAndRender(); requestAnimationFrame(place);
             };
             let td = null;
-            ttab.addEventListener("pointerdown", (e) => { td = { x: e.clientX, w0: teleW, moved: false, wasOff: side.classList.contains("hidden") }; try { ttab.setPointerCapture(e.pointerId); } catch (_) {} });
+            ttab.addEventListener("pointerdown", (e) => { td = { x: e.clientX, w0: side.classList.contains("hidden") ? 0 : teleW, moved: false, wasOff: side.classList.contains("hidden") }; try { ttab.setPointerCapture(e.pointerId); } catch (_) {} });
             ttab.addEventListener("pointermove", (e) => {
                 if (!td) return;
                 if (!td.moved && Math.abs(e.clientX - td.x) < 4) return;
                 td.moved = true;
                 const mw = main.getBoundingClientRect().width || 1;
                 const w = td.w0 - ((e.clientX - td.x) / mw) * 100;   // dragging left widens
-                if (td.wasOff) { td.wasOff = false; td.w0 = 15; td.x = e.clientX; teleW = 15; }
-                setTele(false, w);
+                if (w <= 2) setTele(true); else setTele(false, w);
             });
             ttab.addEventListener("pointerup", () => {
                 if (!td) return;
@@ -2516,7 +2558,7 @@
                 if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
                 e.preventDefault();
                 if (side.classList.contains("hidden")) { if (e.key === "ArrowLeft") setTele(false, teleW); return; }
-                setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
+                if (e.key === "ArrowRight" && teleW <= 10) setTele(true); else setTele(false, teleW + (e.key === "ArrowLeft" ? 3 : -3));
             });
             window.addEventListener("resize", place);
             window.GraphLordPanels.setTelemetry = setTele;
@@ -2854,10 +2896,13 @@
         const jukeboxAudio = {
             ctx: null,
             timerId: null,
+            output: null,
+            echoDelay: null,
+            echoGain: null,
             step: 0,
             playing: false,
-            bassNotes: [110.00, 110.00, 123.47, 130.81, 146.83, 130.81, 123.47, 98.00],
-            leadNotes: [440.00, 0, 493.88, 523.25, 587.33, 523.25, 493.88, 392.00],
+            bassNotes: [82.41, 82.41, 164.81, 82.41, 82.41, 123.47, 82.41, 146.83],
+            leadNotes: [659.25, 0, 0, 466.16, 0, 587.33, 0, 0],
             ensureContext() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2866,7 +2911,7 @@
                 if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
             },
             triggerStep() {
-                if (!this.ctx || !this.playing) return;
+                if (!this.ctx || !this.playing || !this.output) return;
                 const now = this.ctx.currentTime;
                 const stepSec = 0.19;
                 const i = this.step % this.bassNotes.length;
@@ -2883,7 +2928,7 @@
                 bassGain.gain.exponentialRampToValueAtTime(0.0008, now + stepSec * 0.95);
                 bassOsc.connect(bassFilter);
                 bassFilter.connect(bassGain);
-                bassGain.connect(this.ctx.destination);
+                bassGain.connect(this.output);
                 bassOsc.start(now);
                 bassOsc.stop(now + stepSec);
 
@@ -2891,14 +2936,16 @@
                 if (leadFreq > 0) {
                     const leadOsc = this.ctx.createOscillator();
                     const leadGain = this.ctx.createGain();
-                    leadOsc.type = "triangle";
-                    leadOsc.frequency.setValueAtTime(leadFreq * 0.94, now);
-                    leadOsc.frequency.exponentialRampToValueAtTime(leadFreq, now + 0.055);
+                    leadOsc.type = "sine";
+                    leadOsc.frequency.setValueAtTime(leadFreq * 0.72, now);
+                    leadOsc.frequency.exponentialRampToValueAtTime(leadFreq, now + 0.11);
                     leadGain.gain.setValueAtTime(0.001, now);
                     leadGain.gain.linearRampToValueAtTime(0.045, now + 0.025);
                     leadGain.gain.exponentialRampToValueAtTime(0.0008, now + stepSec * 0.9);
                     leadOsc.connect(leadGain);
-                    leadGain.connect(this.ctx.destination);
+                    leadGain.connect(this.output);
+                    // One quiet repeat of the pitch-swept lead, no feedback loop.
+                    leadGain.connect(this.echoDelay);
                     leadOsc.start(now);
                     leadOsc.stop(now + stepSec);
                 }
@@ -2913,15 +2960,23 @@
             start() {
                 try {
                     this.ensureContext();
-                    this.stopLoopOnly();
+                    this.stop();
+                    if (!this.ctx) return;
+                    this.output = this.ctx.createGain();
+                    this.output.connect(this.ctx.destination);
+                    this.echoDelay = this.ctx.createDelay(0.4);
+                    this.echoDelay.delayTime.value = 0.24;
+                    this.echoGain = this.ctx.createGain();
+                    this.echoGain.gain.value = 0.24;
+                    this.echoDelay.connect(this.echoGain);
+                    this.echoGain.connect(this.output);
                     this.playing = true;
                     this.step = 0;
                     this.syncButtonUI();
                     this.triggerStep();
                     this.timerId = setInterval(() => this.triggerStep(), 190);
                 } catch (_) {
-                    this.playing = false;
-                    this.syncButtonUI();
+                    this.stop();
                 }
             },
             stopLoopOnly() {
@@ -2929,6 +2984,12 @@
             },
             stop() {
                 this.stopLoopOnly();
+                // Mute/disconnect only the jukebox, never the shared audio context
+                // used by graph sonification. Already scheduled notes/echoes stop audibly.
+                if (this.output) this.output.disconnect();
+                if (this.echoDelay) this.echoDelay.disconnect();
+                if (this.echoGain) this.echoGain.disconnect();
+                this.output = this.echoDelay = this.echoGain = null;
                 this.playing = false;
                 this.syncButtonUI();
             },
@@ -2937,6 +2998,97 @@
                 else this.start();
             }
         };
+
+        // Cosmetic controls only: never modify timeline state.
+        (() => {
+            const style=document.createElement("style");
+            style.textContent=".greeblie-bank{display:inline-flex;align-items:center;gap:5px;padding:3px 5px;border:1px solid #888;border-radius:5px;background:#222}.greeblie-switch{width:15px;height:22px;border:1px solid #aaa;border-radius:3px;background:#444;position:relative;cursor:pointer}.greeblie-switch::after{content:'';position:absolute;left:3px;top:3px;width:7px;height:8px;border-radius:2px;background:var(--lamp);transition:transform .2s}.greeblie-switch[aria-pressed=true]::after{transform:translateY(8px);box-shadow:0 0 8px var(--lamp)}.greeblie-lamp{width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:0 0 5px var(--lamp)}.greeblie-dim{opacity:.2}.greeblie-key{cursor:pointer}.greeblie-key[aria-pressed=true]{filter:brightness(1.7);scale:.85}.greeblie-switch:focus-visible,.greeblie-key:focus-visible{outline:2px solid cyan}@media(prefers-reduced-motion:reduce){.greeblie-switch::after{transition:none}}";
+            style.textContent += "\n.strip-1960s .greeblie-bank{background:linear-gradient(#d9ded7,#aab4ac);border:1px solid #65736c;border-radius:2px;box-shadow:inset 0 1px 2px #fff}\n.strip-1960s .greeblie-switch{background:#e5e4d9;border-color:#777;border-radius:2px}\n.strip-1960s .greeblie-switch::after{background:linear-gradient(#eee,#555);width:5px;left:4px;box-shadow:none}\n.strip-1975 .greeblie-bank{background:linear-gradient(#b9bfc2,#737b80);border-color:#454c50;border-radius:2px}\n.strip-1975 .greeblie-switch{background:#222;border-color:#ddd}\n.strip-1975 .greeblie-switch::after{width:9px;left:2px;border-radius:1px}\n.strip-wood .greeblie-bank{background:linear-gradient(100deg,#4a2413,#804d26,#3c2014);border:2px ridge #b88a40}\n.strip-wood .greeblie-switch,.strip-8th .greeblie-switch{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#f4dba1,#95713a 55%,#3c2512);border-color:#c9a35a}\n.strip-wood .greeblie-switch::after,.strip-8th .greeblie-switch::after{left:8px;top:2px;width:2px;height:7px;background:#2d1c10;transform-origin:50% 7px;box-shadow:none}\n.strip-wood .greeblie-switch[aria-pressed=true]::after,.strip-8th .greeblie-switch[aria-pressed=true]::after{transform:rotate(110deg);box-shadow:none}\n.strip-8th .greeblie-bank{background:linear-gradient(#422d1b,#1d1510);border:2px ridge #a17b40;border-radius:12px}\n.strip-9th .greeblie-bank{background:linear-gradient(135deg,#3c4540,#202b28);border:1px dashed #75928a;border-radius:8px 2px}\n.strip-9th .greeblie-switch{background:#665b43;border-color:#a49b7c;border-radius:50% 50% 3px 3px}\n.strip-11th .greeblie-bank{background:repeating-linear-gradient(90deg,#492619 0 4px,#855235 5px 7px);border:2px ridge #bc804d}\n.strip-11th .greeblie-switch{background:#38281d;border-color:#d69a58;border-radius:8px}\n.strip-13th .greeblie-bank{background:#382b20;border:1px solid #ae7841;border-radius:10px 2px}\n.strip-13th .greeblie-switch{background:#926027;border-color:#e4b66b;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}\n.strip-15th .greeblie-bank{background:linear-gradient(#e8eef1,#aebbc6);border:1px solid #718b9d;border-radius:14px}\n.strip-15th .greeblie-switch{background:#eaf7ff;border-color:#648fa6;border-radius:7px}\n.strip-15th .greeblie-switch::after{background:#22d3ee}\n";
+            document.head.append(style);
+            const strips=[...document.querySelectorAll(".era-strip")];
+            const colors=["#f87171","#fbbf24","#34d399","#38bdf8"];
+            strips.forEach((strip,i)=>{
+                const bank=document.createElement("div");bank.className="greeblie-bank";
+                for(let j=0;j<4;j++){
+                    const b=document.createElement("button");b.type="button";b.className="greeblie-switch";
+                    b.style.setProperty("--lamp",colors[(i+j)%4]);
+                    b.setAttribute("aria-label","Decorative switch "+(j+1));b.setAttribute("aria-pressed","false");
+                    b.addEventListener("click",()=>b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true")));bank.append(b);
+                }
+                for(let j=0;j<3;j++){
+                    const lamp=document.createElement("span");lamp.className="greeblie-lamp";lamp.style.setProperty("--lamp",colors[(i+j+1)%4]);lamp.setAttribute("aria-hidden","true");bank.append(lamp);
+                }
+                strip.append(bank);
+                strip.querySelectorAll(".wood-btn,.wood-typewriter-key,.tl-orb,.amber-facet-tile").forEach(el=>{
+                    // Keep the pointer effect and button semantics, but do not
+                    // put purely decorative keys into sequential keyboard navigation.
+                    el.classList.add("greeblie-key");el.tabIndex=-1;el.setAttribute("role","button");el.setAttribute("aria-label","Decorative console key");el.setAttribute("aria-pressed","false");
+                    el.addEventListener("click",()=>el.setAttribute("aria-pressed",String(el.getAttribute("aria-pressed")!=="true")));
+                    el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();el.click();}});
+                });
+            });
+            // Fit decoration into unused horizontal gaps, never into a new row.
+            const fitBanks=()=>{
+                strips.forEach(strip=>{
+                    const bank=strip.querySelector(".greeblie-bank");
+                    if(!bank||!strip.getClientRects().length)return;
+                    const bounds=strip.getBoundingClientRect();
+                    const children=[...strip.children].filter(el=>el!==bank&&el.getClientRects().length).map(el=>el.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
+                    let left=bounds.left+8,best=null;
+                    for(const rect of children.concat([{left:bounds.right-8,right:bounds.right-8}])){
+                        if(rect.left-left>=bank.offsetWidth+8)best=left+4;
+                        left=Math.max(left,rect.right);
+                    }
+                    bank.classList.toggle("greeblie-fits",best!==null);
+                    if(best!==null){bank.style.left=(best-bounds.left)+"px";bank.style.right="auto";}
+                });
+            };
+            const analogue=document.querySelector(".strip-1960s");
+            const circuit=document.getElementById("analogueCircuitLabel").parentElement;
+            const header=document.getElementById("controlsTab").closest("header");
+            const topRow=header.firstElementChild;
+            Object.assign(circuit.style,{position:"absolute",width:"max-content",maxWidth:"none",flex:"none",visibility:"hidden",whiteSpace:"nowrap"});
+            const fitCircuit=()=>{
+                circuit.style.visibility="hidden";
+                if(!analogue.getClientRects().length||!topRow.getClientRects().length)return;
+                const row=topRow.getBoundingClientRect(), origin=analogue.getBoundingClientRect();
+                const occupied=[...topRow.children].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
+                const width=circuit.offsetWidth,height=circuit.offsetHeight;
+                let x=row.left+8,best=null;
+                for(const rect of occupied.concat([{left:row.right-8,right:row.right-8}])){
+                    if(rect.left-x>=width+8)best=x+4;
+                    x=Math.max(x,rect.right);
+                }
+                if(best===null||height>row.height)return;
+                circuit.style.left=(best-origin.left-analogue.clientLeft)+"px";
+                circuit.style.top=(row.top+(row.height-height)/2-origin.top-analogue.clientTop)+"px";
+                circuit.style.visibility="visible";
+            };
+            const circuitObserver=new ResizeObserver(fitCircuit);
+            circuitObserver.observe(topRow);circuitObserver.observe(analogue);
+            window.addEventListener("resize",fitCircuit);requestAnimationFrame(fitCircuit);
+            const observer=new ResizeObserver(fitBanks);strips.forEach(strip=>observer.observe(strip));
+            window.addEventListener("resize",fitBanks);requestAnimationFrame(fitBanks);
+            const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+            setInterval(()=>{
+                const visible=strips.filter(el=>el.getClientRects().length);
+                if(jukeboxAudio.playing&&!visible.some(el=>el.classList.contains("strip-15th")))jukeboxAudio.stop();
+                if(document.hidden||reduced.matches)return;
+                visible.forEach(strip=>{
+                    const lamps=[...strip.querySelectorAll(".greeblie-lamp,.dome-lamp,.dome-lamp-red,.dome-lamp-green")];
+                    if(lamps.length)lamps[Math.floor(Math.random()*lamps.length)].classList.toggle("greeblie-dim");
+                    if(Math.random()<.4){
+                        const counters=[...strip.querySelectorAll("[data-decor-counter]")].filter(el=>/^\d+$/.test(el.textContent.trim())&&!el.id);
+                        if(counters.length){const el=counters[Math.floor(Math.random()*counters.length)];el.textContent=String((Number(el.textContent)+1)%100).padStart(2,"0");}
+                    }
+                    if(Math.random()<.55){
+                        const needles=[...strip.querySelectorAll("#needleHelmic, [title='Manifold Pressure Gauge'] > span")];
+                        if(needles.length)needles[Math.floor(Math.random()*needles.length)].animate([{rotate:"0deg"},{rotate:"7deg"},{rotate:"-4deg"},{rotate:"0deg"}],{duration:650});
+                    }
+                });
+            },1100);
+            document.addEventListener("visibilitychange",()=>{if(document.hidden)jukeboxAudio.stop();});
+        })();
         const btnJukebox = document.getElementById("btnJukebox15th");
         if (btnJukebox) btnJukebox.addEventListener("click", () => jukeboxAudio.toggle());
 
@@ -3858,18 +4010,38 @@
             picker.id="zoomPortraitPicker";picker.type="file";picker.accept="image/png,image/jpeg,image/webp,image/gif";picker.multiple=true;picker.hidden=true;picker.setAttribute("aria-label","Select local character portraits");
             panel.appendChild(picker);
             portraitButtons.forEach(b=>b.addEventListener("click",()=>picker.click()));
+            // Decode sequentially, retain only bounded static thumbnails, redraw once per batch.
+            let portraitQueue=Promise.resolve();
+            const manualKeys=new Set();
+            function enqueuePortraits(entries,manual){
+                if(manual) entries.forEach(e=>manualKeys.add(e.key));
+                portraitQueue=portraitQueue.then(async()=>{
+                    for(const entry of entries){
+                        if(!manual && manualKeys.has(entry.key))continue;
+                        let url, img;
+                        try {
+                            url=entry.file?URL.createObjectURL(entry.file):entry.url;
+                            img=new Image();img.src=url;await img.decode();
+                            const side=Math.min(img.naturalWidth,img.naturalHeight);
+                            if(!side)continue;
+                            const thumb=document.createElement("canvas");thumb.width=thumb.height=128;
+                            thumb.getContext("2d").drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);
+                            Object.defineProperties(thumb,{naturalWidth:{value:128},naturalHeight:{value:128}});
+                            if(manual||!manualKeys.has(entry.key))portraits.set(entry.key,thumb);
+                        }catch(_){ }finally{if(entry.file&&url)URL.revokeObjectURL(url);if(img)img.removeAttribute("src");}
+                        await new Promise(resolve=>setTimeout(resolve,0));
+                    }
+                    refresh();resizeAndRender();
+                }).catch(()=>{});
+            }
             picker.addEventListener("change",()=>{
-                for(const file of Array.from(picker.files||[])){
-                    const key=portraitFileKey(file.name);
-                    if(!key||!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)||file.size>10*1024*1024)continue;
-                    const img=new Image(),url=URL.createObjectURL(file);
-                    img.onload=()=>{portraits.set(key,img);URL.revokeObjectURL(url);refresh();resizeAndRender();};
-                    img.onerror=()=>URL.revokeObjectURL(url);
-                    img.src=url;
-                }
-                picker.value="";
+                const entries=Array.from(picker.files||[]).filter(file=>/^image\/(png|jpeg|webp|gif)$/i.test(file.type)&&file.size<=10*1024*1024).map(file=>({file,key:portraitFileKey(file.name)})).filter(e=>e.key);
+                enqueuePortraits(entries,true);picker.value="";
             });
-            fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{if(!Array.isArray(files))return;for(const file of files){if(typeof file!=="string"||! /^[^/\\]+\.(png|jpe?g|webp|gif)$/i.test(file))continue;const key=portraitFileKey(file),img=new Image();img.onload=()=>{if(!portraits.has(key))portraits.set(key,img);refresh();resizeAndRender();};img.src="assets/portraits/"+encodeURIComponent(file);}}).catch(()=>{});
+            fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{
+                if(!Array.isArray(files))return;
+                enqueuePortraits(files.filter(file=>typeof file==="string"&&/^[^/\\]+\.(png|jpe?g|webp|gif)$/i.test(file)).map(file=>({key:portraitFileKey(file),url:"assets/portraits/"+encodeURIComponent(file)})),false);
+            }).catch(()=>{});
             function portraitFor(name){return portraits.get(portraitKey(name));}
             function drawPortrait(name,p,r,color){
                 const img=portraitFor(name);
@@ -3918,7 +4090,7 @@
                 return Math.max(450,Math.min(12000,(700+550*Math.log10(1+distance/120))/Math.sqrt(Math.max(.12,Number(rate)||1))));
             }
             const duration=leg=>reduce()?1:travelDuration(session.frames[leg.lo].pos,session.frames[leg.hi].pos,speed());
-            const dwell=()=>Math.max(400,Math.min(1400,700/Math.sqrt(speed())));
+            const dwell=()=>Math.max(45,Math.min(1400,700/speed()));
             function bandName(y){return SPATIAL_BANDS.find(b=>b.band===bandOf(y))?.label||"Unknown band";}
             function updateReadout(){
                 if(!session)return;
@@ -3926,7 +4098,7 @@
                 el("zoomJourneyBand").textContent=bandName(b.y);
                 el("zoomJourneyTitle").textContent=(b.zoomHop?(b.zoomHopFallback?"↩ Hop back (divergence beat filtered out; nearest earlier trunk beat): ":"↩ Hop back to the divergence: "):"")+b.title;
                 const arrival=el("zoomJourneyArrival");
-                arrival.textContent=b.location+"\n"+b.yearLabel;
+                arrival.textContent=b.location+"\n"+compactYearLabel(b);
                 arrival.style.opacity=leg?"0":"0.5";
                 el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
                     (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(zoomBranchOf(b)?" · "+branchLabel(b.branchId):"")+(b.zoomHop?" · back from "+branchLabel(b.zoomHopFrom):"")+(b.event?" · "+b.event:"");
@@ -4285,7 +4457,7 @@
                 const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
                 const q=project(pos),k=nodeScale(),radius=(portraitFor(doctor)?12:6.5)*k;g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2*k;g.shadowColor=g.fillStyle;g.shadowBlur=14;
                 if(!drawPortrait(doctor,q,radius,colors[doctor]||"#38bdf8")){g.beginPath();g.arc(q.x,q.y,radius,0,Math.PI*2);g.fill();g.stroke();}
-                g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";if(state.showLabels){const label=doctor+" · "+current.beat.title;g.strokeStyle="#000";g.lineWidth=4;g.strokeText(label,q.x,q.y-radius-5*k);g.fillText(label,q.x,q.y-radius-5*k);}g.restore();
+                g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";if(state.showLabels){const label=doctor;g.strokeStyle="#000";g.lineWidth=4;g.strokeText(label,q.x,q.y-radius-5*k);g.fillText(label,q.x,q.y-radius-5*k);}g.restore();
                 if(!leg && !session.playing && performance.now()>(session.arrivalUntil||0))el("zoomJourneyArrival").style.opacity="0";
             }
             function queue(){if(session&&!raf){last=0;raf=requestAnimationFrame(tick);}}

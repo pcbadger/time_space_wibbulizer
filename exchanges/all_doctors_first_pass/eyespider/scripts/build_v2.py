@@ -281,6 +281,38 @@ if os.path.exists(P2N):
         b['v2'].setdefault('pass2', {})[r['field']] = r['status']; p2_applied['status ' + r['status']] += 1
 print('pass 2', dict(p2_applied))
 # beat-level corrections and added beats from the Third Doctor inventory PR #12 (re-entered on version 2, The Dude 13 Dec 23:57)
+# Date precision (The Dude, 15 Dec 2026): say how precise each date really is, so a year is never read as a month or day.
+# day / month / year / approximate; v2.dateOffsetDerived marks a decimal that is only a sort offset inside the year.
+import re as _re
+_MON = r'(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?'
+def date_precision(b):
+    _f = (b.get('v2') or {}).get('datePrecisionForced')
+    if _f: return _f   # set by a correction row with a stated reason
+    lab = str(b.get('yearLabel') or ''); main = lab.split('(')[0]
+    inner = ' '.join(_re.findall(r'\(([^)]*)\)', lab)) if _re.search(r'infobox|setting', lab, _re.I) else ''
+    for txt in (main, inner):
+        if _re.search(r'\b\d{1,2}(?:st|nd|rd|th)?(?:[-–]\d{1,2})?\s+' + _MON + r'\b|\b' + _MON + r'\s+\d{1,2}(?:st|nd|rd|th)?\b(?!\s*\d{3})', txt): return 'day'
+    for txt in (main, inner):
+        if _re.search(r'\b' + _MON + r'\b', txt) and _re.search(r'\b\d{3,4}\b', txt): return 'month'
+    if _re.search(r'~|\bc\.|\bcirca\b|approx|\?|\b\d{3,4}s\b|\bcentury\b|\bdecade\b|\bearly\b|\blate\b|\bmid\b', main, _re.I): return 'approximate'
+    if _re.search(r'inferr|midpoint|interpolat|placeholder', lab, _re.I): return 'approximate'
+    v2 = b.get('v2', {}); st = str(v2.get('dateStatus') or '') + ' ' + str(b.get('dateConfidence') or '')
+    if _re.search(r'inferred|interpolated|weak|placeholder|unverified', st, _re.I): return 'approximate'
+    try:
+        y = float(b['year'])
+        if y == int(y) and int(y) % 50 == 0 and not v2.get('dateStatus', '').startswith('sourced'): return 'approximate'
+    except Exception: pass
+    return 'year'
+def apply_precision(bs):
+    cnt = Counter()
+    for b in bs:
+        pr = date_precision(b); b.setdefault('v2', {})['datePrecision'] = pr; cnt[pr] += 1
+        try: fr = abs(float(b['year']) - round(float(b['year']))) > 1e-9
+        except Exception: fr = False
+        b['v2']['dateOffsetDerived'] = bool(fr and pr in ('year', 'approximate'))
+    return cnt
+PREC = Counter()
+
 CORR = {}
 for r in csv.DictReader(open(D + 'beat_corrections_v1.csv', encoding='utf-8-sig')):
     CORR.setdefault(r['beat id'], []).append((r['field'], json.loads(r['new value (JSON)'])))
@@ -288,7 +320,9 @@ applied_corr = set()
 for fn in out:
     for key, b in out[fn]:
         for field, val in CORR.get(b['id'], []):
-            b[field] = val; applied_corr.add(b['id'])
+            if field.startswith('v2.'): b.setdefault('v2', {})[field[3:]] = val   # nested v2 field, e.g. v2.dateSource
+            else: b[field] = val
+            applied_corr.add(b['id'])
         if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
 assert applied_corr == set(CORR), 'beat corrections not applied: %s' % (set(CORR) - applied_corr)
 for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):
@@ -307,6 +341,20 @@ if os.path.exists(P2C):
         if r['foes']: b['foes'] = r['foes']
         b['v2']['pass2Cast'] = '%s | listing: %s | level %s | %s' % (r['source'], r['listing'], r['level'], r['locator'])
         p2_applied['cast'] += 1
+# AHistory dates (The Dude, 15 Dec 2026: go with AHistory's dates; Power of the Daleks keeps 2120): ahistory_dates_applied_v1.csv, one row per beat
+AHD = D + 'ahistory_dates_applied_v1.csv'
+if os.path.exists(AHD):
+    allb2 = {}
+    for fn in out:
+        for _, b in out[fn]: allb2.setdefault(b['id'], []).append(b)
+    for r in csv.DictReader(open(AHD, encoding='utf-8')):
+        bl = allb2.get(r['beat id']); assert bl and len(bl) == 1, 'AHistory date for an unknown or duplicated beat ' + r['beat id']
+        b = bl[0]; old = b.get('year')
+        b['year'] = (float(r['year']) if '.' in r['year'] else int(r['year'])); b['yearLabel'] = '%s (AHistory dating%s)' % (r['ahistory_date_label'], ', arbitrary year' if r['arbitrary'] else '')
+        b['dateConfidence'] = 'AHistory'
+        b['v2']['dateStatus'] = 'sourced'; b['v2']['dateSource'] = 'AHistory (Parkin and Pearson 2007), %s; basis: %s; The Dude 15 Dec 2026' % (r['footnote_reasoning_kind'], r['basis'])
+        b['v2']['dateBeforeAHistory'] = old
+        stats['AHistory dates applied'] += 1
 P6 = {'m': None}; p6_stats = Counter()
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
@@ -364,7 +412,7 @@ for fname in sorted(out):
             nb.pop('branchFromId', None)
             nv = {k: copy.deepcopy(v) for k, v in h0['v2'].items() if k in ('masterRow', 'masterGroup', 'media', 'multiDoctorStory', 'eighthTimeline', 'eighthTimelineRule', 'doctorIndex')}
             nv.update(beatSource='split beat', sourceIds=[sp['host']], dateStatus='pass 5 split: fan wiki', dateSource=sp['page'] + ' (wiki dump) | infobox setting: "' + sp['setting'] + '" | ' + sp['source'] + ' | match: ' + sp['tier'],
-                      locationStatus='pass 5 split: fan wiki', locationSource=sp['page'] + ' (wiki dump) | infobox setting segment | ' + sp['source'], bandBasis=sp['band basis'], splitFrom=sp['host'], notes=sp['note'])
+                      locationStatus='pass 5 split: fan wiki', locationSource=sp['page'] + ' (wiki dump) | infobox setting segment | ' + sp['source'], bandBasis=sp['band basis'], splitFrom=sp['host'], notes=sp['note'], **({'datePrecisionForced': sp['datePrecisionForced']} if sp.get('datePrecisionForced') else {}))
             nb['v2'] = nv
             j = hi + 1
             while j < len(beats) and beats[j]['id'].startswith('SPL-%s-' % sp['host']): j += 1
@@ -424,6 +472,8 @@ for fname in sorted(out):
                 else: b.pop(fld, None)
                 b.setdefault('v2', {}).setdefault('castRemovals', []).append('%s: %s removed (%s)' % (fld, r['name'], r['ruling']))
                 p6_stats['cast removals by ruling (cast_removals_v1.csv)'] += 1
+
+    PREC.update(apply_precision(beats))
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
     h['datasetType'] = 'conformed'
@@ -438,6 +488,7 @@ for fname in sorted(out):
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
 json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), indent=2); open(OUT + 'manifest.json', 'a').write('\n')
+print('date precision', dict(PREC))
 print('pass 6', dict(p6_stats))
 print('total', total, dict(stats))
 ids = [b['id'] for fn in out for _, b in out[fn]]

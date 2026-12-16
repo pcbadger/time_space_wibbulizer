@@ -2,9 +2,9 @@
 """Minimal browser test: does the Graph Lord app load a dataset and draw trajectory lines?
 
 Usage (from the repo root):
-    python3 tools/test_graph.py                 # tests data/doctor_01.json via index.html?data=doctor_01
-    python3 tools/test_graph.py --data doctor_01  # same, name of a file in data/ without .json
-    python3 tools/test_graph.py --screenshot out.png
+    python3 tests/test_graph.py                 # tests data/doctor_01.json via index.html?data=doctor_01
+    python3 tests/test_graph.py --data doctor_01  # same, name of a file in data/ without .json
+    python3 tests/test_graph.py --screenshot out.png
 
 Needs Python Playwright with Chromium (pip install playwright; playwright install chromium).
 It starts its own local web server, so nothing else has to be running. Exit code 0 = pass.
