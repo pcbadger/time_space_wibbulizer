@@ -84,6 +84,11 @@ def classify(b, ptypes):
     grp_low = False
     if v.get("masterGroup") == "Torchwood" and not sblank: sblank = ("earth", "", "present", "Torchwood group")
     elif v.get("masterGroup") == "UNIT" and not sblank: sblank = ("earth", "", "present", "UNIT group (low)"); grp_low = True
+    # 0. group rules from The Dude (16 Dec 2026)
+    if (v.get("masterGroup") or "").startswith("Memory Tardis"):
+        r.update(setting="outside", setting_rule="group: Memory Tardis is outside space and time (ruling)", conf="high"); return r
+    if "Cushing" in (v.get("masterGroup") or ""):
+        r.update(setting="deferred", setting_rule="Cinematic Doctor (Peter Cushing) has a special placement rule, to be agreed with the variants", conf=""); return r
     # 1. setting
     if OUTSIDE.search(locq): r.update(setting="outside", setting_rule=r_src); r["conf"] = "medium"
     elif sblank: r.update(setting=sblank[0], setting_rule="series: " + sblank[3]); r["conf"] = "low" if grp_low else "medium"

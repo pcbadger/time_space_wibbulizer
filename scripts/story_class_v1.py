@@ -105,8 +105,8 @@ def classify_text(infobox_setting, plot, ptypes, limit=6000):
     yi, yp = years_in(info), years_in(pl)
     cands = []
     if yi: cands.append(statistics.median(yi))
-    if yp and not yi: cands.append(statistics.median(yp))
-    elif yp:
+    if yp and not yi and r["setting"] == "earth": cands.append(statistics.median(yp))  # plot years alone are not trusted for alien space
+    elif yp and yi:
         pm = statistics.median(yp)
         if bc.era_of(pm) != bc.era_of(cands[0]): cands.append(pm)  # genuine disagreement: take the midpoint of the two
     if r["setting"] == "space" and r["species"] == "human": r["era"] = "future"; r["ev"].append("human in space is future")
@@ -151,6 +151,48 @@ def text_sources(wanted):
                 if k in wanted: idx[k].append((base, z.read(n).decode("utf8", "ignore")))
     return idx
 
+
+# ---- more evidence: wiki category tags and AHistory (two-wiki rule: story text, then wiki and AHistory) --------------------
+EARTH_PLACES = set()
+def earth_places():
+    if EARTH_PLACES: return EARTH_PLACES
+    for r in csv.DictReader(open(os.path.join(OUT, "place_geo_table_v1.csv"))): EARTH_PLACES.add(r["place key"].strip().lower())
+    EARTH_PLACES.update("england great britain united kingdom uk scotland wales ireland europe asia africa america united states usa canada australia oceania middle east russia germany france italy china japan india egypt".split())
+    return EARTH_PLACES
+
+def cat_evidence(cats, ptypes):
+    """Setting / era evidence from a wiki page's category tags. Returns dict(setting, species, era, year, ev). Weaker than the infobox."""
+    r = dict(setting="", species="", era="", year=None, ev=[])
+    for c in cats:
+        m = re.match(r"(?:\w+ )?[Ss]tories set (?:in|on|at|during|entirely in|outside) (?:the )?(.+)$", c) or re.match(r"(?:Audio |Comic |Short )?stories set (?:in|on) (?:the )?(.+)$", c, re.I)
+        if not m: continue
+        x = m.group(1).strip(); xl = x.lower()
+        if re.search(r"^(time and space|tardis|land of fiction)$|^outside time and space", xl) or "entirely in the tardis" in c.lower():
+            r.update(setting="outside"); r["ev"].append("category: " + c); continue
+        if re.search(r"dreams|virtual realit", xl): r.setdefault("weak_outside", c); continue
+        ym = re.match(r"(\d{3,4})$", x); dm = re.match(r"(\d{3,4})s$", x); cm = re.match(r"(\d{1,3})(?:st|nd|rd|th) century$", x)
+        if ym: r["year"] = int(ym.group(1)); r["ev"].append("category year"); continue
+        if dm: r["year"] = int(dm.group(1)) + 5; r["ev"].append("category decade"); continue
+        if cm: r["year"] = (int(cm.group(1)) - 1) * 100 + 50; r["ev"].append("category century"); continue
+        if xl == "far future": r["era"] = "future"; r["ev"].append("category: far future"); continue
+        if xl == "distant past": r["era"] = "past"; r["ev"].append("category: distant past"); continue
+        if re.match(r"world war (i|1)$", xl): r["year"] = 1916; r["ev"].append("category: WWI"); continue
+        if re.match(r"world war (ii|2)$", xl): r["year"] = 1942; r["ev"].append("category: WWII"); continue
+        if xl in ("rassilon era", "dark times"): r.update(setting="space", species="alien", era="past"); r["ev"].append("category: " + c); continue
+        if xl in ("last great time war", "e-space") or xl.startswith("sol system"): continue  # too loose for a setting
+        if xl == "earth" or xl in earth_places(): r["setting"] = r["setting"] or "earth"; r["ev"].append("category place: " + x); continue
+        if xl in ptypes: r.update(setting="space", species=ptypes[xl] if ptypes[xl] in ("human", "alien") else ""); r["ev"].append("category planet: " + x); continue
+        if xl in ("the moon", "moon", "neptune", "mars"): r["setting"] = r["setting"] or "space"; r["ev"].append("category: " + x)
+    return r
+
+def ahistory_years():
+    d = collections.defaultdict(list)
+    for r in csv.DictReader(open(os.path.join(OUT, "ahistory_entries_v2.csv"))):
+        if r["year"] and r["heading_kind"] == "dated":
+            try: d[norm(r["ahistory_title"])].append(int(float(r["year"])))
+            except ValueError: pass
+    return {k: v[0] for k, v in d.items() if len(v) == 1}
+
 def main():
     ptypes = bc.planet_types(); allb = bc.beats()
     weak = [b for b in allb if b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy")]
@@ -174,6 +216,8 @@ def main():
                 im = re.search(r"\|[ \t]*setting[ \t]*=[ \t]*([^\n]*)", w); infobox = im.group(1) if im else ""
                 plot = plot_text(w)
                 c = classify_text(infobox, plot, ptypes)
+                row["_cats"] = re.findall(r"\[\[Category:([^\]|]+)", w)
+                row["_yi"] = years_in(strip(infobox)); row["_yp"] = years_in(strip(plot)[:6000])
                 row.update(setting=c["setting"], species=c["species"], era=c["era"], mid=c["mid"], conf=c["conf"], evidence="; ".join(c["ev"]))
         rows.append(row)
         C[(row["setting"], row["species"], row["era"])] += 1
@@ -188,6 +232,43 @@ def main():
         c = classify_text("", body, ptypes, limit=60000)
         if c["setting"] in ("earth", "space", "outside"):
             r.update(setting=c["setting"], species=c["species"], era=c["era"], mid=c["mid"], conf="low (story text)", evidence="story text: " + "; ".join(c["ev"]), page=r["page"] or "(text: " + lab[:60] + ")")
+    # more evidence for stories still not fully placed: wiki categories and AHistory (independent of each other and of the plot text)
+    ahist = ahistory_years()
+    isfull = lambda r: r["setting"] == "outside" or (r["setting"] == "earth" and r["era"] in ("past", "present", "future")) or (r["setting"] == "space" and r["species"] == "human") or (r["setting"] == "space" and r["species"] == "alien" and r["era"] in ("past", "present", "future"))
+    for r in rows:
+        if isfull(r) or r["setting"] == "mixed": continue
+        ce = cat_evidence(r.get("_cats", []), ptypes); ah = ahist.get(norm(r["title"]))
+        ev = list(ce["ev"])
+        if r["setting"] == "unknown":
+            if ce["setting"]: r.update(setting=ce["setting"], species=ce["species"], conf="low (wiki category)")
+            elif ce.get("weak_outside"): r.update(setting="outside", conf="low (dream or virtual reality category; to verify)"); ev.append("category: " + ce["weak_outside"])
+        elif r["setting"] == "space" and r["species"] in ("", "unknown") and ce["species"]: r["species"] = ce["species"]; ev.append("category species")
+        if r["setting"] == "space" and ce["setting"] == "earth" and r["conf"].startswith("low") or (r["setting"] == "space" and ce["setting"] == "earth" and "category" not in r["evidence"] and r["conf"] == "low"):
+            r["setting"] = "mixed"; r["species"] = ""; r["era"] = ""; ev.append("conflict: text or plot says space, wiki category says Earth place")
+        if r["setting"] == "space" and r["species"] == "human" and not r["era"]: r["era"] = "future"; ev.append("human in space is future")
+        # era candidates by independent source: wiki (infobox years, else category year), AHistory; plot years only if nothing else
+        wy = statistics.median(r["_yi"]) if r.get("_yi") else ce["year"]
+        cands = [("wiki", wy)] if wy else []
+        if ah: cands.append(("AHistory", ah)); ev.append("AHistory year %d" % ah)
+        plot_only_ok = r["setting"] == "earth"  # for alien space, plot years are too often release years or Earth framing
+        if not cands and r.get("_yp") and plot_only_ok: cands.append(("plot", statistics.median(r["_yp"])))
+        if r["setting"] == "unknown" and cands and all(y < 1960 for _, y in cands) and not ce["setting"]:
+            r.update(setting="earth", conf="low (dated before 1960 by " + "/".join(n for n, _ in cands) + ")"); ev.append("probable earth: dated before 1960")
+        need_era = r["setting"] == "earth" or (r["setting"] == "space" and r["species"] == "alien")
+        if need_era and r["era"] in ("", "unknown"):
+            if cands:
+                ys = [y for _, y in cands]; mid = statistics.mean(ys); cls = {bc.era_of(y) for y in ys}
+                r["era"] = bc.era_of(mid); r["mid"] = int(mid)
+                ev.append(("sources agree on %s, year %d" % (r["era"], mid)) if len(cls) == 1 else ("sources disagree (%s); midpoint %d" % (", ".join("%s %d" % (n, y) for n, y in cands), mid)))
+            elif ce["era"]: r["era"] = ce["era"]
+        if ev: r["evidence"] = (r["evidence"] + "; " if r["evidence"] else "") + "; ".join(ev)
+    # Clive's own clue overrides (DWM reviews and strip guides, hand-read; low confidence), below The Dude's rulings
+    clues = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(OUT, "broad_class_clues_v1.csv")))}
+    for r in rows:
+        if isfull(r) or r["conf"] == "ruling": continue
+        for bid in r["beats"].split("; "):
+            if bid in clues:
+                g = clues[bid]; r.update(setting=g["setting"], species=g["species"], era=g["era"], conf="low (hand-read clue)", evidence=g["source"] + ": " + g["note"][:110], mid="")
     # Adaptation links (adaptation_links_v1.csv): an adaptation is reference material for its parent, so the pair is one story and
     # shares one class. Rulings are applied first, then classes flow across links until nothing changes.
     rul = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(OUT, "broad_class_rulings_v1.csv")))}
@@ -199,7 +280,11 @@ def main():
     row_of = {bid: r for r in rows for bid in r["beats"].split("; ")}
     links = list(csv.DictReader(open(os.path.join(OUT, "adaptation_links_v1.csv"))))
     nb_ = collections.defaultdict(set)
-    for l in links: nb_[l["adaptation beat"]].add(l["parent beat"]); nb_[l["parent beat"]].add(l["adaptation beat"])
+    comp = collections.defaultdict(set)  # all beats sharing a parent are one adventure: link them to each other too
+    for l in links:
+        comp[l["parent beat"]].update((l["parent beat"], l["adaptation beat"]))
+    for members in comp.values():
+        for a in members: nb_[a].update(members - {a})
     full = lambda r: r["setting"] == "outside" or (r["setting"] == "earth" and r["era"] in ("past", "present", "future")) or (r["setting"] == "space" and r["species"] == "human") or (r["setting"] == "space" and r["species"] == "alien" and r["era"] in ("past", "present", "future"))
     def strong_class(b):
         if b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy"): return None
@@ -211,15 +296,18 @@ def main():
     for _ in range(3):
         for r in rows:
             if full(r) or r["conf"] == "ruling": continue
-            best = None
+            best = None; mixed_hit = False
             for bid in r["beats"].split("; "):
+                if mixed_hit: break
                 for o in nb_.get(bid, ()):
+                    if o in row_of and row_of[o] is not r and row_of[o]["setting"] == "mixed":
+                        best = (row_of[o]["setting"], row_of[o]["species"], row_of[o]["era"], "linked story (mixed) " + row_of[o]["title"][:40]); mixed_hit = True; break
                     if o in row_of and row_of[o] is not r and full(row_of[o]): cand = (row_of[o]["setting"], row_of[o]["species"], row_of[o]["era"], "linked story " + row_of[o]["title"][:40])
                     elif o in byid and o not in row_of:
                         sc = strong_class(byid[o])
                         cand = (sc["setting"], sc["species"], sc["era"], "well-placed parent/adaptation " + byid[o]["title"][:40]) if sc and (sc["setting"] == "outside" or sc["era"] or (sc["setting"] == "space" and sc["species"] == "human")) else None
                     else: cand = None
-                    if cand and (best is None or cand[3].startswith("well")): best = cand
+                    if cand and not mixed_hit and (best is None or cand[3].startswith("well")): best = cand
             if best:
                 r.update(setting=best[0], species=best[1], era=best[2], conf="inherited via adaptation link", evidence="inherited from " + best[3]); inherited += 1
     print("inherited through adaptation links:", inherited)
@@ -253,6 +341,16 @@ def main():
          "Mixed earth/space: %d stories. Still unknown setting: %d stories (%d beats)." % (sum(1 for r in rows if r["setting"] == "mixed"), sum(1 for r in rows if r["setting"] == "unknown"), sum(nb(r) for r in rows if r["setting"] == "unknown")), "",
          "## Result by setting / species / era (stories)", ""] + ["* %s / %s / %s: %d" % (k[0], k[1] or "-", k[2] or "-", v) for k, v in C.most_common()]
     L += ["", "## Unknown setting by media (stories)", ""] + ["* %s: %d" % (k, v) for k, v in collections.Counter(r["media"] for r in rows if r["setting"] == "unknown").most_common()]
+    L += ["", "## Accuracy check (first method, wiki infobox and plot)", "",
+          "Run against 330 stories that already had strong placement and a wiki page: setting agreed for 266 (81%), era (Earth only) for 121 of 141 (86%). Compared with the first-pass word rules, not a human ruling. Not re-run for the later sources below.", "",
+          "## Sources, in the order used", "",
+          "1. The Dude's rulings (`broad_class_rulings_v1.csv`).",
+          "2. Tardis wiki dumps held locally: infobox setting, plot sections, and category tags (set in a place, year, century, far future, outside time and space). Plot years alone are not trusted for alien space.",
+          "3. AHistory year (independent of the wiki); where sources disagree on era, the midpoint is used and the disagreement is written in the evidence column.",
+          "4. Local story texts (anthology epubs, novels): low confidence; 3+ mentions of a year with matching places used by hand for a few.",
+          "5. Doctor Who Magazine OCR text (`dwm_clues_v1.csv`): searched for each weak title; the OCR is column-interleaved and mostly adverts and listings, so only six strip guides and contents pages gave a usable clue (`broad_class_clues_v1.csv`).",
+          "6. Adaptation links (`adaptation_links_v1.csv`): an adaptation shares its parent's class; a mixed parent makes the adaptation mixed.",
+          "", "Source text is read in memory or from the private store and is never copied into the repo; only classifications, page titles, issue numbers and short evidence notes are recorded."]
     open(os.path.join(OUT, "broad_class_stories_summary_v1.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
