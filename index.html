@@ -3069,11 +3069,12 @@
         }
 
         function applyLoadedThemeCss(cssText) {
-            if (!cssText || !cssText.trim()) return;
+            if (!cssText || !cssText.trim()) return false;
             let styleTag = document.getElementById("loadedThemesStyle");
             if (!styleTag) { styleTag = document.createElement("style"); styleTag.id = "loadedThemesStyle"; document.head.appendChild(styleTag); }
             styleTag.textContent = cssText;
             resizeAndRender();
+            return true;
         }
 
         async function autoLoadFolderAssets() {
@@ -3167,7 +3168,7 @@
 
         const btnLoadCss = document.getElementById("btnLoadCss"), cssFileInput = document.getElementById("cssFileInput");
         btnLoadCss.addEventListener("click", () => cssFileInput.click());
-        cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) { applyLoadedThemeCss(await file.text()); window.hideDebugTools(); } });
+        cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) { const ok = applyLoadedThemeCss(await file.text()); if (ok) window.hideDebugTools(); } e.target.value = ""; });
 
         document.getElementById("btnZoomFull").addEventListener("click", () => { state.zoomMode = "full"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
         document.getElementById("btnZoomCore").addEventListener("click", () => { state.zoomMode = "core"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
@@ -4379,7 +4380,7 @@
                             const thumb=document.createElement("canvas");thumb.width=thumb.height=128;
                             thumb.getContext("2d").drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);
                             Object.defineProperties(thumb,{naturalWidth:{value:128},naturalHeight:{value:128}});
-                            if(manual||!manualKeys.has(entry.key))portraits.set(entry.key,thumb);
+                            if(manual||!manualKeys.has(entry.key)){portraits.set(entry.key,thumb);if(manual&&window.hideDebugTools)window.hideDebugTools();}
                         }catch(_){ }finally{if(entry.file&&url)URL.revokeObjectURL(url);if(img)img.removeAttribute("src");}
                         await new Promise(resolve=>setTimeout(resolve,0));
                     }
@@ -4388,7 +4389,7 @@
             }
             picker.addEventListener("change",()=>{
                 const entries=Array.from(picker.files||[]).filter(file=>/^image\/(png|jpeg|webp|gif)$/i.test(file.type)&&file.size<=10*1024*1024).map(file=>({file,key:portraitFileKey(file.name)})).filter(e=>e.key);
-                enqueuePortraits(entries,true);picker.value="";if(entries.length&&window.hideDebugTools)window.hideDebugTools();
+                enqueuePortraits(entries,true);picker.value="";
             });
             fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{
                 if(!Array.isArray(files))return;
