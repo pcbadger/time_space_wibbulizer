@@ -39,8 +39,10 @@ def sim(a, b):
         if A and B: s += w * len(A & B) / len(A | B)
     if a["rel"] and b["rel"]: s += 2.0 * math.exp(-abs(a["rel"] - b["rel"]) / 3.0)
     return s
+OVR = {r['story_id']: int(r['label_year']) for r in csv.DictReader(open(OUT + 'label_overrides_v1.csv', encoding='utf-8'))} if os.path.exists(OUT + 'label_overrides_v1.csv') else {}   # hand-set labels (The Dude)
 rows = list(csv.DictReader(open(OUT + "story_tiers_v2.csv", encoding="utf-8")))
 def label(r):
+    if r["story_id"] in OVR: return OVR[r["story_id"]]
     ys = [int(float(x)) for x in re.split(r"[;|, ]+", r["ahistory_years"]) if re.fullmatch(r"-?\d+(\.\d+)?", x)]
     return ys[0] if len(ys) == 1 else None
 lab = []

@@ -14,33 +14,33 @@
  "top5_rate_union_w0": 0.672,
  "brier": {
   "constant_train_rate": 0.25,
-  "raw": 0.2141,
-  "calibrated": 0.2206
+  "raw": 0.2143,
+  "calibrated": 0.2207
  },
  "reliability_calibrated": [
   {
    "band": "0-0.3",
-   "n_story_folds": 587,
-   "mean_pred": 0.249,
-   "observed": 0.189
+   "n_story_folds": 591,
+   "mean_pred": 0.25,
+   "observed": 0.184
   },
   {
    "band": "0.3-0.5",
-   "n_story_folds": 1070,
+   "n_story_folds": 1066,
    "mean_pred": 0.389,
-   "observed": 0.401
+   "observed": 0.405
   },
   {
    "band": "0.5-0.7",
-   "n_story_folds": 508,
-   "mean_pred": 0.59,
-   "observed": 0.646
+   "n_story_folds": 507,
+   "mean_pred": 0.589,
+   "observed": 0.647
   },
   {
    "band": "0.7-1",
-   "n_story_folds": 275,
+   "n_story_folds": 276,
    "mean_pred": 0.784,
-   "observed": 0.607
+   "observed": 0.601
   }
  ]
 }

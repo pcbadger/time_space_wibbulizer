@@ -5,6 +5,7 @@ to be confirmed in its scene (see the manual confirmation file). Environment: GL
 Output: docs/clive_method/text_readings_v1.csv"""
 import csv, os, re, collections, unicodedata
 REPO = os.environ.get("GL_REPO", "."); PRIVATE = os.environ.get("PRIVATE_TEXT", "/home/claude/private_text_sources/"); OUT = os.environ.get("OUT_DIR", REPO + "/docs/clive_method/")
+OVR = {r['story_id']: int(r['label_year']) for r in csv.DictReader(open(OUT + 'label_overrides_v1.csv', encoding='utf-8'))} if os.path.exists(OUT + 'label_overrides_v1.csv') else {}   # hand-set labels (The Dude)
 def tol(y):
     if 1960 <= y <= 2030: return 1.0
     if 1900 <= y < 1960: return 1.0 + 4.0 * (1960 - y) / 60.0
@@ -73,6 +74,7 @@ for r in csv.DictReader(open(OUT + "story_tiers_v2.csv", encoding="utf-8")):
         if m and m.group(1) == m.group(2):
             try: label.add(int(float(m.group(1))))
             except ValueError: pass
+    if r["story_id"] in OVR: label = {OVR[r["story_id"]]}
     ours = [int(float(v)) for v in r["ours_years"].split(";") if re.fullmatch(r"-?\d+", v)]
     def near(y, ref, k=1.0): return abs(y - ref) <= k * tol(ref)
     ex = sum(c for y, c in allc.items() for L in label if abs(y - L) <= 1)
