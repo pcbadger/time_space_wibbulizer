@@ -17,5 +17,5 @@ check(all(b['title'].startswith('Legend of the Sea Devils') for b in leg), 'Lege
 check(by[14]['304b/c']['year'] == 2023.92 and by[15]['304b/c-2']['year'] == 2023.975, 'a moved beat changed its date')
 check(by[14]['304b/c']['v2']['sourceIds'] == ['304b'] and by[15]['304b/c-2']['v2']['sourceIds'] == ['304b'], 'original source lineage 304b was lost')
 total = sum(len(beats(n)) for n in range(1, 16)) + len(json.load(open('data/spinoffs.json', encoding='utf-8'))['beats']) + len(json.load(open('data/variants_apocrypha.json', encoding='utf-8'))['beats'])
-check(total == 7606, 'total beats %d, expected 7606 (no beat added or lost)' % total)
+check(total == 7611, "total beats %d, expected 7611 (7,606 plus the five Giggle beats added 16 Dec 2026; none lost)" % total)
 print('\n'.join('FAIL ' + e for e in errs) or 'carried-row tests: PASS'); sys.exit(1 if errs else 0)

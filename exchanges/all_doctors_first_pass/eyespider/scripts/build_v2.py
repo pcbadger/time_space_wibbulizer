@@ -320,6 +320,7 @@ def apply_precision(bs):
         b['v2']['dateOffsetDerived'] = bool(fr and pr in ('year', 'approximate'))
     return cnt
 PREC = Counter()
+GIG_APPLIED = set()
 
 CORR = {}
 for r in csv.DictReader(open(D + 'beat_corrections_v1.csv', encoding='utf-8-sig')):
@@ -480,7 +481,24 @@ for fname in sorted(out):
                 else: b.pop(fld, None)
                 b.setdefault('v2', {}).setdefault('castRemovals', []).append('%s: %s removed (%s)' % (fld, r['name'], r['ruling']))
                 p6_stats['cast removals by ruling (cast_removals_v1.csv)'] += 1
-
+    # The Giggle scene rebuild (The Dude, 16 Dec 2026; unconfirmed on screen): giggle_beats_v1.json edits two old beats in place and inserts new ones after a named beat; applied after the cast passes so the cast stays as the file says
+    if os.path.exists(D + 'giggle_beats_v1.json'):
+        import copy
+        for gs in json.load(open(D + 'giggle_beats_v1.json', encoding='utf-8')):
+            if gs['file'] != fname: continue
+            if gs.get('after'):
+                hi = next(i for i, x in enumerate(beats) if x['id'] == gs['after'])
+                nb = {}; nb['v2'] = {}
+                beats.insert(hi + 1, nb)
+                if gs['id'] in GIG_APPLIED: raise AssertionError('duplicate Giggle beat ' + gs['id'])
+                stats['Giggle beats added (giggle_beats_v1.json)'] += 1
+            else:
+                nb = next(x for x in beats if x['id'] == gs['id'])
+                for k in gs.get('unset', []): nb.pop(k, None)
+                stats['Giggle beats edited (giggle_beats_v1.json)'] += 1
+            for k, v in gs['set'].items(): nb[k] = copy.deepcopy(v)
+            nb.setdefault('v2', {}).update(copy.deepcopy(gs['v2']))
+            GIG_APPLIED.add(gs['id'])
     PREC.update(apply_precision(beats))
     old = OLDHDR.get(fname, {})
     h = {k: v for k, v in old.items() if k not in ('datasetType', 'workingFile')}
@@ -499,6 +517,7 @@ json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), inde
 print('date precision', dict(PREC))
 print('pass 6', dict(p6_stats))
 print('total', total, dict(stats))
+assert GIG_APPLIED == {g['id'] for g in json.load(open(D + 'giggle_beats_v1.json', encoding='utf-8'))}, 'giggle_beats_v1.json: not every beat was applied'
 ids = [b['id'] for fn in out for _, b in out[fn]]
 assert len(ids) == len(set(ids)), 'duplicate ids'
 old_total = sum(len(v) for v in JB.values())
