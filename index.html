@@ -1355,7 +1355,7 @@
         const MAX_JOURNEY_FOCUS_NODE_SCALE = 3;
         const magnifySlider = document.getElementById("magnifySlider");
         const magnifyValue = document.getElementById("magnifyValue");
-        magnifySlider.max = 40;
+        magnifySlider.max = 80;
         let graphHitViewport;
         magnifySlider.addEventListener("input", () => {
             updateMagnifyLabel();
@@ -1368,13 +1368,16 @@
             magnifySlider.setAttribute("aria-valuetext", label);
         }
 
-        function getMagnifyTransform(plot, scale, selectedPoint) {
+        function getMagnifyTransform(plot, viewport, scale, selectedPoint) {
             if (scale === 1) return { offsetX: 0, offsetY: 0 };
-            const centerX = (plot.left + plot.right) / 2;
-            const centerY = (plot.top + plot.bottom) / 2;
-            const { px, py } = selectedPoint ?? { px: centerX, py: centerY };
-            const startX = Math.max(plot.left + 12, Math.min(plot.right - 12, px));
-            const startY = Math.max(plot.top + 12, Math.min(plot.bottom - 12, py));
+            const centerX = (viewport.left + viewport.right) / 2;
+            const centerY = (viewport.top + viewport.bottom) / 2;
+            const { px, py } = selectedPoint ?? {
+                px: (plot.left + plot.right) / 2,
+                py: (plot.top + plot.bottom) / 2
+            };
+            const startX = Math.max(viewport.left + 12, Math.min(viewport.right - 12, px));
+            const startY = Math.max(viewport.top + 12, Math.min(viewport.bottom - 12, py));
             // Move the selected beat toward the plot center as magnification increases.
             const targetX = centerX + (startX - centerX) / scale;
             const targetY = centerY + (startY - centerY) / scale;
@@ -1832,6 +1835,9 @@
                 (_, idx) => graphBranchBeatId(selectedCompanion, idx) === state.selectedBeatId
             ) ?? -1;
             const scale = Number(magnifySlider.value);
+            const magnified = scale > 1;
+            // Keep projection geometry stable while reclaiming the axis gutters.
+            const viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
             const projectBeat = (beat, idx, count) =>
                 project3DPoint(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, count, plot);
             let selectedPoint;
@@ -1841,14 +1847,14 @@
                     selectedPoint = projectBeat(selectedCompanion.points[selectedBranchIdx], selectedBranchIdx, selectedCompanion.points.length);
                 }
             }
-            const { offsetX, offsetY } = getMagnifyTransform(plot, scale, selectedPoint);
+            const { offsetX, offsetY } = getMagnifyTransform(plot, viewport, scale, selectedPoint);
             const magnifyX = (x) => x * scale + offsetX;
             const magnifyY = (y) => y * scale + offsetY;
             const project = (x, y, idx, count) => {
                 const point = project3DPoint(x, y, idx, count, plot);
                 return { px: magnifyX(point.px), py: magnifyY(point.py), zNorm: point.zNorm };
             };
-            graphHitViewport = { width, height, plot, clipped: scale !== 1 };
+            graphHitViewport = { width, height };
             const is1963 = state.theme === "1963", is8th = state.theme === "1996-8th", is15th = state.theme === "2023-15th";
             const lwScale = state.lineWidthScale;
             const monoFont = is1963 ? "'Courier Prime', monospace" : (is8th ? "'Cinzel', Georgia, serif" : "'Share Tech Mono', monospace");
@@ -1860,7 +1866,7 @@
             grad.addColorStop(0, is15th ? "rgba(249, 115, 22, 0.22)" : "rgba(14, 165, 233, 0.14)");
             grad.addColorStop(1, "rgba(0, 0, 0, 0)");
             ctx.fillStyle = grad;
-            ctx.fillRect(plot.left, plot.top, plot.width, plot.height);
+            ctx.fillRect(viewport.left, viewport.top, viewport.width, viewport.height);
 
             if (!state.threeDMode) {
                 ctx.save();
@@ -1869,17 +1875,17 @@
                 let lastLabelY = Infinity;
                 SPATIAL_BANDS.forEach((b) => {
                     const py = spaceToY(b.band, plot) * scale + offsetY;
-                    if (py < plot.top - 4 || py > plot.bottom + 4) return;
+                    if (py < viewport.top - 4 || py > viewport.bottom + 4) return;
                     ctx.beginPath();
-                    ctx.moveTo(plot.left, py);
-                    ctx.lineTo(plot.right, py);
+                    ctx.moveTo(viewport.left, py);
+                    ctx.lineTo(viewport.right, py);
                     ctx.strokeStyle = b.band < 0 ? "rgba(251, 191, 36, 0.22)" : "rgba(148, 163, 184, 0.13)";
                     ctx.lineWidth = b.band < 0 ? 1.0 : 0.8;
                     ctx.stroke();
-                    if (Math.abs(lastLabelY - py) >= 12) {
+                    if (!magnified && Math.abs(lastLabelY - py) >= 12) {
                         ctx.fillStyle = b.band < 0 ? "#fbbf24" : "#94a3b8";
                         ctx.textAlign = "right";
-                        ctx.fillText(width < 640 ? b.label.split("•")[0].trim() : b.label, plot.left - 8, py);
+                        ctx.fillText(width < 640 ? b.label.split("•")[0].trim() : b.label, viewport.left - 8, py);
                         lastLabelY = py;
                     }
                 });
@@ -1896,42 +1902,31 @@
                 ctx.textBaseline = "top";
                 ticks.forEach((tk) => {
                     const px = yearToX(tk.year, plot) * scale + offsetX;
-                    if (px < plot.left || px > plot.right) return;
+                    if (px < viewport.left || px > viewport.right) return;
                     ctx.beginPath();
-                    ctx.moveTo(px, plot.top);
-                    ctx.lineTo(px, plot.bottom);
+                    ctx.moveTo(px, viewport.top);
+                    ctx.lineTo(px, viewport.bottom);
                     ctx.strokeStyle = tk.isAnchor ? "rgba(251, 191, 36, 0.45)" : "rgba(148, 163, 184, 0.12)";
                     ctx.lineWidth = tk.isAnchor ? 1.3 : 0.8;
                     ctx.stroke();
                     ctx.fillStyle = tk.isAnchor ? "#fbbf24" : "#94a3b8";
-                    ctx.fillText(tk.label, px, plot.bottom + 8);
+                    if (!magnified) ctx.fillText(tk.label, px, viewport.bottom + 8);
                 });
                 ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
-                ctx.strokeRect(plot.left, plot.top, plot.width, plot.height);
+                if (!magnified) ctx.strokeRect(viewport.left, viewport.top, plot.width, plot.height);
                 ctx.restore();
             } else {
-                ctx.save();
-                clipMagnifiedPlot();
                 draw3DBackgroundGrid(ctx, plot, monoFont, is15th, project);
-                ctx.restore();
                 ctx.save();
                 ctx.font = `bold 10px ${monoFont}`;
                 ctx.fillStyle = "#38bdf8";
                 ctx.textAlign = "left";
                 const fmtDeg = (rad) => Math.round((((rad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) * 180 / Math.PI);
-                ctx.fillText(`3D PERSONAL BRAID • ROT X:${fmtDeg(state.threeDRotationX)}°  Y:${fmtDeg(state.threeDRotationY)}°  Z:${fmtDeg(state.threeDRotationZ)}°`, plot.left, plot.top + 10);
+                ctx.fillText(`3D PERSONAL BRAID • ROT X:${fmtDeg(state.threeDRotationX)}°  Y:${fmtDeg(state.threeDRotationY)}°  Z:${fmtDeg(state.threeDRotationZ)}°`, viewport.left, viewport.top + 10);
                 ctx.restore();
             }
 
-            function clipMagnifiedPlot() {
-                if (scale === 1) return;
-                ctx.beginPath();
-                ctx.rect(plot.left, plot.top, plot.width, plot.height);
-                ctx.clip();
-            }
-
             ctx.save();
-            clipMagnifiedPlot();
             if (state.companionFilter !== "none") {
                 COMPANION_WORLDLINES.forEach((comp) => {
                     if (state.companionFilter !== "all" && state.companionFilter !== comp.id) return;
@@ -2184,14 +2179,14 @@
                 ctx.stroke();
                 const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
                 if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
-                if(state.showLabels && (isSelected || (pt.px>=plot.left && pt.px<=plot.right && pt.py>=plot.top && pt.py<=plot.bottom))) {
+                if(state.showLabels && (isSelected || (pt.px>=viewport.left && pt.px<=viewport.right && pt.py>=viewport.top && pt.py<=viewport.bottom))) {
                     labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
                 ctx.restore();
                 state.renderedNodes.push(pt);
             });
             if(state.showLabels){
-                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(plot.right-plot.left)*(plot.bottom-plot.top)/500000)), budget=state.labelMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
+                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(viewport.right-viewport.left)*(viewport.bottom-viewport.top)/500000)), budget=state.labelMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
                 const occupied=[];ctx.save();ctx.globalAlpha=1;ctx.textAlign="left";
                 labelCandidates.sort((a,b)=>b.priority-a.priority);
                 for(const item of labelCandidates){
@@ -2199,7 +2194,7 @@
                     if(state.labelMode==="key"&&item.priority<70)continue;
                     const p=item.pt, text=`${displayStoryTitle(p.title).split("(")[0].trim()}`;
                     ctx.font=(item.selected?"bold 10.5px ":"9.5px ")+monoFont;
-                    const w=ctx.measureText(text).width,x=Math.max(plot.left,Math.min(p.px+8,plot.right-w)),y=Math.max(plot.top+12,Math.min(p.py-5,plot.bottom));
+                    const w=ctx.measureText(text).width,x=Math.max(viewport.left,Math.min(p.px+8,viewport.right-w)),y=Math.max(viewport.top+12,Math.min(p.py-5,viewport.bottom));
                     const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13))continue;
                     ctx.fillStyle=item.selected?"#ffffff":"#cbd5e1";ctx.fillText(text,x,y);occupied.push(box);
                 }ctx.restore();
@@ -2407,10 +2402,10 @@
         function findNodeAt(clientX, clientY) {
             const rect = canvas.getBoundingClientRect();
             if (!graphHitViewport || !rect.width || !rect.height) return null;
-            const { width, height, plot, clipped } = graphHitViewport;
+            const { width, height } = graphHitViewport;
             const x = (clientX - rect.left) * width / rect.width;
             const y = (clientY - rect.top) * height / rect.height;
-            if (clipped && (x < plot.left || x > plot.right || y < plot.top || y > plot.bottom)) return null;
+            if (x < 0 || x > width || y < 0 || y > height) return null;
             let closest = null, minDist = 18;
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);
