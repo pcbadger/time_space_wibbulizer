@@ -60,6 +60,21 @@ FPR = {}
 for k, (v, f) in latest.items():
     for r in csv.DictReader(open(f, encoding='utf-8-sig')):
         r['_doc'] = CODE.get(k, k); FPR.setdefault(r['source_id'], r)
+
+# ---- Placement flag (The Dude, 16 Dec 2026): 'default' = a generic, unnamed or band-wide placement; 'deliberate' = a named place at the band's own scale.
+# The interface may add a little visual wobble to default placements only; the data y never changes.
+import re as _re
+_GENERIC = {'london','greater london','england','outer solar system','alien world / space','alien world / space (unnamed)','unspecified','earth','deep space','space','unnamed planet','unnamed location','unnamed island','unnamed alien world','spacecraft','unknown','earth orbit','solar system','time vortex','the solar system'}
+def _placement(b):
+    loc = str(b.get('location') or '')
+    if 'inferred: ' in loc: return 'default', 'location is an inferred typical placement'
+    core = _re.sub(r'\[[^\]]*\]', '', loc)
+    core = _re.sub(r'\([^)]*\)', '', core).strip(' .,;').lower()
+    core = core.split(' \u2014 ')[-1].strip() if core.startswith(('earth \u2014','greater london \u2014','england \u2014')) and core.split(' \u2014 ')[-1].strip() in _GENERIC else core
+    if core in _GENERIC: return 'default', 'generic place name "%s"' % core
+    if _re.match(r'^(an? )?unnamed\b|^unspecified\b|^unknown\b', core): return 'default', 'unnamed place'
+    return 'deliberate', 'named place'
+PLACEMENT_ROWS = []
 REMOVED = {r['beat id'] for r in csv.DictReader(open(D + 'removed_json_beats_provenance_v1.csv', encoding='utf-8-sig'))}
 
 CAT = {'Audio': 'audio', 'Comic': 'comic', 'Short story': 'short', 'Prose': 'novel', 'Novel': 'novel', 'TV': 'tv', 'Interactive': 'game', 'Other': 'untelevised', 'Video': 'mini', 'Live': 'stage'}
@@ -485,11 +500,23 @@ for fname in sorted(out):
     elif fname == 'variants_apocrypha.json': h['doctor'] = 'Variant Doctors and apocrypha'
     cb = h.pop('companionBranches', None)
     beats = [b for b in beats if b['id'] not in DROP_NEW]
+    for b in beats:
+        if b.get('y') is not None:
+            pl, why = _placement(b); b.setdefault('v2', {})['placement'] = pl
+            PLACEMENT_ROWS.append((round(float(b['y']), 3), pl, b['location'], why))
     h['beats'] = beats
     if cb is not None: h['companionBranches'] = cb
     json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
+import collections as _co
+_cl = _co.defaultdict(lambda: {'default': 0, 'deliberate': 0, 'locs': _co.Counter()})
+for _y, _pl, _loc, _why in PLACEMENT_ROWS:
+    _cl[_y][_pl] += 1; _cl[_y]['locs'][_re.sub(r'\s*\(.*', '', _loc)[:40]] += 1
+with open(D + 'placement_clusters_v1.csv', 'w', newline='', encoding='utf-8-sig') as _f:
+    _w = csv.writer(_f); _w.writerow(['y', 'band', 'beats', 'default', 'deliberate', 'most common locations'])
+    for _y, _v in sorted(_cl.items(), key=lambda kv: -(kv[1]['default'] + kv[1]['deliberate'])):
+        if _v['default'] + _v['deliberate'] >= 10: _w.writerow([_y, int(_y // 1) if _y >= 0 else -int((-_y) // 1), _v['default'] + _v['deliberate'], _v['default'], _v['deliberate'], '; '.join('%s (%d)' % kv for kv in _v['locs'].most_common(4))])
 json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), indent=2); open(OUT + 'manifest.json', 'a').write('\n')
 print('date precision', dict(PREC))
 print('pass 6', dict(p6_stats))
