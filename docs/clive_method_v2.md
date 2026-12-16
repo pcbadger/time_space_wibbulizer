@@ -529,3 +529,16 @@ The Dude asked (16 Dec 2026) for the 100 weakest results to be batched and check
 Result (`docs/clive_method/weakest_research_batch1_v0.csv`): of 16 checked, 12 labels agree with the outside page, 1 is a range consistent with the label (The Dark Path), 2 agree with a page that only cites AHistory or the infobox (The Feast of the Drowned, Corpse Marker), 1 agrees with a noted dating inconsistency (Fear of the Dark, a display reads 2319 against 2382), and 1 conflicted: Lucifer Rising was labelled 2157. The Dude changed it to 2154 (16 Dec 2026 01:57): the held text carries dated file headers for 2154 and a spoken "twenty-one fifty-four or so", and the wiki gives 2154. The override is `label_overrides_v1.csv`, read by `text_readings_v1.py` and `prior_v1.py`; the tier is now gold (text confirmed); the screen, extractor, prior and combination chain were rerun. Effect: one more text-confirmed story (45), extraction top answer 36 of 45 (0.80, was 0.818 of 44), top 5 0.978; the holdout counts (22/38, 22/39, 23/48 of 61) and the chosen weight 0.75 did not change; the calibration table moved by a few stories per bin (for example 587 to 591 in the lowest bin). Still development-set numbers, not performance claims. Colony of Lies and Deceit have a publisher's summary that disagrees with the text, and the label follows the text. Not yet reviewed: the remaining weakest results (about 84 of the 100); batch 2 continues.
 
 Reading: these stories are weak because the extractor and the prior miss, not because the labels are wrong. The outside source is the same wiki the labels were built from, so agreement is not independent evidence, except where the page quotes the novel's own text. Nothing was changed in the data or in any score. Lucifer Rising's label is flagged for The Dude. Batches 2 onwards continue.
+
+### 3.29 Sources and the two-wiki rule (16 Dec 2026, set by The Dude)
+
+Dating sources, in order: (1) the story text (subtitles, scripts, novelisations); (2) the Tardis wiki and AHistory, which are rated as equally reliable and sometimes disagree; (3) our earlier values.
+
+- Tardis wiki on Fandom: https://tardis.fandom.com/wiki/Doctor_Who_Wiki (held as a stored dump).
+- Tardis wiki on its own site: https://tardis.wiki/wiki/Doctor_Who_Wiki (read live; a second, separate wiki, not a mirror to assume identical).
+- AHistory (Parkin and Pearson): a book, not a website; held as an OCR copy in the private store and parsed to `docs/eyespider_combined_list/ahistory_entries_v1.csv`.
+
+Rule: whenever the data conflicts with the text, or a wiki shows no date that the text states, check BOTH wikis (and AHistory) before scoring. Where they disagree and the text is silent, record both and flag it. A partial page extract is not proof that a wiki has no date; use the stored page or the full page.
+
+Hand-read of 40 TV stories (`tv_hand_read_v1.csv`): see round 213 note on PR 59. Fenric is scored as agreeing: Northumberland (TV story, infobox 1943) against North Yorkshire (novelisation), same coast and band.
+
