@@ -410,7 +410,7 @@ for fname in sorted(out):
             if hi is None: continue
             h0 = beats[hi]; nb = {k: copy.deepcopy(v) for k, v in h0.items() if k not in ('v2',)}
             nb.update(id='SPL-%s-%d' % (sp['host'], sp['n']), title=sp['title'], location=sp['location'], y=sp['y'], year=sp['year'], yearLabel=sp['yearLabel'],
-                      locationConfidence='pass 5 split (fan wiki)', dateConfidence='pass 5 split (fan wiki)', transit='unknown')
+                      locationConfidence=sp.get('locationConfidence', 'pass 5 split (fan wiki)'), dateConfidence=sp.get('dateConfidence', 'pass 5 split (fan wiki)'), transit='unknown')
             nb.pop('branchFromId', None)
             nv = {k: copy.deepcopy(v) for k, v in h0['v2'].items() if k in ('masterRow', 'masterGroup', 'media', 'multiDoctorStory', 'eighthTimeline', 'eighthTimelineRule', 'doctorIndex')}
             nv.update(beatSource='split beat', sourceIds=[sp['host']], dateStatus='pass 5 split: fan wiki', dateSource=sp['page'] + ' (wiki dump) | infobox setting: "' + sp['setting'] + '" | ' + sp['source'] + ' | match: ' + sp['tier'],

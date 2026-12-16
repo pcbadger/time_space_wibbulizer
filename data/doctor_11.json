@@ -24987,12 +24987,12 @@
       "title": "A Night with the Stars",
       "doctor": "11th Doctor",
       "category": "tv",
-      "location": "Inside the TARDIS (Vortex)",
-      "y": -3.0,
-      "year": 2013.38,
-      "yearLabel": "2013.38 (set entirely in the TARDIS: date of the previous story, She Said, He Said (The Name of the Docto, neighbours not in date order; Tardis Wiki category; plotting placeholder)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "location": "Greater London — Royal Academy lecture hall, central London (2013)",
+      "y": 1.4,
+      "year": 2013.87,
+      "yearLabel": "14 Nov 2013 CE (broadcast 14 Nov 2013; the story starts and ends in the lecture hall that night, per The Dude 16 Dec 2026)",
+      "locationConfidence": "high",
+      "dateConfidence": "high",
       "flags": [
         "tv"
       ],
@@ -25004,18 +25004,97 @@
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
-        "locationSource": "ruling: entirely inside the TARDIS (wiki infobox setting) -> Vortex band -3 (The Dude, 16 Dec 2026)",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: A Night with the Stars (TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3637069; match: doctor+title+media",
+        "locationSource": "The Dude ruling 16 Dec 2026: starts in the Royal Academy lecture hall, central London (wiki category \"set entirely in the TARDIS\" is wrong for the whole story)",
+        "dateStatus": "sourced",
+        "dateSource": "The Dude ruling 16 Dec 2026 (watched; premiere broadcast 14 Nov 2013 per wiki infobox); replaces the earlier wiki category placeholder",
         "notes": "wiki page \"A Night with the Stars (TV story)\" (Tardis-20261214095252.xml rev 3637069); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "corrected": [
           "location",
           "y",
-          "v2.locationSource"
+          "v2.locationSource",
+          "location",
+          "y",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.locationSource",
+          "locationConfidence"
         ],
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true
+        "datePrecision": "day",
+        "dateOffsetDerived": false
+      }
+    },
+    {
+      "id": "SPL-V2-ELEVEN-0592-2",
+      "era": "TV",
+      "title": "A Night with the Stars (2. The trip — TARDIS in the Vortex, alien worlds)",
+      "doctor": "11th Doctor",
+      "category": "tv",
+      "location": "Vortex & Dimensions — inside the TARDIS and alien worlds (no time travel)",
+      "y": -3.0,
+      "year": 2013.87,
+      "yearLabel": "14 Nov 2013 CE (same night as the lecture; Brian says they visited \"alien worlds\", no sign of time travel)",
+      "locationConfidence": "high",
+      "dateConfidence": "high",
+      "flags": [
+        "tv"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Eleventh Doctor #592",
+        "masterGroup": "Eleventh Doctor",
+        "media": "TV",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-ELEVEN-0592"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "A Night with the Stars (TV story) (wiki dump) | infobox setting: \"The Dude ruling 16 Dec 2026\" | The Dude ruling 16 Dec 2026 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "A Night with the Stars (TV story) (wiki dump) | infobox setting segment | The Dude ruling 16 Dec 2026",
+        "bandBasis": "inside the TARDIS in the Vortex: band -3 (The Dude, 16 Dec 2026)",
+        "splitFrom": "V2-ELEVEN-0592",
+        "notes": "split at The Dude's request (16 Dec 2026): the trip with Brian Cox; the landing place is not named",
+        "datePrecision": "day",
+        "dateOffsetDerived": false
+      }
+    },
+    {
+      "id": "SPL-V2-ELEVEN-0592-3",
+      "era": "TV",
+      "title": "A Night with the Stars (3. Return to the lecture hall)",
+      "doctor": "11th Doctor",
+      "category": "tv",
+      "location": "Greater London — Royal Academy lecture hall, central London (2013)",
+      "y": 1.4,
+      "year": 2013.87,
+      "yearLabel": "14 Nov 2013 CE (broadcast 14 Nov 2013; the story starts and ends in the lecture hall that night, per The Dude 16 Dec 2026)",
+      "locationConfidence": "high",
+      "dateConfidence": "high",
+      "flags": [
+        "tv"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Eleventh Doctor #592",
+        "masterGroup": "Eleventh Doctor",
+        "media": "TV",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-ELEVEN-0592"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "A Night with the Stars (TV story) (wiki dump) | infobox setting: \"The Dude ruling 16 Dec 2026\" | The Dude ruling 16 Dec 2026 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "A Night with the Stars (TV story) (wiki dump) | infobox setting segment | The Dude ruling 16 Dec 2026",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "V2-ELEVEN-0592",
+        "notes": "split at The Dude's request (16 Dec 2026): the Doctor drops Brian back where he got him",
+        "datePrecision": "day",
+        "dateOffsetDerived": false
       }
     },
     {
