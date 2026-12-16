@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000); pg.wait_for_timeout(1500)
     check("old buttons removed", pg.evaluate("!document.getElementById('btnToggleControls') && !document.getElementById('btnToggleSidebar')"))
-    check("debug button is a small overlay in the graph corner (no bay in the controls)", pg.evaluate("document.getElementById('canvasWrapper').contains(document.getElementById('btnToggleDebug')) && !document.getElementById('btnPrevStep').closest('.recess-bay').contains(document.getElementById('btnToggleDebug'))"))
+    check("debug button sits on the title bay", pg.evaluate("document.getElementById('statusLed').parentElement.contains(document.getElementById('btnToggleDebug'))"))
     pg.click("#btnToggleDebug"); check("debug button still opens the debug drawer", pg.evaluate("!document.getElementById('debugDrawer').classList.contains('hidden')"))
     pg.click("#btnToggleDebug")
     vis = "id=>{const e=document.getElementById(id);const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'}"
@@ -25,7 +25,7 @@ with sync_playwright() as p:
     H0 = pg.evaluate("document.getElementById('collapsibleControlsBody').offsetHeight")
     pg.click("#controlsTab"); pg.wait_for_timeout(200)
     check("clicking the controls tab hides the controls", not pg.evaluate(vis, "searchInput") and pg.evaluate("state.controlsCollapsed"), str(pg.evaluate("(()=>{const b=document.getElementById('collapsibleControlsBody');return [b.className,b.style.cssText,state.controlsCollapsed,getComputedStyle(b).display]})()")))
-    check("plot control bar stays visible", pg.evaluate(vis, "btnPrevStep") and pg.evaluate(vis, "btnPlayTour") and pg.evaluate(vis, "btnToggleDebug"))
+    check("plot control bar stays visible", pg.evaluate(vis, "btnPrevStep") and pg.evaluate(vis, "btnPlayTour") )
     check("tab remains visible", pg.evaluate(vis, "controlsTab"))
     pg.click("#controlsTab"); pg.wait_for_timeout(200)
     check("clicking again restores the controls", pg.evaluate(vis, "searchInput") and not pg.evaluate("state.controlsCollapsed"))
