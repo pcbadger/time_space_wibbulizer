@@ -306,40 +306,69 @@
             font-size: 9px;
             color: var(--panel-highlight);
         }
+        .magnify-lever-track {
+            --lever-position: 100%;
+            position: relative;
+            flex: 1;
+            min-height: 52px;
+            width: 32px;
+            border-radius: 6px;
+            background: var(--control-finish);
+            box-shadow: inset 0 0 0 1px var(--control-rim), inset 0 1px 2px rgb(255 255 255 / 40%);
+        }
+        .magnify-lever-slot {
+            position: absolute;
+            inset: 12px 10px;
+            pointer-events: none;
+            border-radius: 6px;
+            background: var(--recess-bg);
+            box-shadow: inset 0 2px 5px #000c, 0 0 0 1px var(--control-rim);
+        }
+        .magnify-lever-slot::after {
+            content: "";
+            position: absolute;
+            inset-inline: 2px;
+            top: min(50%, var(--lever-position));
+            bottom: calc(100% - max(50%, var(--lever-position)));
+            border-radius: 4px;
+            background: linear-gradient(90deg, #49535a, #e1eef1 38%, #a6b7bf 65%, #455057);
+            box-shadow: 1px 0 2px #000a;
+        }
         .magnify-lever input {
+            --lever-knob: radial-gradient(circle at 32% 24%, #ffc0a4 0%, #ed4e38 30%, #c91d16 65%, #730d0c 100%);
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
             writing-mode: vertical-lr;
             direction: rtl;
             appearance: none;
-            flex: 1;
-            min-height: 0;
-            width: 28px;
-            padding: 3px 0;
-            border: 1px solid var(--control-rim);
-            border-radius: 14px;
-            background:
-                linear-gradient(90deg, var(--panel-shadow), var(--panel-highlight), var(--panel-shadow)) center / 5px calc(100% - 10px) no-repeat,
-                var(--recess-bg);
-            box-shadow: inset 0 2px 5px rgb(0 0 0 / 75%);
+            background: transparent;
             cursor: ns-resize;
             touch-action: none;
         }
+        .magnify-lever input::-webkit-slider-runnable-track { width: 100%; }
         .magnify-lever input::-webkit-slider-thumb {
             appearance: none;
+            box-sizing: border-box;
             width: 24px;
-            height: 15px;
-            border: 1px solid var(--control-rim);
-            border-radius: 5px;
-            background: var(--control-finish);
-            box-shadow: 0 3px 4px rgb(0 0 0 / 65%);
+            height: 24px;
+            margin-left: 4px;
+            border: 1px solid #9c2119;
+            border-radius: 50%;
+            background: var(--lever-knob);
+            box-shadow: 0 3px 4px #0009;
         }
         .magnify-lever input::-moz-range-thumb {
             box-sizing: border-box;
             width: 24px;
-            height: 15px;
-            border: 1px solid var(--control-rim);
-            border-radius: 5px;
-            background: var(--control-finish);
-            box-shadow: 0 3px 4px rgb(0 0 0 / 65%);
+            height: 24px;
+            border: 1px solid #9c2119;
+            border-radius: 50%;
+            background: var(--lever-knob);
+            box-shadow: 0 3px 4px #0009;
         }
         .magnify-lever input:disabled { opacity: .45; cursor: default; }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
@@ -956,7 +985,10 @@
             <div class="flex items-stretch gap-2 flex-1 min-h-0">
                 <div class="magnify-lever recess-bay rounded-lg font-mono-tech">
                     <label for="magnifySlider">MAGNIFY</label>
-                    <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph toward the selected beat">
+                    <div id="magnifyTrack" class="magnify-lever-track">
+                        <span class="magnify-lever-slot" aria-hidden="true"></span>
+                        <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph toward the selected beat">
+                    </div>
                     <output id="magnifyValue" for="magnifySlider">1.0×</output>
                 </div>
                 <div class="recess-bay rounded-lg px-1.5 py-1.5 flex flex-col items-center justify-between shrink-0 w-24 gap-1">
@@ -1364,8 +1396,24 @@
 
         function updateMagnifyLabel() {
             const label = Number(magnifySlider.value).toFixed(1) + "×";
+            const travel = (Number(magnifySlider.value) - 1) / (Number(magnifySlider.max) - 1);
+            document.getElementById("magnifyTrack").style.setProperty("--lever-position", `${100 * (1 - travel)}%`);
             magnifyValue.value = label;
             magnifySlider.setAttribute("aria-valuetext", label);
+        }
+
+        function getMagnifyMarkerScale(scale) {
+            return 1 + 2 * (scale - 1) / (Number(magnifySlider.max) - 1);
+        }
+
+        function syncGraphFadeControl() {
+            const autoFade = !state.zoomActive && Number(magnifySlider.value) > 1;
+            const button = document.getElementById("btnFade");
+            const active = state.fadeEnabled || autoFade;
+            button.className = active ? "phys-btn state-highlight" : "phys-btn state-on";
+            button.setAttribute("aria-pressed", String(active));
+            button.disabled = autoFade;
+            button.title = autoFade ? "Fade is on while Magnify is active" : "Gradually Fade Earlier/Distant Stories";
         }
 
         function getMagnifyTransform(plot, viewport, scale, selectedPoint) {
@@ -1821,6 +1869,7 @@
             canvas.width = w * dpr;
             canvas.height = h * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            syncGraphFadeControl();
             drawChart(w, h);
             window.GraphLordZoom?.refresh();
         }
@@ -1836,6 +1885,8 @@
             ) ?? -1;
             const scale = Number(magnifySlider.value);
             const magnified = scale > 1;
+            const markerScale = getMagnifyMarkerScale(scale);
+            const fadeEnabled = state.fadeEnabled || magnified;
             // Keep projection geometry stable while reclaiming the axis gutters.
             const viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
             const projectBeat = (beat, idx, count) =>
@@ -1854,7 +1905,7 @@
                 const point = project3DPoint(x, y, idx, count, plot);
                 return { px: magnifyX(point.px), py: magnifyY(point.py), zNorm: point.zNorm };
             };
-            graphHitViewport = { width, height };
+            graphHitViewport = { width, height, markerScale };
             const is1963 = state.theme === "1963", is8th = state.theme === "1996-8th", is15th = state.theme === "2023-15th";
             const lwScale = state.lineWidthScale;
             const monoFont = is1963 ? "'Courier Prime', monospace" : (is8th ? "'Cinzel', Georgia, serif" : "'Share Tech Mono', monospace");
@@ -1958,12 +2009,12 @@
                             ctx.save();
                             if (isBranchSel || isBranchHov) {
                                 ctx.beginPath();
-                                ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+                                ctx.arc(cx, cy, 10 * markerScale, 0, Math.PI * 2);
                                 ctx.fillStyle = "rgba(251, 191, 36, 0.28)";
                                 ctx.fill();
                             }
                             ctx.beginPath();
-                            ctx.arc(cx, cy, isEndpoint ? 6.0 : 4.6, 0, Math.PI * 2);
+                            ctx.arc(cx, cy, (isEndpoint ? 6.0 : 4.6) * markerScale, 0, Math.PI * 2);
                             ctx.fillStyle = isEndpoint ? "#fbbf24" : comp.color;
                             ctx.fill();
                             ctx.strokeStyle = "#ffffff";
@@ -1971,10 +2022,10 @@
                             ctx.stroke();
 
                             if (state.showLabels && (isEndpoint || isBranchSel || isBranchHov)) {
-                                ctx.font = (isBranchSel || isBranchHov) ? `bold 10px ${monoFont}` : `9px ${monoFont}`;
+                                ctx.font = isBranchSel || isBranchHov ? `bold ${10 * markerScale}px ${monoFont}` : `${9 * markerScale}px ${monoFont}`;
                                 ctx.fillStyle = isEndpoint ? "#fde68a" : "#e2e8f0";
                                 ctx.textAlign = "left";
-                                ctx.fillText((p.label || `${comp.id} Branch ${pIdx + 1}`).slice(0, 34), cx + 7, cy - 4);
+                                ctx.fillText((p.label || `${comp.id} Branch ${pIdx + 1}`).slice(0, 34), cx + 7 * markerScale, cy - 4 * markerScale);
                             }
                             ctx.restore();
 
@@ -2007,7 +2058,7 @@
 
             const points = activeBeats.map((beat, idx) => {
                 let fadeAlpha = 1.0;
-                if (state.fadeEnabled && activeBeats.length > 1) {
+                if (fadeEnabled && activeBeats.length > 1) {
                     const dist = Math.abs(focusIdx - idx);
                     const normDist = Math.min(1, dist / Math.max(6, totalSpan * 0.65));
                     fadeAlpha = Math.max(0.14, 1.0 - Math.pow(normDist, 0.85) * 0.86);
@@ -2159,26 +2210,26 @@
                 const isStoryMatch = state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
                 const isSearchMatch = Boolean(state.searchIds && state.searchIds.has(pt.beatId));
                 const isUntelevised = pt.category === "untelevised";
-                const depthScale = state.threeDMode ? Math.max(0.75, 1 - pt.zNorm * 0.22) : 1.0;
+                const nodeScale = markerScale * (state.threeDMode ? Math.max(0.75, 1 - pt.zNorm * 0.22) : 1);
                 ctx.save();
                 ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
-                if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * depthScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
+                if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * nodeScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
                 if (isSelected || isHovered || isStoryMatch) {
                     ctx.beginPath();
-                    ctx.arc(pt.px, pt.py, (isStoryMatch && !isSelected ? 9 : 10) * depthScale, 0, Math.PI * 2);
+                    ctx.arc(pt.px, pt.py, (isStoryMatch && !isSelected ? 9 : 10) * nodeScale, 0, Math.PI * 2);
                     ctx.fillStyle = isStoryMatch ? "rgba(251, 191, 36, 0.34)" : "rgba(251, 191, 36, 0.28)";
                     ctx.fill();
                     if (isStoryMatch) { ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.4; ctx.stroke(); }
                 }
                 ctx.beginPath();
-                ctx.arc(pt.px, pt.py, (pt.isRegen ? 6.2 : 5.2) * depthScale, 0, Math.PI * 2);
+                ctx.arc(pt.px, pt.py, (pt.isRegen ? 6.2 : 5.2) * nodeScale, 0, Math.PI * 2);
                 ctx.fillStyle = isUntelevised ? "#070b14" : (pt.isRegen ? "#fde047" : pt.color);
                 ctx.fill();
                 ctx.strokeStyle = isUntelevised ? pt.color : (is15th ? "#000000" : "#ffffff");
                 ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
                 ctx.stroke();
                 const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
-                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
+                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*nodeScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
                 if(state.showLabels && (isSelected || (pt.px>=viewport.left && pt.px<=viewport.right && pt.py>=viewport.top && pt.py<=viewport.bottom))) {
                     labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
@@ -2193,9 +2244,9 @@
                     if(occupied.length>=budget&&!item.selected)break;
                     if(state.labelMode==="key"&&item.priority<70)continue;
                     const p=item.pt, text=`${displayStoryTitle(p.title).split("(")[0].trim()}`;
-                    ctx.font=(item.selected?"bold 10.5px ":"9.5px ")+monoFont;
-                    const w=ctx.measureText(text).width,x=Math.max(viewport.left,Math.min(p.px+8,viewport.right-w)),y=Math.max(viewport.top+12,Math.min(p.py-5,viewport.bottom));
-                    const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13))continue;
+                    ctx.font = item.selected ? `bold ${10.5 * markerScale}px ${monoFont}` : `${9.5 * markerScale}px ${monoFont}`;
+                    const w=ctx.measureText(text).width,x=Math.max(viewport.left,Math.min(p.px+8*markerScale,viewport.right-w)),y=Math.max(viewport.top+12*markerScale,Math.min(p.py-5*markerScale,viewport.bottom));
+                    const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13*markerScale))continue;
                     ctx.fillStyle=item.selected?"#ffffff":"#cbd5e1";ctx.fillText(text,x,y);occupied.push(box);
                 }ctx.restore();
             }
@@ -2402,11 +2453,11 @@
         function findNodeAt(clientX, clientY) {
             const rect = canvas.getBoundingClientRect();
             if (!graphHitViewport || !rect.width || !rect.height) return null;
-            const { width, height } = graphHitViewport;
+            const { width, height, markerScale } = graphHitViewport;
             const x = (clientX - rect.left) * width / rect.width;
             const y = (clientY - rect.top) * height / rect.height;
             if (x < 0 || x > width || y < 0 || y > height) return null;
-            let closest = null, minDist = 18;
+            let closest = null, minDist = Math.max(18, 11 * markerScale);
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);
                 if (d < minDist) { minDist = d; closest = node; }
@@ -3697,9 +3748,9 @@
         document.getElementById("btnPlayTourStaticCompact").addEventListener("click", () => toggleTour(false));
         document.getElementById("btnPulseTraceCompact").addEventListener("click", togglePulse);
 
-        document.getElementById("btnFade").addEventListener("click", (e) => {
+        document.getElementById("btnFade").addEventListener("click", () => {
             state.fadeEnabled = !state.fadeEnabled;
-            e.currentTarget.className = state.fadeEnabled ? "phys-btn state-highlight" : "phys-btn state-on";
+            syncGraphFadeControl();
             resizeAndRender();
         });
 
@@ -4652,7 +4703,7 @@
                 if(curveButton){curveButton.className="phys-btn state-highlight";curveButton.title="Zoom: toggle curved or straight trajectories";}
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
-                panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
+                panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
                 el("lineWidthSlider").parentElement.style.display="none";el("pulseSpeedSlider").max="15";el("pulseSpeedSlider").style.width="5.5rem";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
