@@ -3,25 +3,27 @@
 Beats left unknown by the first pass: 1998, in 1808 stories plus 19 untitled beats (see broad_class_untitled_v1.csv).
 
 Stories with a wiki page found: 1343; with no page: 465.
-Stories fully resolved: 430 (455 beats).
-Setting known but species or era open: 258 stories.
-Mixed earth/space: 72 stories. Still unknown setting: 1048 stories (1163 beats).
+Stories fully resolved: 437 (462 beats).
+Setting known but species or era open: 250 stories.
+Mixed earth/space: 73 stories. Still unknown setting: 1048 stories (1163 beats).
 
 ## Result by setting / species / era (stories)
 
 * unknown / - / -: 1048
-* space / unknown / -: 225
-* earth / - / present: 199
+* space / unknown / -: 216
+* earth / - / present: 202
 * space / alien / present: 89
-* mixed / - / -: 70
-* space / human / future: 58
+* mixed / - / -: 71
+* space / human / future: 59
 * earth / - / future: 50
 * earth / - / past: 27
 * earth / - / unknown: 20
 * space / alien / unknown: 13
-* space / alien / future: 6
+* space / alien / future: 8
 * mixed / - / present: 2
 * space / alien / past: 1
+* space / alien / -: 1
+* outside / - / -: 1
 
 ## Unknown setting by media (stories)
 
