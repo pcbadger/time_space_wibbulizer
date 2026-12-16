@@ -199,7 +199,9 @@ for idx, (m, s) in enumerate(zip(M, S)):
 
 # carry every old JSON beat not used as a base, so nothing is lost
 import os
-TYPICAL_Y = {}
+# Fixed Vortex point per Doctor key for the typical-placement proxy (The Dude, 16 Dec 2026; fixed table, so it does not depend on the order beats are met): band -3, from -3.99 in steps of 0.02
+TYPICAL_ORDER = ['1st Doctor','2nd Doctor','3rd Doctor','4th Doctor','5th Doctor','6th Doctor','7th Doctor','8th Doctor','War Doctor','9th Doctor','10th Doctor','11th Doctor','12th Doctor','13th Doctor','Fugitive Doctor','14th Doctor','15th Doctor','','Alternative first Doctor','Alternative ninth Doctor','Alternative third Doctor','Cinematic Doctor (Peter Cushing)','Doctor of War','Future Merlin Doctor','Future Variant','Meta-Crisis Doctor','Other alternative realities and divergent timelines','Other potential future Doctors','Pragmatic future Doctor','Shalka Doctor','The Curator','The Valeyard','Theatrical future Doctors','Unbound Doctor','apocrypha']
+TYPICAL_Y = {n: round(-3.99 + 0.02 * i, 3) for i, n in enumerate(TYPICAL_ORDER)}
 DROP_NEW = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_new_beats_v1.csv', encoding='utf-8-sig'))} if os.path.exists(D + 'dropped_new_beats_v1.csv') else set()
 DROPPED = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_old_beats_v1.csv', encoding='utf-8-sig'))}
 carried = 0
@@ -501,14 +503,6 @@ for fname in sorted(out):
     elif fname == 'variants_apocrypha.json': h['doctor'] = 'Variant Doctors and apocrypha'
     cb = h.pop('companionBranches', None)
     beats = [b for b in beats if b['id'] not in DROP_NEW]
-    # The Dude, 16 Dec 2026: a Doctor's "typical placement" exists only in the Vortex (band -3), one point per Doctor; unknown locations are not scattered over Earth bands
-    for b in beats:
-        loc0 = b.get('location') or ''
-        if "typical placement" in loc0 or 'inferred: median of all existing beats' in loc0:
-            dn = b.get('doctor') or ''
-            if dn not in TYPICAL_Y: TYPICAL_Y[dn] = round(-3.99 + 0.02 * len(TYPICAL_Y), 3)
-            b['y'] = TYPICAL_Y[dn]; b['location'] = 'Unknown location (inferred: ' + (dn + "'s typical placement" if dn else 'typical placement') + ', in the Vortex)'
-            b.setdefault('v2', {})['locationSource'] = "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)"
     for b in beats:
         if b['id'] not in applied_corr:   # beats created after the main correction pass (split beats, PDA a/b splits)
             for field, val in CORR.get(b['id'], []):
@@ -516,6 +510,15 @@ for fname in sorted(out):
                 else: b[field] = val
                 applied_corr.add(b['id'])
             if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
+        loc0 = b.get('location') or ''
+        if ("typical placement" in loc0 or 'inferred: median of all existing beats' in loc0) and not any(f in ('y', 'location') for f, _ in CORR.get(b['id'], [])):
+            # unknown location: a display proxy in the Vortex, one fixed point per Doctor key (not a scene set in the Vortex); runs after all corrections
+            dn = b.get('doctor') or ''
+            if dn not in TYPICAL_Y: TYPICAL_Y[dn] = round(-3.99 + 0.02 * len(TYPICAL_Y), 3); print('NOTE: Doctor key not in TYPICAL_ORDER:', repr(dn))
+            b['y'] = TYPICAL_Y[dn]; b['location'] = 'Unknown location (inferred: ' + (dn + "'s typical placement" if dn else 'typical placement') + ', in the Vortex)'
+            vv = b.setdefault('v2', {}); vv['locationSource'] = 'typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)'; vv['unknownLocationProxy'] = True
+        if (b.get('v2') or {}).get('unknownLocationProxy'):
+            assert b['y'] == TYPICAL_Y[b.get('doctor') or ''] and 'in the Vortex)' in b['location'], 'Vortex proxy out of line: ' + b['id']
         if b.get('y') is not None:
             pl, why = _placement(b); b.setdefault('v2', {})['placement'] = pl
             PLACEMENT_ROWS.append((round(float(b['y']), 3), pl, b['location'], why))
