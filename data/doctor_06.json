@@ -15136,10 +15136,10 @@
       "category": "tv",
       "location": "Inside the TARDIS (Vortex)",
       "y": -3.0,
-      "year": 1804.0,
-      "yearLabel": "~1804 (inferred, not a story date)",
+      "year": 2214.73,
+      "yearLabel": "~2215 (INTERPOLATED, midway between Dimensions in Time 1966.45 and The Day of the Doctor (Sixth Doctor) 2463; entirely in the TARDIS, no stated date; recalibrate when the chronology changes)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "confident",
       "flags": [
         "tv"
       ],
@@ -15153,16 +15153,21 @@
         "locationStatus": "inferred",
         "locationSource": "ruling: entirely inside the TARDIS (wiki infobox setting) -> Vortex band -3 (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Voyage to the New World\" and \"The Lost Dimension\" in the master order",
+        "dateSource": "interpolated midway between the Sixth Doctor stories before and after it in the master order (Dimensions in Time 1966.45, The Day of the Doctor 2463); The Dude ruling 16 Dec 2026; the earlier 1804 was a placeholder",
         "multiDoctorStory": true,
         "corrected": [
           "location",
           "y",
-          "v2.locationSource"
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
-        "dateOffsetDerived": false
+        "dateOffsetDerived": true
       }
     },
     {

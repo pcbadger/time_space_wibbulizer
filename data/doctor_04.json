@@ -20341,10 +20341,10 @@
       "category": "tv",
       "location": "Inside the TARDIS (Vortex)",
       "y": -3.0,
-      "year": 2965.0,
-      "yearLabel": "~2965 (inferred, not a story date)",
+      "year": 3714.0,
+      "yearLabel": "~3714 (INTERPOLATED, midway between The Androids of Tara 2378 and The Power of Kroll 5050; entirely in the TARDIS, no stated date; recalibrate when the chronology changes)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "confident",
       "flags": [
         "tv"
       ],
@@ -20358,11 +20358,16 @@
         "locationStatus": "inferred",
         "locationSource": "ruling: entirely inside the TARDIS (wiki infobox setting) -> Vortex band -3 (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Androids of Tara\" and \"Falls the Shadow\" in the master order",
+        "dateSource": "interpolated midway between the Fourth Doctor stories before and after it in the master order (The Androids of Tara 2378, The Power of Kroll 5050); The Dude ruling 16 Dec 2026 (wiki \"Non-DWU\" tag is wrong for this story)",
         "corrected": [
           "location",
           "y",
-          "v2.locationSource"
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
         ],
         "pass2Cast": "fan wiki | listing: Merry Christmas Doctor Who (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3761577; match: doctor+title+media",
         "sceneAnalysis": "whole story",

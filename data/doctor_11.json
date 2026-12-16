@@ -25521,10 +25521,10 @@
       "category": "tv",
       "location": "Inside the TARDIS (Vortex)",
       "y": -3.0,
-      "year": 1997.12,
-      "yearLabel": "1997.12 (set entirely in the TARDIS: interpolated between Dead Man's Hand and Normality; Tardis Wiki category; plotting placeholder, not a story date)",
+      "year": 3606.95,
+      "yearLabel": "~3607 (INTERPOLATED, midway between The Name of the Doctor 5200 and The Day of the Doctor 2013.89; entirely in the TARDIS, no stated date; recalibrate when the chronology changes)",
       "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "confident",
       "flags": [
         "tv"
       ],
@@ -25537,13 +25537,18 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "ruling: entirely inside the TARDIS (wiki infobox setting) -> Vortex band -3 (The Dude, 16 Dec 2026)",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: The History of the Doctor (TV story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-20261214095252.xml rev 3631822; match: doctor+title+media",
+        "dateStatus": "interpolated",
+        "dateSource": "interpolated midway between the Eleventh Doctor stories before and after it in the master order (The Name of the Doctor 5200, The Day of the Doctor 2013.89); The Dude ruling 16 Dec 2026; the earlier 1997.12 was a placeholder",
         "notes": "wiki page \"The History of the Doctor (TV story)\" (Tardis-20261214095252.xml rev 3631822); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "corrected": [
           "location",
           "y",
-          "v2.locationSource"
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
         ],
         "pass2Cast": "fan wiki | listing: The History of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3631822; match: doctor+title+media",
         "sceneAnalysis": "whole story",
