@@ -310,6 +310,8 @@
             --lever-position: 100%;
             --lever-knob-scale: 1;
             --lever-fade-direction: to bottom;
+            --lever-shaft-top-inset: 2px;
+            --lever-shaft-bottom-inset: 2px;
             position: relative;
             flex: 1;
             min-height: 52px;
@@ -329,11 +331,17 @@
         .magnify-lever-slot::after {
             content: "";
             position: absolute;
-            inset-inline: 2px;
+            inset-inline: 0;
             top: min(50%, var(--lever-position));
             bottom: calc(100% - max(50%, var(--lever-position)));
             border-radius: 4px;
             background: linear-gradient(90deg, #49535a, #e1eef1 38%, #a6b7bf 65%, #455057);
+            clip-path: polygon(
+                var(--lever-shaft-top-inset) 0,
+                calc(100% - var(--lever-shaft-top-inset)) 0,
+                calc(100% - var(--lever-shaft-bottom-inset)) 100%,
+                var(--lever-shaft-bottom-inset) 100%
+            );
             mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #000 20%);
         }
         .magnify-lever input {
@@ -1400,21 +1408,28 @@
 
         function getLeverAppearance(travel) {
             const midpointWeight = Math.sin(Math.PI * travel) ** 2;
+            const knobAbovePivot = travel > 0.5;
+            // The shaft starts 8 px wide and grows to 12 px at the knob.
+            const knobEndInset = 2 * (1 - midpointWeight);
             return {
                 position: 100 * (1 - travel),
-                knobScale: 1 + 2 * midpointWeight,
-                fadeDirection: travel > 0.5 ? "to top" : "to bottom"
+                knobScale: 1 + 0.5 * midpointWeight,
+                fadeDirection: knobAbovePivot ? "to top" : "to bottom",
+                shaftTopInset: knobAbovePivot ? knobEndInset : 2,
+                shaftBottomInset: knobAbovePivot ? 2 : knobEndInset
             };
         }
 
         function updateMagnifyLabel() {
             const label = Number(magnifySlider.value).toFixed(1) + "×";
             const travel = (Number(magnifySlider.value) - 1) / (Number(magnifySlider.max) - 1);
-            const { position, knobScale, fadeDirection } = getLeverAppearance(travel);
+            const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset } = getLeverAppearance(travel);
             const track = document.getElementById("magnifyTrack");
             track.style.setProperty("--lever-position", `${position}%`);
             track.style.setProperty("--lever-knob-scale", knobScale);
             track.style.setProperty("--lever-fade-direction", fadeDirection);
+            track.style.setProperty("--lever-shaft-top-inset", `${shaftTopInset}px`);
+            track.style.setProperty("--lever-shaft-bottom-inset", `${shaftBottomInset}px`);
             magnifyValue.value = label;
             magnifySlider.setAttribute("aria-valuetext", label);
         }
