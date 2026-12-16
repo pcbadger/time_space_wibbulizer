@@ -392,8 +392,9 @@
         }
         .magnify-lever input:disabled { opacity: .45; cursor: default; }
         /* Emoji toggle states (The Dude, 16 Dec 2026): resting = normal, lit = illuminated, dim = faded */
-        .tog-dim { opacity: .38; filter: grayscale(.7); }
-        .tog-lit { opacity: 1; filter: drop-shadow(0 0 4px #fde047) brightness(1.3); }
+        .tog-dim .tog-glyph { opacity: .38; filter: grayscale(.7); }
+        .tog-lit { box-shadow: inset 0 0 0 2px #fde047, 0 0 6px rgba(253,224,71,.65); }
+        .tog-lit .tog-glyph { filter: brightness(1.3); }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
@@ -427,7 +428,7 @@
                             DOCTORS 1–15 + SPIN-OFFS • 9 CATEGORIES + 3D BRAID
                         </p>
                     </div>
-                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Debug tools (Load CSS / Load JSON / portraits)">🐞</button>
+                    <button id="btnToggleDebug" aria-expanded="false" aria-controls="debugDrawer" aria-label="Debug tools" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Debug tools (Load CSS / Load JSON / portraits)">🐞</button>
                     <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
                     <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
                     <div id="debugDrawer" class="hidden flex-col items-stretch gap-1 p-1 rounded-lg border border-slate-600" style="position:absolute;left:0;top:100%;margin-top:4px;z-index:70;background:rgba(2,6,23,.95);min-width:11rem">
@@ -664,14 +665,14 @@
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
                     <button id="btnSoniHarmony" class="phys-btn state-on" title="Sonification: Crew Chords & Regeneration/Event Swells (Plot & Pulse)">🎶</button>
-                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: click to cycle auto, all, none" class="console-key bg-sky-700 text-white">🏷️</button>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="console-key bg-sky-700 text-white"><span class="tog-glyph">🏷️</span></button>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
                         <span class="font-mono-tech text-[9px] text-amber-300">SPD:</span>
                         <input id="pulseSpeedSlider" type="range" min="0.05" max="3.0" step="0.05" value="0.22" class="w-11 accent-amber-400 cursor-pointer h-1.5">
                         <span id="pulseSpeedVal" class="font-mono-tech text-[9px] text-amber-300 w-7 text-right">0.22×</span>
                     </div>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: click to cycle thin, medium, thick" class="console-key bg-slate-800 text-sky-300">✏️</button>
+                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="console-key bg-slate-800 text-sky-300"><span class="tog-glyph">✏️</span></button>
                     </div>
                 </div>
 
@@ -2748,8 +2749,15 @@
             else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) - 0.5); }
         });
 
+        // Debug tools put themselves away once something has been loaded (The Dude, 16 Dec 2026).
+        window.hideDebugTools = () => {
+            state.debugOpen = false;
+            const drawer = document.getElementById("debugDrawer"); drawer.classList.add("hidden"); drawer.classList.remove("flex");
+            const b = document.getElementById("btnToggleDebug"); b.setAttribute("aria-expanded", "false"); b.hidden = true; b.style.display = "none";
+        };
         document.getElementById("btnToggleDebug").addEventListener("click", (e) => {
             state.debugOpen = !state.debugOpen;
+            e.currentTarget.setAttribute("aria-expanded", String(state.debugOpen));
             const drawer = document.getElementById("debugDrawer");
             drawer.classList.toggle("hidden", !state.debugOpen);
             drawer.classList.toggle("flex", state.debugOpen);
@@ -3153,12 +3161,13 @@
             if (merged.length > 0) applyLoadedBeatArray(merged, files.length === 1 ? files[0].name.toUpperCase() : `${files.length} DOCTOR JSON FILES`, branches);
             const lc = document.getElementById("lastControl");
             if (lc) lc.textContent = merged.length > 0 ? `LOAD JSON: ${merged.length} beats from ${files.length - jsonFailed} file(s)` + (jsonFailed ? `, ${jsonFailed} unreadable` : "") : "LOAD JSON: no beats found in the chosen file(s)";
+            if (merged.length > 0) window.hideDebugTools();
             e.target.value = "";
         });
 
         const btnLoadCss = document.getElementById("btnLoadCss"), cssFileInput = document.getElementById("cssFileInput");
         btnLoadCss.addEventListener("click", () => cssFileInput.click());
-        cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) applyLoadedThemeCss(await file.text()); });
+        cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) { applyLoadedThemeCss(await file.text()); window.hideDebugTools(); } });
 
         document.getElementById("btnZoomFull").addEventListener("click", () => { state.zoomMode = "full"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
         document.getElementById("btnZoomCore").addEventListener("click", () => { state.zoomMode = "core"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
@@ -3944,7 +3953,7 @@
             const cur = LINE_WIDTHS.findIndex((w) => w[0] === e.currentTarget.dataset.width);
             const next = LINE_WIDTHS[(cur + 1) % LINE_WIDTHS.length];
             e.currentTarget.dataset.width = next[0]; e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next[2]) e.currentTarget.classList.add(next[2]);
-            e.currentTarget.setAttribute("aria-label", "Line width: " + next[0]);
+            e.currentTarget.setAttribute("aria-label", "Line width: " + next[0]); e.currentTarget.title = "Line width: " + next[0] + " (click to cycle thin, medium, thick)";
             state.lineWidthScale = next[1];
             resizeAndRender();
         });
@@ -4115,7 +4124,7 @@
             e.currentTarget.dataset.mode = next;
             state.showLabels = next !== "none"; state.labelMode = next === "none" ? "auto" : next;
             e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next === "all") e.currentTarget.classList.add("tog-lit"); if (next === "none") e.currentTarget.classList.add("tog-dim");
-            e.currentTarget.setAttribute("aria-label", "Labels: " + next);
+            e.currentTarget.setAttribute("aria-label", "Labels: " + next); e.currentTarget.title = "Labels: " + next + " (click to cycle auto, all, none)";
                         resizeAndRender();
         });
 
@@ -4379,7 +4388,7 @@
             }
             picker.addEventListener("change",()=>{
                 const entries=Array.from(picker.files||[]).filter(file=>/^image\/(png|jpeg|webp|gif)$/i.test(file.type)&&file.size<=10*1024*1024).map(file=>({file,key:portraitFileKey(file.name)})).filter(e=>e.key);
-                enqueuePortraits(entries,true);picker.value="";
+                enqueuePortraits(entries,true);picker.value="";if(entries.length&&window.hideDebugTools)window.hideDebugTools();
             });
             fetch("assets/portraits/manifest.json").then(r=>r.ok?r.json():[]).then(files=>{
                 if(!Array.isArray(files))return;
