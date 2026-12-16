@@ -13417,8 +13417,8 @@
       "era": "Audio • The Paternoster Gang",
       "title": "The Houseguest",
       "location": "Number 13 Paternoster Row in Victorian London",
-      "year": 1895.0,
-      "yearLabel": "the 1890s (midpoint 1895.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~Victorian era (1837 to 1901)",
+      "year": 1894.5,
+      "yearLabel": "~1894.50 (PLACED: Paternoster Gang order from Talons +2 years (1892.5); wiki 1889/1890/1890s are within ten years so the bearing wins; plotting proxy, not a story date)",
       "y": 1.086,
       "event": "[🎧] The Paternoster Gang: Dec 2024",
       "note": "Big Finish audio: The Paternoster Gang, Dec 2024. Set in Number 13 Paternoster Row in Victorian London.",
@@ -13431,7 +13431,7 @@
       "conformedDataset": true,
       "storyId": "row1747",
       "window": "F",
-      "dateConfidence": "medium",
+      "dateConfidence": "ruling",
       "locationConfidence": "medium",
       "v2": {
         "masterRow": "Second Doctor #309",
@@ -13444,16 +13444,23 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat row1747",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat row1747",
+        "dateStatus": "interpolated",
+        "dateSource": "The Dude ruling 16 Dec 2026 (Paternoster bearing)",
+        "dateBeforeCorrection": "1895.0 the 1890s (midpoint 1895.0, plotting proxy); Tardis Wiki, story-level, scene not checked; replaces ~Victorian era (1837 to 1901)",
         "corrected": [
           "year",
           "yearLabel",
-          "y"
+          "y",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateOffsetDerived": true,
         "placement": "deliberate"
       }
     },
