@@ -2163,7 +2163,16 @@
                 }
             }
 
+            // Skip segments that lie wholly outside the drawing area (they cost 16 spline samples each when curved)
+            const cullMargin = 24 * (markerScale || 1);
+            const segmentOnScreen = (seg) => {
+                const a = seg.p1, b = seg.p2;
+                const slack = (state.curveMode ? 0.6 * Math.hypot(b.px - a.px, b.py - a.py) : 0) + cullMargin;
+                return !(Math.max(a.px, b.px) < viewport.left - slack || Math.min(a.px, b.px) > viewport.right + slack ||
+                         Math.max(a.py, b.py) < viewport.top - slack || Math.min(a.py, b.py) > viewport.bottom + slack);
+            };
             segPaths.forEach((seg) => {
+                if (scale > 1 && !segmentOnScreen(seg)) return;
                 const prevPt = seg.p1;
                 const pt = seg.p2;
                 const isStorySeg = state.highlightedStoryName && getStoryBaseName(prevPt.title) === state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
