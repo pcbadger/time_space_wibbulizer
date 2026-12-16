@@ -28,6 +28,27 @@ with sync_playwright() as p:
     check("readout names the control and its state", any(w in pg.text_content("#lastControl") for w in ("ON", "OFF", "HIGHLIGHT")), pg.text_content("#lastControl"))
     pg.evaluate("s=document.getElementById('spaceFocusSlider');s.value=3;s.dispatchEvent(new Event('input',{bubbles:true}))")
     check("readout follows a slider", "SPACE FOCUS" in pg.text_content("#lastControl"), pg.text_content("#lastControl"))
+    check("retired controls removed", pg.locator("#spaceFocalSelect,#btnSpaceCenterLock,#btnAxisToggleXZ,#spaceAnchorSlider,#timeAnchorSlider").count() == 0)
+    check("long status leaves Doctor selector fixed", pg.evaluate("""() => {
+        const box = document.getElementById('lastControl'), doctors = document.getElementById('doctorControlBay');
+        const before = doctors.getBoundingClientRect(), old = box.textContent;
+        box.textContent = 'CONTROL: ' + 'long message '.repeat(60);
+        const after = doctors.getBoundingClientRect();
+        box.textContent = old;
+        return before.x === after.x && before.y === after.y && box.clientHeight === 28;
+    }"""))
+    check("time and depth adjust independently, with 3D enabled", pg.evaluate("""() => {
+        for (const [id, value] of [['timeFocusSlider', .35], ['zFocusSlider', .5]]) {
+            const slider = document.getElementById(id);
+            slider.value = value;
+            slider.dispatchEvent(new Event('input', {bubbles:true}));
+        }
+        return state.threeDMode && state.baseTimeFocusT === .35 && state.baseZFocusT === .5
+            && document.getElementById('zFocusTrack').style.getPropertyValue('--lever-knob-scale') === '1.5';
+    }"""))
+    pg.evaluate("document.getElementById('btnResetFocus').click()")
+    check("reset clears both axes", pg.evaluate("state.baseTimeFocusT === 0 && state.baseZFocusT === 0 && document.getElementById('zFocusSlider').value === '0'"))
+    pg.evaluate("if (state.threeDMode) document.getElementById('btn3D').click()")
     pg.click("#btnToggleDebug")
     check("debug tools drop down from the title bay button", pg.evaluate("(()=>{const d=document.getElementById('debugDrawer');return !d.classList.contains('hidden')&&document.getElementById('statusLed').parentElement.contains(d)&&getComputedStyle(d).position==='absolute'})()"))
     for sel, word in (("#btnDoc3", "DOCTOR"), ("#btnNextStep", "NEXT")):
