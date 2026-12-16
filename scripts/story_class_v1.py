@@ -188,6 +188,41 @@ def main():
         c = classify_text("", body, ptypes, limit=60000)
         if c["setting"] in ("earth", "space", "outside"):
             r.update(setting=c["setting"], species=c["species"], era=c["era"], mid=c["mid"], conf="low (story text)", evidence="story text: " + "; ".join(c["ev"]), page=r["page"] or "(text: " + lab[:60] + ")")
+    # Adaptation links (adaptation_links_v1.csv): an adaptation is reference material for its parent, so the pair is one story and
+    # shares one class. Rulings are applied first, then classes flow across links until nothing changes.
+    rul = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(OUT, "broad_class_rulings_v1.csv")))}
+    for r in rows:
+        for bid in r["beats"].split("; "):
+            if bid in rul:
+                g = rul[bid]; r.update(setting=g["setting"], species=g["species"], era=g["era"], conf="ruling", evidence=g["source"] + ": " + g["note"][:90], mid="")
+    byid = {b["id"]: b for b in allb}
+    row_of = {bid: r for r in rows for bid in r["beats"].split("; ")}
+    links = list(csv.DictReader(open(os.path.join(OUT, "adaptation_links_v1.csv"))))
+    nb_ = collections.defaultdict(set)
+    for l in links: nb_[l["adaptation beat"]].add(l["parent beat"]); nb_[l["parent beat"]].add(l["adaptation beat"])
+    full = lambda r: r["setting"] == "outside" or (r["setting"] == "earth" and r["era"] in ("past", "present", "future")) or (r["setting"] == "space" and r["species"] == "human") or (r["setting"] == "space" and r["species"] == "alien" and r["era"] in ("past", "present", "future"))
+    def strong_class(b):
+        if b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy"): return None
+        c = bc.classify(b, ptypes)
+        if c["setting"] not in ("earth", "space", "outside"): return None
+        y = b.get("year"); era = c["era"] or (bc.era_of(y) if isinstance(y, (int, float)) and abs(y) < 10 ** 6 else "")
+        return dict(setting=c["setting"], species=c["species"], era=era if c["setting"] != "outside" else "")
+    inherited = 0
+    for _ in range(3):
+        for r in rows:
+            if full(r) or r["conf"] == "ruling": continue
+            best = None
+            for bid in r["beats"].split("; "):
+                for o in nb_.get(bid, ()):
+                    if o in row_of and row_of[o] is not r and full(row_of[o]): cand = (row_of[o]["setting"], row_of[o]["species"], row_of[o]["era"], "linked story " + row_of[o]["title"][:40])
+                    elif o in byid and o not in row_of:
+                        sc = strong_class(byid[o])
+                        cand = (sc["setting"], sc["species"], sc["era"], "well-placed parent/adaptation " + byid[o]["title"][:40]) if sc and (sc["setting"] == "outside" or sc["era"] or (sc["setting"] == "space" and sc["species"] == "human")) else None
+                    else: cand = None
+                    if cand and (best is None or cand[3].startswith("well")): best = cand
+            if best:
+                r.update(setting=best[0], species=best[1], era=best[2], conf="inherited via adaptation link", evidence="inherited from " + best[3]); inherited += 1
+    print("inherited through adaptation links:", inherited)
     # The Dude's rulings override everything (docs/eyespider_combined_list/broad_class_rulings_v1.csv)
     rul = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(OUT, "broad_class_rulings_v1.csv")))}
     for r in rows:
