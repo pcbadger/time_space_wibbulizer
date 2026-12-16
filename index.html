@@ -328,7 +328,14 @@
             background: var(--recess-bg);
             box-shadow: inset 0 2px 5px #000c, 0 0 0 1px var(--control-rim);
         }
-        .magnify-lever-slot::after {
+        .magnify-lever-shaft {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            /* Cast the shadow from the masked shaft onto the surrounding plate. */
+            filter: drop-shadow(2px 2px 1.5px rgb(0 0 0 / 55%));
+        }
+        .magnify-lever-shaft::after {
             content: "";
             position: absolute;
             inset-inline: -6px;
@@ -998,7 +1005,9 @@
                 <div class="magnify-lever recess-bay rounded-lg font-mono-tech">
                     <label for="magnifySlider">MAGNIFY</label>
                     <div id="magnifyTrack" class="magnify-lever-track">
-                        <span class="magnify-lever-slot" aria-hidden="true"></span>
+                        <span class="magnify-lever-slot" aria-hidden="true">
+                            <span class="magnify-lever-shaft"></span>
+                        </span>
                         <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph toward the selected beat">
                     </div>
                     <output id="magnifyValue" for="magnifySlider">1.0×</output>
