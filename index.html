@@ -308,6 +308,8 @@
         }
         .magnify-lever-track {
             --lever-position: 100%;
+            --lever-knob-scale: 1;
+            --lever-fade-direction: to bottom;
             position: relative;
             flex: 1;
             min-height: 52px;
@@ -332,7 +334,7 @@
             bottom: calc(100% - max(50%, var(--lever-position)));
             border-radius: 4px;
             background: linear-gradient(90deg, #49535a, #e1eef1 38%, #a6b7bf 65%, #455057);
-            box-shadow: 1px 0 2px #000a;
+            mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #000 20%);
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, #ffc0a4 0%, #ed4e38 30%, #c91d16 65%, #730d0c 100%);
@@ -360,6 +362,7 @@
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
+            transform: scale(var(--lever-knob-scale));
         }
         .magnify-lever input::-moz-range-thumb {
             box-sizing: border-box;
@@ -369,6 +372,7 @@
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
+            transform: scale(var(--lever-knob-scale));
         }
         .magnify-lever input:disabled { opacity: .45; cursor: default; }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
@@ -1394,10 +1398,23 @@
             resizeAndRender();
         });
 
+        function getLeverAppearance(travel) {
+            const midpointWeight = Math.sin(Math.PI * travel) ** 2;
+            return {
+                position: 100 * (1 - travel),
+                knobScale: 1 + 2 * midpointWeight,
+                fadeDirection: travel > 0.5 ? "to top" : "to bottom"
+            };
+        }
+
         function updateMagnifyLabel() {
             const label = Number(magnifySlider.value).toFixed(1) + "×";
             const travel = (Number(magnifySlider.value) - 1) / (Number(magnifySlider.max) - 1);
-            document.getElementById("magnifyTrack").style.setProperty("--lever-position", `${100 * (1 - travel)}%`);
+            const { position, knobScale, fadeDirection } = getLeverAppearance(travel);
+            const track = document.getElementById("magnifyTrack");
+            track.style.setProperty("--lever-position", `${position}%`);
+            track.style.setProperty("--lever-knob-scale", knobScale);
+            track.style.setProperty("--lever-fade-direction", fadeDirection);
             magnifyValue.value = label;
             magnifySlider.setAttribute("aria-valuetext", label);
         }
