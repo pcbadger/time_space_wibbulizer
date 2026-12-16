@@ -3,6 +3,7 @@
 (novelisation, audio adaptation, comic adaptation). The best-placed beat is the parent; the others are references to it.
 Independent versions (different Doctors, same title) are excluded: Ultimate Adventure, Human Nature, The Lodger, Star Beast
 (The Dude, 16 Dec 2026: "I'm 99% sure those are the only ones").
+Known and accepted limit (The Dude, 16 Dec 2026): two different stories can share a title, Doctor and medium (for example two Fourth Doctor annual stories called "A New Life"); those are rare and are ignored here. Links are only made across different media, so same-medium pairs are never linked.
 Writes docs/eyespider_combined_list/adaptation_links_v1.csv. Run from repo root: python3 -I scripts/adaptation_links_v1.py"""
 import csv, os, re, collections, sys
 sys.path.insert(0, os.path.join(os.getcwd(), "scripts"))
