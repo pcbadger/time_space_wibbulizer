@@ -275,8 +275,121 @@
         }
         .hex-crystal-pulse { animation: rotorPulse 3.2s ease-in-out infinite; }
 
-        .edge-tab { background:#334155; color:#7dd3fc; border:1px solid rgba(148,163,184,.6); font-size:10px; line-height:1; cursor:pointer; padding:0; touch-action:none; user-select:none; z-index:40; }
-        .edge-tab:hover { background:#475569; }
+        .edge-tab, .magnify-lever {
+            --control-finish: linear-gradient(var(--panel-highlight), var(--panel-bg) 55%, var(--panel-shadow));
+            --control-rim: color-mix(in srgb, var(--seam-accent), var(--panel-shadow) 45%);
+        }
+        .edge-tab {
+            background: var(--control-finish);
+            color: var(--text-primary);
+            border: 1px solid var(--control-rim);
+            box-shadow: inset 0 1px rgb(255 255 255 / 25%), 0 2px 3px rgb(0 0 0 / 45%);
+            font-size: 10px;
+            line-height: 1;
+            padding: 0;
+            touch-action: none;
+            user-select: none;
+            z-index: 40;
+        }
+        .edge-tab:hover { background: var(--panel-highlight); }
+        .edge-tab:focus-visible, .magnify-lever input:focus-visible {
+            outline: 2px solid var(--seam-accent);
+            outline-offset: 2px;
+        }
+        .magnify-lever {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex: 0 0 3rem;
+            padding: 6px 2px;
+            font-size: 9px;
+            color: var(--panel-highlight);
+        }
+        .magnify-lever-track {
+            --lever-position: 100%;
+            --lever-knob-scale: 1;
+            --lever-fade-direction: to bottom;
+            --lever-shaft-top-inset: 8px;
+            --lever-shaft-bottom-inset: 8px;
+            position: relative;
+            flex: 1;
+            min-height: 52px;
+            width: 32px;
+            border-radius: 6px;
+            background: var(--control-finish);
+            box-shadow: inset 0 0 0 1px var(--control-rim), inset 0 1px 2px rgb(255 255 255 / 40%);
+        }
+        .magnify-lever-slot {
+            position: absolute;
+            inset: 12px 10px;
+            pointer-events: none;
+            border-radius: 6px;
+            background: var(--recess-bg);
+            box-shadow: inset 0 2px 5px #000c, 0 0 0 1px var(--control-rim);
+        }
+        .magnify-lever-shaft {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            /* Cast the shadow from the masked shaft onto the surrounding plate. */
+            filter: drop-shadow(2px 2px 1.5px rgb(0 0 0 / 82.5%));
+        }
+        .magnify-lever-shaft::after {
+            content: "";
+            position: absolute;
+            inset-inline: -6px;
+            top: min(50%, var(--lever-position));
+            bottom: calc(100% - max(50%, var(--lever-position)));
+            border-radius: 4px;
+            background: linear-gradient(90deg, #49535a, #e1eef1 38%, #a6b7bf 65%, #455057);
+            clip-path: polygon(
+                var(--lever-shaft-top-inset) 0,
+                calc(100% - var(--lever-shaft-top-inset)) 0,
+                calc(100% - var(--lever-shaft-bottom-inset)) 100%,
+                var(--lever-shaft-bottom-inset) 100%
+            );
+            mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #00000028 5%, #0008 10%, #000000d9 15%, #000 20%);
+        }
+        .magnify-lever input {
+            --lever-knob: radial-gradient(circle at 32% 24%, #ffc0a4 0%, #ed4e38 30%, #c91d16 65%, #730d0c 100%);
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            writing-mode: vertical-lr;
+            direction: rtl;
+            appearance: none;
+            background: transparent;
+            cursor: ns-resize;
+            touch-action: none;
+        }
+        .magnify-lever input::-webkit-slider-runnable-track { width: 100%; }
+        .magnify-lever input::-webkit-slider-thumb {
+            appearance: none;
+            box-sizing: border-box;
+            width: 24px;
+            height: 24px;
+            margin-left: 4px;
+            border: 1px solid #9c2119;
+            border-radius: 50%;
+            background: var(--lever-knob);
+            box-shadow: 0 3px 4px #0009;
+            transform: scale(var(--lever-knob-scale));
+        }
+        .magnify-lever input::-moz-range-thumb {
+            box-sizing: border-box;
+            width: 24px;
+            height: 24px;
+            border: 1px solid #9c2119;
+            border-radius: 50%;
+            background: var(--lever-knob);
+            box-shadow: 0 3px 4px #0009;
+            transform: scale(var(--lever-knob-scale));
+        }
+        .magnify-lever input:disabled { opacity: .45; cursor: default; }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
@@ -395,7 +508,7 @@
                     <button id="btnZoomCore" class="console-key bg-slate-800 text-slate-300" title="History Core: 15,000 BCE – 6,000 CE">CORE</button>
                     <button id="btnZoomClassic" class="console-key bg-slate-800 text-slate-300" title="Classic Core: 1,000 CE – 4,500 CE">CLASSIC</button>
                     <button id="btnZoomModern" class="console-key bg-slate-800 text-slate-300" title="Modern Era: 1,850 CE – 2,030 CE">MODERN</button>
-                    <button id="btnResetFocus" class="console-key bg-amber-600/85 text-white" title="Reset Space Focus, Time Focus, Max Focus, 3D Angles & Anchors">RESET</button>
+                    <button id="btnResetFocus" class="console-key bg-amber-600/85 text-white" title="Reset Magnify, Space Focus, Time Focus, Max Focus, 3D Angles & Anchors">RESET</button>
                 </div>
 
                 <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1.5 text-slate-200 font-mono-tech text-[10px] flex-wrap">
@@ -889,6 +1002,16 @@
     <main id="mainGrid" class="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch tele-var">
         <section id="chartSection" class="xl:col-span-9 console-facia rounded-xl p-2 sm:p-2.5 flex flex-col gap-1.5 min-h-[430px] lg:min-h-0">
             <div class="flex items-stretch gap-2 flex-1 min-h-0">
+                <div class="magnify-lever recess-bay rounded-lg font-mono-tech">
+                    <label for="magnifySlider">MAGNIFY</label>
+                    <div id="magnifyTrack" class="magnify-lever-track">
+                        <span class="magnify-lever-slot" aria-hidden="true">
+                            <span class="magnify-lever-shaft"></span>
+                        </span>
+                        <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph toward the selected beat">
+                    </div>
+                    <output id="magnifyValue" for="magnifySlider">1.0×</output>
+                </div>
                 <div class="recess-bay rounded-lg px-1.5 py-1.5 flex flex-col items-center justify-between shrink-0 w-24 gap-1">
                     <div class="text-center w-full">
                         <span class="font-mono-tech text-[9px] text-sky-300 block leading-tight uppercase font-bold tracking-wider">SPACE</span>
@@ -935,7 +1058,7 @@
                 </div>
 
                 <!-- CRT / Flat-Panel Display Well -->
-                <div class="crt-housing rounded-xl p-1 flex-1 flex flex-col relative overflow-hidden">
+                <div class="crt-housing rounded-xl p-1 flex-1 min-w-0 flex flex-col relative overflow-hidden">
                     <div class="coral-sticky-note pointer-events-none absolute top-1.5 right-2 z-20 w-9 h-10 bg-amber-200/90 border border-amber-500/70 rounded-xs shadow-md p-0.5 rotate-2">
                         <svg class="w-full h-full text-stone-800" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.3">
                             <circle cx="16" cy="11" r="6"/><line x1="4" y1="11" x2="28" y2="11"/><circle cx="16" cy="26" r="7"/><circle cx="16" cy="26" r="2.5"/>
@@ -1281,6 +1404,81 @@
         const canvas = document.getElementById("telemetryCanvas");
         const ctx = canvas.getContext("2d");
         const canvasWrapper = document.getElementById("canvasWrapper");
+        const MAX_EMBIGGEN = 10;
+        const MAX_JOURNEY_FOCUS_NODE_SCALE = 3;
+        const magnifySlider = document.getElementById("magnifySlider");
+        const magnifyValue = document.getElementById("magnifyValue");
+        magnifySlider.max = 80;
+        let graphHitViewport;
+        let magnifyFrame = null;
+        magnifySlider.addEventListener("input", () => {
+            updateMagnifyLabel();
+            if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
+        });
+
+        function getLeverAppearance(travel) {
+            const midpointWeight = Math.sin(Math.PI * travel) ** 2;
+            const knobAbovePivot = travel > 0.5;
+            // The shaft drawing is 24 px wide. An 8 px inset leaves an 8 px pivot.
+            const pivotInset = 8;
+            const knobEndInset = pivotInset * (1 - midpointWeight);
+            return {
+                position: 100 * (1 - travel),
+                knobScale: 1 + 0.5 * midpointWeight,
+                fadeDirection: knobAbovePivot ? "to top" : "to bottom",
+                shaftTopInset: knobAbovePivot ? knobEndInset : pivotInset,
+                shaftBottomInset: knobAbovePivot ? pivotInset : knobEndInset
+            };
+        }
+
+        function updateMagnifyLabel() {
+            const label = Number(magnifySlider.value).toFixed(1) + "×";
+            const travel = (Number(magnifySlider.value) - 1) / (Number(magnifySlider.max) - 1);
+            const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset } =
+                getLeverAppearance(travel);
+            const track = document.getElementById("magnifyTrack");
+            track.style.setProperty("--lever-position", `${position}%`);
+            track.style.setProperty("--lever-knob-scale", knobScale);
+            track.style.setProperty("--lever-fade-direction", fadeDirection);
+            track.style.setProperty("--lever-shaft-top-inset", `${shaftTopInset}px`);
+            track.style.setProperty("--lever-shaft-bottom-inset", `${shaftBottomInset}px`);
+            magnifyValue.value = label;
+            magnifySlider.setAttribute("aria-valuetext", label);
+        }
+
+        function getMagnifyMarkerScale(scale) {
+            return 1 + 2 * (scale - 1) / (Number(magnifySlider.max) - 1);
+        }
+
+        function syncGraphFadeControl() {
+            const autoFade = !state.zoomActive && Number(magnifySlider.value) > 1;
+            const button = document.getElementById("btnFade");
+            const active = state.fadeEnabled || autoFade;
+            button.className = active ? "phys-btn state-highlight" : "phys-btn state-on";
+            button.setAttribute("aria-pressed", String(active));
+            button.disabled = autoFade;
+            button.title = autoFade ? "Fade is on while Magnify is active" : "Gradually Fade Earlier/Distant Stories";
+        }
+
+        function getMagnifyTransform(plot, viewport, scale, selectedPoint) {
+            if (scale === 1) return { offsetX: 0, offsetY: 0 };
+            const centerX = (viewport.left + viewport.right) / 2;
+            const centerY = (viewport.top + viewport.bottom) / 2;
+            const { px, py } = selectedPoint ?? {
+                px: (plot.left + plot.right) / 2,
+                py: (plot.top + plot.bottom) / 2
+            };
+            const startX = Math.max(viewport.left + 12, Math.min(viewport.right - 12, px));
+            const startY = Math.max(viewport.top + 12, Math.min(viewport.bottom - 12, py));
+            // Move the selected beat toward the plot center as magnification increases.
+            const targetX = centerX + (startX - centerX) / scale;
+            const targetY = centerY + (startY - centerY) / scale;
+            return { offsetX: targetX - scale * px, offsetY: targetY - scale * py };
+        }
+
+        function graphBranchBeatId(companion, index) {
+            return `BRANCH-${companion.id.replace(/[^a-zA-Z0-9]/g, "")}-${index}`;
+        }
         const tooltip = document.getElementById("hoverTooltip");
 
         function symlogTransform(year) {
@@ -1643,7 +1841,7 @@
             return evalCentripetalCatmullRom(p0, seg.p1, seg.p2, p3, t);
         }
 
-        function draw3DBackgroundGrid(ctx, plot, monoFont, is15th) {
+        function draw3DBackgroundGrid(ctx, plot, monoFont, is15th, project) {
             const bandSamples = [-3, -1, 0, 1, 3, 6, 7, 11, 12, 13];
             const yearSamples = [-10000, 1000, 1963.896, 2025, 4000, 5000000000];
             const zSliceCount = 5;
@@ -1659,18 +1857,18 @@
                 ctx.lineWidth = isSpecialBand ? 0.9 : 0.65;
 
                 for (let zi = 0; zi < zSliceCount; zi++) {
-                    const pL = project3DPoint(plot.left, baseY, zi, zSliceCount, plot);
-                    const pR = project3DPoint(plot.right, baseY, zi, zSliceCount, plot);
+                    const pL = project(plot.left, baseY, zi, zSliceCount);
+                    const pR = project(plot.right, baseY, zi, zSliceCount);
                     ctx.beginPath();
                     ctx.moveTo(pL.px, pL.py);
                     ctx.lineTo(pR.px, pR.py);
                     ctx.stroke();
                 }
 
-                const frontL = project3DPoint(plot.left, baseY, 0, zSliceCount, plot);
-                const backL = project3DPoint(plot.left, baseY, zSliceCount - 1, zSliceCount, plot);
-                const frontR = project3DPoint(plot.right, baseY, 0, zSliceCount, plot);
-                const backR = project3DPoint(plot.right, baseY, zSliceCount - 1, zSliceCount, plot);
+                const frontL = project(plot.left, baseY, 0, zSliceCount);
+                const backL = project(plot.left, baseY, zSliceCount - 1, zSliceCount);
+                const frontR = project(plot.right, baseY, 0, zSliceCount);
+                const backR = project(plot.right, baseY, zSliceCount - 1, zSliceCount);
                 ctx.beginPath();
                 ctx.moveTo(frontL.px, frontL.py);
                 ctx.lineTo(backL.px, backL.py);
@@ -1689,16 +1887,16 @@
                 ctx.lineWidth = isAnchor ? 1.0 : 0.65;
 
                 for (let zi = 0; zi < zSliceCount; zi++) {
-                    const pT = project3DPoint(baseX, topY, zi, zSliceCount, plot);
-                    const pB = project3DPoint(baseX, botY, zi, zSliceCount, plot);
+                    const pT = project(baseX, topY, zi, zSliceCount);
+                    const pB = project(baseX, botY, zi, zSliceCount);
                     ctx.beginPath();
                     ctx.moveTo(pT.px, pT.py);
                     ctx.lineTo(pB.px, pB.py);
                     ctx.stroke();
                 }
 
-                const floorFront = project3DPoint(baseX, botY, 0, zSliceCount, plot);
-                const floorBack = project3DPoint(baseX, botY, zSliceCount - 1, zSliceCount, plot);
+                const floorFront = project(baseX, botY, 0, zSliceCount);
+                const floorBack = project(baseX, botY, zSliceCount - 1, zSliceCount);
                 ctx.beginPath();
                 ctx.moveTo(floorFront.px, floorFront.py);
                 ctx.lineTo(floorBack.px, floorBack.py);
@@ -1708,13 +1906,20 @@
         }
 
         function resizeAndRender() {
+            if (magnifyFrame !== null) {
+                cancelAnimationFrame(magnifyFrame);
+                magnifyFrame = null;
+            }
             const dpr = window.devicePixelRatio || 1;
             const rect = canvasWrapper.getBoundingClientRect();
             const w = Math.max(300, Math.floor(rect.width || 600));
             const h = Math.max(340, Math.floor(rect.height || 440));
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
+            const backingWidth = Math.floor(w * dpr);
+            const backingHeight = Math.floor(h * dpr);
+            if (canvas.width !== backingWidth) canvas.width = backingWidth;
+            if (canvas.height !== backingHeight) canvas.height = backingHeight;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            syncGraphFadeControl();
             drawChart(w, h);
             window.GraphLordZoom?.refresh();
         }
@@ -1722,17 +1927,47 @@
         function drawChart(width, height) {
             ctx.clearRect(0, 0, width, height);
             const plot = getPlotRect(width, height);
+            const activeBeats = getFilteredBeats().slice(0, state.visibleCount);
+            const selectedIdx = activeBeats.findIndex((beat) => beat.beatId === state.selectedBeatId);
+            const selectedCompanion = COMPANION_WORLDLINES.find((comp) => comp.id === state.companionFilter);
+            const selectedBranchIdx = selectedCompanion?.points.findIndex(
+                (_, idx) => graphBranchBeatId(selectedCompanion, idx) === state.selectedBeatId
+            ) ?? -1;
+            const scale = Number(magnifySlider.value);
+            const magnified = scale > 1;
+            const markerScale = getMagnifyMarkerScale(scale);
+            const fadeEnabled = state.fadeEnabled || magnified;
+            // Keep projection geometry stable while reclaiming the axis gutters.
+            const viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
+            const projectBeat = (beat, idx, count) =>
+                project3DPoint(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, count, plot);
+            let selectedPoint;
+            if (scale !== 1) {
+                if (selectedIdx >= 0) selectedPoint = projectBeat(activeBeats[selectedIdx], selectedIdx, activeBeats.length);
+                else if (selectedBranchIdx >= 0) {
+                    selectedPoint = projectBeat(selectedCompanion.points[selectedBranchIdx], selectedBranchIdx, selectedCompanion.points.length);
+                }
+            }
+            const { offsetX, offsetY } = getMagnifyTransform(plot, viewport, scale, selectedPoint);
+            const magnifyX = (x) => x * scale + offsetX;
+            const magnifyY = (y) => y * scale + offsetY;
+            const project = (x, y, idx, count) => {
+                const point = project3DPoint(x, y, idx, count, plot);
+                return { px: magnifyX(point.px), py: magnifyY(point.py), zNorm: point.zNorm };
+            };
+            graphHitViewport = { width, height, markerScale };
             const is1963 = state.theme === "1963", is8th = state.theme === "1996-8th", is15th = state.theme === "2023-15th";
             const lwScale = state.lineWidthScale;
             const monoFont = is1963 ? "'Courier Prime', monospace" : (is8th ? "'Cinzel', Georgia, serif" : "'Share Tech Mono', monospace");
             state.renderedNodes = [];
 
-            const anchorX = yearToX(state.timeAnchorYear, plot), focalY = spaceToY(state.spaceFocalBand, plot);
+            const anchorX = yearToX(state.timeAnchorYear, plot) * scale + offsetX;
+            const focalY = spaceToY(state.spaceFocalBand, plot) * scale + offsetY;
             const grad = ctx.createRadialGradient(anchorX, focalY, 12, anchorX, focalY, plot.width * 0.58);
             grad.addColorStop(0, is15th ? "rgba(249, 115, 22, 0.22)" : "rgba(14, 165, 233, 0.14)");
             grad.addColorStop(1, "rgba(0, 0, 0, 0)");
             ctx.fillStyle = grad;
-            ctx.fillRect(plot.left, plot.top, plot.width, plot.height);
+            ctx.fillRect(viewport.left, viewport.top, viewport.width, viewport.height);
 
             if (!state.threeDMode) {
                 ctx.save();
@@ -1740,18 +1975,18 @@
                 ctx.textBaseline = "middle";
                 let lastLabelY = Infinity;
                 SPATIAL_BANDS.forEach((b) => {
-                    const py = spaceToY(b.band, plot);
-                    if (py < plot.top - 4 || py > plot.bottom + 4) return;
+                    const py = spaceToY(b.band, plot) * scale + offsetY;
+                    if (py < viewport.top - 4 || py > viewport.bottom + 4) return;
                     ctx.beginPath();
-                    ctx.moveTo(plot.left, py);
-                    ctx.lineTo(plot.right, py);
+                    ctx.moveTo(viewport.left, py);
+                    ctx.lineTo(viewport.right, py);
                     ctx.strokeStyle = b.band < 0 ? "rgba(251, 191, 36, 0.22)" : "rgba(148, 163, 184, 0.13)";
                     ctx.lineWidth = b.band < 0 ? 1.0 : 0.8;
                     ctx.stroke();
-                    if (Math.abs(lastLabelY - py) >= 12) {
+                    if (!magnified && Math.abs(lastLabelY - py) >= 12) {
                         ctx.fillStyle = b.band < 0 ? "#fbbf24" : "#94a3b8";
                         ctx.textAlign = "right";
-                        ctx.fillText(width < 640 ? b.label.split("•")[0].trim() : b.label, plot.left - 8, py);
+                        ctx.fillText(width < 640 ? b.label.split("•")[0].trim() : b.label, viewport.left - 8, py);
                         lastLabelY = py;
                     }
                 });
@@ -1767,31 +2002,32 @@
                 ctx.textAlign = "center";
                 ctx.textBaseline = "top";
                 ticks.forEach((tk) => {
-                    const px = yearToX(tk.year, plot);
-                    if (px < plot.left || px > plot.right) return;
+                    const px = yearToX(tk.year, plot) * scale + offsetX;
+                    if (px < viewport.left || px > viewport.right) return;
                     ctx.beginPath();
-                    ctx.moveTo(px, plot.top);
-                    ctx.lineTo(px, plot.bottom);
+                    ctx.moveTo(px, viewport.top);
+                    ctx.lineTo(px, viewport.bottom);
                     ctx.strokeStyle = tk.isAnchor ? "rgba(251, 191, 36, 0.45)" : "rgba(148, 163, 184, 0.12)";
                     ctx.lineWidth = tk.isAnchor ? 1.3 : 0.8;
                     ctx.stroke();
                     ctx.fillStyle = tk.isAnchor ? "#fbbf24" : "#94a3b8";
-                    ctx.fillText(tk.label, px, plot.bottom + 8);
+                    if (!magnified) ctx.fillText(tk.label, px, viewport.bottom + 8);
                 });
                 ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
-                ctx.strokeRect(plot.left, plot.top, plot.width, plot.height);
+                if (!magnified) ctx.strokeRect(viewport.left, viewport.top, plot.width, plot.height);
                 ctx.restore();
             } else {
-                draw3DBackgroundGrid(ctx, plot, monoFont, is15th);
+                draw3DBackgroundGrid(ctx, plot, monoFont, is15th, project);
                 ctx.save();
                 ctx.font = `bold 10px ${monoFont}`;
                 ctx.fillStyle = "#38bdf8";
                 ctx.textAlign = "left";
                 const fmtDeg = (rad) => Math.round((((rad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) * 180 / Math.PI);
-                ctx.fillText(`3D PERSONAL BRAID • ROT X:${fmtDeg(state.threeDRotationX)}°  Y:${fmtDeg(state.threeDRotationY)}°  Z:${fmtDeg(state.threeDRotationZ)}°`, plot.left, plot.top + 10);
+                ctx.fillText(`3D PERSONAL BRAID • ROT X:${fmtDeg(state.threeDRotationX)}°  Y:${fmtDeg(state.threeDRotationY)}°  Z:${fmtDeg(state.threeDRotationZ)}°`, viewport.left, viewport.top + 10);
                 ctx.restore();
             }
 
+            ctx.save();
             if (state.companionFilter !== "none") {
                 COMPANION_WORLDLINES.forEach((comp) => {
                     if (state.companionFilter !== "all" && state.companionFilter !== comp.id) return;
@@ -1803,7 +2039,7 @@
                     ctx.setLineDash([4, 4]);
                     ctx.beginPath();
                     comp.points.forEach((p, idx) => {
-                        const projP = project3DPoint(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length, plot);
+                        const projP = project(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length);
                         if (idx === 0) ctx.moveTo(projP.px, projP.py);
                         else ctx.lineTo(projP.px, projP.py);
                     });
@@ -1813,9 +2049,9 @@
                     if (state.companionFilter === comp.id) {
                         const bTotal = comp.points.length;
                         comp.points.forEach((p, pIdx) => {
-                            const projB = project3DPoint(yearToX(p.year, plot), spaceToY(p.y, plot), pIdx, bTotal, plot);
+                            const projB = project(yearToX(p.year, plot), spaceToY(p.y, plot), pIdx, bTotal);
                             const cx = projB.px, cy = projB.py;
-                            const branchBeatId = `BRANCH-${comp.id.replace(/[^a-zA-Z0-9]/g, "")}-${pIdx}`;
+                            const branchBeatId = graphBranchBeatId(comp, pIdx);
                             const isEndpoint = pIdx === bTotal - 1;
                             const isBranchSel = state.selectedBeatId === branchBeatId;
                             const isBranchHov = state.hoveredNode?.beatId === branchBeatId;
@@ -1823,12 +2059,12 @@
                             ctx.save();
                             if (isBranchSel || isBranchHov) {
                                 ctx.beginPath();
-                                ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+                                ctx.arc(cx, cy, 10 * markerScale, 0, Math.PI * 2);
                                 ctx.fillStyle = "rgba(251, 191, 36, 0.28)";
                                 ctx.fill();
                             }
                             ctx.beginPath();
-                            ctx.arc(cx, cy, isEndpoint ? 6.0 : 4.6, 0, Math.PI * 2);
+                            ctx.arc(cx, cy, (isEndpoint ? 6.0 : 4.6) * markerScale, 0, Math.PI * 2);
                             ctx.fillStyle = isEndpoint ? "#fbbf24" : comp.color;
                             ctx.fill();
                             ctx.strokeStyle = "#ffffff";
@@ -1836,10 +2072,10 @@
                             ctx.stroke();
 
                             if (state.showLabels && (isEndpoint || isBranchSel || isBranchHov)) {
-                                ctx.font = (isBranchSel || isBranchHov) ? `bold 10px ${monoFont}` : `9px ${monoFont}`;
+                                ctx.font = isBranchSel || isBranchHov ? `bold ${10 * markerScale}px ${monoFont}` : `${9 * markerScale}px ${monoFont}`;
                                 ctx.fillStyle = isEndpoint ? "#fde68a" : "#e2e8f0";
                                 ctx.textAlign = "left";
-                                ctx.fillText((p.label || `${comp.id} Branch ${pIdx + 1}`).slice(0, 34), cx + 7, cy - 4);
+                                ctx.fillText((p.label || `${comp.id} Branch ${pIdx + 1}`).slice(0, 34), cx + 7 * markerScale, cy - 4 * markerScale);
                             }
                             ctx.restore();
 
@@ -1867,20 +2103,17 @@
                 });
             }
 
-            const filtered = getFilteredBeats();
-            const activeBeats = filtered.slice(0, state.visibleCount);
-            const selectedIdx = activeBeats.findIndex((b) => b.beatId === state.selectedBeatId);
             const focusIdx = selectedIdx !== -1 ? selectedIdx : (activeBeats.length - 1);
             const totalSpan = Math.max(1, activeBeats.length - 1);
 
             const points = activeBeats.map((beat, idx) => {
                 let fadeAlpha = 1.0;
-                if (state.fadeEnabled && activeBeats.length > 1) {
+                if (fadeEnabled && activeBeats.length > 1) {
                     const dist = Math.abs(focusIdx - idx);
                     const normDist = Math.min(1, dist / Math.max(6, totalSpan * 0.65));
                     fadeAlpha = Math.max(0.14, 1.0 - Math.pow(normDist, 0.85) * 0.86);
                 }
-                const proj = project3DPoint(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, activeBeats.length, plot);
+                const proj = project(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, activeBeats.length);
                 return { ...beat, px: proj.px, py: proj.py, zNorm: proj.zNorm, color: getBeatColor(beat, idx, activeBeats.length), highlighted: isBeatHighlighted(beat), fadeAlpha };
             });
 
@@ -1930,7 +2163,16 @@
                 }
             }
 
+            // Skip segments that lie wholly outside the drawing area (they cost 16 spline samples each when curved)
+            const cullMargin = 24 * (markerScale || 1);
+            const segmentOnScreen = (seg) => {
+                const a = seg.p1, b = seg.p2;
+                const slack = (state.curveMode ? 0.6 * Math.hypot(b.px - a.px, b.py - a.py) : 0) + cullMargin;
+                return !(Math.max(a.px, b.px) < viewport.left - slack || Math.min(a.px, b.px) > viewport.right + slack ||
+                         Math.max(a.py, b.py) < viewport.top - slack || Math.min(a.py, b.py) > viewport.bottom + slack);
+            };
             segPaths.forEach((seg) => {
+                if (scale > 1 && !segmentOnScreen(seg)) return;
                 const prevPt = seg.p1;
                 const pt = seg.p2;
                 const isStorySeg = state.highlightedStoryName && getStoryBaseName(prevPt.title) === state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
@@ -2027,46 +2269,47 @@
                 const isStoryMatch = state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
                 const isSearchMatch = Boolean(state.searchIds && state.searchIds.has(pt.beatId));
                 const isUntelevised = pt.category === "untelevised";
-                const depthScale = state.threeDMode ? Math.max(0.75, 1 - pt.zNorm * 0.22) : 1.0;
+                const nodeScale = markerScale * (state.threeDMode ? Math.max(0.75, 1 - pt.zNorm * 0.22) : 1);
                 ctx.save();
                 ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
-                if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * depthScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
+                if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * nodeScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
                 if (isSelected || isHovered || isStoryMatch) {
                     ctx.beginPath();
-                    ctx.arc(pt.px, pt.py, (isStoryMatch && !isSelected ? 9 : 10) * depthScale, 0, Math.PI * 2);
+                    ctx.arc(pt.px, pt.py, (isStoryMatch && !isSelected ? 9 : 10) * nodeScale, 0, Math.PI * 2);
                     ctx.fillStyle = isStoryMatch ? "rgba(251, 191, 36, 0.34)" : "rgba(251, 191, 36, 0.28)";
                     ctx.fill();
                     if (isStoryMatch) { ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.4; ctx.stroke(); }
                 }
                 ctx.beginPath();
-                ctx.arc(pt.px, pt.py, (pt.isRegen ? 6.2 : 5.2) * depthScale, 0, Math.PI * 2);
+                ctx.arc(pt.px, pt.py, (pt.isRegen ? 6.2 : 5.2) * nodeScale, 0, Math.PI * 2);
                 ctx.fillStyle = isUntelevised ? "#070b14" : (pt.isRegen ? "#fde047" : pt.color);
                 ctx.fill();
                 ctx.strokeStyle = isUntelevised ? pt.color : (is15th ? "#000000" : "#ffffff");
                 ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
                 ctx.stroke();
                 const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
-                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
-                if(state.showLabels && (isSelected || (pt.px>=plot.left && pt.px<=plot.right && pt.py>=plot.top && pt.py<=plot.bottom))) {
+                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*nodeScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
+                if(state.showLabels && (isSelected || (pt.px>=viewport.left && pt.px<=viewport.right && pt.py>=viewport.top && pt.py<=viewport.bottom))) {
                     labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
                 ctx.restore();
                 state.renderedNodes.push(pt);
             });
             if(state.showLabels){
-                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(plot.right-plot.left)*(plot.bottom-plot.top)/500000)), budget=state.labelMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
+                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(viewport.right-viewport.left)*(viewport.bottom-viewport.top)/500000)), budget=state.labelMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
                 const occupied=[];ctx.save();ctx.globalAlpha=1;ctx.textAlign="left";
                 labelCandidates.sort((a,b)=>b.priority-a.priority);
                 for(const item of labelCandidates){
                     if(occupied.length>=budget&&!item.selected)break;
                     if(state.labelMode==="key"&&item.priority<70)continue;
                     const p=item.pt, text=`${displayStoryTitle(p.title).split("(")[0].trim()}`;
-                    ctx.font=(item.selected?"bold 10.5px ":"9.5px ")+monoFont;
-                    const w=ctx.measureText(text).width,x=Math.max(plot.left,Math.min(p.px+8,plot.right-w)),y=Math.max(plot.top+12,Math.min(p.py-5,plot.bottom));
-                    const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13))continue;
+                    ctx.font = item.selected ? `bold ${10.5 * markerScale}px ${monoFont}` : `${9.5 * markerScale}px ${monoFont}`;
+                    const w=ctx.measureText(text).width,x=Math.max(viewport.left,Math.min(p.px+8*markerScale,viewport.right-w)),y=Math.max(viewport.top+12*markerScale,Math.min(p.py-5*markerScale,viewport.bottom));
+                    const box={x,y,w};if(state.labelMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13*markerScale))continue;
                     ctx.fillStyle=item.selected?"#ffffff":"#cbd5e1";ctx.fillText(text,x,y);occupied.push(box);
                 }ctx.restore();
             }
+            ctx.restore();
         }
 
         function updateSpaceAnchorDisplay() {
@@ -2268,8 +2511,12 @@
 
         function findNodeAt(clientX, clientY) {
             const rect = canvas.getBoundingClientRect();
-            const x = clientX - rect.left, y = clientY - rect.top;
-            let closest = null, minDist = 18;
+            if (!graphHitViewport || !rect.width || !rect.height) return null;
+            const { width, height, markerScale } = graphHitViewport;
+            const x = (clientX - rect.left) * width / rect.width;
+            const y = (clientY - rect.top) * height / rect.height;
+            if (x < 0 || x > width || y < 0 || y > height) return null;
+            let closest = null, minDist = Math.max(18, 11 * markerScale);
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);
                 if (d < minDist) { minDist = d; closest = node; }
@@ -2431,7 +2678,7 @@
         const maxFocusVal = document.getElementById("maxFocusVal");
 
         function setMaxFocusBoost(val) {
-            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(10,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);GraphLordZoom.refresh();return;}
+            if(state.zoomActive){state.zoomEmbiggen=Math.max(1,Math.min(MAX_EMBIGGEN,val));maxFocusPointer.style.transform=`rotate(${-135+(state.zoomEmbiggen-1)/9*270}deg)`;maxFocusVal.textContent=state.zoomEmbiggen.toFixed(1)+"×";maxFocusDial.setAttribute("aria-valuenow",state.zoomEmbiggen);GraphLordZoom.refresh();return;}
             state.maxFocusBoost = Math.max(1.0, Math.min(10.0, val));
             maxFocusPointer.style.transform = `rotate(${-135 + ((state.maxFocusBoost - 1.0) / 9.0) * 270}deg)`;
             maxFocusVal.textContent = `${state.maxFocusBoost.toFixed(1)}×`;
@@ -2831,6 +3078,8 @@
         document.getElementById("btnZoomClassic").addEventListener("click", () => { state.zoomMode = "classic"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
         document.getElementById("btnZoomModern").addEventListener("click", () => { state.zoomMode = "modern"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
         document.getElementById("btnResetFocus").addEventListener("click", () => {
+            magnifySlider.value = "1";
+            updateMagnifyLabel();
             state.baseSpaceFocus = 1.0; state.baseTimeFocusT = 0.0; state.spaceFocalBand = 6.0; state.spaceCenterLock = false; state.timeAnchorYear = ANCHOR_YEAR;
             state.baseZFocusT = 0.0; state.zAnchorNorm = 0.5;
             state.threeDRotationX = 0.0; state.threeDRotationY = 0.0; state.threeDRotationZ = 0.0;
@@ -3558,9 +3807,9 @@
         document.getElementById("btnPlayTourStaticCompact").addEventListener("click", () => toggleTour(false));
         document.getElementById("btnPulseTraceCompact").addEventListener("click", togglePulse);
 
-        document.getElementById("btnFade").addEventListener("click", (e) => {
+        document.getElementById("btnFade").addEventListener("click", () => {
             state.fadeEnabled = !state.fadeEnabled;
-            e.currentTarget.className = state.fadeEnabled ? "phys-btn state-highlight" : "phys-btn state-on";
+            syncGraphFadeControl();
             resizeAndRender();
         });
 
@@ -4079,7 +4328,7 @@
             }
             function nodeScale(time=state.baseTimeFocusT,space=state.baseSpaceFocus){
                 const f=focusScale(time,space);
-                return Math.min(3,Math.pow(Math.max(f.sx/VIEW_SCALE.sx,f.sy/VIEW_SCALE.sy),.30))*(state.zoomEmbiggen||1);
+                return Math.min(MAX_JOURNEY_FOCUS_NODE_SCALE,Math.pow(Math.max(f.sx/VIEW_SCALE.sx,f.sy/VIEW_SCALE.sy),.30))*(state.zoomEmbiggen||1);
             }
             function trailWidth(width){return width*clamp(Number(state.lineWidthScale)||1,.5,2.5);}
             function actorTrailAlpha(kind,age){
@@ -4513,7 +4762,7 @@
                 if(curveButton){curveButton.className="phys-btn state-highlight";curveButton.title="Zoom: toggle curved or straight trajectories";}
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
-                panel.hidden=false;panel.style.display="block";state.zoomActive=true;maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
+                panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
                 el("lineWidthSlider").parentElement.style.display="none";el("pulseSpeedSlider").max="15";el("pulseSpeedSlider").style.width="5.5rem";
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
@@ -4522,7 +4771,7 @@
                 if(!session)return;
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
-                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
+                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;magnifySlider.disabled=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
                 el("lineWidthSlider").parentElement.style.display="";el("pulseSpeedSlider").max="3";el("pulseSpeedSlider").style.width="";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;el("pulseSpeedVal").textContent=state.pulseSpeed.toFixed(2)+"×";
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
