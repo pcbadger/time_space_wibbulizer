@@ -16199,7 +16199,7 @@
       "mainlineOrder": 258,
       "afterTV": "The Massacre interlude",
       "confidence": "inferred",
-      "dateConfidence": "low",
+      "dateConfidence": "medium",
       "locationConfidence": "medium",
       "v2": {
         "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
@@ -16208,10 +16208,15 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-CM01-0001-02",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat COM-CM01-0001-02",
+        "dateStatus": "sourced",
+        "dateSource": "story text: TV Comic strip page images (First and Second Doctor strips supplied by The Dude 16 Dec 2026; OCR, private, not committed); the story captions state the 30th century (century only)",
         "masterRow": "First Doctor #311",
         "masterGroup": "First Doctor",
+        "corrected": [
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
+        ],
         "masterOrderBeforeMove": null,
         "interludeMove": "John and Gillian",
         "sceneAnalysis": "story level (scene not located)",
@@ -16465,7 +16470,7 @@
       "mainlineOrder": 264,
       "afterTV": "The Massacre interlude",
       "confidence": "inferred",
-      "dateConfidence": "medium",
+      "dateConfidence": "high",
       "locationConfidence": "low",
       "v2": {
         "masterRow": "First Doctor #314",
@@ -16478,8 +16483,13 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat COM-CM01-0003-01",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat COM-CM01-0003-01",
+        "dateStatus": "sourced",
+        "dateSource": "story text: TV Comic strip page images (First and Second Doctor strips supplied by The Dude 16 Dec 2026; OCR, private, not committed); the story caption states the year as 2075",
+        "corrected": [
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
+        ],
         "masterOrderBeforeMove": 314,
         "interludeMove": "John and Gillian",
         "sceneAnalysis": "whole story",
