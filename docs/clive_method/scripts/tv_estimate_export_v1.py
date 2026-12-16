@@ -21,6 +21,8 @@ for r in csv.DictReader(open('dwm_set_in_years_v1.csv',encoding='utf-8')): EX[r[
 TW0={'TV|kinda':[(3984,'wiki'),(3026,'ahistory'),(2782,'ahistory_old')],'TV|snakedance':[(3426,'wiki_local_calendar')],'TV|christmascarol':[(4398,'wiki')],
     'TV|tombofthecybermen':[(2570,'wiki_circa')],'TV|enlightenment':[(1901,'text_partial')],'TV|twindilemma':[(2310,'other_canon')],'TV|piratePlanet'.lower():[(1978,'other_canon')],'TV|revelationofthedaleks':[(4590,'wiki')]}
 TW={k.lower():v for k,v in TW0.items()}
+NS=collections.defaultdict(list)
+for r in csv.DictReader(open('text_stated_new_subs_v1.csv',encoding='utf-8')): NS[r['story_id']].append(float(r['year stated']))
 beats=collections.defaultdict(list)
 for f in sorted(glob.glob(DATA+'/doctor_*.json')):
     for b in json.load(open(f))['beats']:
@@ -43,6 +45,7 @@ for sid,r in T.items():
     rd=R.get(sid,{}); st=[]
     if rd.get('auto_verdict','').startswith('label year stated') or r['title'] in CONF or r.get('text_checked','').strip().lower() in ('true','1','yes'):
         st=nums(rd.get('label_years',''));  src+= [(y,'text_stated') for y in st]
+    st+=NS.get(sid,[]); src+=[(y,'text_stated') for y in NS.get(sid,[])]
     for y,c in TW.get(sid.lower(),[]): src.append((y,c))
     if sid=='TV|enlightenment': src=[(y,'text_partial' if c=='wiki' else c) for y,c in src if not (c=='text_partial')]  # 1901 is the crew's period only
     for y in EX.get(sid,[]): src.append((y,'dwm'))
