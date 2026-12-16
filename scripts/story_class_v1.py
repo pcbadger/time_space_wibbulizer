@@ -374,7 +374,7 @@ def main():
           "3. AHistory year (independent of the wiki); where sources disagree on era, the midpoint is used and the disagreement is written in the evidence column.",
           "4. Local story texts (anthology epubs, novels): low confidence; 3+ mentions of a year with matching places used by hand for a few.",
           "5. Doctor Who Magazine OCR text (`dwm_clues_v1.csv`): searched for each weak title; the OCR is column-interleaved and mostly adverts and listings, so only six strip guides and contents pages gave a usable clue (`broad_class_clues_v1.csv`).",
-          "6. Adaptation links (`adaptation_links_v1.csv`): an adaptation shares its parent's class; a mixed parent makes the adaptation mixed.",
+          "6. Adaptation links (`adaptation_links_v1.csv`): linked adaptations are listed in `adaptation_inheritance_proposed_v1.csv` as proposals only (a well-placed parent could give its adaptation a class); nothing is applied until Chas and The Dude agree.",
           "", "Source text is read in memory or from the private store and is never copied into the repo; only classifications, page titles, issue numbers and short evidence notes are recorded."]
     open(os.path.join(OUT, "broad_class_stories_summary_v1.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
