@@ -199,6 +199,7 @@ for idx, (m, s) in enumerate(zip(M, S)):
 
 # carry every old JSON beat not used as a base, so nothing is lost
 import os
+TYPICAL_Y = {}
 DROP_NEW = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_new_beats_v1.csv', encoding='utf-8-sig'))} if os.path.exists(D + 'dropped_new_beats_v1.csv') else set()
 DROPPED = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_old_beats_v1.csv', encoding='utf-8-sig'))}
 carried = 0
@@ -500,6 +501,14 @@ for fname in sorted(out):
     elif fname == 'variants_apocrypha.json': h['doctor'] = 'Variant Doctors and apocrypha'
     cb = h.pop('companionBranches', None)
     beats = [b for b in beats if b['id'] not in DROP_NEW]
+    # The Dude, 16 Dec 2026: a Doctor's "typical placement" exists only in the Vortex (band -3), one point per Doctor; unknown locations are not scattered over Earth bands
+    for b in beats:
+        loc0 = b.get('location') or ''
+        if "typical placement" in loc0 or 'inferred: median of all existing beats' in loc0:
+            dn = b.get('doctor') or ''
+            if dn not in TYPICAL_Y: TYPICAL_Y[dn] = round(-3.99 + 0.02 * len(TYPICAL_Y), 3)
+            b['y'] = TYPICAL_Y[dn]; b['location'] = 'Unknown location (inferred: ' + (dn + "'s typical placement" if dn else 'typical placement') + ', in the Vortex)'
+            b.setdefault('v2', {})['locationSource'] = "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)"
     for b in beats:
         if b['id'] not in applied_corr:   # beats created after the main correction pass (split beats, PDA a/b splits)
             for field, val in CORR.get(b['id'], []):
