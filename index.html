@@ -956,7 +956,7 @@
             <div class="flex items-stretch gap-2 flex-1 min-h-0">
                 <div class="magnify-lever recess-bay rounded-lg font-mono-tech">
                     <label for="magnifySlider">MAGNIFY</label>
-                    <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph around the focus anchors">
+                    <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph toward the selected beat">
                     <output id="magnifyValue" for="magnifySlider">1.0×</output>
                 </div>
                 <div class="recess-bay rounded-lg px-1.5 py-1.5 flex flex-col items-center justify-between shrink-0 w-24 gap-1">
@@ -1353,14 +1353,10 @@
         const canvasWrapper = document.getElementById("canvasWrapper");
         const MAX_EMBIGGEN = 10;
         const MAX_JOURNEY_FOCUS_NODE_SCALE = 3;
-        const GRAPH_PORTRAIT_RADIUS = 9;
-        const JOURNEY_DOCTOR_PORTRAIT_RADIUS = 12;
         const magnifySlider = document.getElementById("magnifySlider");
         const magnifyValue = document.getElementById("magnifyValue");
-        // Match the largest featured Doctor portrait in Zoom Journey.
-        magnifySlider.max = MAX_EMBIGGEN * MAX_JOURNEY_FOCUS_NODE_SCALE *
-            JOURNEY_DOCTOR_PORTRAIT_RADIUS / GRAPH_PORTRAIT_RADIUS;
-        let graphHitTransform;
+        magnifySlider.max = 40;
+        let graphHitViewport;
         magnifySlider.addEventListener("input", () => {
             updateMagnifyLabel();
             resizeAndRender();
@@ -1372,12 +1368,21 @@
             magnifySlider.setAttribute("aria-valuetext", label);
         }
 
-        function getMagnifyTransform(plot) {
-            const scale = Number(magnifySlider.value);
-            const anchorX = yearToX(state.timeAnchorYear, plot);
-            const anchorY = spaceToY(state.spaceFocalBand, plot);
-            const anchor = project3DPoint(anchorX, anchorY, state.zAnchorNorm, 2, plot);
-            return { scale, offsetX: (1 - scale) * anchor.px, offsetY: (1 - scale) * anchor.py };
+        function getMagnifyTransform(plot, scale, selectedPoint) {
+            if (scale === 1) return { offsetX: 0, offsetY: 0 };
+            const centerX = (plot.left + plot.right) / 2;
+            const centerY = (plot.top + plot.bottom) / 2;
+            const { px, py } = selectedPoint ?? { px: centerX, py: centerY };
+            const startX = Math.max(plot.left + 12, Math.min(plot.right - 12, px));
+            const startY = Math.max(plot.top + 12, Math.min(plot.bottom - 12, py));
+            // Move the selected beat toward the plot center as magnification increases.
+            const targetX = centerX + (startX - centerX) / scale;
+            const targetY = centerY + (startY - centerY) / scale;
+            return { offsetX: targetX - scale * px, offsetY: targetY - scale * py };
+        }
+
+        function graphBranchBeatId(companion, index) {
+            return `BRANCH-${companion.id.replace(/[^a-zA-Z0-9]/g, "")}-${index}`;
         }
         const tooltip = document.getElementById("hoverTooltip");
 
@@ -1741,7 +1746,7 @@
             return evalCentripetalCatmullRom(p0, seg.p1, seg.p2, p3, t);
         }
 
-        function draw3DBackgroundGrid(ctx, plot, monoFont, is15th) {
+        function draw3DBackgroundGrid(ctx, plot, monoFont, is15th, project) {
             const bandSamples = [-3, -1, 0, 1, 3, 6, 7, 11, 12, 13];
             const yearSamples = [-10000, 1000, 1963.896, 2025, 4000, 5000000000];
             const zSliceCount = 5;
@@ -1757,18 +1762,18 @@
                 ctx.lineWidth = isSpecialBand ? 0.9 : 0.65;
 
                 for (let zi = 0; zi < zSliceCount; zi++) {
-                    const pL = project3DPoint(plot.left, baseY, zi, zSliceCount, plot);
-                    const pR = project3DPoint(plot.right, baseY, zi, zSliceCount, plot);
+                    const pL = project(plot.left, baseY, zi, zSliceCount);
+                    const pR = project(plot.right, baseY, zi, zSliceCount);
                     ctx.beginPath();
                     ctx.moveTo(pL.px, pL.py);
                     ctx.lineTo(pR.px, pR.py);
                     ctx.stroke();
                 }
 
-                const frontL = project3DPoint(plot.left, baseY, 0, zSliceCount, plot);
-                const backL = project3DPoint(plot.left, baseY, zSliceCount - 1, zSliceCount, plot);
-                const frontR = project3DPoint(plot.right, baseY, 0, zSliceCount, plot);
-                const backR = project3DPoint(plot.right, baseY, zSliceCount - 1, zSliceCount, plot);
+                const frontL = project(plot.left, baseY, 0, zSliceCount);
+                const backL = project(plot.left, baseY, zSliceCount - 1, zSliceCount);
+                const frontR = project(plot.right, baseY, 0, zSliceCount);
+                const backR = project(plot.right, baseY, zSliceCount - 1, zSliceCount);
                 ctx.beginPath();
                 ctx.moveTo(frontL.px, frontL.py);
                 ctx.lineTo(backL.px, backL.py);
@@ -1787,16 +1792,16 @@
                 ctx.lineWidth = isAnchor ? 1.0 : 0.65;
 
                 for (let zi = 0; zi < zSliceCount; zi++) {
-                    const pT = project3DPoint(baseX, topY, zi, zSliceCount, plot);
-                    const pB = project3DPoint(baseX, botY, zi, zSliceCount, plot);
+                    const pT = project(baseX, topY, zi, zSliceCount);
+                    const pB = project(baseX, botY, zi, zSliceCount);
                     ctx.beginPath();
                     ctx.moveTo(pT.px, pT.py);
                     ctx.lineTo(pB.px, pB.py);
                     ctx.stroke();
                 }
 
-                const floorFront = project3DPoint(baseX, botY, 0, zSliceCount, plot);
-                const floorBack = project3DPoint(baseX, botY, zSliceCount - 1, zSliceCount, plot);
+                const floorFront = project(baseX, botY, 0, zSliceCount);
+                const floorBack = project(baseX, botY, zSliceCount - 1, zSliceCount);
                 ctx.beginPath();
                 ctx.moveTo(floorFront.px, floorFront.py);
                 ctx.lineTo(floorBack.px, floorBack.py);
@@ -1820,8 +1825,30 @@
         function drawChart(width, height) {
             ctx.clearRect(0, 0, width, height);
             const plot = getPlotRect(width, height);
-            const { scale, offsetX, offsetY } = getMagnifyTransform(plot);
-            graphHitTransform = { width, height, plot, scale, offsetX, offsetY };
+            const activeBeats = getFilteredBeats().slice(0, state.visibleCount);
+            const selectedIdx = activeBeats.findIndex((beat) => beat.beatId === state.selectedBeatId);
+            const selectedCompanion = COMPANION_WORLDLINES.find((comp) => comp.id === state.companionFilter);
+            const selectedBranchIdx = selectedCompanion?.points.findIndex(
+                (_, idx) => graphBranchBeatId(selectedCompanion, idx) === state.selectedBeatId
+            ) ?? -1;
+            const scale = Number(magnifySlider.value);
+            const projectBeat = (beat, idx, count) =>
+                project3DPoint(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, count, plot);
+            let selectedPoint;
+            if (scale !== 1) {
+                if (selectedIdx >= 0) selectedPoint = projectBeat(activeBeats[selectedIdx], selectedIdx, activeBeats.length);
+                else if (selectedBranchIdx >= 0) {
+                    selectedPoint = projectBeat(selectedCompanion.points[selectedBranchIdx], selectedBranchIdx, selectedCompanion.points.length);
+                }
+            }
+            const { offsetX, offsetY } = getMagnifyTransform(plot, scale, selectedPoint);
+            const magnifyX = (x) => x * scale + offsetX;
+            const magnifyY = (y) => y * scale + offsetY;
+            const project = (x, y, idx, count) => {
+                const point = project3DPoint(x, y, idx, count, plot);
+                return { px: magnifyX(point.px), py: magnifyY(point.py), zNorm: point.zNorm };
+            };
+            graphHitViewport = { width, height, plot, clipped: scale !== 1 };
             const is1963 = state.theme === "1963", is8th = state.theme === "1996-8th", is15th = state.theme === "2023-15th";
             const lwScale = state.lineWidthScale;
             const monoFont = is1963 ? "'Courier Prime', monospace" : (is8th ? "'Cinzel', Georgia, serif" : "'Share Tech Mono', monospace");
@@ -1884,8 +1911,8 @@
                 ctx.restore();
             } else {
                 ctx.save();
-                applyGraphMagnification();
-                draw3DBackgroundGrid(ctx, plot, monoFont, is15th);
+                clipMagnifiedPlot();
+                draw3DBackgroundGrid(ctx, plot, monoFont, is15th, project);
                 ctx.restore();
                 ctx.save();
                 ctx.font = `bold 10px ${monoFont}`;
@@ -1896,16 +1923,15 @@
                 ctx.restore();
             }
 
-            function applyGraphMagnification() {
+            function clipMagnifiedPlot() {
                 if (scale === 1) return;
                 ctx.beginPath();
                 ctx.rect(plot.left, plot.top, plot.width, plot.height);
                 ctx.clip();
-                ctx.transform(scale, 0, 0, scale, offsetX, offsetY);
             }
 
             ctx.save();
-            applyGraphMagnification();
+            clipMagnifiedPlot();
             if (state.companionFilter !== "none") {
                 COMPANION_WORLDLINES.forEach((comp) => {
                     if (state.companionFilter !== "all" && state.companionFilter !== comp.id) return;
@@ -1917,7 +1943,7 @@
                     ctx.setLineDash([4, 4]);
                     ctx.beginPath();
                     comp.points.forEach((p, idx) => {
-                        const projP = project3DPoint(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length, plot);
+                        const projP = project(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length);
                         if (idx === 0) ctx.moveTo(projP.px, projP.py);
                         else ctx.lineTo(projP.px, projP.py);
                     });
@@ -1927,9 +1953,9 @@
                     if (state.companionFilter === comp.id) {
                         const bTotal = comp.points.length;
                         comp.points.forEach((p, pIdx) => {
-                            const projB = project3DPoint(yearToX(p.year, plot), spaceToY(p.y, plot), pIdx, bTotal, plot);
+                            const projB = project(yearToX(p.year, plot), spaceToY(p.y, plot), pIdx, bTotal);
                             const cx = projB.px, cy = projB.py;
-                            const branchBeatId = `BRANCH-${comp.id.replace(/[^a-zA-Z0-9]/g, "")}-${pIdx}`;
+                            const branchBeatId = graphBranchBeatId(comp, pIdx);
                             const isEndpoint = pIdx === bTotal - 1;
                             const isBranchSel = state.selectedBeatId === branchBeatId;
                             const isBranchHov = state.hoveredNode?.beatId === branchBeatId;
@@ -1981,9 +2007,6 @@
                 });
             }
 
-            const filtered = getFilteredBeats();
-            const activeBeats = filtered.slice(0, state.visibleCount);
-            const selectedIdx = activeBeats.findIndex((b) => b.beatId === state.selectedBeatId);
             const focusIdx = selectedIdx !== -1 ? selectedIdx : (activeBeats.length - 1);
             const totalSpan = Math.max(1, activeBeats.length - 1);
 
@@ -1994,7 +2017,7 @@
                     const normDist = Math.min(1, dist / Math.max(6, totalSpan * 0.65));
                     fadeAlpha = Math.max(0.14, 1.0 - Math.pow(normDist, 0.85) * 0.86);
                 }
-                const proj = project3DPoint(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, activeBeats.length, plot);
+                const proj = project(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, activeBeats.length);
                 return { ...beat, px: proj.px, py: proj.py, zNorm: proj.zNorm, color: getBeatColor(beat, idx, activeBeats.length), highlighted: isBeatHighlighted(beat), fadeAlpha };
             });
 
@@ -2160,7 +2183,7 @@
                 ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
                 ctx.stroke();
                 const portrait=window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
-                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=GRAPH_PORTRAIT_RADIUS*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
+                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*depthScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
                 if(state.showLabels && (isSelected || (pt.px>=plot.left && pt.px<=plot.right && pt.py>=plot.top && pt.py<=plot.bottom))) {
                     labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
@@ -2383,13 +2406,11 @@
 
         function findNodeAt(clientX, clientY) {
             const rect = canvas.getBoundingClientRect();
-            if (!graphHitTransform || !rect.width || !rect.height) return null;
-            const { width, height, plot, scale, offsetX, offsetY } = graphHitTransform;
-            const canvasX = (clientX - rect.left) * width / rect.width;
-            const canvasY = (clientY - rect.top) * height / rect.height;
-            if (scale !== 1 && (canvasX < plot.left || canvasX > plot.right || canvasY < plot.top || canvasY > plot.bottom)) return null;
-            const x = (canvasX - offsetX) / scale;
-            const y = (canvasY - offsetY) / scale;
+            if (!graphHitViewport || !rect.width || !rect.height) return null;
+            const { width, height, plot, clipped } = graphHitViewport;
+            const x = (clientX - rect.left) * width / rect.width;
+            const y = (clientY - rect.top) * height / rect.height;
+            if (clipped && (x < plot.left || x > plot.right || y < plot.top || y > plot.bottom)) return null;
             let closest = null, minDist = 18;
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);
@@ -4578,7 +4599,7 @@
                     if(!drawn.has(k)||a.present){const q=project(a.pos),o=laneOffset(a,w,h);drawNode(a,{x:q.x+o.x,y:q.y+o.y},Math.max(0,(t-.72)/.28),w,h);}
                 }
                 const doctor=leg?(t<.98?lo.beat.doctor:hi.beat.doctor):current.beat.doctor;
-                const q=project(pos),k=nodeScale(),radius=(portraitFor(doctor)?JOURNEY_DOCTOR_PORTRAIT_RADIUS:6.5)*k;g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2*k;g.shadowColor=g.fillStyle;g.shadowBlur=14;
+                const q=project(pos),k=nodeScale(),radius=(portraitFor(doctor)?12:6.5)*k;g.save();g.fillStyle=colors[doctor]||"#38bdf8";g.strokeStyle="#fff";g.lineWidth=2*k;g.shadowColor=g.fillStyle;g.shadowBlur=14;
                 if(!drawPortrait(doctor,q,radius,colors[doctor]||"#38bdf8")){g.beginPath();g.arc(q.x,q.y,radius,0,Math.PI*2);g.fill();g.stroke();}
                 g.shadowBlur=0;g.font="bold "+(12*k)+"px system-ui";g.fillStyle="#fff";g.textAlign="center";if(state.showLabels){const label=doctor;g.strokeStyle="#000";g.lineWidth=4;g.strokeText(label,q.x,q.y-radius-5*k);g.fillText(label,q.x,q.y-radius-5*k);}g.restore();
                 if(!leg && !session.playing && performance.now()>(session.arrivalUntil||0))el("zoomJourneyArrival").style.opacity="0";
