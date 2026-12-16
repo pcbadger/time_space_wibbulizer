@@ -10839,10 +10839,10 @@
       "location": "Planet Karfel — Borad's Citadel",
       "y": 12.58,
       "transit": "vortex",
-      "year": 3520.0,
-      "yearLabel": "~3520 CE (matched from JSON beat 143a (2 candidates, first used); not verified)",
+      "year": 21972.0,
+      "yearLabel": "~21972 CE (INTERPOLATED: the Third Doctor's unseen visit, about 20,000 years after his own era)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "low",
       "flags": [
         "untelevised"
       ],
@@ -10855,9 +10855,16 @@
         "sourceIds": [],
         "locationStatus": "matched: title",
         "locationSource": "JSON beat 143a (2 candidates, first used)",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat 143a (2 candidates, first used)",
+        "dateStatus": "interpolated",
+        "dateSource": "Karfel wiki: Third Doctor first visited about 20,000 years in the future; The Dude ruling 16 Dec 2026; era 1972 + 20,000",
         "newBeat": true,
+        "corrected": [
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
