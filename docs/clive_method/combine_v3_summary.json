@@ -1,0 +1,46 @@
+{
+ "stories": 122,
+ "families": 110,
+ "repeats": 20,
+ "folds": 5,
+ "weight_chosen_counts": {
+  "0.5": 5,
+  "0.75": 59,
+  "1.0": 36
+ },
+ "top_answer_rate_combined": 0.424,
+ "top5_rate_combined": 0.759,
+ "top_answer_rate_union_w0": 0.41,
+ "top5_rate_union_w0": 0.672,
+ "brier": {
+  "constant_train_rate": 0.25,
+  "raw": 0.2143,
+  "calibrated": 0.2207
+ },
+ "reliability_calibrated": [
+  {
+   "band": "0-0.3",
+   "n_story_folds": 591,
+   "mean_pred": 0.25,
+   "observed": 0.184
+  },
+  {
+   "band": "0.3-0.5",
+   "n_story_folds": 1066,
+   "mean_pred": 0.389,
+   "observed": 0.405
+  },
+  {
+   "band": "0.5-0.7",
+   "n_story_folds": 507,
+   "mean_pred": 0.589,
+   "observed": 0.647
+  },
+  {
+   "band": "0.7-1",
+   "n_story_folds": 276,
+   "mean_pred": 0.784,
+   "observed": 0.601
+  }
+ ]
+}

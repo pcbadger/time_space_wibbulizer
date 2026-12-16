@@ -1,0 +1,65 @@
+{
+ "labelled_stories": {
+  "stories": 182,
+  "top1": 0.154,
+  "top5": 0.214
+ },
+ "deduction_candidates": {
+  "stories": 51,
+  "top1": 0.314,
+  "top5": 0.412
+ },
+ "with_features": {
+  "stories": 168,
+  "top1": 0.155,
+  "top5": 0.22
+ },
+ "by_media": {
+  "Audio": {
+   "stories": 30,
+   "top1": 0.1,
+   "top5": 0.1
+  },
+  "Comic": {
+   "stories": 20,
+   "top1": 0.05,
+   "top5": 0.2
+  },
+  "Novel": {
+   "stories": 68,
+   "top1": 0.103,
+   "top5": 0.147
+  },
+  "Prose": {
+   "stories": 23,
+   "top1": 0.217,
+   "top5": 0.261
+  },
+  "TV": {
+   "stories": 41,
+   "top1": 0.293,
+   "top5": 0.39
+  }
+ },
+ "weights": {
+  "writer": 2.0,
+  "director": 1.0,
+  "range": 3.0,
+  "enemy": 2.0,
+  "producer": 0.5,
+  "media": 1.0,
+  "doctor": 1.5
+ },
+ "k": 12,
+ "baselines_identical_rows": {
+  "rows": 133,
+  "prior_top1": 16,
+  "release_year_guess": 23,
+  "fold_local_mode": 4
+ },
+ "families": {
+  "labelled_stories": 182,
+  "families": 169,
+  "largest": 2
+ }
+}

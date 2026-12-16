@@ -1,0 +1,42 @@
+{
+ "target": "top answer hit under tolerance",
+ "dev_n": 61,
+ "holdout_n": 61,
+ "dev_top_rate": 0.492,
+ "holdout_top_rate": 0.377,
+ "brier_holdout": {
+  "constant_dev_rate": 0.2481,
+  "raw_combined_prob": 0.1938,
+  "calibrated": 0.2102
+ },
+ "slope_intercept_on_dev": [
+  0.996,
+  0.467
+ ],
+ "reliability_holdout": [
+  {
+   "band": "0-0.3",
+   "n": 5,
+   "mean_pred": 0.281,
+   "observed": 0.0
+  },
+  {
+   "band": "0.3-0.5",
+   "n": 26,
+   "mean_pred": 0.39,
+   "observed": 0.269
+  },
+  {
+   "band": "0.5-0.7",
+   "n": 19,
+   "mean_pred": 0.584,
+   "observed": 0.474
+  },
+  {
+   "band": "0.7-1",
+   "n": 11,
+   "mean_pred": 0.781,
+   "observed": 0.636
+  }
+ ]
+}
