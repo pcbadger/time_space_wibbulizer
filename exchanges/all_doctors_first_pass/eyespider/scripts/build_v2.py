@@ -183,6 +183,8 @@ for idx, (m, s) in enumerate(zip(M, S)):
     out[fname].append(((int(FILE_OF.get(dlabel, 0)) if False else 0, idx, 0), b))
 
 # carry every old JSON beat not used as a base, so nothing is lost
+import os
+DROP_NEW = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_new_beats_v1.csv', encoding='utf-8-sig'))} if os.path.exists(D + 'dropped_new_beats_v1.csv') else set()
 DROPPED = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_old_beats_v1.csv', encoding='utf-8-sig'))}
 carried = 0
 for i, lst in JB.items():
@@ -482,6 +484,7 @@ for fname in sorted(out):
         n = int(fname[7:9]); h.setdefault('doctorIndex', n); h.setdefault('doctor', hdr_label[n])
     elif fname == 'variants_apocrypha.json': h['doctor'] = 'Variant Doctors and apocrypha'
     cb = h.pop('companionBranches', None)
+    beats = [b for b in beats if b['id'] not in DROP_NEW]
     h['beats'] = beats
     if cb is not None: h['companionBranches'] = cb
     json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
