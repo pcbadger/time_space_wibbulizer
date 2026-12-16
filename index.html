@@ -310,8 +310,10 @@
             --lever-position: 100%;
             --lever-knob-scale: 1;
             --lever-fade-direction: to bottom;
-            --lever-shaft-top-inset: 2px;
-            --lever-shaft-bottom-inset: 2px;
+            --lever-shaft-top-inset: 8px;
+            --lever-shaft-bottom-inset: 8px;
+            --lever-shaft-shoulder-inset: 8px;
+            --lever-shaft-shoulder-position: 25%;
             position: relative;
             flex: 1;
             min-height: 52px;
@@ -331,7 +333,7 @@
         .magnify-lever-slot::after {
             content: "";
             position: absolute;
-            inset-inline: 0;
+            inset-inline: -6px;
             top: min(50%, var(--lever-position));
             bottom: calc(100% - max(50%, var(--lever-position)));
             border-radius: 4px;
@@ -339,8 +341,10 @@
             clip-path: polygon(
                 var(--lever-shaft-top-inset) 0,
                 calc(100% - var(--lever-shaft-top-inset)) 0,
+                calc(100% - var(--lever-shaft-shoulder-inset)) var(--lever-shaft-shoulder-position),
                 calc(100% - var(--lever-shaft-bottom-inset)) 100%,
-                var(--lever-shaft-bottom-inset) 100%
+                var(--lever-shaft-bottom-inset) 100%,
+                var(--lever-shaft-shoulder-inset) var(--lever-shaft-shoulder-position)
             );
             mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #000 20%);
         }
@@ -1409,27 +1413,34 @@
         function getLeverAppearance(travel) {
             const midpointWeight = Math.sin(Math.PI * travel) ** 2;
             const knobAbovePivot = travel > 0.5;
-            // The shaft starts 8 px wide and grows to 12 px at the knob.
-            const knobEndInset = 2 * (1 - midpointWeight);
+            // Flare early so the widened metal is visible beyond the knob's edge.
+            // The shaft drawing is 24 px wide. An 8 px inset leaves an 8 px pivot.
+            const pivotInset = 8;
+            const knobEndInset = pivotInset * (1 - midpointWeight);
             return {
                 position: 100 * (1 - travel),
                 knobScale: 1 + 0.5 * midpointWeight,
                 fadeDirection: knobAbovePivot ? "to top" : "to bottom",
-                shaftTopInset: knobAbovePivot ? knobEndInset : 2,
-                shaftBottomInset: knobAbovePivot ? 2 : knobEndInset
+                shaftTopInset: knobAbovePivot ? knobEndInset : pivotInset,
+                shaftBottomInset: knobAbovePivot ? pivotInset : knobEndInset,
+                shaftShoulderInset: knobEndInset,
+                shaftShoulderPosition: knobAbovePivot ? "75%" : "25%"
             };
         }
 
         function updateMagnifyLabel() {
             const label = Number(magnifySlider.value).toFixed(1) + "×";
             const travel = (Number(magnifySlider.value) - 1) / (Number(magnifySlider.max) - 1);
-            const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset } = getLeverAppearance(travel);
+            const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset, shaftShoulderInset, shaftShoulderPosition } =
+                getLeverAppearance(travel);
             const track = document.getElementById("magnifyTrack");
             track.style.setProperty("--lever-position", `${position}%`);
             track.style.setProperty("--lever-knob-scale", knobScale);
             track.style.setProperty("--lever-fade-direction", fadeDirection);
             track.style.setProperty("--lever-shaft-top-inset", `${shaftTopInset}px`);
             track.style.setProperty("--lever-shaft-bottom-inset", `${shaftBottomInset}px`);
+            track.style.setProperty("--lever-shaft-shoulder-inset", `${shaftShoulderInset}px`);
+            track.style.setProperty("--lever-shaft-shoulder-position", shaftShoulderPosition);
             magnifyValue.value = label;
             magnifySlider.setAttribute("aria-valuetext", label);
         }
