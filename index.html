@@ -1622,9 +1622,10 @@
         }
 
         function getPlotRect(width, height) {
-            const left = width < 640 ? 112 : 168;
-            const right = width - (width < 640 ? 18 : 34);
-            return { left, right, top: 20, bottom: height - 40, width: Math.max(80, right - left), height: Math.max(80, height - 60) };
+            // Band labels are numbers only, so the left gutter is narrow; margins kept just large enough for the axis text.
+            const left = width < 640 ? 26 : 32;
+            const right = width - (width < 640 ? 8 : 12);
+            return { left, right, top: 8, bottom: height - 26, width: Math.max(80, right - left), height: Math.max(80, height - 34) };
         }
 
         function yearToX(year, rect) {
@@ -1634,6 +1635,22 @@
             const rawNorm = (symlogTransform(year) - minLog) / (maxLog - minLog);
             const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
             return rect.left + applyFocalWarp(rawNorm, anchorNorm, getTimeFocusK()) * rect.width;
+        }
+
+        // Visual wobble (The Dude, 16 Dec 2026): beats whose placement is a default (v2.placement === "default") are nudged by a stable
+        // offset of up to 0.05 band either way (0 to 0.1 up when at the very bottom of a band) so they do not stack on one line.
+        // Display only: the data y, telemetry and search are unchanged. The offset is in band units, so it grows with the space zoom.
+        function wobbleY(beat) {
+            const y = Number(beat?.y ?? 0);
+            if (!beat || !beat.v2 || beat.v2.placement !== "default") return y;
+            const key = String(beat.beatId ?? beat.id ?? "");
+            let h = 2166136261;
+            for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+            const r = ((h >>> 0) % 10007) / 10007;
+            const base = Math.floor(y);
+            const atBottom = y - base < 0.05;
+            const off = atBottom ? r * 0.1 : (r * 2 - 1) * 0.05;
+            return Math.min(base + 0.995, Math.max(atBottom ? base : base + 0.0001, y + off));
         }
 
         function spaceToY(yVal, rect) {
@@ -1986,7 +2003,7 @@
                     if (!magnified && Math.abs(lastLabelY - py) >= 12) {
                         ctx.fillStyle = b.band < 0 ? "#fbbf24" : "#94a3b8";
                         ctx.textAlign = "right";
-                        ctx.fillText(width < 640 ? b.label.split("•")[0].trim() : b.label, viewport.left - 8, py);
+                        ctx.fillText(b.label.split("•")[0].trim(), viewport.left - 5, py);
                         lastLabelY = py;
                     }
                 });
@@ -2113,7 +2130,7 @@
                     const normDist = Math.min(1, dist / Math.max(6, totalSpan * 0.65));
                     fadeAlpha = Math.max(0.14, 1.0 - Math.pow(normDist, 0.85) * 0.86);
                 }
-                const proj = project(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, activeBeats.length);
+                const proj = project(yearToX(beat.year, plot), spaceToY(wobbleY(beat), plot), idx, activeBeats.length);
                 return { ...beat, px: proj.px, py: proj.py, zNorm: proj.zNorm, color: getBeatColor(beat, idx, activeBeats.length), highlighted: isBeatHighlighted(beat), fadeAlpha };
             });
 
