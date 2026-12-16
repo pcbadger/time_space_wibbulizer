@@ -1082,7 +1082,7 @@
       "id": "121",
       "doctor": "5th Doctor",
       "era": "Classic • S19",
-      "title": "The Visitation",
+      "title": "The Visitation (1. Oxfordshire village)",
       "location": "England — Oxfordshire (1666)",
       "year": 1666.65,
       "yearLabel": "Aug 1666 CE",
@@ -1109,8 +1109,49 @@
         "locationSource": "JSON beat 121",
         "dateStatus": "existing",
         "dateSource": "JSON beat 121",
+        "corrected": [
+          "title"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
+        "dateOffsetDerived": false,
+        "placement": "deliberate"
+      }
+    },
+    {
+      "id": "SPL-121-2",
+      "doctor": "5th Doctor",
+      "era": "Classic • S19",
+      "title": "The Visitation (2. London — Pudding Lane, Great Fire)",
+      "location": "London — Pudding Lane (Great Fire, 2 September 1666)",
+      "year": 1666.67,
+      "yearLabel": "2 September 1666 CE (the Doctor travels from Oxfordshire to London in the TARDIS; no time travel)",
+      "y": 1.086,
+      "transit": "unknown",
+      "companions": "Adric, Nyssa, Tegan Jovanka",
+      "note": "Terileptils & Great Fire of London.",
+      "category": "tv",
+      "flags": [
+        "tv"
+      ],
+      "locationConfidence": "high",
+      "dateConfidence": "high",
+      "v2": {
+        "masterRow": "Fifth Doctor #27",
+        "masterGroup": "Fifth Doctor",
+        "media": "TV",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "121"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "The Visitation (TV story) (wiki dump) | infobox setting: \"London, August - September 1666\" | The Dude ruling 16 Dec 2026 (TV placements round 3) | match: ruling",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "The Visitation (TV story) (wiki dump) | infobox setting segment | The Dude ruling 16 Dec 2026 (TV placements round 3)",
+        "bandBasis": "gazetteer_v1: Greater London, central (City of London, Pudding Lane); ordered by distance from Shoreditch",
+        "splitFrom": "121",
+        "notes": "The Dude ruling 16 Dec 2026: the last episode is in central London on 1 to 2 September 1666 (the Doctor starts the Great Fire); the first episodes are in an Oxfordshire village; date and location confirmed by The Dude",
+        "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate"
       }
