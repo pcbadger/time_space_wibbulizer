@@ -1925,12 +1925,26 @@
             ctx.restore();
         }
 
+        // Adaptive draft mode (The Dude, 16 Dec 2026): while a slider or dial is being moved, and only when the last full-detail redraw was slow
+        // (over GFX_SLOW_MS, i.e. under about 40 fps), the graph is drawn at 1 pixel per CSS pixel with simpler nodes, short curves and no labels.
+        // About 220 ms after the last movement it redraws at full quality. Fast machines never enter draft mode.
+        const GFX_SLOW_MS = 25, GFX_SETTLE_MS = 220;
+        let gfxLow = false, gfxCost = 0, gfxSettleTimer = null;
+        function gfxInteracting() {
+            if (gfxSettleTimer !== null) clearTimeout(gfxSettleTimer);
+            gfxLow = gfxCost > GFX_SLOW_MS;
+            gfxSettleTimer = setTimeout(() => { gfxSettleTimer = null; if (gfxLow) { gfxLow = false; resizeAndRender(); } }, GFX_SETTLE_MS);
+        }
+        document.addEventListener("input", (e) => { if (e.target && e.target.type === "range") gfxInteracting(); }, true);
+        document.addEventListener("pointermove", (e) => { if (e.buttons && e.target && e.target.closest && e.target.closest(".rotary-dial")) gfxInteracting(); }, true);
+        document.addEventListener("wheel", (e) => { if (e.target && e.target.closest && e.target.closest(".rotary-dial")) gfxInteracting(); }, true);
+
         function resizeAndRender() {
             if (magnifyFrame !== null) {
                 cancelAnimationFrame(magnifyFrame);
                 magnifyFrame = null;
             }
-            const dpr = window.devicePixelRatio || 1;
+            const dpr = gfxLow ? Math.min(1, window.devicePixelRatio || 1) : (window.devicePixelRatio || 1);
             const rect = canvasWrapper.getBoundingClientRect();
             const w = Math.max(300, Math.floor(rect.width || 600));
             const h = Math.max(340, Math.floor(rect.height || 440));
@@ -1940,7 +1954,10 @@
             if (canvas.height !== backingHeight) canvas.height = backingHeight;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             syncGraphFadeControl();
+            const t0 = performance.now();
             drawChart(w, h);
+            const dt = performance.now() - t0;
+            if (!gfxLow) gfxCost = gfxCost ? gfxCost * 0.6 + dt * 0.4 : dt;
             window.GraphLordZoom?.refresh();
         }
 
@@ -2207,7 +2224,7 @@
                 ctx.beginPath();
                 ctx.moveTo(prevPt.px, prevPt.py);
                 if (state.curveMode) {
-                    const steps = 16;
+                    const steps = gfxLow ? 4 : 16;
                     for (let s = 1; s <= steps; s++) {
                         const sp = sampleSegPoint(seg, s / steps);
                         ctx.lineTo(sp.px, sp.py);
@@ -2293,6 +2310,13 @@
                 const isSearchMatch = Boolean(state.searchIds && state.searchIds.has(pt.beatId));
                 const isUntelevised = pt.category === "untelevised";
                 const nodeScale = markerScale * (state.threeDMode ? Math.max(0.75, 1 - pt.zNorm * 0.22) : 1);
+                if (gfxLow && !isSelected && !isHovered && !isStoryMatch && !isSearchMatch && !pt.isRegen) {
+                    ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
+                    ctx.fillStyle = pt.color;
+                    ctx.beginPath(); ctx.arc(pt.px, pt.py, 5.2 * nodeScale, 0, Math.PI * 2); ctx.fill();
+                    state.renderedNodes.push(pt);
+                    return;
+                }
                 ctx.save();
                 ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
                 if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * nodeScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
@@ -2312,7 +2336,7 @@
                 ctx.stroke();
                 const portrait=(isSelected||isHovered||pt.isRegen)&&window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
                 if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*nodeScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
-                if(state.showLabels && (isSelected || (pt.px>=viewport.left && pt.px<=viewport.right && pt.py>=viewport.top && pt.py<=viewport.bottom))) {
+                if(state.showLabels && !gfxLow && (isSelected || (pt.px>=viewport.left && pt.px<=viewport.right && pt.py>=viewport.top && pt.py<=viewport.bottom))) {
                     labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
                 }
                 ctx.restore();
