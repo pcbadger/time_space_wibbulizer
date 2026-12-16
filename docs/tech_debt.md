@@ -30,3 +30,7 @@ The branch builds (7,618 beats, audit problems 0) and all Python tests pass. The
 * **Miracle Day** is ten new beats in the master lists (USA, 2011.60 to 2011.77); `build_v2.py` row guard is now 7,064.
 * **End of Time footnotes** (Torchwood and Sarah Jane) were matched to a 3850 novel; now matched to the TV scene beats, not verified.
 * **Remaining unplaced spin-offs**: Companions' adventures 33, Sarah Jane Smith 18 (6 K-9 Annual, 3 Smith and Sullivan Reunited, 2 Decalog), Bernice 2. Class-known but weakly placed: UNIT 32, Torchwood 7.
+
+## Present-day Earth interpolation (PR 74, The Dude, 16 Dec 2026 23:25)
+
+59 beats were dated by linear interpolation between the TV stories either side in the master order (rule and inputs: `present_day_interp_v1.py`, `present_day_interp_v1.csv`). 54 more proposals were dropped (30 cross-era misfires such as The Love Invasion filed under the Ninth Doctor; 24 with anchors over 3 years apart). 207 of the 320 candidate beats got no proposal (78 between anchors that run backwards, 75 on one side only, 54 without usable group or order). Some moves override an older guess (UNIT Christmas Parties 1973 to 1971.12; Prisoners of the Lake 1975 to 1972.54; Primord 1974 to 1972.4): worth a look by Chas. Editor app outline: `docs/editor_app_outline_v1.md`.
