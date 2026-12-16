@@ -34,11 +34,12 @@ SERIES = [
 EXCEPT_ERA = re.compile(r"Torchwood.*(1899|Victorian)|The Victorian Age", re.I)
 OUTSIDE = re.compile(r"\b(tardis interior|inside the tardis|time vortex|the vortex|land of fiction|matrix|dream|mindscape|the void|limbo|"
                      r"pocket universe|afterlife|nowhere|outside (space|time)|between universes)\b", re.I)
+EARTH_PLACE = re.compile(r"\b(london|england|earth|britain|uk|wales|scotland|ireland|paris|france|new york|america|usa|cardiff|oxford|cornwall|atlantic)\b", re.I)
 EARTH_WORDS = re.compile(r"\b(london|england|earth|britain|uk|wales|scotland|ireland|paris|france|new york|america|usa|cardiff|oxford|"
                          r"cornwall|city|village|town|island|island|sea|ocean|desert|mountain|forest|school|hospital|castle|abbey)\b", re.I)
 SPACE_WORDS = re.compile(r"\b(planet|alien|world|spacecraft|space station|starship|asteroid|moon|mars|orbit|solar system|colony|galaxy|"
                          r"nebula|black hole|star system|space)\b", re.I)
-HUMAN_SPACE = re.compile(r"\b(human|earth colony|colony|space station|mars|moon|lunar|earth orbit|orbit)\b", re.I)
+HUMAN_SPACE = re.compile(r"\b(human|humans|earth colony)\b", re.I)
 NEAR_EARTH = re.compile(r"\b(mars|moon|lunar|earth orbit|orbit|space station|outer solar system|solar system)\b", re.I)
 ALIEN_SPACE = re.compile(r"\b(alien|unnamed (alien )?(planet|world)|jungle world|forest planet)\b", re.I)
 
@@ -55,10 +56,19 @@ def planet_types():
         t.setdefault(r["Planet"].strip().lower(), r["Type"].strip().lower())
     return t
 
+def era_of(y): return "past" if y < 1960 else ("present" if y <= 2030 else "future")
+
 def year_evidence(b):
     v = b["v2"]; yl = b.get("yearLabel") or ""
     if v.get("dateStatus") in ("interpolated", "inferred", "placeholder"): return None
-    if re.search(r"inferred, not a story|INTERPOLATED|placeholder", yl): return None
+    if re.search(r"inferred, not a story|INTERPOLATED|placeholder|not verified", yl): return None  # unverified matches are leads, not evidence
+    m = re.match(r"the (\d{1,2})(?:st|nd|rd|th) century", yl)
+    if m:  # a century is a period: accept it only if the whole span fits one era (the 20th and 21st centuries cross 1960 and 2030)
+        c = int(m.group(1)); lo, hi = (c - 1) * 100 + 1, c * 100
+        return None if era_of(lo) != era_of(hi) else (lo + hi) / 2
+    m = re.match(r"the (\d{3,4})s\b", yl)
+    if m:
+        lo = int(m.group(1)); return None if era_of(lo) != era_of(lo + 9) else lo + 4.5
     y = b.get("year")
     return y if isinstance(y, (int, float)) and abs(y) < 10 ** 6 else None
 
@@ -75,6 +85,7 @@ def classify(b, ptypes):
     r = dict(setting="unknown", setting_rule="", species="", species_rule="", era="", era_rule="", conf="", anchors="", notes="")
     anchors = [n for n in STAY_PUT if n.lower() in cast.lower()]
     r["anchors"] = "; ".join(anchors)
+    if any(n.lower() in cast.lower() for n in HINT_ONLY): r["notes"] = (r["notes"] + " HINT: Brigadier in cast (no vote)").strip()
     sblank = None
     for pat, val in SERIES:
         if re.search(pat, series, re.I) or (pat.startswith("Gallifrey") and v.get("masterGroup") == "Gallifrey"):
@@ -93,8 +104,11 @@ def classify(b, ptypes):
     if OUTSIDE.search(locq): r.update(setting="outside", setting_rule=r_src); r["conf"] = "medium"
     elif sblank: r.update(setting=sblank[0], setting_rule="series: " + sblank[3]); r["conf"] = "low" if grp_low else "medium"
     elif locq and (ptypes.get(locq.split("—")[0].strip().lower()) is not None): r.update(setting="space", setting_rule=r_src + " + planet table"); r["conf"] = "high"
-    elif locq and locq.lower() == "outer solar system": r.update(setting="space", setting_rule="band label only (weak)"); r["conf"] = "low"
-    elif locq and SPACE_WORDS.search(locq) and not EARTH_WORDS.search(locq): r.update(setting="space", setting_rule=r_src + " (words)"); r["conf"] = "medium"
+    elif locq and locq.lower() == "outer solar system":
+        r["notes"] = "LEAD: space (band label 'Outer solar system' only; no independent placement), setting left unknown"; return r
+    elif locq and SPACE_WORDS.search(locq) and EARTH_PLACE.search(locq):
+        r["notes"] = "LEAD: both an Earth place and an off-world word in the location; left unknown pending scene evidence"; return r
+    elif locq and SPACE_WORDS.search(locq): r.update(setting="space", setting_rule=r_src + " (off-world words; scenery words ignored)"); r["conf"] = "medium"; r["notes"] = ("NEAR-EARTH: orbit, review" if re.search(r"orbit", locq, re.I) else "")
     elif locq and EARTH_WORDS.search(locq): r.update(setting="earth", setting_rule=r_src + " (words)"); r["conf"] = "medium"
     elif anchors: r.update(setting="earth", setting_rule="stay-put cast: " + anchors[0]); r["conf"] = "medium"
     if r["setting"] == "unknown":

@@ -47,7 +47,7 @@ def pick(cands, media):
     if len(cands) == 1: return cands[0], "title only (media suffix differs)"
     return None, "ambiguous: %d pages, none fit %s" % (len(cands), media)
 
-STOP = re.compile(r"^(Cast|Crew|Characters|Worldbuilding|Notes|Story notes|Continuity|Footnotes|References|External links|Behind the scenes|Production|Reception|Credits|Appearances|Cast notes|Plot holes|Quotes|Home video|Merchandise|Publication|Contents|Cover|Other media|Awards|Trivia)\\b", re.I)
+STOP = re.compile(r"^(Cast|Crew|Characters|Worldbuilding|Notes|Story notes|Continuity|Footnotes|References|External links|Behind the scenes|Production|Reception|Credits|Appearances|Cast notes|Plot holes|Quotes|Home video|Merchandise|Publication|Contents|Cover|Other media|Awards|Trivia)\b", re.I)
 PLOT = re.compile(r"^(Plot|Synopsis|Summary|Publisher's summary|Story|Part |Episode |Chapter |Prologue|Epilogue)", re.I)
 def plot_text(w):
     """All plot-like sections concatenated (Synopsis, Plot, Summary and their sub-parts), up to the first non-plot heading after plot began."""
@@ -62,12 +62,23 @@ def plot_text(w):
     return " ".join(out)
 
 def years_in(text):
-    ys = []
-    for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th) century\b(?!\s*BC)", text):
-        c = int(m.group(1)); ys.append((c - 1) * 100 + 50)
-    for m in re.finditer(r"\b(1[0-9]{3}|20[0-9]{2})s?\b", text): ys.append(int(m.group(1)) + (5 if m.group(0).endswith("s") else 0))
-    for m in re.finditer(r"\b([2-9][0-9]{3}|[1-9][0-9]{4,5})\b", text): ys.append(int(m.group(1)))
-    return [y for y in ys if 1000 <= y <= 200000]
+    """Years and periods in text, each span counted once. BC dates are skipped. A period is kept only if its whole span fits one era
+    (the 20th century spans 1960 and the 21st spans 2030, so those are held open)."""
+    ys, taken = [], []
+    def free(m):
+        if any(m.start() < e and s0 < m.end() for s0, e in taken): return False
+        taken.append((m.start(), m.end())); return True
+    for m in re.finditer(r"\b(\d{1,3})(?:st|nd|rd|th) century\b(?!\s*(?:BC|BCE))", text):
+        if not free(m): continue
+        c = int(m.group(1)); lo, hi = (c - 1) * 100 + 1, c * 100
+        if bc.era_of(lo) == bc.era_of(hi): ys.append((lo + hi) / 2)
+    for m in re.finditer(r"\b(\d{3,6})(s?)\b(?!\s*(?:BC|BCE))", text):
+        if not free(m): continue
+        v = int(m.group(1))
+        if not 1000 <= v <= 200000: continue
+        if m.group(2): v += 5
+        ys.append(v)
+    return ys
 
 def classify_text(infobox_setting, plot, ptypes, limit=6000):
     r = dict(setting="unknown", species="", era="", mid="", ev=[], conf="low")
@@ -77,7 +88,7 @@ def classify_text(infobox_setting, plot, ptypes, limit=6000):
     if re.search(r"time vortex|land of fiction|the matrix|pocket universe|between universes|outside (of )?(space|time)", info, re.I):
         r.update(setting="outside"); r["ev"].append("infobox outside"); r["conf"] = "medium"; return r
     pl_names = [n for n in ptypes if len(n) > 3 and re.search(r"\b" + re.escape(n) + r"\b", both, re.I)]
-    e_info = len(bc.EARTH_WORDS.findall(info)) + len(re.findall(r"\bcentury\b", info))
+    e_info = len(bc.EARTH_PLACE.findall(info)) + len(bc.EARTH_WORDS.findall(info)) - len(bc.EARTH_PLACE.findall(info))  # a century is not an Earth cue
     s_info = len(bc.SPACE_WORDS.findall(info)) + sum(1 for n in pl_names if re.search(r"\b" + re.escape(n) + r"\b", info, re.I))
     e_pl = len(re.findall(r"\b(London|England|Earth|Britain|Paris|America|village|town|school|hospital|police|church|the army|Victorian|medieval)\b", pl))
     s_pl = len(re.findall(r"\b(planet|spaceship|space station|starship|colony|colonists|asteroid|galaxy|alien world|orbit|moon base)\b", pl, re.I)) + len(pl_names)
@@ -222,10 +233,10 @@ def main():
         rows.append(row)
         C[(row["setting"], row["species"], row["era"])] += 1
     # second source: local story texts for stories the wiki pass could not place
-    todo = {norm(r["title"]) for r in rows if r["setting"] in ("unknown", "mixed")}
+    todo = {norm(r["title"]) for r in rows if r["setting"] == "unknown"}
     tx = text_sources(todo)
     for r in rows:
-        if r["setting"] not in ("unknown", "mixed"): continue
+        if r["setting"] != "unknown": continue
         hits = tx.get(norm(r["title"]))
         if not hits: continue
         lab, body = max(hits, key=lambda h: len(h[1]))
@@ -272,13 +283,20 @@ def main():
     # Adaptation links (adaptation_links_v1.csv): an adaptation is reference material for its parent, so the pair is one story and
     # shares one class. Rulings are applied first, then classes flow across links until nothing changes.
     rul = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(OUT, "broad_class_rulings_v1.csv")))}
-    for r in rows:
-        for bid in r["beats"].split("; "):
-            if bid in rul:
-                g = rul[bid]; r.update(setting=g["setting"], species=g["species"], era=g["era"], conf="ruling", evidence=g["source"] + ": " + g["note"][:90], mid="")
+    def apply_rulings():
+        """Rulings are keyed by beat. A group with several beats is changed only if every beat is ruled (and agrees); otherwise it is flagged."""
+        for r in rows:
+            ids = r["beats"].split("; "); ruled = [b for b in ids if b in rul]
+            if not ruled: continue
+            vals = {(rul[b]["setting"], rul[b]["species"], rul[b]["era"]) for b in ruled}
+            if len(ruled) == len(ids) and len(vals) == 1:
+                g = rul[ruled[0]]; r.update(setting=g["setting"], species=g["species"], era=g["era"], conf="ruling", evidence=g["source"] + ": " + g["note"][:90], mid="")
+            else:
+                r["evidence"] = (r["evidence"] + "; " if r["evidence"] else "") + "PARTIAL OR CONFLICTING RULING for %s, group not changed" % ", ".join(ruled)
+    apply_rulings()
     byid = {b["id"]: b for b in allb}
     row_of = {bid: r for r in rows for bid in r["beats"].split("; ")}
-    links = list(csv.DictReader(open(os.path.join(OUT, "adaptation_links_v1.csv"))))
+    links = [l for l in csv.DictReader(open(os.path.join(OUT, "adaptation_links_v1.csv"))) if l["direction"] == "directed"]  # tied links stay undirected
     nb_ = collections.defaultdict(set)
     comp = collections.defaultdict(set)  # all beats sharing a parent are one adventure: link them to each other too
     for l in links:
@@ -292,8 +310,8 @@ def main():
         if c["setting"] not in ("earth", "space", "outside"): return None
         y = b.get("year"); era = c["era"] or (bc.era_of(y) if isinstance(y, (int, float)) and abs(y) < 10 ** 6 else "")
         return dict(setting=c["setting"], species=c["species"], era=era if c["setting"] != "outside" else "")
-    inherited = 0
-    for _ in range(3):
+    inherited = 0; proposals = []
+    for _ in range(1):
         for r in rows:
             if full(r) or r["conf"] == "ruling": continue
             best = None; mixed_hit = False
@@ -309,24 +327,31 @@ def main():
                     else: cand = None
                     if cand and not mixed_hit and (best is None or cand[3].startswith("well")): best = cand
             if best:
-                r.update(setting=best[0], species=best[1], era=best[2], conf="inherited via adaptation link", evidence="inherited from " + best[3]); inherited += 1
-    print("inherited through adaptation links:", inherited)
+                proposals.append([r["beats"], r["title"], r["media"], r["setting"], r["species"], r["era"], best[0], best[1], best[2], best[3]]); inherited += 1
+    # Proposed only (Chas, round 238): the stored class is not replaced; donor, relation and conflict are kept for review.
+    with open(os.path.join(OUT, "adaptation_inheritance_proposed_v1.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["beat ids", "title", "media", "current setting", "current species", "current era", "proposed setting", "proposed species", "proposed era", "donor"]); w.writerows(proposals)
+    print("proposed through adaptation links (not applied):", inherited)
     # The Dude's rulings override everything (docs/eyespider_combined_list/broad_class_rulings_v1.csv)
-    rul = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(OUT, "broad_class_rulings_v1.csv")))}
-    for r in rows:
-        for bid in r["beats"].split("; "):
-            if bid in rul:
-                g = rul[bid]; r.update(setting=g["setting"], species=g["species"], era=g["era"], conf="ruling", evidence=g["source"] + ": " + g["note"][:90], mid="")
+    apply_rulings()
     C = collections.Counter((r["setting"], r["species"], r["era"]) for r in rows)
-    hdr = ["title", "media", "group", "beat ids", "wiki page", "match", "setting", "species", "era", "midpoint year", "confidence", "evidence"]
+    hdr = ["title", "media", "group", "beat ids", "wiki page", "match", "setting", "species", "era", "midpoint year", "confidence", "evidence", "era conflict (midpoint of disagreeing sources)"]
     with open(os.path.join(OUT, "broad_class_stories_v1.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(hdr)
-        for r in rows: w.writerow([r["title"], r["media"], r["group"], r["beats"], r["page"], r["match"], r["setting"], r["species"], r["era"], r["mid"], r["conf"], r["evidence"]])
+        for r in rows: w.writerow([r["title"], r["media"], r["group"], r["beats"], r["page"], r["match"], r["setting"], r["species"], r["era"], r["mid"], r["conf"], r["evidence"], "yes" if "sources disagree" in r["evidence"] else ""])
     # untitled review list: details we hold for each
     with open(os.path.join(OUT, "broad_class_untitled_v1.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["beat id", "title as listed", "media", "group", "series / era string", "Doctor", "friends", "foes", "monsters", "year label", "location"])
         for b in untitled:
             w.writerow([b["id"], b["title"], b["v2"].get("media"), b["v2"]["masterGroup"], b["era"], b.get("doctor"), b.get("friends") or "", b.get("foes") or "", b.get("monsters") or "", b.get("yearLabel"), b.get("location")])
+    # active mixed list, generated in this run after the rulings; 'mixed' means more than one setting (Earth, space or outside)
+    with open(os.path.join(OUT, "broad_class_mixed_v1.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["title", "media", "group", "beat ids", "wiki page", "earth/space vote evidence", "infobox year", "plot year", "era hint (infobox first, then plot)", "era recorded by ruling", "ruling or conflict note"])
+        for r in rows:
+            if r["setting"] != "mixed": continue
+            yi, yp = r.get("_yi") or [], r.get("_yp") or []
+            hint = bc.era_of(statistics.median(yi)) if yi else (bc.era_of(statistics.median(yp)) if yp else "")
+            w.writerow([r["title"], r["media"], r["group"], r["beats"], r["page"], r["evidence"][:100], int(statistics.median(yi)) if yi else "", int(statistics.median(yp)) if yp else "", hint, r["era"], "ruling" if r["conf"] == "ruling" else ""])
     open_set = [r for r in rows if r["setting"] in ("earth", "space") and not ((r["setting"] == "earth" and r["era"] in ("past", "present", "future")) or (r["setting"] == "space" and r["species"] == "human") or (r["setting"] == "space" and r["species"] == "alien" and r["era"] in ("past", "present", "future")))]
     with open(os.path.join(OUT, "broad_class_setting_only_v1.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["title", "media", "group", "beat ids", "setting", "species", "era", "midpoint year", "wiki page", "confidence", "evidence"])
@@ -335,7 +360,7 @@ def main():
     nb = lambda r: len(r["beats"].split("; "))
     L = ["# Story-level broad-class pass v1 (read-only)", "",
          "Beats left unknown by the first pass: %d, in %d stories plus %d untitled beats (see broad_class_untitled_v1.csv)." % (len(unk), len(rows), len(untitled)), "",
-         "Stories with a wiki page found: %d; with no page: %d." % (sum(1 for r in rows if r["page"]), sum(1 for r in rows if not r["page"])),
+         "Stories with a selected wiki page: %d; with no wiki page: %d (of which %d use a local story-text fallback)." % (sum(1 for r in rows if r["page"] and not r["page"].startswith("(text:")), sum(1 for r in rows if not r["page"] or r["page"].startswith("(text:")), sum(1 for r in rows if r["page"].startswith("(text:"))),
          "Stories fully resolved: %d (%d beats)." % (sum(1 for r in rows if resolved(r)), sum(nb(r) for r in rows if resolved(r))),
          "Setting known but species or era open: %d stories." % sum(1 for r in rows if r["setting"] in ("earth", "space") and not resolved(r)),
          "Mixed earth/space: %d stories. Still unknown setting: %d stories (%d beats)." % (sum(1 for r in rows if r["setting"] == "mixed"), sum(1 for r in rows if r["setting"] == "unknown"), sum(nb(r) for r in rows if r["setting"] == "unknown")), "",

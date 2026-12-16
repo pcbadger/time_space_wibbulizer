@@ -1,43 +1,42 @@
 # Story-level broad-class pass v1 (read-only)
 
-Beats left unknown by the first pass: 1976, in 1793 stories plus 19 untitled beats (see broad_class_untitled_v1.csv).
+Beats left unknown by the first pass: 2188, in 1958 stories plus 20 untitled beats (see broad_class_untitled_v1.csv).
 
-Stories with a wiki page found: 1337; with no page: 456.
-Stories fully resolved: 468 (500 beats).
-Setting known but species or era open: 280 stories.
-Mixed earth/space: 104 stories. Still unknown setting: 941 stories (1038 beats).
+Stories with a selected wiki page: 1472; with no wiki page: 486 (of which 14 use a local story-text fallback).
+Stories fully resolved: 405 (452 beats).
+Setting known but species or era open: 351 stories.
+Mixed earth/space: 83 stories. Still unknown setting: 1119 stories (1235 beats).
 
 ## Result by setting / species / era (stories)
 
-* unknown / - / -: 941
-* earth / - / present: 267
-* space / unknown / -: 181
-* mixed / - / -: 100
-* space / alien / unknown: 83
-* space / human / future: 64
-* earth / - / future: 56
-* earth / - / past: 43
-* outside / - / -: 15
-* space / alien / future: 12
-* earth / - / unknown: 7
-* space / alien / past: 6
+* unknown / - / -: 1119
+* space / unknown / -: 159
+* earth / - / present: 151
+* space / human / future: 87
+* earth / - / unknown: 85
+* mixed / - / -: 79
+* earth / - / past: 75
+* space / alien / unknown: 72
+* earth / - / future: 44
+* earth / - / -: 28
+* outside / - / -: 24
+* space / alien / future: 9
+* space / alien / past: 8
+* space / alien / present: 7
 * space / alien / -: 6
-* space / alien / present: 5
 * mixed / - / present: 4
 * space / - / -: 1
-* space / unknown / future: 1
-* earth / - / -: 1
 
 ## Unknown setting by media (stories)
 
-* Audio: 246
-* Short story: 189
-* Comic: 184
-* Prose: 103
+* Audio: 296
+* Comic: 264
+* Short story: 216
+* Prose: 115
 * TV: 67
 * Interactive: 49
-* footnote (scene in another story): 36
-* Novel: 30
+* footnote (scene in another story): 43
+* Novel: 32
 * Other: 18
 * Video: 12
 * Live: 7

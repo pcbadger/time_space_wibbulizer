@@ -9,7 +9,7 @@ import csv, os, re, collections, sys
 sys.path.insert(0, os.path.join(os.getcwd(), "scripts"))
 import broad_class_v1 as bc
 OUT = os.path.join(os.getcwd(), "docs/eyespider_combined_list")
-INDEPENDENT = {"ultimateadventure", "humannature", "lodger", "starbeast"}
+INDEPENDENT = {"ultimateadventure", "humannature", "lodger"}  # Star Beast needs no exclusion: its 2023 TV version is in another Doctor group, and the Fourth Doctor comic and audio pair is an owner-confirmed adaptation
 
 def key(t):
     t = re.sub(r"\(.*?\)", "", t.lower()); t = re.sub(r"^doctor who and the ", "", t); t = re.sub(r"^(the |dr who and the )", "", t)
@@ -30,14 +30,18 @@ def main():
         if len(k) > 4 and "untitled" not in k and not b["v2"].get("multiDoctorStory"): g[(k, b["v2"]["masterGroup"])].append(b)
     rows = []
     for (k, grp), bs in g.items():
+        # both media must be known and different; scene and footnote beats are never linked (a scene is not the whole story)
+        bs = [b for b in bs if b["v2"].get("media") and not str(b["v2"].get("media")).startswith("footnote") and not re.search(r"\(\d+\.|\bPt\.", b["title"])]
         if k in INDEPENDENT or len({b["v2"].get("media") for b in bs}) < 2: continue
-        parent = max(bs, key=strength)
+        top = max(strength(b) for b in bs); tops = [b for b in bs if strength(b) == top]
+        tied = len({b["v2"].get("media") for b in tops}) > 1 or len(tops) > 1
+        parent = tops[0]
         for b in bs:
             if b is not parent and b["v2"].get("media") != parent["v2"].get("media"):
-                rows.append([b["id"], b["title"], b["v2"].get("media"), parent["id"], parent["title"], parent["v2"].get("media"), grp, strength(parent), strength(b)])
+                rows.append([b["id"], b["title"], b["v2"].get("media"), parent["id"], parent["title"], parent["v2"].get("media"), grp, strength(parent), strength(b), "tied (undirected)" if tied else "directed"])
     with open(os.path.join(OUT, "adaptation_links_v1.csv"), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["adaptation beat", "title", "media", "parent beat", "parent title", "parent media", "doctor group", "parent strength", "beat strength"]); w.writerows(rows)
-    print(len(rows), "links;", sum(1 for r in rows if r[7] > r[8]), "where the parent is better placed than the adaptation")
+        w = csv.writer(f); w.writerow(["adaptation beat", "title", "media", "parent beat", "parent title", "parent media", "doctor group", "parent strength", "beat strength", "direction"]); w.writerows(rows)
+    print(len(rows), "links;", sum(1 for r in rows if r[9] == "directed"), "directed;", sum(1 for r in rows if r[9] != "directed"), "tied")
 
 if __name__ == "__main__":
     main()

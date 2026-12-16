@@ -2,42 +2,42 @@
 
 Population: 3131 weak or default-placed beats (of 7608).
 
-Fully resolved to a broad class: 756 (24%).
+Fully resolved to a broad class: 683 (22%).
 
 ## Setting
 
-* unknown: 1976
-* earth: 653
-* space: 477
+* unknown: 2188
+* earth: 624
+* space: 294
 * outside: 20
 * deferred: 5
 
 ## Space beats by species
 
-* alien: 256
-* unknown: 215
-* human: 6
+* alien: 263
+* unknown: 29
+* human: 2
 
 ## Era by setting and species
 
-* unknown / - / -: 1976
-* earth / - / past: 291
-* earth / - / present: 278
-* space / unknown / -: 215
-* space / alien / unknown: 154
-* earth / - / future: 59
-* space / alien / future: 49
-* space / alien / present: 28
-* space / alien / past: 25
-* earth / - / unknown: 25
+* unknown / - / -: 2188
+* earth / - / present: 276
+* earth / - / past: 266
+* space / alien / unknown: 193
+* earth / - / future: 49
+* earth / - / unknown: 33
+* space / alien / future: 31
+* space / unknown / -: 29
+* space / alien / present: 20
 * outside / - / -: 20
-* space / human / future: 6
+* space / alien / past: 19
 * deferred / - / -: 5
+* space / human / future: 2
 
 ## Still open
 
-* unknown setting: 1976
-* earth with era unknown: 25
-* space with species unknown: 215
-* alien space with era unknown: 154
-* conflicts / near-Earth flags: 11
+* unknown setting: 2188
+* earth with era unknown: 33
+* space with species unknown: 29
+* alien space with era unknown: 193
+* conflicts / near-Earth flags: 252
