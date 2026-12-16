@@ -49,6 +49,7 @@ with sync_playwright() as p:
     fc.value.set_files(["data/doctor_03.json"]); pg.wait_for_timeout(600)
     check("Load JSON opens the picker and loads the chosen file", pg.evaluate("TIMELINE_BEATS.length") < 1000 and "LOAD JSON" in pg.text_content("#lastControl"), pg.text_content("#lastControl"))
     check("lever colours come from theme variables", pg.evaluate("(()=>{const t=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).map(r=>r.cssText).join('');return t.includes('var(--seam-accent)')&&!t.includes('#ed4e38')})()"))
+    check("canvas sits inside its wrapper and the wrapper is not emptied by a stray closing tag", pg.evaluate("document.getElementById('canvasWrapper').contains(document.getElementById('telemetryCanvas'))"))
     check("no JavaScript errors", not errs, str(errs[:3]))
     b.close()
 print("RESULT:", "FAIL" if fails else "PASS"); sys.exit(1 if fails else 0)
