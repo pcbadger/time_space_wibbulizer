@@ -17,6 +17,8 @@ import csv, glob, io, json, os, sys
 ROOT = os.environ.get("GL_REPO", os.getcwd())
 D = os.path.join(ROOT, "docs", "eyespider_combined_list") + os.sep
 TAG = "Spin-off bearings (The Dude, 16 Dec 2026 20:07)"
+TAG2 = "Spin-off bearings, second round (The Dude, 16 Dec 2026 20:46)"   # Miracle Day, named planets, Memory Tardis, Kate Stewart UNIT stories, parked beats
+CURTAG = [TAG]
 CORR = D + "beat_corrections_v1.csv"
 
 # The beats are read from the base commit (default origin/main), not from the working tree, so that a re-run after
@@ -36,7 +38,7 @@ def need(bid, title_start):
     b = beats[bid]; assert b["title"].startswith(title_start), (bid, b["title"], title_start); return b
 
 def put(bid, field, value, why):
-    rows.append((bid, field, json.dumps(value, ensure_ascii=False), "%s: %s" % (TAG, why)))
+    rows.append((bid, field, json.dumps(value, ensure_ascii=False), "%s: %s" % (CURTAG[0], why)))
 
 def old_date(b): return "%s %s" % (b.get("year"), b.get("yearLabel"))
 
@@ -249,11 +251,160 @@ for n in (5, 16, 17, 29, 38, 50):
         set_loc(gb(n), titles[n], GA, "Gallifrey", 13.15, "The Dude's Gallifrey bearing; wiki infobox Gallifrey / the Capitol" if n not in (16, 17) else "The Dude's Gallifrey bearing; wiki infobox unreadable, no contrary place",
                 "Gallifrey Time War volume: on Gallifrey")
 
+# =====================================================================================================
+# ---- SECOND ROUND (The Dude, 16 Dec 2026 20:46) --------------------------------------------------------
+CURTAG[0] = TAG2
+import hashlib, re
+
+def frac_hash(name, lo=0.1, hi=0.84):   # the same function as gazetteer.frac_hash (band 11 and 12 get a fraction from the place name)
+    h = int(hashlib.sha1(name.lower().encode()).hexdigest()[:6], 16) / 0xFFFFFF
+    return round(lo + h * (hi - lo), 2)
+
+# ---- 9. Torchwood: Miracle Day (new beats), Ianto's death, the War Between the Land and the Sea ---------------------
+COE = coe      # 2009.6, as placed in section 6 (the base data still has the old interpolated 3778)
+miracle = ["The New World", "Rendition", "Dead of Night", "Escape to L.A.", "The Categories of Life", "The Middle Men", "Immortal Sins", "End of the Road", "The Gathering", "The Blood Line"]
+for k, t in enumerate(miracle):
+    bid = "V2-TORCHW-%04d" % (69 + k)
+    y = round(COE + 2.0 + k * 0.17 / 9, 2)
+    why = "Torchwood series 4, Miracle Day (new beat): a couple of months, two years after Children of Earth (%.2f), in the USA (The Dude 16 Dec 2026 20:46)" % COE
+    put(bid, "year", y, why); put(bid, "yearLabel", lab(y, "Miracle Day episode %d of 10, two years after Children of Earth %.1f, over a couple of months" % (k + 1, COE)), why)
+    put(bid, "dateConfidence", "ruling", why); put(bid, "v2.dateStatus", "interpolated", why)
+    put(bid, "v2.dateSource", "The Dude ruling 16 Dec 2026 20:46 (Miracle Day: a couple of months, two years after Children of Earth)", why)
+    put(bid, "location", "United States", why); put(bid, "y", 6.247, why); put(bid, "locationConfidence", "ruling", why)
+    put(bid, "v2.locationStatus", "sourced", why); put(bid, "v2.locationSource", "The Dude ruling 16 Dec 2026 20:46: Miracle Day is set in the USA (y as the other United States beats)", why)
+    report.append((bid, t, TW, "new beat", "none", "%s United States y 6.247" % y, why))
+put("V2-TORCHW-0065", "note", "Ianto Jones dies in this story (The Dude, 16 Dec 2026).", "Children of Earth: Ianto dies here, so Torchwood stories with Ianto come before it and Miracle Day after")
+report.append(("V2-TORCHW-0065", "Children of Earth", TW, "note", "", "Ianto dies in this story", "The Dude 16 Dec 2026 20:46"))
+
+why = "The War Between the Land and the Sea is 2025, London (The Dude 16 Dec 2026 20:46)"
+set_date("V2-UNIT-0062", "The War Between the Land and the Sea", "UNIT", 2025.5, "2025 CE (The Dude ruling 16 Dec 2026: set in 2025, London; year only, mid-year used)",
+         "The Dude ruling 16 Dec 2026 20:46: The War Between the Land and the Sea is 2025", why, status="sourced", conf="high")
+set_loc("V2-UNIT-0062", "The War Between the Land and the Sea", "UNIT", "London", 1.44, "The Dude ruling 16 Dec 2026 20:46: London", why, status="sourced", conf="high")
+WAR = 2025.5
+
+# ---- 10. The two "The End of Time" footnote scenes matched to a 3850 novel instead of the TV scene (Clive correction) ---
+for bid, t, grp, scene, yv, ylab, loc, yy in (("V2-TORCHW-0067", "The End of Time", "Torchwood", "215b3", 2010.14, "~2010 CE Relative (Alien Bar)", "Deep Space — Zocci Alien Bar", 11.61),
+                                              ("V2-SARAHJ-0063", "The End of Time", "Sarah Jane Adventures", "215b2", 2010.12, "2010 CE (Bannerman Road scene of The End of Time)", "Greater London — 13 Bannerman Road, Ealing (2010)", 1.339)):
+    assert beats[scene]["year"] == yv and beats[scene]["y"] == yy, (scene, beats[scene]["year"], beats[scene]["y"])
+    why = "The footnote scene was matched by title to the Darksmith Legacy novel (3850); the TV scene is %s (%s)" % (scene, beats[scene]["location"])
+    set_date(bid, t, grp, yv, ylab + " (matched from The End of Time scene %s; not verified)" % scene, "Clive correction 16 Dec 2026: the title-only match picked the novel NOV-10-DL10; scene beat %s of the TV story" % scene, why,
+             status="matched: scene beat %s" % scene, conf="matched, not verified")
+    set_loc(bid, t, grp, loc, yy, "Clive correction 16 Dec 2026: scene beat %s of the TV story" % scene, why, status="matched: scene beat %s" % scene, conf="matched, not verified")
+
+# ---- 11. Kate Stewart UNIT stories: between the end of The Power of Three and 2025 (The War Between the Land and the Sea) -----
+POT_END = yr("237c", "The Power of Three")      # 2012.83: the last scene of the story, which spans late 2011 to 2012
+kate_a = [(25, "Vanguard"), (26, "Power Cell"), (27, "House of Silents"), (28, "Call to Arms"), (30, "The Dalek Transaction"), (31, "Invocation"), (32, "The Sontaran Project"),
+          (33, "False Negative"), (34, "Game Theory"), (39, "Hosts of the Wirrn"), (40, "Breach of Trust"), (41, "Open the Box"), (42, "This Sleep of Death"), (43, "Tempest"),
+          (45, "Narcissus"), (49, "The Enemy Beyond"), (50, "Fire and Ice"), (51, "Eleven's Eleven"), (52, "The Curator's Gambit"), (53, "The Man from Gallifrey"),
+          (54, "Power of the Dominators"), (55, "The War Factory"), (57, "The Vulpreen Encounter"), (58, "One Way or Another")]   # wiki says the 2010s for all of these
+for k, (n, t) in enumerate(kate_a):
+    bid = "V2-UNIT-%04d" % n
+    y = round(POT_END + (k + 0.5) * (2020.0 - POT_END) / len(kate_a), 2)
+    why = "UNIT story with Kate Stewart (main character or cast on its wiki page): between the end of The Power of Three (%.2f) and 2025; the wiki setting is the 2010s, so the spread runs to the end of the 2010s, in series order" % POT_END
+    set_date(bid, t, "UNIT", y, lab(y, "UNIT story with Kate Stewart, spread between the end of The Power of Three %.2f and 2020 (wiki decade 2010s) in series order" % POT_END),
+             "The Dude ruling 16 Dec 2026 20:46 (UNIT stories with Kate Stewart sit between the end of The Power of Three and 2025); wiki setting 2010s", why)
+bid, t = "V2-UNIT-0060", "Party Favours"
+y = round(POT_END + 0.5 * (WAR - POT_END), 2)
+set_date(bid, t, "UNIT", y, lab(y, "UNIT story with Kate Stewart and no date on the wiki: middle of the range between the end of The Power of Three %.2f and 2025" % POT_END),
+         "The Dude ruling 16 Dec 2026 20:46 (UNIT stories with Kate Stewart sit between the end of The Power of Three and 2025); no wiki date", "UNIT story with Kate Stewart, no wiki date: middle of the range")
+report.append(("V2-UNIT-0059", "The Indigo Child", "UNIT", "kept", "2017.5 England (wiki infobox)", "unchanged", "Kate Stewart story with a specific wiki date inside the range, kept"))
+report.append(("V2-UNIT-0061", "Deadstar", "UNIT", "kept", "2023.5 London (wiki infobox)", "unchanged", "Kate Stewart story with a specific wiki date inside the range, kept"))
+report.append(("V2-UNIT-0044", "The Power of River Song", "UNIT", "parked", "inferred 2023", "parked (River Song)", "Kate Stewart is in it, but it is a River Song story with no sourced date, so it is parked, not spread"))
+
+# ---- 12. Named-planet Gallifrey volumes: the alien band (12), y from the place name as in the gazetteer ------------------
+planets = {8: ("Soldier Obscura", "The Obscura"), 10: ("The Devil You Know", "Konoi VII"), 12: ("Spirit", "Davidia"), 21: ("Hostiles", "Cabristan System"), 24: ("Nevernor", "Njagilheim"),
+           26: ("Mother Tongue", "Nateus"), 28: ("Unity", "Unity"), 32: ("Dissolution", "Micallon"), 34: ("Beyond", "The Beyond"), 36: ("Homecoming", "Kasterborous"),
+           42: ("Collateral Victim", "Mellacron"), 44: ("The First Days of Phaidon", "Phaidon"), 45: ("Collaborators", "Orrison"), 48: ("Remnants", "Alpha Cognosco")}
+for n, (t, place) in sorted(planets.items()):
+    yy = round(12 + frac_hash(place), 2)
+    label = {"Cabristan System": "Cabristan System (Dreadnought Septima)", "Alpha Cognosco": "Alpha Cognosco (ship)"}.get(place, place)
+    assert 12.1 <= yy < 12.85
+    set_loc(gb(n), t, GA, label, yy, "Tardis Wiki infobox setting: %s; The Dude 16 Dec 2026 20:46: named-planet stories go in the alien band (y is 12 plus the name-hash fraction, as the gazetteer does)" % place,
+            "Gallifrey volume on a named planet: alien band", status="sourced", conf="ruling")
+
+# ---- 13. Memory Tardis (Tales of the TARDIS): outside time and space; the 15th Doctor one with the Reality War; companions' last appearance + 10 years ---------
+MT = "Memory Tardis (Tales of the Tardis)"
+REALITY_WAR = yr("MD-13-RW", "The Reality War")           # 2025.415
+def plain_sourced(b):
+    """A date that counts as 'currently known' for a last appearance: sourced (not inferred, interpolated, placeholder, matched or a century/decade midpoint) and a single point (not a span or an end-of-universe marker)."""
+    ds = (b["v2"].get("dateStatus") or "").split(":")[0].strip(); l = b.get("yearLabel") or ""
+    if ds in ("inferred", "interpolated", "placeholder", "matched", "pass 2 fuzzy"): return False
+    if any(w in l for w in ("midpoint", "inferred", "PLACED", "Spanning", "End of the Universe", "Unspecified")): return False
+    return True
+def last_app(rx):
+    best = None
+    for b in beats.values():
+        if b["v2"].get("masterGroup") == MT: continue
+        y0 = b.get("year")
+        if not isinstance(y0, (int, float)) or abs(y0) > 1e12 or not plain_sourced(b): continue
+        if re.search(rx, b.get("friends") or "") and (best is None or y0 > best[0]): best = (y0, b)
+    return best
+comp_rx = {"Tegan": r"Tegan", "Turlough": r"Turlough", "Jamie": r"Jamie McCrimmon|\bJamie\b", "Zoe": r"Zoe Heriot|\bZoe\b", "Peri": r"Peri Brown|\bPeri\b", "Jo": r"Jo Grant|Jo Jones",
+           "Clyde": r"Clyde", "Steven": r"Steven Taylor|\bSteven\b", "Vicki": r"\bVicki\b", "Ace": r"\bAce\b", "Martha": r"Martha Jones|\bMartha\b", "Susan": r"Susan Foreman|\bSusan\b",
+           "Clara": r"Clara Oswald|\bClara\b", "Nyssa": r"Nyssa", "Yaz": r"Yasmin|\bYaz\b", "Liz": r"Liz Shaw"}
+mem = {  # beat number: (title start, companions in the story, from the master list notes and wiki)
+    3: ("Tales of the TARDIS: Earthshock", ["Tegan"]), 4: ("Destination: Daleks", ["Tegan", "Turlough"]), 5: ("Destination: Daleks", ["Tegan", "Turlough"]),
+    6: ("Tales of the TARDIS: The Mind Robber", ["Jamie", "Zoe"]), 7: ("Tales of the TARDIS: Vengeance on Varos", ["Peri"]), 8: ("Tales of the TARDIS: The Three Doctors", ["Jo", "Clyde"]),
+    9: ("Tales of the TARDIS: The Time Meddler", ["Steven", "Vicki"]), 10: ("Tales of the TARDIS: The Curse of Fenric", ["Ace"]), 11: ("The Red Hatching", ["Martha"]),
+    12: ("An Unearthly Bonfire", ["Susan"]), 13: ("The Moving Mountain", ["Ace"]), 14: ("Invasion of the Buffles", ["Clara"]), 16: ("Simulata", ["Nyssa"]),
+    17: ("The Citrus Cycle Conundrum", ["Yaz"]), 18: ("A Vampire in Climping", ["Jo", "Liz"])}
+MEMLOC = "Time Vortex — Remembered TARDIS (outside time and space)"
+for n in range(1, 19):
+    bid = "V2-MEMORY-%04d" % n
+    t = {1: "Tales of the Tardis", 2: "Nine Minutes Past Four", 15: "The Great Hunt"}.get(n) or mem[n][0]
+    why = "Memory Tardis story: outside time and space (The Dude 16 Dec 2026 20:46)"
+    set_loc(bid, t, MT, MEMLOC, -3.0, "The Dude ruling 16 Dec 2026 20:46: Memory Tardis stories are outside time and space (y -3.0 as the other Remembered TARDIS beats)", why, status="sourced", conf="ruling")
+    if n == 15:
+        y, how, src = REALITY_WAR, "The Great Hunt (Fifteenth Doctor and Belinda) is concurrent with The Reality War (%.3f)" % REALITY_WAR, "Fifteenth Doctor story: concurrent with The Reality War"
+    elif n == 1:
+        y, how, src = yr("125b", "Arc of Infinity"), "no companion named (the series umbrella): Gallifrey time, Fifth Doctor (Arc of Infinity Gallifrey offset 2268)", "no companion: Gallifrey time (Fifth Doctor)"
+    elif n == 2:
+        y, how, src = yr("90", "The Deadly Assassin"), "no companion in it: Gallifrey time of the earlier Doctor in it, the Fourth (The Deadly Assassin 2263)", "no companion: Gallifrey time (Fourth Doctor)"
+    else:
+        opts = [(last_app(comp_rx[c]), c) for c in mem[n][1] if last_app(comp_rx[c])]
+        (la, c) = min(((o[0], o[1]) for o in opts), key=lambda x: x[0][0])    # of the companions in the story, the one whose last known appearance is earliest
+        y = round(la[0] + 10, 3)
+        how = "%s's last currently known appearance is %s (%s, %s); 10 years later" % (c, la[0], la[1]["title"][:40], la[1]["id"])
+        src = "companion %s last known appearance %s + 10 years" % (c, la[0])
+    set_date(bid, t, MT, y, lab(y, "Memory Tardis story: %s" % how), "The Dude ruling 16 Dec 2026 20:46 (Memory Tardis: %s)" % src,
+             "Memory Tardis date rule: %s" % how)
+need("V2-MEMORY-0004", "Destination: Daleks")
+report.append(("V2-MEMORY-0005", "Destination: Daleks", MT, "check", "wiki: Fifth Doctor, Tegan, Turlough on Trion", "Memory Tardis rule applied", "the wiki setting is Trion, not the Memory TARDIS; applied as instructed, flagged for The Dude"))
+
+# ---- 14. Parked: Bernice Summerfield, River Song and Rose Tyler beats with no sourced date ---------------------------------
+def sourced_date(b):
+    ds = (b["v2"].get("dateStatus") or "")
+    head = ds.split(":")[0].strip()
+    return head not in ("inferred", "interpolated", "placeholder", "matched", "pass 2 fuzzy")
+def spin_kind(b):
+    g = b["v2"].get("masterGroup")
+    if g == "Bernice Summerfield": return "Bernice Summerfield"
+    if g == "Rose Tyler": return "Rose Tyler"
+    era = b.get("era") or ""
+    if ("River Song" in era or "River Song" in b["title"]) and era.startswith(("Audio", "Short story")): return "River Song"   # the audio and prose spin-offs, not the TV episodes (Nu-Who, Specials)
+    return None
+parked = []
+for b in sorted(beats.values(), key=lambda x: x["id"]):
+    k = spin_kind(b)
+    if not k: continue
+    if sourced_date(b):
+        parked.append((b["id"], b["title"], k, "kept", old_date(b), b["v2"].get("dateStatus"), "has a sourced date (wiki, AHistory, text or outside source)"))
+    else:
+        parked.append((b["id"], b["title"], k, "parked", old_date(b), b["v2"].get("dateStatus"), "no sourced date: parked, not revisited unless The Dude says so (16 Dec 2026 20:46)"))
+        why = "%s spin-off beat with no sourced date: parked (The Dude 16 Dec 2026 20:46: time travel, not revisited unless explicitly raised; excluded from counts of unplaced stories)" % k
+        put(b["id"], "v2.parked", True, why); put(b["id"], "v2.parkedReason", "%s: no sourced date; parked by The Dude 16 Dec 2026 20:46, not revisited unless explicitly raised" % k, why)
+        report.append((b["id"], b["title"], k, "parked", old_date(b)[:90], "parked", why))
+with open(D + "parked_spinoffs_v1.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f); w.writerow(["beat id", "title", "spin-off", "decision", "date at the time", "date status", "reason"])
+    for r in parked: w.writerow(r)
+print("parked:", sum(1 for r in parked if r[3] == "parked"), "kept:", sum(1 for r in parked if r[3] == "kept"))
+
+
 # ---- write ----------------------------------------------------------------------------------
 assert len({(r[0], r[1]) for r in rows}) == len(rows), "a beat/field was written twice"
 raw = open(CORR, "rb").read()
 lines = raw.split(b"\r\n")
-while lines and (not lines[-1] or TAG.encode() in lines[-1]): lines.pop()
+while lines and (not lines[-1] or TAG.encode() in lines[-1] or TAG2.encode() in lines[-1]): lines.pop()
 base = b"\r\n".join(lines) + b"\r\n"
 buf = io.StringIO(); w = csv.writer(buf, lineterminator="\r\n")
 for r in rows: w.writerow(r)

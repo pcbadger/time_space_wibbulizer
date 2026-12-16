@@ -44,4 +44,36 @@ check("Gallifrey Time War volumes sit between 3363 and 4063", all(3363 <= g[n]["
 check("Gallifrey: Intervention Earth (England 2015), A Blind Eye (Vienna 1939), Weapon of Choice (3653) keep specific dates", g[1]["year"] == 2015 and g[7]["year"] == 1939 and g[2]["year"] == 3653)
 for i in ("V2-SARAHJ-0061", "V2-SARAHJ-0065", "V2-SARAHJ-0070", "V2-SARAHJ-0079"): check("SJA website item in Bannerman Road: " + i, "Bannerman Road" in B[i]["location"] and B[i]["y"] == 1.339)
 check("SJA: Death of the Doctor is left alone", "Snowdon" in B["SPIN-SJA-403"]["location"])
+
+# ---- second round (The Dude, 16 Dec 2026 20:46) ----
+import csv, hashlib
+coe = y("V2-TORCHW-0065")
+md = ["V2-TORCHW-%04d" % n for n in range(69, 79)]
+check("Miracle Day: 10 beats, in the USA, two years after Children of Earth, over a couple of months", len(md) == 10 and all(i in B for i in md)
+      and all(B[i]["location"] == "United States" for i in md) and abs(y(md[0]) - (coe + 2)) < 0.01 and 0.1 < y(md[-1]) - y(md[0]) < 0.25 and [y(i) for i in md] == sorted(y(i) for i in md))
+check("Miracle Day episodes are the ten titles in air order", [B[i]["title"] for i in md] == ["The New World", "Rendition", "Dead of Night", "Escape to L.A.", "The Categories of Life", "The Middle Men", "Immortal Sins", "End of the Road", "The Gathering", "The Blood Line"])
+check("Children of Earth carries the note that Ianto dies", "Ianto" in B["V2-TORCHW-0065"].get("note", "") and "dies" in B["V2-TORCHW-0065"]["note"])
+check("The War Between the Land and the Sea is 2025, London", 2025 <= y("V2-UNIT-0062") < 2026 and B["V2-UNIT-0062"]["location"] == "London")
+check("End of Time footnotes point at the TV scenes, not the 3850 novel", y("V2-TORCHW-0067") == y("215b3") and B["V2-TORCHW-0067"]["y"] == B["215b3"]["y"] and y("V2-SARAHJ-0063") == y("215b2"))
+pot_end = y("237c")
+kate = [25, 26, 27, 28, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43, 45, 49, 50, 51, 52, 53, 54, 55, 57, 58, 60]
+check("Kate Stewart UNIT stories sit between the end of The Power of Three and The War Between the Land and the Sea", all(pot_end < y("V2-UNIT-%04d" % n) < y("V2-UNIT-0062") for n in kate))
+check("Kate Stewart UNIT stories with a wiki 2010s tag stay in the 2010s and keep series order", all(y("V2-UNIT-%04d" % n) < 2020 for n in kate if n != 60) and [y("V2-UNIT-%04d" % n) for n in kate if n != 60] == sorted(y("V2-UNIT-%04d" % n) for n in kate if n != 60))
+check("Kate Stewart stories with a specific wiki year keep it (Indigo Child 2017, Deadstar 2023)", abs(y("V2-UNIT-0059") - 2017.5) < 0.01 and abs(y("V2-UNIT-0061") - 2023.5) < 0.01)
+planets = {8: "The Obscura", 10: "Konoi VII", 12: "Davidia", 21: "Cabristan System", 24: "Njagilheim", 26: "Nateus", 28: "Unity", 32: "Micallon", 34: "The Beyond", 36: "Kasterborous", 42: "Mellacron", 44: "Phaidon", 45: "Orrison", 48: "Alpha Cognosco"}
+def fh(name): return round(12 + round(0.1 + int(hashlib.sha1(name.lower().encode()).hexdigest()[:6], 16) / 0xFFFFFF * 0.74, 2), 2)
+check("Named-planet Gallifrey volumes are in the alien band (12.1 to 12.84) at the name-hash value", all(B["V2-GALLIF-%04d" % n]["y"] == fh(p) and 12.1 <= B["V2-GALLIF-%04d" % n]["y"] < 12.85 for n, p in planets.items()))
+mem = [B["V2-MEMORY-%04d" % n] for n in range(1, 19)]
+check("Memory Tardis: all 18 outside time and space (Remembered TARDIS, vortex band)", all("outside time and space" in b["location"] and b["y"] == -3.0 for b in mem))
+check("Memory Tardis: The Great Hunt is concurrent with The Reality War", y("V2-MEMORY-0015") == y("MD-13-RW"))
+check("Memory Tardis: no-companion ones use Gallifrey time (Fifth 2268, Fourth 2263)", y("V2-MEMORY-0001") == 2268 and y("V2-MEMORY-0002") == 2263)
+check("Memory Tardis: Yaz's story is ten years after her last appearance (Tsuranga 6700)", abs(y("V2-MEMORY-0017") - 6710) < 0.01 and abs(y("V2-MEMORY-0014") - (y("252b") + 10)) < 0.02)
+rows = list(csv.DictReader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "parked_spinoffs_v1.csv"), encoding="utf-8")))
+parked = {r["beat id"] for r in rows if r["decision"] == "parked"}
+flag = {i for i, b in B.items() if b["v2"].get("parked")}
+check("Parked list matches the parked flag in the data", parked == flag and len(parked) == 49, "%d" % len(parked))
+check("Parked: all ten Rose Tyler and 24 Bernice Summerfield beats, none of the River Song TV episodes", sum(1 for i in parked if B[i]["v2"].get("masterGroup") == "Rose Tyler") == 10
+      and sum(1 for i in parked if B[i]["v2"].get("masterGroup") == "Bernice Summerfield") == 24 and not any(i in parked for i in ("231b2", "232a", "273a1", "273b")))
+check("Parked beats have no sourced date", all((B[i]["v2"].get("dateStatus") or "").split(":")[0] in ("inferred", "interpolated", "placeholder", "matched", "pass 2 fuzzy") for i in parked))
+check("Kept (sourced date): the two Bernice novels with outside-source dates, and River Song stories with wiki dates", all(i not in parked for i in ("V2-BERNIC-0014", "V2-BERNIC-0024", "row1731", "row1736", "P31-1699")))
 print("RESULT:", "FAIL" if fails else "PASS"); sys.exit(1 if fails else 0)
