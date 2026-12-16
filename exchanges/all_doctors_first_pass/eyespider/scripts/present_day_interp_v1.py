@@ -1,6 +1,6 @@
-"""Writes the 59 reviewed present-day-Earth interpolation dates (The Dude, 16 Dec 2026 23:25) into beat_corrections_v1.csv.
+"""Writes the reviewed present-day-Earth interpolation dates (The Dude, 16 Dec 2026 23:25) into beat_corrections_v1.csv.
 Input: docs/eyespider_combined_list/present_day_interp_v1.csv (beat id, current year, proposed year, prev TV, next TV).
-Rule: linear between the nearest TV stories before/after in the same Doctor group's master order; gap <= 3 years;
+Rule: linear between the nearest sourced TV stories (never an interpolated one) before/after in the same Doctor group master order; gap <= 3 years;
 current date within 3 years of the bracket. Idempotent: rows carrying MARK are removed and re-added."""
 import csv, json, os
 D = os.path.join(os.environ.get('GL_REPO', '.'), 'docs/eyespider_combined_list/')
