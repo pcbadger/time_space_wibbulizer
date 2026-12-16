@@ -24350,8 +24350,8 @@
       "era": "50th Special • 10th Dr",
       "title": "The Day of the Doctor (3. Gallifrey Orbit Freeze)",
       "location": "Gallifrey — Orbital Sky (Last Day of Time War)",
-      "year": 2463.01,
-      "yearLabel": "Time War (~2463 — Gallifrey Orbit)",
+      "year": 4063.005,
+      "yearLabel": "4063 CE (the last day of the Time War: The Moment, Gallifrey)",
       "y": 13.05,
       "transit": "vortex",
       "companions": "Solo (All 13 Doctors)",
@@ -24360,7 +24360,7 @@
       "category": "tv",
       "flags": [],
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "interpolated",
       "v2": {
         "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
         "sourceIds": [
@@ -24368,13 +24368,20 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat MD-10-50th-3",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat MD-10-50th-3",
+        "dateStatus": "interpolated",
+        "dateSource": "The Dude ruling 16 Dec 2026: end of the Time War, 4063 (The Moment, Day of the Doctor)",
         "masterRow": "Tenth Doctor #589",
         "masterGroup": "Tenth Doctor",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource"
+        ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "year",
+        "datePrecision": "approximate",
         "dateOffsetDerived": true
       },
       "monsters": "Daleks; Zygons"
