@@ -1,0 +1,130 @@
+{
+ "rows": 520,
+ "present_day": 84,
+ "families": 508,
+ "auc": {
+  "unweighted_uncalibrated": 0.724,
+  "balanced": 0.76,
+  "calibrated": 0.739
+ },
+ "auc_95_family_bootstrap_calibrated": [
+  0.675,
+  0.8
+ ],
+ "pr_auc_calibrated": 0.427,
+ "pr_auc_chance": 0.162,
+ "brier": {
+  "fold_local_constant": 0.136,
+  "unweighted_uncalibrated": 0.128,
+  "balanced": 0.172,
+  "calibrated": 0.12
+ },
+ "brier_gain_over_constant_95_family_bootstrap": [
+  0.01,
+  0.024
+ ],
+ "reliability_bins_lo_n_observed_calibrated": [
+  [
+   0.0,
+   84,
+   0.06
+  ],
+  [
+   0.1,
+   332,
+   0.12
+  ],
+  [
+   0.2,
+   73,
+   0.27
+  ],
+  [
+   0.3,
+   21,
+   0.57
+  ],
+  [
+   0.4,
+   5,
+   0.8
+  ],
+  [
+   0.5,
+   2,
+   1.0
+  ],
+  [
+   0.6,
+   2,
+   1.0
+  ],
+  [
+   0.7,
+   1,
+   0.0
+  ],
+  [
+   0.8,
+   0,
+   null
+  ],
+  [
+   0.9,
+   0,
+   null
+  ]
+ ],
+ "reliability_bins_lo_n_observed_unweighted_uncalibrated": [
+  [
+   0.0,
+   0,
+   null
+  ],
+  [
+   0.1,
+   476,
+   0.13
+  ],
+  [
+   0.2,
+   42,
+   0.48
+  ],
+  [
+   0.3,
+   2,
+   0.5
+  ],
+  [
+   0.4,
+   0,
+   null
+  ],
+  [
+   0.5,
+   0,
+   null
+  ],
+  [
+   0.6,
+   0,
+   null
+  ],
+  [
+   0.7,
+   0,
+   null
+  ],
+  [
+   0.8,
+   0,
+   null
+  ],
+  [
+   0.9,
+   0,
+   null
+  ]
+ ]
+}
