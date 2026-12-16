@@ -333,7 +333,7 @@
             inset: 0;
             pointer-events: none;
             /* Cast the shadow from the masked shaft onto the surrounding plate. */
-            filter: drop-shadow(2px 2px 1.5px rgb(0 0 0 / 55%));
+            filter: drop-shadow(2px 2px 1.5px rgb(0 0 0 / 82.5%));
         }
         .magnify-lever-shaft::after {
             content: "";
@@ -1410,9 +1410,10 @@
         const magnifyValue = document.getElementById("magnifyValue");
         magnifySlider.max = 80;
         let graphHitViewport;
+        let magnifyFrame = null;
         magnifySlider.addEventListener("input", () => {
             updateMagnifyLabel();
-            resizeAndRender();
+            if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
         });
 
         function getLeverAppearance(travel) {
@@ -1905,12 +1906,18 @@
         }
 
         function resizeAndRender() {
+            if (magnifyFrame !== null) {
+                cancelAnimationFrame(magnifyFrame);
+                magnifyFrame = null;
+            }
             const dpr = window.devicePixelRatio || 1;
             const rect = canvasWrapper.getBoundingClientRect();
             const w = Math.max(300, Math.floor(rect.width || 600));
             const h = Math.max(340, Math.floor(rect.height || 440));
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
+            const backingWidth = Math.floor(w * dpr);
+            const backingHeight = Math.floor(h * dpr);
+            if (canvas.width !== backingWidth) canvas.width = backingWidth;
+            if (canvas.height !== backingHeight) canvas.height = backingHeight;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             syncGraphFadeControl();
             drawChart(w, h);
