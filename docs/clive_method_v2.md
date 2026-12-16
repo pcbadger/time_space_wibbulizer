@@ -532,7 +532,7 @@ Reading: these stories are weak because the extractor and the prior miss, not be
 
 ### 3.29 Sources and the two-wiki rule (16 Dec 2026, set by The Dude)
 
-Dating sources, in order: (1) the story text (subtitles, scripts, novelisations); (2) the Tardis wiki and AHistory, which are rated as equally reliable and sometimes disagree; (3) our earlier values.
+Dating sources, in order: (1) the story text: subtitles (episode subtitle files), shooting and camera scripts, Target and other novelisations, and comic strip page text (OCR); all held privately and never committed, only facts and counts are recorded; (2) the Tardis wiki and AHistory, which are rated as equally reliable and sometimes disagree; (3) our earlier values.
 
 - Tardis wiki on Fandom: https://tardis.fandom.com/wiki/Doctor_Who_Wiki (held as a stored dump).
 - Tardis wiki on its own site: https://tardis.wiki/wiki/Doctor_Who_Wiki (read live; a second, separate wiki, not a mirror to assume identical).
