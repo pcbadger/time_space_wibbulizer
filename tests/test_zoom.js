@@ -2,7 +2,11 @@
 // Dependency-free model and simulated Canvas/RAF test; not a browser visual test.
 
 function runZoomChecks(html, raw) {
-    const source=html.slice(html.indexOf("        window.GraphLordZoom ="),html.indexOf('        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);'));
+    const scale=html.match(/const MAX_JOURNEY_FOCUS_NODE_SCALE\s*=\s*[\d.]+;/)[0];
+    const label=html.slice(html.indexOf("function updateZFocusLabel()"),html.indexOf("function updateEffectiveFocus()"));
+    const years=html.slice(html.indexOf("function formatAnchorYear("),html.indexOf("function updateTimeFocusLabel("))+html.slice(html.indexOf("function compactYearLabel("),html.indexOf("function updateInspector("));
+    const anchor=html.match(/const ANCHOR_YEAR\s*=\s*[\d.]+;/)[0];
+    const source=anchor+years+scale+"\n"+label+"\n"+html.slice(html.indexOf("        window.GraphLordZoom ="),html.indexOf('        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);'));
     if(!source.includes("return {close,refresh,previewAudio,routeOf"))throw Error("Zoom module missing");
     let clock=0,nextId=1,calls=0,pending=new Map(),nodes=new Map(),docEvents={},reduced=false;
     const ctx=new Proxy({},{get:(o,k)=>o[k]??((...args)=>{calls++;}),set:(o,k,v)=>(o[k]=v,true)});
@@ -15,7 +19,7 @@ function runZoomChecks(html, raw) {
         if(id)nodes.set(id,n);return n;
     }
     const wrapper=make("canvasWrapper");
-    for(const id of ["pulseSpeedVal","lineWidthToggle","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal"])make(id);
+    for(const id of ["pulseSpeedVal","lineWidthToggle","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal","zFocusSlider","zFocusTrack","zFocusVal","magnifySlider"])make(id);
     for(const id of ["lineWidthToggle","pulseSpeedSlider"]){const n=nodes.get(id);if(n&&!n.parentElement)n.parentElement={style:{display:""}};}
     const doc={createElement:()=>make(),getElementById:id=>nodes.get(id),addEventListener:(k,fn)=>(docEvents[k]??=[]).push(fn)};
     const win={devicePixelRatio:1,matchMedia:()=>({matches:reduced}),addEventListener(){}};
@@ -24,9 +28,9 @@ function runZoomChecks(html, raw) {
     const transform=y=>{const delta=y-1963.896;return Math.sign(delta)*Math.log10(1+Math.abs(delta)/50)};
     const req=fn=>{const id=nextId++;pending.set(id,fn);return id},cancel=id=>pending.delete(id);
     const advance=n=>{for(let i=0;i<n;i++){clock+=80;const callbacks=[...pending.values()];pending.clear();callbacks.forEach(f=>f(clock));}};
-    const st={pulseSpeed:1,pulseAnimId:null,threeDAutoSpin:false,selectedBeatId:"4",baseTimeFocusT:0,baseSpaceFocus:1,curveMode:false,fadeEnabled:false,soniPitch:false,soniTimbre:false,soniHarmony:false,lineWidthScale:1,threeDMode:false,threeDRotationX:0,threeDRotationY:0,threeDRotationZ:0,baseZFocusT:0,horizSliderAxis:"x"};
+    const st={pulseSpeed:1,pulseAnimId:null,threeDAutoSpin:false,selectedBeatId:"4",baseTimeFocusT:0,baseSpaceFocus:1,curveMode:false,fadeEnabled:false,soniPitch:false,soniTimbre:false,soniHarmony:false,lineWidthScale:1,threeDMode:false,threeDRotationX:0,threeDRotationY:0,threeDRotationZ:0,baseZFocusT:0};
     const audio={notes:0,glides:0,stops:0,last:null,updateContinuousGlide(b){this.glides++;this.last=b;},stopContinuousGlide(){this.stops++;}};
-    new Function("window","document","canvasWrapper","state","SPATIAL_BANDS","COMPANION_WORLDLINES","symlogTransform","getFilteredBeats","stopTour","togglePulse","stop3DAutoSpin","resizeAndRender","updateInspector","syncPlaybackUI","telemetrySynth","sonifyBeat","updateEffectiveFocus","requestAnimationFrame","cancelAnimationFrame","performance","maxFocusDial","setMaxFocusBoost",source)(win,doc,wrapper,st,Array.from({length:17},(_,i)=>({band:i-3,label:"Band "+(i-3)})),[],transform,()=>filtered,()=>{},()=>{},()=>{},()=>{},b=>{st.selectedBeatId=b.beatId;},()=>{nodes.get("stepCounter").textContent="NORMAL";},audio,b=>{audio.notes++;audio.last=b;},()=>{},req,cancel,{now:()=>clock},{previousElementSibling:{textContent:"MAX FOCUS"}},v=>{st.lastDialValue=v;});   // stand-ins for the page's Embiggen dial (Zoom relabels it and sets its value)
+    new Function("window","document","canvasWrapper","state","SPATIAL_BANDS","COMPANION_WORLDLINES","symlogTransform","getFilteredBeats","stopTour","togglePulse","stop3DAutoSpin","resizeAndRender","updateInspector","syncPlaybackUI","telemetrySynth","sonifyBeat","updateEffectiveFocus","requestAnimationFrame","cancelAnimationFrame","performance","maxFocusDial","setMaxFocusBoost","magnifySlider","syncGraphFadeControl","updateSpeedLever","syncLever",source)(win,doc,wrapper,st,Array.from({length:17},(_,i)=>({band:i-3,label:"Band "+(i-3)})),[],transform,()=>filtered,()=>{},()=>{},()=>{},()=>{},b=>{st.selectedBeatId=b.beatId;},()=>{nodes.get("stepCounter").textContent="NORMAL";},audio,b=>{audio.notes++;audio.last=b;},()=>{},req,cancel,{now:()=>clock},{previousElementSibling:{textContent:"MAX FOCUS"}},v=>{st.lastDialValue=v;},nodes.get("magnifySlider"),()=>{},()=>{},()=>{});   // stand-ins for the page's Embiggen dial (Zoom relabels it and sets its value)
     const z=win.GraphLordZoom,r=z.routeOf(filtered),frames=z.buildFrames(r,[]),tests=[];
     const R=[r.find(x=>x.id==="1a"),r.find(x=>x.id==="1b"),r.find(x=>x.id==="2")];   // fixtures by ID: the route no longer starts at 1a (it now starts with The Five Doctors Special Edition)
     const check=(label,pass)=>{tests.push([label,!!pass]);if(!pass)throw Error(label);};
@@ -50,8 +54,16 @@ function runZoomChecks(html, raw) {
     check("Susan remains parked without independent branch",at("11").actors.get("susan foreman").pos.y===susan.pos.y&&at("11").actors.get("susan foreman").pos.z===susan.pos.z&&!at("11").actors.get("susan foreman").present);
     check("Vicki joins at Rescue",at("11").actors.get("vicki pallister").present&&!at("10b").actors.has("vicki pallister"));
     check("unknown cast does not infer travel",z.buildFrames([{...R[0],beatId:"A"},{...R[1],beatId:"B",friends:"",foes:"",companions:"Solo",castUnknown:true,zoomCastKnown:false}],[])[1].actors.get("ian chesterton").status==="cast unknown");
-    const branches=[{id:"Susan Foreman",points:[{year:2174.01,y:2.34},{year:2200,y:1.5}]}],br=z.buildFrames(r,branches);
-    check("anchored independent branch progresses",br[br.findIndex(f=>f.beat.id==="10b")+1].actors.get("susan foreman").pos.year===2200);
+    // Use the source farewell coordinates so date corrections do not invalidate the fixture.
+    const farewell=r.find(b=>b.id==="10b");
+    const branchAt=(year,y)=>z.buildFrames(r,[{id:"Susan Foreman",points:[{year,y},{year:2200,y:1.5}]}]);
+    const br=branchAt(farewell.year,farewell.y);
+    const wrongPlace=branchAt(farewell.year,Number(farewell.y)+1);
+    const wrongYear=branchAt(Number(farewell.year)+1,farewell.y);
+    const next=br.findIndex(f=>f.beat.id==="10b")+1;
+    check("same year alone cannot start an independent branch",wrongPlace[next].actors.get("susan foreman").pos.y===susan.pos.y);
+    check("same place alone cannot start an independent branch",wrongYear[next].actors.get("susan foreman").pos.year===susan.pos.year);
+    check("anchored independent branch progresses",br[next].actors.get("susan foreman").pos.year===2200);
     const t=at("4b").actors.get("@tardis");check("TARDIS local movement follows by display default",t.present&&t.status==="inferred position");
     check("vortex and unknown transit solid, local distinct",z.dash.vortex.length===0&&z.dash.unknown.length===0&&z.dash.local.length>0);
     const blank=z.buildFrames([R[0],{...R[1],transit:"",note:"",event:"",location:"unknown"}],[])[1];
@@ -147,12 +159,15 @@ function runZoomChecks(html, raw) {
     nodes.get("btnZoomJourney").click();const selIdx=r.findIndex(x=>x.id==="4");check("open starts at the selected beat (here 4) and playing",selIdx>0&&z.inspect().index===selIdx&&z.inspect().playing);
     nodes.get("btn3D").click();check("3D toggles during active Zoom without restarting",st.threeDMode&&z.inspect().index===selIdx&&z.inspect().playing&&nodes.get("threeDPopupPanel").style.zIndex==="50"&&z.inspect().chase?.target!==null);
     const chaseBefore=z.inspect().chase.pose;advance(5);check("live camera swings toward heading without changing magnification",z.inspect().chase.pose.yaw!==chaseBefore.yaw&&z.linearScale().sx===1&&z.linearScale().sy===60);
-    st.horizSliderAxis="z";st.baseZFocusT=.5;z.refresh();check("Z focus label reflects combined mode",nodes.get("timeFocusVal").textContent.includes("ZOOM Z"));st.horizSliderAxis="x";st.baseZFocusT=0;
+    check("Zoom opens with an independent Z readout",nodes.get("zFocusVal").textContent==="1.0×");
+    st.baseZFocusT=.5;z.refresh();
+    check("Z focus changes depth without changing time focus",st.baseTimeFocusT===0&&z.depthScale()>32&&!nodes.get("timeFocusVal").textContent.includes("ZOOM Z"));
+    st.baseZFocusT=0;
     nodes.get("btn3D").click();check("return to 2D during Zoom without restarting",!st.threeDMode&&z.inspect().index===selIdx&&nodes.get("threeDPopupPanel").style.zIndex==="");
     check("Zoom starts curved independent of Plot preference",st.curveMode===true&&nodes.get("btnSplineCurve").className==="phys-btn state-highlight");
     check("emoji button and live counters",nodes.get("btnZoomJourney").textContent==="🧐"&&nodes.get("zoomJourneyYear").textContent===z.yearText(r[selIdx].year)&&nodes.get("zoomJourneyMiles").textContent===z.mileage(r[selIdx].y));
     st.baseTimeFocusT=.5;st.baseSpaceFocus=2;z.refresh();check("focus changes without resetting route",z.linearScale().sx===10&&z.linearScale().sy===120&&z.inspect().index===selIdx&&parseFloat(nodes.get("zoomJourneyArrival").style.fontSize)>12);st.baseTimeFocusT=0;st.baseSpaceFocus=1;
-    check("arrival bubble contains only location and date at half opacity",nodes.get("zoomJourneyArrival").textContent===r[selIdx].location+"\n"+r[selIdx].yearLabel&&nodes.get("zoomJourneyArrival").style.opacity==="0.5");
+    check("arrival bubble contains only location and date at half opacity",nodes.get("zoomJourneyArrival").textContent===r[selIdx].location+"\n"+r[selIdx].yearLabel.split("(")[0].trim()&&nodes.get("zoomJourneyArrival").style.opacity==="0.5");
     check("telemetry selection tracks arrival",st.selectedBeatId===r[selIdx].beatId&&nodes.get("stepCounter").textContent.startsWith("ZOOM"));
     st.soniPitch=true;st.soniTimbre=true;st.soniHarmony=true;z.previewAudio();check("shared sonification receives conformed crew",audio.notes===1&&audio.last.companions===R[0].friends);st.curveMode=true;advance(20);check("curve pitch uses continuous glide",audio.glides>0);st.curveMode=false;st.soniPitch=false;st.soniTimbre=false;st.soniHarmony=false;
     advance(35);check("auto advances",z.inspect().index>=1);
