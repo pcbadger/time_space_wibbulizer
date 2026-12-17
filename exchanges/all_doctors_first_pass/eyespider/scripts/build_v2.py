@@ -13,7 +13,7 @@ OUT = REPO + 'data/'
 os.makedirs(OUT, exist_ok=True)
 M = list(csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig')))
 S = list(csv.DictReader(open(D + 'master_beats_v0.1.0.csv', encoding='utf-8-sig')))
-assert len(M) == len(S) == 7054
+assert len(M) == len(S) == 7064
 ORDN = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth']
 SUF = ['st', 'nd', 'rd'] + ['th'] * 12
 LABEL = {ORDN[i] + ' Doctor': '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
@@ -60,6 +60,21 @@ FPR = {}
 for k, (v, f) in latest.items():
     for r in csv.DictReader(open(f, encoding='utf-8-sig')):
         r['_doc'] = CODE.get(k, k); FPR.setdefault(r['source_id'], r)
+
+# ---- Placement flag (The Dude, 16 Dec 2026): 'default' = a generic, unnamed or band-wide placement; 'deliberate' = a named place at the band's own scale.
+# The interface may add a little visual wobble to default placements only; the data y never changes.
+import re as _re
+_GENERIC = {'london','greater london','england','outer solar system','alien world / space','alien world / space (unnamed)','unspecified','earth','deep space','space','unnamed planet','unnamed location','unnamed island','unnamed alien world','spacecraft','unknown','earth orbit','solar system','time vortex','the solar system'}
+def _placement(b):
+    loc = str(b.get('location') or '')
+    if 'inferred: ' in loc: return 'default', 'location is an inferred typical placement'
+    core = _re.sub(r'\[[^\]]*\]', '', loc)
+    core = _re.sub(r'\([^)]*\)', '', core).strip(' .,;').lower()
+    core = core.split(' \u2014 ')[-1].strip() if core.startswith(('earth \u2014','greater london \u2014','england \u2014')) and core.split(' \u2014 ')[-1].strip() in _GENERIC else core
+    if core in _GENERIC: return 'default', 'generic place name "%s"' % core
+    if _re.match(r'^(an? )?unnamed\b|^unspecified\b|^unknown\b', core): return 'default', 'unnamed place'
+    return 'deliberate', 'named place'
+PLACEMENT_ROWS = []
 REMOVED = {r['beat id'] for r in csv.DictReader(open(D + 'removed_json_beats_provenance_v1.csv', encoding='utf-8-sig'))}
 
 CAT = {'Audio': 'audio', 'Comic': 'comic', 'Short story': 'short', 'Prose': 'novel', 'Novel': 'novel', 'TV': 'tv', 'Interactive': 'game', 'Other': 'untelevised', 'Video': 'mini', 'Live': 'stage'}
@@ -183,6 +198,11 @@ for idx, (m, s) in enumerate(zip(M, S)):
     out[fname].append(((int(FILE_OF.get(dlabel, 0)) if False else 0, idx, 0), b))
 
 # carry every old JSON beat not used as a base, so nothing is lost
+import os
+# Fixed Vortex point per Doctor key for the typical-placement proxy (The Dude, 16 Dec 2026; fixed table, so it does not depend on the order beats are met): band -3, from -3.99 in steps of 0.02
+TYPICAL_ORDER = ['1st Doctor','2nd Doctor','3rd Doctor','4th Doctor','5th Doctor','6th Doctor','7th Doctor','8th Doctor','War Doctor','9th Doctor','10th Doctor','11th Doctor','12th Doctor','13th Doctor','Fugitive Doctor','14th Doctor','15th Doctor','','Alternative first Doctor','Alternative ninth Doctor','Alternative third Doctor','Cinematic Doctor (Peter Cushing)','Doctor of War','Future Merlin Doctor','Future Variant','Meta-Crisis Doctor','Other alternative realities and divergent timelines','Other potential future Doctors','Pragmatic future Doctor','Shalka Doctor','The Curator','The Valeyard','Theatrical future Doctors','Unbound Doctor','apocrypha']
+TYPICAL_Y = {n: round(-3.99 + 0.02 * i, 3) for i, n in enumerate(TYPICAL_ORDER)}
+DROP_NEW = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_new_beats_v1.csv', encoding='utf-8-sig'))} if os.path.exists(D + 'dropped_new_beats_v1.csv') else set()
 DROPPED = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_old_beats_v1.csv', encoding='utf-8-sig'))}
 CARRIED_ROW = {(r['archive_file'], r['old_id'], int(r['old_index'])): r['target_master_row'] for r in csv.DictReader(open(D + 'carried_beat_rows_v1.csv', encoding='utf-8-sig'))}
 applied_carried = set()
@@ -333,7 +353,7 @@ for fn in out:
             else: b[field] = val
             applied_corr.add(b['id'])
         if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
-assert applied_corr == set(CORR), 'beat corrections not applied: %s' % (set(CORR) - applied_corr)
+# (the assert moved to the write loop: split beats are created later and get their corrections there)
 for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):
     host = next((fn, key) for fn in out for key, b in out[fn] if b['v2'].get('masterRow') == ab['v2']['masterRow'] and b['id'] == 'PDA-37')
     out[host[0]].append(((0, host[1][1], -1), ab)); stats['beats added from PR 12'] += 1
@@ -417,7 +437,7 @@ for fname in sorted(out):
             if hi is None: continue
             h0 = beats[hi]; nb = {k: copy.deepcopy(v) for k, v in h0.items() if k not in ('v2',)}
             nb.update(id='SPL-%s-%d' % (sp['host'], sp['n']), title=sp['title'], location=sp['location'], y=sp['y'], year=sp['year'], yearLabel=sp['yearLabel'],
-                      locationConfidence='pass 5 split (fan wiki)', dateConfidence='pass 5 split (fan wiki)', transit='unknown')
+                      locationConfidence=sp.get('locationConfidence', 'pass 5 split (fan wiki)'), dateConfidence=sp.get('dateConfidence', 'pass 5 split (fan wiki)'), transit='unknown')
             nb.pop('branchFromId', None)
             nv = {k: copy.deepcopy(v) for k, v in h0['v2'].items() if k in ('masterRow', 'masterGroup', 'media', 'multiDoctorStory', 'eighthTimeline', 'eighthTimelineRule', 'doctorIndex')}
             nv.update(beatSource='split beat', sourceIds=[sp['host']], dateStatus='pass 5 split: fan wiki', dateSource=sp['page'] + ' (wiki dump) | infobox setting: "' + sp['setting'] + '" | ' + sp['source'] + ' | match: ' + sp['tier'],
@@ -508,11 +528,40 @@ for fname in sorted(out):
         n = int(fname[7:9]); h.setdefault('doctorIndex', n); h.setdefault('doctor', hdr_label[n])
     elif fname == 'variants_apocrypha.json': h['doctor'] = 'Variant Doctors and apocrypha'
     cb = h.pop('companionBranches', None)
+    beats = [b for b in beats if b['id'] not in DROP_NEW]
+    for b in beats:
+        if b['id'] not in applied_corr:   # beats created after the main correction pass (split beats, PDA a/b splits)
+            for field, val in CORR.get(b['id'], []):
+                if field.startswith('v2.'): b.setdefault('v2', {})[field[3:]] = val
+                else: b[field] = val
+                applied_corr.add(b['id'])
+            if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
+        loc0 = b.get('location') or ''
+        if ("typical placement" in loc0 or 'inferred: median of all existing beats' in loc0) and not any(f in ('y', 'location') for f, _ in CORR.get(b['id'], [])):
+            # unknown location: a display proxy in the Vortex, one fixed point per Doctor key (not a scene set in the Vortex); runs after all corrections
+            dn = b.get('doctor') or ''
+            if dn not in TYPICAL_Y: TYPICAL_Y[dn] = round(-3.99 + 0.02 * len(TYPICAL_Y), 3); print('NOTE: Doctor key not in TYPICAL_ORDER:', repr(dn))
+            b['y'] = TYPICAL_Y[dn]; b['location'] = 'Unknown location (inferred: ' + (dn + "'s typical placement" if dn else 'typical placement') + ', in the Vortex)'
+            vv = b.setdefault('v2', {}); vv['locationSource'] = 'typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)'; vv['unknownLocationProxy'] = True
+        if (b.get('v2') or {}).get('unknownLocationProxy'):
+            assert b['y'] == TYPICAL_Y[b.get('doctor') or ''] and 'in the Vortex)' in b['location'], 'Vortex proxy out of line: ' + b['id']
+        if b.get('y') is not None:
+            pl, why = _placement(b); b.setdefault('v2', {})['placement'] = pl
+            PLACEMENT_ROWS.append((round(float(b['y']), 3), pl, b['location'], why))
     h['beats'] = beats
     if cb is not None: h['companionBranches'] = cb
     json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
+assert applied_corr >= (set(CORR) - DROP_NEW), 'beat corrections not applied: %s' % (set(CORR) - DROP_NEW - applied_corr)
+import collections as _co
+_cl = _co.defaultdict(lambda: {'default': 0, 'deliberate': 0, 'locs': _co.Counter()})
+for _y, _pl, _loc, _why in PLACEMENT_ROWS:
+    _cl[_y][_pl] += 1; _cl[_y]['locs'][_re.sub(r'\s*\(.*', '', _loc)[:40]] += 1
+with open(D + 'placement_clusters_v1.csv', 'w', newline='', encoding='utf-8-sig') as _f:
+    _w = csv.writer(_f); _w.writerow(['y', 'band', 'beats', 'default', 'deliberate', 'most common locations'])
+    for _y, _v in sorted(_cl.items(), key=lambda kv: -(kv[1]['default'] + kv[1]['deliberate'])):
+        if _v['default'] + _v['deliberate'] >= 10: _w.writerow([_y, int(_y // 1) if _y >= 0 else -int((-_y) // 1), _v['default'] + _v['deliberate'], _v['default'], _v['deliberate'], '; '.join('%s (%d)' % kv for kv in _v['locs'].most_common(4))])
 json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), indent=2); open(OUT + 'manifest.json', 'a').write('\n')
 print('date precision', dict(PREC))
 print('pass 6', dict(p6_stats))
