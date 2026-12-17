@@ -467,10 +467,11 @@
         #btnResetFocus:active { transform:translateY(2px); filter:brightness(.88); }
         #debugDrawer.hidden { display: none; }
         #debugDrawer.flex { display: flex; }
+        #threeDPopupPanel { background:var(--panel-bg); border-color:var(--seam-accent); color:var(--text-primary); box-shadow:0 6px 20px #0008; }
         #rotationPad {
             position:relative; width:92px; height:92px; margin:0 auto 8px; border-radius:50%;
             touch-action:none; cursor:crosshair; user-select:none;
-            border:1px solid var(--seam-accent); box-shadow:inset 0 0 12px #000;
+            border:2px solid var(--seam-accent); box-shadow:inset 0 0 12px #000,0 0 0 3px var(--panel-shadow);
             background:linear-gradient(90deg,transparent 49%,#fffa 50%,transparent 51%),
                 linear-gradient(transparent 49%,#fffa 50%,transparent 51%),
                 radial-gradient(circle,#07101e 34%,#35506b 35%,#142336 37%,#050912 70%);
@@ -1123,8 +1124,8 @@
                                 🎲 3D BRAID NAV
                             </div>
                             <div id="rotationPad" aria-hidden="true" title="Hold and drag to tilt and turn. Shift switches turn to roll."></div>
-                            <div class="text-center text-[9px] text-sky-200 mb-1">DRAG · SHIFT ROLL</div>
-                            <div class="grid grid-cols-3 gap-1 w-24 h-24 items-center justify-items-center">
+                            <div class="text-center text-[9px] text-sky-200 mb-1">POSITION SETS ROTATION · CENTRE STOPS · SHIFT ROLL</div>
+                            <div class="hidden grid grid-cols-3 gap-1 w-24 h-24 items-center justify-items-center">
                                 <div></div>
                                 <button id="btnDpadUp" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate -X Axis (Up)">▲</button>
                                 <button id="btnDpadDiagNE" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/60 text-xs" title="Rotate +Z Axis (North-East)">↗</button>
@@ -1135,7 +1136,7 @@
                                 <button id="btnDpadDown" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate +X Axis (Down)">▼</button>
                                 <div></div>
                             </div>
-                            <div id="threeDAutoStatus" class="font-mono-tech text-[8.5px] text-slate-400 text-center mt-1.5">
+                            <div id="threeDAutoStatus" class="hidden font-mono-tech text-[8.5px] text-slate-400 text-center mt-1.5">
                                 AUTO: PAUSED
                             </div>
                         </div>
@@ -1397,6 +1398,7 @@
             theme: "1983",
             drumIndex: 4,
             doctorFilter: "all",
+            doctorModes: {},
             ninthCycle: "canon",
             tenthCycle: "canon",
             thirteenthCycle: "canon",
@@ -1758,7 +1760,10 @@
                 const cat = b.category || "tv";
                 if (state.catModes[cat] === "off") return false;
 
-                if (state.doctorFilter === "all") return true;
+                if (state.doctorFilter === "all") {
+                    const key = b.doctor === "9th Doctor" || b.doctor === "Shalka Doctor" ? "9th" : b.doctor === "10th Doctor" || b.doctor === "Meta-Crisis Doctor" ? "10th" : b.doctor === "13th Doctor" || b.doctor === "Fugitive Doctor" ? "13th" : b.doctor === "14th Doctor" || b.doctor === "14th Doctor (Post-Bi-Gen)" ? "14th" : b.doctor;
+                    return (state.doctorModes[key] || "on") !== "off";
+                }
                 if (b.sharedWith && (state.doctorFilter === b.sharedWith ||
                     (state.doctorFilter === "9th" && state.ninthCycle !== "shalka" && b.sharedWith === "9th Doctor"))) return true;
                 if (state.doctorFilter === "9th") return state.ninthCycle === "canon" ? b.doctor === "9th Doctor" : (state.ninthCycle === "shalka" ? b.doctor === "Shalka Doctor" : (b.doctor === "9th Doctor" || b.doctor === "Shalka Doctor"));
@@ -2748,7 +2753,8 @@
             toggle.className = state.debugOpen
                 ? "console-key bg-amber-500 text-slate-950 font-bold border border-amber-200 relative inline-flex items-center justify-center px-1.5"
                 : "console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5";
-            toggle.style.opacity = state.debugOpen ? "1" : ".7";
+            toggle.style.opacity = "1";
+            toggle.style.display = "inline-flex";
         }
 
         window.hideDebugTools = () => setDebugOpen(false);
@@ -2891,48 +2897,45 @@
             place();
         })();
 
+        const DOCTOR_BUTTONS = [
+            ["btnDoc1","1st Doctor"],["btnDoc2","2nd Doctor"],["btnDoc3","3rd Doctor"],
+            ["btnDoc4","4th Doctor"],["btnDoc5","5th Doctor"],["btnDoc6","6th Doctor"],
+            ["btnDoc7","7th Doctor"],["btnDoc8","8th Doctor"],["btnDocW","War Doctor"],
+            ["btnDoc9","9th"],["btnDoc10","10th"],["btnDoc11","11th Doctor"],
+            ["btnDoc12","12th Doctor"],["btnDoc13","13th"],["btnDoc14","14th"],
+            ["btnDoc15","15th Doctor"]
+        ];
+        const doctorMode = key => state.doctorModes[key] || "on";
         function updateDoctorButtonsUI() {
-            const docBtnMap = [
-                ["btnIncarnationAll", "all"],
-                ["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"],
-                ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"],
-                ["btnDocW", "War Doctor"], ["btnDoc9", "9th"], ["btnDoc10", "10th"], ["btnDoc11", "11th Doctor"],
-                ["btnDoc12", "12th Doctor"], ["btnDoc13", "13th"], ["btnDoc14", "14th"], ["btnDoc15", "15th Doctor"]
-            ];
-            docBtnMap.forEach(([id, key]) => {
-                const btn = document.getElementById(id);
+            DOCTOR_BUTTONS.forEach(([id,key]) => {
+                const btn=document.getElementById(id), mode=doctorMode(key);
                 if (!btn) return;
-                const isActive = state.doctorFilter === key;
-                if (isActive) {
-                    btn.className = "console-key bg-amber-400 text-slate-950 font-bold border border-white shadow-[0_0_10px_rgba(251,191,36,0.85)]";
-                } else if (key === "War Doctor") {
-                    btn.className = "console-key bg-slate-800 text-amber-300 hover:text-white";
-                } else {
-                    btn.className = "console-key bg-slate-800 text-slate-300 hover:text-white";
-                }
+                btn.className="phys-btn state-"+mode;
+                btn.dataset.mode=mode;
+                btn.title=key+": "+mode+" (click: on → highlight → off)";
+                btn.setAttribute("aria-label",btn.title);
+                btn.setAttribute("aria-pressed",String(mode!=="off"));
             });
+            const all=document.getElementById("btnIncarnationAll");
+            if(all) {all.className="phys-btn state-"+(DOCTOR_BUTTONS.every(([,key])=>doctorMode(key)==="on")?"on":"highlight");all.title="Reset all Doctors to On";}
         }
-
-        function selectDoctorFilter(val) {
-            state.doctorFilter = val;
+        function refreshDoctorSelection() {
+            state.doctorFilter="all";
             updateDoctorButtonsUI();
-            const filtered = getFilteredBeats();
-            state.visibleCount = filtered.length;
-            populateJumpDropdown();
-            syncPlaybackUI();
-            if (filtered.length > 0) updateInspector(filtered[0]);
+            const filtered=getFilteredBeats();
+            state.visibleCount=filtered.length;
+            populateJumpDropdown();syncPlaybackUI();
+            if(filtered.length&&!filtered.some(b=>b.beatId===state.selectedBeatId))updateInspector(filtered[0]);
             resizeAndRender();
         }
-
-        document.getElementById("btnIncarnationAll").addEventListener("click", () => selectDoctorFilter("all"));
-        [["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"], ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"], ["btnDocW", "War Doctor"], ["btnDoc11", "11th Doctor"], ["btnDoc12", "12th Doctor"], ["btnDoc15", "15th Doctor"]].forEach(([id, doc]) => {
-            document.getElementById(id).addEventListener("click", () => selectDoctorFilter(doc));
+        document.getElementById("btnIncarnationAll").addEventListener("click",()=>{
+            state.doctorModes={};refreshDoctorSelection();
         });
-
-        document.getElementById("btnDoc9").addEventListener("click", () => { state.ninthCycle = state.doctorFilter === "9th" ? (state.ninthCycle === "canon" ? "all" : (state.ninthCycle === "all" ? "shalka" : "canon")) : "canon"; selectDoctorFilter("9th"); });
-        document.getElementById("btnDoc10").addEventListener("click", () => { state.tenthCycle = state.doctorFilter === "10th" ? (state.tenthCycle === "canon" ? "all" : (state.tenthCycle === "all" ? "metacrisis" : "canon")) : "canon"; selectDoctorFilter("10th"); });
-        document.getElementById("btnDoc13").addEventListener("click", () => { state.thirteenthCycle = state.doctorFilter === "13th" ? (state.thirteenthCycle === "canon" ? "all" : (state.thirteenthCycle === "all" ? "fugitive" : "canon")) : "canon"; selectDoctorFilter("13th"); });
-        document.getElementById("btnDoc14").addEventListener("click", () => { state.fourteenthCycle = state.doctorFilter === "14th" ? (state.fourteenthCycle === "canon" ? "all" : (state.fourteenthCycle === "all" ? "postbigen" : "canon")) : "canon"; selectDoctorFilter("14th"); });
+        DOCTOR_BUTTONS.forEach(([id,key])=>document.getElementById(id)?.addEventListener("click",()=>{
+            const current=doctorMode(key);
+            state.doctorModes[key]=current==="on"?"highlight":current==="highlight"?"off":"on";
+            refreshDoctorSelection();
+        }));
 
         function cycleCategoryButton(catKey, btnId) {
             const btn = document.getElementById(btnId);
@@ -3203,6 +3206,7 @@
             state.baseSpaceFocus = 1.0; state.baseTimeFocusT = 0.0; state.spaceFocalBand = 6.0; state.timeAnchorYear = ANCHOR_YEAR;
             state.baseZFocusT = 0.0; state.zAnchorNorm = 0.5;
             state.threeDRotationX = 0.0; state.threeDRotationY = 0.0; state.threeDRotationZ = 0.0;
+            padVelocity={x:0,y:0,roll:false}; if(padFrame)cancelAnimationFrame(padFrame);padFrame=0; rotationPad.style.removeProperty("--dx");rotationPad.style.removeProperty("--dy");
             document.getElementById("spaceFocusSlider").value = "1";
             document.getElementById("timeFocusSlider").value = "0";
             document.getElementById("zFocusSlider").value = "0";
@@ -3219,11 +3223,6 @@
         });
         document.getElementById("zFocusSlider").addEventListener("input", (e) => {
             state.baseZFocusT = Number(e.target.value);
-            if (!state.threeDMode) {
-                state.threeDMode = true;
-                stop3DAutoSpin();
-                enable3DModeUI(true);
-            }
             updateZFocusLabel();
             resizeAndRender();
         });
@@ -4164,14 +4163,14 @@
         // Variable speed, with a central dead zone. Keep the step keys for precise adjustments.
         const rotationPad = document.getElementById("rotationPad");
         let padDrag = null;
+        let padVelocity = {x:0,y:0,roll:false};
+        let padFrame = 0, padLast = 0;
         function stopRotationPad(e) {
             if (!padDrag || (e?.pointerId != null && e.pointerId !== padDrag.id)) return;
-            cancelAnimationFrame(padDrag.frame);
             const id = padDrag.id;
             padDrag = null;
             if (rotationPad.hasPointerCapture(id)) rotationPad.releasePointerCapture(id);
-            rotationPad.style.removeProperty("--dx");
-            rotationPad.style.removeProperty("--dy");
+            // Retain the last joystick deflection and its continuous rotation.
         }
         function aimRotationPad(e) {
             if (!padDrag || e.pointerId !== padDrag.id) return;
@@ -4180,35 +4179,35 @@
             const distance = Math.hypot(x,y);
             const strength = Math.max(0, (Math.min(distance / radius,1) - .1) / .9);
             const gain = strength / (distance || 1);
-            padDrag.x = x * gain;
-            padDrag.y = y * gain;
-            padDrag.roll = e.shiftKey;
-            rotationPad.style.setProperty("--dx", padDrag.x * radius + "px");
-            rotationPad.style.setProperty("--dy", padDrag.y * radius + "px");
+            padVelocity = {x:x*gain,y:y*gain,roll:e.shiftKey};
+            if (strength < .08) padVelocity = {x:0,y:0,roll:false};
+            rotationPad.style.setProperty("--dx", padVelocity.x * radius + "px");
+            rotationPad.style.setProperty("--dy", padVelocity.y * radius + "px");
         }
         function rotateHeld(now) {
-            if (!padDrag || !state.threeDMode) return stopRotationPad();
-            const step = Math.max(0, Math.min(now - padDrag.time, 50)) * Math.PI / 2000;
-            padDrag.time = now;
-            if (padDrag.x || padDrag.y) {
+            if (!state.threeDMode) { padFrame=0; return; }
+            const step = Math.max(0, Math.min(now - (padLast||now), 50)) * Math.PI / 2000;
+            padLast = now;
+            if (padVelocity.x || padVelocity.y) {
                 const turn = 2 * Math.PI;
-                const axis = padDrag.roll ? "threeDRotationZ" : "threeDRotationY";
-                state.threeDRotationX = (state.threeDRotationX + padDrag.y * step + turn) % turn;
-                state[axis] = (state[axis] + padDrag.x * step + turn) % turn;
+                const axis = padVelocity.roll ? "threeDRotationZ" : "threeDRotationY";
+                state.threeDRotationX = (state.threeDRotationX + padVelocity.y * step + turn) % turn;
+                state[axis] = (state[axis] + padVelocity.x * step + turn) % turn;
                 resizeAndRender();
             }
-            if (padDrag) padDrag.frame = requestAnimationFrame(rotateHeld);
+            padFrame = (padVelocity.x || padVelocity.y) ? requestAnimationFrame(rotateHeld) : 0;
         }
         rotationPad.addEventListener("pointerdown", e => {
             if (padDrag || e.button !== 0 || !state.threeDMode) return;
             e.preventDefault();
             stop3DAutoSpin();
+            if (padFrame) {cancelAnimationFrame(padFrame);padFrame=0;}
             const b = rotationPad.getBoundingClientRect();
             rotationPad.setPointerCapture(e.pointerId);
             padDrag = {id:e.pointerId, cx:b.left+b.width/2, cy:b.top+b.height/2,
                 radius:b.width/2-10, time:performance.now()};
             aimRotationPad(e);
-            padDrag.frame = requestAnimationFrame(rotateHeld);
+            if (!padFrame) { padLast=performance.now(); padFrame=requestAnimationFrame(rotateHeld); }
         });
         rotationPad.addEventListener("pointermove", aimRotationPad);
         for (const event of ["pointerup","pointercancel","lostpointercapture"]) {
@@ -4217,7 +4216,7 @@
         window.addEventListener("blur", stopRotationPad);
         document.addEventListener("visibilitychange", () => { if (document.hidden) stopRotationPad(); });
         for (const event of ["keydown","keyup"]) window.addEventListener(event, e => {
-            if (padDrag && e.key === "Shift") padDrag.roll = e.shiftKey;
+            if (padDrag && e.key === "Shift") padVelocity.roll = e.shiftKey;
         });
 
         document.getElementById("btnDpadLeft").addEventListener("click", () => handle3DDpadPress("y", -1));
