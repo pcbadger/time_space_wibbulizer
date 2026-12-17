@@ -24,3 +24,14 @@ Use python3 on systems where that is the Python 3 command. Leave the window open
 This is an editing desk, not a release pipeline. No Git automation, id_maps, full test runner, split/merge/add, parked rows, variants, spin-offs or private evidence store. Evidence comes from the built fields, optional proposals and TV neighbours in master order. The chart is a local projection. A free-typed place is saved on that beat and becomes a suggestion. No separate gazetteer file. The tool does not enforce continuity, date precision or TV order. Later build passes can override saved fields. Friends and foes supplied by the pass 2 cast table are read-only because the builder rejects earlier overrides. Existing notes and sources may need manual reconciliation. Undo applies to the current server session only.
 
 Run the small isolated tests with `python editor/test_editor.py`. They exercise CSV preservation, undo, batch rejection and a simulated downstream override.
+
+## Timeline, confidence and JSON
+
+Doctor’s timeline is the default. Catalogue order is the position in the master list. Where the group has no recorded personal TV slots, ≈ marks a catalogue-based fallback. Extra TV scenes without positions can share their numbered story's slot. Unplaced rows sort last. An exact TV search filters media even with All media selected.
+
+Date, place and relative order ratings live separately in v2.dateRating, v2.placeRating and v2.orderRating. None means unrated. Legacy confidence descriptions remain intact. The fixed high order rule uses TV category plus a numbered episode ID, excluding minis, footnotes and decimal extras. This is a heuristic, not a runtime audit. Unclear prose and video stay unclassified.
+
+Enter both year bounds to use their midpoint at export. Choose an earlier and a later beat in Between stories to use the midpoint of their current slots. Bounds override direct values. Clear both to revert. Shared slots are possible. The CSV stores bounds and stable IDs. Only editor outputs resolve these constraints, so the standard standalone builder will not calculate them.
+
+- JSON ↓ saves the selected Doctor’s complete file with saved edits, without running the pipeline. Unsaved drafts are excluded.
+- Preview build → Download rebuilt Doctor JSON files downloads a ZIP after a successful builder run. Check any conflicts before using it. The editor applies its projections to a copy after the builder audit. The audit does not certify those projections.
