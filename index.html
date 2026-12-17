@@ -560,7 +560,7 @@
                 <div id="compactPlaybackGroup" class="hidden recess-bay px-1.5 py-1 rounded-lg items-center gap-1">
                     <button id="btnPrevStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Previous Step">◀</button>
                     <button id="btnNextStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Next Step">▶</button>
-                    <button id="btnPlayTourCompact" class="console-key bg-emerald-600 text-white hover:bg-emerald-500">📈</button>
+                    <button id="btnPlayTourCompact" class="console-key bg-emerald-600 text-white hover:bg-emerald-500" title="Play or pause timeline">▶</button>
                     <button id="btnPlayTourStaticCompact" class="console-key bg-teal-700 text-white hover:bg-teal-600" title="Plot Without Moving Space Anchor or Temporal Orbit">📍</button>
                     <button type="button" id="btnZoomJourneyCompact" class="console-key bg-sky-700 text-white" aria-pressed="false" title="Follow the Doctor through time and space">🧐</button>
                     <button id="btnPulseTraceCompact" class="console-key bg-amber-600 text-white hover:bg-amber-500">✨</button>
@@ -734,7 +734,7 @@
                     <button id="btnPrevStep" class="console-key bg-slate-800 text-slate-200">◀</button>
                     <span id="stepCounter" class="font-mono-tech text-[10px] text-amber-300 px-1 min-w-[74px] text-center">ALL</span>
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
-                    <button id="btnPlayTour" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Follows Space & Time Anchors)">📈</button>
+                    <button id="btnPlayTour" class="phys-btn state-on" title="Play or pause timeline (follows Space & Time anchors)">▶</button>
                     <button id="btnPlayTourStatic" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Keeps Space Anchor & Temporal Orbit Fixed)">📍</button>
                     <button type="button" id="btnZoomJourney" class="phys-btn state-on" aria-pressed="false" title="Zoom journey — follow the Doctor">🧐</button>
                     <button id="btnPulseTrace" class="phys-btn state-on" title="Pulse Trajectory Trace with Glowing Trail">✨</button>
@@ -3692,13 +3692,13 @@
                 clearInterval(state.tourTimer);
                 state.tourTimer = null;
                 const b1 = document.getElementById("btnPlayTour");
-                if (b1) { b1.textContent = "📈"; b1.className = "phys-btn state-on"; }
+                if (b1) { b1.textContent = "▶"; b1.className = "phys-btn state-on"; b1.style.backgroundColor="#16a34a"; }
                 const b1s = document.getElementById("btnPlayTourStatic");
-                if (b1s) { b1s.textContent = "📍"; b1s.className = "phys-btn state-on"; }
+                if (b1s) { b1s.textContent = "📍"; b1s.className = "phys-btn state-on"; b1s.style.removeProperty("background-color"); }
                 const b2 = document.getElementById("btnPlayTourCompact");
-                if (b2) b2.textContent = "📈";
+                if (b2) {b2.textContent = "▶";b2.style.backgroundColor="#16a34a";}
                 const b2s = document.getElementById("btnPlayTourStaticCompact");
-                if (b2s) b2s.textContent = "📍";
+                if (b2s) {b2s.textContent = "📍";b2s.style.removeProperty("background-color");}
             }
         }
 
@@ -4853,7 +4853,8 @@
                 paintBand(ba,w,h,1);
                 if(ba!==bb)paintBand(bb,w,h,t);
                 perfMode(rotation?1:0);
-                if(rotation)paint3DTravelGrid(pos,project,w,h,sx,sy);else paintTravelGrid(pos,w,h,sx,sy);
+                // Keep the reference grid screen-stable rather than rotating with the plotted trajectory.
+                paintTravelGrid(pos,w,h,sx,sy);
                 if(!rotation){g.save();g.globalAlpha=.16;g.strokeStyle="#c2d5f2";g.lineWidth=1;g.beginPath();g.moveTo(0,h*.48);g.lineTo(w,h*.48);g.moveTo(w*.5,0);g.lineTo(w*.5,h);g.stroke();g.restore();}
                 const end=leg?leg.lo:session.index;
                 for(let i=Math.max(1,end-120);i<=end;i++){
