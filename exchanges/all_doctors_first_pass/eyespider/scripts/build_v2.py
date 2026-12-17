@@ -13,7 +13,7 @@ OUT = REPO + 'data/'
 os.makedirs(OUT, exist_ok=True)
 M = list(csv.DictReader(open(D + 'master_story_list_v0.1.0.csv', encoding='utf-8-sig')))
 S = list(csv.DictReader(open(D + 'master_beats_v0.1.0.csv', encoding='utf-8-sig')))
-assert len(M) == len(S) == 7054
+assert len(M) == len(S) == 7064
 ORDN = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth']
 SUF = ['st', 'nd', 'rd'] + ['th'] * 12
 LABEL = {ORDN[i] + ' Doctor': '%d%s Doctor' % (i + 1, SUF[i]) for i in range(15)}
