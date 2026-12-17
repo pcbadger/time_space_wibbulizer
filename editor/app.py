@@ -1,0 +1,224 @@
+"""Graph Lord beat desk. Run python editor/app.py from a working copy."""
+import csv
+import datetime
+import getpass
+import io
+import json
+import math
+import os
+from pathlib import Path
+import re
+import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
+import webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+ROOT = Path(__file__).resolve().parents[1]
+DOC = Path("docs/eyespider_combined_list")
+SCRIPTS = Path("exchanges/all_doctors_first_pass/eyespider/scripts")
+FIELDS = "year yearLabel dateConfidence location y note friends foes monsters mainlineOrder v2.dateStatus v2.dateSource v2.locationStatus v2.locationSource".split()
+NUMBERS = {"year", "y", "mainlineOrder"}
+HEADER = ["beat id", "field", "new value (JSON)", "reason"]
+TOKEN = secrets.token_hex(16)
+
+
+def rows(path):
+    if path.exists():
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            yield from csv.DictReader(f)
+
+
+def load_beats(root):
+    beats = {}
+    for path in sorted((root / "data").glob("doctor_[0-9][0-9].json")):
+        if not 1 <= int(path.stem[-2:]) <= 15:
+            continue
+        for b in json.loads(path.read_text(encoding="utf-8-sig"))["beats"]:
+            v = b.get("v2", {})
+            if v.get("parked") or str(b.get("plotScope") or "main").lower().startswith(("non", "variant")):
+                continue
+            if "pre-hartnell" in str(v.get("masterGroup", "")).lower():
+                continue
+            k = str(b["id"])
+            if k in beats:
+                raise ValueError("Duplicate beat ID " + k)
+            flat = {f: v.get(f[3:]) if f.startswith("v2.") else b.get(f) for f in FIELDS}
+            flat.update(id=k, title=b.get("title", ""), doctor=b.get("doctor") or path.stem,
+                        media=v.get("media") or b.get("category"), order=v.get("masterOrder"),
+                        group=v.get("masterGroup") or b.get("doctor"), anchor=b.get("afterTV"),
+                        pass2=bool(v.get("pass2Cast")), weak=v.get("placement") == "default" or bool(v.get("unknownLocationProxy")),
+                        prior=v.get("dateBeforeAHistory"), precision=v.get("datePrecision"))
+            beats[k] = flat
+    return beats
+
+
+class Desk:
+    def __init__(self, root):
+        self.root = root
+        self.csv = root / DOC / "beat_corrections_v1.csv"
+        self.beats = load_beats(root)
+        self.history = []
+        self.undo = []
+        self.changes = []
+        self.proposals = {r["beat id"]: r for r in rows(root / DOC / "present_day_interp_v1.csv")}
+        self.cast_fills = {r["beat id"] for r in rows(root / DOC / "pass2_cast_v1.csv")}
+        latest = {}
+        for row in rows(self.csv):
+            k, field = row["beat id"], row["field"]
+            if k in self.beats and field in FIELDS:
+                value = json.loads(row[HEADER[2]])
+                latest[k, field] = (value, row["reason"])
+                if row["reason"].startswith("[Desk "):
+                    self.history.append([k, field, value, row["reason"]])
+        for k in self.cast_fills & self.beats.keys():
+            self.beats[k]["pass2"] = True
+        for (k, field), (value, reason) in latest.items():
+            b = self.beats[k]
+            if b[field] != value:
+                b.setdefault("differences", {})[field] = value
+                if reason.startswith("[Desk "):
+                    b.setdefault("original", {})[field] = b[field]
+                    del b["differences"][field]
+                    b[field] = value
+        if not self.beats or not self.csv.exists():
+            raise ValueError("Run from a full Graph Lord checkout with built data and corrections.")
+
+    def state(self):
+        return dict(beats=list(self.beats.values()), proposals=self.proposals,
+                    history=self.history[-200:], undo=len(self.undo), changes=self.changes)
+
+    def save(self, request):
+        # The existing builder handles both top-level and v2.* fields in file order.
+        if (self.root / ".git").exists():
+            branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=self.root, text=True).strip()
+            if branch in ("", "main", "master"):
+                raise ValueError("Switch to a work branch before saving.")
+        undoing = request.get("undo")
+        if undoing and not self.undo:
+            raise ValueError("Nothing to undo in this session.")
+        edits = self.undo[-1] if undoing else request["edits"]
+        stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        reason = "[Desk %s %s] %s" % (stamp, getpass.getuser(), "Undo" if undoing else request.get("reason") or "Manual edit")
+        changes, reverse = [], {}
+        for key, fields in edits.items():
+            b = self.beats[key]
+            for f, new in fields.items():
+                if f not in FIELDS:
+                    raise ValueError("Unsupported field " + f)
+                if f in ("friends", "foes") and key in self.cast_fills and new:
+                    raise ValueError("This cast is filled after corrections by pass2_cast_v1.csv.")
+                if f in ("year", "y") and new is None and not undoing:
+                    raise ValueError("Enter a numeric " + f + ".")
+                if new is not None:
+                    if f in NUMBERS:
+                        if type(new) not in (float, int) or not math.isfinite(new):
+                            raise ValueError("Expected a finite number for " + f)
+                    elif not isinstance(new, str):
+                        raise ValueError("Expected text for " + f)
+                if new != b[f]:
+                    reverse.setdefault(key, {})[f] = b[f]
+                    changes.append([key, f, b[f], new])
+        if not changes:
+            raise ValueError("No changes to save.")
+        buf = io.StringIO(newline="")
+        writer = csv.writer(buf)
+        for k, f, old, new in changes:
+            writer.writerow([k, f, json.dumps(new, ensure_ascii=False), reason])
+        with self.csv.open("rb+") as out:
+            if next(csv.reader([out.readline().decode("utf-8-sig")])) != HEADER:
+                raise ValueError("Unexpected corrections header.")
+            out.seek(-1, 2)
+            prefix = b"" if out.read(1) in (b"\n", b"\r") else b"\n"
+            out.seek(0, 2)
+            out.write(prefix + buf.getvalue().encode())
+        for k, f, old, new in changes:
+            b = self.beats[k]
+            b.setdefault("original", {}).setdefault(f, old)
+            b[f] = new
+            b.get("differences", {}).pop(f, None)
+            self.history.append([k, f, new, reason])
+            self.changes.append([k, f, old, new, reason])
+        if undoing:
+            self.undo.pop()
+        else:
+            self.undo.append(reverse)
+        return self.state()
+
+    def preview(self):
+        # Only the builder's input directories are needed. Never point GL_REPO at the checkout.
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp)
+            for sub in [DOC, Path("data/archive_v1")]:
+                shutil.copytree(self.root / sub, dest / sub)
+            folder = SCRIPTS.parents[1]
+            (dest / folder).mkdir(parents=True)
+            for file in (self.root / folder).glob("doctor_*_first_pass_v*.csv"):
+                shutil.copy(file, dest / folder)
+            script = self.root / SCRIPTS / "build_v2.py"
+            result = subprocess.run([sys.executable, "-I", str(script)], cwd=dest,
+                                    env=dict(os.environ, GL_REPO=str(dest)), capture_output=True,
+                                    encoding="utf-8", errors="replace", timeout=180)
+            log = result.stdout + result.stderr
+            if result.returncode:
+                return {"ok": False, "log": log[-2800:]}
+            built = load_beats(dest)
+            checks = {(k, f): self.beats[k][f] for k, f, *_ in self.changes}
+            for k, b in self.beats.items():
+                for f in b.get("original", {}):
+                    checks.setdefault((k, f), b[f])
+            conflicts = [[k, f, val, built.get(k, {}).get(f)] for (k, f), val in checks.items()
+                         if k not in built or built[k][f] != val]
+            audit = re.search(r"audit problems:\s*(\d+)", log)
+            return {"ok": bool(audit and audit[1] == "0" and not conflicts), "conflicts": conflicts,
+                    "log": (audit[0] if audit else "No audit count") + "\n" + log[-1500:]}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def send(self, data, mime="application/json", status=200):
+        buf = (json.dumps(data, allow_nan=False) if mime == "application/json" else data).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(buf)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Frame-Options", "DENY")
+        self.end_headers()
+        self.wfile.write(buf)
+
+    def do_GET(self):
+        if self.headers.get("Host") != self.server.address:
+            return self.send_error(403)
+        if self.path.split("?")[0] == "/":
+            page = Path(__file__).with_name("index.html").read_text(encoding="utf8")
+            self.send(page.replace("__TOKEN__", TOKEN), "text/html")
+        elif self.path == "/state":
+            self.send(self.server.desk.state())
+        else:
+            self.send_error(404)
+
+    def do_POST(self):
+        if self.headers.get("Host") != self.server.address or self.headers.get("X-Desk") != TOKEN:
+            return self.send_error(403)
+        try:
+            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if self.path == "/save":
+                self.send(self.server.desk.save(payload))
+            elif self.path == "/preview":
+                self.send(self.server.desk.preview())
+            else:
+                self.send_error(404)
+        except Exception as e:
+            self.send({"error": str(e)}, status=400)
+
+
+if __name__ == "__main__":
+    with HTTPServer(("127.0.0.1", 0), Handler) as server:
+        server.desk = Desk(ROOT)
+        server.address = "127.0.0.1:%s" % server.server_port
+        url = "http://" + server.address + "/"
+        print("Graph Lord editor", url, flush=True)
+        if "--no-browser" not in sys.argv:
+            webbrowser.open(url)
+        server.serve_forever()
