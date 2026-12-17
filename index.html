@@ -296,7 +296,7 @@
             outline: 2px solid var(--seam-accent);
             outline-offset: 2px;
         }
-        .magnify-lever {
+        .magnify-lever, .space-fader {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -391,6 +391,10 @@
             transform: scale(var(--lever-knob-scale));
         }
         .magnify-lever input:disabled { opacity: .45; cursor: default; }
+        /* Emoji toggle states (The Dude, 16 Dec 2026): resting = normal, lit = illuminated, dim = faded */
+        .tog-dim .tog-glyph { opacity: .38; filter: grayscale(.7); }
+        .tog-lit { box-shadow: inset 0 0 0 2px #fde047, 0 0 6px rgba(253,224,71,.65); }
+        .tog-lit .tog-glyph { filter: brightness(1.3); }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
@@ -406,15 +410,93 @@
         .era-strip { position:relative; }
         .greeblie-bank { position:absolute; right:0; top:50%; transform:translateY(-50%); visibility:hidden; }
         .greeblie-bank.greeblie-fits { visibility:visible; }
+        /* Reserve the readout's footprint even when a long status arrives. */
+        #consoleTop { display:flex; align-items:flex-start; flex-wrap:nowrap; gap:8px; }
+        #consoleIdentity { flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+        #lastControlBay { flex:0 0 clamp(12rem, 19vw, 22rem); max-width:100%; padding-inline:10px; }
+        #lastControl {
+            text-align:center; align-content:center;
+            width:100%; min-width:0; line-height:14px; height:28px; overflow:hidden;
+            display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+            overflow-wrap:anywhere; white-space:pre-line;
+        }
+        #themeControlBay { margin-left:auto; flex:none; }
+        #focusColumn { display:grid; grid-template-rows:repeat(2,minmax(0,1fr)); gap:6px; flex:0 0 54px; }
+        #focusColumn > div { min-height:0; line-height:1.1; }
+        #spaceFocusSlider { flex:1; min-height:0; height:0; }
+        #spaceFocusVal { white-space:nowrap; }
+        #focusPair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; flex:1; min-width:0; }
+        .focus-bay { display:flex; flex-direction:column; justify-content:center; gap:1px; min-width:0; padding:2px 12px; }
+        .focus-caption { display:flex; justify-content:space-between; gap:4px; font-size:10px; }
+        #timeFocusSlider { width:100%; min-width:0; margin:5px 0; }
+        .horizontal-lever { flex-direction:row; padding:4px 8px; gap:7px; }
+        .horizontal-lever .magnify-lever-track { min-height:0; height:32px; width:auto; min-width:0; }
+        .horizontal-lever .magnify-lever-slot { inset:10px 12px; }
+        .horizontal-lever input { writing-mode:horizontal-tb; direction:ltr; cursor:ew-resize; }
+        .horizontal-lever input::-webkit-slider-runnable-track { height:32px; }
+        .horizontal-lever input::-webkit-slider-thumb { margin:4px 0 0; }
+        .horizontal-lever .magnify-lever-shaft::after {
+            inset: -6px min(50%, var(--lever-position)) -6px calc(100% - max(50%, var(--lever-position)));
+            background:linear-gradient(var(--panel-shadow), var(--panel-highlight) 38%, var(--panel-bg) 65%, var(--panel-shadow));
+            clip-path:polygon(0 var(--lever-shaft-bottom-inset), 100% var(--lever-shaft-top-inset),
+                100% calc(100% - var(--lever-shaft-top-inset)), 0 calc(100% - var(--lever-shaft-bottom-inset)));
+        }
+        #speedBay { flex:0 0 182px; }
+        #themeCorner { display:flex; margin-left:auto; align-items:center; gap:6px; }
+        #pulseSpeedVal { min-width:6ch; text-align:right; }
+        #zFocusBay { flex-direction:column; align-items:stretch; padding:2px 12px; gap:1px; }
+        #zFocusTrack { flex:none; }
+
+        body.theme-2010-11th #lastControlBay {
+            background:#061326;
+            box-shadow:inset 0 2px 6px #000b, 0 0 0 1px #d97706;
+        }
+        body.theme-2010-11th #lastControl { color:#ffda80; text-shadow:none; }
+        #focusPair .focus-caption { line-height:13px; }
+        #btnResetFocus {
+            flex:0 0 54px; width:54px; height:54px; align-self:center;
+            border:3px solid var(--panel-shadow); border-radius:12px;
+            color:#fff; font-size:12px; font-weight:800; letter-spacing:.04em;
+            background:radial-gradient(ellipse at 50% 25%,#ffffff36,transparent 65%),
+                linear-gradient(#0004,#000b),var(--seam-accent);
+            box-shadow:inset 0 0 0 2px var(--seam-accent),inset 0 2px 5px #fffb,
+                inset 0 -5px 6px #0008,0 0 10px var(--seam-accent);
+            text-shadow:0 1px 3px #000,0 0 5px #000; cursor:pointer;
+        }
+        #btnResetFocus:hover { filter:brightness(1.18); }
+        #btnResetFocus:active { transform:translateY(2px); filter:brightness(.88); }
+        #debugDrawer.hidden { display: none; }
+        #debugDrawer.flex { display: flex; }
+        #rotationPad {
+            position:relative; width:92px; height:92px; margin:0 auto 8px; border-radius:50%;
+            touch-action:none; cursor:crosshair; user-select:none;
+            border:1px solid var(--seam-accent); box-shadow:inset 0 0 12px #000;
+            background:linear-gradient(90deg,transparent 49%,#fffa 50%,transparent 51%),
+                linear-gradient(transparent 49%,#fffa 50%,transparent 51%),
+                radial-gradient(circle,#07101e 34%,#35506b 35%,#142336 37%,#050912 70%);
+        }
+        #rotationPad::after {
+            content:""; position:absolute; inset:calc(50% - 10px); border-radius:50%;
+            background:radial-gradient(circle at 32% 25%,white,var(--seam-accent) 38%,#000 98%);
+            box-shadow:0 3px 5px #0009; transform:translate(var(--dx,0px),var(--dy,0px));
+        }
+        @media (max-width:720px) {
+            #consoleTop { flex-wrap:wrap; }
+            #consoleIdentity { display:contents; }
+            #themeCorner { order:-1; }
+            #consoleIdentity > :first-child { order:-2; }
+            #focusPair { grid-template-columns:1fr; gap:4px; }
+            .focus-caption { flex-wrap:wrap; }
+        }
 </style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-2 sm:p-2.5 lg:p-3 select-none">
 
     <header class="console-facia rounded-xl p-2 sm:p-2.5 mb-2 flex flex-col gap-1.5 shrink-0">
         <!-- Row 1: Title, Console Drum Picker, Doctor Incarnation Filters & System Controls -->
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <div class="flex items-center gap-1.5 flex-wrap">
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-2">
+        <div id="consoleTop">
+            <div id="consoleIdentity">
+                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-2" style="position:relative">
                     <span id="statusLed" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
                     <div>
                         <h1 class="font-display text-xs sm:text-sm font-bold tracking-wider text-white leading-tight">
@@ -424,21 +506,21 @@
                             DOCTORS 1–15 + SPIN-OFFS • 9 CATEGORIES + 3D BRAID
                         </p>
                     </div>
-                </div>
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center" style="min-width:12rem;max-width:22rem" title="The control you just used and its new state">
-                    <div id="lastControl" class="font-mono-tech text-[10px] text-amber-300 leading-tight" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%" aria-live="polite">LAST CONTROL: —</div>
-                </div>
-
-                <div id="themeControlBay" class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1.5">
-                    <span class="font-mono-tech text-[10px] uppercase text-amber-300 font-semibold">ᘛ⁐̤ᕐᐷ :</span>
-                    <div id="themeDrumPicker" role="spinbutton" aria-label="Console Theme Drum Picker" tabindex="0" class="theme-drum-housing" title="Drag vertically, scroll wheel, or use Up/Down arrows to roll Console Theme drum (1, 3, 4, 42, 5, 8, 9, 11, 12, 13, 15)">
-                        <div id="themeDrumReel" class="theme-drum-reel"></div>
-                        <div class="theme-drum-aperture"></div>
+                    <button id="btnToggleDebug" aria-expanded="false" aria-controls="debugDrawer" aria-label="Debug tools" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Debug tools (Load CSS / Load JSON / portraits)">🐞</button>
+                    <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
+                    <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
+                    <div id="debugDrawer" class="hidden flex-col items-stretch gap-1 p-1 rounded-lg border border-slate-600" style="position:absolute;left:0;top:100%;margin-top:4px;z-index:70;background:rgba(2,6,23,.95);min-width:11rem">
+                        <button type="button" id="btnZoomPortraits" class="console-key bg-slate-800 text-slate-200">🖼️ LOAD PORTRAITS</button>
+                        <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
+                            🎨 LOAD CSS
+                        </button>
+                        <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
+                            📂 LOAD JSON
+                        </button>
                     </div>
-                    <div class="theme-stepper" style="display:flex;flex-direction:column;gap:2px">
-                        <button type="button" id="themeStepUp" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Previous console theme" title="Previous console theme">▲</button>
-                        <button type="button" id="themeStepDown" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Next console theme" title="Next console theme">▼</button>
-                    </div>
+                </div>
+                <div class="recess-bay px-2 py-1 rounded-lg flex items-center" id="lastControlBay" title="The control you just used and its new state">
+                    <div id="lastControl" class="font-mono-tech text-[10px] text-amber-300 leading-tight" aria-live="polite">LAST CONTROL:&#10;—</div>
                 </div>
 
                 <div id="doctorControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
@@ -462,7 +544,18 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 flex-wrap ml-auto">
+            <div id="themeCorner">
+                <div id="themeControlBay" class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1.5">
+                    <span class="font-mono-tech text-[10px] uppercase text-amber-300 font-semibold">ᘛ⁐̤ᕐᐷ :</span>
+                    <div id="themeDrumPicker" role="spinbutton" aria-label="Console Theme Drum Picker" tabindex="0" class="theme-drum-housing" title="Drag vertically, scroll wheel, or use Up/Down arrows to roll Console Theme drum (1, 3, 4, 42, 5, 8, 9, 11, 12, 13, 15)">
+                        <div id="themeDrumReel" class="theme-drum-reel"></div>
+                        <div class="theme-drum-aperture"></div>
+                    </div>
+                    <div class="theme-stepper" style="display:flex;flex-direction:column;gap:2px">
+                        <button type="button" id="themeStepUp" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Previous console theme" title="Previous console theme">▲</button>
+                        <button type="button" id="themeStepDown" class="console-key" style="padding:0 6px;line-height:15px" aria-label="Next console theme" title="Next console theme">▼</button>
+                    </div>
+                </div>
                 <div id="compactPlaybackGroup" class="hidden recess-bay px-1.5 py-1 rounded-lg items-center gap-1">
                     <button id="btnPrevStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Previous Step">◀</button>
                     <button id="btnNextStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Next Step">▶</button>
@@ -477,7 +570,7 @@
 
         <!-- COLLAPSIBLE CONTROLS BODY -->
         <div id="collapsibleControlsBody" class="flex flex-col gap-1.5">
-            <!-- Row 2: Media Category Switches + Scale Presets + Crew & Labels -->
+            <!-- Row 2: Media Category Switches + Temporal orbit + Crew & Labels -->
             <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div id="mediaControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
                     <button id="btnCatTv" class="phys-btn state-on" title="TV Stories — Click: Highlight / Off / On">📺</button>
@@ -493,14 +586,17 @@
                     <button id="btnVariants" class="phys-btn state-on" title="Noted Variants & Divergent Timelines — Click: Highlight / Off / On">⑂</button>
                 </div>
 
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap">
-                    <span class="font-mono-tech text-[10px] uppercase text-sky-300">Scale:</span>
-                    <button id="btnZoomFull" class="console-key bg-blue-600 text-white" title="Full Cosmos: 15 Billion BCE to 100 Trillion CE">FULL</button>
-                    <button id="btnZoomCore" class="console-key bg-slate-800 text-slate-300" title="History Core: 15,000 BCE – 6,000 CE">CORE</button>
-                    <button id="btnZoomClassic" class="console-key bg-slate-800 text-slate-300" title="Classic Core: 1,000 CE – 4,500 CE">CLASSIC</button>
-                    <button id="btnZoomModern" class="console-key bg-slate-800 text-slate-300" title="Modern Era: 1,850 CE – 2,030 CE">MODERN</button>
-                    <button id="btnResetFocus" class="console-key bg-amber-600/85 text-white" title="Reset Magnify, Space Focus, Time Focus, Max Focus, 3D Angles & Anchors">RESET</button>
+                <button type="button" id="btnTemporalOrbit" data-ctl-name="Temporal orbit"
+                    class="console-key bg-slate-800 text-amber-300 px-2" title="Full timeline — cycle date ranges">Temporal orbit</button>
+
+                <div class="recess-bay rounded-lg px-1.5 py-1 flex items-center justify-center shrink-0 gap-2" title="MAX FOCUS Rotary Dial: Drag vertically, scroll wheel, or double-click to reset (scales Space, Z & Time Focus up to 10×)">
+                    <span class="font-mono-tech text-[8.5px] uppercase text-amber-300 font-bold tracking-wider">MAX FOCUS</span>
+                    <div id="maxFocusDial" role="slider" aria-label="Max Focus Rotary Dial" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" tabindex="0" class="rotary-dial">
+                        <div id="maxFocusPointer" class="rotary-dial-pointer" style="transform: rotate(-135deg);"></div>
+                    </div>
+                    <span id="maxFocusVal" class="font-mono-tech text-[9.5px] text-amber-300 font-bold">1.0×</span>
                 </div>
+
 
                 <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1.5 text-slate-200 font-mono-tech text-[10px] flex-wrap">
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
@@ -633,7 +729,7 @@
         <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
             <div class="flex flex-wrap items-stretch gap-1.5">
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap shrink-0">
+                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap max-w-full">
                     <button id="btnPrevStep" class="console-key bg-slate-800 text-slate-200">◀</button>
                     <span id="stepCounter" class="font-mono-tech text-[10px] text-amber-300 px-1 min-w-[74px] text-center">ALL</span>
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
@@ -649,14 +745,19 @@
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
                     <button id="btnSoniHarmony" class="phys-btn state-on" title="Sonification: Crew Chords & Regeneration/Event Swells (Plot & Pulse)">🎶</button>
-                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: click to cycle auto, all, none" class="console-key bg-sky-700 text-white">🏷️✨</button>
-                    <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <span class="font-mono-tech text-[9px] text-amber-300">SPD:</span>
-                        <input id="pulseSpeedSlider" type="range" min="0.05" max="3.0" step="0.05" value="0.22" class="w-11 accent-amber-400 cursor-pointer h-1.5">
-                        <span id="pulseSpeedVal" class="font-mono-tech text-[9px] text-amber-300 w-7 text-right">0.22×</span>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="console-key bg-sky-700 text-white"><span class="tog-glyph">🏷️</span></button>
+                    <div id="speedBay" class="magnify-lever horizontal-lever rounded-lg font-mono-tech">
+                        <label for="pulseSpeedSlider">SPEED</label>
+                        <div id="speedTrack" class="magnify-lever-track">
+                            <span class="magnify-lever-slot" aria-hidden="true">
+                                <span class="magnify-lever-shaft"></span>
+                            </span>
+                            <input id="pulseSpeedSlider" type="range" min="0.05" max="3" step="0.01" value="0.22" title="Playback speed">
+                        </div>
+                        <output id="pulseSpeedVal" for="pulseSpeedSlider">0.22×</output>
                     </div>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: click to cycle thin, medium, thick" class="console-key bg-slate-800 text-sky-300">🖊️</button>
+                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="console-key bg-slate-800 text-sky-300"><span class="tog-glyph">✏️</span></button>
                     </div>
                 </div>
 
@@ -988,59 +1089,22 @@
     <main id="mainGrid" class="flex-1 min-h-0 grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch tele-var">
         <section id="chartSection" class="xl:col-span-9 console-facia rounded-xl p-2 sm:p-2.5 flex flex-col gap-1.5 min-h-[430px] lg:min-h-0">
             <div class="flex items-stretch gap-2 flex-1 min-h-0">
-                <div class="magnify-lever recess-bay rounded-lg font-mono-tech">
-                    <label for="magnifySlider">MAGNIFY</label>
-                    <div id="magnifyTrack" class="magnify-lever-track">
-                        <span class="magnify-lever-slot" aria-hidden="true">
-                            <span class="magnify-lever-shaft"></span>
-                        </span>
-                        <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph toward the selected beat">
+                <div id="focusColumn">
+                    <div class="space-fader recess-bay rounded-lg font-mono-tech">
+                        <label for="spaceFocusSlider">SPACE</label>
+                        <input id="spaceFocusSlider" type="range" min="1" max="60" step="0.5" value="1" class="console-slider vertical-slider" aria-label="Space focus" aria-orientation="vertical">
+                        <output id="spaceFocusVal" for="spaceFocusSlider">1.0×</output>
                     </div>
-                    <output id="magnifyValue" for="magnifySlider">1.0×</output>
-                </div>
-                <div class="recess-bay rounded-lg px-1.5 py-1.5 flex flex-col items-center justify-between shrink-0 w-24 gap-1">
-                    <div class="text-center w-full">
-                        <span class="font-mono-tech text-[9px] text-sky-300 block leading-tight uppercase font-bold tracking-wider">SPACE</span>
-                        <select id="spaceFocalSelect" class="mt-0.5 w-full bg-slate-900 border border-slate-600 rounded px-1 py-0.5 font-mono-tech text-[8.5px] text-amber-300 cursor-pointer">
-                            <option value="-3">-03 Vortex &amp; Dimensions</option>
-                            <option value="-2">-02 Pocket Universes</option>
-                            <option value="-1">-01 Parallel Earths</option>
-                            <option value="0">00 Totter's</option>
-                            <option value="1">01 London</option>
-                            <option value="2">02 Home Cty</option>
-                            <option value="3">03 England</option>
-                            <option value="4">04 UK</option>
-                            <option value="5">05 Europe</option>
-                            <option value="6" selected>06 Earth</option>
-                            <option value="7">07 Orbit</option>
-                            <option value="8">08 Moon</option>
-                            <option value="9">09 Inner Sol</option>
-                            <option value="10">10 Outer Sol</option>
-                            <option value="11">11 Empire</option>
-                            <option value="12">12 Alien</option>
-                            <option value="13">13 Gallifrey</option>
-                        </select>
-                        <button id="btnSpaceCenterLock" type="button" class="mt-1 w-full console-key bg-slate-800 text-slate-300 border border-slate-600 py-0.5 text-[8px]">
-                            ⌖ CENTRE
-                        </button>
-                    </div>
-
-                    <div class="flex-1 w-full flex items-stretch justify-around py-0.5 min-h-0 gap-1">
-                        <div class="flex flex-col items-center h-full">
-                            <span class="font-mono-tech text-[8px] text-sky-300 uppercase mb-0.5">Focus</span>
-                            <input id="spaceFocusSlider" type="range" min="1" max="60" step="0.5" value="1" class="console-slider vertical-slider">
+                    <div class="magnify-lever recess-bay rounded-lg font-mono-tech">
+                        <label for="magnifySlider">MAGNIFY</label>
+                        <div id="magnifyTrack" class="magnify-lever-track">
+                            <span class="magnify-lever-slot" aria-hidden="true">
+                                <span class="magnify-lever-shaft"></span>
+                            </span>
+                            <input id="magnifySlider" type="range" min="1" step="0.1" value="1" aria-orientation="vertical" aria-valuetext="1.0×" title="Uniformly magnify the graph toward the selected beat">
                         </div>
-                        <div class="flex flex-col items-center h-full">
-                            <span class="font-mono-tech text-[8px] text-amber-300 uppercase mb-0.5">Anchor</span>
-                            <input id="spaceAnchorSlider" type="range" min="-4" max="14" step="0.01" value="6" class="console-slider vertical-slider">
-                        </div>
+                        <output id="magnifyValue" for="magnifySlider">1.0×</output>
                     </div>
-
-                    <div class="w-full flex items-center justify-between px-0.5 border-t border-slate-800 pt-1">
-                        <span id="spaceFocusVal" class="font-mono-tech text-[9.5px] text-sky-300 font-bold">1.0×</span>
-                        <span id="spaceAnchorVal" class="font-mono-tech text-[9.5px] text-amber-300 font-bold">B06.00</span>
-                    </div>
-                    <span id="spaceFocalTag" class="font-mono-tech text-[8px] text-amber-300/80 uppercase leading-none">EARTH</span>
                 </div>
 
                 <!-- CRT / Flat-Panel Display Well -->
@@ -1051,26 +1115,6 @@
                         </svg>
                     </div>
                     <div id="canvasWrapper" class="crt-screen rounded-lg flex-1 w-full h-full min-h-[340px] relative overflow-hidden">
-                    <!-- Debug tools overlay (The Dude, 16 Dec 2026): a small corner button opens the tools over the graph, so the controls area keeps no empty bay -->
-                    <div id="debugOverlay" class="absolute flex flex-col items-end gap-1" style="position:absolute;right:6px;top:6px;z-index:35">
-                    <button id="btnToggleDebug" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Toggle Debug Tools (Load CSS / Load JSON)">
-                        <span class="relative inline-flex items-center justify-center leading-none">
-                            <span>🐞</span>
-                            <span class="absolute text-[10px] opacity-85 pointer-events-none">🚫</span>
-                        </span>
-                    </button>
-                    <input id="cssFileInput" type="file" accept=".css,text/css" class="hidden" />
-                    <input id="jsonFileInput" type="file" multiple accept=".json,application/json" class="hidden" />
-                    <div id="debugDrawer" class="hidden flex-col items-stretch gap-1 p-1 rounded-lg border border-slate-600" style="background:rgba(2,6,23,.88)">
-                        <button type="button" id="btnZoomPortraits" class="console-key bg-slate-800 text-slate-200">🖼️ LOAD PORTRAITS</button>
-                        <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
-                            🎨 LOAD CSS
-                        </button>
-                        <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
-                            📂 LOAD JSON
-                        </button>
-                    </div>
-                    </div>
                         <canvas id="telemetryCanvas" class="w-full h-full block cursor-crosshair"></canvas>
                         <div class="crt-scanlines absolute inset-0"></div>
 
@@ -1078,6 +1122,8 @@
                             <div class="font-mono-tech text-[9px] text-sky-300 uppercase tracking-wider text-center mb-1.5 font-bold">
                                 🎲 3D BRAID NAV
                             </div>
+                            <div id="rotationPad" aria-hidden="true" title="Hold and drag to tilt and turn. Shift switches turn to roll."></div>
+                            <div class="text-center text-[9px] text-sky-200 mb-1">DRAG · SHIFT ROLL</div>
                             <div class="grid grid-cols-3 gap-1 w-24 h-24 items-center justify-items-center">
                                 <div></div>
                                 <button id="btnDpadUp" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate -X Axis (Up)">▲</button>
@@ -1108,28 +1154,27 @@
             </div>
 
             <div class="flex items-stretch gap-2 shrink-0">
-                <div class="recess-bay rounded-lg px-1.5 py-1 flex flex-col items-center justify-center shrink-0 w-24 gap-0.5" title="MAX FOCUS Rotary Dial: Drag vertically, scroll wheel, or double-click to reset (scales both Space & Time Focus up to 10×)">
-                    <span class="font-mono-tech text-[8.5px] uppercase text-amber-300 font-bold tracking-wider">MAX FOCUS</span>
-                    <div id="maxFocusDial" role="slider" aria-label="Max Focus Rotary Dial" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" tabindex="0" class="rotary-dial">
-                        <div id="maxFocusPointer" class="rotary-dial-pointer" style="transform: rotate(-135deg);"></div>
-                    </div>
-                    <span id="maxFocusVal" class="font-mono-tech text-[9.5px] text-amber-300 font-bold">1.0×</span>
-                </div>
+                <button id="btnResetFocus" type="button" class="font-mono-tech" title="Reset Magnify, Space Focus, Time Focus, Z Focus, Max Focus, Auto Spin, 3D Angles & Anchors">RESET</button>
 
-                <div class="recess-bay rounded-lg px-2.5 py-1 flex-1 flex flex-col justify-center gap-1">
-                    <div class="flex items-center gap-2">
-                        <button id="btnAxisToggleXZ" type="button" class="console-key bg-slate-800 text-sky-300 border border-sky-500/50 px-1.5 py-0.5 text-[9px] shrink-0" title="Switch Focus & Orbit Sliders Between Temporal X-Axis (TIME) and Personal Timeline Z-Axis (Z-AXIS)">
-                            ⇄ X: TIME
-                        </button>
-                        <span id="horizFocusLabel" class="font-mono-tech text-[9.5px] uppercase text-sky-300 w-24 shrink-0">↔ Time Focus:</span>
-                        <input id="timeFocusSlider" type="range" min="0" max="1" step="0.005" value="0" class="console-slider horizontal-slider flex-1">
-                        <span id="timeFocusVal" class="font-mono-tech text-[10px] text-sky-300 font-bold w-24 text-right shrink-0">1.0× (FULL)</span>
+                <div id="focusPair" class="font-mono-tech">
+                    <div class="focus-bay recess-bay rounded-lg text-sky-300">
+                        <div class="focus-caption">
+                            <label for="timeFocusSlider">TIME FOCUS</label>
+                            <output id="timeFocusVal" for="timeFocusSlider">1.0× (FULL)</output>
+                        </div>
+                        <input id="timeFocusSlider" type="range" min="0" max="1" step="0.005" value="0" class="console-slider horizontal-slider">
                     </div>
-                    <div class="flex items-center gap-2 border-t border-slate-800/80 pt-1">
-                        <span class="w-[62px] shrink-0"></span>
-                        <span id="horizAnchorLabel" class="font-mono-tech text-[9.5px] uppercase text-amber-300 w-24 shrink-0">⌖ Temporal Orbit:</span>
-                        <input id="timeAnchorSlider" type="range" min="0" max="1" step="0.001" value="0.5" class="console-slider horizontal-slider flex-1">
-                        <span id="timeAnchorVal" class="font-mono-tech text-[10px] text-amber-300 font-bold w-24 text-right shrink-0">Nov 1963</span>
+                    <div id="zFocusBay" class="focus-bay magnify-lever horizontal-lever recess-bay rounded-lg">
+                        <div class="focus-caption">
+                            <label for="zFocusSlider">Z FOCUS</label>
+                            <output id="zFocusVal" for="zFocusSlider">1.0×</output>
+                        </div>
+                        <div id="zFocusTrack" class="magnify-lever-track">
+                            <span class="magnify-lever-slot" aria-hidden="true">
+                                <span class="magnify-lever-shaft"></span>
+                            </span>
+                            <input id="zFocusSlider" type="range" min="0" max="1" step="0.005" value="0" title="Focus personal timeline depth (enables 3D)">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1143,7 +1188,7 @@
                         <span class="font-mono-tech text-[11px] uppercase tracking-wider text-sky-300">Telemetry</span>
                         <div class="flex items-center gap-1">
                             <button id="btnBeatPrev" class="console-key bg-slate-800 text-slate-200 px-1.5 py-0.5 text-[9.5px]">◀</button>
-                            <span id="inspectorIndex" class="font-mono-tech text-[10.5px] text-amber-300">BEAT 01</span>
+                            <span id="inspectorIndex" class="font-mono-tech text-[10.5px] text-amber-300">01/01</span>
                             <button id="btnBeatNext" class="console-key bg-slate-800 text-slate-200 px-1.5 py-0.5 text-[9.5px]">▶</button>
                         </div>
                     </div>
@@ -1360,18 +1405,16 @@
             variantMode: "on",
             companionFilter: "none", foeFilter:"none",
             fadeEnabled: false,
-            zoomMode: "full",
+            temporalOrbit: -1,
             baseTimeFocusT: 0.0,
             timeFocusT: 0.0,
             timeAnchorYear: ANCHOR_YEAR,
-            horizSliderAxis: "x",
             baseZFocusT: 0.0,
             zAnchorNorm: 0.5,
             baseSpaceFocus: 1.0,
             spaceFocus: 1.0,
             maxFocusBoost: 1.0,
             spaceFocalBand: 6.0,
-            spaceCenterLock: false,
             visibleCount: TIMELINE_BEATS.length,
             selectedBeatId: "1a",
             highlightedStoryName: null,
@@ -1422,8 +1465,10 @@
             if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
         });
 
-        function getLeverAppearance(travel) {
-            const midpointWeight = Math.sin(Math.PI * travel) ** 2;
+        function getLeverAppearance(travel, usableLength = 240) {
+            // 24px ball, up to 1px extra diameter per 20px of travel.
+            const growth = Math.min(1, Math.max(0, usableLength) / 240);
+            const midpointWeight = growth * Math.sin(Math.PI * travel) ** 2;
             const knobAbovePivot = travel > 0.5;
             // The shaft drawing is 24 px wide. An 8 px inset leaves an 8 px pivot.
             const pivotInset = 8;
@@ -1437,17 +1482,29 @@
             };
         }
 
-        function updateMagnifyLabel() {
-            const label = Number(magnifySlider.value).toFixed(1) + "×";
-            const travel = (Number(magnifySlider.value) - 1) / (Number(magnifySlider.max) - 1);
+        const leverLengths = new WeakMap();
+        function syncLever(slider, track, horizontal) {
+            const travel = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
             const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset } =
-                getLeverAppearance(travel);
-            const track = document.getElementById("magnifyTrack");
+                getLeverAppearance(travel, leverLengths.get(track));
             track.style.setProperty("--lever-position", `${position}%`);
             track.style.setProperty("--lever-knob-scale", knobScale);
-            track.style.setProperty("--lever-fade-direction", fadeDirection);
+            track.style.setProperty("--lever-fade-direction", horizontal ? (travel > 0.5 ? "to right" : "to left") : fadeDirection);
             track.style.setProperty("--lever-shaft-top-inset", `${shaftTopInset}px`);
             track.style.setProperty("--lever-shaft-bottom-inset", `${shaftBottomInset}px`);
+        }
+
+        function updateSpeedLever() {
+            const slider = document.getElementById("pulseSpeedSlider");
+            const label = Number(slider.value).toFixed(2) + "×";
+            syncLever(slider, document.getElementById("speedTrack"), true);
+            document.getElementById("pulseSpeedVal").textContent = label;
+            slider.setAttribute("aria-valuetext", label);
+        }
+
+        function updateMagnifyLabel() {
+            const label = Number(magnifySlider.value).toFixed(1) + "×";
+            syncLever(magnifySlider, document.getElementById("magnifyTrack"), false);
             magnifyValue.value = label;
             magnifySlider.setAttribute("aria-valuetext", label);
         }
@@ -1492,11 +1549,18 @@
             return Math.sign(delta) * Math.log10(1 + Math.abs(delta) / LIN_THRESH);
         }
 
+        const temporalOrbits = [
+            { name: "Modern", minYear: 1950, maxYear: 2050 },
+            { name: "Present", minYear: 2000, maxYear: 2030 },
+            { name: "Classic", minYear: 1960, maxYear: 1990 },
+            { name: "Humanian era", minYear: -2000, maxYear: 4000 },
+            { name: "Humanian past", minYear: -1000, maxYear: 1950 },
+            { name: "Humanian future", minYear: 2050, maxYear: 5000 },
+            { name: "Rassilonian era", minYear: -1000000, maxYear: 8000 }
+        ];
         function getDomainBounds() {
-            if (state.zoomMode === "core")    return { minYear: -15000, maxYear: 6000 };
-            if (state.zoomMode === "classic") return { minYear: 1000, maxYear: 4500 };
-            if (state.zoomMode === "modern")  return { minYear: 1850, maxYear: 2030 };
-            return { minYear: -15000000000, maxYear: 100000000000000 };
+            return temporalOrbits[state.temporalOrbit] ||
+                { name: "Full timeline", minYear: -15000000000, maxYear: 100000000000000 };
         }
 
         function applyFocalWarp(norm, anchorNorm, k) {
@@ -1523,66 +1587,19 @@
         function getZFocusK() { return Math.pow(12.0, state.baseZFocusT) * state.maxFocusBoost; }
 
         function updateZFocusLabel() {
-            if (state.horizSliderAxis !== "z") return;
-            const label = document.getElementById("timeFocusVal");
-            if (!label) return;
-            const zk = getZFocusK();
-            label.textContent = zk <= 1.02 ? "1.0× (Z-FULL)" : `${zk.toFixed(1)}× (Z)`;
-        }
-
-        function updateZAnchorLabel() {
-            if (state.horizSliderAxis !== "z") return;
-            const label = document.getElementById("timeAnchorVal");
-            if (!label) return;
-            const list = getFilteredBeats();
-            if (list.length === 0) {
-                label.textContent = `${Math.round(state.zAnchorNorm * 100)}%`;
-                return;
-            }
-            const idx = Math.min(list.length - 1, Math.max(0, Math.round(state.zAnchorNorm * (list.length - 1))));
-            label.textContent = `B${idx + 1}/${list.length} (${Math.round(state.zAnchorNorm * 100)}%)`;
-        }
-
-        function syncHorizontalSlidersUI() {
-            const btn = document.getElementById("btnAxisToggleXZ");
-            const focusLbl = document.getElementById("horizFocusLabel");
-            const anchorLbl = document.getElementById("horizAnchorLabel");
-            const focusSlider = document.getElementById("timeFocusSlider");
-            const anchorSlider = document.getElementById("timeAnchorSlider");
-
-            if (state.horizSliderAxis === "z") {
-                if (btn) {
-                    btn.textContent = "🧬 Z: PERS";
-                    btn.className = "console-key bg-amber-400 text-slate-950 font-bold border border-white px-1.5 py-0.5 text-[9px] shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.75)]";
-                }
-                if (focusLbl) focusLbl.textContent = "↔ Z-Focus:";
-                if (anchorLbl) anchorLbl.textContent = "⌖ Z-Orbit:";
-                if (focusSlider) focusSlider.value = state.baseZFocusT.toFixed(3);
-                if (anchorSlider) anchorSlider.value = state.zAnchorNorm.toFixed(4);
-                updateZFocusLabel();
-                updateZAnchorLabel();
-            } else {
-                if (btn) {
-                    btn.textContent = "⇄ X: TIME";
-                    btn.className = "console-key bg-slate-800 text-sky-300 border border-sky-500/50 px-1.5 py-0.5 text-[9px] shrink-0";
-                }
-                if (focusLbl) focusLbl.textContent = "↔ Time Focus:";
-                if (anchorLbl) anchorLbl.textContent = "⌖ Temporal Orbit:";
-                if (focusSlider) focusSlider.value = state.baseTimeFocusT.toFixed(3);
-                syncTimeAnchorSliderFromYear();
-                updateTimeFocusLabel();
-            }
+            const slider = document.getElementById("zFocusSlider");
+            const factor = state.zoomActive ? Math.pow(12, state.baseZFocusT) : getZFocusK();
+            const label = factor.toFixed(1) + "×";
+            document.getElementById("zFocusVal").textContent = label;
+            slider.setAttribute("aria-valuetext", label);
+            syncLever(slider, document.getElementById("zFocusTrack"), true);
         }
 
         function updateEffectiveFocus() {
             state.spaceFocus = Math.min(600, state.baseSpaceFocus * state.maxFocusBoost);
             updateSpaceFocusLabel();
-            if (state.horizSliderAxis === "z") {
-                updateZFocusLabel();
-                updateZAnchorLabel();
-            } else {
-                updateTimeFocusLabel();
-            }
+            updateTimeFocusLabel();
+            updateZFocusLabel();
         }
 
         function updateSpaceFocusLabel() {
@@ -1604,21 +1621,7 @@
             return `${yr.toFixed(1)} CE`;
         }
 
-        function syncTimeAnchorSliderFromYear() {
-            if (state.horizSliderAxis === "z") return;
-            const { minYear, maxYear } = getDomainBounds();
-            const minLog = symlogTransform(minYear);
-            const maxLog = symlogTransform(maxYear);
-            state.timeAnchorYear = Math.max(minYear, Math.min(maxYear, state.timeAnchorYear));
-            const norm = (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog);
-            const slider = document.getElementById("timeAnchorSlider");
-            const valEl = document.getElementById("timeAnchorVal");
-            if (slider) slider.value = norm.toFixed(4);
-            if (valEl) valEl.textContent = formatAnchorYear(state.timeAnchorYear);
-        }
-
         function updateTimeFocusLabel() {
-            if (state.horizSliderAxis === "z") { updateZFocusLabel(); return; }
             const k = getTimeFocusK();
             const label = document.getElementById("timeFocusVal");
             if (!label) return;
@@ -1639,6 +1642,8 @@
             const minLog = symlogTransform(minYear);
             const maxLog = symlogTransform(maxYear);
             const rawNorm = (symlogTransform(year) - minLog) / (maxLog - minLog);
+            // Keep out-of-range years outside the lens even at high focus.
+            if (rawNorm < 0 || rawNorm > 1) return rect.left + rawNorm * rect.width;
             const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
             return rect.left + applyFocalWarp(rawNorm, anchorNorm, getTimeFocusK()) * rect.width;
         }
@@ -1664,10 +1669,6 @@
 
         function spaceToY(yVal, rect) {
             const numY = Number(yVal ?? 0);
-            if (state.spaceCenterLock) {
-                const halfSpan = 8.0 / Math.max(1.0, state.spaceFocus);
-                return (rect.top + rect.height * 0.5) - ((numY - state.spaceFocalBand) / halfSpan) * (rect.height * 0.5);
-            }
             const rawNorm = Math.max(0, Math.min(1, (numY - MIN_SPACE_Y) / SPACE_SPAN));
             const focalNorm = Math.max(0.001, Math.min(0.999, (state.spaceFocalBand - MIN_SPACE_Y) / SPACE_SPAN));
             return rect.bottom - applyFocalWarp(rawNorm, focalNorm, state.spaceFocus) * rect.height;
@@ -2004,8 +2005,9 @@
             const monoFont = is1963 ? "'Courier Prime', monospace" : (is8th ? "'Cinzel', Georgia, serif" : "'Share Tech Mono', monospace");
             state.renderedNodes = [];
 
-            const anchorX = yearToX(state.timeAnchorYear, plot) * scale + offsetX;
-            const focalY = spaceToY(state.spaceFocalBand, plot) * scale + offsetY;
+            // The glow follows the camera while scanlines stay on the screen.
+            const anchorX = magnifyX(yearToX(state.timeAnchorYear, plot));
+            const focalY = magnifyY(spaceToY(state.spaceFocalBand, plot));
             const grad = ctx.createRadialGradient(anchorX, focalY, 12, anchorX, focalY, plot.width * 0.58);
             grad.addColorStop(0, is15th ? "rgba(249, 115, 22, 0.22)" : "rgba(14, 165, 233, 0.14)");
             grad.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -2367,34 +2369,15 @@
             ctx.restore();
         }
 
-        function updateSpaceAnchorDisplay() {
-            const floorBand = Math.max(-3, Math.min(13, Math.floor(state.spaceFocalBand)));
-            const bandObj = SPATIAL_BANDS.find((b) => b.band === floorBand);
-            const shortTag = bandObj ? bandObj.label.split("•")[1].trim().split(" ")[0].toUpperCase() : "BAND";
-            const sign = state.spaceFocalBand < 0 ? "-" : "";
-            const absStr = Math.abs(state.spaceFocalBand).toFixed(2).padStart(5, "0");
-            document.getElementById("spaceAnchorVal").textContent = `B${sign}${absStr}`;
-            document.getElementById("spaceFocalTag").textContent = shortTag;
-            document.getElementById("spaceFocalSelect").value = String(floorBand);
-            document.getElementById("spaceAnchorSlider").value = state.spaceFocalBand.toFixed(2);
-        }
-
         function focusOnBeat(beat) {
             if (!beat) return;
             if (state.highlightedStoryName && getStoryBaseName(beat.title) !== state.highlightedStoryName) state.highlightedStoryName = null;
             state.spaceFocalBand = Math.max(MIN_SPACE_Y, Math.min(MAX_SPACE_Y, Number(beat.y ?? 0)));
-            updateSpaceAnchorDisplay();
             state.timeAnchorYear = Number(beat.year ?? ANCHOR_YEAR);
             const list = getFilteredBeats();
             const bIdx = list.findIndex((b) => b.beatId === beat.beatId);
             if (bIdx !== -1 && list.length > 1) state.zAnchorNorm = bIdx / (list.length - 1);
-            if (state.horizSliderAxis === "z") {
-                updateZFocusLabel();
-                updateZAnchorLabel();
-            } else {
-                syncTimeAnchorSliderFromYear();
-                updateTimeFocusLabel();
-            }
+            updateTimeFocusLabel();
             updateInspector(beat);
         }
 
@@ -2472,7 +2455,7 @@
             state.selectedBeatId = beat.beatId;
             const list = getFilteredBeats();
             const pos = list.findIndex((b) => b.beatId === beat.beatId);
-            document.getElementById("inspectorIndex").textContent = `BEAT ${String(Math.max(1, pos + 1)).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+            document.getElementById("inspectorIndex").textContent = `${String(Math.max(1, pos + 1)).padStart(2, "0")}/${String(list.length).padStart(2, "0")}`;
             document.getElementById("insDoctorBadge").textContent = beat.series || beat.doctor;
             document.getElementById("insEra").textContent = beat.era;
             const titleEl = document.getElementById("insTitle");
@@ -2753,23 +2736,29 @@
             else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) - 0.5); }
         });
 
-        document.getElementById("btnToggleDebug").addEventListener("click", (e) => {
-            state.debugOpen = !state.debugOpen;
+        function setDebugOpen(open) {
+            state.debugOpen = open;
+            const toggle = document.getElementById("btnToggleDebug");
+            toggle.setAttribute("aria-expanded", String(open));
             const drawer = document.getElementById("debugDrawer");
             drawer.classList.toggle("hidden", !state.debugOpen);
             drawer.classList.toggle("flex", state.debugOpen);
-            e.currentTarget.className = state.debugOpen
+            toggle.className = state.debugOpen
                 ? "console-key bg-amber-500 text-slate-950 font-bold border border-amber-200 relative inline-flex items-center justify-center px-1.5"
                 : "console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5";
-            e.currentTarget.style.opacity = state.debugOpen ? "1" : ".7";
-        });
+            toggle.style.opacity = state.debugOpen ? "1" : ".7";
+        }
+
+        window.hideDebugTools = () => setDebugOpen(false);
+        document.getElementById("btnToggleDebug").addEventListener("click", () => setDebugOpen(!state.debugOpen));
 
         // Last-control readout (The Dude, 16 Dec 2026): a small strip over the bottom of the graph names the control just used and its new state.
         (function () {
             const box = document.getElementById("lastControl");
             const pretty = (id) => id.replace(/^btn/, "").replace(/Slider$|Toggle$/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toUpperCase();
-            const show = (name, value) => { box.textContent = name + (value ? ": " + value : ""); };
+            const show = (name, value) => { box.textContent = name + (value ? ":\n" + value : ""); box.title = box.textContent; };
             const stateOf = (el) => {
+                if (el.id === "btnTemporalOrbit") return getDomainBounds().name;
                 if (el.id === "toggleLabels") return el.dataset.mode.toUpperCase();
                 if (el.id === "lineWidthToggle") return el.dataset.width.toUpperCase();
                 if (el.classList.contains("state-highlight")) return "HIGHLIGHT";
@@ -2781,15 +2770,17 @@
             const nameOf = (el) => (el.getAttribute("data-ctl-name") || el.getAttribute("title") || el.getAttribute("aria-label") || el.textContent || pretty(el.id || "control")).split(/ — | - |: Click|: click/)[0].trim().toUpperCase().slice(0, 40);
             document.addEventListener("input", (e) => {
                 const el = e.target; if (!el || !el.closest) return;
-                if (el.type === "range" && el.id !== "pulseSpeedSlider") { const v = document.getElementById(el.id.replace(/Slider$/, "Val")) || document.getElementById("magnifyValue"); show(el.id === "magnifySlider" ? "MAGNIFY" : pretty(el.id), v ? (v.textContent || v.value) : el.value); }
-            }, true);
+                if (el.type === "range") { const v = document.getElementById(el.id.replace(/Slider$/, "Val")) || document.getElementById("magnifyValue"); show(el.id === "magnifySlider" ? "MAGNIFY" : pretty(el.id), v ? (v.textContent || v.value) : el.value); }
+            });
             document.addEventListener("change", (e) => {
-                const el = e.target; if (el && el.tagName === "SELECT" && el.closest("#collapsibleControlsBody")) show(el.id === "foeSelect" ? "FOES" : el.id === "companionSelect" ? "FRIENDS" : pretty(el.id), el.selectedOptions[0] ? el.selectedOptions[0].textContent : "");
+                const el = e.target; if (el && el.tagName === "SELECT" && el.id !== "jumpSelect") show(el.id === "foeSelect" ? "FOES" : el.id === "companionSelect" ? "FRIENDS" : pretty(el.id), el.selectedOptions[0] ? el.selectedOptions[0].textContent : "");
             }, true);
             document.addEventListener("click", (e) => {
-                const el = e.target && e.target.closest && e.target.closest("button, [role=button]"); if (!el || !el.closest("#collapsibleControlsBody, #debugOverlay")) return;
+                const el = e.target && e.target.closest && e.target.closest("button, [role=button]"); if (!el || el.closest("#lastControl, #zoomJourneyPanel, #searchList") || el.id === "btnToggleDebug") return;
                 setTimeout(() => show(nameOf(el), stateOf(el)), 0);
             }, true);
+            const drum = document.getElementById("themeDrumPicker");
+            if (drum) { const g = () => setTimeout(() => show("THEME", (CONSOLE_DRUM_ITEMS[state.drumIndex] || {}).desc || ""), 60); ["pointerup", "wheel", "keydown"].forEach((ev) => drum.addEventListener(ev, g, { passive: true })); }
             const dial = document.getElementById("maxFocusDial");
             if (dial) { const f = () => show("MAX FOCUS", document.getElementById("maxFocusVal").textContent); dial.addEventListener("pointermove", (e) => { if (e.buttons) f(); }); dial.addEventListener("wheel", f, { passive: true }); dial.addEventListener("keydown", f); }
         })();
@@ -3064,11 +3055,12 @@
         }
 
         function applyLoadedThemeCss(cssText) {
-            if (!cssText || !cssText.trim()) return;
+            if (!cssText || !cssText.trim()) return false;
             let styleTag = document.getElementById("loadedThemesStyle");
             if (!styleTag) { styleTag = document.createElement("style"); styleTag.id = "loadedThemesStyle"; document.head.appendChild(styleTag); }
             styleTag.textContent = cssText;
             resizeAndRender();
+            return true;
         }
 
         async function autoLoadFolderAssets() {
@@ -3144,84 +3136,68 @@
             if (files.length === 0) return;
             files.sort((a, b) => a.name.localeCompare(b.name));
             const merged = [], branches = [];
+            let jsonFailed = 0;
             for (const file of files) {
                 try {
                     const parsed = JSON.parse(await file.text());
                     const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
                     merged.push(...arr);
                     if (Array.isArray(parsed.companionBranches)) branches.push(...parsed.companionBranches);
-                } catch (_) {}
+                } catch (_) { jsonFailed++; }
             }
             if (merged.length > 0) applyLoadedBeatArray(merged, files.length === 1 ? files[0].name.toUpperCase() : `${files.length} DOCTOR JSON FILES`, branches);
+            const lc = document.getElementById("lastControl");
+            if (lc) lc.title = lc.textContent = merged.length > 0 ? `LOAD JSON:\n${merged.length} beats from ${files.length - jsonFailed} file(s)` + (jsonFailed ? `, ${jsonFailed} unreadable` : "") : "LOAD JSON:\nno beats found in the chosen file(s)";
+            if (merged.length > 0) window.hideDebugTools();
+            e.target.value = "";
         });
 
         const btnLoadCss = document.getElementById("btnLoadCss"), cssFileInput = document.getElementById("cssFileInput");
         btnLoadCss.addEventListener("click", () => cssFileInput.click());
-        cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) applyLoadedThemeCss(await file.text()); });
+        cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) { const ok = applyLoadedThemeCss(await file.text()); if (ok) window.hideDebugTools(); } e.target.value = ""; });
 
-        document.getElementById("btnZoomFull").addEventListener("click", () => { state.zoomMode = "full"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
-        document.getElementById("btnZoomCore").addEventListener("click", () => { state.zoomMode = "core"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
-        document.getElementById("btnZoomClassic").addEventListener("click", () => { state.zoomMode = "classic"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
-        document.getElementById("btnZoomModern").addEventListener("click", () => { state.zoomMode = "modern"; syncTimeAnchorSliderFromYear(); updateTimeFocusLabel(); resizeAndRender(); });
-        document.getElementById("btnResetFocus").addEventListener("click", () => {
-            magnifySlider.value = "1";
-            updateMagnifyLabel();
-            state.baseSpaceFocus = 1.0; state.baseTimeFocusT = 0.0; state.spaceFocalBand = 6.0; state.spaceCenterLock = false; state.timeAnchorYear = ANCHOR_YEAR;
-            state.baseZFocusT = 0.0; state.zAnchorNorm = 0.5;
-            state.threeDRotationX = 0.0; state.threeDRotationY = 0.0; state.threeDRotationZ = 0.0;
-            document.getElementById("spaceFocusSlider").value = "1"; document.getElementById("spaceAnchorSlider").value = "6"; document.getElementById("timeFocusSlider").value = "0";
-            document.getElementById("spaceAnchorVal").textContent = "B06.00";
-            const centerLockBtn = document.getElementById("btnSpaceCenterLock");
-            if (centerLockBtn) centerLockBtn.className = "mt-1 w-full console-key bg-slate-800 text-slate-300 border border-slate-600 py-0.5 text-[8px]";
-            setMaxFocusBoost(1.0);
-            syncHorizontalSlidersUI();
+        const orbitButton = document.getElementById("btnTemporalOrbit");
+        orbitButton.addEventListener("click", () => {
+            state.temporalOrbit = (state.temporalOrbit + 1) % temporalOrbits.length;
+            const { name, minYear, maxYear } = getDomainBounds();
+            const year = n => Math.abs(n).toLocaleString("en-GB") + (n < 0 ? " BCE" : " CE");
+            orbitButton.title = name + " — " + year(minYear) + " to " + year(maxYear);
+            updateEffectiveFocus();
             resizeAndRender();
         });
 
-        document.getElementById("btnAxisToggleXZ").addEventListener("click", () => {
-            state.horizSliderAxis = state.horizSliderAxis === "x" ? "z" : "x";
-            if (state.horizSliderAxis === "z" && !state.threeDMode) {
-                state.threeDMode = true;
-                stop3DAutoSpin();
-                enable3DModeUI(true);
-            }
-            syncHorizontalSlidersUI();
+        document.getElementById("btnResetFocus").addEventListener("click", () => {
+            state.temporalOrbit = -1;
+            orbitButton.title = "Full timeline — cycle date ranges";
+            stopRotationPad();
+            stop3DAutoSpin();
+            magnifySlider.value = "1";
+            updateMagnifyLabel();
+            state.baseSpaceFocus = 1.0; state.baseTimeFocusT = 0.0; state.spaceFocalBand = 6.0; state.timeAnchorYear = ANCHOR_YEAR;
+            state.baseZFocusT = 0.0; state.zAnchorNorm = 0.5;
+            state.threeDRotationX = 0.0; state.threeDRotationY = 0.0; state.threeDRotationZ = 0.0;
+            document.getElementById("spaceFocusSlider").value = "1";
+            document.getElementById("timeFocusSlider").value = "0";
+            document.getElementById("zFocusSlider").value = "0";
+            setMaxFocusBoost(1.0);
+            if (state.zoomActive) updateZFocusLabel();
             resizeAndRender();
         });
 
         document.getElementById("spaceFocusSlider").addEventListener("input", (e) => { state.baseSpaceFocus = parseFloat(e.target.value); updateEffectiveFocus(); resizeAndRender(); });
-        document.getElementById("spaceAnchorSlider").addEventListener("input", (e) => { state.spaceFocalBand = parseFloat(e.target.value); updateSpaceAnchorDisplay(); resizeAndRender(); });
-        document.getElementById("spaceFocalSelect").addEventListener("change", (e) => { state.spaceFocalBand = parseFloat(e.target.value); updateSpaceAnchorDisplay(); resizeAndRender(); });
-        document.getElementById("btnSpaceCenterLock").addEventListener("click", (e) => {
-            state.spaceCenterLock = !state.spaceCenterLock;
-            e.currentTarget.textContent = "⌖ CENTRE";
-            e.currentTarget.className = state.spaceCenterLock
-                ? "mt-1 w-full console-key bg-amber-400 text-slate-950 font-bold border border-white shadow-[0_0_10px_rgba(251,191,36,0.85)] py-0.5 text-[8px]"
-                : "mt-1 w-full console-key bg-slate-800 text-slate-300 border border-slate-600 py-0.5 text-[8px]";
-            resizeAndRender();
-        });
         document.getElementById("timeFocusSlider").addEventListener("input", (e) => {
-            const val = parseFloat(e.target.value);
-            if (state.horizSliderAxis === "z") {
-                state.baseZFocusT = val;
-                updateZFocusLabel();
-            } else {
-                state.baseTimeFocusT = val;
-                updateTimeFocusLabel();
-            }
+            state.baseTimeFocusT = Number(e.target.value);
+            updateTimeFocusLabel();
             resizeAndRender();
         });
-        document.getElementById("timeAnchorSlider").addEventListener("input", (e) => {
-            const norm = parseFloat(e.target.value);
-            if (state.horizSliderAxis === "z") {
-                state.zAnchorNorm = norm;
-                updateZAnchorLabel();
-            } else {
-                const { minYear, maxYear } = getDomainBounds(), minLog = symlogTransform(minYear);
-                const targetLog = minLog + norm * (symlogTransform(maxYear) - minLog);
-                state.timeAnchorYear = ANCHOR_YEAR + Math.sign(targetLog) * LIN_THRESH * (Math.pow(10, Math.abs(targetLog)) - 1);
-                document.getElementById("timeAnchorVal").textContent = formatAnchorYear(state.timeAnchorYear);
+        document.getElementById("zFocusSlider").addEventListener("input", (e) => {
+            state.baseZFocusT = Number(e.target.value);
+            if (!state.threeDMode) {
+                state.threeDMode = true;
+                stop3DAutoSpin();
+                enable3DModeUI(true);
             }
+            updateZFocusLabel();
             resizeAndRender();
         });
 
@@ -3808,6 +3784,7 @@
         }
 
         function start3DAutoSpin() {
+            stopRotationPad();
             if (state.threeDAnimId) cancelAnimationFrame(state.threeDAnimId);
             state.threeDAutoSpin = true;
             const centerBtn = document.getElementById("btnDpadCenter");
@@ -3835,6 +3812,7 @@
         }
 
         function enable3DModeUI(enabled) {
+            if (!enabled) stopRotationPad();
             const btn = document.getElementById("btn3D");
             const popup = document.getElementById("threeDPopupPanel");
             if (btn) {
@@ -3931,19 +3909,19 @@
 
         document.getElementById("pulseSpeedSlider").addEventListener("input", (e) => {
             state.pulseSpeed = parseFloat(e.target.value);
-            document.getElementById("pulseSpeedVal").textContent = `${state.pulseSpeed.toFixed(2)}×`;
+            updateSpeedLever();
             if (state.tourTimer) {
                 scheduleTourInterval();
             }
         });
 
         // Line width is a three-state toggle (The Dude, 16 Dec 2026): thin, medium, thick (scale 0.6, 1.0, 1.8)
-        const LINE_WIDTHS = [["thin", 0.6, "✏️"], ["medium", 1.0, "🖊️"], ["thick", 1.8, "🖌️"]];
+        const LINE_WIDTHS = [["thin", 0.6, "tog-dim"], ["medium", 1.0, ""], ["thick", 1.8, "tog-lit"]];
         document.getElementById("lineWidthToggle").addEventListener("click", (e) => {
             const cur = LINE_WIDTHS.findIndex((w) => w[0] === e.currentTarget.dataset.width);
             const next = LINE_WIDTHS[(cur + 1) % LINE_WIDTHS.length];
-            e.currentTarget.dataset.width = next[0]; e.currentTarget.textContent = next[2];
-            e.currentTarget.setAttribute("aria-label", "Line width: " + next[0]);
+            e.currentTarget.dataset.width = next[0]; e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next[2]) e.currentTarget.classList.add(next[2]);
+            e.currentTarget.setAttribute("aria-label", "Line width: " + next[0]); e.currentTarget.title = "Line width: " + next[0] + " (click to cycle thin, medium, thick)";
             state.lineWidthScale = next[1];
             resizeAndRender();
         });
@@ -4113,10 +4091,9 @@
             const order = ["auto", "all", "none"], next = order[(order.indexOf(e.currentTarget.dataset.mode) + 1) % 3];
             e.currentTarget.dataset.mode = next;
             state.showLabels = next !== "none"; state.labelMode = next === "none" ? "auto" : next;
-            e.currentTarget.textContent = { auto: "🏷️✨", all: "🏷️💯", none: "🏷️🚫" }[next];
-            e.currentTarget.setAttribute("aria-label", "Labels: " + next);
-            e.currentTarget.style.opacity = state.showLabels ? "1" : ".6";
-            resizeAndRender();
+            e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next === "all") e.currentTarget.classList.add("tog-lit"); if (next === "none") e.currentTarget.classList.add("tog-dim");
+            e.currentTarget.setAttribute("aria-label", "Labels: " + next); e.currentTarget.title = "Labels: " + next + " (click to cycle auto, all, none)";
+                        resizeAndRender();
         });
 
         document.getElementById("jumpSelect").addEventListener("change", (e) => {
@@ -4157,6 +4134,65 @@
             }
         });
 
+        // Variable speed, with a central dead zone. Keep the step keys for precise adjustments.
+        const rotationPad = document.getElementById("rotationPad");
+        let padDrag = null;
+        function stopRotationPad(e) {
+            if (!padDrag || (e?.pointerId != null && e.pointerId !== padDrag.id)) return;
+            cancelAnimationFrame(padDrag.frame);
+            const id = padDrag.id;
+            padDrag = null;
+            if (rotationPad.hasPointerCapture(id)) rotationPad.releasePointerCapture(id);
+            rotationPad.style.removeProperty("--dx");
+            rotationPad.style.removeProperty("--dy");
+        }
+        function aimRotationPad(e) {
+            if (!padDrag || e.pointerId !== padDrag.id) return;
+            const {cx,cy,radius} = padDrag;
+            const x = e.clientX - cx, y = e.clientY - cy;
+            const distance = Math.hypot(x,y);
+            const strength = Math.max(0, (Math.min(distance / radius,1) - .1) / .9);
+            const gain = strength / (distance || 1);
+            padDrag.x = x * gain;
+            padDrag.y = y * gain;
+            padDrag.roll = e.shiftKey;
+            rotationPad.style.setProperty("--dx", padDrag.x * radius + "px");
+            rotationPad.style.setProperty("--dy", padDrag.y * radius + "px");
+        }
+        function rotateHeld(now) {
+            if (!padDrag || !state.threeDMode) return stopRotationPad();
+            const step = Math.max(0, Math.min(now - padDrag.time, 50)) * Math.PI / 2000;
+            padDrag.time = now;
+            if (padDrag.x || padDrag.y) {
+                const turn = 2 * Math.PI;
+                const axis = padDrag.roll ? "threeDRotationZ" : "threeDRotationY";
+                state.threeDRotationX = (state.threeDRotationX + padDrag.y * step + turn) % turn;
+                state[axis] = (state[axis] + padDrag.x * step + turn) % turn;
+                resizeAndRender();
+            }
+            if (padDrag) padDrag.frame = requestAnimationFrame(rotateHeld);
+        }
+        rotationPad.addEventListener("pointerdown", e => {
+            if (padDrag || e.button !== 0 || !state.threeDMode) return;
+            e.preventDefault();
+            stop3DAutoSpin();
+            const b = rotationPad.getBoundingClientRect();
+            rotationPad.setPointerCapture(e.pointerId);
+            padDrag = {id:e.pointerId, cx:b.left+b.width/2, cy:b.top+b.height/2,
+                radius:b.width/2-10, time:performance.now()};
+            aimRotationPad(e);
+            padDrag.frame = requestAnimationFrame(rotateHeld);
+        });
+        rotationPad.addEventListener("pointermove", aimRotationPad);
+        for (const event of ["pointerup","pointercancel","lostpointercapture"]) {
+            rotationPad.addEventListener(event, stopRotationPad);
+        }
+        window.addEventListener("blur", stopRotationPad);
+        document.addEventListener("visibilitychange", () => { if (document.hidden) stopRotationPad(); });
+        for (const event of ["keydown","keyup"]) window.addEventListener(event, e => {
+            if (padDrag && e.key === "Shift") padDrag.roll = e.shiftKey;
+        });
+
         document.getElementById("btnDpadLeft").addEventListener("click", () => handle3DDpadPress("y", -1));
         document.getElementById("btnDpadRight").addEventListener("click", () => handle3DDpadPress("y", 1));
         document.getElementById("btnDpadUp").addEventListener("click", () => handle3DDpadPress("x", -1));
@@ -4168,6 +4204,18 @@
         if (window.ResizeObserver && canvasWrapper) {
             const ro = new ResizeObserver(() => resizeAndRender());
             ro.observe(canvasWrapper);
+            const leverObserver = new ResizeObserver(entries => {
+                for (const {target, contentRect} of entries) {
+                    const horizontal = target.id !== "magnifyTrack";
+                    const length = horizontal ? contentRect.width : contentRect.height;
+                    if (!length) continue;
+                    leverLengths.set(target, length - 24);
+                    syncLever(target.querySelector("input"), target, horizontal);
+                }
+            });
+            for (const id of ["speedTrack","magnifyTrack","zFocusTrack"]) {
+                leverObserver.observe(document.getElementById(id));
+            }
         }
         window.addEventListener("resize", resizeAndRender);
 
@@ -4177,7 +4225,8 @@
             updateDoctorButtonsUI();
             populateJumpDropdown();
             syncPlaybackUI();
-            syncHorizontalSlidersUI();
+            updateSpeedLever();
+            updateMagnifyLabel();
             updateEffectiveFocus();
             updateInspector(TIMELINE_BEATS[0]);
             resizeAndRender();
@@ -4370,7 +4419,7 @@
                             const thumb=document.createElement("canvas");thumb.width=thumb.height=128;
                             thumb.getContext("2d").drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);
                             Object.defineProperties(thumb,{naturalWidth:{value:128},naturalHeight:{value:128}});
-                            if(manual||!manualKeys.has(entry.key))portraits.set(entry.key,thumb);
+                            if(manual||!manualKeys.has(entry.key)){portraits.set(entry.key,thumb);if(manual&&window.hideDebugTools)window.hideDebugTools();}
                         }catch(_){ }finally{if(entry.file&&url)URL.revokeObjectURL(url);if(img)img.removeAttribute("src");}
                         await new Promise(resolve=>setTimeout(resolve,0));
                     }
@@ -4703,8 +4752,8 @@
                 sync3DPresentation();
                 const scale=linearScale();
                 const time=el("timeFocusVal"),space=el("spaceFocusVal");
-                if(time)time.textContent=state.horizSliderAxis==="z"?(depthScale()/32).toFixed(1)+"× (ZOOM Z)":scale.sx.toFixed(1)+"× (ZOOM)";
-                if(space)space.textContent=(scale.sy/VIEW_SCALE.sy).toFixed(1)+"× (ZOOM)";
+                if(time)time.textContent=scale.sx.toFixed(1)+"× (ZOOM)";
+                if(space)space.textContent=(scale.sy/VIEW_SCALE.sy).toFixed(1)+"×";
                 const arrival=el("zoomJourneyArrival");arrival.style.fontSize=(12*nodeScale())+"px";
                 render();
                 if(chaseSettling())queue();
@@ -4857,7 +4906,7 @@
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
-                el("lineWidthToggle").parentElement.style.display="none";el("pulseSpeedSlider").max="15";el("pulseSpeedSlider").style.width="5.5rem";
+                el("lineWidthToggle").parentElement.style.display="none";el("pulseSpeedSlider").max="15";updateSpeedLever();updateZFocusLabel();
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
             }
@@ -4866,7 +4915,7 @@
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
                 const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;magnifySlider.disabled=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
-                el("lineWidthToggle").parentElement.style.display="";el("pulseSpeedSlider").max="3";el("pulseSpeedSlider").style.width="";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;el("pulseSpeedVal").textContent=state.pulseSpeed.toFixed(2)+"×";
+                el("lineWidthToggle").parentElement.style.display="";el("pulseSpeedSlider").max="3";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;updateSpeedLever();
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
                 plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
