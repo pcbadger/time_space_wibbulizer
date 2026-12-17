@@ -1,7 +1,8 @@
 # Graph Lord v11 — Architecture, Build & Style Guide
 
 **Version:** v11 (`graph_lord_v11.html`)  
-**Purpose:** Interactive Space-Time Telemetry Cartography & Audio-Visual Dashboard for *Doctor Who* (Doctors 1–15, War Doctor, Fugitive Doctor, Divergent Variants, and Spin-Offs).
+**Purpose:** Interactive Space-Time Telemetry Cartography & Audio-Visual Dashboard for *Doctor Who* (Doctors 1–16, War Doctor, Fugitive Doctor, Divergent Variants, and Spin-Offs).
+[Doctor’s timeline and the beat editor](#doctors-timeline-and-the-beat-editor) · Owner rules for the revised build.
 
 ---
 
@@ -1254,3 +1255,120 @@ Portraits are decoded sequentially into static 128×128 square thumbnails; origi
 **Rulings recorded.** Full list with reasons: `docs/ahistory_rulings_15dec_v1.md`. Downtime (Missing Adventures 18): Tibet strand August / September 1984, London strand 1995 (year only), 1935 a reference, Jamie only in the opening TARDIS scene and in memories (so not on the Tibet or London beats), the opening scene is not a beat. All-Consuming Fire: First Doctor March 1843, the earlier Doctor at the Diogenes Club in 1887.
 
 **Parked.** The AHistory parser, apply scripts, intermediate files and the 66 unresolved conflicts are on branch `ahistory-clive` (PR 53), not applied. See `docs/ahistory_notes_v1.md`.
+
+## Doctor’s timeline and the beat editor
+
+These rules take priority over earlier personal-order and multi-Doctor guidance for the revised build. They do not change the master catalogue or turn an inferred year into a verified date. See the [editor instructions](../editor/README.md) and [timeline implementation](../editor/chronology.py).
+
+### Build contract
+
+1. Identify beats by stable ID. Keep catalogue order, the Doctor’s personal sequence and calendar time independent. Inserting another story can change a display number without changing the relative order of protected TV episodes.
+2. Use string IDs for canonical Doctors. The current sequence is `fugitive`, `1`–`8`, `war`, `9`–`16`. Extend the registry and corresponding console controls for future named or numbered incarnations. Both applications open on First by default. Keep Fugitive earlier in the data and show footnotes alongside other media.
+3. Use **The Movie** for the Eighth Doctor’s debut, retaining scene suffixes and original titles for reference. Match the specific screen story and incarnation. A shared title alone is insufficient to identify an adaptation.
+4. Apply the owner’s changes below before replaying saved editor decisions. Keep the original IDs for moved beats and retain the source of each new beat. Retire an incorrect row from active output without recycling its ID.
+5. **Bulk flags are initial defaults.** Subsequent builds must preserve manual corrections, including explicitly cleared flags. Rebuilding must never restore a retired beat, duplicate a generated beat or overwrite an owner correction. Replay saved changes in order, including false and cleared values. A second build with unchanged inputs must give the same result.
+
+### Beat changes
+
+| ID | Action |
+|---|---|
+| `V2-FIRSTD-0002` | Move to First’s opening position. Rename **The Doctor is Loomed**, main Doctor 1. Add the note “Fight me IRL”. Keep the House of Lungbarrow date of approximately 2300 CE unverified. |
+| `V2-FIRSTD-0003` | Retire the Clara-only *Listen* footnote. |
+| `256c` | Move the *Listen* barn scene from Twelve to First. Clara and the young First Doctor appear. Start it immediately after Loomed. The intervening years allow insertions. Leave this flashback movable within First’s boundaries. |
+| `GL-02-03` | Derive **The War Games (2nd/3rd Doctor Regeneration)** from Gallifrey Trial `49b`. Keep the trial itself. |
+| `GL-WAR-09` | Derive the footnote **The Day of the Doctor (War/9th Doctor Regeneration)** from `168d`. The source remains in Eleven’s TV story. The footnote carries the regeneration and belongs to War. |
+| `GL-11-CALL` | Represent Eleven’s *Deep Breath* phone call separately using `252a2` as the Trenzalore reference. Leave Twelve’s opening beat intact. |
+| `304b/c`, `304b/c-2` | Associate the UNIT scene of *The Giggle* with Fourteen and the *Church on Ruby Road* scene with Fifteen. Preserve the previous Doctor as provenance. |
+| `GL-15-16` | Derive **The Reality War (15th/16th Doctor Regeneration)** from `317d` as Sixteen’s opening TV beat. The main Doctor is Fifteen. |
+| `GL-16-RETURN` | Use the same source for Sixteen’s closing footnote **Doctor Who Will Return**. It is an undated boundary proxy. |
+
+### Advanced controls
+
+Open **Advanced** at the top of the editor. Use checkboxes for booleans, a single selection for the main Doctor and a multiple selection for Doctors present.
+
+| Field | Meaning |
+|---|---|
+| `v2.multiDoctorStory` | Applies to the linked story. It makes no claim that everyone appears in every scene. |
+| `v2.mainDoctor` | Story owner, with separate ownership for a regeneration proxy where listed. Assign for multi-Doctor and regeneration stories. Default or unresolved ownership uses the current Doctor when calculating movement. |
+| `v2.multiDoctorBeat`, `v2.doctorsPresent` | Record encounters and known scene participants independently. Unknown presence differs from a confirmed empty list. |
+| `v2.variantDoctor` | A non-canonical incarnation appears. A variant alongside a canonical Doctor does not cancel the canonical Doctor’s constraints. |
+| `v2.fixedAnchor`, `v2.boundary` | Protect the beat. Each Doctor has at most one start and one end. Shared events count once per role. An ordinary order-protected TV beat needs no boundary flag. |
+| `regen`, `flashback`, `flashforward` | Individual entries in the beat’s flags list. Tag only the relevant incarnation and scene for regeneration. |
+
+Seed flashbacks for First’s *Listen* barn and Twelve’s *Extremis*. Seed a flashforward for Eleven’s *Deep Breath* call. Initially mark both directions on the Sixth Doctor’s *The Mysterious Planet*, *Mindwarp* and *Terror of the Vervoids* material. These broad assignments await manual scene review. Clearing a false positive must stick.
+
+### Multi-Doctor screen stories
+
+| Story | Main | Participating Doctors |
+|---|---|---|
+| The Three Doctors | 3 | 1–3 |
+| The Five Doctors | 5 | 1–5 |
+| The Two Doctors | 6 | 2, 6 |
+| Dimensions in Time | 7 | 1–7 |
+| Time Crash | 10 | 5, 10 |
+| The Day of the Doctor | 11 | 1–12 and War |
+| Fugitive of the Judoon | 13 | 13, Fugitive |
+| Twice Upon a Time | 12 | 1, 12 |
+| The Giggle | 14 | 14, 15 |
+| The Reality War | 15 | 13, 15 |
+
+### Regeneration ownership
+
+| Event | Main | Regeneration appearances |
+|---|---|---|
+| The Tenth Planet | 1 | 1, 2 |
+| The War Games regeneration | 2 | 2, 3 |
+| Planet of the Spiders | 3 | 3, 4 |
+| Logopolis | 4 | 4, 5 |
+| The Caves of Androzani | 5 | 5, 6 |
+| Time and the Rani | 7 | 6, 7 |
+| The Movie | 8 | 7, 8 |
+| The Night of the Doctor | 8 | 8, War |
+| The Day of the Doctor regeneration footnote | War | War, 9 |
+| The Parting of the Ways | 9 | 9, 10 |
+| The End of Time | 10 | 10, 11 |
+| The Time of the Doctor | 11 | 11, 12 |
+| Twice Upon a Time | 12 | 1, 12, 13 |
+| The Power of the Doctor | 13 | 13, 14 |
+| The Giggle | 14 | 14, 15 |
+| The Reality War | 15 | 15, 16 |
+
+### Fixed boundaries by beat
+
+| Doctor | Start | End |
+|---|---|---|
+| Fugitive | Open | The Doctor is Loomed · V2-FIRSTD-0002 |
+| 1 | The Doctor is Loomed · V2-FIRSTD-0002 | The Tenth Planet · 28b |
+| 2 | The Power of the Daleks · 29 | The War Games · GL-02-03 |
+| 3 | Spearhead from Space · 53 | Planet of the Spiders · 76c-unit2 |
+| 4 | Robot · 77a | Logopolis · 117d |
+| 5 | Castrovalva · 118 | The Caves of Androzani · 137 |
+| 6 | The Twin Dilemma · 138 | Time and the Rani · 146 |
+| 7 | Time and the Rani · 147 | The Movie · 162 |
+| 8 | The Movie · 162b-8 | The Night of the Doctor · 165 |
+| War | The Night of the Doctor · 166 | The Day of the Doctor · GL-WAR-09 |
+| 9 | The Day of the Doctor · GL-WAR-09 | The Parting of the Ways · 179b2 |
+| 10 | The Parting of the Ways · V2-TENTHD-0549 | The End of Time · 215c |
+| 11 | The Eleventh Hour · 216a1 | The Time of the Doctor · 252b |
+| 12 | Deep Breath · 253b | Twice Upon a Time · 282b2 |
+| 13 | The Woman Who Fell to Earth · 284 | The Power of the Doctor · 305e |
+| 14 | The Star Beast · 302a | The Giggle · 304b/c |
+| 15 | The Church on Ruby Road · 304a/r10Fift | The Reality War · 317d |
+| 16 | The Reality War · GL-15-16 | Doctor Who Will Return · GL-16-RETURN |
+
+### Movement rules in priority order
+
+Apply the first matching row. “Outside” means crossing the ordinary start or end of that incarnation’s sequence. Keep the stable ID and Doctor assignment during a move.
+
+| Condition | Reorder | Outside |
+|---|---|---|
+| Fixed anchor, including boundary proxies | No | No |
+| Confirmed no canonical Doctor present | Yes | Yes |
+| Different main Doctor plus multi-Doctor story, regeneration, flashback or flashforward | Yes | Yes |
+| Flashback or flashforward with current or default main Doctor | Yes | No |
+| Other full-length TV or main Doctor regeneration | No | No |
+| Other material | Yes | No |
+
+Full-length TV holds high order confidence. Preserve the sequence while allowing new stories between episodes. A seamless link closes its gap to new placements. Retain existing records in such gaps for review. Never infer a seamless link from adjacent placement alone.
+
+Run `python editor/test_chronology.py` from the repository root to test movement, cleared flags and repeated builds in a temporary copy.

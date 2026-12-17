@@ -541,6 +541,7 @@
                     <button id="btnDoc13" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 13th Doctor (Canon / All / Fugitive)">13</button>
                     <button id="btnDoc14" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 14th Doctor (Canon / All / Post-Bi-Gen)">14</button>
                     <button id="btnDoc15" class="console-key bg-slate-800 text-slate-300 hover:text-white">15</button>
+                    <button id="btnDoc16" class="console-key bg-slate-800 text-slate-300 hover:text-white" hidden>16</button>
                 </div>
             </div>
 
@@ -1759,6 +1760,8 @@
                 if (state.catModes[cat] === "off") return false;
 
                 if (state.doctorFilter === "all") return true;
+                if (b.sharedWith && (state.doctorFilter === b.sharedWith ||
+                    (state.doctorFilter === "9th" && state.ninthCycle !== "shalka" && b.sharedWith === "9th Doctor"))) return true;
                 if (state.doctorFilter === "9th") return state.ninthCycle === "canon" ? b.doctor === "9th Doctor" : (state.ninthCycle === "shalka" ? b.doctor === "Shalka Doctor" : (b.doctor === "9th Doctor" || b.doctor === "Shalka Doctor"));
                 if (state.doctorFilter === "10th") return state.tenthCycle === "canon" ? b.doctor === "10th Doctor" : (state.tenthCycle === "metacrisis" ? b.doctor === "Meta-Crisis Doctor" : (b.doctor === "10th Doctor" || b.doctor === "Meta-Crisis Doctor"));
                 if (state.doctorFilter === "13th") return state.thirteenthCycle === "canon" ? b.doctor === "13th Doctor" : (state.thirteenthCycle === "fugitive" ? b.doctor === "Fugitive Doctor" : (b.doctor === "13th Doctor" || b.doctor === "Fugitive Doctor"));
@@ -1778,7 +1781,7 @@
                 "5th Doctor": "#84cc16", "6th Doctor": "#ec4899", "7th Doctor": "#818cf8", "8th Doctor": "#f43f5e",
                 "War Doctor": "#d97706", "9th Doctor": "#22d3ee", "10th Doctor": "#a78bfa", "11th Doctor": "#fbbf24",
                 "12th Doctor": "#e2e8f0", "13th Doctor": "#f472b6", "Fugitive Doctor": "#c084fc", "14th Doctor": "#60a5fa",
-                "14th Doctor (Post-Bi-Gen)": "#fb923c", "15th Doctor": "#34d399",
+                "14th Doctor (Post-Bi-Gen)": "#fb923c", "15th Doctor": "#34d399", "16th Doctor": "#d8b4fe",
                 "Sarah Jane Smith": "#fb7185", "Harry Sullivan": "#38bdf8", "K9 (Australian Series)": "#22d3ee"
             };
         function getBeatColor(beat, mainIdx, mainTotal) {
@@ -2895,7 +2898,7 @@
                 ["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"],
                 ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"],
                 ["btnDocW", "War Doctor"], ["btnDoc9", "9th"], ["btnDoc10", "10th"], ["btnDoc11", "11th Doctor"],
-                ["btnDoc12", "12th Doctor"], ["btnDoc13", "13th"], ["btnDoc14", "14th"], ["btnDoc15", "15th Doctor"]
+                ["btnDoc12", "12th Doctor"], ["btnDoc13", "13th"], ["btnDoc14", "14th"], ["btnDoc15", "15th Doctor"], ["btnDoc16", "16th Doctor"]
             ];
             docBtnMap.forEach(([id, key]) => {
                 const btn = document.getElementById(id);
@@ -2923,7 +2926,7 @@
         }
 
         document.getElementById("btnIncarnationAll").addEventListener("click", () => selectDoctorFilter("all"));
-        [["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"], ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"], ["btnDocW", "War Doctor"], ["btnDoc11", "11th Doctor"], ["btnDoc12", "12th Doctor"], ["btnDoc15", "15th Doctor"]].forEach(([id, doc]) => {
+        [["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"], ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"], ["btnDocW", "War Doctor"], ["btnDoc11", "11th Doctor"], ["btnDoc12", "12th Doctor"], ["btnDoc15", "15th Doctor"], ["btnDoc16", "16th Doctor"]].forEach(([id, doc]) => {
             document.getElementById(id).addEventListener("click", () => selectDoctorFilter(doc));
         });
 
@@ -2980,6 +2983,7 @@
                 beatId: b.beatId || b.id || `B-${idx + 1}`,
                 storyId: b.storyId == null ? "" : String(b.storyId).trim(),
                 doctor: b.doctor || resolvedSeries,
+                sharedWith: b.v2?.sharedWith,
                 series: resolvedSeries,
                 era: b.era || "Imported",
                 title: b.title || "Untitled Story",
@@ -3000,7 +3004,7 @@
                 branchId: b.branchId || null,
                 branchFromId: b.branchFromId || null,
                 isEcho: Boolean(b.isEcho || flags.includes("echo")),
-                isVariant: Boolean(b.isVariant || flags.includes("variant") || b.plotScope === "variant"),
+                isVariant: Boolean(b.v2?.variantDoctor || b.isVariant || flags.includes("variant") || b.plotScope === "variant"),
                 isRegen: Boolean(b.isRegen || flags.includes("regen")),
                 plotScope: b.plotScope || "",
                 rawY: b.y
@@ -3037,18 +3041,27 @@
 
         function applyLoadedBeatArray(rawBeats, sourceLabel, branches = []) {
             window.GraphLordZoom?.close();
+            // Keep the underlying personal sequence, but open on the First Doctor.
+            if (rawBeats.some(b => b.v2?.timelineIndex != null)) {
+                rawBeats = [...rawBeats].sort((a,b) =>
+                    (a.v2?.timelineIndex ?? 999) - (b.v2?.timelineIndex ?? 999) ||
+                    (a.mainlineOrder ?? Infinity) - (b.mainlineOrder ?? Infinity));
+            }
             const allBeats = rawBeats.map((b, i) => normalizeImportedBeat(b, i));
             NON_PLOT_BEATS = allBeats.filter(isNonPlotBeat);
             TIMELINE_BEATS = allBeats.filter((b) => !isNonPlotBeat(b));
+            const has16 = TIMELINE_BEATS.some(b => b.doctor === "16th Doctor");
+            document.getElementById("btnDoc16").hidden = !has16;
+            if (!has16 && state.doctorFilter === "16th Doctor") state.doctorFilter = "all";
             mergeCompanionBranches(branches);
             state.visibleCount = TIMELINE_BEATS.length;
             populateJumpDropdown();
             syncPlaybackUI();
-            if (TIMELINE_BEATS.length > 0) updateInspector(TIMELINE_BEATS[0]);
+            if (TIMELINE_BEATS.length > 0) updateInspector(TIMELINE_BEATS.find(b => b.doctor === "1st Doctor") || TIMELINE_BEATS[0]);
             const sub = document.getElementById("subtitleEra");
             if (sub) {
                 const seriesSet = new Set(TIMELINE_BEATS.map((b) => b.series));
-                const scopeLabel = seriesSet.size === 1 ? String([...seriesSet][0]).toUpperCase() : "DOCTORS 1–15 + SPIN-OFFS";
+                const scopeLabel = seriesSet.size === 1 ? String([...seriesSet][0]).toUpperCase() : (has16 ? "DOCTORS 1–16 + SPIN-OFFS" : "DOCTORS 1–15 + SPIN-OFFS");
                 sub.textContent = `${scopeLabel} • ${TIMELINE_BEATS.length} PLOTTED WAYPOINTS` + (NON_PLOT_BEATS.length ? ` (+${NON_PLOT_BEATS.length} NON-PLOT)` : "");
             }
             resizeAndRender();
@@ -3074,7 +3087,7 @@
 
                 const mergedBeats = [], mergedBranches = [];
                 let loadedFileCount = 0;
-                // ?data=NAME loads only ./data/NAME.json (for example doctor_01) instead of the 17 production files.
+                // ?data=NAME loads only ./data/NAME.json (for example doctor_01) instead of the production files.
                 const dataParam = new URLSearchParams(window.location.search).get("data");
                 if (dataParam !== null) {
                     if (!/^[A-Za-z0-9_-]+$/.test(dataParam)) { showDataError("?data= must be a file name in ./data/ without .json (letters, digits, _ and - only)"); return; }
@@ -3088,7 +3101,7 @@
                     } catch (err) { showDataError(`./data/${dataParam}.json could not be read (${err.message})`); }
                     return;
                 }
-                for (let i = 1; i <= 15; i++) {
+                for (let i = 1; i <= 16; i++) {
                     try {
                         const res = await fetch(`./data/doctor_${String(i).padStart(2, "0")}.json`, { cache: "no-store" });
                         if (!res.ok) continue;
@@ -4228,7 +4241,7 @@
             updateSpeedLever();
             updateMagnifyLabel();
             updateEffectiveFocus();
-            updateInspector(TIMELINE_BEATS[0]);
+            updateInspector(TIMELINE_BEATS.find(b => b.doctor === "1st Doctor") || TIMELINE_BEATS[0]);
             resizeAndRender();
             autoLoadFolderAssets();
         }
@@ -4238,7 +4251,7 @@
         // No dataset mutation. See docs/zoom_build_guide.md.
         window.GraphLordZoom = (() => {
             const FRIEND = "#62e69b", FOE = "#ff656f", TARDIS = "#438bff";
-            const colors = {"1st Doctor":"#38bdf8","2nd Doctor":"#2dd4bf","3rd Doctor":"#fb7185","4th Doctor":"#f59e0b","5th Doctor":"#84cc16","6th Doctor":"#ec4899","7th Doctor":"#818cf8","8th Doctor":"#f43f5e","War Doctor":"#d97706","9th Doctor":"#22d3ee","10th Doctor":"#a78bfa","11th Doctor":"#fbbf24","12th Doctor":"#e2e8f0","13th Doctor":"#f472b6","Fugitive Doctor":"#c084fc","14th Doctor":"#60a5fa","15th Doctor":"#34d399"};
+            const colors = {"1st Doctor":"#38bdf8","2nd Doctor":"#2dd4bf","3rd Doctor":"#fb7185","4th Doctor":"#f59e0b","5th Doctor":"#84cc16","6th Doctor":"#ec4899","7th Doctor":"#818cf8","8th Doctor":"#f43f5e","War Doctor":"#d97706","9th Doctor":"#22d3ee","10th Doctor":"#a78bfa","11th Doctor":"#fbbf24","12th Doctor":"#e2e8f0","13th Doctor":"#f472b6","Fugitive Doctor":"#c084fc","14th Doctor":"#60a5fa","15th Doctor":"#34d399","16th Doctor":"#d8b4fe"};
             const bands = {
                 "-3":["#080b23","#6149bb","vortex"],"-2":["#1a0d2d","#aa63d6","rings"],"-1":["#101c2c","#81a1d5","mirror"],
                 0:["#14171e","#6b7c80","bricks"],1:["#111b2b","#647c98","city"],2:["#14241b","#6d9564","fields"],
@@ -4278,7 +4291,7 @@
                 Number.isFinite(+b.year) && Number.isFinite(+b.y)));
             const keyOf = b => (b.series || b.doctor) + ":" + b.beatId;
             const signature = route => route.map(keyOf).join("|");
-            const regenOrder=["1st Doctor","2nd Doctor","3rd Doctor","4th Doctor","5th Doctor","6th Doctor","7th Doctor","8th Doctor","War Doctor","9th Doctor","10th Doctor","11th Doctor","12th Doctor","13th Doctor","14th Doctor","15th Doctor"];
+            const regenOrder=["1st Doctor","2nd Doctor","3rd Doctor","4th Doctor","5th Doctor","6th Doctor","7th Doctor","8th Doctor","War Doctor","9th Doctor","10th Doctor","11th Doctor","12th Doctor","13th Doctor","14th Doctor","15th Doctor","16th Doctor"];
             const linked = (a,b) => !!a && !!b && ((a.series || a.doctor) === (b.series || b.doctor) ||
                 (a.isRegen && regenOrder.includes(a.doctor) && regenOrder[regenOrder.indexOf(a.doctor)+1]===b.doctor));
             const splitNames = s => String(s || "").split(/[,;]+/).map(x=>x.trim()).filter(x=>x && !/^(solo|unknown|none|n\/a)\b/i.test(x));
