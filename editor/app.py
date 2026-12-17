@@ -15,6 +15,7 @@ import sys
 import tempfile
 import webbrowser
 import zipfile
+from deployment import snapshot, changes, publish
 from timeline import classify, is_anchor, resolve, project, RATINGS, LIMITS, LINKS, LEVELS
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = Path("docs/eyespider_combined_list")
 SCRIPTS = Path("exchanges/all_doctors_first_pass/eyespider/scripts")
 FIELDS = "year yearLabel dateConfidence location y note friends foes monsters mainlineOrder v2.dateStatus v2.dateSource v2.locationStatus v2.locationSource".split()
-FIELDS.extend(RATINGS + LIMITS + LINKS)
+FIELDS.extend(RATINGS + LIMITS + LINKS + ("v2.seamlessAfter","v2.seamlessBefore"))
 NUMBERS = set(LIMITS) | {"year", "y", "mainlineOrder"}
 HEADER = ["beat id", "field", "new value (JSON)", "reason"]
 TOKEN = secrets.token_hex(16)
@@ -65,6 +66,7 @@ class Desk:
         self.root = root
         self.csv = root / DOC / "beat_corrections_v1.csv"
         self.beats = load_beats(root)
+        self.approved = None
         self.archive = None
         self.history = []
         self.undo = []
@@ -97,12 +99,15 @@ class Desk:
         return dict(beats=list(self.beats.values()), proposals=self.proposals,
                     history=self.history[-200:], undo=len(self.undo), changes=self.changes)
 
-    def save(self, request):
+    def check_branch(self):
         # The existing builder handles both top-level and v2.* fields in file order.
         if (self.root / ".git").exists():
             branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=self.root, text=True).strip()
             if branch in ("", "main", "master"):
                 raise ValueError("Switch to a work branch before saving.")
+
+    def save(self, request):
+        self.check_branch()
         undoing = request.get("undo")
         if undoing and not self.undo:
             raise ValueError("Nothing to undo in this session.")
@@ -115,7 +120,7 @@ class Desk:
             for f, new in fields.items():
                 if f in RATINGS and new not in LEVELS and not undoing:
                     raise ValueError("Unknown confidence")
-                if b["gold"] and f in (*LINKS, "mainlineOrder", "v2.orderRating"):
+                if b["gold"] and f in ("mainlineOrder", "v2.orderRating"):
                     raise ValueError("Full TV episode order is fixed.")
                 if f not in FIELDS:
                     raise ValueError("Unsupported field " + f)
@@ -124,7 +129,10 @@ class Desk:
                 if f in ("year", "y") and new is None and not undoing:
                     raise ValueError("Enter a numeric " + f + ".")
                 if new is not None:
-                    if f in NUMBERS:
+                    if f.startswith("v2.seamless"):
+                        if not isinstance(new, bool):
+                            raise ValueError("Expected a checkbox")
+                    elif f in NUMBERS:
                         if type(new) not in (float, int) or not math.isfinite(new):
                             raise ValueError("Expected a finite number for " + f)
                     elif not isinstance(new, str):
@@ -136,6 +144,11 @@ class Desk:
             raise ValueError("No changes to save.")
         candidate = {k: dict(b, **edits.get(k, {})) for k, b in self.beats.items()}
         resolve(candidate)
+        if not undoing:
+            for key, fields in edits.items():
+                value = fields.get('mainlineOrder')
+                if value is not None and any(a < value < z for a,z in candidate[key]['blocked']):
+                    raise ValueError('Quick move would break a seamless connection.')
         buf = io.StringIO(newline="")
         writer = csv.writer(buf)
         for k, f, old, new in changes:
@@ -155,6 +168,7 @@ class Desk:
             self.history.append([k, f, new, reason])
             self.changes.append([k, f, old, new, reason])
         resolve(self.beats)
+        self.approved = None
         self.archive = None
         if undoing:
             self.undo.pop()
@@ -168,7 +182,17 @@ class Desk:
         doc = json.loads((self.root / "data" / name).read_text(encoding="utf-8-sig"))
         return project(doc, self.beats, overlay=True).encode()
 
+    def deploy(self, request):
+        self.check_branch()
+        if not self.approved or request.get("confirm") != "yes" or request.get("preview") != self.approved[0]:
+            raise ValueError("Confirm a passed preview first.")
+        _, expected = self.approved
+        self.approved = None
+        return publish(self.root, self.archive, self.csv, expected)
+
     def preview(self):
+        expected = snapshot(self.root, self.csv)
+        self.approved = None
         self.archive = None
         # Only the builder's input directories are needed. Never point GL_REPO at the checkout.
         with tempfile.TemporaryDirectory() as temp:
@@ -201,7 +225,12 @@ class Desk:
                     archive.writestr(path.name, project(doc, built))
             self.archive = out.getvalue()
             audit = re.search(r"audit problems:\s*(\d+)", log)
-            return {"download": True, "ok": bool(audit and audit[1] == "0" and not conflicts), "conflicts": conflicts,
+            passed = bool(audit and audit[1] == "0" and not conflicts)
+            pending = []
+            if passed:
+                pending = [p.name for p in changes(self.root, self.archive)]
+                self.approved = (secrets.token_hex(16), expected)
+            return {"download": True, "ok": passed, "preview": self.approved[0] if passed else None, "changed": pending, "conflicts": conflicts,
                     "log": (audit[0] if audit else "No audit count") + "\n" + log[-1500:]}
 
 
@@ -246,6 +275,8 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             if self.path == "/save":
                 self.send(self.server.desk.save(payload))
+            elif self.path == "/deploy":
+                self.send(self.server.desk.deploy(payload))
             elif self.path == "/preview":
                 self.send(self.server.desk.preview())
             else:
