@@ -67,6 +67,55 @@ class EditorTest(unittest.TestCase):
         desk.save({"undo":True})
         self.assertEqual(json.loads(desk.export(self.data.name))["beats"][0]["year"], 2007)
 
+    def test_publish(self):
+        import zipfile
+        folder = self.root / SCRIPTS
+        folder.mkdir(parents=True)
+        extra = self.root / "data/manifest.json"
+        extra.write_bytes(b'{"datasets":[]}\n')
+        other = self.root / "data/doctor_02.json"
+        other.write_bytes(b'{"beats": []}\n')
+        before = self.data.read_bytes()
+        doc = json.loads(before)
+        doc["beats"][0]["year"] = 1955
+        (folder / "build_v2.py").write_text(
+            "from pathlib import Path\nPath('data/doctor_01.json').write_text(" + repr(json.dumps(doc)) +
+            ")\nPath('data/doctor_02.json').write_text('{\"beats\":[]}')\nprint('audit problems: 0')")
+        preview = self.d.preview()
+        self.assertEqual(preview["changed"], [self.data.name])
+        with self.assertRaises(ValueError):
+            self.d.deploy({"preview": preview["preview"], "confirm":"no"})
+        self.assertEqual(before, self.data.read_bytes())
+        reply = self.d.deploy({"preview": preview["preview"], "confirm":"yes"})
+        self.assertEqual(json.loads(self.data.read_bytes()), doc)
+        with zipfile.ZipFile(self.root / reply["backup"]) as z:
+            self.assertEqual(z.read(self.data.name), before)
+            self.assertEqual(z.read(extra.name), extra.read_bytes())
+            self.assertEqual(z.read(other.name), other.read_bytes())
+        with self.assertRaises(ValueError):
+            self.d.deploy({"preview": preview["preview"], "confirm":"yes"})
+        preview = self.d.preview()
+        extra.write_bytes(b"{}")
+        with self.assertRaises(ValueError):
+            self.d.deploy({"preview": preview["preview"], "confirm":"yes"})
+
+    def test_seamless_and_range(self):
+        doc = json.loads(self.data.read_text())
+        for key, n in [("53", 1), ("54", 11), ("55", 21)]:
+            doc["beats"].append(dict(id=key, category="tv", v2={"media":"TV","masterOrder":n}))
+        self.data.write_text(json.dumps(doc))
+        desk = Desk(self.root)
+        desk.save({"edits":{"53":{"v2.beforeBeat":"54", "v2.seamlessBefore":True}}})
+        with self.assertRaises(ValueError):
+            desk.save({"edits":{"A":{"v2.afterBeat":"53","v2.beforeBeat":"54"}}})
+        desk.save({"edits":{"A":{"v2.afterBeat":"53","year":1963,"v2.yearTo":1967,"v2.castRating":"medium"}}})
+        result = json.loads(desk.export(self.data.name))["beats"][0]
+        self.assertEqual(result["mainlineOrder"],16)
+        self.assertEqual(result["year"],1965)
+        self.assertEqual(result["v2"]["castRating"],"medium")
+        desk.save({"edits":{"A":{"v2.yearTo":None}}})
+        self.assertEqual(json.loads(desk.export(self.data.name))["beats"][0]["year"],1963)
+
     def test_isolated_preview(self):
         folder = self.root / SCRIPTS
         folder.mkdir(parents=True)
