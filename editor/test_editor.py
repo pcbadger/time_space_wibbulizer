@@ -43,6 +43,30 @@ class EditorTest(unittest.TestCase):
             self.d.save({"edits": {"A": {"year": 1973}, "B": {"id": "bad"}}})
         self.assertEqual(original, self.csv.read_bytes())
 
+    def test_timeline(self):
+        from timeline import classify
+        self.assertEqual(classify(dict(category="short", v2={"media":"PROSE"})), "Short story")
+        self.assertEqual(classify(dict(category="mini", v2={"media":"TV"})), "Mini")
+        doc = json.loads(self.data.read_text())
+        for key, n in [("53", 1), ("54", 11)]:
+            doc["beats"].append(dict(id=key, category="tv", v2={"media":"TV", "masterOrder":n}))
+        self.data.write_text(json.dumps(doc))
+        desk = Desk(self.root)
+        self.assertEqual(desk.beats["53"]["v2.orderRating"], "high")
+        with self.assertRaises(ValueError):
+            desk.save({"edits":{"53":{"v2.orderRating":"low"}}})
+        desk.save({"edits":{"A":{"v2.yearFrom":-20, "v2.yearTo":10,
+                                 "v2.afterBeat":"53","v2.beforeBeat":"54",
+                                 "v2.orderRating":"medium","v2.placeRating":"low"}}})
+        out = json.loads(Desk(self.root).export(self.data.name))["beats"][0]
+        self.assertEqual((out["year"], out["mainlineOrder"]), (-5, 6))
+        self.assertEqual(out["v2"]["placeRating"], "low")
+        self.assertEqual(json.loads(self.data.read_text()), doc)
+        with self.assertRaises(ValueError):
+            desk.save({"edits":{"A":{"v2.beforeBeat":"A"}}})
+        desk.save({"undo":True})
+        self.assertEqual(json.loads(desk.export(self.data.name))["beats"][0]["year"], 2007)
+
     def test_isolated_preview(self):
         folder = self.root / SCRIPTS
         folder.mkdir(parents=True)
@@ -57,6 +81,9 @@ print('audit problems: 0')
         before = self.data.read_bytes()
         self.d.save({"edits": {"A": {"year": 2006.32}}})
         result = self.d.preview()
+        import io, zipfile
+        with zipfile.ZipFile(io.BytesIO(self.d.archive)) as z:
+            self.assertEqual(json.loads(z.read(self.data.name))["beats"][0]["year"], 2007)
         self.assertEqual(result["conflicts"], [["A", "year", 2006.32, 2007]])
         self.assertEqual(before, self.data.read_bytes())
 
