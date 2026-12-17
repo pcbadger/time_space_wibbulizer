@@ -746,7 +746,7 @@
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
                     <button id="btnSoniHarmony" class="phys-btn state-on" title="Sonification: Crew Chords & Regeneration/Event Swells (Plot & Pulse)">🎶</button>
-                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="console-key bg-sky-700 text-white"><span class="tog-glyph">🏷️</span></button>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="phys-btn state-on"><span class="tog-glyph">🏷️</span></button>
                     <div id="speedBay" class="magnify-lever horizontal-lever rounded-lg font-mono-tech">
                         <label for="pulseSpeedSlider">SPEED</label>
                         <div id="speedTrack" class="magnify-lever-track">
@@ -758,7 +758,7 @@
                         <output id="pulseSpeedVal" for="pulseSpeedSlider">0.22×</output>
                     </div>
                     <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="console-key bg-slate-800 text-sky-300"><span class="tog-glyph">✏️</span></button>
+                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="phys-btn state-on"><span class="tog-glyph">✏️</span></button>
                     </div>
                 </div>
 
@@ -1470,10 +1470,10 @@
         function getLeverAppearance(travel, usableLength = 240) {
             // 24px ball, up to 1px extra diameter per 20px of travel.
             const growth = Math.min(1, Math.max(0, usableLength) / 240);
-            const midpointWeight = growth * Math.sin(Math.PI * travel) ** 2;
+            const midpointWeight = growth * Math.pow(Math.sin(Math.PI * travel), 0.65);
             const knobAbovePivot = travel > 0.5;
             // The shaft drawing is 24 px wide. An 8 px inset leaves an 8 px pivot.
-            const pivotInset = 8;
+            const pivotInset = 6;
             const knobEndInset = pivotInset * (1 - midpointWeight);
             return {
                 position: 100 * (1 - travel),
@@ -2807,6 +2807,8 @@
                 else { body.style.overflow = "hidden"; body.style.height = Math.max(0, h) + "px"; body.classList.toggle("hidden", h <= 2); }
                 state.controlsCollapsed = !full && h <= 2;
                 setBays(state.controlsCollapsed);
+                document.getElementById("lastControlBay")?.classList.toggle("flex-1",state.controlsCollapsed);
+                document.getElementById("lastControlBay")?.classList.toggle("min-w-[180px]",state.controlsCollapsed);
                 tab.textContent = full ? "▲" : "▼";
                 tab.setAttribute("aria-expanded", full ? "true" : "false");
                 if (compact) { compact.classList.add("hidden"); compact.classList.remove("flex"); }
@@ -3752,14 +3754,14 @@
             resizeAndRender();
             if (followAnchors) {
                 const b1 = document.getElementById("btnPlayTour");
-                if (b1) { b1.textContent = "⏸"; b1.className = "phys-btn state-highlight"; }
+                if (b1) { b1.textContent = "⏸"; b1.className = "phys-btn state-highlight"; b1.style.backgroundColor="#dc2626"; }
                 const b2 = document.getElementById("btnPlayTourCompact");
-                if (b2) b2.textContent = "⏸";
+                if (b2) {b2.textContent = "⏸";b2.style.backgroundColor="#dc2626";}
             } else {
                 const b1s = document.getElementById("btnPlayTourStatic");
-                if (b1s) { b1s.textContent = "⏸"; b1s.className = "phys-btn state-highlight"; }
+                if (b1s) { b1s.textContent = "⏸"; b1s.className = "phys-btn state-highlight"; b1s.style.backgroundColor="#dc2626"; }
                 const b2s = document.getElementById("btnPlayTourStaticCompact");
-                if (b2s) b2s.textContent = "⏸";
+                if (b2s) {b2s.textContent = "⏸";b2s.style.backgroundColor="#dc2626";}
             }
             scheduleTourInterval();
         }
@@ -3872,6 +3874,7 @@
         function toggle3DMode() {
             state.threeDMode = !state.threeDMode;
             if (!state.threeDMode) {
+                padVelocity={x:0,y:0,roll:false};if(padFrame)cancelAnimationFrame(padFrame);padFrame=0;rotationPad.style.removeProperty("--dx");rotationPad.style.removeProperty("--dy");
                 stop3DAutoSpin();
                 state.threeDRotationX = 0.0;
                 state.threeDRotationY = 0.0;
@@ -3946,7 +3949,7 @@
         document.getElementById("lineWidthToggle").addEventListener("click", (e) => {
             const cur = LINE_WIDTHS.findIndex((w) => w[0] === e.currentTarget.dataset.width);
             const next = LINE_WIDTHS[(cur + 1) % LINE_WIDTHS.length];
-            e.currentTarget.dataset.width = next[0]; e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next[2]) e.currentTarget.classList.add(next[2]);
+            e.currentTarget.dataset.width = next[0]; e.currentTarget.className = "phys-btn state-" + (next[0]==="thin"?"off":next[0]==="medium"?"on":"highlight");
             e.currentTarget.setAttribute("aria-label", "Line width: " + next[0]); e.currentTarget.title = "Line width: " + next[0] + " (click to cycle thin, medium, thick)";
             state.lineWidthScale = next[1];
             resizeAndRender();
@@ -4117,7 +4120,7 @@
             const order = ["auto", "all", "none"], next = order[(order.indexOf(e.currentTarget.dataset.mode) + 1) % 3];
             e.currentTarget.dataset.mode = next;
             state.showLabels = next !== "none"; state.labelMode = next === "none" ? "auto" : next;
-            e.currentTarget.classList.remove("tog-dim", "tog-lit"); if (next === "all") e.currentTarget.classList.add("tog-lit"); if (next === "none") e.currentTarget.classList.add("tog-dim");
+            e.currentTarget.className = "phys-btn state-" + (next === "auto" ? "on" : next === "all" ? "highlight" : "off");
             e.currentTarget.setAttribute("aria-label", "Labels: " + next); e.currentTarget.title = "Labels: " + next + " (click to cycle auto, all, none)";
                         resizeAndRender();
         });
@@ -4526,7 +4529,7 @@
                 el("zoomJourneyTransit").textContent=leg?"Travelling → "+session.frames[leg.goal===1?leg.hi:leg.lo].beat.title+" · "+(session.frames[leg.hi].beat.transit||"unknown").toUpperCase():
                     (b.transit||"unknown").toUpperCase()+" · "+b.doctor+(zoomBranchOf(b)?" · "+branchLabel(b.branchId):"")+(b.zoomHop?" · back from "+branchLabel(b.zoomHopFrom):"")+(b.event?" · "+b.event:"");
                 el("zoomJourneyCounter").textContent=(session.index+1)+" / "+session.frames.length;
-                plotButtons.forEach(btn=>{btn.textContent=session.playing?"⏸":"▶";btn.title=session.playing?"Pause Zoom journey":"Resume Zoom journey";btn.setAttribute("aria-label",btn.title);});
+                plotButtons.forEach(btn=>{btn.textContent=session.playing?"⏸":"▶";btn.style.backgroundColor=session.playing?"#dc2626":"#16a34a";btn.title=session.playing?"Pause Zoom journey":"Resume Zoom journey";btn.setAttribute("aria-label",btn.title);});
                 const counter=el("stepCounter");if(counter)counter.textContent="ZOOM "+(session.index+1)+" / "+session.frames.length;
                 if(!leg)updateInspector(b);
             }
@@ -4949,7 +4952,7 @@
                 el("lineWidthToggle").parentElement.style.display="";el("pulseSpeedSlider").max="3";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;updateSpeedLever();
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
-                plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
+                plotPresentation.forEach(({btn,text,title,label})=>{btn.style.removeProperty("background-color");btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
                 plotPresentation=[];
                 const selected=getFilteredBeats().find(b=>b.beatId===prev);if(selected)updateInspector(selected);syncPlaybackUI();
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.classList.remove("state-highlight","tog-lit");b.textContent="🧐";b.title="Zoom journey — follow the Doctor";b.setAttribute("aria-label",b.title);});
