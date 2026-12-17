@@ -14,13 +14,16 @@ import subprocess
 import sys
 import tempfile
 import webbrowser
+import zipfile
+from timeline import classify, is_anchor, resolve, project, RATINGS, LIMITS, LINKS, LEVELS
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = Path("docs/eyespider_combined_list")
 SCRIPTS = Path("exchanges/all_doctors_first_pass/eyespider/scripts")
 FIELDS = "year yearLabel dateConfidence location y note friends foes monsters mainlineOrder v2.dateStatus v2.dateSource v2.locationStatus v2.locationSource".split()
-NUMBERS = {"year", "y", "mainlineOrder"}
+FIELDS.extend(RATINGS + LIMITS + LINKS)
+NUMBERS = set(LIMITS) | {"year", "y", "mainlineOrder"}
 HEADER = ["beat id", "field", "new value (JSON)", "reason"]
 TOKEN = secrets.token_hex(16)
 
@@ -47,10 +50,12 @@ def load_beats(root):
                 raise ValueError("Duplicate beat ID " + k)
             flat = {f: v.get(f[3:]) if f.startswith("v2.") else b.get(f) for f in FIELDS}
             flat.update(id=k, title=b.get("title", ""), doctor=b.get("doctor") or path.stem,
-                        media=v.get("media") or b.get("category"), order=v.get("masterOrder"),
+                        media=classify(b), dataset=path.name, gold=is_anchor(b), order=v.get("masterOrder"),
                         group=v.get("masterGroup") or b.get("doctor"), anchor=b.get("afterTV"),
                         pass2=bool(v.get("pass2Cast")), weak=v.get("placement") == "default" or bool(v.get("unknownLocationProxy")),
                         prior=v.get("dateBeforeAHistory"), precision=v.get("datePrecision"))
+            if flat["gold"]:
+                flat["v2.orderRating"] = "high"
             beats[k] = flat
     return beats
 
@@ -60,6 +65,7 @@ class Desk:
         self.root = root
         self.csv = root / DOC / "beat_corrections_v1.csv"
         self.beats = load_beats(root)
+        self.archive = None
         self.history = []
         self.undo = []
         self.changes = []
@@ -83,6 +89,7 @@ class Desk:
                     b.setdefault("original", {})[field] = b[field]
                     del b["differences"][field]
                     b[field] = value
+        resolve(self.beats)
         if not self.beats or not self.csv.exists():
             raise ValueError("Run from a full Graph Lord checkout with built data and corrections.")
 
@@ -106,6 +113,10 @@ class Desk:
         for key, fields in edits.items():
             b = self.beats[key]
             for f, new in fields.items():
+                if f in RATINGS and new not in LEVELS and not undoing:
+                    raise ValueError("Unknown confidence")
+                if b["gold"] and f in (*LINKS, "mainlineOrder", "v2.orderRating"):
+                    raise ValueError("Full TV episode order is fixed.")
                 if f not in FIELDS:
                     raise ValueError("Unsupported field " + f)
                 if f in ("friends", "foes") and key in self.cast_fills and new:
@@ -123,6 +134,8 @@ class Desk:
                     changes.append([key, f, b[f], new])
         if not changes:
             raise ValueError("No changes to save.")
+        candidate = {k: dict(b, **edits.get(k, {})) for k, b in self.beats.items()}
+        resolve(candidate)
         buf = io.StringIO(newline="")
         writer = csv.writer(buf)
         for k, f, old, new in changes:
@@ -141,13 +154,22 @@ class Desk:
             b.get("differences", {}).pop(f, None)
             self.history.append([k, f, new, reason])
             self.changes.append([k, f, old, new, reason])
+        resolve(self.beats)
+        self.archive = None
         if undoing:
             self.undo.pop()
         else:
             self.undo.append(reverse)
         return self.state()
 
+    def export(self, name):
+        if name not in {b["dataset"] for b in self.beats.values()}:
+            raise ValueError("Unknown dataset")
+        doc = json.loads((self.root / "data" / name).read_text(encoding="utf-8-sig"))
+        return project(doc, self.beats, overlay=True).encode()
+
     def preview(self):
+        self.archive = None
         # Only the builder's input directories are needed. Never point GL_REPO at the checkout.
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp)
@@ -171,8 +193,15 @@ class Desk:
                     checks.setdefault((k, f), b[f])
             conflicts = [[k, f, val, built.get(k, {}).get(f)] for (k, f), val in checks.items()
                          if k not in built or built[k][f] != val]
+            resolve(built)
+            out = io.BytesIO()
+            with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+                for path in (dest / "data").glob("doctor_[0-9][0-9].json"):
+                    doc = json.loads(path.read_text(encoding="utf-8-sig"))
+                    archive.writestr(path.name, project(doc, built))
+            self.archive = out.getvalue()
             audit = re.search(r"audit problems:\s*(\d+)", log)
-            return {"ok": bool(audit and audit[1] == "0" and not conflicts), "conflicts": conflicts,
+            return {"download": True, "ok": bool(audit and audit[1] == "0" and not conflicts), "conflicts": conflicts,
                     "log": (audit[0] if audit else "No audit count") + "\n" + log[-1500:]}
 
 
@@ -193,6 +222,18 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?")[0] == "/":
             page = Path(__file__).with_name("index.html").read_text(encoding="utf8")
             self.send(page.replace("__TOKEN__", TOKEN), "text/html")
+        elif self.path == "/build.zip" or re.fullmatch(r"/doctor_[0-9]{2}\.json", self.path):
+            archive = self.path == "/build.zip"
+            data = self.server.desk.archive if archive else self.server.desk.export(self.path[1:])
+            if not data:
+                return self.send_error(404)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip" if archive else "application/json")
+            self.send_header("Content-Disposition", "attachment; filename=" + self.path[1:])
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
         elif self.path == "/state":
             self.send(self.server.desk.state())
         else:
