@@ -452,7 +452,9 @@ $('build').onclick=async()=>{
  try{
   const result=await api('preview',{});
   $('body').innerHTML='<h3>'+(result.ok?'Build passed':'Check the build')+'</h3>'+(result.download?'<a class="mono" href="/build.zip">Download rebuilt Doctor JSON files ↓</a>':'')+'<pre>'+esc(result.log)+'</pre>'+table(['ID','Field','Expected','Built'],result.conflicts||[]);
-  if(result.ok&&!drafts.size){ticket=result.preview;$('deploy').hidden=false;$('body').insertAdjacentHTML('afterbegin','<button class="danger" id="goDeploy">DEPLOY</button> '+result.changed.length+' changed files');$('goDeploy').onclick=confirmDeploy}
+  if(result.changed?.includes('doctor_16.json')&&result.migration)$('body').insertAdjacentHTML('afterbegin','<p>First timeline migration includes new and retired beats across Doctors, even without manual edits.</p>');
+  if(result.ok&&!result.preview)$('body').insertAdjacentHTML('afterbegin','<p>No changed Doctor files. Nothing to deploy.</p>');
+  if(result.ok&&result.preview&&!drafts.size){ticket=result.preview;$('deploy').hidden=false;$('body').insertAdjacentHTML('afterbegin','<button class="danger" id="goDeploy">DEPLOY</button> '+result.changed.length+' changed files');$('goDeploy').onclick=confirmDeploy}
  }catch(e){$('body').textContent=e.message}finally{busy=false}
 };
 $('queue').onclick=()=>{queued=!queued;skipped.clear();refresh()};

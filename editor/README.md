@@ -36,9 +36,13 @@ Year is the single date or the start of a range when Date range end is populated
 - JSON ↓ saves the selected Doctor’s complete file with saved edits, without running the pipeline. Unsaved drafts are excluded.
 - Preview build → Download rebuilt Doctor JSON files downloads a ZIP after a successful builder run. Check any conflicts before using it. The editor checks saved decisions against the rebuilt files.
 
+The preview ZIP and Deploy use the exact Doctor files written by the builder. The separate single-Doctor download is a working copy. A clean preview with no changes offers no deployment. The first timeline migration can change files without manual edits, including the new Doctor 16 dataset.
+
+Run `python editor/test_deploy_roundtrip.py` to exercise Save, Preview, Deploy and a separate rebuild in a disposable copy. If saved constraints conflict at startup, check the displayed correction record numbers and restart after repair.
+
 ## Deploy locally
 
-Save all drafts, then Preview build. A clean audit with no field conflicts enables the red DEPLOY button. Yes backs up every top-level data/*.json file to a timestamped ZIP under data/archive, verifies the archive, and replaces only changed Doctor files in the reviewed preview. The archive includes non-Doctor JSON for recovery. The editor never deploys other datasets or pushes to Git. Re-preview after any change. Run on a work branch or an extracted copy. Stop the server before restoring files from a backup. CSV history survives a JSON restore.
+Save all drafts, then Preview build. A clean audit with no field conflicts and at least one changed Doctor file enables the red DEPLOY button. Yes backs up every top-level data/*.json file to a timestamped ZIP under data/archive, verifies the archive, and replaces only changed Doctor files in the reviewed preview. The archive includes non-Doctor JSON for recovery. The editor never deploys other datasets or pushes to Git. Re-preview after any change. Run on a work branch or an extracted copy. Stop the server before restoring files from a backup. CSV history survives a JSON restore.
 
 ## Timeline revision
 

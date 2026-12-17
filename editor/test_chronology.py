@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from app import Desk, ROOT, DOC, SCRIPTS
-from chronology import LOOM, RETIRED, SOURCES, SIXTEEN, RETURN, WAR, permissions
+from editor.chronology import LOOM, RETIRED, SOURCES, SIXTEEN, RETURN, WAR, permissions
 
 
 class TimelineTest(unittest.TestCase):

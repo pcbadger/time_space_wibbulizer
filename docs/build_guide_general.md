@@ -239,3 +239,17 @@ Protect the relative order of full TV stories without turning all of them into f
 - Require zero audit problems and investigate mismatches separately. A clean structural audit does not verify the historical claims.
 - Check all shared boundaries, the First Doctor default, duplicate title handling, mixed settings and a missing optional Sixteen file on an older checkout. Confirm that a full preview can be loaded in the viewer before any local replacement.
 - Keep generated datasets and backups separate from the source archive. A guide-only change should produce no JSON, corrections or catalogue diff.
+
+## Timeline decisions and open approvals · 17 December 2026
+
+The owner requested the following editor behaviour. The migration runs in the builder on a copy and leaves the frozen master catalogues intact. **Release decision pending** — the request for editor functionality does not establish a general exception to the catalogue freeze. Confirm the builder-only route before promoting these records. Carry this entry into the combined rulings log when integrating the spin-off branch.
+
+| Decision | Scope and lineage |
+|---|---|
+| First Doctor | Keep V2-FIRSTD-0002 as The Doctor is Loomed. The owner retired the Clara-only V2-FIRSTD-0003 from this timeline. Move 256c to First, initially second and still movable. Retain the source history. |
+| Regeneration proxies | Keep 49b and 168d. Derive GL-02-03 and GL-WAR-09 separately. Use 317d for GL-15-16 and GL-16-RETURN. The latter is an undated terminal marker. |
+| Implementation choice to confirm | GL-11-CALL separates Eleven’s Deep Breath phone call using 252a2. The owner requested a flashforward. The separate ID is my implementation choice. |
+| Related work | Reconcile 304b/c and 304b/c-2 with the Giggle branch before combining migrations. Do not duplicate carried scenes. |
+| Analysis compatibility | On timeline revision 1, mainlineOrder is a display position. Its presence no longer proves independent ordering evidence. To find earlier assigned slots, check v2.priorPersonalOrder for a non-null value, including zero. On old datasets use mainlineOrder. Neither establishes a date or place. |
+
+The Zoom test checks the original 1a → 1b route and the migrated 1a → 1a/r78Firs → 1b route separately. Both catalogue occurrences of part one have the same prior slot. Preserve both IDs and check every half step before the full step into The Daleks. A repeated title elsewhere is a review lead. It does not justify automatically regrouping flashforwards, cameos or boundaries.

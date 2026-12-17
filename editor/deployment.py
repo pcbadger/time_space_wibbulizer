@@ -1,5 +1,5 @@
 """Publish only the reviewed local Doctor files after verifying a complete backup."""
-from chronology import read_docs
+from .chronology import read_docs
 import hashlib
 import io
 import json

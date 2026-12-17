@@ -44,7 +44,7 @@ class EditorTest(unittest.TestCase):
         self.assertEqual(original, self.csv.read_bytes())
 
     def test_timeline(self):
-        from timeline import classify
+        from editor.timeline import classify
         self.assertEqual(classify(dict(category="short", v2={"media":"PROSE"})), "Short story")
         self.assertEqual(classify(dict(category="mini", v2={"media":"TV"})), "Mini")
         doc = json.loads(self.data.read_text())

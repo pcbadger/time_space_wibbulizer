@@ -337,9 +337,9 @@ PREC = Counter()
 # owner defaults must exist before a cleared flag can be replayed.
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'editor'))
-from chronology import initialize, apply_field, RETIRED, SOURCES
-from app import load_beats, resolve, project, FIELDS
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from editor.chronology import initialize, apply_field, RETIRED, SOURCES
+from editor.app import load_beats, resolve, project, FIELDS
 DESK = {}
 CORR = {}
 for r in csv.DictReader(open(D + 'beat_corrections_v1.csv', encoding='utf-8-sig')):
