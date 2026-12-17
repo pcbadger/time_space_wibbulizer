@@ -34,3 +34,10 @@ The branch builds (7,618 beats, audit problems 0) and all Python tests pass. The
 ## Present-day Earth interpolation (PR 74, The Dude, 16 Dec 2026 23:25; corrected 23:56)
 
 56 beats were dated by linear interpolation between the sourced TV stories either side in the master order (rule and inputs: `present_day_interp_v1.py`, `present_day_interp_v1.csv`; reproduce the proposals with `analysis_order_vs_date_v1.py funnel`). The first version wrote 59 beats; it let weak, already-interpolated TV scene beats act as anchors (for example Planet of the Dead 213a), so dates chained off dates. It was corrected within the hour: anchors are now sourced TV dates only, which dropped 9 beats, added 6 and moved 11. Of 320 candidate beats: 112 got a proposal, 56 are safe (gap of 3 years or less between anchors, current date within 3 years of the bracket); the rest were dropped as cross-era misfires or anchors too far apart, or had no proposal (44 between anchors running backwards, 103 one-sided, 61 with no usable group or order). Some moves override an older guess: worth a look by Chas. Editor app outline: `docs/editor_app_outline_v1.md`. Analysis notes: `docs/analysis_notes_v1.md`.
+
+## Editor app (PR 76, 17 Dec 2026)
+
+* **Windows launcher runtime validation** (raised during PR 76 validation; The Dude: log as tech debt, Windows is not a priority).
+  * Editor round-trip passed with zero unintended file changes. `editor/Start.cmd` was inspected but not executed on Windows; no Windows runtime was available.
+  * Low priority, deferred and non-blocking for PR 76. Revisit when Windows support becomes a priority.
+  * Close by smoke-testing `editor/Start.cmd` on Windows with Python 3 installed, confirming the editor starts and opens successfully, and recording the result.
