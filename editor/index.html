@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph Lord · Beat desk</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--line:#304148;--dim:#9eb4bb;--mint:#73e4c5;--warm:#ffbf78}
+body{margin:0;background:#0d171c;color:#eaf3f2;font:14px/1.45 system-ui,sans-serif}
+header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:16px 22px;border-bottom:1px solid var(--line);background:#122127}
+.logo{border-radius:50%;width:31px;height:31px;border:2px solid var(--mint);box-shadow:inset 0 0 0 5px #122127,inset 0 0 0 6px var(--mint);display:grid;place-items:center;color:var(--mint)}
+h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:-.5px}h2{font-size:20px;line-height:1.2}h3,summary{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);margin:12px 0 7px}small,.dim,label{color:var(--dim);font-size:12px}
+button,input,select,textarea{font:inherit;min-width:0;border:1px solid #3b5058;background:#102027;color:inherit;border-radius:6px;padding:8px 10px}
+button,select,summary{cursor:pointer}button:hover,button.active{border-color:var(--mint);color:var(--mint);background:#183733}button:disabled{opacity:.5;cursor:default}
+.primary,.primary:hover{color:#082a23;background:var(--mint);border-color:var(--mint);font-weight:700}
+input[type=checkbox]{accent-color:var(--mint)}input:focus,select:focus,textarea:focus{outline:1px solid var(--mint)}
+.grow{flex:1}.tag{font:11px ui-monospace,monospace;color:var(--warm);background:#322c25;padding:4px 7px;border-radius:4px}
+nav{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,34vw,530px);height:calc(100dvh - 74px)}
+section,aside{min-width:0;display:flex;flex-direction:column;min-height:0}
+aside{background:#142329;border-left:1px solid var(--line)}
+#filters{display:flex;gap:7px;flex-wrap:wrap;padding:16px 18px 8px}#filters>*{max-width:180px;font-size:13px}#filters input[type=search]{flex:1 1 240px;max-width:none}
+#summary{padding:6px 18px 12px}#list,#detail{overflow:auto;flex:1}#detail{padding:18px}
+table{border-spacing:0;width:100%;text-align:left;font-size:13px}th,td{padding:10px 9px;border-bottom:1px solid #27373e;vertical-align:middle}
+th{position:sticky;top:0;background:#1d3038;color:#bdced4;font-size:11px;z-index:1;letter-spacing:.6px}
+td:first-child,th:first-child{padding-left:16px}td small{display:block;margin-top:3px;max-width:26ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr[data-id]{cursor:pointer}tbody tr:hover{background:#192a32}tr.selected{background:#153735;box-shadow:inset 3px 0 var(--mint)}
+.mono{font:12px ui-monospace,Consolas,monospace;color:var(--mint)}.warn{color:var(--warm)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;min-width:0}label input:not([type=checkbox]),label textarea,label select{display:block;width:100%;margin-top:4px;color:#f2f8fa;font-size:14px;padding:6px 8px}
+.full{grid-column:1/-1}.card{margin:12px 0;background:#0c191e;border:1px solid var(--line);padding:10px;border-radius:7px;overflow-wrap:anywhere;font-size:12px}
+footer{padding:12px 16px;border-top:1px solid var(--line)}footer input{width:110px}canvas{display:block;width:100%;height:141px;touch-action:none;cursor:crosshair;background:#09161b;border:1px solid var(--line);border-radius:7px}
+dialog{background:#142329;color:inherit;border:1px solid #55717c;border-radius:12px;width:min(800px,96vw);max-height:90vh}
+dialog::backdrop{background:#050c10bf}pre{white-space:pre-wrap;overflow-wrap:anywhere}dialog td{max-width:240px;overflow-wrap:anywhere}
+#msg{position:fixed;bottom:18px;left:18px;max-width:80%;background:#ffe0ac;color:#231909;padding:10px 15px;border-radius:6px;z-index:5}
+@media(max-width:1020px){main{height:calc(100dvh - 110px)}.extra{display:none}}
+@media(max-width:760px){main{display:block;height:auto}section{height:52vh}aside{border:0}nav{margin:0}header{padding:10px}#filters{padding:8px}#filters>*{max-width:125px;padding:5px}#filters input[type=search]{flex-basis:130px}#detail{overflow:visible}footer{position:sticky;bottom:0;background:#142329}}
+</style></head>
+<body><header><span class="logo">✦</span><h1>Graph Lord <span class="dim">/</span> Beat desk</h1><span class="tag">PRE-ALPHA</span>
+<nav><button id="queue">Review weak</button><button id="batch">Batch · 0</button><button id="history">Changes</button><button id="undo" disabled>Undo</button><button id="build">Preview build</button></nav></header>
+<main><section><div id="filters">
+<input type="search" id="q" placeholder="Search title, ID, place or cast" aria-label="Search">
+<select id="doctor" aria-label="Doctor"></select><select id="media" aria-label="Media"></select>
+<select id="date" aria-label="Date status"></select><select id="place" aria-label="Location status"></select>
+<select id="sort" aria-label="Order"><option value="master">Master order</option><option value="year">Calendar year</option><option value="mainlineOrder">Personal order</option></select>
+<button id="clear">Clear</button></div>
+<div id="summary" class="row dim"></div><div id="list">Loading timeline…</div></section>
+<aside><div id="detail"></div><footer><input class="grow" id="reason" placeholder="Reason (optional)" aria-label="Reason"><button id="revert">Discard</button><button id="save" class="primary">Save edits</button></footer></aside></main>
+<dialog id="modal"><div class="row"><h2 class="grow" id="heading"></h2><button onclick="$('modal').close()">Close</button></div><div id="body"></div></dialog>
+<div id="msg" role="status" hidden></div>
+<datalist id="places"></datalist><datalist id="targets"></datalist>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params=new URLSearchParams(location.search), filters=['q','doctor','media','date','place','sort'];
+let state, all, byId, current, results, page=0, queued=params.has('weak'), timer, busy=false;
+const selected=new Set(), skipped=new Set(), drafts=new Map(), places=new Map(), size=120;
+const status=[['doctor','doctor','All Doctors'],['media','media','All media'],['date','v2.dateStatus','Date status'],['place','v2.locationStatus','Place status']];
+const bands=['Vortex','Pocket universe','Parallel Earth',"Totter’s Lane",'Greater London','Home Counties','England','United Kingdom','Europe','Earth','Orbit','Moon','Inner solar system','Outer solar system','Human worlds','Alien worlds','Gallifrey'];
+function say(s){$('msg').textContent=s;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,4800)}
+async function api(path,data){
+ const res=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'__TOKEN__'},body:JSON.stringify(data)}:{});
+ const obj=await res.json();if(!res.ok)throw Error(obj.error);return obj;
+}
+function options(values){return values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('')}
+function weak(b){return b.weak||/inferred|interpolat|placeholder|unknown/i.test(b['v2.dateStatus']||'')}
+function ingest(obj){
+ state=obj;all=obj.beats;byId=new Map(all.map(b=>[b.id,b]));
+ for(const [id,k,label] of status){
+  const v=state.loaded?$(id).value:params.get(id)||'';
+  const values=[...new Set(all.map(b=>b[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+  $(id).innerHTML='<option value="">'+label+'</option>'+options(values);$(id).value=values.includes(v)?v:'';
+ }
+ places.clear();
+ for(const b of all)if(b.location&&b.y!=null){
+  if(!places.has(b.location))places.set(b.location,b.y);
+  else if(places.get(b.location)!==b.y)places.set(b.location,null);
+ }
+ $('places').innerHTML=options([...places.keys()].sort());
+ $('undo').disabled=!state.undo;$('history').textContent='Changes · '+state.changes.length;
+}
+function sortMaster(a,b){return String(a.doctor).localeCompare(String(b.doctor),'en',{numeric:true})||(a.order??Infinity)-(b.order??Infinity)}
+function refresh(reset=true){
+ const q=$('q').value.trim().toLowerCase(), k=$('sort').value;
+ results=all.filter(b=>(!queued||(weak(b)&&!skipped.has(b.id)))&&status.every(([id,key])=>!$(id).value||b[key]===$(id).value)&&(!q||[b.id,b.title,b.location,b.friends,b.foes,b.monsters].join(' ').toLowerCase().includes(q)));
+ results.sort((a,b)=>k==='master'?sortMaster(a,b):(a[k]??Infinity)-(b[k]??Infinity)||sortMaster(a,b));
+ if(reset){page=0;current=results[0]?.id;}
+ if(!results.some(b=>b.id===current))current=results[0]?.id;
+ if(!reset)page=Math.max(0,Math.floor(results.findIndex(b=>b.id===current)/size));
+ render();detail();
+}
+function render(){
+ const u=new URLSearchParams();for(const id of filters)if($(id).value)u.set(id,$(id).value);
+ if(queued)u.set('weak','1');if(current)u.set('id',current);history.replaceState(null,'','?'+u);
+ $('queue').classList.toggle('active',queued);$('batch').textContent='Batch · '+selected.size;
+ $('summary').innerHTML='<span class="grow">'+results.length.toLocaleString()+' beats · '+drafts.size+' drafts</span><button id="prev">‹</button> '+(page+1)+' / '+Math.max(1,Math.ceil(results.length/size))+' <button id="next">›</button>';
+ $('prev').disabled=page===0;$('next').disabled=(page+1)*size>=results.length;
+ $('prev').onclick=()=>jump(page-1);$('next').onclick=()=>jump(page+1);
+ const scroll=$('list').scrollTop;
+ $('list').innerHTML='<table><thead><tr><th><input type="checkbox" id="every" title="Select all filtered"></th><th>Story / Doctor</th><th>Year / label</th><th>Place / Y</th><th class="extra">Date / place status</th><th>Order</th></tr></thead><tbody>'+results.slice(page*size,(page+1)*size).map(b=>
+ '<tr data-id="'+esc(b.id)+'" class="'+(b.id===current?'selected':'')+'"><td><input type="checkbox" aria-label="Select '+esc(b.id)+'" '+(selected.has(b.id)?'checked':'')+'></td><td>'+(drafts.has(b.id)?'● ':'')+esc(b.title)+'<small>'+esc(b.doctor)+' · '+esc(b.media)+'</small></td><td class="mono">'+esc(b.year??'—')+'<small title="'+esc(b.yearLabel)+'">'+esc(b.yearLabel)+'</small></td><td>'+esc(b.location||'—')+'<small>Y '+esc(b.y)+'</small></td><td class="extra '+(weak(b)?'warn':'')+'">'+esc(b['v2.dateStatus'])+'<small>'+esc(b['v2.locationStatus'])+' · '+esc(b.dateConfidence)+'</small></td><td>'+esc(b.mainlineOrder??'—')+'<small>M '+esc(b.order)+'</small></td></tr>').join('')+'</tbody></table>';
+ $('list').scrollTop=scroll;
+ $('every').checked=results.length>0&&results.every(b=>selected.has(b.id));
+ $('every').onchange=e=>{for(const b of results)e.target.checked?selected.add(b.id):selected.delete(b.id);render()};
+}
+function jump(p){page=p;current=results[p*size]?.id;$('list').scrollTop=0;render();detail()}
+$('list').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;
+ if(e.target.type==='checkbox'){e.target.checked?selected.add(id):selected.delete(id);render();return}
+ current=id;render();detail()};
+function field(k,label,type='text',wide=false,attrs=''){
+ const b=byId.get(current), v={...b,...drafts.get(current)}[k];
+ return '<label class="'+(wide?'full':'')+'">'+label+'<input data-field="'+k+'" id="f-'+k+'" type="'+type+'" '+(type==='number'?'step="any" ':'')+attrs+' value="'+esc(v)+'"></label>';
+}
+const input=k=>$('f-'+k);
+function change(k,v){
+ const b=byId.get(current), d=drafts.get(current)||{};
+ if(v===b[k]||((b[k]??'')===''&&v===''))delete d[k];else d[k]=v;
+ if(Object.keys(d).length)drafts.set(current,d);else drafts.delete(current);
+ if(input(k)&&document.activeElement!==input(k))input(k).value=v??'';
+ $('save').textContent='Save edits'+(Object.keys(d).length?' · '+Object.keys(d).length:'');
+}
+function yearPreview(y){
+ if(!Number.isFinite(y))return 'Year unset';
+ if(!Number.isInteger(y)&&Math.abs(y)<10000)return 'Decimal equivalent ≈ '+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[Math.floor((y-Math.floor(y))*12)])+' '+Math.floor(y)+' · month unverified';
+ return Math.abs(y)+(y<0?' BCE':' CE');
+}
+function detail(){
+ const b=byId.get(current);$('save').disabled=!b||busy;
+ if(!b){$('detail').textContent='No matching beats. Adjust the filters.';return}
+ const group=all.filter(a=>a.group===b.group).sort(sortMaster), i=group.indexOf(b);
+ const tv=a=>/^tv$/i.test(a.media), before=group.slice(0,i).reverse().find(tv), after=group.slice(i+1).find(tv);
+ const short=a=>a?esc(a.title)+' ('+esc(a.year)+')':'—';
+ const p=state.proposals[b.id], d={...b,...drafts.get(current)};
+ $('detail').innerHTML='<div class="row"><span class="mono grow">'+esc(b.id)+'</span><small>'+esc(b.doctor)+'</small><button id="skip">'+(queued?'Skip':'Next')+' →</button></div><h2>'+esc(b.title)+'</h2>'+
+ '<div class="card"><b>Stored</b> '+esc(b.yearLabel)+' · '+esc(b.location)+'<br><span class="dim">TV neighbours in master order</span><br>'+short(before)+' → '+short(after)+
+ (b.anchor?'<br>After TV · '+esc(b.anchor):'')+'<br>'+esc(b['v2.dateSource'])+'<br>'+esc(b['v2.locationSource'])+
+ (b.original?'<br><span class="warn">Before editor · '+esc(JSON.stringify(b.original))+'</span>':'')+
+ (b.prior!=null?'<br>Before AHistory · '+esc(b.prior):'')+
+ (Object.keys(b.differences||{}).length?'<p class="warn">Latest corrections differ from build · '+esc(JSON.stringify(b.differences))+'</p>':'')+
+ (p?'<p class="warn">Proposed '+esc(p['proposed year'])+' · '+esc(p['prev TV'])+' → '+esc(p['next TV'])+'</p><button id="accept">Use proposed year</button>':'')+'</div>'+
+ '<canvas id="plot" aria-label="Local time and space chart"></canvas><small>Drag to place · <span class="mono">● stored</span> · <span class="warn">○ draft</span></small>'+
+ '<h3>Time</h3><div class="grid">'+field('year','Year','number')+field('yearLabel','Display label')+'<small id="calendar" class="full"></small>'+field('dateConfidence','Confidence')+field('v2.dateStatus','Date status','text',false,'list="statuses"')+field('v2.dateSource','Date source','text',true,'list="sources"')+'</div>'+
+ '<datalist id="statuses">'+options(['sourced','inferred','interpolated','owner','unknown'])+'</datalist><datalist id="sources">'+options(['Story text','Tardis Wiki','AHistory','Owner','Inferred'])+'</datalist>'+
+ '<h3>Place</h3><div class="grid">'+field('location','Location','text',true,'list="places"')+field('y','Y coordinate','number')+'<label>Band<select id="band"><option value="">Choose band</option>'+bands.map((x,i)=>'<option value="'+(i===16?13.15:i-3)+'">'+x+'</option>').join('')+'</select></label>'+field('v2.locationStatus','Place status','text',false,'list="statuses"')+field('v2.locationSource','Place source')+'</div>'+
+ '<h3>Personal order</h3><div class="grid">'+field('mainlineOrder','Personal slot','number')+'<label>Move<select id="side"><option>After</option><option>Before</option></select></label><label class="full">Target by ID or title<input id="target" list="targets" placeholder="Find an ordered beat"></label></div><small id="neighbours"></small>'+
+ '<h3>Cast and notes</h3><div class="grid">'+(b.pass2?'<small class="full warn">Friends and foes are supplied separately by the pass 2 cast file.</small>':'')+field('friends','Friends','text',true,b.pass2?'readonly':'')+field('foes','Foes','text',true,b.pass2?'readonly':'')+field('monsters','Monsters','text',true)+'<label class="full">Notes<textarea id="f-note" data-field="note" rows="3">'+esc(d.note)+'</textarea></label></div>';
+ $('detail').scrollTop=0;
+ const ordered=group.filter(x=>x.id!==current&&x.mainlineOrder!=null).sort((a,b)=>a.mainlineOrder-b.mainlineOrder);
+ const name=x=>x.id+' · '+x.title;
+ $('targets').innerHTML=options(ordered.map(name));
+ function neighbours(){const n=input('mainlineOrder').valueAsNumber;
+ $('neighbours').textContent=Number.isFinite(n)?(ordered.filter(x=>x.mainlineOrder<n).at(-1)?.title||'Start')+' → here → '+(ordered.find(x=>x.mainlineOrder>n)?.title||'End'):'Unassigned · '+ordered.length+' ordered neighbours'}
+ $('target').onchange=$('side').onchange=()=>{
+  const x=ordered.find(a=>name(a)===$('target').value||a.id===$('target').value);if(!x)return;
+  const v=x.mainlineOrder, right=$('side').value==='After';
+  const other=right?ordered.find(a=>a.mainlineOrder>v):ordered.filter(a=>a.mainlineOrder<v).at(-1);
+  change('mainlineOrder',other?(v+other.mainlineOrder)/2:v+(right?1:-1));neighbours()
+ };
+ $('skip').onclick=()=>{if(queued){skipped.add(current);refresh()}else{current=results[(results.indexOf(b)+1)%results.length]?.id;refresh(false)}};
+ if(p)$('accept').onclick=()=>{change('year',+p['proposed year']);change('yearLabel','~'+p['proposed year']+' (order proxy)');change('v2.dateStatus','interpolated');change('dateConfidence','interpolated');change('v2.dateSource',p['prev TV']+' → '+p['next TV']+' (master order)');draw()};
+ $('band').onchange=e=>{if(e.target.value){change('y',+e.target.value);draw()}};
+ $('detail').oninput=e=>{
+  const n=e.target,k=n.dataset.field;if(!k)return;
+  change(k,n.type==='number'?(n.value===''?null:n.valueAsNumber):n.value);
+  if(k==='location'&&places.get(n.value)!=null)change('y',places.get(n.value));
+  if(k==='v2.dateSource'&&['Story text','Tardis Wiki','AHistory','Owner','Inferred'].includes(n.value))change('v2.dateStatus',({Owner:'owner',Inferred:'inferred'})[n.value]||'sourced');
+  if(k==='mainlineOrder')neighbours();
+  if(['year','y','location'].includes(k))draw();
+ };
+ neighbours();draw();$('save').textContent='Save edits'+(drafts.has(current)?' · '+Object.keys(drafts.get(current)).length:'');
+}
+
+function draw(){
+ const c=$('plot');if(!c)return;
+ const b=byId.get(current),d={...b,...drafts.get(current)},w=c.clientWidth,h=c.clientHeight;
+ $('calendar').textContent=yearPreview(d.year)+(d.year!==b.year&&d.yearLabel===b.yearLabel?' · label still unchanged':'');
+ if(w<=40)return;
+ const ctx=c.getContext('2d'),ratio=devicePixelRatio||1;
+ c.width=w*ratio;c.height=h*ratio;ctx.scale(ratio,ratio);
+ const centre=b.year??d.year??1970,span=Math.max(5,Math.abs(centre-2000)*.025);
+ const X=t=>16+(w-32)*(.5+(t-centre)/(2*span)),Y=y=>9+(h-32)*(14-y)/17;
+ ctx.strokeStyle='#263b41';ctx.fillStyle='#94aeb1';ctx.font='10px monospace';
+ for(let i=-3;i<=14;i+=4){ctx.beginPath();ctx.moveTo(16,Y(i));ctx.lineTo(w-16,Y(i));ctx.stroke();ctx.fillText(i,1,Y(i)+3)}
+ for(let i=-1;i<=1;i++){ctx.textAlign=i===-1?'left':i?'right':'center';const v=centre+i*span;ctx.fillText(Number(v.toPrecision(8)),X(v),h-5)}
+ function dot(a,r,color,ring=false){
+  if(a.year==null||a.y==null||Math.abs(a.year-centre)>span)return;
+  ctx.beginPath();ctx.arc(X(a.year),Y(a.y),r,0,2*Math.PI);
+  if(ring){ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}
+ }
+ for(const a of all)if(a.doctor===b.doctor)dot(a,2,'#557a8e');
+ dot(b,5,'#73e4c5');dot(d,8,'#ffbf78',true);
+ function drag(e){
+  const rect=c.getBoundingClientRect(),clamp=x=>Math.max(0,Math.min(1,x));
+  change('year',+(centre+span*(2*clamp((e.clientX-rect.left-16)/(w-32))-1)).toFixed(3));
+  change('y',+(14-17*clamp((e.clientY-rect.top-9)/(h-32))).toFixed(2));draw()
+ }
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag(e)};
+ c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)};
+}
+window.addEventListener('resize',draw);
+function modal(title,html){$('heading').textContent=title;$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
+function table(cols,rows){
+ return '<table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+async function save(edits,undo=false){
+ if(busy)return;
+ busy=true;$('save').disabled=true;
+ try{
+  const obj=await api('save',{edits,undo,reason:$('reason').value});
+  for(const [id, patch] of Object.entries(edits)){
+   const d=drafts.get(id);if(!d)continue;
+   for(const k of Object.keys(patch))delete d[k];
+   if(!Object.keys(d).length)drafts.delete(id);
+  }
+  if(!undo&&queued)for(const k of Object.keys(edits))skipped.add(k);
+  if(!undo&&$('modal').open)selected.clear();
+  $('modal').close();$('reason').value='';obj.loaded=true;ingest(obj);refresh(false);say(undo?'Undo appended to CSV':'Saved to corrections CSV');
+ }catch(e){if($('modal').open)$('modal').close();say(e.message)}
+ finally{busy=false;$('save').disabled=!current}
+}
+$('save').onclick=()=>drafts.has(current)?save({[current]:drafts.get(current)}):say('Edit a field first');
+$('undo').onclick=()=>save({},true);
+$('revert').onclick=()=>{drafts.delete(current);detail();render()};
+$('batch').onclick=()=>{
+ if(!selected.size)return say('Tick beats or select all filtered rows first.');
+ modal('Batch edit · '+selected.size,'<div class="row card"><select id="op"><option value="shift">Shift by years</option>'+options(['location','y','v2.dateStatus','v2.locationStatus','dateConfidence','friends','foes','monsters'])+'</select><input class="grow" id="val" placeholder="New value"><button id="apply" class="primary">Apply to CSV</button></div><div id="diff"></div>');
+ let edits;
+ function preview(){
+  const f=$('op').value,v=$('val').value,rows=[];edits={};
+  if(v.trim()&&(!['shift','y'].includes(f)||Number.isFinite(+v))){
+   for(const id of selected){
+    const b=byId.get(id);if(b.pass2&&['friends','foes'].includes(f))continue;let patch;
+    if(f==='shift'){
+     if(!Number.isFinite(b.year)||+v===0)continue;
+     const year=+(b.year+Number(v)).toFixed(8);
+     patch={year,yearLabel:'~'+year+' (manual shift)',dateConfidence:'inferred','v2.dateStatus':'inferred','v2.dateSource':'Manual shift from '+b.year};
+    }else if(f==='location'&&places.get(v)!=null)patch={location:v,y:places.get(v)};
+    else patch={[f]:f==='y'?+v:v};
+    for(const [k,value] of Object.entries(patch))if(value!==b[k]){
+     (edits[id]??={})[k]=value;rows.push([id,k,b[k],value])
+    }
+   }
+  }
+  $('apply').disabled=!rows.length;$('diff').innerHTML=table(['ID','Field','Before','After'],rows);
+ }
+ $('val').oninput=preview;$('op').onchange=()=>{$('val').value='';preview()};$('apply').onclick=()=>save(edits);preview()
+};
+$('history').onclick=()=>modal('Changes and audit','<h3>Current session</h3>'+table(['ID','Field','Before','After','Reason'],state.changes.slice().reverse())+'<h3>Latest 200 editor rows</h3>'+table(['ID','Field','Value','Reason'],state.history.slice().reverse()));
+$('build').onclick=async()=>{
+ if(busy)return;busy=true;
+ modal('Preview build','<p>Building saved corrections in a temporary directory…</p>');
+ try{
+  const result=await api('preview',{});
+  $('body').innerHTML='<h3>'+(result.ok?'Build passed':'Check the build')+'</h3><pre>'+esc(result.log)+'</pre>'+table(['ID','Field','Expected','Built'],result.conflicts||[]);
+ }catch(e){$('body').textContent=e.message}finally{busy=false}
+};
+$('queue').onclick=()=>{queued=!queued;skipped.clear();refresh()};
+$('clear').onclick=()=>{for(const id of filters)$(id).value=id==='sort'?'master':'';selected.clear();queued=false;skipped.clear();refresh()};
+for(const id of filters)$(id).oninput=()=>{$('list').scrollTop=0;refresh()};
+api('state').then(obj=>{
+ ingest(obj);$('q').value=params.get('q')||'';$('sort').value=params.get('sort')||'master';
+ current=params.get('id');refresh(false);
+}).catch(e=>$('list').textContent=e.message);
+</script></body></html>
