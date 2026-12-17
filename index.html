@@ -465,6 +465,8 @@
         }
         #btnResetFocus:hover { filter:brightness(1.18); }
         #btnResetFocus:active { transform:translateY(2px); filter:brightness(.88); }
+        #debugDrawer.hidden { display: none; }
+        #debugDrawer.flex { display: flex; }
         #rotationPad {
             position:relative; width:92px; height:92px; margin:0 auto 8px; border-radius:50%;
             touch-action:none; cursor:crosshair; user-select:none;
@@ -568,7 +570,7 @@
 
         <!-- COLLAPSIBLE CONTROLS BODY -->
         <div id="collapsibleControlsBody" class="flex flex-col gap-1.5">
-            <!-- Row 2: Media Category Switches + Scale Presets + Crew & Labels -->
+            <!-- Row 2: Media Category Switches + Temporal orbit + Crew & Labels -->
             <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div id="mediaControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
                     <button id="btnCatTv" class="phys-btn state-on" title="TV Stories — Click: Highlight / Off / On">📺</button>
@@ -583,6 +585,9 @@
                     <button id="btnCatUntelevised" class="phys-btn state-on" title="Untelevised Adventures — Click: Highlight / Off / On">📜</button>
                     <button id="btnVariants" class="phys-btn state-on" title="Noted Variants & Divergent Timelines — Click: Highlight / Off / On">⑂</button>
                 </div>
+
+                <button type="button" id="btnTemporalOrbit" data-ctl-name="Temporal orbit"
+                    class="console-key bg-slate-800 text-amber-300 px-2" title="Full timeline — cycle date ranges">Temporal orbit</button>
 
                 <div class="recess-bay rounded-lg px-1.5 py-1 flex items-center justify-center shrink-0 gap-2" title="MAX FOCUS Rotary Dial: Drag vertically, scroll wheel, or double-click to reset (scales Space, Z & Time Focus up to 10×)">
                     <span class="font-mono-tech text-[8.5px] uppercase text-amber-300 font-bold tracking-wider">MAX FOCUS</span>
@@ -724,7 +729,7 @@
         <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
             <div class="flex flex-wrap items-stretch gap-1.5">
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap shrink-0">
+                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap max-w-full">
                     <button id="btnPrevStep" class="console-key bg-slate-800 text-slate-200">◀</button>
                     <span id="stepCounter" class="font-mono-tech text-[10px] text-amber-300 px-1 min-w-[74px] text-center">ALL</span>
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
@@ -1400,6 +1405,7 @@
             variantMode: "on",
             companionFilter: "none", foeFilter:"none",
             fadeEnabled: false,
+            temporalOrbit: -1,
             baseTimeFocusT: 0.0,
             timeFocusT: 0.0,
             timeAnchorYear: ANCHOR_YEAR,
@@ -1543,8 +1549,18 @@
             return Math.sign(delta) * Math.log10(1 + Math.abs(delta) / LIN_THRESH);
         }
 
+        const temporalOrbits = [
+            { name: "Modern", minYear: 1950, maxYear: 2050 },
+            { name: "Present", minYear: 2000, maxYear: 2030 },
+            { name: "Classic", minYear: 1960, maxYear: 1990 },
+            { name: "Humanian era", minYear: -2000, maxYear: 4000 },
+            { name: "Humanian past", minYear: -1000, maxYear: 1950 },
+            { name: "Humanian future", minYear: 2050, maxYear: 5000 },
+            { name: "Rassilonian era", minYear: -1000000, maxYear: 8000 }
+        ];
         function getDomainBounds() {
-            return { minYear: -15000000000, maxYear: 100000000000000 };
+            return temporalOrbits[state.temporalOrbit] ||
+                { name: "Full timeline", minYear: -15000000000, maxYear: 100000000000000 };
         }
 
         function applyFocalWarp(norm, anchorNorm, k) {
@@ -1626,6 +1642,8 @@
             const minLog = symlogTransform(minYear);
             const maxLog = symlogTransform(maxYear);
             const rawNorm = (symlogTransform(year) - minLog) / (maxLog - minLog);
+            // Keep out-of-range years outside the lens even at high focus.
+            if (rawNorm < 0 || rawNorm > 1) return rect.left + rawNorm * rect.width;
             const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
             return rect.left + applyFocalWarp(rawNorm, anchorNorm, getTimeFocusK()) * rect.width;
         }
@@ -1987,9 +2005,9 @@
             const monoFont = is1963 ? "'Courier Prime', monospace" : (is8th ? "'Cinzel', Georgia, serif" : "'Share Tech Mono', monospace");
             state.renderedNodes = [];
 
-            // The phosphor glow and CSS scanlines belong to the screen, not the camera.
-            const anchorX = yearToX(state.timeAnchorYear, plot);
-            const focalY = spaceToY(state.spaceFocalBand, plot);
+            // The glow follows the camera while scanlines stay on the screen.
+            const anchorX = magnifyX(yearToX(state.timeAnchorYear, plot));
+            const focalY = magnifyY(spaceToY(state.spaceFocalBand, plot));
             const grad = ctx.createRadialGradient(anchorX, focalY, 12, anchorX, focalY, plot.width * 0.58);
             grad.addColorStop(0, is15th ? "rgba(249, 115, 22, 0.22)" : "rgba(14, 165, 233, 0.14)");
             grad.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -2718,23 +2736,21 @@
             else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMaxFocusBoost((state.zoomActive?(state.zoomEmbiggen||1):state.maxFocusBoost) - 0.5); }
         });
 
-        // Debug tools put themselves away once something has been loaded (The Dude, 16 Dec 2026).
-        window.hideDebugTools = () => {
-            state.debugOpen = false;
-            const drawer = document.getElementById("debugDrawer"); drawer.classList.add("hidden"); drawer.classList.remove("flex");
-            const b = document.getElementById("btnToggleDebug"); b.setAttribute("aria-expanded", "false"); b.hidden = true; b.style.display = "none";
-        };
-        document.getElementById("btnToggleDebug").addEventListener("click", (e) => {
-            state.debugOpen = !state.debugOpen;
-            e.currentTarget.setAttribute("aria-expanded", String(state.debugOpen));
+        function setDebugOpen(open) {
+            state.debugOpen = open;
+            const toggle = document.getElementById("btnToggleDebug");
+            toggle.setAttribute("aria-expanded", String(open));
             const drawer = document.getElementById("debugDrawer");
             drawer.classList.toggle("hidden", !state.debugOpen);
             drawer.classList.toggle("flex", state.debugOpen);
-            e.currentTarget.className = state.debugOpen
+            toggle.className = state.debugOpen
                 ? "console-key bg-amber-500 text-slate-950 font-bold border border-amber-200 relative inline-flex items-center justify-center px-1.5"
                 : "console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5";
-            e.currentTarget.style.opacity = state.debugOpen ? "1" : ".7";
-        });
+            toggle.style.opacity = state.debugOpen ? "1" : ".7";
+        }
+
+        window.hideDebugTools = () => setDebugOpen(false);
+        document.getElementById("btnToggleDebug").addEventListener("click", () => setDebugOpen(!state.debugOpen));
 
         // Last-control readout (The Dude, 16 Dec 2026): a small strip over the bottom of the graph names the control just used and its new state.
         (function () {
@@ -2742,6 +2758,7 @@
             const pretty = (id) => id.replace(/^btn/, "").replace(/Slider$|Toggle$/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toUpperCase();
             const show = (name, value) => { box.textContent = name + (value ? ":\n" + value : ""); box.title = box.textContent; };
             const stateOf = (el) => {
+                if (el.id === "btnTemporalOrbit") return getDomainBounds().name;
                 if (el.id === "toggleLabels") return el.dataset.mode.toUpperCase();
                 if (el.id === "lineWidthToggle") return el.dataset.width.toUpperCase();
                 if (el.classList.contains("state-highlight")) return "HIGHLIGHT";
@@ -3139,7 +3156,19 @@
         btnLoadCss.addEventListener("click", () => cssFileInput.click());
         cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) { const ok = applyLoadedThemeCss(await file.text()); if (ok) window.hideDebugTools(); } e.target.value = ""; });
 
+        const orbitButton = document.getElementById("btnTemporalOrbit");
+        orbitButton.addEventListener("click", () => {
+            state.temporalOrbit = (state.temporalOrbit + 1) % temporalOrbits.length;
+            const { name, minYear, maxYear } = getDomainBounds();
+            const year = n => Math.abs(n).toLocaleString("en-GB") + (n < 0 ? " BCE" : " CE");
+            orbitButton.title = name + " — " + year(minYear) + " to " + year(maxYear);
+            updateEffectiveFocus();
+            resizeAndRender();
+        });
+
         document.getElementById("btnResetFocus").addEventListener("click", () => {
+            state.temporalOrbit = -1;
+            orbitButton.title = "Full timeline — cycle date ranges";
             stopRotationPad();
             stop3DAutoSpin();
             magnifySlider.value = "1";

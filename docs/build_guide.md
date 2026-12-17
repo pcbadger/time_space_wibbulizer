@@ -58,14 +58,14 @@ graph_lord/
 ### 2.1 Layout & Viewport Structure
 * **Responsive Full-Viewport Shell:** On desktop (`lg:h-screen lg:overflow-hidden`), the UI locks to `100vh` with zero outer page scroll, divided into:
   1. **Top Console Header (`<header class="console-facia">`):**
-     * **Row 1:** Title badge + live status LED (`#statusLed`), **Vertical Theme Drum Picker (`ᘛ⁐̤ᕐᐷ` / `#themeDrumPicker`)**, Incarnation Filter Bar (`ALL`, `1`–`8`, `W`, `9`–`15`), and System Drawer (`🐞` Debug, `HIDE CONTROLS ▲`, `HIDE TELEMETRY ⇥`).
-     * **Row 2 (Collapsible):** 9 Media Category tactile switches (`📺`, `🛸`, `📖`, `🎧`, `💬`, `🎭`, `🎮`, `🎬`, `📜`) + Variant toggle (`⑂`), Temporal Scale Presets (`FULL`, `CORE`, `CLASSIC`, `MODERN`, `RESET`), Crew Dropdown filter (`#companionSelect`), and `LABELS` toggle.
-     * **Row 3 (Collapsible):** Playback & Visualization Deck (`◀`, step counter, `▶`, `📈` Plot Follow, `📍` Plot Static, `✨` Pulse Trace, `🌘` Fade, `🎲` 3D Braid, `🌈` Rainbow, `〰️` Catmull-Rom Splines, `🎼` Pitch/Glide, `🎵` Timbre, `🎶` Harmony, `SPD` slider, `LINE` width slider) alongside the **Era-Specific Inline Greeblie Strip** (`flex-1 min-w-[260px]`).
+     * **Row 1** holds the title, status LED, debug button, two-line last-control display, Doctor selector and theme drum. A successful JSON, CSS or portrait load closes the drawer. Click the bug again to reopen it.
+     * **Row 2 (collapsible)** holds the media and variant switches, Temporal orbit, Max Focus dial, crew filters and search. Drag the dial vertically or use the wheel to boost Time, Space and Z focus. Double-click to reset the dial.
+     * **Playback deck** includes stepping, playback, Zoom, trace, fade, 3D, colour, curves, sound, labels, the SPEED lever and line width. With 3D active, press and drag the circular pad diagonally to tilt and turn together. Hold Shift while dragging to roll instead of turning. Distance from the centre controls speed. Release or reset to stop.
   2. **Main Workspace (`<main class="grid-cols-1 xl:grid-cols-12">`):**
      * **Left 9 Columns (`#chartSection`):**
-       * **Left Vertical Space Rail:** Band selector dropdown (`-03` to `13`), `⌖ CENTRE` lock button, `Focus` vertical slider (`1×`–`60×`), and `Anchor` vertical slider (`-4.0` to `14.0`).
+       * **Left rail** stacks Space Focus above Magnify. Magnify keeps scanlines on the screen and moves the glow with the camera.
        * **Central CRT / Flat-Panel Display Well (`.crt-housing > .crt-screen`):** HTML5 `<canvas id="telemetryCanvas">`, subtle scanline overlay (`.crt-scanlines`), Coral sticky-note overlay (`.coral-sticky-note`, visible only in `.theme-2005-9th`), floating hover tooltip (`#hoverTooltip`), and contextual **3D Braid D-Pad Navigator (`#threeDPopupPanel`)** when `🎲` is active.
-       * **Bottom Horizontal Focus & Orbit Bar:** Rotary **MAX FOCUS Dial (`#maxFocusDial`)** (`1.0×`–`10.0×` global multiplier) + `⇄ X: TIME / 🧬 Z: PERS` axis toggle + `Focus` and `Orbit` horizontal sliders.
+       * **Bottom rail** pairs Time Focus with an independent Z lever. Adjusting Z enables 3D. The lower-left Reset button restores the full time range, neutral focus and camera angles and stops rotation.
      * **Right 3 Columns (`#telemetrySidebar`):**
        * **Telemetry Inspector:** Beat stepper (`◀ BEAT XX / YY ▶`), Incarnation badge, Era tag, clickable Story Title (highlights all beats sharing the same base story title), Location, Temporal X-Axis, Spatial Y-Index, Category/Transit badge, interactive **Clickable Active Crew pills**, Event callout, Cartographer's Log note, and **Jump-to-Story Dropdown**.
 
@@ -208,7 +208,7 @@ Four Doctor buttons in Row 1 cycle through sub-filters on repeated clicks while 
 ### 2.6 Crew Filtering & Navigation
 * **Crew filter:** selecting a companion in the `CREW:` dropdown, or clicking their name in Active Crew, filters the plotted beats to that companion's timeline. Clicking again clears the filter. Clicking the story title highlights every beat from that story.
 * **Branch nodes:** active companion worldline branches draw clickable nodes along their path, including branch endpoints such as Jamie's return to 18th-century Scotland after *The War Games*. Clicking a node loads its telemetry.
-* **Beat navigation:** stepping between beats updates the Spatial Anchor and Temporal Orbit, and selecting a beat draws its incoming and outgoing travel arrows.
+* **Beat navigation** updates the spatial and temporal focus points when following a beat. The selected beat shows its incoming and outgoing travel arrows.
 
 ---
 
@@ -219,11 +219,11 @@ Because *Doctor Who* spans from **15 Billion BCE** (`-15,000,000,000`) to **100 
 
 $$\text{symlog}(y) = \text{sign}(y - 1963.896) \cdot \log_{10}\!\left(1 + \frac{|y - 1963.896|}{50}\right)$$
 
-* **Scale Presets (`getDomainBounds()`):**
-  * `FULL`: `[-15e9, 1e14]`
-  * `CORE`: `[-15000, 6000]`
-  * `CLASSIC`: `[1000, 4500]`
-  * `MODERN`: `[1850, 2030]`
+* **Temporal orbit** changes the graph’s time axis without editing beats. Start with the full timeline. Press the button to cycle through the following ranges in order. The readout names the selection and the tooltip gives its bounds.
+  * Modern (1950–2050 CE), Present (2000–2030 CE), Classic (1960–1990 CE)
+  * Humanian era (2000 BCE to 4000 CE), Humanian past (1000 BCE to 1950 CE), Humanian future (2050–5000 CE)
+  * Rassilonian era (1,000,000 BCE to 8000 CE)
+  * The next press returns to Modern. Reset restores the full timeline.
 * **Hyperbolic Focal Lens (`applyFocalWarp`):**
   Around any normalized anchor $a \in (0, 1)$ and magnification factor $k \ge 1$ (`getTimeFocusK()`), normalized coordinates $u \in [0, 1]$ on either side of $a$ are warped via:
   $$f(u) = \frac{k \cdot u}{1 + (k - 1) \cdot u}$$
@@ -265,9 +265,7 @@ Space is stratified into **17 semantic bands** (`MIN_SPACE_Y = -4.0`, `MAX_SPACE
 | **`12`** | `Alien Worlds` | Skaro, Telos, Peladon, Karn, Mondas, Androzani, Midnight, Vortis, Marinus |
 | **`13`** | `Gallifrey` | The Capitol, Panopticon, Matrix, Eye of Harmony, Arcadia, Death Zone, Shada, Lungbarrow |
 
-* **Two Spatial Zoom Modes:**
-  * **Default Warp Mode:** Uses `applyFocalWarp` around `spaceFocalBand` so all bands remain visible in context.
-  * **Centre Lock Mode (`⌖ CENTRE`):** Locks `spaceFocalBand` strictly to the vertical center of the CRT screen with a linear half-span of `8.0 / spaceFocus`.
+* **Spatial focus** uses `applyFocalWarp` around `spaceFocalBand` so all bands remain visible in context.
 
 ### 3.2.1 Placement within a spatial band
 

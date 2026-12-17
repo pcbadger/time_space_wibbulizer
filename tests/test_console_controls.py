@@ -11,7 +11,7 @@ fails = []
 def check(name, ok, info=""):
     print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % info if info else ""))
     if not ok: fails.append(name)
-STAND_IN = """document.addEventListener('DOMContentLoaded',()=>{if(typeof tailwind==='undefined'){const s=document.createElement('style');s.textContent='.w-full{width:100%}.h-full{height:100%}.block{display:block}.relative{position:relative}.overflow-hidden{overflow:hidden}.hidden{display:none!important}.flex{display:flex}.flex-col{flex-direction:column}.grid{display:grid}.gap-2\\\\.5{gap:10px}.xl\\\\:col-span-9{}#canvasWrapper{height:500px;width:900px}#telemetryCanvas{width:100%;height:100%;display:block}#mainGrid{min-height:600px}';document.head.appendChild(s)}});"""
+STAND_IN = """document.addEventListener('DOMContentLoaded',()=>{if(typeof tailwind==='undefined'){const s=document.createElement('style');s.textContent='.w-full{width:100%}.h-full{height:100%}.block{display:block}.relative{position:relative}.overflow-hidden{overflow:hidden}.hidden{display:none!important}.flex{display:flex}.flex-wrap{flex-wrap:wrap}.max-w-full{max-width:100%}.flex-col{flex-direction:column}.grid{display:grid}.gap-2\\\\.5{gap:10px}.xl\\\\:col-span-9{}#canvasWrapper{height:500px;width:900px}#telemetryCanvas{width:100%;height:100%;display:block}#mainGrid{min-height:600px}';document.head.appendChild(s)}});"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1600, "height": 1000}); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
@@ -43,14 +43,50 @@ with sync_playwright() as p:
             slider.value = value;
             slider.dispatchEvent(new Event('input', {bubbles:true}));
         }
+        const track = document.getElementById('zFocusTrack');
+        const expected = getLeverAppearance(.5, leverLengths.get(track)).knobScale;
         return state.threeDMode && state.baseTimeFocusT === .35 && state.baseZFocusT === .5
-            && document.getElementById('zFocusTrack').style.getPropertyValue('--lever-knob-scale') === '1.5';
+            && Number(track.style.getPropertyValue('--lever-knob-scale')) === expected;
     }"""))
+    pad = pg.locator("#rotationPad")
+    pad.scroll_into_view_if_needed()
+    rect = pad.bounding_box()
+    cx, cy = rect["x"] + rect["width"]/2, rect["y"] + rect["height"]/2
+    def angles():
+        return pg.evaluate("[state.threeDRotationX, state.threeDRotationY, state.threeDRotationZ]")
+    def drag():
+        pg.mouse.move(cx, cy)
+        pg.mouse.down()
+        pg.mouse.move(cx+24, cy+18, steps=3)
+        pg.wait_for_function("padDrag && padDrag.x > 0 && padDrag.y > 0")
+        pg.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))")
+    start = angles()
+    drag()
+    held = angles()
+    check("diagonal drag turns both axes", held[0] != start[0] and held[1] != start[1])
+    pg.mouse.up()
+    released = angles()
+    pg.wait_for_timeout(160)
+    check("release stops rotation", pg.evaluate("padDrag === null") and angles() == released)
+    drag()
     pg.evaluate("document.getElementById('btnResetFocus').click()")
+    pg.wait_for_timeout(160)
+    check("reset while held stops rotation", pg.evaluate("padDrag === null") and angles() == [0,0,0])
+    pg.mouse.up()
+    expected = [[1950,2050],[2000,2030],[1960,1990],[-2000,4000],[-1000,1950],[2050,5000],[-1000000,8000]]
+    domains = pg.evaluate("""() => Array.from({length: 8}, () => {
+        document.getElementById('btnTemporalOrbit').click();
+        const {minYear,maxYear} = getDomainBounds();
+        return [minYear,maxYear];
+    })""")
+    check("Temporal orbit cycles all seven ranges", domains == expected + expected[:1])
+    pg.evaluate("document.getElementById('btnResetFocus').click()")
+    check("reset restores the full timeline", pg.evaluate("state.temporalOrbit === -1 && getDomainBounds().minYear === -15e9 && getDomainBounds().maxYear === 1e14"))
     check("reset clears both axes", pg.evaluate("state.baseTimeFocusT === 0 && state.baseZFocusT === 0 && document.getElementById('zFocusSlider').value === '0'"))
     pg.evaluate("if (state.threeDMode) document.getElementById('btn3D').click()")
     pg.click("#btnToggleDebug")
     check("debug tools drop down from the title bay button", pg.evaluate("(()=>{const d=document.getElementById('debugDrawer');return !d.classList.contains('hidden')&&document.getElementById('statusLed').parentElement.contains(d)&&getComputedStyle(d).position==='absolute'})()"))
+    pg.click("#btnToggleDebug")
     for sel, word in (("#btnDoc3", "DOCTOR"), ("#btnNextStep", "NEXT")):
         pg.evaluate("document.getElementById('lastControl').textContent='LAST CONTROL: —'")
         pg.click(sel); pg.wait_for_timeout(80)
@@ -69,26 +105,30 @@ with sync_playwright() as p:
         pg.click("#btnLoadJson")
     fc.value.set_files(["data/doctor_03.json"]); pg.wait_for_timeout(600)
     check("Load JSON opens the picker and loads the chosen file", pg.evaluate("TIMELINE_BEATS.length") < 1000 and "LOAD JSON" in pg.text_content("#lastControl"), pg.text_content("#lastControl"))
+    def drawer_closed():
+        return pg.is_visible("#btnToggleDebug") and not pg.is_visible("#debugDrawer") and pg.get_attribute("#btnToggleDebug", "aria-expanded") == "false"
+    check("JSON closes only the drawer", drawer_closed())
+    pg.click("#btnToggleDebug")
+    check("debug tools reopen after loading", pg.is_visible("#debugDrawer"))
     check("lever colours come from theme variables", pg.evaluate("(()=>{const t=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).map(r=>r.cssText).join('');return t.includes('var(--seam-accent)')&&!t.includes('#ed4e38')})()"))
     check("canvas sits inside its wrapper and the wrapper is not emptied by a stray closing tag", pg.evaluate("document.getElementById('canvasWrapper').contains(document.getElementById('telemetryCanvas'))"))
     pg.set_viewport_size({"width": 1400, "height": 900}); pg.wait_for_timeout(300)
     g = pg.evaluate("(()=>{const w=document.getElementById('canvasWrapper'),c=document.getElementById('telemetryCanvas');const cr=c.getBoundingClientRect();return [w.clientWidth,w.clientHeight,cr.width,cr.height]})()")
     check("canvas fills its wrapper (geometry, within 1px)", abs(g[0]-g[2])<=1 and abs(g[1]-g[3])<=1, str(g))
-    pg.evaluate("(()=>{const b=document.getElementById('btnToggleDebug');b.hidden=false;b.style.display='';})()")
     pg.set_input_files("#cssFileInput", files=[{"name":"e.css","mimeType":"text/css","buffer":b"   "}]); pg.wait_for_timeout(200)
     check("empty CSS does not hide the debug button", pg.evaluate("document.getElementById('btnToggleDebug').hidden===false"))
     pg.set_input_files("#cssFileInput", files=[{"name":"e.css","mimeType":"text/css","buffer":b"body{}"}]); pg.wait_for_timeout(200)
-    pg.evaluate("(()=>{const b=document.getElementById('btnToggleDebug');b.hidden=false;b.style.display='';})()")
     if pg.evaluate("!!document.getElementById('zoomPortraitPicker')"):
         pg.set_input_files("#zoomPortraitPicker", files=[{"name":"Jamie.png","mimeType":"image/png","buffer":b"not an image"}]); pg.wait_for_timeout(500)
         check("corrupt portrait batch does not hide the debug button", pg.evaluate("document.getElementById('btnToggleDebug').hidden===false"))
+        pg.click("#btnToggleDebug")
         import base64
         good = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
         pg.set_input_files("#zoomPortraitPicker", files=[{"name":"Jamie.png","mimeType":"image/png","buffer":good}]); pg.wait_for_timeout(800)
-        check("a good portrait then hides it, no refresh needed", pg.evaluate("document.getElementById('btnToggleDebug').hidden===true"))
-    pg.evaluate("(()=>{const b=document.getElementById('btnToggleDebug');b.hidden=false;b.style.display='';})()")
+        check("a good portrait closes only the drawer", drawer_closed())
+    pg.click("#btnToggleDebug")
     pg.set_input_files("#cssFileInput", files=[{"name":"e.css","mimeType":"text/css","buffer":b"body{}"}]); pg.wait_for_timeout(200)
-    check("debug button hides after a load", pg.evaluate("document.getElementById('btnToggleDebug').hidden===true"))
+    check("CSS closes only the drawer", drawer_closed())
     check("no JavaScript errors", not errs, str(errs[:3]))
     b.close()
 print("RESULT:", "FAIL" if fails else "PASS"); sys.exit(1 if fails else 0)
