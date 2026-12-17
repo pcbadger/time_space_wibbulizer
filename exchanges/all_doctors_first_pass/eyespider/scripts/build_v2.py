@@ -376,6 +376,25 @@ if os.path.exists(AHD):
         b['v2']['dateBeforeAHistory'] = old
         stats['AHistory dates applied'] += 1
 P6 = {'m': None}; p6_stats = Counter()
+def normalize_multi_doctor_stories(beats):
+    """Mark all beats of an identified story, without inferring scene participation."""
+    legacy = 'multi-doctor'
+    marked = set()
+    for beat in beats:
+        meta = beat.get('v2') or {}
+        flags = beat.get('flags') or []
+        if legacy in flags:
+            beat['flags'] = [flag for flag in flags if flag != legacy]
+            meta = beat.setdefault('v2', {})
+            meta['multiDoctorStory'] = True
+        if meta.get('multiDoctorStory') is True and meta.get('masterRow'):
+            marked.add(meta['masterRow'])
+    for beat in beats:
+        meta = beat.get('v2') or {}
+        if meta.get('masterRow') in marked:
+            meta['multiDoctorStory'] = True
+
+
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
     if fname == 'doctor_01.json' and os.path.exists(D + 'first_doctor_interlude_moves_v1.csv'):
@@ -522,6 +541,7 @@ for fname in sorted(out):
         if b.get('y') is not None:
             pl, why = _placement(b); b.setdefault('v2', {})['placement'] = pl
             PLACEMENT_ROWS.append((round(float(b['y']), 3), pl, b['location'], why))
+    normalize_multi_doctor_stories(beats)
     h['beats'] = beats
     if cb is not None: h['companionBranches'] = cb
     json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
