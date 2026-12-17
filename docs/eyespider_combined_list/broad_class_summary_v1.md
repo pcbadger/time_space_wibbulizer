@@ -1,43 +1,43 @@
 # Broad-class review v1 (read-only)
 
-Population: 3131 weak or default-placed beats (of 7608).
+Population: 3003 weak or default-placed beats (of 7618).
 
-Fully resolved to a broad class: 683 (22%).
+Fully resolved to a broad class: 599 (20%).
 
 ## Setting
 
-* unknown: 2188
-* earth: 624
-* space: 294
-* outside: 20
+* unknown: 2154
+* earth: 588
+* space: 253
 * deferred: 5
+* outside: 3
 
 ## Space beats by species
 
-* alien: 263
-* unknown: 29
+* alien: 223
+* unknown: 28
 * human: 2
 
 ## Era by setting and species
 
-* unknown / - / -: 2188
-* earth / - / present: 276
-* earth / - / past: 266
-* space / alien / unknown: 193
+* unknown / - / -: 2154
+* earth / - / past: 262
+* earth / - / present: 216
+* space / alien / unknown: 156
+* earth / - / unknown: 61
 * earth / - / future: 49
-* earth / - / unknown: 33
-* space / alien / future: 31
-* space / unknown / -: 29
-* space / alien / present: 20
-* outside / - / -: 20
-* space / alien / past: 19
+* space / alien / future: 30
+* space / unknown / -: 28
+* space / alien / present: 19
+* space / alien / past: 18
 * deferred / - / -: 5
+* outside / - / -: 3
 * space / human / future: 2
 
 ## Still open
 
-* unknown setting: 2188
-* earth with era unknown: 33
-* space with species unknown: 29
-* alien space with era unknown: 193
-* conflicts / near-Earth flags: 252
+* unknown setting: 2154
+* earth with era unknown: 61
+* space with species unknown: 28
+* alien space with era unknown: 156
+* conflicts / near-Earth flags: 251

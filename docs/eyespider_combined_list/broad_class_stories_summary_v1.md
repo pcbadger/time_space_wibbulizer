@@ -1,25 +1,25 @@
 # Story-level broad-class pass v1 (read-only)
 
-Beats left unknown by the first pass: 2188, in 1958 stories plus 20 untitled beats (see broad_class_untitled_v1.csv).
+Beats left unknown by the first pass: 2154, in 1924 stories plus 20 untitled beats (see broad_class_untitled_v1.csv).
 
-Stories with a selected wiki page: 1472; with no wiki page: 486 (of which 14 use a local story-text fallback).
-Stories fully resolved: 405 (452 beats).
-Setting known but species or era open: 351 stories.
-Mixed earth/space: 83 stories. Still unknown setting: 1119 stories (1235 beats).
+Stories with a selected wiki page: 1475; with no wiki page: 449 (of which 0 use a local story-text fallback).
+Stories fully resolved: 383 (426 beats).
+Setting known but species or era open: 337 stories.
+Mixed earth/space: 70 stories. Still unknown setting: 1134 stories (1254 beats).
 
 ## Result by setting / species / era (stories)
 
-* unknown / - / -: 1119
-* space / unknown / -: 159
-* earth / - / present: 151
-* space / human / future: 87
-* earth / - / unknown: 85
-* mixed / - / -: 79
-* earth / - / past: 75
-* space / alien / unknown: 72
-* earth / - / future: 44
-* earth / - / -: 28
-* outside / - / -: 24
+* unknown / - / -: 1134
+* earth / - / present: 152
+* space / unknown / -: 141
+* earth / - / unknown: 87
+* space / human / future: 77
+* earth / - / past: 73
+* mixed / - / -: 66
+* space / alien / unknown: 63
+* earth / - / -: 39
+* outside / - / -: 29
+* earth / - / future: 28
 * space / alien / future: 9
 * space / alien / past: 8
 * space / alien / present: 7
@@ -29,16 +29,16 @@ Mixed earth/space: 83 stories. Still unknown setting: 1119 stories (1235 beats).
 
 ## Unknown setting by media (stories)
 
-* Audio: 296
-* Comic: 264
-* Short story: 216
-* Prose: 115
+* Audio: 285
+* Comic: 265
+* Short story: 254
+* Prose: 118
 * TV: 67
 * Interactive: 49
-* footnote (scene in another story): 43
-* Novel: 32
+* footnote (scene in another story): 47
 * Other: 18
-* Video: 12
+* Novel: 15
+* Video: 9
 * Live: 7
 
 ## Accuracy check (first method, wiki infobox and plot)

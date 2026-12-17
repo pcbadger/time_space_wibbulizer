@@ -68,16 +68,18 @@ def years_in(text):
     def free(m):
         if any(m.start() < e and s0 < m.end() for s0, e in taken): return False
         taken.append((m.start(), m.end())); return True
-    for m in re.finditer(r"\b(\d{1,3})(?:st|nd|rd|th) century\b(?!\s*(?:BC|BCE))", text):
+    for m in re.finditer(r"\b(\d{1,3})(?:st|nd|rd|th) century\b" + bc.BC_AFTER, text, re.I):
         if not free(m): continue
-        c = int(m.group(1)); lo, hi = (c - 1) * 100 + 1, c * 100
-        if bc.era_of(lo) == bc.era_of(hi): ys.append((lo + hi) / 2)
-    for m in re.finditer(r"\b(\d{3,6})(s?)\b(?!\s*(?:BC|BCE))", text):
+        y = bc.period_mid(*bc.century_span(int(m.group(1))))
+        if y is not None: ys.append(y)
+    for m in re.finditer(r"\b(\d{3,6})(s?)\b" + bc.BC_AFTER, text, re.I):
         if not free(m): continue
         v = int(m.group(1))
         if not 1000 <= v <= 200000: continue
-        if m.group(2): v += 5
-        ys.append(v)
+        if m.group(2):
+            y = bc.period_mid(*bc.decade_span(v))   # a decade crossing 1960 or 2030 (the 2030s) is held open
+            if y is not None: ys.append(y)
+        else: ys.append(v)
     return ys
 
 def classify_text(infobox_setting, plot, ptypes, limit=6000):
@@ -181,10 +183,18 @@ def cat_evidence(cats, ptypes):
         if re.search(r"^(time and space|tardis|land of fiction)$|^outside time and space", xl) or "entirely in the tardis" in c.lower():
             r.update(setting="outside"); r["ev"].append("category: " + c); continue
         if re.search(r"dreams|virtual realit", xl): r.setdefault("weak_outside", c); continue
-        ym = re.match(r"(\d{3,4})$", x); dm = re.match(r"(\d{3,4})s$", x); cm = re.match(r"(\d{1,3})(?:st|nd|rd|th) century$", x)
+        ym = re.match(r"(\d{3,4})$", x); dm = re.match(r"(\d{3,4})s$", x); cm = re.match(r"(\d{1,3})(?:st|nd|rd|th) century$", x, re.I)
         if ym: r["year"] = int(ym.group(1)); r["ev"].append("category year"); continue
-        if dm: r["year"] = int(dm.group(1)) + 5; r["ev"].append("category decade"); continue
-        if cm: r["year"] = (int(cm.group(1)) - 1) * 100 + 50; r["ev"].append("category century"); continue
+        if dm:
+            y = bc.period_mid(*bc.decade_span(int(dm.group(1))))
+            if y is not None: r["year"] = y; r["ev"].append("category decade")
+            else: r["ev"].append("category decade held open (spans eras): " + x)
+            continue
+        if cm:
+            y = bc.period_mid(*bc.century_span(int(cm.group(1))))
+            if y is not None: r["year"] = y; r["ev"].append("category century")
+            else: r["ev"].append("category century held open (spans eras): " + x)
+            continue
         if xl == "far future": r["era"] = "future"; r["ev"].append("category: far future"); continue
         if xl == "distant past": r["era"] = "past"; r["ev"].append("category: distant past"); continue
         if re.match(r"world war (i|1)$", xl): r["year"] = 1916; r["ev"].append("category: WWI"); continue
@@ -206,7 +216,7 @@ def ahistory_years():
 
 def main():
     ptypes = bc.planet_types(); allb = bc.beats()
-    weak = [b for b in allb if b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy")]
+    weak = [b for b in allb if (b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy")) and not b["v2"].get("parked")]  # parked beats are not revisited (The Dude, 16 Dec 2026)
     unk = [b for b in weak if bc.classify(b, ptypes)["setting"] == "unknown"]
     stories = collections.OrderedDict()
     untitled = []
@@ -270,7 +280,7 @@ def main():
             if cands:
                 ys = [y for _, y in cands]; mid = statistics.mean(ys); cls = {bc.era_of(y) for y in ys}
                 r["era"] = bc.era_of(mid); r["mid"] = int(mid)
-                ev.append(("sources agree on %s, year %d" % (r["era"], mid)) if len(cls) == 1 else ("sources disagree (%s); midpoint %d" % (", ".join("%s %d" % (n, y) for n, y in cands), mid)))
+                ev.append((("sources agree on %s, year %d" % (r["era"], mid)) if len(cands) > 1 else ("single source: %s, year %d" % (cands[0][0], mid))) if len(cls) == 1 else ("sources disagree (%s); midpoint %d" % (", ".join("%s %d" % (n, y) for n, y in cands), mid)))
             elif ce["era"]: r["era"] = ce["era"]
         if ev: r["evidence"] = (r["evidence"] + "; " if r["evidence"] else "") + "; ".join(ev)
     # Clive's own clue overrides (DWM reviews and strip guides, hand-read; low confidence), below The Dude's rulings
@@ -297,12 +307,11 @@ def main():
     byid = {b["id"]: b for b in allb}
     row_of = {bid: r for r in rows for bid in r["beats"].split("; ")}
     links = [l for l in csv.DictReader(open(os.path.join(OUT, "adaptation_links_v1.csv"))) if l["direction"] == "directed"]  # tied links stay undirected
-    nb_ = collections.defaultdict(set)
-    comp = collections.defaultdict(set)  # all beats sharing a parent are one adventure: link them to each other too
-    for l in links:
-        comp[l["parent beat"]].update((l["parent beat"], l["adaptation beat"]))
-    for members in comp.values():
-        for a in members: nb_[a].update(members - {a})
+    # child -> parent only (Chas, round 237): an adaptation takes its class from its own parent, never from siblings.
+    # Undirected (tied) links are left out. Parents are shared by many adaptations, so siblings must not donate to each other.
+    parents = collections.defaultdict(set)
+    for l in links: parents[l["adaptation beat"]].add((l["parent beat"], l["parent title"], l["parent media"]))
+    nb_ = {c: {p for p, _, _ in ps} for c, ps in parents.items()}
     full = lambda r: r["setting"] == "outside" or (r["setting"] == "earth" and r["era"] in ("past", "present", "future")) or (r["setting"] == "space" and r["species"] == "human") or (r["setting"] == "space" and r["species"] == "alien" and r["era"] in ("past", "present", "future"))
     def strong_class(b):
         if b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy"): return None
@@ -311,26 +320,27 @@ def main():
         y = b.get("year"); era = c["era"] or (bc.era_of(y) if isinstance(y, (int, float)) and abs(y) < 10 ** 6 else "")
         return dict(setting=c["setting"], species=c["species"], era=era if c["setting"] != "outside" else "")
     inherited = 0; proposals = []
-    for _ in range(1):
-        for r in rows:
-            if full(r) or r["conf"] == "ruling": continue
-            best = None; mixed_hit = False
-            for bid in r["beats"].split("; "):
-                if mixed_hit: break
-                for o in nb_.get(bid, ()):
-                    if o in row_of and row_of[o] is not r and row_of[o]["setting"] == "mixed":
-                        best = (row_of[o]["setting"], row_of[o]["species"], row_of[o]["era"], "linked story (mixed) " + row_of[o]["title"][:40]); mixed_hit = True; break
-                    if o in row_of and row_of[o] is not r and full(row_of[o]): cand = (row_of[o]["setting"], row_of[o]["species"], row_of[o]["era"], "linked story " + row_of[o]["title"][:40])
-                    elif o in byid and o not in row_of:
-                        sc = strong_class(byid[o])
-                        cand = (sc["setting"], sc["species"], sc["era"], "well-placed parent/adaptation " + byid[o]["title"][:40]) if sc and (sc["setting"] == "outside" or sc["era"] or (sc["setting"] == "space" and sc["species"] == "human")) else None
-                    else: cand = None
-                    if cand and not mixed_hit and (best is None or cand[3].startswith("well")): best = cand
-            if best:
-                proposals.append([r["beats"], r["title"], r["media"], r["setting"], r["species"], r["era"], best[0], best[1], best[2], best[3]]); inherited += 1
+    for r in rows:
+        if full(r) or r["conf"] == "ruling": continue
+        cands = []   # (setting, species, era, donor beat id, relation)
+        for bid in r["beats"].split("; "):
+            for o in sorted(nb_.get(bid, ())):
+                if o in row_of and row_of[o] is not r:
+                    d = row_of[o]
+                    if d["setting"] == "mixed" or full(d):
+                        cands.append((d["setting"], d["species"], d["era"], o, "parent (story pass) " + d["title"][:40]))
+                elif o in byid and o not in row_of:
+                    sc = strong_class(byid[o])
+                    if sc and (sc["setting"] == "outside" or sc["era"] or (sc["setting"] == "space" and sc["species"] == "human")):
+                        cands.append((sc["setting"], sc["species"], sc["era"], o, "parent (well placed) " + byid[o]["title"][:40]))
+        if not cands: continue
+        classes = {c[:3] for c in cands}; donors = sorted({c[3] for c in cands})
+        conflict = "conflict: parents disagree" if len(classes) > 1 else ""
+        best = next((c for c in cands if c[0] == "mixed"), cands[0])
+        proposals.append([r["beats"], r["title"], r["media"], r["setting"], r["species"], r["era"], best[0], best[1], best[2], best[4], "; ".join(donors), "child to parent", conflict]); inherited += 1
     # Proposed only (Chas, round 238): the stored class is not replaced; donor, relation and conflict are kept for review.
     with open(os.path.join(OUT, "adaptation_inheritance_proposed_v1.csv"), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["beat ids", "title", "media", "current setting", "current species", "current era", "proposed setting", "proposed species", "proposed era", "donor"]); w.writerows(proposals)
+        w = csv.writer(f); w.writerow(["beat ids", "title", "media", "current setting", "current species", "current era", "proposed setting", "proposed species", "proposed era", "donor (evidence)", "donor beat ids", "relation", "conflict"]); w.writerows(proposals)
     print("proposed through adaptation links (not applied):", inherited)
     # The Dude's rulings override everything (docs/eyespider_combined_list/broad_class_rulings_v1.csv)
     apply_rulings()

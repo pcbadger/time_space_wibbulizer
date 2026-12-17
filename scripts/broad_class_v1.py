@@ -58,21 +58,25 @@ def planet_types():
 
 def era_of(y): return "past" if y < 1960 else ("present" if y <= 2030 else "future")
 
+# One interval rule for every period expression, whichever source it comes from (beat label, story text, wiki category).
+# A period gives a year only if its whole span lies in one era; otherwise it is held open (Chas, PR 72 round 237).
+BC_AFTER = r"(?!\s*(?:BCE?|B\.C\.E?)(?![A-Za-z]))"   # a year or period followed by BC or BCE (any case) is not an AD date
+def century_span(c): return (c - 1) * 100 + 1, c * 100
+def decade_span(d): return d, d + 9
+def period_mid(lo, hi):
+    """Midpoint of lo..hi if the whole span is in one era (1960 and 2030 are the boundaries), else None (held open)."""
+    return None if era_of(lo) != era_of(hi) else (lo + hi) / 2
+
 def year_evidence(b):
     v = b["v2"]; yl = b.get("yearLabel") or ""
     if v.get("dateStatus") in ("interpolated", "inferred", "placeholder"): return None
     if re.search(r"inferred, not a story|INTERPOLATED|placeholder|not verified", yl): return None  # unverified matches are leads, not evidence
-    m = re.match(r"the (\d{1,2})(?:st|nd|rd|th) century", yl)
-    if m:  # a century is a period: accept it only if the whole span fits one era (the 20th and 21st centuries cross 1960 and 2030)
-        c = int(m.group(1)); lo, hi = (c - 1) * 100 + 1, c * 100
-        return None if era_of(lo) != era_of(hi) else (lo + hi) / 2
-    m = re.match(r"the (\d{3,4})s\b", yl)
-    if m:
-        lo = int(m.group(1)); return None if era_of(lo) != era_of(lo + 9) else lo + 4.5
+    m = re.match(r"the (\d{1,2})(?:st|nd|rd|th) century" + BC_AFTER, yl, re.I)
+    if m: return period_mid(*century_span(int(m.group(1))))   # a century is a period: held open if it crosses 1960 or 2030
+    m = re.match(r"the (\d{3,4})s\b" + BC_AFTER, yl, re.I)
+    if m: return period_mid(*decade_span(int(m.group(1))))
     y = b.get("year")
     return y if isinstance(y, (int, float)) and abs(y) < 10 ** 6 else None
-
-def era_of(y): return "past" if y < 1960 else ("present" if y <= 2030 else "future")
 
 def classify(b, ptypes):
     v = b["v2"]; loc = b.get("location") or ""; locq = "" if v.get("unknownLocationProxy") else loc
@@ -146,7 +150,7 @@ def classify(b, ptypes):
 
 def main():
     pt = planet_types(); allb = beats()
-    weak = [b for b in allb if b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy")]
+    weak = [b for b in allb if (b["v2"].get("placement") == "default" or b["v2"].get("unknownLocationProxy")) and not b["v2"].get("parked")]  # parked beats are not revisited
     rows = []
     for b in weak:
         c = classify(b, pt)
