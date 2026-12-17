@@ -16,6 +16,8 @@ def classify(beat):
     media = raw or cat
     if media.startswith('footnote') or media == 'untelevised':
         return 'Footnote'
+    if media in ('live', 'stage'):
+        return 'Stage'
     if media in ('interactive', 'game'):
         return 'Game'
     if media == 'prose':

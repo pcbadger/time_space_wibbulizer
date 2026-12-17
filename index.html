@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graph Lord v11 — Doctors 1–15 + Spin-Offs Space-Time Telemetry</title>
+    <title>Graph Lord v11 — Doctors and Spin-Offs Space-Time Telemetry</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -503,7 +503,7 @@
                             Graph Lord V0.1.0
                         </h1>
                         <p id="subtitleEra" class="font-mono-tech text-[9px] text-slate-300 leading-tight">
-                            DOCTORS 1–15 + SPIN-OFFS • 9 CATEGORIES + 3D BRAID
+                            DOCTORS + SPIN-OFFS • 10 CATEGORIES + 3D BRAID
                         </p>
                     </div>
                     <button id="btnToggleDebug" aria-expanded="false" aria-controls="debugDrawer" aria-label="Debug tools" class="console-key bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-600 relative inline-flex items-center justify-center px-1.5" style="opacity:.7" title="Debug tools (Load CSS / Load JSON / portraits)">🐞</button>
@@ -541,7 +541,6 @@
                     <button id="btnDoc13" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 13th Doctor (Canon / All / Fugitive)">13</button>
                     <button id="btnDoc14" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 14th Doctor (Canon / All / Post-Bi-Gen)">14</button>
                     <button id="btnDoc15" class="console-key bg-slate-800 text-slate-300 hover:text-white">15</button>
-                    <button id="btnDoc16" class="console-key bg-slate-800 text-slate-300 hover:text-white" hidden>16</button>
                 </div>
             </div>
 
@@ -2898,7 +2897,7 @@
                 ["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"],
                 ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"],
                 ["btnDocW", "War Doctor"], ["btnDoc9", "9th"], ["btnDoc10", "10th"], ["btnDoc11", "11th Doctor"],
-                ["btnDoc12", "12th Doctor"], ["btnDoc13", "13th"], ["btnDoc14", "14th"], ["btnDoc15", "15th Doctor"], ["btnDoc16", "16th Doctor"]
+                ["btnDoc12", "12th Doctor"], ["btnDoc13", "13th"], ["btnDoc14", "14th"], ["btnDoc15", "15th Doctor"]
             ];
             docBtnMap.forEach(([id, key]) => {
                 const btn = document.getElementById(id);
@@ -2926,7 +2925,7 @@
         }
 
         document.getElementById("btnIncarnationAll").addEventListener("click", () => selectDoctorFilter("all"));
-        [["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"], ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"], ["btnDocW", "War Doctor"], ["btnDoc11", "11th Doctor"], ["btnDoc12", "12th Doctor"], ["btnDoc15", "15th Doctor"], ["btnDoc16", "16th Doctor"]].forEach(([id, doc]) => {
+        [["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"], ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"], ["btnDocW", "War Doctor"], ["btnDoc11", "11th Doctor"], ["btnDoc12", "12th Doctor"], ["btnDoc15", "15th Doctor"]].forEach(([id, doc]) => {
             document.getElementById(id).addEventListener("click", () => selectDoctorFilter(doc));
         });
 
@@ -2972,9 +2971,14 @@
             return v || (conformed ? "" : "vortex");
         }
 
+        function doctorNumber(label) {
+            return Number(/^(\d+)(st|nd|rd|th) Doctor$/i.exec(label)?.[1] || 0);
+        }
+
         function normalizeImportedBeat(b, idx) {
             const flags = Array.isArray(b.flags) ? b.flags : [];
             let cat = inferCategoryFromLegacy(b, flags);
+            if (String(cat).toLowerCase() === "live") cat = "stage";
             // Stored "short" in the production files means a short screen episode, which the guide now calls "mini" (5.2.1).
             // Conformed data uses "short" for text stories and "mini" for screen episodes, so it is left as stored.
             if (cat === "short" && !b.conformedDataset) cat = "mini";
@@ -3050,9 +3054,8 @@
             const allBeats = rawBeats.map((b, i) => normalizeImportedBeat(b, i));
             NON_PLOT_BEATS = allBeats.filter(isNonPlotBeat);
             TIMELINE_BEATS = allBeats.filter((b) => !isNonPlotBeat(b));
-            const has16 = TIMELINE_BEATS.some(b => b.doctor === "16th Doctor");
-            document.getElementById("btnDoc16").hidden = !has16;
-            if (!has16 && state.doctorFilter === "16th Doctor") state.doctorFilter = "all";
+            const numbers = TIMELINE_BEATS.map(b => doctorNumber(b.doctor)).filter(Boolean);
+            const lastDoctor = numbers.reduce((a, b) => Math.max(a, b), 0);
             mergeCompanionBranches(branches);
             state.visibleCount = TIMELINE_BEATS.length;
             populateJumpDropdown();
@@ -3061,7 +3064,7 @@
             const sub = document.getElementById("subtitleEra");
             if (sub) {
                 const seriesSet = new Set(TIMELINE_BEATS.map((b) => b.series));
-                const scopeLabel = seriesSet.size === 1 ? String([...seriesSet][0]).toUpperCase() : (has16 ? "DOCTORS 1–16 + SPIN-OFFS" : "DOCTORS 1–15 + SPIN-OFFS");
+                const scopeLabel = seriesSet.size === 1 ? String([...seriesSet][0]).toUpperCase() : (lastDoctor ? `DOCTORS 1–${lastDoctor} + SPIN-OFFS` : "DOCTORS + SPIN-OFFS");
                 sub.textContent = `${scopeLabel} • ${TIMELINE_BEATS.length} PLOTTED WAYPOINTS` + (NON_PLOT_BEATS.length ? ` (+${NON_PLOT_BEATS.length} NON-PLOT)` : "");
             }
             resizeAndRender();
@@ -3101,9 +3104,20 @@
                     } catch (err) { showDataError(`./data/${dataParam}.json could not be read (${err.message})`); }
                     return;
                 }
-                for (let i = 1; i <= 16; i++) {
+                // Existing checkouts can lack a manifest or list only Doctors 1–15.
+                const doctorFiles = new Set(Array.from({length:16}, (_,i) =>
+                    `doctor_${String(i+1).padStart(2,"0")}.json`));
+                try {
+                    const manifest = await fetch("./data/manifest.json", {cache:"no-store"});
+                    if (manifest.ok) {
+                        const {datasets} = await manifest.json();
+                        if (Array.isArray(datasets)) for (const file of datasets)
+                            if (typeof file === "string" && /^doctor_\d{2,}\.json$/.test(file)) doctorFiles.add(file);
+                    }
+                } catch (_) { /* Manual JSON import remains available. */ }
+                for (const file of [...doctorFiles].sort((a,b)=>a.localeCompare(b,"en",{numeric:true}))) {
                     try {
-                        const res = await fetch(`./data/doctor_${String(i).padStart(2, "0")}.json`, { cache: "no-store" });
+                        const res = await fetch(`./data/${file}`, { cache: "no-store" });
                         if (!res.ok) continue;
                         const parsed = await res.json();
                         const arr = tagConformedBeats(parsed, Array.isArray(parsed) ? parsed : (Array.isArray(parsed.beats) ? parsed.beats : []));
@@ -4261,7 +4275,8 @@
                 12:["#23162d","#a77dc8","alien"],13:["#392016","#df8e52","gallifrey"]
             };
             const dash = {vortex:[], local:[6,4], space:[16,4,3,4], stationary:[2,5], scoop:[3,3], eddy:[4,3,1,3], variant:[2,4], origin:[], branch:[5,5], unknown:[]};
-            const isDoctor = b => Object.prototype.hasOwnProperty.call(colors,b.doctor);
+            const numberOf = label => Number(/^(\d+)(st|nd|rd|th) Doctor$/i.exec(label)?.[1] || 0);
+            const isDoctor = b => Object.prototype.hasOwnProperty.call(colors,b.doctor) || numberOf(b.doctor)>0;
             // Timeline branches (branchId ending in a capital letter, e.g. "eighth-A") play inside Zoom: trunk up to the divergence beat,
             // the whole branch, then a hop back to the divergence beat and the rest of the trunk. Other branchIds stay out of Zoom.
             const zoomBranchOf = b => /-[A-Z]$/.test(b.branchId || "") ? b.branchId : null;
@@ -4291,9 +4306,13 @@
                 Number.isFinite(+b.year) && Number.isFinite(+b.y)));
             const keyOf = b => (b.series || b.doctor) + ":" + b.beatId;
             const signature = route => route.map(keyOf).join("|");
-            const regenOrder=["1st Doctor","2nd Doctor","3rd Doctor","4th Doctor","5th Doctor","6th Doctor","7th Doctor","8th Doctor","War Doctor","9th Doctor","10th Doctor","11th Doctor","12th Doctor","13th Doctor","14th Doctor","15th Doctor","16th Doctor"];
+            const nextIncarnation = (a,b) => {
+                if (a === "8th Doctor") return b === "War Doctor";
+                if (a === "War Doctor") return b === "9th Doctor";
+                return numberOf(a) > 0 && numberOf(b) === numberOf(a)+1;
+            };
             const linked = (a,b) => !!a && !!b && ((a.series || a.doctor) === (b.series || b.doctor) ||
-                (a.isRegen && regenOrder.includes(a.doctor) && regenOrder[regenOrder.indexOf(a.doctor)+1]===b.doctor));
+                (a.isRegen && nextIncarnation(a.doctor,b.doctor)));
             const splitNames = s => String(s || "").split(/[,;]+/).map(x=>x.trim()).filter(x=>x && !/^(solo|unknown|none|n\/a)\b/i.test(x));
             const point = b => ({x:+b.year,y:+b.y,year:+b.year});
             const mix = (a,b,t) => ({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:(a.z||0)+((b.z||0)-(a.z||0))*t});
@@ -4838,11 +4857,11 @@
                 for(let i=Math.max(1,end-120);i<=end;i++){
                     const f=fs[i],a=fs[i-1];if(!f.continuous)continue;
                     for(const path of f.paths){drawLine(path.from.pos,path.to.pos,actorColor(path.to),path.style,1.5,actorTrailAlpha(path.to.kind,end-i),project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,i,u));}
-                    drawLine(a.pos,f.pos,colors[f.beat.doctor],f.beat.zoomHop?"branch":f.beat.transit,3,1,project,{x:0,y:0},u=>curvePoint(fs,i,u));
+                    drawLine(a.pos,f.pos,colors[f.beat.doctor]||"#38bdf8",f.beat.zoomHop?"branch":f.beat.transit,3,1,project,{x:0,y:0},u=>curvePoint(fs,i,u));
                 }
                 if(leg&&connected){
                     for(const path of hi.paths)drawLine(path.from.pos,actorPoint(path,fs,leg.hi,t),actorColor(path.to),path.style,1.7,1,project,laneOffset(path.to,w,h),u=>actorPoint(path,fs,leg.hi,u),t);
-                    drawLine(lo.pos,pos,colors[hi.beat.doctor],hi.beat.zoomHop?"branch":hi.beat.transit,3.2,1,project,{x:0,y:0},u=>curvePoint(fs,leg.hi,u),t);
+                    drawLine(lo.pos,pos,colors[hi.beat.doctor]||"#38bdf8",hi.beat.zoomHop?"branch":hi.beat.transit,3.2,1,project,{x:0,y:0},u=>curvePoint(fs,leg.hi,u),t);
                 }
                 const displayed=leg?(connected?lo.actors:(t<.5?lo.actors:hi.actors)):current.actors;
                 const drawn=new Set(); zoomLabelBoxes=[];

@@ -59,13 +59,22 @@ td:nth-child(2) small{color:#eee}
 @keyframes alert{from{background:#51000b}to{background:#e01321}}
 @media(prefers-reduced-motion:reduce){.unclassified{animation:none}}
 @media(min-width:761px){body{display:flex;flex-direction:column;height:100dvh}main{height:auto;flex:1;min-height:0}}
+#filters{align-items:flex-end}
+#filters .confidence-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;max-width:100%;width:375px;padding:0}
+.confidence-group strong{grid-column:1/-1;text-align:center;font-size:12px;line-height:16px;color:#10151c}
+.confidence-group svg{grid-column:1/-1;width:100%;height:10px;stroke:#202831;fill:none}
+.confidence-group select{width:100%;min-width:0;font-size:12px;padding:6px 2px}
+#plotScope{display:block;color:#a3f3ff;margin:4px 0;font:12px monospace}
+td:nth-child(2).bright,td:nth-child(2).bright small{color:#091528}
 </style></head>
 <body><header><span class="logo">✦</span><h1>Graph Lord <span class="dim">/</span> Beat desk</h1><span class="tag">PRE-ALPHA</span><label class="row">View <select id="sort" aria-label="Order"><option value="slot">Doctor’s timeline</option><option value="year">Calendar year</option><option value="master">Catalogue order</option></select></label>
 <nav><button id="advanced" aria-pressed="false">Advanced</button><button id="queue">Review weak</button><button id="batch">Batch · 0</button><button id="history">Changes</button><button id="undo" disabled>Undo</button><button id="build">Preview build</button><button id="deploy" hidden>DEPLOY</button></nav></header>
 <main><section><div id="filters">
 <input type="search" id="q" placeholder="Search title, ID, media, place or cast" aria-label="Search">
 <select id="doctor" aria-label="Doctor"></select><select id="media" aria-label="Media"></select>
-<select id="date" aria-label="Date confidence"></select><select id="place" aria-label="Place confidence"></select><select id="order" aria-label="Timeline confidence"></select>
+<div class="confidence-group" role="group" aria-label="Confidence">
+<strong>Confidence</strong><svg aria-hidden="true" viewBox="0 0 300 10" preserveAspectRatio="none"><path d="M150 0V10 M48 10V4H252V10"/></svg>
+<select id="date" aria-label="Date confidence"></select><select id="place" aria-label="Place confidence"></select><select id="order" aria-label="Timeline confidence"></select></div>
 
 <select id="flag" aria-label="Timeline flags"></select><button id="clear">Clear</button></div>
 <div id="summary" class="row dim"></div><div id="list">Loading timeline…</div></section>
@@ -81,11 +90,14 @@ let state, all, byId, current, results, page=0, queued=params.has('weak'), timer
 const selected=new Set(), skipped=new Set(), drafts=new Map(), places=new Map(), size=120;
 const status=[['doctor','doctor','All Doctors'],['media','media','All media'],['date','v2.dateRating','Date'],['place','v2.placeRating','Place'],['order','v2.orderRating','Timeline']];
 const levels=['high','medium','low','unknown'];
+const plotBands=new Map();
 let labels=false, ticket=null;
 const confidence=v=>levels.includes(v)?v:'unknown';
 function mediaStyle(media){
  if(media.startsWith('Unclassified'))return 'class="unclassified"';
- const hue={TV:192,Mini:225,Novel:48,Audio:277,Comic:144,'Short story':23,Footnote:320,Game:92,Live:5,Stage:170}[media]??210;
+ const bright={Novel:'#ffd559',Stage:'#58e2f5','Short story':'#ffa366',Footnote:'#f6a9eb',Game:'#a6ec6b'}[media];
+ if(bright)return 'class="bright" style="background:'+bright+';box-shadow:inset 4px 0 #0003"';
+ const hue={TV:192,Mini:225,Audio:277,Comic:144}[media]??210;
  return 'style="background:hsl('+hue+' 41% 23%);box-shadow:inset 4px 0 hsl('+hue+' 78% 68%)"';
 }
 const bands=['Vortex','Pocket universe','Parallel Earth',"Totter’s Lane",'Greater London','Home Counties','England','United Kingdom','Europe','Earth','Orbit','Moon','Inner solar system','Outer solar system','Human worlds','Alien worlds','Gallifrey'];
@@ -215,13 +227,13 @@ function detail(){
  (b.prior!=null?'<br>Before AHistory · '+esc(b.prior):'')+
  (Object.keys(b.differences||{}).length?'<p class="warn">Latest corrections differ from build · '+esc(JSON.stringify(b.differences))+'</p>':'')+
  (p?'<p class="warn">Proposed '+esc(p['proposed year'])+' · '+esc(p['prev TV'])+' → '+esc(p['next TV'])+'</p><button id="accept">Use proposed year</button>':'')+'</div>'+
- '<canvas id="plot" aria-label="Local time and space chart"></canvas><small><label><input type="checkbox" id="labels" '+(labels?'checked':'')+'> Labels</label>Drag to place · <span class="mono">● stored</span> · <span class="warn">○ draft</span></small>'+
+ '<output id="plotScope" for="band"></output><canvas id="plot" aria-label="Local time and space chart"></canvas><small><label><input type="checkbox" id="labels" '+(labels?'checked':'')+'> Labels</label>Drag to place · <span class="mono">● stored</span> · <span class="warn">○ draft</span></small>'+
  '<div class="bay"><h3>Time</h3><div class="grid">'+field('year','Year','number')+field('v2.yearTo','Date range end','number')+'<small id="calendar" class="full"></small><small id="range" class="full"></small>'+field('yearLabel','Display label','text',true)+rating(d,'v2.dateRating','Date')+field('v2.dateSource','Date source','text',false,'list="sources"')+'</div></div>'+
  '<datalist id="sources">'+options(['Story text','Tardis Wiki','AHistory','Owner','Inferred'])+'</datalist>'+
  '<div class="bay alt"><h3>Place</h3><div class="grid">'+field('location','Location','text',true,'list="places"')+field('y','Y coordinate','number')+'<label>Band<select id="band"><option value="">All bands</option>'+bands.map((x,i)=>'<option value="'+(i===16?13.15:i-3)+'">'+x+'</option>').join('')+'</select></label>'+rating(d,'v2.placeRating','Place')+field('v2.locationSource','Place source','text',false,'list="sources"')+'</div></div>'+
  '<div class="bay"><h3>Doctor’s timeline</h3><div class="grid">'+rating(d,'v2.orderRating','Order',b.fullTV)+
  (b.gold?'<small>'+(b['v2.fixedAnchor']?'Fixed anchor':'Protected order')+'</small>':'<label>Quick move<input id="target" list="targets" placeholder="Place after…"></label>')+
- '</div><h4>Anchor stories</h4>'+['After','Before'].map(side=>'<label>'+side+'<input id="'+side.toLowerCase()+'Beat" list="targets"></label><label><input type="checkbox" id="seamless'+side+'"> Seamless</label>').join('')+'<small id="bracket" style="display:block"></small></div>'+
+ '</div><h4>Anchor stories</h4>'+['Before','After'].map(side=>'<label>'+side+'<input id="'+side.toLowerCase()+'Beat" list="targets"></label><label><input type="checkbox" id="seamless'+side+'"> Seamless</label>').join('')+'<small id="bracket" style="display:block"></small></div>'+
  (advanced?advancedPanel(d):'')+
  '<div class="bay alt"><h3>Cast</h3><div class="grid">'+rating(d,'v2.castRating','Cast')+'<small>Friends, foes and monsters</small>'+(b.pass2?'<small class="full warn">Friends and foes are supplied separately by the pass 2 cast file.</small>':'')+field('friends','Friends','text',true,b.pass2?'readonly':'')+field('foes','Foes','text',true,b.pass2?'readonly':'')+field('monsters','Monsters','text',true)+'</div></div><div class="bay"><h3>Notes</h3><textarea aria-label="Notes" style="width:100%" id="f-note" data-field="note" rows="3">'+esc(d.note)+'</textarea></div>';
 
@@ -298,7 +310,14 @@ function detail(){
 
   $('skip').onclick=()=>{if(queued){skipped.add(current);refresh()}else{current=results[(results.indexOf(b)+1)%results.length]?.id;refresh(false)}};
  if(p)$('accept').onclick=()=>{change('year',+p['proposed year']);change('v2.yearFrom',null);change('v2.yearTo',null);neighbours();change('yearLabel','~'+p['proposed year']+' (order proxy)');change('v2.dateStatus','interpolated');change('dateConfidence','interpolated');change('v2.dateSource',p['prev TV']+' → '+p['next TV']+' (master order)');draw()};
- $('band').onchange=e=>{if(e.target.value)change('y',+e.target.value);draw()};
+ $('band').value=plotBands.get(current)??'';
+ $('band').onchange=e=>{
+  const value=e.target.value;
+  plotBands.set(current,value);
+  const y=({...b,...drafts.get(current)}).y;
+  if(value!=='' && (y==null||Math.max(-3,Math.floor(y))!==Math.floor(+value)))change('y',+value);
+  draw();
+ };
  $('detail').oninput=e=>{
   const n=e.target,k=n.dataset.field;if(!k)return;
   change(k,n.type==='number'?(n.value===''?null:n.valueAsNumber):n.value);
@@ -308,6 +327,12 @@ function detail(){
    const start=input('year').valueAsNumber;
    if(Number.isFinite(start))change('year',start);
    change('v2.yearFrom',null);neighbours();
+  }
+  if(k==='y'||k==='location'){
+   const y=input('y').valueAsNumber;
+   if($('band').value!==''&&Number.isFinite(y)&&Math.max(-3,Math.floor(y))!==Math.floor(+$('band').value)){
+    $('band').value='';plotBands.delete(current);
+   }
   }
   if(['year','y','location'].includes(k))draw();
  };
@@ -322,24 +347,39 @@ function draw(){
  const ctx=c.getContext('2d'),ratio=devicePixelRatio||1;
  c.width=w*ratio;c.height=h*ratio;ctx.scale(ratio,ratio);
  const centre=b.year??d.year??1970,span=Math.max(5,Math.abs(centre-2000)*.025);
- const band=$('band').value,low=band===''?-3:Math.floor(+band),high=band===''?14:low+1,step=band===''?4:.25;
- const X=t=>16+(w-32)*(.5+(t-centre)/(2*span)),Y=y=>9+(h-32)*(high-y)/(high-low);
-
- ctx.strokeStyle='#263b41';ctx.fillStyle='#94aeb1';ctx.font='10px monospace';
- for(let i=low;i<=high;i+=step){ctx.beginPath();ctx.moveTo(16,Y(i));ctx.lineTo(w-16,Y(i));ctx.stroke();ctx.fillText(i,1,Y(i)+3)}
+ const band=$('band'),focused=band.value!=='',base=Math.floor(+band.value);
+ // Older vortex positions extend below -3. Hide the neighbouring band's lower edge.
+ const low=!focused||base===-3?-4:base, high=focused?base+1:14;
+ const left=45,right=w-16,top=13,bottom=h-24;
+ const X=t=>left+(right-left)*(.5+(t-centre)/(2*span)),Y=y=>top+(bottom-top)*(high-y)/(high-low);
+ $('plotScope').textContent=band.selectedOptions[0].text+' · '+low+' ≤ Y < '+high+(focused?' · '+(18/(high-low))+'× vertical zoom':'');
+ ctx.font='10px monospace';
+ for(let j=0;j<=4;j++){
+  const i=low+(high-low)*j/4;
+  ctx.strokeStyle=focused?'#355865':'#263b41';ctx.fillStyle='#c2dae0';
+  ctx.beginPath();ctx.moveTo(left,Y(i));ctx.lineTo(right,Y(i));ctx.stroke();ctx.fillText(i,5,Y(i)+3);
+ }
  for(let i=-1;i<=1;i++){ctx.textAlign=i===-1?'left':i?'right':'center';const v=centre+i*span;ctx.fillText(Number(v.toPrecision(8)),X(v),h-5)}
+ const captions=[];
  function dot(a,r,color,ring=false){
-  if(a.year==null||a.y==null||a.y<low||a.y>high||Math.abs(a.year-centre)>span)return;
+  if(a.year==null||a.y==null||a.y<low||a.y>=high||Math.abs(a.year-centre)>span)return;
   ctx.beginPath();ctx.arc(X(a.year),Y(a.y),r,0,2*Math.PI);
-  if(labels&&!ring){ctx.fillStyle='#edf9ff';ctx.textAlign=X(a.year)>w/2?'right':'left';ctx.fillText(a.title.slice(0,28),X(a.year),Y(a.y)-7)}
+  if(labels&&!ring){
+   const text=a.title.slice(0,28), width=ctx.measureText(text).width;
+   const x=Math.max(left,Math.min(right-width,X(a.year)-width/2)), y=Y(a.y)-8;
+   if(y>10&&!captions.some(p=>Math.abs(y-p.y)<12 && x<p.end+4 && x+width+4>p.x)){
+    ctx.fillStyle='#edf9ff';ctx.textAlign='left';ctx.fillText(text,x,y);
+    captions.push({x,end:x+width,y});
+   }
+  }
   if(ring){ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}
  }
- for(const a of all)if(a.doctor===b.doctor)dot(a,2,'#557a8e');
+ for(const a of all)if(a!==b&&a.doctor===b.doctor)dot(a,2,'#557a8e');
  dot(b,5,'#73e4c5');dot(d,8,'#ffbf78',true);
  function drag(e){
   const rect=c.getBoundingClientRect(),clamp=x=>Math.max(0,Math.min(1,x));
-  change('year',+(centre+span*(2*clamp((e.clientX-rect.left-16)/(w-32))-1)).toFixed(3));
-  change('y',+(high-(high-low)*clamp((e.clientY-rect.top-9)/(h-32))).toFixed(2));change('v2.yearFrom',null);$('range').textContent=input('v2.yearTo').value?'Output midpoint · '+(input('year').valueAsNumber+input('v2.yearTo').valueAsNumber)/2:'Single date';draw()
+  change('year',+(centre+span*(2*clamp((e.clientX-rect.left-c.clientLeft-left)/(right-left))-1)).toFixed(3));
+  change('y',Math.min(high-.01,+(high-(high-low)*clamp((e.clientY-rect.top-c.clientTop-top)/(bottom-top))).toFixed(2)));change('v2.yearFrom',null);$('range').textContent=input('v2.yearTo').value?'Output midpoint · '+(input('year').valueAsNumber+input('v2.yearTo').valueAsNumber)/2:'Single date';draw()
  }
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag(e)};
  c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)};
@@ -367,7 +407,7 @@ async function save(edits,undo=false){
 }
 $('save').onclick=()=>drafts.has(current)?save({[current]:drafts.get(current)}):say('Edit a field first');
 $('undo').onclick=()=>save({},true);
-$('revert').onclick=()=>{drafts.delete(current);detail();render()};
+$('revert').onclick=()=>{plotBands.delete(current);drafts.delete(current);detail();render()};
 $('batch').onclick=()=>{
  if(!selected.size)return say('Tick beats or select all filtered rows first.');
  modal('Batch edit · '+selected.size,'<div class="row card"><select id="op"><option value="shift">Shift by years</option>'+options(['location','y','friends','foes','monsters'])+'</select><input class="grow" id="val" placeholder="New value"><button id="apply" class="primary">Apply to CSV</button></div><div id="diff"></div>');
