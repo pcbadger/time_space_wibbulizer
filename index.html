@@ -4939,7 +4939,7 @@
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
                 el("lineWidthToggle").parentElement.style.display="none";el("pulseSpeedSlider").max="15";updateSpeedLever();updateZFocusLabel();
-                buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.classList.add("state-highlight","tog-lit");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
             }
             function close(){
@@ -4953,7 +4953,7 @@
                 plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
                 plotPresentation=[];
                 const selected=getFilteredBeats().find(b=>b.beatId===prev);if(selected)updateInspector(selected);syncPlaybackUI();
-                buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="🧐";b.title="Zoom journey — follow the Doctor";b.setAttribute("aria-label",b.title);});
+                buttons.forEach(b=>{b.setAttribute("aria-pressed","false");b.classList.remove("state-highlight","tog-lit");b.textContent="🧐";b.title="Zoom journey — follow the Doctor";b.setAttribute("aria-label",b.title);});
                 updateEffectiveFocus();resizeAndRender();
             }
             buttons.forEach(b=>b.addEventListener("click",()=>session?close():open()));
