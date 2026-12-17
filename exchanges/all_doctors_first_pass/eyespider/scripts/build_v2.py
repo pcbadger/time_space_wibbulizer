@@ -527,6 +527,20 @@ for fname in sorted(out):
     json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
+# Resolve saved range and timeline constraints only after split beats and all
+# ordinary corrections exist. Keep the established audit and correction order.
+if any(field in ('v2.yearTo', 'v2.afterBeat', 'v2.beforeBeat', 'v2.seamlessAfter', 'v2.seamlessBefore')
+       for entries in CORR.values() for field, _ in entries):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'editor'))
+    from app import load_beats, resolve, project
+    flat = load_beats(Path(REPO))
+    resolve(flat)
+    for name in sorted({b['dataset'] for b in flat.values()}):
+        path = Path(OUT, name)
+        document = json.loads(path.read_text(encoding='utf-8'))
+        path.write_text(project(document, flat) + '\n', encoding='utf-8')
 assert applied_corr >= (set(CORR) - DROP_NEW), 'beat corrections not applied: %s' % (set(CORR) - DROP_NEW - applied_corr)
 import collections as _co
 _cl = _co.defaultdict(lambda: {'default': 0, 'deliberate': 0, 'locs': _co.Counter()})

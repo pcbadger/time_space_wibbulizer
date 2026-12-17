@@ -1,4 +1,4 @@
-"""Editor-only projections. Never change master positions or existing source claims."""
+"""Shared builder and editor projections. Never change master positions or existing source claims."""
 import json
 import re
 from collections import defaultdict
@@ -79,10 +79,10 @@ def resolve(beats):
                     continue
                 other = ('1b' if i == 0 else '2') if preset else b.get(LINKS[i]) or b['first' if i == 0 else 'last']
                 if other not in beats or beats[other]['group'] != b['group']:
-                    raise ValueError('Choose a valid seamless anchor')
+                    raise ValueError(b['id'] + ': Choose a valid seamless anchor')
                 x,y = beats[other]['slot'], b['slot']
                 if x is None or (x >= y if i == 0 else x <= y):
-                    raise ValueError('Choose seamless anchors in timeline order')
+                    raise ValueError(b['id'] + ': Choose seamless anchors in timeline order')
                 blocked[b['group']].append((min(x,y), max(x,y)))
     done = set()
     def slot(k, seen):
@@ -133,8 +133,6 @@ def project(document, beats, overlay=False):
                     v[k[3:]] = b[k]
                 else:
                     raw[k] = b[k]
-        if b['gold']:
-            v['orderRating'] = 'high'
         if b['midpoint'] is not None:
             v['yearFrom'] = b['v2.yearFrom'] if b['v2.yearFrom'] is not None else b['year']
             raw['year'] = b['midpoint']

@@ -15,6 +15,8 @@ import sys
 import tempfile
 import webbrowser
 import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deployment import snapshot, changes, publish
 from timeline import classify, is_anchor, resolve, project, RATINGS, LIMITS, LINKS, LEVELS
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -74,10 +76,15 @@ class Desk:
         self.proposals = {r["beat id"]: r for r in rows(root / DOC / "present_day_interp_v1.csv")}
         self.cast_fills = {r["beat id"] for r in rows(root / DOC / "pass2_cast_v1.csv")}
         latest = {}
-        for row in rows(self.csv):
+        line_numbers = {}
+        for number, row in enumerate(rows(self.csv), 2):
             k, field = row["beat id"], row["field"]
             if k in self.beats and field in FIELDS:
-                value = json.loads(row[HEADER[2]])
+                try:
+                    value = json.loads(row[HEADER[2]])
+                except json.JSONDecodeError as error:
+                    raise ValueError(f"Correction record {number}, {k} {field}: {error}") from error
+                line_numbers[k, field] = number
                 latest[k, field] = (value, row["reason"])
                 if row["reason"].startswith("[Desk "):
                     self.history.append([k, field, value, row["reason"]])
@@ -91,7 +98,14 @@ class Desk:
                     b.setdefault("original", {})[field] = b[field]
                     del b["differences"][field]
                     b[field] = value
-        resolve(self.beats)
+        try:
+            resolve(self.beats)
+        except (ValueError, TypeError) as error:
+            relevant = [f"{n}: {k} {field}" for (k, field), n in line_numbers.items()
+                        if latest[k, field][1].startswith("[Desk ") and
+                        field in (*LIMITS, *LINKS, "year", "mainlineOrder", "v2.seamlessBefore", "v2.seamlessAfter")]
+            raise ValueError(f"{error}\nCheck beat_corrections_v1.csv records (header = 1)\n" +
+                             "\n".join(relevant)) from error
         if not self.beats or not self.csv.exists():
             raise ValueError("Run from a full Graph Lord checkout with built data and corrections.")
 
@@ -102,7 +116,10 @@ class Desk:
     def check_branch(self):
         # The existing builder handles both top-level and v2.* fields in file order.
         if (self.root / ".git").exists():
-            branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=self.root, text=True).strip()
+            try:
+                branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=self.root, text=True).strip()
+            except (OSError, subprocess.CalledProcessError) as error:
+                raise ValueError("Cannot verify the work branch. Check Git is installed and on PATH.") from error
             if branch in ("", "main", "master"):
                 raise ValueError("Switch to a work branch before saving.")
 
@@ -215,22 +232,34 @@ class Desk:
             for k, b in self.beats.items():
                 for f in b.get("original", {}):
                     checks.setdefault((k, f), b[f])
+                # Compare saved constraints with their resolved output, including
+                # the original range start retained alongside the midpoint.
+                if b["midpoint"] is not None:
+                    start = b["v2.yearFrom"] if b["v2.yearFrom"] is not None else b["year"]
+                    checks[k, "v2.yearFrom"] = start
+                    checks[k, "year"] = b["midpoint"]
+                    checks[k, "yearLabel"] = "%s to %s (midpoint)" % (start, b["v2.yearTo"])
+                    checks[k, "v2.dateStatus"] = "interpolated"
+                    checks[k, "v2.dateSource"] = "Editor range midpoint"
+                    checks[k, "dateConfidence"] = "inferred"
+                if not b["gold"] and any(b.get(f) for f in (*LINKS, "v2.seamlessAfter", "v2.seamlessBefore")):
+                    checks[k, "mainlineOrder"] = b["slot"]
             conflicts = [[k, f, val, built.get(k, {}).get(f)] for (k, f), val in checks.items()
                          if k not in built or built[k][f] != val]
             resolve(built)
             out = io.BytesIO()
             with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
                 for path in (dest / "data").glob("doctor_[0-9][0-9].json"):
-                    doc = json.loads(path.read_text(encoding="utf-8-sig"))
-                    archive.writestr(path.name, project(doc, built))
+                    archive.writestr(path.name, path.read_bytes())
             self.archive = out.getvalue()
             audit = re.search(r"audit problems:\s*(\d+)", log)
             passed = bool(audit and audit[1] == "0" and not conflicts)
             pending = []
             if passed:
                 pending = [p.name for p in changes(self.root, self.archive)]
-                self.approved = (secrets.token_hex(16), expected)
-            return {"download": True, "ok": passed, "preview": self.approved[0] if passed else None, "changed": pending, "conflicts": conflicts,
+                if pending:
+                    self.approved = (secrets.token_hex(16), expected)
+            return {"download": True, "ok": passed, "preview": self.approved[0] if self.approved else None, "changed": pending, "conflicts": conflicts,
                     "log": (audit[0] if audit else "No audit count") + "\n" + log[-1500:]}
 
 
@@ -248,6 +277,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") != self.server.address:
             return self.send_error(403)
+        if getattr(self.server, "startup_error", None):
+            return self.send(self.server.startup_error, "text/plain", 409)
         if self.path.split("?")[0] == "/":
             page = Path(__file__).with_name("index.html").read_text(encoding="utf8")
             self.send(page.replace("__TOKEN__", TOKEN), "text/html")
@@ -272,6 +303,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host") != self.server.address or self.headers.get("X-Desk") != TOKEN:
             return self.send_error(403)
         try:
+            if getattr(self.server, "startup_error", None):
+                return self.send({"error": self.server.startup_error}, status=409)
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             if self.path == "/save":
                 self.send(self.server.desk.save(payload))
@@ -287,7 +320,11 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
-        server.desk = Desk(ROOT)
+        try:
+            server.desk = Desk(ROOT)
+        except ValueError as error:
+            server.startup_error = f"Editor paused. Correct the input and restart. No edits applied.\n{error}"
+            print(server.startup_error, flush=True)
         server.address = "127.0.0.1:%s" % server.server_port
         url = "http://" + server.address + "/"
         print("Graph Lord editor", url, flush=True)
