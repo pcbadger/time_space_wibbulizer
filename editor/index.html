@@ -31,14 +31,42 @@ dialog::backdrop{background:#050c10bf}pre{white-space:pre-wrap;overflow-wrap:any
 #msg{position:fixed;bottom:18px;left:18px;max-width:80%;background:#ffe0ac;color:#231909;padding:10px 15px;border-radius:6px;z-index:5}
 @media(max-width:1020px){main{height:calc(100dvh - 110px)}.extra{display:none}}
 @media(max-width:760px){main{display:block;height:auto}section{height:52vh}aside{border:0}nav{margin:0}header{padding:10px}#filters{padding:8px}#filters>*{max-width:125px;padding:5px}#filters input[type=search]{flex-basis:130px}#detail{overflow:visible}footer{position:sticky;bottom:0;background:#142329}}
+
+:root{--line:#484c52;--mint:#9cecff;--dim:#bec7d1;--warm:#ffcf86}
+body{background:#3b3e42;color:#f5f7fa;font-family:'Segoe UI',system-ui,sans-serif}
+header,#filters,footer{background:linear-gradient(#a5a9af,#8c9096 55%,#74787e);box-shadow:inset 0 2px #d4d6d8,inset 0 -3px #55585e;color:#111317}
+header{border-bottom:3px solid #a51621;padding:11px 16px}
+header label,h1 .dim{color:#16191c;font-weight:700}
+header label{letter-spacing:1px;text-transform:uppercase}
+header label select{width:auto;display:inline-block;margin:0;text-transform:none;letter-spacing:0}
+.logo,.tag,#download{background:#18090c;color:#ff6471;border:2px solid #b3182b;text-shadow:0 0 8px #ff324d88;box-shadow:inset 0 2px 5px #0009}
+#download{padding:6px;border-radius:5px;font-weight:bold}
+button,select,input,textarea,label select,label input:not([type=checkbox]){background:#1e2024;color:#ecf7ff;border-color:#101114;box-shadow:inset 0 2px 4px #0009,0 1px #fff4}
+button{background:linear-gradient(#555962,#24262b);box-shadow:inset 0 1px #fff6,0 3px 0 #121316}
+.primary,.primary:hover{background:#b52030;color:white;border-color:#740c12}
+#deploy,.danger{background:#df1228;color:white;box-shadow:inset 0 1px #ffb8ae,0 2px 1px #540009,0 0 10px #ee001a99;font-weight:800}
+aside,section{background:#25282c;border:5px solid #62666b}
+#detail{padding:12px;background:#373b40}
+#list,.card,canvas,dialog{background:#101419}
+canvas{box-shadow:inset 0 0 23px #00e5ff29;border:3px solid #090909}
+.bay{padding:12px;margin:10px 0;border-radius:9px;background:#25292e;border:1px solid #111317;box-shadow:inset 0 2px #ffffff28,0 2px 4px #0006}
+.bay.alt{background:#413335}
+h3{margin:0 0 10px;color:#fcdfae}
+h4{margin:12px 0 5px;border-top:1px solid #85888d;padding-top:8px}
+tr.selected td{border-block:2px solid #9cecff}
+td:nth-child(2) small{color:#eee}
+.unclassified{background:#79000b;animation:alert 2.5s ease-in-out infinite alternate}
+@keyframes alert{from{background:#51000b}to{background:#e01321}}
+@media(prefers-reduced-motion:reduce){.unclassified{animation:none}}
+@media(min-width:761px){body{display:flex;flex-direction:column;height:100dvh}main{height:auto;flex:1;min-height:0}}
 </style></head>
-<body><header><span class="logo">✦</span><h1>Graph Lord <span class="dim">/</span> Beat desk</h1><span class="tag">PRE-ALPHA</span>
-<nav><button id="queue">Review weak</button><button id="batch">Batch · 0</button><button id="history">Changes</button><button id="undo" disabled>Undo</button><button id="build">Preview build</button></nav></header>
+<body><header><span class="logo">✦</span><h1>Graph Lord <span class="dim">/</span> Beat desk</h1><span class="tag">PRE-ALPHA</span><label class="row">View <select id="sort" aria-label="Order"><option value="slot">Doctor’s timeline</option><option value="year">Calendar year</option><option value="master">Catalogue order</option></select></label>
+<nav><button id="queue">Review weak</button><button id="batch">Batch · 0</button><button id="history">Changes</button><button id="undo" disabled>Undo</button><button id="build">Preview build</button><button id="deploy" hidden>DEPLOY</button></nav></header>
 <main><section><div id="filters">
 <input type="search" id="q" placeholder="Search title, ID, media, place or cast" aria-label="Search">
 <select id="doctor" aria-label="Doctor"></select><select id="media" aria-label="Media"></select>
-<select id="date" aria-label="Date status"></select><select id="place" aria-label="Location status"></select>
-<select id="sort" aria-label="Order"><option value="slot">Doctor’s timeline</option><option value="year">Calendar year</option><option value="master">Catalogue order</option></select>
+<select id="date" aria-label="Date confidence"></select><select id="place" aria-label="Place confidence"></select><select id="order" aria-label="Timeline confidence"></select>
+
 <button id="clear">Clear</button></div>
 <div id="summary" class="row dim"></div><div id="list">Loading timeline…</div></section>
 <aside><div id="detail"></div><footer><input class="grow" id="reason" placeholder="Reason (optional)" aria-label="Reason"><a id="download" class="mono" title="Download this Doctor with saved edits">JSON ↓</a><button id="revert">Discard</button><button id="save" class="primary">Save edits</button></footer></aside></main>
@@ -48,10 +76,18 @@ dialog::backdrop{background:#050c10bf}pre{white-space:pre-wrap;overflow-wrap:any
 <script>
 'use strict';
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const params=new URLSearchParams(location.search), filters=['q','doctor','media','date','place','sort'];
+const params=new URLSearchParams(location.search), filters=['q','doctor','media','date','place','order','sort'];
 let state, all, byId, current, results, page=0, queued=params.has('weak'), timer, busy=false;
 const selected=new Set(), skipped=new Set(), drafts=new Map(), places=new Map(), size=120;
-const status=[['doctor','doctor','All Doctors'],['media','media','All media'],['date','v2.dateStatus','Date status'],['place','v2.locationStatus','Place status']];
+const status=[['doctor','doctor','All Doctors'],['media','media','All media'],['date','v2.dateRating','Date'],['place','v2.placeRating','Place'],['order','v2.orderRating','Timeline']];
+const levels=['high','medium','low','unknown'];
+let labels=false, ticket=null;
+const confidence=v=>levels.includes(v)?v:'unknown';
+function mediaStyle(media){
+ if(media.startsWith('Unclassified'))return 'class="unclassified"';
+ const hue={TV:192,Mini:225,Novel:48,Audio:277,Comic:144,'Short story':23,Footnote:320,Game:92,Live:5,Stage:170}[media]??210;
+ return 'style="background:hsl('+hue+' 41% 23%);box-shadow:inset 4px 0 hsl('+hue+' 78% 68%)"';
+}
 const bands=['Vortex','Pocket universe','Parallel Earth',"Totter’s Lane",'Greater London','Home Counties','England','United Kingdom','Europe','Earth','Orbit','Moon','Inner solar system','Outer solar system','Human worlds','Alien worlds','Gallifrey'];
 function say(s){$('msg').textContent=s;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,4800)}
 async function api(path,data){
@@ -60,12 +96,14 @@ async function api(path,data){
 }
 function options(values){return values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('')}
 function weak(b){return b.weak||/inferred|interpolat|placeholder|unknown/i.test(b['v2.dateStatus']||'')}
+const keyRating=k=>k.endsWith('Rating');
 function ingest(obj){
+ ticket=null;$('deploy').hidden=true;
  state=obj;all=obj.beats;byId=new Map(all.map(b=>[b.id,b]));
  for(const [id,k,label] of status){
   const v=state.loaded?$(id).value:params.get(id)||'';
-  const values=[...new Set(all.map(b=>b[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
-  $(id).innerHTML='<option value="">'+label+'</option>'+options(values);$(id).value=values.includes(v)?v:'';
+  const values=keyRating(k)?levels:[...new Set(all.map(b=>b[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+  $(id).innerHTML='<option value="">'+label+'</option>'+(keyRating(k)?values.map(v=>'<option value="'+v+'">'+label+' · '+v+'</option>').join(''):options(values));$(id).value=values.includes(v)?v:'';
  }
  places.clear();
  for(const b of all)if(b.location&&b.y!=null){
@@ -78,15 +116,17 @@ function ingest(obj){
 function sortMaster(a,b){return String(a.doctor).localeCompare(String(b.doctor),'en',{numeric:true})||(a.order??Infinity)-(b.order??Infinity)}
 function refresh(reset=true){
  const q=$('q').value.trim().toLowerCase(), k=$('sort').value;
- results=all.filter(b=>(!queued||(weak(b)&&!skipped.has(b.id)))&&status.every(([id,key])=>!$(id).value||b[key]===$(id).value)&&(q==='tv'?b.media==='TV':!q||[b.id,b.title,b.media,b.location,b.friends,b.foes,b.monsters].join(' ').toLowerCase().includes(q)));
+ results=all.filter(b=>(!queued||(weak(b)&&!skipped.has(b.id)))&&status.every(([id,key])=>!$(id).value||(keyRating(key)?confidence(b[key]):b[key])===$(id).value)&&(q==='tv'?b.media==='TV':!q||[b.id,b.title,b.media,b.location,b.friends,b.foes,b.monsters].join(' ').toLowerCase().includes(q)));
  const key=b=>k==='year'?(b.midpoint??b.year):b[k];
  results.sort((a,b)=>k==='master'?sortMaster(a,b):
   (k==='slot'?String(a.doctor).localeCompare(String(b.doctor),'en',{numeric:true}):0)||
   (key(a)??Infinity)-(key(b)??Infinity)||sortMaster(a,b));
- if(reset){page=0;current=results[0]?.id;}
  if(!results.some(b=>b.id===current))current=results[0]?.id;
- if(!reset)page=Math.max(0,Math.floor(results.findIndex(b=>b.id===current)/size));
+ page=Math.max(0,Math.floor(results.findIndex(b=>b.id===current)/size));
  render();detail();
+ const tr=$('list').querySelector?.('tr.selected');
+ if(tr)$('list').scrollTop+=tr.getBoundingClientRect().top-$('list').getBoundingClientRect().top-55;
+
 }
 function render(){
  const u=new URLSearchParams();for(const id of filters)if($(id).value)u.set(id,$(id).value);
@@ -96,8 +136,8 @@ function render(){
  $('prev').disabled=page===0;$('next').disabled=(page+1)*size>=results.length;
  $('prev').onclick=()=>jump(page-1);$('next').onclick=()=>jump(page+1);
  const scroll=$('list').scrollTop;
- $('list').innerHTML='<table><thead><tr><th><input type="checkbox" id="every" title="Select all filtered"></th><th>Story / Doctor</th><th>Year / label</th><th>Place / Y</th><th class="extra">Date / place status</th><th>Order</th></tr></thead><tbody>'+results.slice(page*size,(page+1)*size).map(b=>
- '<tr data-id="'+esc(b.id)+'" class="'+(b.id===current?'selected':'')+'"><td><input type="checkbox" aria-label="Select '+esc(b.id)+'" '+(selected.has(b.id)?'checked':'')+'></td><td>'+(drafts.has(b.id)?'● ':'')+esc(b.title)+'<small>'+esc(b.doctor)+' · '+esc(b.media)+'</small></td><td class="mono">'+esc(b.midpoint??b.year??'—')+'<small title="'+esc(b.yearLabel)+'">'+esc(b.yearLabel)+'</small></td><td>'+esc(b.location||'—')+'<small>Y '+esc(b.y)+'</small></td><td class="extra '+(weak(b)?'warn':'')+'">'+esc(b['v2.dateStatus'])+'<small>'+esc(b['v2.locationStatus'])+' · '+esc(b.dateConfidence)+'</small></td><td>'+(b.catalogueHint?'≈ ':'')+esc(b.slot??'—')+'<small>Cat. '+esc(b.order)+'</small></td></tr>').join('')+'</tbody></table>';
+ $('list').innerHTML='<table><thead><tr><th><input type="checkbox" id="every" title="Select all filtered"></th><th>Story / Doctor</th><th>Year / label</th><th>Place / Y</th><th class="extra">Date / place / order</th><th>Order</th></tr></thead><tbody>'+results.slice(page*size,(page+1)*size).map(b=>
+ '<tr data-id="'+esc(b.id)+'" class="'+(b.id===current?'selected':'')+'"><td><input type="checkbox" aria-label="Select '+esc(b.id)+'" '+(selected.has(b.id)?'checked':'')+'></td><td '+mediaStyle(b.media)+'>'+(drafts.has(b.id)?'● ':'')+esc(b.title)+'<small>'+esc(b.doctor)+' · '+esc(b.media)+'</small></td><td class="mono">'+esc(b.midpoint??b.year??'—')+'<small title="'+esc(b.yearLabel)+'">'+esc(b.yearLabel)+'</small></td><td>'+esc(b.location||'—')+'<small>Y '+esc(b.y)+'</small></td><td class="extra '+(weak(b)?'warn':'')+'">'+confidence(b['v2.dateRating'])+'<small>'+confidence(b['v2.placeRating'])+' · '+confidence(b['v2.orderRating'])+'</small></td><td>'+(b.catalogueHint?'≈ ':'')+esc(b.slot??'—')+'<small>Cat. '+esc(b.order)+'</small></td></tr>').join('')+'</tbody></table>';
  $('list').scrollTop=scroll;
  $('every').checked=results.length>0&&results.every(b=>selected.has(b.id));
  $('every').onchange=e=>{for(const b of results)e.target.checked?selected.add(b.id):selected.delete(b.id);render()};
@@ -112,6 +152,7 @@ function field(k,label,type='text',wide=false,attrs=''){
 }
 const input=k=>$('f-'+k);
 function change(k,v){
+ ticket=null;$('deploy').hidden=true;
  const b=byId.get(current), d=drafts.get(current)||{};
  if(v===b[k]||((b[k]??'')===''&&v===''))delete d[k];else d[k]=v;
  if(Object.keys(d).length)drafts.set(current,d);else drafts.delete(current);
@@ -124,9 +165,9 @@ function yearPreview(y){
  return Math.abs(y)+(y<0?' BCE':' CE');
 }
 function rating(d,k,label,locked=false){
- const levels=['high','medium','low','none'];
+
  return '<label>'+label+' confidence<select data-field="'+k+'" id="f-'+k+'" '+(locked?'disabled':'')+'>'+
- levels.map(x=>'<option '+((d[k]||'none')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+ levels.map(x=>'<option '+(confidence(d[k])===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
 }
 function detail(){
  const b=byId.get(current);$('save').disabled=!b||busy;
@@ -143,46 +184,71 @@ function detail(){
  (b.prior!=null?'<br>Before AHistory · '+esc(b.prior):'')+
  (Object.keys(b.differences||{}).length?'<p class="warn">Latest corrections differ from build · '+esc(JSON.stringify(b.differences))+'</p>':'')+
  (p?'<p class="warn">Proposed '+esc(p['proposed year'])+' · '+esc(p['prev TV'])+' → '+esc(p['next TV'])+'</p><button id="accept">Use proposed year</button>':'')+'</div>'+
- '<canvas id="plot" aria-label="Local time and space chart"></canvas><small>Drag to place · <span class="mono">● stored</span> · <span class="warn">○ draft</span></small>'+
- '<h3>Time</h3><div class="grid">'+field('year','Year','number')+field('yearLabel','Display label')+'<small id="calendar" class="full"></small>'+field('v2.yearFrom','Range start (optional)','number')+field('v2.yearTo','Range end','number')+'<small id="range" class="full"></small>'+rating(d,'v2.dateRating','Date')+field('v2.dateStatus','Date status','text',false,'list="statuses"')+field('v2.dateSource','Date source','text',true,'list="sources"')+'</div>'+
- '<datalist id="statuses">'+options(['sourced','inferred','interpolated','owner','unknown'])+'</datalist><datalist id="sources">'+options(['Story text','Tardis Wiki','AHistory','Owner','Inferred'])+'</datalist>'+
- '<h3>Place</h3><div class="grid">'+field('location','Location','text',true,'list="places"')+field('y','Y coordinate','number')+'<label>Band<select id="band"><option value="">Choose band</option>'+bands.map((x,i)=>'<option value="'+(i===16?13.15:i-3)+'">'+x+'</option>').join('')+'</select></label>'+rating(d,'v2.placeRating','Place')+field('v2.locationStatus','Place status','text',false,'list="statuses"')+field('v2.locationSource','Place source')+'</div>'+
- '<h3>Doctor’s timeline</h3><div class="grid">'+rating(d,'v2.orderRating','Order',b.gold)+
- (b.gold?'<small>Full TV episode · fixed anchor</small>':'<small>Relative to neighbouring stories</small>')+
- '<small class="full">'+(b.catalogueHint?'≈ Catalogue position only. ': 'Current slot · ')+esc(b.slot??'Unassigned')+'</small></div><fieldset style="border:0;padding:0;margin:0" '+(b.gold?'disabled':'')+'><div class="grid">'+field('mainlineOrder','Personal slot','number')+'<label>Move<select id="side"><option>After</option><option>Before</option></select></label><label class="full">Target by ID or title<input id="target" list="targets" placeholder="Find an ordered beat"></label></div><small id="neighbours"></small><h3>Between stories</h3><div class="grid"><label>After<input id="afterBeat" list="targets"></label><label>Before<input id="beforeBeat" list="targets"></label></div><small id="bracket"></small></fieldset>'+
- '<h3>Cast and notes</h3><div class="grid">'+(b.pass2?'<small class="full warn">Friends and foes are supplied separately by the pass 2 cast file.</small>':'')+field('friends','Friends','text',true,b.pass2?'readonly':'')+field('foes','Foes','text',true,b.pass2?'readonly':'')+field('monsters','Monsters','text',true)+'<label class="full">Notes<textarea id="f-note" data-field="note" rows="3">'+esc(d.note)+'</textarea></label></div>';
+ '<canvas id="plot" aria-label="Local time and space chart"></canvas><small><label><input type="checkbox" id="labels" '+(labels?'checked':'')+'> Labels</label>Drag to place · <span class="mono">● stored</span> · <span class="warn">○ draft</span></small>'+
+ '<div class="bay"><h3>Time</h3><div class="grid">'+field('year','Year','number')+field('v2.yearTo','Date range end','number')+'<small id="calendar" class="full"></small><small id="range" class="full"></small>'+field('yearLabel','Display label','text',true)+rating(d,'v2.dateRating','Date')+field('v2.dateSource','Date source','text',false,'list="sources"')+'</div></div>'+
+ '<datalist id="sources">'+options(['Story text','Tardis Wiki','AHistory','Owner','Inferred'])+'</datalist>'+
+ '<div class="bay alt"><h3>Place</h3><div class="grid">'+field('location','Location','text',true,'list="places"')+field('y','Y coordinate','number')+'<label>Band<select id="band"><option value="">All bands</option>'+bands.map((x,i)=>'<option value="'+(i===16?13.15:i-3)+'">'+x+'</option>').join('')+'</select></label>'+rating(d,'v2.placeRating','Place')+field('v2.locationSource','Place source','text',false,'list="sources"')+'</div></div>'+
+ '<div class="bay"><h3>Doctor’s timeline</h3><div class="grid">'+rating(d,'v2.orderRating','Order',b.gold)+
+ (b.gold?'<small>Full TV episode · fixed anchor</small>':'<label>Quick move<input id="target" list="targets" placeholder="Place after…"></label>')+
+ '</div><h4>Anchor stories</h4>'+['After','Before'].map(side=>'<label>'+side+'<input id="'+side.toLowerCase()+'Beat" list="targets"></label><label><input type="checkbox" id="seamless'+side+'"> Seamless</label>').join('')+'<small id="bracket" style="display:block"></small></div>'+
+ '<div class="bay alt"><h3>Cast</h3><div class="grid">'+rating(d,'v2.castRating','Cast')+'<small>Friends, foes and monsters</small>'+(b.pass2?'<small class="full warn">Friends and foes are supplied separately by the pass 2 cast file.</small>':'')+field('friends','Friends','text',true,b.pass2?'readonly':'')+field('foes','Foes','text',true,b.pass2?'readonly':'')+field('monsters','Monsters','text',true)+'</div></div><div class="bay"><h3>Notes</h3><textarea aria-label="Notes" style="width:100%" id="f-note" data-field="note" rows="3">'+esc(d.note)+'</textarea></div>';
+
  $('detail').scrollTop=0;
  const ordered=group.filter(x=>x.id!==current&&x.slot!=null).sort((a,b)=>a.slot-b.slot);
- const name=x=>x.id+' · '+x.title;
- $('targets').innerHTML=options(ordered.map(name));
- function lookup(v){return ordered.find(x=>x.id===v||name(x)===v)}
- function neighbours(){
-  const n=input('mainlineOrder').valueAsNumber;
-  $('neighbours').textContent=Number.isFinite(n)?(ordered.filter(x=>x.slot<n).at(-1)?.title||'Start')+' → here → '+(ordered.find(x=>x.slot>n)?.title||'End'):'Unassigned · '+ordered.length+' ordered neighbours';
-  const a=lookup($('afterBeat').value),z=lookup($('beforeBeat').value);
-  $('bracket').textContent=a&&z&&a.slot<z?'Output slot · '+(a.slot+z.slot)/2+((a.catalogueHint||z.catalogueHint)?' (catalogue-based)':''):'Both bounds override the manual slot. Clear both to return to manual.';
-  const l=input('v2.yearFrom').valueAsNumber,h=input('v2.yearTo').valueAsNumber;
-  $('range').textContent=l<=h?'Output midpoint · '+(l/2+h/2)+' (range overrides year)':'Clear both ends to use the single year.';
+ const title=x=>x.title.replace(/^.*?\s+-\s*/, '').trim();
+ const counts=new Map(), local=new Map(), lookupMap=new Map();
+ for(const x of all){const t=title(x);counts.set(t,(counts.get(t)||0)+1);if(x.doctor===b.doctor)local.set(t,(local.get(t)||0)+1)}
+ for(const x of ordered){
+  const t=title(x);let label=t;
+  if(counts.get(t)>1)label+=' - '+(x.doctor.match(/\d+/)?.[0]||x.doctor);
+  if(local.get(t)>1)label+=' - '+(x.location||'Unknown')+' - '+(x.midpoint??x.year??'Unknown');
+  if(lookupMap.has(label))label+=' ['+x.id+']';
+  lookupMap.set(label,x);
  }
- for(const key of ['afterBeat','beforeBeat']){
-  const el=$(key),v=d['v2.'+key];el.value=lookup(v)?name(lookup(v)):v||'';
+ const lookup=v=>lookupMap.get(v)||ordered.find(x=>x.id===v);
+ const name=id=>[...lookupMap].find(([,x])=>x.id===id)?.[0]||'';
+ $('targets').innerHTML=options([...lookupMap.keys()]);
+ if(d['v2.yearFrom']!=null&&d['v2.yearTo']!=null&&!drafts.get(current)?.hasOwnProperty('year'))input('year').value=d['v2.yearFrom'];
+ function neighbours(){
+  const l=input('year').valueAsNumber,h=input('v2.yearTo').valueAsNumber;
+  $('range').textContent=Number.isNaN(h)?'Single date':l<=h?'Output midpoint · '+(l/2+h/2):'End must follow start';
+  const x=lookup($('afterBeat').value||b.first),z=lookup($('beforeBeat').value||b.last);
+  $('bracket').textContent=b.gold?'Fixed TV order · mark uninterrupted connections here.':x&&z?'Bounds · '+title(x)+' → '+title(z):'Choose two ordered stories';
+ }
+ for(const side of ['After','Before']){
+  const key=side.toLowerCase()+'Beat',el=$(key),flag=$('seamless'+side),preset=b['locked'+side];
+  const v=preset?(side==='After'?'1b':'2'):d['v2.'+key];
+  el.value=name(v)||v||'';el.placeholder=name(side==='After'?b.first:b.last);
+  flag.checked=preset||!!d['v2.seamless'+side];flag.disabled=el.disabled=!!preset;
+  flag.onchange=()=>change('v2.seamless'+side,flag.checked);
   el.oninput=()=>{change('v2.'+key,lookup(el.value)?.id||el.value||null);neighbours()};
  }
- $('target').onchange=$('side').onchange=()=>{
+ if(!b.gold)$('target').oninput=()=>{
   const x=lookup($('target').value);if(!x)return;
-  const v=x.slot, right=$('side').value==='After';
-  const other=right?ordered.find(a=>a.slot>v):ordered.filter(a=>a.slot<v).at(-1);
-  change('mainlineOrder',other?(v+other.slot)/2:v+(right?1:-1));neighbours()
+  const next=ordered.find(a=>a.slot>x.slot),slot=next?(x.slot+next.slot)/2:x.slot+1;
+  if(b.blocked.some(([lo,hi])=>lo<slot&&slot<hi)){say('That connection is seamless');$('target').value='';return}
+  for(const side of ['After','Before']){
+   const el=$(side.toLowerCase()+'Beat');el.value='';el.oninput();
+   const flag=$('seamless'+side);flag.checked=false;flag.onchange()
+  }
+  change('mainlineOrder',slot);$('bracket').textContent='Pending immediately after '+title(x)+' · Save edits to apply';
  };
+ $('labels').onchange=e=>{labels=e.target.checked;draw()};
+ for(const n of [input('year'),input('v2.yearTo')])n.addEventListener('wheel',e=>{if(document.activeElement===n)e.preventDefault()},{passive:false});
+
   $('skip').onclick=()=>{if(queued){skipped.add(current);refresh()}else{current=results[(results.indexOf(b)+1)%results.length]?.id;refresh(false)}};
- if(p)$('accept').onclick=()=>{change('year',+p['proposed year']);change('yearLabel','~'+p['proposed year']+' (order proxy)');change('v2.dateStatus','interpolated');change('dateConfidence','interpolated');change('v2.dateSource',p['prev TV']+' → '+p['next TV']+' (master order)');draw()};
- $('band').onchange=e=>{if(e.target.value){change('y',+e.target.value);draw()}};
+ if(p)$('accept').onclick=()=>{change('year',+p['proposed year']);change('v2.yearFrom',null);change('v2.yearTo',null);neighbours();change('yearLabel','~'+p['proposed year']+' (order proxy)');change('v2.dateStatus','interpolated');change('dateConfidence','interpolated');change('v2.dateSource',p['prev TV']+' → '+p['next TV']+' (master order)');draw()};
+ $('band').onchange=e=>{if(e.target.value)change('y',+e.target.value);draw()};
  $('detail').oninput=e=>{
   const n=e.target,k=n.dataset.field;if(!k)return;
   change(k,n.type==='number'?(n.value===''?null:n.valueAsNumber):n.value);
   if(k==='location'&&places.get(n.value)!=null)change('y',places.get(n.value));
-  if(k==='v2.dateSource'&&['Story text','Tardis Wiki','AHistory','Owner','Inferred'].includes(n.value))change('v2.dateStatus',({Owner:'owner',Inferred:'inferred'})[n.value]||'sourced');
-  if(['mainlineOrder','v2.yearFrom','v2.yearTo'].includes(k))neighbours();
+  if(['v2.dateSource','v2.locationSource'].includes(k)&&['Story text','Tardis Wiki','AHistory','Owner','Inferred'].includes(n.value))change(k.replace('Source','Status'),({Owner:'owner',Inferred:'inferred'})[n.value]||'sourced');
+  if(k==='year'||k==='v2.yearTo'){
+   const start=input('year').valueAsNumber;
+   if(Number.isFinite(start))change('year',start);
+   change('v2.yearFrom',null);neighbours();
+  }
   if(['year','y','location'].includes(k))draw();
  };
  neighbours();draw();$('save').textContent='Save edits'+(drafts.has(current)?' · '+Object.keys(drafts.get(current)).length:'');
@@ -196,13 +262,16 @@ function draw(){
  const ctx=c.getContext('2d'),ratio=devicePixelRatio||1;
  c.width=w*ratio;c.height=h*ratio;ctx.scale(ratio,ratio);
  const centre=b.year??d.year??1970,span=Math.max(5,Math.abs(centre-2000)*.025);
- const X=t=>16+(w-32)*(.5+(t-centre)/(2*span)),Y=y=>9+(h-32)*(14-y)/17;
+ const band=$('band').value,low=band===''?-3:Math.floor(+band),high=band===''?14:low+1,step=band===''?4:.25;
+ const X=t=>16+(w-32)*(.5+(t-centre)/(2*span)),Y=y=>9+(h-32)*(high-y)/(high-low);
+
  ctx.strokeStyle='#263b41';ctx.fillStyle='#94aeb1';ctx.font='10px monospace';
- for(let i=-3;i<=14;i+=4){ctx.beginPath();ctx.moveTo(16,Y(i));ctx.lineTo(w-16,Y(i));ctx.stroke();ctx.fillText(i,1,Y(i)+3)}
+ for(let i=low;i<=high;i+=step){ctx.beginPath();ctx.moveTo(16,Y(i));ctx.lineTo(w-16,Y(i));ctx.stroke();ctx.fillText(i,1,Y(i)+3)}
  for(let i=-1;i<=1;i++){ctx.textAlign=i===-1?'left':i?'right':'center';const v=centre+i*span;ctx.fillText(Number(v.toPrecision(8)),X(v),h-5)}
  function dot(a,r,color,ring=false){
-  if(a.year==null||a.y==null||Math.abs(a.year-centre)>span)return;
+  if(a.year==null||a.y==null||a.y<low||a.y>high||Math.abs(a.year-centre)>span)return;
   ctx.beginPath();ctx.arc(X(a.year),Y(a.y),r,0,2*Math.PI);
+  if(labels&&!ring){ctx.fillStyle='#edf9ff';ctx.textAlign=X(a.year)>w/2?'right':'left';ctx.fillText(a.title.slice(0,28),X(a.year),Y(a.y)-7)}
   if(ring){ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}
  }
  for(const a of all)if(a.doctor===b.doctor)dot(a,2,'#557a8e');
@@ -210,7 +279,7 @@ function draw(){
  function drag(e){
   const rect=c.getBoundingClientRect(),clamp=x=>Math.max(0,Math.min(1,x));
   change('year',+(centre+span*(2*clamp((e.clientX-rect.left-16)/(w-32))-1)).toFixed(3));
-  change('y',+(14-17*clamp((e.clientY-rect.top-9)/(h-32))).toFixed(2));draw()
+  change('y',+(high-(high-low)*clamp((e.clientY-rect.top-9)/(h-32))).toFixed(2));change('v2.yearFrom',null);$('range').textContent=input('v2.yearTo').value?'Output midpoint · '+(input('year').valueAsNumber+input('v2.yearTo').valueAsNumber)/2:'Single date';draw()
  }
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag(e)};
  c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)};
@@ -241,7 +310,7 @@ $('undo').onclick=()=>save({},true);
 $('revert').onclick=()=>{drafts.delete(current);detail();render()};
 $('batch').onclick=()=>{
  if(!selected.size)return say('Tick beats or select all filtered rows first.');
- modal('Batch edit · '+selected.size,'<div class="row card"><select id="op"><option value="shift">Shift by years</option>'+options(['location','y','v2.dateStatus','v2.locationStatus','friends','foes','monsters'])+'</select><input class="grow" id="val" placeholder="New value"><button id="apply" class="primary">Apply to CSV</button></div><div id="diff"></div>');
+ modal('Batch edit · '+selected.size,'<div class="row card"><select id="op"><option value="shift">Shift by years</option>'+options(['location','y','friends','foes','monsters'])+'</select><input class="grow" id="val" placeholder="New value"><button id="apply" class="primary">Apply to CSV</button></div><div id="diff"></div>');
  let edits;
  function preview(){
   const f=$('op').value,v=$('val').value,rows=[];edits={};
@@ -250,8 +319,8 @@ $('batch').onclick=()=>{
     const b=byId.get(id);if(b.pass2&&['friends','foes'].includes(f))continue;let patch;
     if(f==='shift'){
      if(!Number.isFinite(b.year)||+v===0)continue;
-     const year=+(b.year+Number(v)).toFixed(8);
-     patch={year,yearLabel:'~'+year+' (manual shift)',dateConfidence:'inferred','v2.dateStatus':'inferred','v2.dateSource':'Manual shift from '+b.year};
+     const year=+((b['v2.yearFrom']??b.year)+Number(v)).toFixed(8);
+     patch={year,...(b['v2.yearTo']!=null?{'v2.yearFrom':null,'v2.yearTo':+(b['v2.yearTo']+Number(v)).toFixed(8)}:{}),yearLabel:'~'+year+' (manual shift)',dateConfidence:'inferred','v2.dateStatus':'inferred','v2.dateSource':'Manual shift from '+b.year};
     }else if(f==='location'&&places.get(v)!=null)patch={location:v,y:places.get(v)};
     else patch={[f]:f==='y'?+v:v};
     for(const [k,value] of Object.entries(patch))if(value!==b[k]){
@@ -264,12 +333,26 @@ $('batch').onclick=()=>{
  $('val').oninput=preview;$('op').onchange=()=>{$('val').value='';preview()};$('apply').onclick=()=>save(edits);preview()
 };
 $('history').onclick=()=>modal('Changes and audit','<h3>Current session</h3>'+table(['ID','Field','Before','After','Reason'],state.changes.slice().reverse())+'<h3>Latest 200 editor rows</h3>'+table(['ID','Field','Value','Reason'],state.history.slice().reverse()));
+function confirmDeploy(){
+ if(!ticket)return;
+ modal('are you sure?', '<p>Archive all local JSON and replace changed Doctor files with this preview?</p><div class="row"><button id="no">No</button><button class="danger" id="yes">Yes</button></div>');
+ $('no').onclick=()=>$('modal').close();
+ $('yes').onclick=async()=>{
+  $('yes').disabled=true;
+  try{const r=await api('deploy',{preview:ticket,confirm:'yes'});modal('Deployed','<p>'+r.changed.length+' files updated. Backup · '+esc(r.backup)+'</p>')}
+  catch(e){modal('Deployment stopped',esc(e.message))}
+  finally{ticket=null;$('deploy').hidden=true}
+ };
+}
+$('deploy').onclick=confirmDeploy;
 $('build').onclick=async()=>{
- if(busy)return;busy=true;
+ if(drafts.size)return say('Save or discard drafts before previewing.');
+ if(busy)return;busy=true;ticket=null;$('deploy').hidden=true;
  modal('Preview build','<p>Building saved corrections in a temporary directory…</p>');
  try{
   const result=await api('preview',{});
   $('body').innerHTML='<h3>'+(result.ok?'Build passed':'Check the build')+'</h3>'+(result.download?'<a class="mono" href="/build.zip">Download rebuilt Doctor JSON files ↓</a>':'')+'<pre>'+esc(result.log)+'</pre>'+table(['ID','Field','Expected','Built'],result.conflicts||[]);
+  if(result.ok&&!drafts.size){ticket=result.preview;$('deploy').hidden=false;$('body').insertAdjacentHTML('afterbegin','<button class="danger" id="goDeploy">DEPLOY</button> '+result.changed.length+' changed files');$('goDeploy').onclick=confirmDeploy}
  }catch(e){$('body').textContent=e.message}finally{busy=false}
 };
 $('queue').onclick=()=>{queued=!queued;skipped.clear();refresh()};
