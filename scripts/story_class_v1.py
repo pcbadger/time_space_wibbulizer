@@ -247,6 +247,8 @@ def main():
     tx = text_sources(todo)
     for r in rows:
         if r["setting"] != "unknown": continue
+        # a text file is matched by title only, so it is used only for prose-type stories; a TV story or a footnote beat sharing a title with a short story is not that story (spot-check, 18 Dec 2026)
+        if not any(w in r["media"].lower() for w in ("short story", "prose", "novel")): continue
         hits = tx.get(norm(r["title"]))
         if not hits: continue
         lab, body = max(hits, key=lambda h: len(h[1]))
