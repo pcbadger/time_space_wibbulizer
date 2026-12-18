@@ -341,33 +341,29 @@
         }
         /* Experimental vertical lever: one 3D assembly, with the ball attached to
            the rod tip. The transparent native thumb still handles input. */
-        #magnifyTrack { perspective: 190px; perspective-origin: 50% 50%; }
+        /* Vertical prototype: projected 3D rod, screen-facing round ball.
+           The ball is anchored to the native thumb centre, not tilted with the rod. */
+        #magnifyTrack { perspective:190px; perspective-origin:50% 50%; }
         #magnifyTrack .magnify-lever-slot { overflow:visible; }
         #magnifyTrack .magnify-lever-shaft {
-            inset:auto;
-            left:50%;
-            bottom:50%;
-            width:9px;
-            height:var(--lever-3d-length, 80px);
+            inset:auto; left:50%; bottom:50%; width:9px;
+            height:var(--lever-3d-length, 0px);
             transform-origin:50% 100%;
-            transform:translateX(-50%) rotate(var(--lever-3d-direction, 0deg)) rotateX(var(--lever-3d-angle, 75deg));
-            transform-style:preserve-3d;
-            filter:drop-shadow(2px 2px 2px #0008);
+            transform:translateX(-50%) rotate(var(--lever-3d-direction, 0deg)) rotateX(var(--lever-3d-angle, 0deg));
             background:linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
             border-radius:4px;
+            filter:drop-shadow(2px 2px 2px #0008);
         }
-        #magnifyTrack .magnify-lever-shaft::after {
-            content:"";
-            position:absolute;
-            top:-12px; left:50%; right:auto; bottom:auto;
-            width:24px; height:24px;
-            transform:translateX(-50%) rotateX(calc(-1 * var(--lever-3d-angle, 75deg)));
+        #magnifyTrack .magnify-lever-shaft::after { content:none; }
+        #magnifyTrack::after {
+            content:""; position:absolute; z-index:2; pointer-events:none;
+            left:50%; top:var(--lever-position, 50%);
+            width:24px; height:24px; box-sizing:border-box;
+            transform:translate(-50%,-50%) scale(var(--lever-knob-scale,1));
             border:1px solid color-mix(in srgb,var(--seam-accent),black 45%);
             border-radius:50%;
             background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--seam-accent),white 55%),var(--seam-accent) 32%,color-mix(in srgb,var(--seam-accent),black 68%) 100%);
             box-shadow:0 3px 4px #0009;
-            clip-path:none;
-            -webkit-mask-image:none; mask-image:none;
         }
         #magnifyTrack input::-webkit-slider-thumb { opacity:0; }
         #magnifyTrack input::-moz-range-thumb { opacity:0; }
@@ -1506,24 +1502,16 @@
             const farSide=position>length/2;
             track.style.setProperty("--lever-position",position+"px");
             if (track.id === "magnifyTrack") {
-                // Project a rod from the centre. The native slider controls the angle;
-                // rod and ball share a transform so they cannot visually separate.
-                const halfReach=Math.max(1,(length-24)/2);
                 const projected=Math.abs(position-length/2);
-                const rodLength=Math.max(1,length/2-12);
                 const perspective=190;
-                // Perspective projection for a rotated vertical segment:
-                // screenLength = L*cos(a)*P/(P-L*sin(a)).
-                let low=0,high=Math.PI/2;
-                for(let i=0;i<24;i++){
-                    const mid=(low+high)/2;
-                    const apparent=rodLength*Math.cos(mid)*perspective/(perspective-rodLength*Math.sin(mid));
-                    if(apparent>projected)low=mid;else high=mid;
-                }
-                const angle=(low+high)/2*180/Math.PI;
+                // Keep the projected rod endpoint exactly at the visible ball.
+                // A shorter physical rod at the centre avoids excessive depth.
+                const angle=(1-reach)*65*Math.PI/180;
+                const rodLength=projected*perspective/
+                    Math.max(1,perspective*Math.cos(angle)+projected*Math.sin(angle));
                 track.style.setProperty("--lever-3d-length",rodLength+"px");
-                track.style.setProperty("--lever-3d-angle",angle+"deg");
-                track.style.setProperty("--lever-3d-direction",position>length/2?"180deg":"0deg");
+                track.style.setProperty("--lever-3d-angle",(angle*180/Math.PI)+"deg");
+                track.style.setProperty("--lever-3d-direction",farSide?"180deg":"0deg");
             }
 
             // Stronger fading as the lever extends, while the knob end remains opaque.
