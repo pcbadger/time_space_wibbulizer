@@ -369,6 +369,55 @@
         }
         #magnifyTrack input::-webkit-slider-thumb { opacity:0; }
         #magnifyTrack input::-moz-range-thumb { opacity:0; }
+        /* Temporary side-by-side 3D lever lighting comparison; isolated from app controls. */
+        #leverLightingLab[hidden] { display:none; }
+        #leverLightingLab { position:fixed; right:14px; bottom:14px; z-index:90; padding:12px 16px;
+            border:2px solid var(--control-rim); border-radius:12px; background:var(--panel-bg);
+            color:var(--text-primary); box-shadow:0 8px 32px #000c; }
+        #leverLightingLab .lab-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; font:700 12px sans-serif; margin-bottom:8px; }
+        #leverLightingLab .lab-close { cursor:pointer; border:1px solid var(--control-rim); padding:1px 7px; border-radius:5px; background:var(--control-finish); color:inherit; }
+        #leverLightingLab .lab-row { display:flex; gap:22px; justify-content:center; }
+        #leverLightingLab .lab-item { display:flex; flex-direction:column; align-items:center; gap:7px; font:11px sans-serif; }
+        #leverLightingLab .lab-item > span { white-space:nowrap; }
+        #leverLightingLab .lab-track { flex:none; height:180px; width:32px; perspective:190px; perspective-origin:50% 50%; }
+        #leverLightingLab .lab-track .magnify-lever-slot { overflow:visible; }
+        #leverLightingLab .lab-track .magnify-lever-shaft {
+            inset:auto; left:50%; bottom:50%; width:20px; height:var(--lever-3d-length,0px);
+            transform-origin:50% 100%;
+            transform:translateX(-50%) rotate(var(--lever-3d-direction,0deg)) rotateX(var(--lever-3d-angle,0deg));
+            clip-path:polygon(37% 100%,63% 100%,calc(50% + var(--lever-3d-tip-half,6px)) 0,calc(50% - var(--lever-3d-tip-half,6px)) 0);
+            border-radius:4px;
+            background:linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
+        }
+        #leverLightingLab .lab-track .magnify-lever-shaft::after { content:none; }
+        #leverLightingLab .lab-track::after {
+            content:""; position:absolute; z-index:2; pointer-events:none; left:50%; top:var(--lever-position,50%);
+            width:24px; height:24px; box-sizing:border-box;
+            transform:translate(-50%,-50%) scale(var(--lever-3d-knob-scale,1.2));
+            border:1px solid color-mix(in srgb,var(--seam-accent),black 45%); border-radius:50%;
+            background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--seam-accent),white 55%),var(--seam-accent) 32%,color-mix(in srgb,var(--seam-accent),black 68%) 100%);
+            box-shadow:0 3px 4px #0009;
+        }
+        #leverLightingLab .lab-track input::-webkit-slider-thumb { opacity:0; }
+        #leverLightingLab .lab-track input::-moz-range-thumb { opacity:0; }
+        /* A: darkening painted onto the rod, following its 3D rotation. */
+        #leverLightingLab .lab-gradient .magnify-lever-shaft,
+        #leverLightingLab .lab-combined .magnify-lever-shaft {
+            background:linear-gradient(to top,#080a0ef2 0%,transparent 82%),
+                linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
+        }
+        /* B: stationary recessed shadow at the pivot, independent of rod length. */
+        #leverLightingLab .lab-shadow .magnify-lever-slot::after,
+        #leverLightingLab .lab-combined .magnify-lever-slot::after {
+            content:""; position:absolute; left:50%; top:50%; width:30px; height:38px;
+            transform:translate(-50%,-50%); pointer-events:none; border-radius:50%;
+            background:radial-gradient(ellipse,#000e 0%,#0009 30%,transparent 75%);
+            z-index:1;
+        }
+        #leverLightingLab .lab-combined .magnify-lever-shaft {
+            background:linear-gradient(to top,#080a0eb8 0%,transparent 85%),
+                linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
+        }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
             --lever-knob-rim: color-mix(in srgb, var(--seam-accent), black 45%);
@@ -1130,6 +1179,16 @@
                     </div>
                 </div>
 
+                <!-- Temporary lever lighting comparison: independent test sliders. -->
+                <section id="leverLightingLab" aria-label="Lever lighting comparison">
+                    <div class="lab-heading"><span>LEVER LIGHTING TEST</span><button type="button" class="lab-close" id="closeLeverLab" aria-label="Close lever lighting test">×</button></div>
+                    <div class="lab-row">
+                        <label class="lab-item"><span>A · Gradient</span><div id="labGradientTrack" class="magnify-lever-track lab-track lab-gradient"><span class="magnify-lever-slot"><span class="magnify-lever-shaft"></span></span><input type="range" min="0" max="100" value="75" aria-label="Gradient lever test"></div></label>
+                        <label class="lab-item"><span>B · Shadow</span><div id="labShadowTrack" class="magnify-lever-track lab-track lab-shadow"><span class="magnify-lever-slot"><span class="magnify-lever-shaft"></span></span><input type="range" min="0" max="100" value="75" aria-label="Pivot shadow lever test"></div></label>
+                        <label class="lab-item"><span>C · Both</span><div id="labCombinedTrack" class="magnify-lever-track lab-track lab-combined"><span class="magnify-lever-slot"><span class="magnify-lever-shaft"></span></span><input type="range" min="0" max="100" value="75" aria-label="Combined lighting lever test"></div></label>
+                    </div>
+                </section>
+
                 <!-- CRT / Flat-Panel Display Well -->
                 <div class="crt-housing rounded-xl p-1 flex-1 min-w-0 flex flex-col relative overflow-hidden">
                     <div class="coral-sticky-note pointer-events-none absolute top-1.5 right-2 z-20 w-9 h-10 bg-amber-200/90 border border-amber-500/70 rounded-xs shadow-md p-0.5 rotate-2">
@@ -1532,6 +1591,34 @@
             track.style.setProperty("--shaft-left-inset",(farSide?6:knobInset)+"px");
             track.style.setProperty("--shaft-right-inset",(farSide?knobInset:6)+"px");
         }
+
+        // Comparison levers have no effect on the graph or real console controls.
+        function syncLeverLab(track) {
+            const slider=track.querySelector("input");
+            const travel=Number(slider.value)/100;
+            const length=track.clientHeight;
+            const position=12+(1-travel)*Math.max(0,length-24);
+            const reach=Math.min(1,Math.abs(position-length/2)/Math.max(1,(length-24)/2));
+            const projected=Math.abs(position-length/2);
+            const angle=(1-reach)*65*Math.PI/180;
+            const perspective=190;
+            const rodLength=projected*perspective/
+                Math.max(1,perspective*Math.cos(angle)+projected*Math.sin(angle));
+            track.style.setProperty("--lever-position",position+"px");
+            track.style.setProperty("--lever-3d-length",rodLength+"px");
+            track.style.setProperty("--lever-3d-angle",(angle*180/Math.PI)+"deg");
+            track.style.setProperty("--lever-3d-direction",position>length/2?"180deg":"0deg");
+            track.style.setProperty("--lever-3d-tip-half",(4+5*reach)+"px");
+            track.style.setProperty("--lever-3d-knob-scale",String(1.2+0.12*reach));
+        }
+        for(const id of ["labGradientTrack","labShadowTrack","labCombinedTrack"]) {
+            const track=document.getElementById(id);
+            track.querySelector("input").addEventListener("input",()=>syncLeverLab(track));
+            syncLeverLab(track);
+        }
+        document.getElementById("closeLeverLab").addEventListener("click",()=>{
+            document.getElementById("leverLightingLab").hidden=true;
+        });
 
         function updateSpeedLever() {
             const slider = document.getElementById("pulseSpeedSlider");
