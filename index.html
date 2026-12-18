@@ -136,10 +136,11 @@
             box-shadow:0 8px 32px #000c; font:12px system-ui,sans-serif; }
         #buttonStyleLab .button-lab-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; font-weight:700; }
         #buttonStyleLab .button-lab-close { color:inherit; background:var(--control-finish); border:1px solid var(--control-rim); border-radius:5px; padding:2px 8px; cursor:pointer; }
-        #buttonStyleLab .button-lab-row { display:grid; grid-template-columns:92px repeat(4, minmax(0,1fr)); gap:7px; align-items:center; margin:8px 0; }
-        #buttonStyleLab .button-lab-label { font-size:11px; line-height:1.25; }
-        #buttonStyleLab .button-lab-btn { position:relative; display:grid; place-items:center; height:36px; min-width:0;
-            font-size:17px; cursor:pointer; border-radius:7px; transition:transform .1s,box-shadow .1s,filter .1s; }
+        #buttonStyleLab .button-lab-row { display:flex; align-items:center; gap:7px; margin:8px 0; flex-wrap:wrap; }
+        #buttonStyleLab .button-lab-label { font-size:11px; line-height:1.25; flex:0 0 92px; }
+        #buttonStyleLab .button-lab-btn { position:relative; display:inline-flex; align-items:center; justify-content:center;
+            min-width:28px; height:25px; padding:0 6px; border-radius:6px; font-size:13px; line-height:1;
+            cursor:pointer; user-select:none; transition:transform .08s,box-shadow .15s,filter .15s,opacity .15s; }
         #buttonStyleLab .button-lab-btn:active { transform:translateY(2px); }
         #buttonStyleLab .button-lab-btn:focus-visible { outline:2px solid var(--seam-accent); outline-offset:2px; }
         /* A: theme-sourced material and rim, without illumination. */
@@ -160,7 +161,17 @@
                 linear-gradient(160deg,var(--panel-highlight),var(--panel-bg) 45%,var(--panel-shadow));
             text-shadow:0 0 5px var(--seam-accent),0 1px 2px #000;
             box-shadow:inset 0 1px 1px #fff6,inset 0 -3px 4px #0008,0 3px 0 var(--panel-shadow),0 0 5px color-mix(in srgb,var(--seam-accent),transparent 65%); }
-        #buttonStyleLab .button-lab-btn[aria-pressed="false"] { filter:saturate(.65) brightness(.75); text-shadow:none; box-shadow:inset 0 2px 4px #0008; transform:translateY(2px); }
+        #buttonStyleLab .button-lab-btn.state-highlight {
+            filter:brightness(1.25) saturate(1.3);
+            border-color:var(--seam-accent);
+            box-shadow:inset 0 1px 2px #fff8,0 0 10px var(--seam-accent),0 2px 0 var(--panel-shadow);
+            transform:translateY(1px);
+        }
+        #buttonStyleLab .button-lab-btn.state-off {
+            opacity:.45; filter:grayscale(.8) brightness(.7);
+            text-shadow:none; box-shadow:inset 0 2px 4px #000b;
+            transform:translateY(2px);
+        }
         #buttonStyleLab .button-lab-note { margin-top:8px; font-size:10px; opacity:.8; }
         /* Tactile 3D Physical Emoji Buttons */
         .phys-btn {
@@ -665,24 +676,24 @@
         <section id="buttonStyleLab" aria-label="Button style comparison">
             <div class="button-lab-head"><span>BUTTON STYLE TEST</span><button type="button" id="buttonLabClose" class="button-lab-close" aria-label="Close button style comparison">×</button></div>
             <div class="button-lab-row"><span class="button-lab-label">A · Materials</span>
-                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials play preview">▶</button>
-                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials pin preview">📍</button>
-                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials zoom preview">🧐</button>
-                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials trace preview">✨</button>
+                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials play preview">▶</button>
+                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials pin preview">📍</button>
+                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials zoom preview">🧐</button>
+                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials trace preview">✨</button>
             </div>
             <div class="button-lab-row"><span class="button-lab-label">B · Lighting</span>
-                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting play preview">▶</button>
-                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting pin preview">📍</button>
-                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting zoom preview">🧐</button>
-                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting trace preview">✨</button>
+                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting play preview">▶</button>
+                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting pin preview">📍</button>
+                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting zoom preview">🧐</button>
+                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting trace preview">✨</button>
             </div>
             <div class="button-lab-row"><span class="button-lab-label">C · Combined</span>
-                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined play preview">▶</button>
-                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined pin preview">📍</button>
-                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined zoom preview">🧐</button>
-                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined trace preview">✨</button>
+                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined play preview">▶</button>
+                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined pin preview">📍</button>
+                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined zoom preview">🧐</button>
+                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined trace preview">✨</button>
             </div>
-            <div class="button-lab-note">Switch console themes to compare. Click preview buttons to toggle their on/off appearance; they do not operate the plot.</div>
+            <div class="button-lab-note">Switch console themes to compare. Click preview buttons to cycle on → highlight → off; they do not operate the plot.</div>
         </section>
 
         <!-- COLLAPSIBLE CONTROLS BODY -->
@@ -1590,7 +1601,12 @@
         });
         document.querySelectorAll("#buttonStyleLab .button-lab-btn").forEach(button=>{
             button.addEventListener("click",()=>{
-                button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed")!=="true"));
+                const current=["on","highlight","off"].find(mode=>button.classList.contains("state-"+mode))||"on";
+                const next=current==="on"?"highlight":current==="highlight"?"off":"on";
+                button.classList.remove("state-on","state-highlight","state-off");
+                button.classList.add("state-"+next);
+                button.setAttribute("aria-pressed",String(next!=="off"));
+                button.title="Preview state: "+next;
             });
         });
 
