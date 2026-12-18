@@ -348,6 +348,23 @@
         #magnifyTrack .magnify-lever-slot,
         #speedTrack .magnify-lever-slot,
         #zFocusTrack .magnify-lever-slot { overflow:visible; }
+        /* Soft cast shadow on the recessed panel, separate from the shaft shading.
+           The shadow is a 2D projection of the lever's screen-space reach. */
+        #magnifyTrack .magnify-lever-slot::after,
+        #speedTrack .magnify-lever-slot::after,
+        #zFocusTrack .magnify-lever-slot::after {
+            content:""; position:absolute; pointer-events:none;
+            left:calc(50% + 5px); top:calc(50% + 7px);
+            width:var(--lever-shadow-width,12px);
+            height:var(--lever-shadow-length,0px);
+            transform-origin:50% 100%;
+            transform:translate(-50%,-100%) rotate(var(--lever-3d-direction,0deg));
+            background:linear-gradient(to top,#0007,#0005 35%,#0002 85%,transparent);
+            filter:blur(5px);
+            border-radius:50% 50% 3px 3px;
+            opacity:var(--lever-shadow-opacity,0.45);
+            z-index:0;
+        }
         #magnifyTrack .magnify-lever-shaft,
         #speedTrack .magnify-lever-shaft,
         #zFocusTrack .magnify-lever-shaft {
@@ -360,6 +377,7 @@
             background:linear-gradient(to top,#080a0e80 0%,transparent 85%),
                 linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
             filter:drop-shadow(2px 2px 2px #0008);
+            z-index:1;
         }
         #magnifyTrack .magnify-lever-shaft::after,
         #speedTrack .magnify-lever-shaft::after,
@@ -1538,6 +1556,10 @@
             // Near end broadens towards the viewer (centre), matching the knob.
             track.style.setProperty("--lever-3d-tip-half",(13-5*reach)+"px");
             track.style.setProperty("--lever-3d-knob-scale",String(1.45-0.35*reach));
+            // Shadow follows the shaft's projected footprint, not its 3D length.
+            track.style.setProperty("--lever-shadow-length",projected+"px");
+            track.style.setProperty("--lever-shadow-width",(9+8*(1-reach))+"px");
+            track.style.setProperty("--lever-shadow-opacity",String(0.3+0.25*reach));
 
             // Stronger fading as the lever extends, while the knob end remains opaque.
             track.style.setProperty("--shaft-pivot-opacity",String(0.45*(1-reach)));
