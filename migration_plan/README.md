@@ -91,3 +91,5 @@ python -m unittest -v test_fifth_doctor_migration_pilot.py
 - [Explicit TV-to-novelisation title exception crosswalk](reference/novelisation_title_exceptions.csv) — user-supplied Doctor 1–4 exceptions and alternate names; **not** an exhaustive all-Doctor catalogue.
 
 **Supersedes the previous statement that no variant-title crosswalk exists:** a targeted exception crosswalk now exists, but the complete First Doctor season 4 episode list and a fully verified all-serial adaptation mapping remain outstanding.
+
+- [Disputed TV story titles and finite exception policy](reference/disputed_tv_story_titles.md) — First Doctor retrospective serial titles; *Trial of a Time Lord*'s 14-episode umbrella and four chapters; the untitled 1996 movie and 2005 mini-episode; regression checks. Based on the user-supplied saved Tardis Fandom article and corrections, with evidence caveats.
