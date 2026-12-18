@@ -1464,14 +1464,19 @@
             const travel=span?Math.max(0,Math.min(1,(Number(slider.value)-Number(slider.min))/span)):0.5;
             const length=horizontal?track.clientWidth:track.clientHeight;
             const position=12+(horizontal?travel:1-travel)*Math.max(0,length-24);
-            const depth=Math.pow(Math.sin(Math.PI*travel),0.8);
-            const wide=6-4*depth;
+            // Perspective grows with distance from the fixed pivot, not with
+            // sin(travel): that used to reach maximum width halfway through each stroke.
+            const reach=Math.min(1,Math.abs(position-length/2)/Math.max(1,(length-24)/2));
+            const knobInset=6-4*reach;
+            const farSide=position>length/2;
             track.style.setProperty("--lever-position",position+"px");
-            track.style.setProperty("--lever-knob-scale",String(1+0.35*depth));
-            track.style.setProperty("--shaft-top-inset",(position>length/2?wide:6)+"px");
-            track.style.setProperty("--shaft-bottom-inset",(position>length/2?6:wide)+"px");
-            track.style.setProperty("--shaft-left-inset",(position>length/2?6:wide)+"px");
-            track.style.setProperty("--shaft-right-inset",(position>length/2?wide:6)+"px");
+            track.style.setProperty("--lever-knob-scale",String(1+0.35*reach));
+            // The narrow end always belongs to the centre pivot; the wider end
+            // always belongs to the knob, on either side and in either orientation.
+            track.style.setProperty("--shaft-top-inset",(farSide?6:knobInset)+"px");
+            track.style.setProperty("--shaft-bottom-inset",(farSide?knobInset:6)+"px");
+            track.style.setProperty("--shaft-left-inset",(farSide?6:knobInset)+"px");
+            track.style.setProperty("--shaft-right-inset",(farSide?knobInset:6)+"px");
         }
 
         function updateSpeedLever() {
