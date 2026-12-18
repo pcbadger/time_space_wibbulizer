@@ -1559,7 +1559,7 @@
             // Shadow follows the shaft's projected footprint, not its 3D length.
             track.style.setProperty("--lever-shadow-length",projected+"px");
             track.style.setProperty("--lever-shadow-width",(9+8*(1-reach))+"px");
-            track.style.setProperty("--lever-shadow-opacity",String(0.3+0.25*reach));
+            track.style.setProperty("--lever-shadow-opacity",String(Math.min(1,1.5*(0.3+0.25*reach))));
 
             // Stronger fading as the lever extends, while the knob end remains opaque.
             track.style.setProperty("--shaft-pivot-opacity",String(0.45*(1-reach)));
