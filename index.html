@@ -349,11 +349,11 @@
         #magnifyTrack .magnify-lever-shaft,
         #speedTrack .magnify-lever-shaft,
         #zFocusTrack .magnify-lever-shaft {
-            inset:auto; left:50%; top:50%; width:20px;
+            inset:auto; left:50%; top:50%; width:28px;
             height:var(--lever-3d-length,0px);
             transform-origin:50% 100%;
             transform:translate(-50%,-100%) rotate(var(--lever-3d-direction,0deg)) rotateX(var(--lever-3d-angle,0deg));
-            clip-path:polygon(37% 100%,63% 100%,calc(50% + var(--lever-3d-tip-half,6px)) 0,calc(50% - var(--lever-3d-tip-half,6px)) 0);
+            clip-path:polygon(calc(50% - 2.6px) 100%,calc(50% + 2.6px) 100%,calc(50% + var(--lever-3d-tip-half,8px)) 0,calc(50% - var(--lever-3d-tip-half,8px)) 0);
             border-radius:4px;
             background:linear-gradient(to top,#080a0e80 0%,transparent 85%),
                 linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
@@ -1529,7 +1529,7 @@
             track.style.setProperty("--lever-3d-direction",horizontal
                 ? (farSide?"90deg":"-90deg") : (farSide?"180deg":"0deg"));
             // Near end broadens towards the viewer (centre), matching the knob.
-            track.style.setProperty("--lever-3d-tip-half",(9-5*reach)+"px");
+            track.style.setProperty("--lever-3d-tip-half",(13-5*reach)+"px");
             track.style.setProperty("--lever-3d-knob-scale",String(1.45-0.35*reach));
 
             // Stronger fading as the lever extends, while the knob end remains opaque.
