@@ -2,7 +2,34 @@
 
 [App](build_guide_app.md) · [Editor](build_guide_editor.md) · [Quick start](../README.MD) · [Original build guide](build_guide.md)
 
-Use this guide for files, data, evidence, chronology and release checks shared across the project. The app guide covers presentation and playback. The editor guide covers authoring and local deployment. The original guide remains available for historical research, individual Doctor rulings and earlier implementation notes.
+Use this guide for shared files, data, evidence, chronology and release checks. **Read only the guides needed for the task.** The original guide is retained as an archive; the addendum is opt-in.
+
+## AI reading route — start here
+
+| Task | Read | Stop rule |
+|---|---|---|
+| Console UI, rendering, controls, sound, Zoom | [App guide](build_guide_app.md) + this general guide | Do not read the editor guide or addendum unless the task crosses into them. |
+| Beat desk, timeline editor, corrections, preview or local deployment | [Editor guide](build_guide_editor.md) + this general guide | Do not read the app guide except to validate the viewer. |
+| Ordinary data fixes, chronology, regeneration, Doctor attribution, spatial placement or mentions | This general guide + the relevant app/editor guide only if needed | The chronology, confusing-story, multi-Doctor, extra-solar and mentions rules are already here. |
+| Deep research, evidence-gate assessment, historical investigation or unresolved conflict | This guide, then [optional research addendum](build_guide_addendum.md) | **Do not open the addendum unless explicitly instructed or deep timeline/chronology research requires it.** |
+| Audit an old decision or recover a superseded implementation | Relevant guide, then [original historical guide](build_guide.md) if necessary | The original is reference material, not automatic authority over newer rulings. |
+
+Read current owner rulings, branch state and applicable code before acting; guides do not substitute for approval. If two instructions conflict, **do not silently choose**: identify the conflict and ask the owner before changing protected data or shipping a migration.
+
+## Decision status and authority
+
+**A documented design is not deployment permission.** Interpret decision language by the following explicit statuses; if a passage lacks a status or source, treat its authorization as **unverified**, not approved.
+
+| Status | Meaning | Permitted action |
+|---|---|---|
+| **OWNER-APPROVED RULE** | An explicit, attributable owner decision with scope and date/reference. | Follow within that scope, subject to branch and release restrictions. |
+| **PROPOSED IMPLEMENTATION** | A design or technical approach awaiting owner agreement. | Discuss, prototype or test on an authorized work branch; do not promote as an approved data ruling. |
+| **IMPLEMENTED — RELEASE NOT APPROVED** | Code or migration exists or passes tests, but promotion/deployment approval is outstanding. | Review and test in isolation; do not deploy, merge or modify protected production/catalogue data on that basis. |
+| **HISTORICAL / SUPERSEDED** | Earlier research, implementation or assumption kept for audit and provenance. | Consult for context; do not reapply over newer confirmed decisions. |
+| **UNVERIFIED / CONFLICTING** | Attribution, authority or precedence cannot be established. | Preserve existing records, flag the issue and seek an explicit owner ruling. |
+
+For new decisions record **status, owner/source, date, affected IDs/files, scope, supersedes/reference, and approval still needed**. Distinguish **approval of desired editor behaviour**, **approval of implementation/migration**, and **approval to deploy/merge**; none implies the others. A successful preview, clean audit, owner feature request or historical note is not production authorization. Do not edit frozen master catalogues, published JSON or main, merge branches, or carry out destructive changes without the required explicit owner approval.
+
 
 ## Essential files
 
