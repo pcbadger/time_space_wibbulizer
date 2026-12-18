@@ -335,6 +335,9 @@
             clip-path:polygon(var(--shaft-top-inset) 0,calc(100% - var(--shaft-top-inset)) 0,
                 calc(100% - var(--shaft-bottom-inset)) 100%,var(--shaft-bottom-inset) 100%);
             border-radius:3px;
+            /* Uniform fade over the whole shaft, from pivot to knob. */
+            -webkit-mask-image:linear-gradient(var(--shaft-fade-direction, to bottom),transparent 0%,#000 100%);
+            mask-image:linear-gradient(var(--shaft-fade-direction, to bottom),transparent 0%,#000 100%);
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
@@ -1470,6 +1473,7 @@
             const knobInset=6-4*reach;
             const farSide=position>length/2;
             track.style.setProperty("--lever-position",position+"px");
+            track.style.setProperty("--shaft-fade-direction",horizontal?(farSide?"to right":"to left"):(farSide?"to bottom":"to top"));
             track.style.setProperty("--lever-knob-scale",String(1+0.35*reach));
             // The narrow end always belongs to the centre pivot; the wider end
             // always belongs to the knob, on either side and in either orientation.
