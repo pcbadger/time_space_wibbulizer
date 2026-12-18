@@ -6,6 +6,54 @@
   "datasetVersion": "v2 working (built from master_story_list_v0.1.0 and master_beats_v0.1.0; weak values are labelled)",
   "beats": [
     {
+      "id": "252c-12",
+      "doctor": "12th Doctor",
+      "era": "Specials • 12th Debut",
+      "title": "The Time of the Doctor (TARDIS in Trenzalore Orbit)",
+      "location": "Planet Trenzalore — TARDIS in Trenzalore Orbit (Far Future)",
+      "year": 5800.01,
+      "yearLabel": "Far Future (Trenzalore Orbit)",
+      "y": 12.97,
+      "transit": "vortex",
+      "companions": "Clara Oswald",
+      "event": "[✦] 12th Doctor Debut ('Kidneys! I've got new kidneys!')",
+      "note": "TARDIS (Trenzalore Orbit), Far Future — completes regeneration from the 11th Doctor.",
+      "category": "tv",
+      "flags": [
+        "tv",
+        "regen"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "masterRow": "Twelfth Doctor #5",
+        "masterGroup": "Twelfth Doctor",
+        "masterOrder": 5,
+        "media": "TV",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "252c-12"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat 252c-12",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat 252c-12",
+        "multiDoctorStory": true,
+        "pass2Cast": "fan wiki | listing: The Time of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3859997; match: title+media",
+        "sceneAnalysis": "scene (located in the wiki plot or the text)",
+        "datePrecision": "year",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "mainDoctor": "11",
+        "timelineStory": "screen/The Time of the Doctor",
+        "timelineBase": 1,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "friends": "Clara Oswald",
+      "mainlineOrder": 1
+    },
+    {
       "id": "253b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
@@ -48,10 +96,16 @@
         ],
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "boundary": "start",
+        "fixedAnchor": true,
+        "timelineBase": 2,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald; Madame Vastra",
-      "monsters": "Sontarans"
+      "monsters": "Sontarans",
+      "mainlineOrder": 2
     },
     {
       "id": "MD-12-50th",
@@ -97,9 +151,15 @@
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": "11",
+        "timelineStory": "screen/The Day of the Doctor",
+        "multiDoctorStory": true,
+        "timelineBase": 3,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks; Zygons; Time Lords"
+      "monsters": "Daleks; Zygons; Time Lords",
+      "mainlineOrder": 3
     },
     {
       "id": "MD-12-50th/r3Twel",
@@ -147,10 +207,16 @@
         "monstersBasis": "story level (scene not located); page: The Day of the Doctor (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": "11",
+        "timelineStory": "screen/The Day of the Doctor",
+        "timelineBase": 4,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald",
-      "monsters": "Daleks; Zygons; Time Lords"
+      "monsters": "Daleks; Zygons; Time Lords",
+      "mainlineOrder": 4
     },
     {
       "id": "V2-TWELFT-0004",
@@ -192,51 +258,14 @@
         "monstersBasis": "story level (scene not located); page: The Day of the Doctor (novelisation); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 5,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Daleks; Zygons"
-    },
-    {
-      "id": "252c-12",
-      "doctor": "12th Doctor",
-      "era": "Specials • 12th Debut",
-      "title": "The Time of the Doctor (TARDIS in Trenzalore Orbit)",
-      "location": "Planet Trenzalore — TARDIS in Trenzalore Orbit (Far Future)",
-      "year": 5800.01,
-      "yearLabel": "Far Future (Trenzalore Orbit)",
-      "y": 12.97,
-      "transit": "vortex",
-      "companions": "Clara Oswald",
-      "event": "[✦] 12th Doctor Debut ('Kidneys! I've got new kidneys!')",
-      "note": "TARDIS (Trenzalore Orbit), Far Future — completes regeneration from the 11th Doctor.",
-      "category": "tv",
-      "flags": [
-        "tv"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Twelfth Doctor #5",
-        "masterGroup": "Twelfth Doctor",
-        "masterOrder": 5,
-        "media": "TV",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "252c-12"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat 252c-12",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 252c-12",
-        "multiDoctorStory": true,
-        "pass2Cast": "fan wiki | listing: The Time of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3859997; match: title+media",
-        "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "datePrecision": "year",
-        "dateOffsetDerived": true,
-        "placement": "deliberate"
-      },
-      "friends": "Clara Oswald"
+      "monsters": "Daleks; Zygons",
+      "mainlineOrder": 5
     },
     {
       "id": "P31-0458",
@@ -275,8 +304,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 6,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 6
     },
     {
       "id": "P31-0474",
@@ -315,8 +347,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 7,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 7
     },
     {
       "id": "SS-12-MG",
@@ -353,8 +388,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 8,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 8
     },
     {
       "id": "254a",
@@ -394,9 +432,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 9,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 9
     },
     {
       "id": "254b",
@@ -430,9 +472,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 10,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 10
     },
     {
       "id": "V2-TWELFT-0010",
@@ -466,9 +512,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 11,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 11
     },
     {
       "id": "V2-TWELFT-0011",
@@ -505,10 +555,14 @@
         "monstersBasis": "story level (scene not located); page: The Doctor's Diary (DWAN 2015 short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 12,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Daleks; Time Lords"
+      "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 12
     },
     {
       "id": "CM07-0210",
@@ -548,8 +602,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 13,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 13
     },
     {
       "id": "CM25-0023",
@@ -588,9 +646,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 14,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 14
     },
     {
       "id": "CM25-0024",
@@ -630,10 +691,13 @@
         "monstersBasis": "whole story; page: The Inversion of Time (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 15,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Ogrons"
+      "monsters": "Ogrons",
+      "mainlineOrder": 15
     },
     {
       "id": "CM25-0025",
@@ -671,9 +735,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 16,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 16
     },
     {
       "id": "CM07-0211",
@@ -712,9 +779,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 17,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 17
     },
     {
       "id": "NOV-12-NSA02",
@@ -756,9 +826,12 @@
         "monstersBasis": "whole story; page: Silhouette (novel); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 18,
+        "timelineIndex": 13
       },
-      "monsters": "Sontarans; Silurians"
+      "monsters": "Sontarans; Silurians",
+      "mainlineOrder": 18
     },
     {
       "id": "255a",
@@ -798,9 +871,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 19,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 19
     },
     {
       "id": "255b",
@@ -834,9 +911,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 20,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 20
     },
     {
       "id": "V2-TWELFT-0019",
@@ -871,9 +952,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 21,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 21
     },
     {
       "id": "CM07-0212",
@@ -912,9 +996,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 22,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 22
     },
     {
       "id": "CM07-0213",
@@ -957,9 +1044,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 23,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 23
     },
     {
       "id": "NOV-12-NSA03",
@@ -1001,9 +1091,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 24,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 24
     },
     {
       "id": "NOV-12-NSA01",
@@ -1042,9 +1135,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 25,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 25
     },
     {
       "id": "row1087",
@@ -1083,8 +1179,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 26,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 26
     },
     {
       "id": "256a",
@@ -1129,8 +1228,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 27,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 27
     },
     {
       "id": "256b",
@@ -1163,42 +1266,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
-    },
-    {
-      "id": "256c",
-      "doctor": "12th Doctor",
-      "era": "Nu-Who • S8",
-      "title": "Listen (3. Barn on Gallifrey — The Doctor's Childhood)",
-      "location": "Gallifrey — Drylands Barn (The Doctor's Childhood)",
-      "year": 1500,
-      "yearLabel": "Unspecified Time (Past — Gallifrey)",
-      "y": 13.22,
-      "transit": "vortex",
-      "companions": "Clara Oswald",
-      "event": "3. Telepathic TARDIS lands at the Barn on Gallifrey during Doctor's childhood",
-      "note": "Barn on Gallifrey (The Doctor's Childhood), Unspecified Time (Past, Band 13.220).",
-      "category": "tv",
-      "flags": [],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "256c"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat 256c",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 256c",
-        "masterRow": "Twelfth Doctor #25",
-        "masterGroup": "Twelfth Doctor",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 28,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 28
     },
     {
       "id": "256d",
@@ -1231,8 +1304,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 29,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 29
     },
     {
       "id": "P31-0436",
@@ -1274,8 +1351,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 30,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 30
     },
     {
       "id": "P31-0436/r27Twel",
@@ -1320,8 +1400,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 31,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 31
     },
     {
       "id": "CM25-0016",
@@ -1360,9 +1444,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 32,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 32
     },
     {
       "id": "257",
@@ -1399,8 +1486,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 33,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 33
     },
     {
       "id": "P31-0731",
@@ -1441,10 +1532,13 @@
         "monstersBasis": "whole story; page: When the Wolves Came (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 34,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 34
     },
     {
       "id": "CM25-0017",
@@ -1484,9 +1578,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 35,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 35
     },
     {
       "id": "row1352",
@@ -1525,8 +1622,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 36,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 36
     },
     {
       "id": "COM-12-DWM01",
@@ -1565,9 +1665,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 37,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 37
     },
     {
       "id": "CM07-0214",
@@ -1610,9 +1713,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 38,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 38
     },
     {
       "id": "CM07-0215",
@@ -1652,9 +1758,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 39,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 39
     },
     {
       "id": "CM07-0216",
@@ -1694,9 +1803,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 40,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 40
     },
     {
       "id": "V2-TWELFT-0037",
@@ -1730,9 +1842,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 41,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 41
     },
     {
       "id": "P31-1310",
@@ -1774,8 +1890,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 42,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 42
     },
     {
       "id": "258",
@@ -1812,8 +1931,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 43,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 43
     },
     {
       "id": "CM01-0454",
@@ -1857,10 +1980,13 @@
         "monstersBasis": "whole story; page: Terrorformer (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 44,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Sontarans; Silurians; Time Lords"
+      "monsters": "Sontarans; Silurians; Time Lords",
+      "mainlineOrder": 44
     },
     {
       "id": "CM01-0455",
@@ -1898,8 +2024,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 45,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 45
     },
     {
       "id": "P31-0468",
@@ -1943,9 +2073,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 46,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 46
     },
     {
       "id": "NOV-12-AA01",
@@ -1984,9 +2117,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 47,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 47
     },
     {
       "id": "259a",
@@ -2025,8 +2161,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 48,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 48
     },
     {
       "id": "259b",
@@ -2059,8 +2199,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 49,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 49
     },
     {
       "id": "P31-1772",
@@ -2098,8 +2242,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 50,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 50
     },
     {
       "id": "GL02-0002",
@@ -2137,9 +2284,12 @@
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 51,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 51
     },
     {
       "id": "260",
@@ -2177,9 +2327,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 52,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 52
     },
     {
       "id": "V2-TWELFT-0048",
@@ -2214,9 +2368,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 53,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 53
     },
     {
       "id": "CM07-0217",
@@ -2255,9 +2412,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 54,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 54
     },
     {
       "id": "row1088",
@@ -2298,9 +2458,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 55,
+        "timelineIndex": 13
       },
-      "friends": "Danny Pink"
+      "friends": "Danny Pink",
+      "mainlineOrder": 55
     },
     {
       "id": "261",
@@ -2338,9 +2501,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 56,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 56
     },
     {
       "id": "V2-TWELFT-0052",
@@ -2378,9 +2545,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 57,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 57
     },
     {
       "id": "COM-12-DWM02",
@@ -2424,10 +2594,13 @@
         "monstersBasis": "whole story; page: The Instruments of War (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 58,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Sontarans; Rutans"
+      "monsters": "Sontarans; Rutans",
+      "mainlineOrder": 58
     },
     {
       "id": "V2-TWELFT-0054",
@@ -2462,10 +2635,13 @@
         "monstersBasis": "whole story; page: The New Doctor Lands (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 59,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 59
     },
     {
       "id": "CM25-0008",
@@ -2503,9 +2679,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 60,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 60
     },
     {
       "id": "V2-TWELFT-0056",
@@ -2539,9 +2718,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 61,
+        "timelineIndex": 13
       },
-      "foes": "The Rani"
+      "foes": "The Rani",
+      "mainlineOrder": 61
     },
     {
       "id": "CM01-0456",
@@ -2581,10 +2764,13 @@
         "monstersBasis": "whole story; page: The Fractures (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 62,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Cybermen; Time Lords; Judoon"
+      "monsters": "Cybermen; Time Lords; Judoon",
+      "mainlineOrder": 62
     },
     {
       "id": "CM01-0457",
@@ -2623,9 +2809,12 @@
         "monstersBasis": "whole story; page: Gangland (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 63,
+        "timelineIndex": 13
       },
-      "monsters": "Time Lords; Judoon"
+      "monsters": "Time Lords; Judoon",
+      "mainlineOrder": 63
     },
     {
       "id": "262",
@@ -2665,8 +2854,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 64,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 64
     },
     {
       "id": "CM01-0461",
@@ -2707,10 +2900,14 @@
         "monstersBasis": "story level (scene not located); page: Four Doctors (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 65,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Weeping Angels"
+      "monsters": "Weeping Angels",
+      "mainlineOrder": 65
     },
     {
       "id": "CM34-0027",
@@ -2748,8 +2945,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 66,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 66
     },
     {
       "id": "P31-0466",
@@ -2792,9 +2993,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 67,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 67
     },
     {
       "id": "263a",
@@ -2838,11 +3042,15 @@
         "monstersBasis": "whole story; page: Dark Water (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 68,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald; Danny Pink",
       "foes": "The Master / Missy",
-      "monsters": "Cybermen; Time Lords"
+      "monsters": "Cybermen; Time Lords",
+      "mainlineOrder": 68
     },
     {
       "id": "263b",
@@ -2877,11 +3085,15 @@
         "monstersBasis": "whole story; page: Death in Heaven (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 69,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald; Danny Pink",
       "foes": "The Master / Missy",
-      "monsters": "Daleks; Cybermen"
+      "monsters": "Daleks; Cybermen",
+      "mainlineOrder": 69
     },
     {
       "id": "V2-TWELFT-0064",
@@ -2914,8 +3126,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 70,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 70
     },
     {
       "id": "SHORT-12-BY",
@@ -2953,8 +3168,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "month",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 71,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 71
     },
     {
       "id": "264a",
@@ -2997,9 +3215,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 72,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 72
     },
     {
       "id": "264b",
@@ -3036,9 +3258,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 73,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 73
     },
     {
       "id": "row1421",
@@ -3078,9 +3304,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 74,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 74
     },
     {
       "id": "V2-TWELFT-0068",
@@ -3115,8 +3344,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 75,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 75
     },
     {
       "id": "CM34-0028",
@@ -3154,8 +3387,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 76,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 76
     },
     {
       "id": "CM07-0218",
@@ -3196,10 +3433,14 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 77,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 77
     },
     {
       "id": "CM07-0219",
@@ -3238,9 +3479,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 78,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 78
     },
     {
       "id": "CM07-0220",
@@ -3279,9 +3523,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 79,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 79
     },
     {
       "id": "CM07-0221",
@@ -3321,9 +3568,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 80,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 80
     },
     {
       "id": "CM25-0027",
@@ -3362,10 +3612,13 @@
         "monstersBasis": "whole story; page: Silver Screenesis (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 81,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Sontarans; The Silence"
+      "monsters": "Sontarans; The Silence",
+      "mainlineOrder": 81
     },
     {
       "id": "P31-1624",
@@ -3403,9 +3656,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 82,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 82
     },
     {
       "id": "P31-0462",
@@ -3444,9 +3700,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 83,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 83
     },
     {
       "id": "COM-12-DWM03",
@@ -3485,9 +3744,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 84,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 84
     },
     {
       "id": "COM-12-DWM04",
@@ -3529,8 +3791,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 85,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 85
     },
     {
       "id": "CM25-0012",
@@ -3569,9 +3834,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 86,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 86
     },
     {
       "id": "CM07-0222",
@@ -3609,9 +3877,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 87,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 87
     },
     {
       "id": "CM07-0223",
@@ -3654,9 +3925,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 88,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 88
     },
     {
       "id": "CM25-0028",
@@ -3694,9 +3968,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 89,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 89
     },
     {
       "id": "V2-TWELFT-0083",
@@ -3731,9 +4008,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 90,
+        "timelineIndex": 13
       },
-      "friends": "Madame Vastra; Strax"
+      "friends": "Madame Vastra; Strax",
+      "mainlineOrder": 90
     },
     {
       "id": "NOV-12-TLFT",
@@ -3770,8 +4050,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 91,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 91
     },
     {
       "id": "CM07-0224",
@@ -3811,9 +4094,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 92,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 92
     },
     {
       "id": "CM07-0225",
@@ -3852,9 +4138,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 93,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 93
     },
     {
       "id": "CM07-0226",
@@ -3897,9 +4186,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 94,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 94
     },
     {
       "id": "CM07-0227",
@@ -3939,9 +4231,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 95,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 95
     },
     {
       "id": "P31-0437",
@@ -3979,8 +4274,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 96,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 96
     },
     {
       "id": "P31-0437/r90Twel",
@@ -4020,8 +4318,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 97,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 97
     },
     {
       "id": "P31-1625",
@@ -4061,8 +4363,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 98,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 98
     },
     {
       "id": "V2-TWELFT-0092",
@@ -4094,8 +4399,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 99,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 99
     },
     {
       "id": "CM07-0228",
@@ -4134,9 +4442,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 100,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 100
     },
     {
       "id": "CM10-0035",
@@ -4179,9 +4490,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 101,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 101
     },
     {
       "id": "CM01-0458",
@@ -4221,10 +4535,13 @@
         "monstersBasis": "whole story; page: The Hyperion Empire (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 102,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 102
     },
     {
       "id": "CM25-0004",
@@ -4261,8 +4578,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 103,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 103
     },
     {
       "id": "CM25-0004/r97Twel",
@@ -4301,8 +4621,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 104,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 104
     },
     {
       "id": "273.5",
@@ -4339,8 +4663,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 105,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 105
     },
     {
       "id": "CM25-0004/r99Twel",
@@ -4377,8 +4704,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 106,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 106
     },
     {
       "id": "COM-12-DWM05",
@@ -4417,9 +4747,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 107,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 107
     },
     {
       "id": "row1422",
@@ -4457,9 +4790,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 108,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 108
     },
     {
       "id": "P31-1626",
@@ -4498,9 +4834,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 109,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 109
     },
     {
       "id": "CM25-0026",
@@ -4541,10 +4880,13 @@
         "monstersBasis": "whole story; page: The Partying of the Ways (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 110,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Zygons"
+      "monsters": "Zygons",
+      "mainlineOrder": 110
     },
     {
       "id": "V2-TWELFT-0104",
@@ -4577,8 +4919,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 111,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 111
     },
     {
       "id": "V2-TWELFT-0105",
@@ -4611,8 +4956,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 112,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 112
     },
     {
       "id": "265a",
@@ -4655,8 +5004,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 113,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 113
     },
     {
       "id": "265b",
@@ -4692,8 +5045,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 114,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 114
     },
     {
       "id": "265c",
@@ -4734,8 +5091,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 115,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 115
     },
     {
       "id": "265d",
@@ -4768,8 +5129,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 116,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 116
     },
     {
       "id": "265e1",
@@ -4803,9 +5168,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 117,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 117
     },
     {
       "id": "265e2",
@@ -4840,11 +5209,15 @@
         "monstersBasis": "story level (scene not located); page: The Witch's Familiar (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 118,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald",
       "foes": "Davros; The Master / Missy",
-      "monsters": "Daleks; Cybermen; Time Lords; Vampires"
+      "monsters": "Daleks; Cybermen; Time Lords; Vampires",
+      "mainlineOrder": 118
     },
     {
       "id": "V2-TWELFT-0107",
@@ -4876,8 +5249,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 119,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 119
     },
     {
       "id": "V2-TWELFT-0108",
@@ -4911,9 +5287,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 120,
+        "timelineIndex": 13
       },
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 120
     },
     {
       "id": "266a",
@@ -4954,9 +5334,13 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 121,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 121
     },
     {
       "id": "266b",
@@ -4994,9 +5378,13 @@
         ],
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 122,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 122
     },
     {
       "id": "266c",
@@ -5034,9 +5422,13 @@
         ],
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 123,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 123
     },
     {
       "id": "CM25-0029",
@@ -5076,8 +5468,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 124,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 124
     },
     {
       "id": "CM25-0030",
@@ -5115,9 +5511,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 125,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 125
     },
     {
       "id": "row1392",
@@ -5157,9 +5556,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 126,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 126
     },
     {
       "id": "267a",
@@ -5200,9 +5602,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 127,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Ashildr / Me; Clara Oswald"
+      "friends": "Ashildr / Me; Clara Oswald",
+      "mainlineOrder": 127
     },
     {
       "id": "V2-TWELFT-0114",
@@ -5240,9 +5646,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 128,
+        "timelineIndex": 13
       },
-      "friends": "Ashildr / Me; Clara Oswald"
+      "friends": "Ashildr / Me; Clara Oswald",
+      "mainlineOrder": 128
     },
     {
       "id": "NOV-12-NSA05",
@@ -5282,8 +5691,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 129,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 129
     },
     {
       "id": "NOV-12-NSA06",
@@ -5320,8 +5732,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 130,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 130
     },
     {
       "id": "NOV-12-NSA04",
@@ -5358,8 +5773,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 131,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 131
     },
     {
       "id": "COM-12-DWM06",
@@ -5402,9 +5820,12 @@
         "monstersBasis": "whole story; page: The Highgate Horror (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 132,
+        "timelineIndex": 13
       },
-      "monsters": "Vampires"
+      "monsters": "Vampires",
+      "mainlineOrder": 132
     },
     {
       "id": "NOV-12-AA03",
@@ -5444,8 +5865,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 133,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 133
     },
     {
       "id": "SS-12-LDCH",
@@ -5482,8 +5906,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 134,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 134
     },
     {
       "id": "NOV-12-LOA",
@@ -5523,8 +5950,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 135,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 135
     },
     {
       "id": "CM07-0229",
@@ -5564,9 +5994,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 136,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 136
     },
     {
       "id": "NOV-12-TT08",
@@ -5605,8 +6038,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 137,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 137
     },
     {
       "id": "SS-12-LOS",
@@ -5641,8 +6077,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 138,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 138
     },
     {
       "id": "row1423",
@@ -5681,9 +6120,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 139,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 139
     },
     {
       "id": "P47-0017",
@@ -5721,8 +6163,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 140,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 140
     },
     {
       "id": "CM07-0230",
@@ -5760,8 +6205,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 141,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 141
     },
     {
       "id": "CM07-0231",
@@ -5803,8 +6251,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 142,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 142
     },
     {
       "id": "V2-TWELFT-0128",
@@ -5837,8 +6288,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 143,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 143
     },
     {
       "id": "row1647",
@@ -5876,8 +6330,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 144,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 144
     },
     {
       "id": "row1089",
@@ -5914,8 +6371,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 145,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 145
     },
     {
       "id": "267b1",
@@ -5958,9 +6418,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 146,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Ashildr / Me; Clara Oswald"
+      "friends": "Ashildr / Me; Clara Oswald",
+      "mainlineOrder": 146
     },
     {
       "id": "267b2",
@@ -5994,9 +6458,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 147,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Ashildr / Me; Clara Oswald"
+      "friends": "Ashildr / Me; Clara Oswald",
+      "mainlineOrder": 147
     },
     {
       "id": "V2-TWELFT-0132",
@@ -6031,9 +6499,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 148,
+        "timelineIndex": 13
       },
-      "friends": "Ashildr / Me; Clara Oswald"
+      "friends": "Ashildr / Me; Clara Oswald",
+      "mainlineOrder": 148
     },
     {
       "id": "P31-1774",
@@ -6071,8 +6542,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 149,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 149
     },
     {
       "id": "COM-12-DWM07",
@@ -6110,8 +6584,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 150,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 150
     },
     {
       "id": "CM08-0018",
@@ -6155,9 +6632,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 151,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 151
     },
     {
       "id": "CM25-0018",
@@ -6195,8 +6675,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 152,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 152
     },
     {
       "id": "P31-0495",
@@ -6235,9 +6718,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 153,
+        "timelineIndex": 13
       },
-      "foes": "The Monk"
+      "foes": "The Monk",
+      "mainlineOrder": 153
     },
     {
       "id": "NOV-12-AA02",
@@ -6277,8 +6763,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 154,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 154
     },
     {
       "id": "SS-12-REL",
@@ -6315,8 +6804,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 155,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 155
     },
     {
       "id": "GL01-0069",
@@ -6354,8 +6846,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 156,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 156
     },
     {
       "id": "V2-TWELFT-0141",
@@ -6387,8 +6882,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 157,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 157
     },
     {
       "id": "GL03-0002",
@@ -6426,8 +6924,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 158,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 158
     },
     {
       "id": "GL06-0018",
@@ -6465,9 +6966,12 @@
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 159,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 159
     },
     {
       "id": "GAME-12-LEG",
@@ -6506,8 +7010,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 160,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 160
     },
     {
       "id": "GL07-0003",
@@ -6547,8 +7055,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 161,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 161
     },
     {
       "id": "P31-0507",
@@ -6586,8 +7098,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 162,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 162
     },
     {
       "id": "GL01-0035",
@@ -6624,8 +7139,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 163,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 163
     },
     {
       "id": "GAME-12-LEGO",
@@ -6662,8 +7180,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 164,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 164
     },
     {
       "id": "268a",
@@ -6705,9 +7226,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 165,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "monsters": "Zygons"
+      "monsters": "Zygons",
+      "mainlineOrder": 165
     },
     {
       "id": "268b",
@@ -6741,9 +7266,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 166,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "monsters": "Zygons"
+      "monsters": "Zygons",
+      "mainlineOrder": 166
     },
     {
       "id": "268c",
@@ -6780,9 +7309,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 167,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "monsters": "Zygons"
+      "monsters": "Zygons",
+      "mainlineOrder": 167
     },
     {
       "id": "268d",
@@ -6820,10 +7353,14 @@
         "monstersBasis": "whole story; page: The Zygon Inversion (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 168,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Petronella Osgood",
-      "monsters": "Zygons"
+      "monsters": "Zygons",
+      "mainlineOrder": 168
     },
     {
       "id": "V2-TWELFT-0150",
@@ -6856,9 +7393,12 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 169,
+        "timelineIndex": 13
       },
-      "monsters": "Zygons"
+      "monsters": "Zygons",
+      "mainlineOrder": 169
     },
     {
       "id": "269",
@@ -6895,8 +7435,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 170,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 170
     },
     {
       "id": "CM10-0036",
@@ -6934,9 +7478,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 171,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 171
     },
     {
       "id": "CM01-0465",
@@ -6974,9 +7521,12 @@
         "monstersBasis": "whole story; page: Clara Oswald and the School of Death (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 172,
+        "timelineIndex": 13
       },
-      "monsters": "Silurians; Sea Devils"
+      "monsters": "Silurians; Sea Devils",
+      "mainlineOrder": 172
     },
     {
       "id": "CM10-0037",
@@ -7016,9 +7566,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 173,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 173
     },
     {
       "id": "CM36-0015",
@@ -7063,10 +7616,14 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: A Stitch in Time (CC comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 174,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald; River Song",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 174
     },
     {
       "id": "COM-12-DWM08",
@@ -7109,9 +7666,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 175,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 175
     },
     {
       "id": "row1424",
@@ -7155,10 +7715,13 @@
         "monstersBasis": "whole story; page: The Memory of Winter (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 176,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 176
     },
     {
       "id": "COM-12-DWM09",
@@ -7197,9 +7760,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 177,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 177
     },
     {
       "id": "270",
@@ -7237,9 +7803,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 178,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 178
     },
     {
       "id": "V2-TWELFT-0160",
@@ -7274,9 +7844,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 179,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 179
     },
     {
       "id": "271",
@@ -7315,10 +7888,14 @@
         "monstersBasis": "whole story; page: Heaven Sent (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 180,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald",
-      "monsters": "Daleks; Time Lords"
+      "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 180
     },
     {
       "id": "P45-0004",
@@ -7357,9 +7934,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 181,
+        "timelineIndex": 13
       },
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 181
     },
     {
       "id": "272a",
@@ -7401,10 +7981,14 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Hell Bent (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 182,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald",
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 182
     },
     {
       "id": "272b",
@@ -7439,10 +8023,14 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Hell Bent (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 183,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Clara Oswald",
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 183
     },
     {
       "id": "272c",
@@ -7476,9 +8064,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 184,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 184
     },
     {
       "id": "P31-1743",
@@ -7516,8 +8108,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 185,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 185
     },
     {
       "id": "row1090",
@@ -7560,9 +8155,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 186,
+        "timelineIndex": 13
       },
-      "friends": "Petronella Osgood"
+      "friends": "Petronella Osgood",
+      "mainlineOrder": 186
     },
     {
       "id": "P31-0528",
@@ -7604,8 +8202,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 187,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 187
     },
     {
       "id": "CM07-0232",
@@ -7647,8 +8248,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 188,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 188
     },
     {
       "id": "CM07-0233",
@@ -7687,8 +8291,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 189,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 189
     },
     {
       "id": "CM07-0234",
@@ -7731,8 +8338,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 190,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 190
     },
     {
       "id": "CM07-0235",
@@ -7774,8 +8384,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 191,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 191
     },
     {
       "id": "GL01-0070",
@@ -7813,9 +8426,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 192,
+        "timelineIndex": 13
       },
-      "friends": "Kate Stewart"
+      "friends": "Kate Stewart",
+      "mainlineOrder": 192
     },
     {
       "id": "V2-TWELFT-0172",
@@ -7848,9 +8464,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 193,
+        "timelineIndex": 13
       },
-      "friends": "Kate Stewart"
+      "friends": "Kate Stewart",
+      "mainlineOrder": 193
     },
     {
       "id": "V2-TWELFT-0173",
@@ -7883,9 +8502,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 194,
+        "timelineIndex": 13
       },
-      "monsters": "Cybermen"
+      "monsters": "Cybermen",
+      "mainlineOrder": 194
     },
     {
       "id": "CM25-0009",
@@ -7924,9 +8546,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 195,
+        "timelineIndex": 13
       },
-      "friends": "Petronella Osgood"
+      "friends": "Petronella Osgood",
+      "mainlineOrder": 195
     },
     {
       "id": "row1614",
@@ -7966,8 +8591,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 196,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 196
     },
     {
       "id": "V2-TWELFT-0176",
@@ -8000,8 +8628,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 197,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 197
     },
     {
       "id": "P31-0529",
@@ -8042,8 +8674,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 198,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 198
     },
     {
       "id": "P31-0392",
@@ -8080,8 +8715,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 199,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 199
     },
     {
       "id": "P31-0392/r179Twel",
@@ -8122,8 +8760,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 200,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 200
     },
     {
       "id": "SHORT-12-LD03",
@@ -8160,8 +8802,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 201,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 201
     },
     {
       "id": "COM-12-DWM10",
@@ -8203,8 +8848,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 202,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 202
     },
     {
       "id": "V2-TWELFT-0182",
@@ -8239,8 +8887,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 203,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 203
     },
     {
       "id": "COM-12-DWM11",
@@ -8278,8 +8930,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 204,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 204
     },
     {
       "id": "COM-12-DWM12",
@@ -8320,8 +8975,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 205,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 205
     },
     {
       "id": "COM-12-DWM13",
@@ -8359,8 +9017,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 206,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 206
     },
     {
       "id": "COM-12-DWM14",
@@ -8398,8 +9059,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "month",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 207,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 207
     },
     {
       "id": "COM-12-DWM15",
@@ -8441,9 +9105,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 208,
+        "timelineIndex": 13
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 208
     },
     {
       "id": "P31-0530",
@@ -8485,8 +9152,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 209,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 209
     },
     {
       "id": "CM07-0236",
@@ -8525,8 +9195,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 210,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 210
     },
     {
       "id": "CM07-0237",
@@ -8565,8 +9238,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 211,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 211
     },
     {
       "id": "CM07-0238",
@@ -8609,8 +9285,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 212,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 212
     },
     {
       "id": "CM07-0239",
@@ -8653,8 +9332,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 213,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 213
     },
     {
       "id": "CM07-0240",
@@ -8697,8 +9379,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 214,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 214
     },
     {
       "id": "CM07-0241",
@@ -8740,8 +9425,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 215,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 215
     },
     {
       "id": "CM07-0242",
@@ -8784,8 +9472,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 216,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 216
     },
     {
       "id": "CM07-0243",
@@ -8823,8 +9514,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 217,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 217
     },
     {
       "id": "CM07-0244",
@@ -8863,8 +9557,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 218,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 218
     },
     {
       "id": "P31-0531",
@@ -8905,8 +9602,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 219,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 219
     },
     {
       "id": "row1343",
@@ -8944,8 +9644,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 220,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 220
     },
     {
       "id": "CM01-0464",
@@ -8983,8 +9686,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 221,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 221
     },
     {
       "id": "V2-TWELFT-0201",
@@ -9017,9 +9724,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 222,
+        "timelineIndex": 13
       },
-      "monsters": "Zygons"
+      "monsters": "Zygons",
+      "mainlineOrder": 222
     },
     {
       "id": "CM01-0462",
@@ -9060,9 +9770,13 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Supremacy of the Cybermen (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 223,
+        "timelineIndex": 13
       },
-      "monsters": "Cybermen; Silurians; Time Lords"
+      "monsters": "Cybermen; Silurians; Time Lords",
+      "mainlineOrder": 223
     },
     {
       "id": "V2-TWELFT-0203",
@@ -9094,8 +9808,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 224,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 224
     },
     {
       "id": "CM01-0459",
@@ -9134,8 +9851,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 225,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 225
     },
     {
       "id": "CM10-0038",
@@ -9173,8 +9893,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 226,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 226
     },
     {
       "id": "CM01-0411-ES12",
@@ -9218,8 +9941,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 227,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 227
     },
     {
       "id": "row1388",
@@ -9257,8 +9984,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 228,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 228
     },
     {
       "id": "P31-0532",
@@ -9297,8 +10027,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 229,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 229
     },
     {
       "id": "CM25-0019",
@@ -9336,8 +10069,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 230,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 230
     },
     {
       "id": "V2-TWELFT-0210",
@@ -9369,8 +10105,11 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 231,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 231
     },
     {
       "id": "SHORT-12-LFP",
@@ -9407,8 +10146,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 232,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 232
     },
     {
       "id": "CM25-0010",
@@ -9447,9 +10189,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 233,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 233
     },
     {
       "id": "V2-TWELFT-0213",
@@ -9482,8 +10228,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 234,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 234
     },
     {
       "id": "CM10-0039",
@@ -9525,8 +10274,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 235,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 235
     },
     {
       "id": "P31-0523",
@@ -9564,8 +10316,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 236,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 236
     },
     {
       "id": "P31-0523/r216Twel",
@@ -9604,8 +10359,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 237,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 237
     },
     {
       "id": "CM10-0040",
@@ -9642,8 +10401,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 238,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 238
     },
     {
       "id": "P31-0533",
@@ -9684,8 +10446,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 239,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 239
     },
     {
       "id": "CM10-0042",
@@ -9722,8 +10487,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 240,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 240
     },
     {
       "id": "V2-TWELFT-0220",
@@ -9760,9 +10528,12 @@
         "monstersBasis": "whole story; page: The Lost Angel (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 241,
+        "timelineIndex": 13
       },
-      "monsters": "Weeping Angels"
+      "monsters": "Weeping Angels",
+      "mainlineOrder": 241
     },
     {
       "id": "V2-TWELFT-0221",
@@ -9795,8 +10566,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 242,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 242
     },
     {
       "id": "row1425",
@@ -9837,8 +10611,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 243,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 243
     },
     {
       "id": "SS-12-ANN16",
@@ -9876,8 +10653,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 244,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 244
     },
     {
       "id": "CM10-0041",
@@ -9923,9 +10703,12 @@
         "monstersBasis": "whole story; page: Beneath the Waves (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 245,
+        "timelineIndex": 13
       },
-      "monsters": "Sontarans; Silurians; Zygons; Judoon"
+      "monsters": "Sontarans; Silurians; Zygons; Judoon",
+      "mainlineOrder": 245
     },
     {
       "id": "CM25-0005",
@@ -9965,8 +10748,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 246,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 246
     },
     {
       "id": "CM25-0005/r226Twel",
@@ -10008,9 +10794,13 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Vortex Butterflies (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 247,
+        "timelineIndex": 13
       },
-      "monsters": "Time Lords"
+      "monsters": "Time Lords",
+      "mainlineOrder": 247
     },
     {
       "id": "row1257",
@@ -10048,8 +10838,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 248,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 248
     },
     {
       "id": "row1662",
@@ -10087,8 +10880,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 249,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 249
     },
     {
       "id": "V2-TWELFT-0229",
@@ -10121,9 +10917,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 250,
+        "timelineIndex": 13
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 250
     },
     {
       "id": "P31-0480",
@@ -10166,9 +10965,12 @@
         "monstersBasis": "whole story; page: Grey Matter (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 251,
+        "timelineIndex": 13
       },
-      "monsters": "Weeping Angels"
+      "monsters": "Weeping Angels",
+      "mainlineOrder": 251
     },
     {
       "id": "V2-TWELFT-0231",
@@ -10200,8 +11002,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 252,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 252
     },
     {
       "id": "V2-TWELFT-0232",
@@ -10233,8 +11038,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 253,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 253
     },
     {
       "id": "row1427",
@@ -10274,8 +11082,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 254,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 254
     },
     {
       "id": "CM07-0245",
@@ -10314,8 +11125,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 255,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 255
     },
     {
       "id": "V2-TWELFT-0235",
@@ -10348,8 +11162,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 256,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 256
     },
     {
       "id": "V2-TWELFT-0236",
@@ -10384,8 +11201,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 257,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 257
     },
     {
       "id": "CM25-0011",
@@ -10422,8 +11243,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 258,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 258
     },
     {
       "id": "V2-TWELFT-0238",
@@ -10455,8 +11279,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 259,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 259
     },
     {
       "id": "V2-TWELFT-0239",
@@ -10488,8 +11315,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 260,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 260
     },
     {
       "id": "row1428",
@@ -10530,8 +11360,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 261,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 261
     },
     {
       "id": "273a1",
@@ -10572,9 +11405,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 262,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Nardole; River Song"
+      "friends": "Nardole; River Song",
+      "mainlineOrder": 262
     },
     {
       "id": "273a2",
@@ -10608,9 +11445,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 263,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Nardole; River Song"
+      "friends": "Nardole; River Song",
+      "mainlineOrder": 263
     },
     {
       "id": "273b",
@@ -10644,9 +11485,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 264,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Nardole; River Song"
+      "friends": "Nardole; River Song",
+      "mainlineOrder": 264
     },
     {
       "id": "row1746",
@@ -10690,9 +11535,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 265,
+        "timelineIndex": 13
       },
-      "friends": "River Song"
+      "friends": "River Song",
+      "mainlineOrder": 265
     },
     {
       "id": "V2-TWELFT-0243",
@@ -10724,8 +11573,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 266,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 266
     },
     {
       "id": "row1097",
@@ -10763,8 +11615,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 267,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 267
     },
     {
       "id": "V2-TWELFT-0245",
@@ -10799,10 +11654,13 @@
         "monstersBasis": "whole story; page: Doctor Who and the micro:bit (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 268,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 268
     },
     {
       "id": "V2-TWELFT-0246",
@@ -10835,9 +11693,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 269,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 269
     },
     {
       "id": "row1098",
@@ -10877,8 +11738,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 270,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 270
     },
     {
       "id": "row1099",
@@ -10916,8 +11780,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 271,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 271
     },
     {
       "id": "row1100",
@@ -10958,8 +11825,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 272,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 272
     },
     {
       "id": "row1101",
@@ -10997,8 +11867,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 273,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 273
     },
     {
       "id": "row1102",
@@ -11036,9 +11909,12 @@
         "monstersBasis": "whole story; page: The Second Death of the Daleks (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 274,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 274
     },
     {
       "id": "274a",
@@ -11081,8 +11957,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 275,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 275
     },
     {
       "id": "274b1",
@@ -11118,8 +11998,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 276,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 276
     },
     {
       "id": "274b2",
@@ -11152,8 +12036,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 277,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 277
     },
     {
       "id": "row1379",
@@ -11192,9 +12080,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 278,
+        "timelineIndex": 13
       },
-      "friends": "Nardole"
+      "friends": "Nardole",
+      "mainlineOrder": 278
     },
     {
       "id": "P31-1715",
@@ -11234,9 +12125,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 279,
+        "timelineIndex": 13
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 279
     },
     {
       "id": "row1383",
@@ -11274,9 +12168,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 280,
+        "timelineIndex": 13
       },
-      "friends": "Nardole"
+      "friends": "Nardole",
+      "mainlineOrder": 280
     },
     {
       "id": "row1091",
@@ -11317,8 +12214,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 281,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 281
     },
     {
       "id": "row1092",
@@ -11357,8 +12257,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 282,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 282
     },
     {
       "id": "V2-TWELFT-0258",
@@ -11392,10 +12295,13 @@
         "monstersBasis": "story level (scene not located); page: Friend from the Future (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 283,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 283
     },
     {
       "id": "SHORT-12-FFTF",
@@ -11434,10 +12340,13 @@
         "monstersBasis": "story level (scene not located); page: Friend from the Future (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "month",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 284,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 284
     },
     {
       "id": "CM25-0021",
@@ -11476,9 +12385,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 285,
+        "timelineIndex": 13
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 285
     },
     {
       "id": "V2-TWELFT-0261",
@@ -11510,8 +12422,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 286,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 286
     },
     {
       "id": "V2-TWELFT-0262",
@@ -11544,9 +12459,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 287,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 287
     },
     {
       "id": "CM25-0031",
@@ -11590,10 +12508,13 @@
         "monstersBasis": "whole story; page: The Day at the Doctors (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 288,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Ice Warriors"
+      "monsters": "Ice Warriors",
+      "mainlineOrder": 288
     },
     {
       "id": "CM25-0032",
@@ -11633,9 +12554,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 289,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 289
     },
     {
       "id": "CM25-0033",
@@ -11679,10 +12603,13 @@
         "monstersBasis": "whole story; page: Surfshock (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 290,
+        "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "monsters": "Silurians; Sea Devils"
+      "monsters": "Silurians; Sea Devils",
+      "mainlineOrder": 290
     },
     {
       "id": "CM25-0034",
@@ -11721,9 +12648,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 291,
+        "timelineIndex": 13
       },
-      "friends": "Clara Oswald"
+      "friends": "Clara Oswald",
+      "mainlineOrder": 291
     },
     {
       "id": "V2-TWELFT-0267",
@@ -11755,8 +12685,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 292,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 292
     },
     {
       "id": "CM25-0022",
@@ -11793,8 +12726,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 293,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 293
     },
     {
       "id": "row1621",
@@ -11834,8 +12770,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 294,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 294
     },
     {
       "id": "CM25-0007",
@@ -11877,8 +12816,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 295,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 295
     },
     {
       "id": "row1631",
@@ -11919,9 +12861,13 @@
         "monstersBasis": "story level (scene not located); page: Regeneration Impossible (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 296,
+        "timelineIndex": 13
       },
-      "monsters": "Vampires"
+      "monsters": "Vampires",
+      "mainlineOrder": 296
     },
     {
       "id": "275a",
@@ -11963,8 +12909,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 297,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 297
     },
     {
       "id": "275b",
@@ -12000,8 +12950,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 298,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 298
     },
     {
       "id": "275c",
@@ -12035,9 +12989,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 299,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 299
     },
     {
       "id": "275d",
@@ -12070,8 +13028,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 300,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 300
     },
     {
       "id": "275e",
@@ -12104,8 +13066,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 301,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 301
     },
     {
       "id": "276a",
@@ -12142,8 +13108,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 302,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 302
     },
     {
       "id": "276b",
@@ -12180,8 +13150,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 303,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 303
     },
     {
       "id": "V2-TWELFT-0275",
@@ -12214,9 +13188,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 304,
+        "timelineIndex": 13
       },
-      "monsters": "Cybermen"
+      "monsters": "Cybermen",
+      "mainlineOrder": 304
     },
     {
       "id": "COM-12-DWM16",
@@ -12255,9 +13232,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 305,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 305
     },
     {
       "id": "row1358",
@@ -12298,10 +13278,13 @@
         "monstersBasis": "whole story; page: War Stories (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 306,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "monsters": "Daleks; Time Lords"
+      "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 306
     },
     {
       "id": "NOV-12-NSA08",
@@ -12344,9 +13327,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 307,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 307
     },
     {
       "id": "NOV-12-NSA07",
@@ -12387,9 +13373,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 308,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 308
     },
     {
       "id": "SS-12-ANN15",
@@ -12425,9 +13414,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 309,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 309
     },
     {
       "id": "SS-12-SMW",
@@ -12464,8 +13456,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 310,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 310
     },
     {
       "id": "SS-12-ANN18",
@@ -12502,8 +13497,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 311,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 311
     },
     {
       "id": "NOV-12-LD01",
@@ -12544,8 +13542,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 312,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 312
     },
     {
       "id": "CM25-0010/r283Twel",
@@ -12584,9 +13586,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 313,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 313
     },
     {
       "id": "V2-TWELFT-0284",
@@ -12619,9 +13625,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 314,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks; Silurians"
+      "monsters": "Daleks; Silurians",
+      "mainlineOrder": 314
     },
     {
       "id": "V2-TWELFT-0285",
@@ -12653,8 +13662,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 315,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 315
     },
     {
       "id": "row1709",
@@ -12693,10 +13705,13 @@
         "monstersBasis": "whole story; page: Emancipation of the Daleks (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 316,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 316
     },
     {
       "id": "277a1",
@@ -12735,8 +13750,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 317,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 317
     },
     {
       "id": "277a2",
@@ -12769,8 +13788,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 318,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 318
     },
     {
       "id": "CM25-0020",
@@ -12810,9 +13833,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 319,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 319
     },
     {
       "id": "CM25-0013",
@@ -12850,9 +13876,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 320,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 320
     },
     {
       "id": "P31-0736",
@@ -12895,9 +13924,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 321,
+        "timelineIndex": 13
       },
-      "friends": "Nardole"
+      "friends": "Nardole",
+      "mainlineOrder": 321
     },
     {
       "id": "row1651",
@@ -12938,8 +13970,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 322,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 322
     },
     {
       "id": "V2-TWELFT-0292",
@@ -12972,8 +14007,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 323,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 323
     },
     {
       "id": "277b",
@@ -13010,8 +14048,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 324,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 324
     },
     {
       "id": "278a",
@@ -13028,7 +14070,8 @@
       "note": "St. Luke's University — Bristol (Earth), 2017 (Simulation, Band -03).",
       "category": "tv",
       "flags": [
-        "tv"
+        "tv",
+        "flashback"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -13052,8 +14095,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 325,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 325
     },
     {
       "id": "278b",
@@ -13069,7 +14116,9 @@
       "event": "2. Haereticum secret library at The Vatican, Rome (Simulation)",
       "note": "The Vatican — Rome (Earth), 2017 (Simulation, Band -03).",
       "category": "tv",
-      "flags": [],
+      "flags": [
+        "flashback"
+      ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
       "v2": {
@@ -13086,8 +14135,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 326,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 326
     },
     {
       "id": "278c",
@@ -13103,7 +14156,9 @@
       "event": "3. Discovers shadow-world simulation truth at CERN, Geneva",
       "note": "CERN — Geneva (Earth), 2017 (Simulation, Band -03).",
       "category": "tv",
-      "flags": [],
+      "flags": [
+        "flashback"
+      ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
       "v2": {
@@ -13120,8 +14175,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 327,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 327
     },
     {
       "id": "278d",
@@ -13137,7 +14196,9 @@
       "event": "4. Beams Veritas warning from The Pentagon to real Doctor",
       "note": "The Pentagon — Washington D.C. (Earth), 2017 (Simulation, Band -03).",
       "category": "tv",
-      "flags": [],
+      "flags": [
+        "flashback"
+      ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
       "v2": {
@@ -13154,8 +14215,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 328,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 328
     },
     {
       "id": "279a1",
@@ -13195,9 +14260,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 329,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 329
     },
     {
       "id": "279a2",
@@ -13231,9 +14300,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 330,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 330
     },
     {
       "id": "279b1",
@@ -13274,8 +14347,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 331,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 331
     },
     {
       "id": "279b2",
@@ -13308,8 +14385,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 332,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 332
     },
     {
       "id": "279b3",
@@ -13345,8 +14426,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 333,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 333
     },
     {
       "id": "V2-TWELFT-0297",
@@ -13380,10 +14465,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 334,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
-      "monsters": "Ice Warriors"
+      "monsters": "Ice Warriors",
+      "mainlineOrder": 334
     },
     {
       "id": "row1094",
@@ -13420,8 +14508,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 335,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 335
     },
     {
       "id": "row1095",
@@ -13458,8 +14549,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 336,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 336
     },
     {
       "id": "row1096",
@@ -13496,8 +14590,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 337,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 337
     },
     {
       "id": "P31-1720",
@@ -13540,9 +14637,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 338,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 338
     },
     {
       "id": "COM-12-DWM17",
@@ -13581,9 +14681,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 339,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 339
     },
     {
       "id": "COM-12-DWM18",
@@ -13622,9 +14725,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 340,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 340
     },
     {
       "id": "COM-12-DWM19",
@@ -13663,9 +14769,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 341,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 341
     },
     {
       "id": "COM-12-DWM20",
@@ -13709,10 +14818,13 @@
         "monstersBasis": "whole story; page: The Clockwise War (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 342,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "monsters": "Daleks; Time Lords"
+      "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 342
     },
     {
       "id": "NOV-12-NSA09",
@@ -13751,9 +14863,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 343,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 343
     },
     {
       "id": "V2-TWELFT-0307",
@@ -13786,9 +14901,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 344,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 344
     },
     {
       "id": "253a",
@@ -13828,8 +14946,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 345,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 345
     },
     {
       "id": "GL06-0003",
@@ -13870,9 +14991,13 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 346,
+        "timelineIndex": 13
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 346
     },
     {
       "id": "264.5",
@@ -13912,8 +15037,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 347,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 347
     },
     {
       "id": "280a",
@@ -13950,8 +15078,12 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 348,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 348
     },
     {
       "id": "280b",
@@ -13989,9 +15121,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 349,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 349
     },
     {
       "id": "V2-TWELFT-0313",
@@ -14026,9 +15162,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 350,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 350
     },
     {
       "id": "SS-12-EH",
@@ -14065,8 +15204,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 351,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 351
     },
     {
       "id": "row1706",
@@ -14109,9 +15251,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 352,
+        "timelineIndex": 13
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 352
     },
     {
       "id": "P31-0478",
@@ -14151,9 +15296,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 353,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 353
     },
     {
       "id": "CM10-0043",
@@ -14195,10 +15343,14 @@
         "monstersBasis": "story level (scene not located); page: The Wolves of Winter (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 354,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "monsters": "Ice Warriors"
+      "monsters": "Ice Warriors",
+      "mainlineOrder": 354
     },
     {
       "id": "CM01-0463",
@@ -14239,9 +15391,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 355,
+        "timelineIndex": 13
       },
-      "friends": "Madame Vastra; Petronella Osgood"
+      "friends": "Madame Vastra; Petronella Osgood",
+      "mainlineOrder": 355
     },
     {
       "id": "CM10-0044",
@@ -14281,9 +15437,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 356,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 356
     },
     {
       "id": "P31-0519",
@@ -14326,9 +15485,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 357,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts; Nardole"
+      "friends": "Bill Potts; Nardole",
+      "mainlineOrder": 357
     },
     {
       "id": "GL01-0042",
@@ -14367,10 +15529,13 @@
         "monstersBasis": "whole story; page: The Dalek Invasion of Time (video game); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 358,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole; Petronella Osgood",
-      "monsters": "Daleks; Time Lords"
+      "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 358
     },
     {
       "id": "V2-TWELFT-0322",
@@ -14403,8 +15568,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 359,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 359
     },
     {
       "id": "CM01-0466",
@@ -14449,11 +15618,14 @@
         "monstersBasis": "whole story; page: A Confusion of Angels (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 360,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
       "foes": "The Master / Missy",
-      "monsters": "Weeping Angels"
+      "monsters": "Weeping Angels",
+      "mainlineOrder": 360
     },
     {
       "id": "CM35-0025",
@@ -14493,8 +15665,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 361,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 361
     },
     {
       "id": "CM35-0025/r325Twel",
@@ -14535,8 +15710,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 362,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 362
     },
     {
       "id": "CM25-0014",
@@ -14575,9 +15754,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 363,
+        "timelineIndex": 13
       },
-      "friends": "Bill Potts"
+      "friends": "Bill Potts",
+      "mainlineOrder": 363
     },
     {
       "id": "CM17-0003",
@@ -14616,10 +15798,13 @@
         "monstersBasis": "whole story; page: Harvest of the Daleks (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 364,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 364
     },
     {
       "id": "V2-TWELFT-0328",
@@ -14651,8 +15836,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 365,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 365
     },
     {
       "id": "V2-TWELFT-0329",
@@ -14684,8 +15872,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 366,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 366
     },
     {
       "id": "CM22-0008",
@@ -14723,9 +15914,12 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 367,
+        "timelineIndex": 13
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 367
     },
     {
       "id": "V2-TWELFT-0331",
@@ -14759,9 +15953,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 368,
+        "timelineIndex": 13
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 368
     },
     {
       "id": "281a1",
@@ -14802,8 +15999,13 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 369,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 369
     },
     {
       "id": "281a2",
@@ -14836,8 +16038,14 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "multiDoctorStory": true,
+        "mainDoctor": null,
+        "timelineBase": 370,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 370
     },
     {
       "id": "281b",
@@ -14872,11 +16080,17 @@
         "monstersBasis": "whole story; page: The Doctor Falls (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "multiDoctorStory": true,
+        "mainDoctor": null,
+        "timelineBase": 371,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Bill Potts; Nardole",
       "foes": "The Master / Missy",
-      "monsters": "Cybermen; Time Lords"
+      "monsters": "Cybermen; Time Lords",
+      "mainlineOrder": 371
     },
     {
       "id": "CM25-0015",
@@ -14914,8 +16128,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 372,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 372
     },
     {
       "id": "282a1",
@@ -14964,10 +16182,16 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": "12",
+        "timelineStory": "screen/Twice Upon a Time",
+        "timelineBase": 373,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
-      "monsters": "Daleks; Cybermen"
+      "monsters": "Daleks; Cybermen",
+      "mainlineOrder": 373
     },
     {
       "id": "282a2",
@@ -15002,10 +16226,17 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "multiDoctorStory": true,
+        "mainDoctor": "12",
+        "timelineStory": "screen/Twice Upon a Time",
+        "timelineBase": 374,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 374
     },
     {
       "id": "282a3",
@@ -15042,9 +16273,16 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "multiDoctorStory": true,
+        "mainDoctor": "12",
+        "timelineStory": "screen/Twice Upon a Time",
+        "timelineBase": 375,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
-      "friends": "Bill Potts; Clara Oswald; Nardole"
+      "friends": "Bill Potts; Clara Oswald; Nardole",
+      "mainlineOrder": 375
     },
     {
       "id": "282a4",
@@ -15082,10 +16320,17 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "multiDoctorStory": true,
+        "mainDoctor": "12",
+        "timelineStory": "screen/Twice Upon a Time",
+        "timelineBase": 376,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
-      "monsters": "Cybermen"
+      "monsters": "Cybermen",
+      "mainlineOrder": 376
     },
     {
       "id": "282b1",
@@ -15120,50 +16365,17 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "multiDoctorStory": true,
+        "mainDoctor": "12",
+        "timelineStory": "screen/Twice Upon a Time",
+        "timelineBase": 377,
+        "timelineIndex": 13,
+        "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
-      "monsters": "Daleks"
-    },
-    {
-      "id": "282b2",
-      "doctor": "12th Doctor",
-      "era": "Specials",
-      "title": "Twice Upon a Time (6. TARDIS — Twelfth Regeneration)",
-      "location": "Time Vortex — Burning TARDIS Console Room",
-      "year": 2017.98,
-      "yearLabel": "Dec 25, 2017 CE (Regeneration)",
-      "y": -3.15,
-      "transit": "local",
-      "companions": "Solo",
-      "event": "6. [✦] TWELFTH REGENERATION (→ 13th Doctor)",
-      "note": "Second half of the regeneration coda as the 12th Doctor regenerates into the 13th Doctor (Band -03).",
-      "category": "tv",
-      "flags": [
-        "regen"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "282b2"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat 282b2",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 282b2",
-        "masterRow": "Twelfth Doctor #334",
-        "masterGroup": "Twelfth Doctor",
-        "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "day",
-        "dateOffsetDerived": false,
-        "placement": "deliberate"
-      },
-      "friends": "Bill Potts; Clara Oswald; Nardole",
-      "monsters": "Daleks; Cybermen"
+      "monsters": "Daleks",
+      "mainlineOrder": 377
     },
     {
       "id": "V2-TWELFT-0335",
@@ -15201,10 +16413,14 @@
         "monstersBasis": "story level (scene not located); page: Twice Upon a Time (novelisation); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 378,
+        "timelineIndex": 13
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
-      "monsters": "Cybermen"
+      "monsters": "Cybermen",
+      "mainlineOrder": 378
     },
     {
       "id": "V2-TWELFT-0336",
@@ -15236,8 +16452,61 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 379,
+        "timelineIndex": 13
+      },
+      "mainlineOrder": 379
+    },
+    {
+      "id": "282b2",
+      "doctor": "12th Doctor",
+      "era": "Specials",
+      "title": "Twice Upon a Time (6. TARDIS — Twelfth Regeneration)",
+      "location": "Time Vortex — Burning TARDIS Console Room",
+      "year": 2017.98,
+      "yearLabel": "Dec 25, 2017 CE (Regeneration)",
+      "y": -3.15,
+      "transit": "local",
+      "companions": "Solo",
+      "event": "6. [✦] TWELFTH REGENERATION (→ 13th Doctor)",
+      "note": "Second half of the regeneration coda as the 12th Doctor regenerates into the 13th Doctor (Band -03).",
+      "category": "tv",
+      "flags": [
+        "regen"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "282b2"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat 282b2",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat 282b2",
+        "masterRow": "Twelfth Doctor #334",
+        "masterGroup": "Twelfth Doctor",
+        "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
+        "sceneAnalysis": "story level (scene not located)",
+        "monstersBasis": "story level (scene not located); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
+        "datePrecision": "day",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "multiDoctorStory": true,
+        "mainDoctor": "12",
+        "timelineStory": "screen/Twice Upon a Time",
+        "boundary": "end",
+        "fixedAnchor": true,
+        "timelineBase": 380,
+        "timelineIndex": 13,
+        "orderRating": "high"
+      },
+      "friends": "Bill Potts; Clara Oswald; Nardole",
+      "monsters": "Daleks; Cybermen",
+      "mainlineOrder": 380
     }
-  ]
+  ],
+  "timelineRevision": 1
 }

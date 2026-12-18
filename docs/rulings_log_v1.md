@@ -1,0 +1,81 @@
+# Rulings log (Clive, 16 Dec 2026, 23:59)
+
+One place for what The Dude decided, in his words where I have them, with the date, what it changed, and where the detail is. Time stamps are UK time. "Verbatim" means copied from the chat; "paraphrase" means I only hold a summary and the section pointer is the authority. If this log and a source section disagree, the source section (which was written at the time) wins; tell Clive.
+
+## A. Standing rules (apply to everything)
+
+| Rule | Source / date |
+|---|---|
+| Only The Dude authorises a merge to main. Clive never merges without his explicit say-so. Drafts are marked ready, and merged, by him (Clive merges only on his explicit instruction, via the close-and-reopen route in `docs/data_behaviour_notes_v1.md` section 7). | standing; reaffirmed 16 Dec 21:42 ("I'll merge it") |
+| `data/*.json` is read-only. Data changes go through `build_v2.py` from `beat_corrections_v1.csv`, `split_beats_v1.json`, `dropped_new_beats_v1.csv`, or new rows in the two master CSVs. | standing |
+| The master list is frozen at v0.1.0 except where The Dude overrides it (he has: Miracle Day, 16 Dec 20:46). | standing |
+| Copyrighted text (novels, subtitles, comic and magazine OCR, audio transcripts, wiki dumps) is never committed. Only classifications, titles, issue numbers, keywords and short evidence notes go in the repo. | standing |
+| Source ranking: story text first; then Tardis Wiki and AHistory on a par; then earlier stored values. Same title is not the same story. | 14 Dec 09:29 (`build_guide.md` 7.54) and 15 Dec |
+| Big Finish: "don't check big finish for these, place them based on existing data and my guidance". | 16 Dec 21:07, verbatim |
+| Parked items are not revisited unless he says so, and are left out of counts of unplaced stories unless the spin-offs are explicitly mentioned. | 16 Dec 20:46 |
+| Spin-offs and variants are much less important than the Doctor timeline; broad assumptions about cast placement are fine. | 16 Dec 22:53 |
+
+## B. This week's chat rulings
+
+**16 Dec 20:07 (paraphrase, applied by `spinoff_placement_v1.py`; detail in `build_guide.md`, "Spin-off placement bearings"):** K9 London 2050; The Churchill Years split around Victory of the Daleks; Jago & Litefoot start six months after The Talons of Weng-Chiang; Paternoster Gang two years after; Class episode 1 present day at Coal Hill; Torchwood series 1, series 2, Children of Earth and series 4 rules; Sarah Jane Adventures; Gallifrey series from the Doctor aged 800.
+
+**16 Dec 20:11 (paraphrase):** the other spin-offs with ten or more stories were to be looked at too (Torchwood, Class, Gallifrey, Sarah Jane, Jago & Litefoot, Paternoster, Churchill, K9 were the series counted at 19:48).
+
+**16 Dec 20:15 and 20:16 (paraphrase): the ten-year rule.** The bearing wins unless a specific date (wiki infobox, a single wiki year tag, AHistory, an owner entry) is at least ten years outside the bearing's range; then the date and its place are used. Weak dates never count as specific.
+
+**16 Dec 20:18 (paraphrase):** Sarah Jane Adventures stories are in Bannerman Road, except Death of the Doctor.
+
+**16 Dec 20:46 (verbatim):**
+
+> Miracle day - yes. Children of earth - yes (also, I' don't remember if I mentioned, but that's when Ianto dies) time war - yes. named-planet, - put all those in the alien band. The bernice, river song and rose spin offs all involve time travel shenannigans, so dating them will be a whole thing. Take the ones that you don't currently have a time/place for (based on wiki, text, ahistory or other canon source) and park them. let's not revisit unless explicitly stated, don't include those in counts of unplaced stories unless those stories or "spin offs" are explicitly mentioned, keep ones you currently have good dates for. If you haven't already, put the memory tardis ones outside time and space, with the 15th doctor one concurrent with Reality War, for the others, pick one of the companions who is in it and place the time 10 years after their last currently known appearance. If there's no companions, put it on gallifrey time. The war between the land and the sea is 2025, London. The UNIT stories with kate stewart are between that and the end of Power of Three (which takes place over the course of a year, late 2011-2012) Can you list the spin offs that leaves us with?
+
+What it changed: Miracle Day added as ten new beats (2011.60 to 2011.77, United States); a note on Children of Earth; the Time War volumes; 14 named-planet Gallifrey volumes into the alien band (12 plus name hash); 49 Bernice, River Song and Rose beats parked (`parked_spinoffs_v1.csv`); 18 Memory Tardis beats outside time and space; The War Between the Land and the Sea 2025.5 London; the Kate Stewart UNIT spread from 2012.83 to 2020. How I read "good date": a stored date status that is not inferred, interpolated, placeholder, matched or pass 2 fuzzy. How I read "last currently known appearance": the latest sourced single-point date of the companion, not an interpolated or midpoint one. That reading gives extreme far-future dates for some Memory Tardis stories (Tegan and Turlough 10,000,010); flagged to him, not yet ruled on.
+
+**16 Dec 21:12 (verbatim question):** "We're  going to hit a usage limit shortly, what will it take to wrap up this current branch?"
+
+**16 Dec 21:42 (verbatim):**
+
+> Tell you what, if the branch is currently working as is, put all that in the tech debt doc and I'll merge it. Then write a detailled handover doc. What's the current status, what sources are in your stores that can't be put in the wiki, make sure we've got details of how to use the clive method and the name-based statistical analysis. How much we've got left to complete, how you feel about it, known bugs, all that sort of thing
+
+What it changed: Chas's round 238 review points were logged as open in `docs/tech_debt.md`, not fixed; `docs/handover_clive_v1.md` was written. PR 74 stays a draft until he marks it ready and merges it.
+
+**16 Dec 22:53 (verbatim):**
+
+> OK, assume there's no new data coming in. Can you come with suggestions for the most optimal ways to increase the accuracy of the largest number of existing beats in time, space and the doctors chronology? The spin offs  without the doctor in are much, much less important than the rest of it and we're happy with broad assumptions regarding placement of cast members
+
+**16 Dec 23:10 (verbatim):**
+
+> So, regarding point 1,  the TV stories are the absolute gold standard of ordering, the gospel. Only night of the doctor, real time and death comes to time are out of order and they're easily accounted for. Next up is the eyespider chronology, an awful lot of work has been put into researching that, so apart from disagreeing on exactly where the john and gillian stuff places and where the eighth doctor adventures start, that's also grade A primo stuff. There really shouldn't be much left after that, so I'm not sure what I've been missing to get us from there to the point you describe (though companion placement isn't that useful anymore, old companions often turn up again in the modern era, and big finish always seem to be doing things where the doctor picks up a companion again after 20 years, often for several stories, for one series the 6th doctor even travelled with one of the 8th doctors companions)
+
+What it changed: I stopped proposing companion-based placement. Standing consequences: the TV spine and the Eyespider chronology are trusted; John and Gillian placement and the start of the Eighth Doctor adventures are explicit holds; only Night of the Doctor, Real Time and Death Comes to Time are out of TV order. My measurement that `mainlineOrder` and calendar date disagree is in `docs/analysis_notes_v1.md`.
+
+**16 Dec 23:13 and 23:17 (verbatim):** "ok, go on" then "do A please" (write the interpolation rule for the roughly 300 present-day Earth beats and show the proposed dates first).
+
+**16 Dec 23:25 (verbatim):**
+
+> put them into pr 74 and then, given that you know the architecture of this data better than anyone, can you come up with an outline for how an editor app might function? I want to be able to edit the data without manually editing json or dragging stuff around a spreadsheet. The most important functions are editing the time, place and order of existing beats, editing the cast is a lower priority, splitting, merging and adding beats are much, much lower priorities. If it makes it easier, we can just forget about spin offs and variants for the alpha version
+
+What it changed: 56 present-day Earth beats dated by interpolation (59 first, corrected to 56 at 23:56); `docs/editor_app_outline_v1.md`.
+
+**16 Dec 23:54 (verbatim):** "I can largely reconstruct that myself, start with 4, get that committed, then 3 and then 2" (items from Clive's list of what was not in the docs: 4 data behaviour, 3 scratch analysis, 2 this rulings log). Committed as `data_behaviour_notes_v1.md`, `analysis_notes_v1.md` and this file.
+
+## C. Earlier rulings: where they are recorded (all in `docs/build_guide.md` unless stated)
+
+| Date | Topic | Section |
+|---|---|---|
+| 11 Dec | Gate reading; Season 6B contents; Error 404 date; status fields not carried | 8.3, 7.2, 7.51, 6.5 |
+| 12 Dec | "Human" and "alien" meaning; cast across beats; transit defaults; text beats stored values; Third Doctor UNIT-era bearings and companion bearings; Companion Chronicles format; Once and Future and The Annihilators; planets-visited table; derived ratings | 3.2.2, 3.5, 8.6, 7.3, 8.5, 7.51, 8.7a, 6.5 |
+| 13 Dec | Quick pass ordering; quick pass locations and dates | 7.52, 7.53 |
+| 14 Dec 09:29 to 18:09 | Trust ranking; century and decade dates; wiki versus existing date conflicts (12:31, 13:14); outside time and space stories; humans in space; same-work and companion bearings (12:15); Massacre interlude (15:07, refined 15:28); gazetteer; planet pages; cast in pass 2; Eighth Doctor Timelines A and B (15:45, 16:20); pass 4 splits (17:06); Target Novelisations, pass 5 (17:35); pass 6 monsters (18:09); Logopolis visions; Zoom issues | 7.54 and the sections after 8.7a |
+| 15 Dec | AHistory dates, precision, flashbacks and recaps, cameo rows, Downtime, large years | `docs/ahistory_rulings_15dec_v1.md`; `docs/ahistory_notes_v1.md`; `docs/date_precision_v1.md`; build guide "AHistory dates, date precision and cameo rows" |
+| 16 Dec | Emoji toggles | 2.4.1 |
+| 16 Dec | Spin-off bearings and second round | "Spin-off placement bearings" |
+
+## D. Rulings by The Dude that Chas has queried, and what happened
+
+* Round 238 review of PR 74 (Chas): Young Winston date and place disagree; Weapon of Choice keeps 3653 against the wiki 3553; Almost Perfect and Into the Silence wrongly moved by the Tosh and Owen rule; location provenance; GL_BASE pin; ten-year boundary tests. All logged as open in `docs/tech_debt.md`. None fixed, because The Dude said to log them and merge.
+* The Miracle Day additions: Chas said to leave them for the owner; The Dude authorised them at 20:46.
+
+## E. PR history (why some are closed)
+
+Merged by The Dude's authorisation: 65, 66, 69, 70, 73 (main head 92a3987). Open drafts: 61 (Giggle rebuild, not authorised), 72 (read-only broad-class report, not for merge until he says), 74 (this branch). Closed without merge: 59, 62, 63, 64, 67, 68, 71. I do not hold the reason for each closure beyond that they were superseded or abandoned; the PR threads on GitHub are the record. Treat this line as a gap to fill from the threads.

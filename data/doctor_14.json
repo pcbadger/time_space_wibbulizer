@@ -20,7 +20,8 @@
       "note": "The Power of the Doctor, Durdle Door — Dorset (Earth), 2022.",
       "category": "tv",
       "flags": [
-        "tv"
+        "tv",
+        "regen"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -42,9 +43,63 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": "13",
+        "timelineStory": "screen/The Power of the Doctor",
+        "timelineBase": 1,
+        "timelineIndex": 15,
+        "orderRating": "high"
       },
-      "foes": "The Master / Missy"
+      "foes": "The Master / Missy",
+      "mainlineOrder": 1
+    },
+    {
+      "id": "302a",
+      "doctor": "14th Doctor",
+      "era": "60th Specials",
+      "title": "The Star Beast (1. Camden Town — London 2023)",
+      "location": "Greater London — Camden Town, London (2023)",
+      "year": 2023.89,
+      "yearLabel": "2023 CE (Camden Town, London)",
+      "y": 1.48,
+      "transit": "vortex",
+      "companions": "Donna Noble, Rose Noble, Wilfred Mott, Kate Stewart",
+      "event": "1. [+] Reunites with Donna Noble & meets Rose Noble in Camden Town (2023)",
+      "note": "The Star Beast, Camden Town — London (Earth), 2023 (also adapted as BBC Target novelisation by Gary Russell).",
+      "category": "tv",
+      "flags": [
+        "tv"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "masterRow": "Fourteenth Doctor #14",
+        "masterGroup": "Fourteenth Doctor",
+        "masterOrder": 14,
+        "media": "TV",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "302a",
+          "302b"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat 302a",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat 302a",
+        "notes": "2 JSON beats for this story; values from the first",
+        "pass2Cast": "fan wiki | listing: The Star Beast (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3824750; match: doctor+title",
+        "sceneAnalysis": "story level (scene not located)",
+        "datePrecision": "year",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "boundary": "start",
+        "fixedAnchor": true,
+        "timelineBase": 2,
+        "timelineIndex": 15,
+        "orderRating": "high"
+      },
+      "friends": "Donna Noble; Rose Tyler",
+      "mainlineOrder": 2
     },
     {
       "id": "COM-14-LOTD-1",
@@ -85,9 +140,12 @@
         "monstersBasis": "story level (scene not located); page: Liberation of the Daleks (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 3,
+        "timelineIndex": 15
       },
-      "monsters": "Daleks; Time Lords"
+      "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 3
     },
     {
       "id": "COM-14-LOTD-2",
@@ -121,9 +179,12 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Liberation of the Daleks (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 4,
+        "timelineIndex": 15
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 4
     },
     {
       "id": "V2-FOURTE-0003",
@@ -157,8 +218,12 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 5,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 5
     },
     {
       "id": "V2-FOURTE-0004",
@@ -190,8 +255,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 6,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 6
     },
     {
       "id": "V2-FOURTE-0005",
@@ -225,10 +293,13 @@
         "monstersBasis": "story level (scene not located); page: Destination: Skaro (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 7,
+        "timelineIndex": 15
       },
       "foes": "Davros",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 7
     },
     {
       "id": "301",
@@ -268,10 +339,13 @@
         "monstersBasis": "story level (scene not located); page: Destination: Skaro (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 8,
+        "timelineIndex": 15
       },
       "foes": "Davros",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 8
     },
     {
       "id": "P31-0460",
@@ -311,10 +385,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 9,
+        "timelineIndex": 15
       },
       "foes": "Davros",
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 9
     },
     {
       "id": "V2-FOURTE-0008",
@@ -347,8 +424,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 10,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 10
     },
     {
       "id": "NOV-14-TC",
@@ -385,8 +466,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 11,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 11
     },
     {
       "id": "NOV-14-UC",
@@ -425,8 +509,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 12,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 12
     },
     {
       "id": "V2-FOURTE-0011",
@@ -458,8 +545,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 13,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 13
     },
     {
       "id": "V2-FOURTE-0012",
@@ -492,8 +582,11 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 14,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 14
     },
     {
       "id": "V2-FOURTE-0013",
@@ -526,50 +619,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
-    },
-    {
-      "id": "302a",
-      "doctor": "14th Doctor",
-      "era": "60th Specials",
-      "title": "The Star Beast (1. Camden Town — London 2023)",
-      "location": "Greater London — Camden Town, London (2023)",
-      "year": 2023.89,
-      "yearLabel": "2023 CE (Camden Town, London)",
-      "y": 1.48,
-      "transit": "vortex",
-      "companions": "Donna Noble, Rose Noble, Wilfred Mott, Kate Stewart",
-      "event": "1. [+] Reunites with Donna Noble & meets Rose Noble in Camden Town (2023)",
-      "note": "The Star Beast, Camden Town — London (Earth), 2023 (also adapted as BBC Target novelisation by Gary Russell).",
-      "category": "tv",
-      "flags": [
-        "tv"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Fourteenth Doctor #14",
-        "masterGroup": "Fourteenth Doctor",
-        "masterOrder": 14,
-        "media": "TV",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "302a",
-          "302b"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat 302a",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 302a",
-        "notes": "2 JSON beats for this story; values from the first",
-        "pass2Cast": "fan wiki | listing: The Star Beast (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3824750; match: doctor+title",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "year",
-        "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 15,
+        "timelineIndex": 15
       },
-      "friends": "Donna Noble; Rose Tyler"
+      "mainlineOrder": 15
     },
     {
       "id": "302b",
@@ -606,9 +661,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 16,
+        "timelineIndex": 15,
+        "orderRating": "high"
       },
-      "friends": "Donna Noble; Rose Tyler"
+      "friends": "Donna Noble; Rose Tyler",
+      "mainlineOrder": 16
     },
     {
       "id": "V2-FOURTE-0015",
@@ -643,9 +702,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 17,
+        "timelineIndex": 15
       },
-      "friends": "Donna Noble; Rose Tyler"
+      "friends": "Donna Noble; Rose Tyler",
+      "mainlineOrder": 17
     },
     {
       "id": "V2-FOURTE-0016",
@@ -679,9 +741,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 18,
+        "timelineIndex": 15
       },
-      "friends": "Donna Noble"
+      "friends": "Donna Noble",
+      "mainlineOrder": 18
     },
     {
       "id": "NOV-14-15D",
@@ -721,8 +787,11 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
-      }
+        "placement": "deliberate",
+        "timelineBase": 19,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 19
     },
     {
       "id": "CM25-0044",
@@ -760,8 +829,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 20,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 20
     },
     {
       "id": "303a",
@@ -801,9 +873,13 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 21,
+        "timelineIndex": 15,
+        "orderRating": "high"
       },
-      "friends": "Donna Noble"
+      "friends": "Donna Noble",
+      "mainlineOrder": 21
     },
     {
       "id": "303b",
@@ -837,9 +913,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 22,
+        "timelineIndex": 15,
+        "orderRating": "high"
       },
-      "friends": "Donna Noble"
+      "friends": "Donna Noble",
+      "mainlineOrder": 22
     },
     {
       "id": "V2-FOURTE-0020",
@@ -874,9 +954,12 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "timelineBase": 23,
+        "timelineIndex": 15
       },
-      "friends": "Donna Noble"
+      "friends": "Donna Noble",
+      "mainlineOrder": 23
     },
     {
       "id": "V2-FOURTE-0021",
@@ -909,9 +992,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "timelineBase": 24,
+        "timelineIndex": 15
       },
-      "friends": "Donna Noble"
+      "friends": "Donna Noble",
+      "mainlineOrder": 24
     },
     {
       "id": "V2-FOURTE-0022",
@@ -945,9 +1031,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 25,
+        "timelineIndex": 15
       },
-      "monsters": "Daleks"
+      "monsters": "Daleks",
+      "mainlineOrder": 25
     },
     {
       "id": "304a/r23Four",
@@ -991,9 +1081,15 @@
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "deliberate"
+        "placement": "deliberate",
+        "mainDoctor": "14",
+        "timelineStory": "screen/The Giggle",
+        "timelineBase": 26,
+        "timelineIndex": 15,
+        "orderRating": "high"
       },
-      "friends": "Donna Noble"
+      "friends": "Donna Noble",
+      "mainlineOrder": 26
     },
     {
       "id": "V2-FOURTE-0024",
@@ -1030,9 +1126,13 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 27,
+        "timelineIndex": 15
       },
-      "friends": "Donna Noble"
+      "friends": "Donna Noble",
+      "mainlineOrder": 27
     },
     {
       "id": "V2-FOURTE-0025",
@@ -1065,8 +1165,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 28,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 28
     },
     {
       "id": "V2-FOURTE-0026",
@@ -1098,8 +1202,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 29,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 29
     },
     {
       "id": "V2-FOURTE-0028",
@@ -1133,9 +1240,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 30,
+        "timelineIndex": 15
       },
-      "monsters": "Daleks; Time Lords"
+      "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 30
     },
     {
       "id": "GL06-0016",
@@ -1173,8 +1284,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "timelineBase": 31,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 31
     },
     {
       "id": "V2-FOURTE-0030",
@@ -1207,8 +1321,62 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
-        "placement": "default"
-      }
+        "placement": "default",
+        "mainDoctor": null,
+        "timelineBase": 32,
+        "timelineIndex": 15
+      },
+      "mainlineOrder": 32
+    },
+    {
+      "id": "304b/c",
+      "doctor": "14th Doctor",
+      "era": "60th Specials",
+      "title": "The Giggle (2. UNIT Headquarters — London 2023, Bi-Generation)",
+      "location": "Greater London — UNIT Headquarters, London (2023)",
+      "year": 2023.92,
+      "yearLabel": "2023 CE (UNIT HQ, London)",
+      "y": 1.455,
+      "transit": "vortex",
+      "companions": "Donna Noble, Rose Noble, Melanie Bush, Kate Stewart",
+      "event": "2. [✦] BI-GENERATION (→ 15th Doctor + Variant 14th Doctor) at UNIT HQ",
+      "note": "The Giggle, UNIT Headquarters — London (Earth), 2023: the 14th Doctor bi-generates into the 15th Doctor; after this point the 14th Doctor is considered a variant.",
+      "category": "tv",
+      "flags": [
+        "regen"
+      ],
+      "locationConfidence": "unrated",
+      "dateConfidence": "unrated",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "304b"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat 304b",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat 304b",
+        "masterRow": "Thirteenth Doctor #173",
+        "masterGroup": "Thirteenth Doctor",
+        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
+        "castRemovals": [
+          "companions: Wilfred Mott removed (The Dude, 14 Dec 2026: Wilfred Mott last appears in The Star Beast, so he is not in The Giggle (beat 304b/c))"
+        ],
+        "datePrecision": "year",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "previousDoctor": "13th Doctor",
+        "mainDoctor": "14",
+        "timelineStory": "screen/The Giggle",
+        "multiDoctorStory": true,
+        "boundary": "end",
+        "fixedAnchor": true,
+        "timelineBase": 33,
+        "timelineIndex": 15,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 33
     }
-  ]
+  ],
+  "timelineRevision": 1
 }
