@@ -14276,7 +14276,7 @@
       "id": "179b1",
       "doctor": "9th Doctor",
       "era": "Nu-Who • S1",
-      "title": "Bad Wolf / The Parting of the Ways (1. Satellite Five — Game Station)",
+      "title": "Bad Wolf",
       "location": "Earth Orbit — Game Station / Satellite Five (200,100 CE)",
       "year": 200100.01,
       "yearLabel": "200,100 CE (Satellite Five)",
@@ -14308,13 +14308,17 @@
         "notes": "2 JSON beats for this story; values from the first",
         "multiDoctorStory": true,
         "foesSource": "The Dude, 13 Dec 2026 22:55 (story-level knowledge)",
+        "sceneLabel": "1. Satellite Five — Game Station",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "mainDoctor": "9",
-        "timelineStory": "screen/The Parting of the Ways",
+        "mainDoctor": null,
         "timelineBase": 186,
         "timelineIndex": 10,
         "orderRating": "high"
@@ -14322,6 +14326,53 @@
       "foes": "The Dalek Emperor",
       "monsters": "Daleks",
       "mainlineOrder": 186
+    },
+    {
+      "id": "SPL-179b1-20",
+      "doctor": "9th Doctor",
+      "era": "Nu-Who • S1",
+      "title": "The Parting of the Ways",
+      "location": "Earth Orbit — Game Station / Satellite Five (200,100 CE)",
+      "year": 200100.01,
+      "yearLabel": "200,100 CE (Satellite Five)",
+      "y": 7.62,
+      "transit": "unknown",
+      "companions": "Rose Tyler, Captain Jack Harkness",
+      "event": "1. Bad Wolf Rose disintegrates Dalek Emperor fleet aboard Satellite Five",
+      "note": "First setting of The Parting of the Ways aboard Game Station / Satellite Five (Band 7.620).",
+      "category": "tv",
+      "flags": [
+        "tv"
+      ],
+      "locationConfidence": "copied from host beat; not checked for this story",
+      "dateConfidence": "copied from host beat; not checked for this story",
+      "foes": "The Dalek Emperor",
+      "v2": {
+        "masterRow": "Ninth Doctor #180",
+        "masterGroup": "Ninth Doctor",
+        "media": "TV",
+        "multiDoctorStory": true,
+        "beatSource": "split beat",
+        "sourceIds": [
+          "179b1"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "eyespider list (slash titles are separate stories) (wiki dump) | infobox setting: \"Earth Orbit — Game Station / Satellite Five (200,100 CE)\" | slash-title split rule | match: slash split",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "eyespider list (slash titles are separate stories) (wiki dump) | infobox setting segment | slash-title split rule",
+        "bandBasis": "copied from the host beat",
+        "splitFrom": "179b1",
+        "notes": "Split from \"Bad Wolf / The Parting of the Ways (1. Satellite Five — Game Station)\" by The Dude's rule (18 Dec 2026): date, place and cast copied from the first beat, not yet checked for this story",
+        "datePrecision": "year",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "mainDoctor": "9",
+        "timelineStory": "screen/The Parting of the Ways",
+        "timelineBase": 187,
+        "timelineIndex": 10,
+        "orderRating": "high"
+      },
+      "mainlineOrder": 187
     },
     {
       "id": "V2-NINTHD-0181",
@@ -14354,10 +14405,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 187,
+        "timelineBase": 188,
         "timelineIndex": 10
       },
-      "mainlineOrder": 187
+      "mainlineOrder": 188
     },
     {
       "id": "V2-NINTHD-0182",
@@ -14392,10 +14443,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 188,
+        "timelineBase": 189,
         "timelineIndex": 10
       },
-      "mainlineOrder": 188
+      "mainlineOrder": 189
     },
     {
       "id": "179b2",
@@ -14438,14 +14489,14 @@
         "timelineStory": "screen/The Parting of the Ways",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 189,
+        "timelineBase": 190,
         "timelineIndex": 10,
         "orderRating": "high"
       },
       "friends": "Mickey Smith; Rose Tyler",
       "foes": "The Dalek Emperor",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 189
+      "mainlineOrder": 190
     }
   ],
   "timelineRevision": 1
