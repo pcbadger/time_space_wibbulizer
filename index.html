@@ -1616,7 +1616,11 @@
             track.style.setProperty("--lever-3d-angle",(angle*180/Math.PI)+"deg");
             track.style.setProperty("--lever-3d-direction",position>length/2?"180deg":"0deg");
             track.style.setProperty("--lever-3d-tip-half",(4+5*reach)+"px");
-            track.style.setProperty("--lever-3d-knob-scale",String(1.2+0.12*reach));
+            // At centre the lever tip points towards the viewer: largest knob.
+            // Only the combined-lighting candidate uses the corrected depth cue.
+            const knobScale=track.classList.contains("lab-combined")
+                ? 1.45-0.35*reach : 1.2+0.12*reach;
+            track.style.setProperty("--lever-3d-knob-scale",String(knobScale));
         }
         for(const id of ["labGradientTrack","labShadowTrack","labCombinedTrack"]) {
             const track=document.getElementById(id);
