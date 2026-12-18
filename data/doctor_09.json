@@ -545,7 +545,7 @@
         "masterRow": "War Doctor #7",
         "masterGroup": "War Doctor",
         "masterOrder": 7,
-        "media": "footnote (scene in another story)",
+        "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -553,6 +553,12 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Night of the Doctor (War Debut)\" and \"Forged in Fire (The War Doctor Begi\" in the master order",
         "newBeat": true,
+        "mergedFootnoteFrom": "It's a Wonderful War",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -2010,7 +2016,7 @@
         "masterRow": "War Doctor #38",
         "masterGroup": "War Doctor",
         "masterOrder": 38,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "matched: title",
@@ -2018,6 +2024,12 @@
         "dateStatus": "matched: title",
         "dateSource": "JSON beat COM-12-DWM20",
         "newBeat": true,
+        "mergedFootnoteFrom": "The Clockwise War",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -2050,7 +2062,7 @@
         "masterRow": "War Doctor #39",
         "masterGroup": "War Doctor",
         "masterOrder": 39,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0322"
@@ -2059,6 +2071,12 @@
         "locationSource": "first-pass CM01-0322",
         "dateStatus": "matched: title",
         "dateSource": "JSON beat MD-2-COM-LD (6 candidates, first used)",
+        "mergedFootnoteFrom": "The Lost Dimension",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
@@ -3421,110 +3439,6 @@
       "mainlineOrder": 72
     },
     {
-      "id": "NOV-WD-DOTDa",
-      "doctor": "War Doctor",
-      "era": "Novel • BBC Target (The Day of the Doctor)",
-      "title": "The Day of the Doctor (Novelisation — 1. Arcadia, Gallifrey)",
-      "location": "Gallifrey — Arcadia & Omega Arsenal (Expanded Prose)",
-      "year": 4063.026,
-      "yearLabel": "4063 CE (the last day of the Time War: The Moment, Gallifrey)",
-      "y": 13.12,
-      "transit": "vortex",
-      "companions": "Solo",
-      "event": "[📖] Steven Moffat BBC Target Novelisation Part 1 (Gallifrey)",
-      "note": "First setting of Steven Moffat's expanded novelisation on Gallifrey (Band 13.120).",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "interpolated",
-      "v2": {
-        "masterRow": "War Doctor #69",
-        "masterGroup": "War Doctor",
-        "masterOrder": 69,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NOV-WD-DOTDa",
-          "NOV-WD-DOTDb"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-WD-DOTDa",
-        "dateStatus": "interpolated",
-        "dateSource": "The Dude ruling 16 Dec 2026: end of the Time War, 4063 (The Moment, Day of the Doctor)",
-        "notes": "2 JSON beats for this story; values from the first",
-        "multiDoctorStory": true,
-        "corrected": [
-          "year",
-          "yearLabel",
-          "dateConfidence",
-          "v2.dateStatus",
-          "v2.dateSource"
-        ],
-        "pass2Cast": "fan wiki | listing: The Day of the Doctor (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3866140; match: title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: The Day of the Doctor (novelisation); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 73,
-        "timelineIndex": 9
-      },
-      "friends": "Clara Oswald",
-      "monsters": "Daleks; Zygons",
-      "mainlineOrder": 73
-    },
-    {
-      "id": "NOV-WD-DOTDb",
-      "doctor": "War Doctor",
-      "era": "Novel • BBC Target (The Day of the Doctor)",
-      "title": "The Day of the Doctor (Novelisation — 2. Tower of London Black Archive)",
-      "location": "Greater London — Tower of London Black Archive (2013)",
-      "year": 2013.89,
-      "yearLabel": "Nov 23, 2013 CE (BBC Target — Black Archive)",
-      "y": 1.087,
-      "transit": "vortex",
-      "companions": "Clara Oswald, Kate Stewart",
-      "event": "[📖] Steven Moffat BBC Target Novelisation Part 2 (Black Archive)",
-      "note": "Second setting of Steven Moffat's expanded novelisation inside UNIT's Black Archive.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "NOV-WD-DOTDb"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-WD-DOTDb",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-WD-DOTDb",
-        "masterRow": "War Doctor #69",
-        "masterGroup": "War Doctor",
-        "corrected": [
-          "y"
-        ],
-        "pass2Cast": "sibling beat | listing: same story, beat(s) NOV-WD-DOTDa | level 3 | cast copied from another beat of the same story (no contradicting information)",
-        "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
-        "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "day",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "multiDoctorStory": true,
-        "mainDoctor": null,
-        "timelineBase": 74,
-        "timelineIndex": 9
-      },
-      "friends": "Clara Oswald",
-      "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 74
-    },
-    {
       "id": "CM01-0320",
       "era": "footnote (scene in another story)",
       "title": "Four Doctors",
@@ -3547,7 +3461,7 @@
         "masterRow": "War Doctor #70",
         "masterGroup": "War Doctor",
         "masterOrder": 70,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0320"
@@ -3556,16 +3470,22 @@
         "locationSource": "first-pass CM01-0320",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Day of the Doctor\" and \"Doctor Who: Legacy\" in the master order",
+        "mergedFootnoteFrom": "Four Doctors",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 75,
+        "timelineBase": 73,
         "timelineIndex": 9
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 75
+      "mainlineOrder": 73
     },
     {
       "id": "CM01-0320/r71WarD",
@@ -3608,12 +3528,12 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 76,
+        "timelineBase": 74,
         "timelineIndex": 9
       },
       "friends": "Clara Oswald",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 76
+      "mainlineOrder": 74
     },
     {
       "id": "GL05-0017",
@@ -3654,10 +3574,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 77,
+        "timelineBase": 75,
         "timelineIndex": 9
       },
-      "mainlineOrder": 77
+      "mainlineOrder": 75
     },
     {
       "id": "GAME-WD-LEG",
@@ -3698,10 +3618,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 78,
+        "timelineBase": 76,
         "timelineIndex": 9
       },
-      "mainlineOrder": 78
+      "mainlineOrder": 76
     },
     {
       "id": "CM33-0003",
@@ -3727,7 +3647,7 @@
         "masterRow": "War Doctor #74",
         "masterGroup": "War Doctor",
         "masterOrder": 74,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM33-0003"
@@ -3736,14 +3656,20 @@
         "locationSource": "first-pass CM33-0003",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Doctor Who: Legacy\" and \"The Judas Goatee\" in the master order",
+        "mergedFootnoteFrom": "The Then and the Now",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 79,
+        "timelineBase": 77,
         "timelineIndex": 9
       },
-      "mainlineOrder": 79
+      "mainlineOrder": 77
     },
     {
       "id": "CM33-0003/r75WarD",
@@ -3784,10 +3710,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 80,
+        "timelineBase": 78,
         "timelineIndex": 9
       },
-      "mainlineOrder": 80
+      "mainlineOrder": 78
     },
     {
       "id": "V2-WARDOC-0076",
@@ -3824,11 +3750,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 81,
+        "timelineBase": 79,
         "timelineIndex": 9
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 81
+      "mainlineOrder": 79
     },
     {
       "id": "CM33-0005",
@@ -3856,7 +3782,7 @@
         "masterRow": "War Doctor #77",
         "masterGroup": "War Doctor",
         "masterOrder": 77,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM33-0005"
@@ -3865,17 +3791,21 @@
         "locationSource": "first-pass CM33-0005",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Doctor Who: Legacy\" and \"The Judas Goatee\" in the master order",
+        "mergedFootnoteFrom": "Outrun",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 82,
+        "timelineBase": 80,
         "timelineIndex": 9
       },
-      "mainlineOrder": 82
+      "mainlineOrder": 80
     },
     {
       "id": "CM33-0005/r78WarD",
@@ -3921,10 +3851,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 83,
+        "timelineBase": 81,
         "timelineIndex": 9
       },
-      "mainlineOrder": 83
+      "mainlineOrder": 81
     },
     {
       "id": "V2-WARDOC-0079",
@@ -3960,10 +3890,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 84,
+        "timelineBase": 82,
         "timelineIndex": 9
       },
-      "mainlineOrder": 84
+      "mainlineOrder": 82
     },
     {
       "id": "CM33-0006",
@@ -4008,11 +3938,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 85,
+        "timelineBase": 83,
         "timelineIndex": 9
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 85
+      "mainlineOrder": 83
     },
     {
       "id": "CM33-0008",
@@ -4037,7 +3967,7 @@
         "masterRow": "War Doctor #81",
         "masterGroup": "War Doctor",
         "masterOrder": 81,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM33-0008"
@@ -4046,14 +3976,20 @@
         "locationSource": "first-pass CM33-0008",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Judas Goatee\" and \"Supremacy of the Cybermen\" in the master order",
+        "mergedFootnoteFrom": "First Rule",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 86,
+        "timelineBase": 84,
         "timelineIndex": 9
       },
-      "mainlineOrder": 86
+      "mainlineOrder": 84
     },
     {
       "id": "CM33-0008/r82WarD",
@@ -4093,10 +4029,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 87,
+        "timelineBase": 85,
         "timelineIndex": 9
       },
-      "mainlineOrder": 87
+      "mainlineOrder": 85
     },
     {
       "id": "CM01-0321",
@@ -4139,11 +4075,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 88,
+        "timelineBase": 86,
         "timelineIndex": 9
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 88
+      "mainlineOrder": 86
     },
     {
       "id": "CM17-0014",
@@ -4182,11 +4118,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 89,
+        "timelineBase": 87,
         "timelineIndex": 9
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 89
+      "mainlineOrder": 87
     },
     {
       "id": "V2-WARDOC-0085",
@@ -4207,7 +4143,7 @@
         "masterRow": "War Doctor #85",
         "masterGroup": "War Doctor",
         "masterOrder": 85,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -4215,15 +4151,21 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Supremacy of the Cybermen\" and \"Decoy\" in the master order",
         "newBeat": true,
+        "mergedFootnoteFrom": "The Organ Grinder",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 90,
+        "timelineBase": 88,
         "timelineIndex": 9
       },
-      "mainlineOrder": 90
+      "mainlineOrder": 88
     },
     {
       "id": "V2-WARDOC-0086",
@@ -4259,11 +4201,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 91,
+        "timelineBase": 89,
         "timelineIndex": 9
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 91
+      "mainlineOrder": 89
     },
     {
       "id": "V2-WARDOC-0087",
@@ -4299,11 +4241,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 92,
+        "timelineBase": 90,
         "timelineIndex": 9
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 92
+      "mainlineOrder": 90
     },
     {
       "id": "CM33-0011",
@@ -4343,10 +4285,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 93,
+        "timelineBase": 91,
         "timelineIndex": 9
       },
-      "mainlineOrder": 93
+      "mainlineOrder": 91
     },
     {
       "id": "CM33-0012",
@@ -4386,10 +4328,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 94,
+        "timelineBase": 92,
         "timelineIndex": 9
       },
-      "mainlineOrder": 94
+      "mainlineOrder": 92
     },
     {
       "id": "SS-WD-DEC",
@@ -4436,11 +4378,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 95,
+        "timelineBase": 93,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 95
+      "mainlineOrder": 93
     },
     {
       "id": "NOV-WD-TTW",
@@ -4488,11 +4430,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 96,
+        "timelineBase": 94,
         "timelineIndex": 9
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 96
+      "mainlineOrder": 94
     },
     {
       "id": "row1145",
@@ -4541,10 +4483,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 97,
+        "timelineBase": 95,
         "timelineIndex": 9
       },
-      "mainlineOrder": 97
+      "mainlineOrder": 95
     },
     {
       "id": "BF-WD-01",
@@ -4589,10 +4531,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 98,
+        "timelineBase": 96,
         "timelineIndex": 9
       },
-      "mainlineOrder": 98
+      "mainlineOrder": 96
     },
     {
       "id": "row1148",
@@ -4636,11 +4578,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 99,
+        "timelineBase": 97,
         "timelineIndex": 9
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 99
+      "mainlineOrder": 97
     },
     {
       "id": "row1149",
@@ -4680,11 +4622,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 100,
+        "timelineBase": 98,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 100
+      "mainlineOrder": 98
     },
     {
       "id": "BF-WD-03a",
@@ -4728,11 +4670,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 101,
+        "timelineBase": 99,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 101
+      "mainlineOrder": 99
     },
     {
       "id": "BF-WD-03b",
@@ -4776,11 +4718,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 102,
+        "timelineBase": 100,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 102
+      "mainlineOrder": 100
     },
     {
       "id": "BF-WDB-03",
@@ -4826,11 +4768,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 103,
+        "timelineBase": 101,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 103
+      "mainlineOrder": 101
     },
     {
       "id": "row1150",
@@ -4878,11 +4820,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 104,
+        "timelineBase": 102,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 104
+      "mainlineOrder": 102
     },
     {
       "id": "BF-WD-02",
@@ -4927,10 +4869,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 105,
+        "timelineBase": 103,
         "timelineIndex": 9
       },
-      "mainlineOrder": 105
+      "mainlineOrder": 103
     },
     {
       "id": "CM33-0007",
@@ -4972,10 +4914,10 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 106,
+        "timelineBase": 104,
         "timelineIndex": 9
       },
-      "mainlineOrder": 106
+      "mainlineOrder": 104
     },
     {
       "id": "row1151",
@@ -5016,11 +4958,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 107,
+        "timelineBase": 105,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 107
+      "mainlineOrder": 105
     },
     {
       "id": "row1152",
@@ -5064,10 +5006,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 108,
+        "timelineBase": 106,
         "timelineIndex": 9
       },
-      "mainlineOrder": 108
+      "mainlineOrder": 106
     },
     {
       "id": "row1154",
@@ -5108,11 +5050,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 109,
+        "timelineBase": 107,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 109
+      "mainlineOrder": 107
     },
     {
       "id": "row1155",
@@ -5157,12 +5099,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 110,
+        "timelineBase": 108,
         "timelineIndex": 9
       },
       "friends": "Leela",
       "monsters": "Daleks",
-      "mainlineOrder": 110
+      "mainlineOrder": 108
     },
     {
       "id": "BF-WD-04",
@@ -5209,10 +5151,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 111,
+        "timelineBase": 109,
         "timelineIndex": 9
       },
-      "mainlineOrder": 111
+      "mainlineOrder": 109
     },
     {
       "id": "BF-WDR-04",
@@ -5258,11 +5200,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 112,
+        "timelineBase": 110,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 112
+      "mainlineOrder": 110
     },
     {
       "id": "row1156",
@@ -5304,12 +5246,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 113,
+        "timelineBase": 111,
         "timelineIndex": 9
       },
       "friends": "Leela",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 113
+      "mainlineOrder": 111
     },
     {
       "id": "CM01-0334-ESWD",
@@ -5338,7 +5280,7 @@
         "masterRow": "War Doctor #108",
         "masterGroup": "War Doctor",
         "masterOrder": 108,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0334-ESWD"
@@ -5347,16 +5289,22 @@
         "locationSource": "first-pass CM01-0334-ESWD",
         "dateStatus": "existing",
         "dateSource": "first-pass CM01-0334-ESWD",
+        "mergedFootnoteFrom": "The Bidding War",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: The Bidding War (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 114,
+        "timelineBase": 112,
         "timelineIndex": 9
       },
       "monsters": "Cyberleader",
-      "mainlineOrder": 114
+      "mainlineOrder": 112
     },
     {
       "id": "CM01-0334-ESWD/r109WarD",
@@ -5401,11 +5349,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 115,
+        "timelineBase": 113,
         "timelineIndex": 9
       },
       "monsters": "Cyberleader",
-      "mainlineOrder": 115
+      "mainlineOrder": 113
     },
     {
       "id": "CM34-0016-ESWD",
@@ -5448,10 +5396,10 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 116,
+        "timelineBase": 114,
         "timelineIndex": 9
       },
-      "mainlineOrder": 116
+      "mainlineOrder": 114
     },
     {
       "id": "CM34-0029",
@@ -5492,10 +5440,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 117,
+        "timelineBase": 115,
         "timelineIndex": 9
       },
-      "mainlineOrder": 117
+      "mainlineOrder": 115
     },
     {
       "id": "CM01-0318",
@@ -5534,11 +5482,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 118,
+        "timelineBase": 116,
         "timelineIndex": 9
       },
       "monsters": "Daleks",
-      "mainlineOrder": 118
+      "mainlineOrder": 116
     },
     {
       "id": "167a",
@@ -5588,12 +5536,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 119,
+        "timelineBase": 117,
         "timelineIndex": 9
       },
       "friends": "Cinder",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 119
+      "mainlineOrder": 117
     },
     {
       "id": "167b",
@@ -5638,12 +5586,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 120,
+        "timelineBase": 118,
         "timelineIndex": 9
       },
       "friends": "Cinder",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 120
+      "mainlineOrder": 118
     },
     {
       "id": "V2-WARDOC-0114",
@@ -5678,10 +5626,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 121,
+        "timelineBase": 119,
         "timelineIndex": 9
       },
-      "mainlineOrder": 121
+      "mainlineOrder": 119
     },
     {
       "id": "V2-WARDOC-0115",
@@ -5720,12 +5668,12 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 122,
+        "timelineBase": 120,
         "timelineIndex": 9
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 122
+      "mainlineOrder": 120
     },
     {
       "id": "SS-WD-MOT",
@@ -5770,15 +5718,15 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 123,
+        "timelineBase": 121,
         "timelineIndex": 9
       },
-      "mainlineOrder": 123
+      "mainlineOrder": 121
     },
     {
       "id": "V2-WARDOC-0117",
       "era": "footnote (scene in another story)",
-      "title": "War Doctor Appearance (scene in Supremacy of the Cybermen)",
+      "title": "Supremacy of the Cybermen",
       "doctor": "War Doctor",
       "category": "untelevised",
       "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
@@ -5794,7 +5742,7 @@
         "masterRow": "War Doctor #117",
         "masterGroup": "War Doctor",
         "masterOrder": 117,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -5802,22 +5750,28 @@
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Moment of Truth (Scientific Sec\"",
         "newBeat": true,
+        "mergedFootnoteFrom": "War Doctor Appearance (scene in Supremacy of the Cybermen)",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 124,
+        "timelineBase": 122,
         "timelineIndex": 9
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 124
+      "mainlineOrder": 122
     },
     {
       "id": "V2-WARDOC-0118",
       "era": "footnote (scene in another story)",
-      "title": "War Doctor Appearance (scene in The Day of the Doctor)",
+      "title": "The Day of the Doctor",
       "doctor": "War Doctor",
       "category": "untelevised",
       "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
@@ -5833,7 +5787,7 @@
         "masterRow": "War Doctor #118",
         "masterGroup": "War Doctor",
         "masterOrder": 118,
-        "media": "footnote (scene in another story)",
+        "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -5841,15 +5795,21 @@
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Moment of Truth (Scientific Sec\"",
         "newBeat": true,
+        "mergedFootnoteFrom": "War Doctor Appearance (scene in The Day of the Doctor)",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 125,
+        "timelineBase": 123,
         "timelineIndex": 9
       },
-      "mainlineOrder": 125
+      "mainlineOrder": 123
     },
     {
       "year": 2013.89,
@@ -5885,10 +5845,10 @@
         "sharedWith": "9th Doctor",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 126,
+        "timelineBase": 124,
         "timelineIndex": 9
       },
-      "mainlineOrder": 126
+      "mainlineOrder": 124
     },
     {
       "id": "P31-1793",
@@ -5913,7 +5873,7 @@
         "masterRow": "Ninth Doctor #1",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 1,
-        "media": "footnote (scene in another story)",
+        "media": "Prose",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-1793"
@@ -5922,12 +5882,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "Ninth Doctor Time War beat placed within 3963 to 4063 by The Dude ruling 16 Dec 2026; was a placeholder 2463",
+        "mergedFootnoteFrom": "Nine Minutes Past Four",
         "corrected": [
           "year",
           "yearLabel",
           "dateConfidence",
           "v2.dateStatus",
-          "v2.dateSource"
+          "v2.dateSource",
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
@@ -6003,7 +5967,7 @@
         "masterRow": "Ninth Doctor #3",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 3,
-        "media": "footnote (scene in another story)",
+        "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -6011,12 +5975,16 @@
         "dateStatus": "interpolated",
         "dateSource": "Ninth Doctor Time War beat placed within 3963 to 4063 by The Dude ruling 16 Dec 2026; was a placeholder 2463",
         "newBeat": true,
+        "mergedFootnoteFrom": "Death Will Not Part Us",
         "corrected": [
           "year",
           "yearLabel",
           "dateConfidence",
           "v2.dateStatus",
-          "v2.dateSource"
+          "v2.dateSource",
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -6169,7 +6137,7 @@
       "id": "MD-9-50th",
       "doctor": "9th Doctor",
       "era": "Nu-Who • 50th Echo",
-      "title": "The Day of the Doctor (9th Doctor)",
+      "title": "The Day of the Doctor",
       "location": "Gallifrey — Orbital Sky",
       "year": 4063.024,
       "yearLabel": "4063 CE (the last day of the Time War: The Moment, Gallifrey)",
@@ -6189,7 +6157,7 @@
         "masterRow": "Ninth Doctor #7",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 7,
-        "media": "footnote (scene in another story)",
+        "media": "TV",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "MD-9-50th"
@@ -6198,12 +6166,16 @@
         "locationSource": "JSON beat MD-9-50th",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: end of the Time War, 4063 (The Moment, Day of the Doctor)",
+        "mergedFootnoteFrom": "The Day of the Doctor (9th Doctor)",
         "corrected": [
           "year",
           "yearLabel",
           "dateConfidence",
           "v2.dateStatus",
-          "v2.dateSource"
+          "v2.dateSource",
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
         ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
@@ -6214,7 +6186,8 @@
         "timelineStory": "screen/The Day of the Doctor",
         "multiDoctorStory": true,
         "timelineBase": 7,
-        "timelineIndex": 10
+        "timelineIndex": 10,
+        "orderRating": "high"
       },
       "monsters": "Daleks; Zygons; Time Lords",
       "mainlineOrder": 7
@@ -6275,53 +6248,6 @@
       "mainlineOrder": 8
     },
     {
-      "id": "V2-NINTHD-0009",
-      "era": "Prose",
-      "title": "The Day of the Doctor",
-      "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Gallifrey — Orbital Sky",
-      "y": 13.05,
-      "transit": "vortex",
-      "year": 4063.029,
-      "yearLabel": "4063 CE (the last day of the Time War: The Moment, Gallifrey)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #9",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 9,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat MD-9-50th",
-        "dateStatus": "interpolated",
-        "dateSource": "The Dude ruling 16 Dec 2026: end of the Time War, 4063 (The Moment, Day of the Doctor)",
-        "multiDoctorStory": true,
-        "corrected": [
-          "year",
-          "yearLabel",
-          "dateConfidence",
-          "v2.dateStatus",
-          "v2.dateSource"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: The Day of the Doctor (novelisation); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 9,
-        "timelineIndex": 10
-      },
-      "monsters": "Daleks; Zygons",
-      "mainlineOrder": 9
-    },
-    {
       "id": "row1111",
       "era": "Audio",
       "title": "Time Lord Immemorial",
@@ -6367,10 +6293,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 10,
+        "timelineBase": 9,
         "timelineIndex": 10
       },
-      "mainlineOrder": 10
+      "mainlineOrder": 9
     },
     {
       "id": "P31-0440",
@@ -6420,11 +6346,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 11,
+        "timelineBase": 10,
         "timelineIndex": 10
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 11
+      "mainlineOrder": 10
     },
     {
       "id": "V2-NINTHD-0012",
@@ -6458,10 +6384,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 12,
+        "timelineBase": 11,
         "timelineIndex": 10
       },
-      "mainlineOrder": 12
+      "mainlineOrder": 11
     },
     {
       "id": "SS-9-HATG",
@@ -6499,10 +6425,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 13,
+        "timelineBase": 12,
         "timelineIndex": 10
       },
-      "mainlineOrder": 13
+      "mainlineOrder": 12
     },
     {
       "id": "CM25-0003",
@@ -6529,7 +6455,7 @@
         "masterRow": "Ninth Doctor #14",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 14,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM25-0003"
@@ -6538,14 +6464,20 @@
         "locationSource": "first-pass CM25-0003",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Heloise and the Graske (Time Lord F\" and \"Titanic Departure at Liverpool Dock\" in the master order",
+        "mergedFootnoteFrom": "The Promise",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 14,
+        "timelineBase": 13,
         "timelineIndex": 10
       },
-      "mainlineOrder": 14
+      "mainlineOrder": 13
     },
     {
       "id": "CM25-0003/r15Nint",
@@ -6587,10 +6519,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 15,
+        "timelineBase": 14,
         "timelineIndex": 10
       },
-      "mainlineOrder": 15
+      "mainlineOrder": 14
     },
     {
       "id": "169a",
@@ -6628,10 +6560,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 16,
+        "timelineBase": 15,
         "timelineIndex": 10
       },
-      "mainlineOrder": 16
+      "mainlineOrder": 15
     },
     {
       "id": "P31-0477",
@@ -6670,10 +6602,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 17,
+        "timelineBase": 16,
         "timelineIndex": 10
       },
-      "mainlineOrder": 17
+      "mainlineOrder": 16
     },
     {
       "id": "row1714",
@@ -6711,11 +6643,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 18,
+        "timelineBase": 17,
         "timelineIndex": 10
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 18
+      "mainlineOrder": 17
     },
     {
       "id": "P31-0504",
@@ -6756,11 +6688,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 19,
+        "timelineBase": 18,
         "timelineIndex": 10
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 19
+      "mainlineOrder": 18
     },
     {
       "id": "row977",
@@ -6803,10 +6735,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 20,
+        "timelineBase": 19,
         "timelineIndex": 10
       },
-      "mainlineOrder": 20
+      "mainlineOrder": 19
     },
     {
       "id": "V2-NINTHD-0021",
@@ -6839,10 +6771,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 21,
+        "timelineBase": 20,
         "timelineIndex": 10
       },
-      "mainlineOrder": 21
+      "mainlineOrder": 20
     },
     {
       "id": "V2-NINTHD-0022",
@@ -6883,11 +6815,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 22,
+        "timelineBase": 21,
         "timelineIndex": 10
       },
       "monsters": "Daleks; Sontarans",
-      "mainlineOrder": 22
+      "mainlineOrder": 21
     },
     {
       "id": "SS-9-BWH",
@@ -6928,10 +6860,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 23,
+        "timelineBase": 22,
         "timelineIndex": 10
       },
-      "mainlineOrder": 23
+      "mainlineOrder": 22
     },
     {
       "id": "row980",
@@ -6972,10 +6904,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 24,
+        "timelineBase": 23,
         "timelineIndex": 10
       },
-      "mainlineOrder": 24
+      "mainlineOrder": 23
     },
     {
       "id": "row981",
@@ -7016,10 +6948,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 25,
+        "timelineBase": 24,
         "timelineIndex": 10
       },
-      "mainlineOrder": 25
+      "mainlineOrder": 24
     },
     {
       "id": "row982",
@@ -7063,11 +6995,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 26,
+        "timelineBase": 25,
         "timelineIndex": 10
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 26
+      "mainlineOrder": 25
     },
     {
       "id": "row983",
@@ -7108,10 +7040,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 27,
+        "timelineBase": 26,
         "timelineIndex": 10
       },
-      "mainlineOrder": 27
+      "mainlineOrder": 26
     },
     {
       "id": "row984",
@@ -7153,10 +7085,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 28,
+        "timelineBase": 27,
         "timelineIndex": 10
       },
-      "mainlineOrder": 28
+      "mainlineOrder": 27
     },
     {
       "id": "row985",
@@ -7198,11 +7130,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 29,
+        "timelineBase": 28,
         "timelineIndex": 10
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 29
+      "mainlineOrder": 28
     },
     {
       "id": "row986",
@@ -7241,10 +7173,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 30,
+        "timelineBase": 29,
         "timelineIndex": 10
       },
-      "mainlineOrder": 30
+      "mainlineOrder": 29
     },
     {
       "id": "row987",
@@ -7287,10 +7219,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 31,
+        "timelineBase": 30,
         "timelineIndex": 10
       },
-      "mainlineOrder": 31
+      "mainlineOrder": 30
     },
     {
       "id": "V2-NINTHD-0032",
@@ -7324,10 +7256,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 32,
+        "timelineBase": 31,
         "timelineIndex": 10
       },
-      "mainlineOrder": 32
+      "mainlineOrder": 31
     },
     {
       "id": "row989",
@@ -7366,10 +7298,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 33,
+        "timelineBase": 32,
         "timelineIndex": 10
       },
-      "mainlineOrder": 33
+      "mainlineOrder": 32
     },
     {
       "id": "row990",
@@ -7410,10 +7342,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 34,
+        "timelineBase": 33,
         "timelineIndex": 10
       },
-      "mainlineOrder": 34
+      "mainlineOrder": 33
     },
     {
       "id": "row991",
@@ -7454,10 +7386,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 35,
+        "timelineBase": 34,
         "timelineIndex": 10
       },
-      "mainlineOrder": 35
+      "mainlineOrder": 34
     },
     {
       "id": "row1718",
@@ -7503,10 +7435,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 36,
+        "timelineBase": 35,
         "timelineIndex": 10
       },
-      "mainlineOrder": 36
+      "mainlineOrder": 35
     },
     {
       "id": "row992",
@@ -7549,11 +7481,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 37,
+        "timelineBase": 36,
         "timelineIndex": 10
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 37
+      "mainlineOrder": 36
     },
     {
       "id": "row993",
@@ -7592,10 +7524,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 38,
+        "timelineBase": 37,
         "timelineIndex": 10
       },
-      "mainlineOrder": 38
+      "mainlineOrder": 37
     },
     {
       "id": "row994",
@@ -7633,10 +7565,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 39,
+        "timelineBase": 38,
         "timelineIndex": 10
       },
-      "mainlineOrder": 39
+      "mainlineOrder": 38
     },
     {
       "id": "P31-1731",
@@ -7675,10 +7607,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 40,
+        "timelineBase": 39,
         "timelineIndex": 10
       },
-      "mainlineOrder": 40
+      "mainlineOrder": 39
     },
     {
       "id": "row995",
@@ -7719,11 +7651,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 41,
+        "timelineBase": 40,
         "timelineIndex": 10
       },
       "monsters": "Sea Devils",
-      "mainlineOrder": 41
+      "mainlineOrder": 40
     },
     {
       "id": "row996",
@@ -7763,10 +7695,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 42,
+        "timelineBase": 41,
         "timelineIndex": 10
       },
-      "mainlineOrder": 42
+      "mainlineOrder": 41
     },
     {
       "id": "row997",
@@ -7806,10 +7738,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 43,
+        "timelineBase": 42,
         "timelineIndex": 10
       },
-      "mainlineOrder": 43
+      "mainlineOrder": 42
     },
     {
       "id": "P31-0465",
@@ -7848,10 +7780,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 44,
+        "timelineBase": 43,
         "timelineIndex": 10
       },
-      "mainlineOrder": 44
+      "mainlineOrder": 43
     },
     {
       "id": "row1635",
@@ -7893,12 +7825,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 45,
+        "timelineBase": 44,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 45
+      "mainlineOrder": 44
     },
     {
       "id": "row998",
@@ -7937,10 +7869,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 46,
+        "timelineBase": 45,
         "timelineIndex": 10
       },
-      "mainlineOrder": 46
+      "mainlineOrder": 45
     },
     {
       "id": "row999",
@@ -7980,10 +7912,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 47,
+        "timelineBase": 46,
         "timelineIndex": 10
       },
-      "mainlineOrder": 47
+      "mainlineOrder": 46
     },
     {
       "id": "row1000",
@@ -8022,10 +7954,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 48,
+        "timelineBase": 47,
         "timelineIndex": 10
       },
-      "mainlineOrder": 48
+      "mainlineOrder": 47
     },
     {
       "id": "row1001",
@@ -8064,10 +7996,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 49,
+        "timelineBase": 48,
         "timelineIndex": 10
       },
-      "mainlineOrder": 49
+      "mainlineOrder": 48
     },
     {
       "id": "V2-NINTHD-0050",
@@ -8100,10 +8032,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 50,
+        "timelineBase": 49,
         "timelineIndex": 10
       },
-      "mainlineOrder": 50
+      "mainlineOrder": 49
     },
     {
       "id": "row1002",
@@ -8144,10 +8076,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 51,
+        "timelineBase": 50,
         "timelineIndex": 10
       },
-      "mainlineOrder": 51
+      "mainlineOrder": 50
     },
     {
       "id": "row1003",
@@ -8188,10 +8120,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 52,
+        "timelineBase": 51,
         "timelineIndex": 10
       },
-      "mainlineOrder": 52
+      "mainlineOrder": 51
     },
     {
       "id": "row1004",
@@ -8229,10 +8161,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 53,
+        "timelineBase": 52,
         "timelineIndex": 10
       },
-      "mainlineOrder": 53
+      "mainlineOrder": 52
     },
     {
       "id": "row1005",
@@ -8271,10 +8203,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 54,
+        "timelineBase": 53,
         "timelineIndex": 10
       },
-      "mainlineOrder": 54
+      "mainlineOrder": 53
     },
     {
       "id": "row1006",
@@ -8313,10 +8245,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 55,
+        "timelineBase": 54,
         "timelineIndex": 10
       },
-      "mainlineOrder": 55
+      "mainlineOrder": 54
     },
     {
       "id": "row1719",
@@ -8356,10 +8288,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 56,
+        "timelineBase": 55,
         "timelineIndex": 10
       },
-      "mainlineOrder": 56
+      "mainlineOrder": 55
     },
     {
       "id": "row1007",
@@ -8402,10 +8334,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 57,
+        "timelineBase": 56,
         "timelineIndex": 10
       },
-      "mainlineOrder": 57
+      "mainlineOrder": 56
     },
     {
       "id": "row1008",
@@ -8445,10 +8377,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 58,
+        "timelineBase": 57,
         "timelineIndex": 10
       },
-      "mainlineOrder": 58
+      "mainlineOrder": 57
     },
     {
       "id": "row1009",
@@ -8489,11 +8421,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 59,
+        "timelineBase": 58,
         "timelineIndex": 10
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 59
+      "mainlineOrder": 58
     },
     {
       "id": "V2-NINTHD-0060",
@@ -8526,10 +8458,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 60,
+        "timelineBase": 59,
         "timelineIndex": 10
       },
-      "mainlineOrder": 60
+      "mainlineOrder": 59
     },
     {
       "id": "V2-NINTHD-0061",
@@ -8565,11 +8497,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 61,
+        "timelineBase": 60,
         "timelineIndex": 10
       },
       "monsters": "Daleks; Sontarans; Zygons",
-      "mainlineOrder": 61
+      "mainlineOrder": 60
     },
     {
       "id": "SS-9-ST",
@@ -8607,10 +8539,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 62,
+        "timelineBase": 61,
         "timelineIndex": 10
       },
-      "mainlineOrder": 62
+      "mainlineOrder": 61
     },
     {
       "id": "row1010",
@@ -8652,10 +8584,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 63,
+        "timelineBase": 62,
         "timelineIndex": 10
       },
-      "mainlineOrder": 63
+      "mainlineOrder": 62
     },
     {
       "id": "row1011",
@@ -8694,10 +8626,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 64,
+        "timelineBase": 63,
         "timelineIndex": 10
       },
-      "mainlineOrder": 64
+      "mainlineOrder": 63
     },
     {
       "id": "row1012",
@@ -8739,10 +8671,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 65,
+        "timelineBase": 64,
         "timelineIndex": 10
       },
-      "mainlineOrder": 65
+      "mainlineOrder": 64
     },
     {
       "id": "row1664",
@@ -8782,10 +8714,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 66,
+        "timelineBase": 65,
         "timelineIndex": 10
       },
-      "mainlineOrder": 66
+      "mainlineOrder": 65
     },
     {
       "id": "P31-1761",
@@ -8824,10 +8756,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 67,
+        "timelineBase": 66,
         "timelineIndex": 10
       },
-      "mainlineOrder": 67
+      "mainlineOrder": 66
     },
     {
       "id": "170b",
@@ -8866,11 +8798,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 68,
+        "timelineBase": 67,
         "timelineIndex": 10
       },
       "monsters": "Daleks",
-      "mainlineOrder": 68
+      "mainlineOrder": 67
     },
     {
       "id": "170a",
@@ -8912,59 +8844,12 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 69,
+        "timelineBase": 68,
         "timelineIndex": 10,
         "orderRating": "high"
       },
       "friends": "Mickey Smith; Rose Tyler",
-      "mainlineOrder": 69
-    },
-    {
-      "id": "V2-NINTHD-0070",
-      "era": "Prose",
-      "title": "Rose",
-      "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "London",
-      "y": 1.44,
-      "transit": "vortex",
-      "year": 2005.32,
-      "yearLabel": "~2005.32 (interpolated by story order between TV stories; not a story date)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #70",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 70,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: Rose (novelisation) (wiki dump) | level 4 | infobox setting: \"London, 2005\"; Tardis-categories-20261214101947.xml rev 3839213; match: doctor+title+media",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Rose\" and \"Aliens of London (1. Powell Es\" in the master order, present-day Earth rule (The Dude, 16 Dec 2026)",
-        "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
-        "notes": "wiki page \"Rose (novelisation)\" (Tardis-categories-20261214101947.xml rev 3839213); infobox doctor: Ninth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Rose (novelisation)\" (Tardis-categories-20261214101947.xml rev 3839213); infobox doctor: Ninth Doctor; same work: novelisation of \"Rose (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 170a; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "corrected": [
-          "year",
-          "yearLabel",
-          "dateConfidence",
-          "v2.dateStatus",
-          "v2.dateSource"
-        ],
-        "pass2Cast": "fan wiki | listing: Rose (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3839213; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "default",
-        "timelineBase": 70,
-        "timelineIndex": 10
-      },
-      "friends": "Mickey Smith; Rose Tyler",
-      "mainlineOrder": 70
+      "mainlineOrder": 68
     },
     {
       "id": "NOV-9-BOB",
@@ -9004,11 +8889,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 71,
+        "timelineBase": 69,
         "timelineIndex": 10
       },
       "friends": "Mickey Smith; Rose Tyler",
-      "mainlineOrder": 71
+      "mainlineOrder": 69
     },
     {
       "id": "SS-9-15D",
@@ -9046,10 +8931,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 72,
+        "timelineBase": 70,
         "timelineIndex": 10
       },
-      "mainlineOrder": 72
+      "mainlineOrder": 70
     },
     {
       "id": "V2-NINTHD-0073",
@@ -9084,12 +8969,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 73,
+        "timelineBase": 71,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Zygons",
-      "mainlineOrder": 73
+      "mainlineOrder": 71
     },
     {
       "id": "171",
@@ -9126,11 +9011,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 74,
+        "timelineBase": 72,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 74
+      "mainlineOrder": 72
     },
     {
       "id": "V2-NINTHD-0075",
@@ -9164,11 +9049,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 75,
+        "timelineBase": 73,
         "timelineIndex": 10
       },
       "monsters": "Daleks",
-      "mainlineOrder": 75
+      "mainlineOrder": 73
     },
     {
       "id": "172",
@@ -9206,11 +9091,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 76,
+        "timelineBase": 74,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 76
+      "mainlineOrder": 74
     },
     {
       "id": "CM01-0335",
@@ -9236,7 +9121,7 @@
         "masterRow": "Ninth Doctor #77",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 77,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0335"
@@ -9245,19 +9130,23 @@
         "locationSource": "JSON beat COM-CM01-0035-01 (9 candidates, first used)",
         "dateStatus": "existing",
         "dateSource": "first-pass CM01-0335",
+        "mergedFootnoteFrom": "The Forgotten",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
         ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 77,
+        "timelineBase": 75,
         "timelineIndex": 10
       },
       "monsters": "Daleks; Time Lords; Judoon",
-      "mainlineOrder": 77
+      "mainlineOrder": 75
     },
     {
       "id": "CM01-0335/r78Nint",
@@ -9304,11 +9193,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 78,
+        "timelineBase": 76,
         "timelineIndex": 10
       },
       "monsters": "Daleks; Time Lords; Judoon",
-      "mainlineOrder": 78
+      "mainlineOrder": 76
     },
     {
       "id": "173a",
@@ -9351,11 +9240,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 79,
+        "timelineBase": 77,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 79
+      "mainlineOrder": 77
     },
     {
       "id": "173b",
@@ -9389,11 +9278,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 80,
+        "timelineBase": 78,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 80
+      "mainlineOrder": 78
     },
     {
       "id": "CM01-0324",
@@ -9432,11 +9321,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 81,
+        "timelineBase": 79,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 81
+      "mainlineOrder": 79
     },
     {
       "id": "row1024",
@@ -9473,10 +9362,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 82,
+        "timelineBase": 80,
         "timelineIndex": 10
       },
-      "mainlineOrder": 82
+      "mainlineOrder": 80
     },
     {
       "id": "NOV-9-01a",
@@ -9518,11 +9407,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 83,
+        "timelineBase": 81,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 83
+      "mainlineOrder": 81
     },
     {
       "id": "NOV-9-01b",
@@ -9562,11 +9451,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 84,
+        "timelineBase": 82,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 84
+      "mainlineOrder": 82
     },
     {
       "id": "NOV-9-02",
@@ -9610,11 +9499,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 85,
+        "timelineBase": 83,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 85
+      "mainlineOrder": 83
     },
     {
       "id": "NOV-9-03",
@@ -9654,11 +9543,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 86,
+        "timelineBase": 84,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler; Mickey Smith; Rose Tyler",
-      "mainlineOrder": 86
+      "mainlineOrder": 84
     },
     {
       "id": "row1380",
@@ -9699,11 +9588,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 87,
+        "timelineBase": 85,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 87
+      "mainlineOrder": 85
     },
     {
       "id": "174",
@@ -9742,50 +9631,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 88,
+        "timelineBase": 86,
         "timelineIndex": 10,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 88
-    },
-    {
-      "id": "V2-NINTHD-0087",
-      "era": "Prose",
-      "title": "Dalek",
-      "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Earth — Van Statten's Vault, Utah",
-      "y": 6.15,
-      "transit": "vortex",
-      "year": 2012.3,
-      "yearLabel": "~2012 CE (matched from JSON beat 174; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #87",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 87,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 174",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 174",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 89,
-        "timelineIndex": 10
-      },
-      "monsters": "Daleks",
-      "mainlineOrder": 89
+      "mainlineOrder": 86
     },
     {
       "id": "row1025",
@@ -9826,10 +9677,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 90,
+        "timelineBase": 87,
         "timelineIndex": 10
       },
-      "mainlineOrder": 90
+      "mainlineOrder": 87
     },
     {
       "id": "175",
@@ -9867,11 +9718,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 91,
+        "timelineBase": 88,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 91
+      "mainlineOrder": 88
     },
     {
       "id": "CM01-0325",
@@ -9914,11 +9765,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 92,
+        "timelineBase": 89,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 92
+      "mainlineOrder": 89
     },
     {
       "id": "V2-NINTHD-0091",
@@ -9951,10 +9802,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 93,
+        "timelineBase": 90,
         "timelineIndex": 10
       },
-      "mainlineOrder": 93
+      "mainlineOrder": 90
     },
     {
       "id": "GL05-0010",
@@ -9999,10 +9850,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 94,
+        "timelineBase": 91,
         "timelineIndex": 10
       },
-      "mainlineOrder": 94
+      "mainlineOrder": 91
     },
     {
       "id": "GAME-9-IEBG",
@@ -10040,10 +9891,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 95,
+        "timelineBase": 92,
         "timelineIndex": 10
       },
-      "mainlineOrder": 95
+      "mainlineOrder": 92
     },
     {
       "id": "CM01-0326",
@@ -10083,11 +9934,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 96,
+        "timelineBase": 93,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 96
+      "mainlineOrder": 93
     },
     {
       "id": "V2-NINTHD-0095",
@@ -10121,11 +9972,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 97,
+        "timelineBase": 94,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 97
+      "mainlineOrder": 94
     },
     {
       "id": "row1648",
@@ -10165,11 +10016,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 98,
+        "timelineBase": 95,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 98
+      "mainlineOrder": 95
     },
     {
       "id": "SS-9-TRB",
@@ -10213,11 +10064,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 99,
+        "timelineBase": 96,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 99
+      "mainlineOrder": 96
     },
     {
       "id": "V2-NINTHD-0098",
@@ -10251,10 +10102,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 100,
+        "timelineBase": 97,
         "timelineIndex": 10
       },
-      "mainlineOrder": 100
+      "mainlineOrder": 97
     },
     {
       "id": "CM30-0002",
@@ -10279,7 +10130,7 @@
         "masterRow": "Ninth Doctor #99",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 99,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM30-0002"
@@ -10288,14 +10139,20 @@
         "locationSource": "first-pass CM30-0002",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Red Bicycle\" and \"Dealey Plaza — Kennedy Assassinatio\" in the master order",
+        "mergedFootnoteFrom": "Rhyme Or Reason",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 101,
+        "timelineBase": 98,
         "timelineIndex": 10
       },
-      "mainlineOrder": 101
+      "mainlineOrder": 98
     },
     {
       "id": "V2-NINTHD-0100",
@@ -10316,7 +10173,7 @@
         "masterRow": "Ninth Doctor #100",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 100,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -10324,15 +10181,21 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Red Bicycle\" and \"Dealey Plaza — Kennedy Assassinatio\" in the master order",
         "newBeat": true,
+        "mergedFootnoteFrom": "Death to the Doctor!",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 102,
+        "timelineBase": 99,
         "timelineIndex": 10
       },
-      "mainlineOrder": 102
+      "mainlineOrder": 99
     },
     {
       "id": "169c",
@@ -10370,10 +10233,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 103,
+        "timelineBase": 100,
         "timelineIndex": 10
       },
-      "mainlineOrder": 103
+      "mainlineOrder": 100
     },
     {
       "id": "row1354",
@@ -10412,10 +10275,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 104,
+        "timelineBase": 101,
         "timelineIndex": 10
       },
-      "mainlineOrder": 104
+      "mainlineOrder": 101
     },
     {
       "id": "P33-0001",
@@ -10458,10 +10321,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 105,
+        "timelineBase": 102,
         "timelineIndex": 10
       },
-      "mainlineOrder": 105
+      "mainlineOrder": 102
     },
     {
       "id": "row1389",
@@ -10505,11 +10368,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 106,
+        "timelineBase": 103,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 106
+      "mainlineOrder": 103
     },
     {
       "id": "176a",
@@ -10553,11 +10416,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 107,
+        "timelineBase": 104,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 107
+      "mainlineOrder": 104
     },
     {
       "id": "176b",
@@ -10593,11 +10456,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 108,
+        "timelineBase": 105,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 108
+      "mainlineOrder": 105
     },
     {
       "id": "176c",
@@ -10634,11 +10497,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 109,
+        "timelineBase": 106,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 109
+      "mainlineOrder": 106
     },
     {
       "id": "row1013",
@@ -10682,11 +10545,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 110,
+        "timelineBase": 107,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 110
+      "mainlineOrder": 107
     },
     {
       "id": "row1014",
@@ -10730,11 +10593,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 111,
+        "timelineBase": 108,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 111
+      "mainlineOrder": 108
     },
     {
       "id": "row1015",
@@ -10778,11 +10641,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 112,
+        "timelineBase": 109,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 112
+      "mainlineOrder": 109
     },
     {
       "id": "row1016",
@@ -10823,11 +10686,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 113,
+        "timelineBase": 110,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 113
+      "mainlineOrder": 110
     },
     {
       "id": "row1017",
@@ -10871,11 +10734,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 114,
+        "timelineBase": 111,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 114
+      "mainlineOrder": 111
     },
     {
       "id": "row1018",
@@ -10919,11 +10782,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 115,
+        "timelineBase": 112,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 115
+      "mainlineOrder": 112
     },
     {
       "id": "V2-NINTHD-0112",
@@ -10958,11 +10821,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 116,
+        "timelineBase": 113,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 116
+      "mainlineOrder": 113
     },
     {
       "id": "V2-NINTHD-0113",
@@ -10997,12 +10860,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 117,
+        "timelineBase": 114,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Time Lords",
-      "mainlineOrder": 117
+      "mainlineOrder": 114
     },
     {
       "id": "CM08-0004",
@@ -11044,11 +10907,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 118,
+        "timelineBase": 115,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 118
+      "mainlineOrder": 115
     },
     {
       "id": "V2-NINTHD-0115",
@@ -11082,11 +10945,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 119,
+        "timelineBase": 116,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 119
+      "mainlineOrder": 116
     },
     {
       "id": "V2-NINTHD-0116",
@@ -11119,10 +10982,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 120,
+        "timelineBase": 117,
         "timelineIndex": 10
       },
-      "mainlineOrder": 120
+      "mainlineOrder": 117
     },
     {
       "id": "GL01-0073",
@@ -11161,10 +11024,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 121,
+        "timelineBase": 118,
         "timelineIndex": 10
       },
-      "mainlineOrder": 121
+      "mainlineOrder": 118
     },
     {
       "id": "OWNER-0001",
@@ -11204,10 +11067,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 122,
+        "timelineBase": 119,
         "timelineIndex": 10
       },
-      "mainlineOrder": 122
+      "mainlineOrder": 119
     },
     {
       "id": "GL06-0009",
@@ -11250,11 +11113,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 123,
+        "timelineBase": 120,
         "timelineIndex": 10
       },
       "monsters": "Daleks",
-      "mainlineOrder": 123
+      "mainlineOrder": 120
     },
     {
       "id": "CM35-0022",
@@ -11279,7 +11142,7 @@
         "masterRow": "Ninth Doctor #120",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 120,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM35-0022"
@@ -11288,17 +11151,21 @@
         "locationSource": "JSON beat NEW-1-150 (2 candidates, first used)",
         "dateStatus": "matched: title",
         "dateSource": "JSON beat NEW-1-150 (2 candidates, first used)",
+        "mergedFootnoteFrom": "Where's the Doctor?",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 124,
+        "timelineBase": 121,
         "timelineIndex": 10
       },
-      "mainlineOrder": 124
+      "mainlineOrder": 121
     },
     {
       "id": "CM35-0022/r121Nint",
@@ -11341,10 +11208,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 125,
+        "timelineBase": 122,
         "timelineIndex": 10
       },
-      "mainlineOrder": 125
+      "mainlineOrder": 122
     },
     {
       "id": "V2-NINTHD-0122",
@@ -11379,10 +11246,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 126,
+        "timelineBase": 123,
         "timelineIndex": 10
       },
-      "mainlineOrder": 126
+      "mainlineOrder": 123
     },
     {
       "id": "row1026",
@@ -11422,10 +11289,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 127,
+        "timelineBase": 124,
         "timelineIndex": 10
       },
-      "mainlineOrder": 127
+      "mainlineOrder": 124
     },
     {
       "id": "P31-1777",
@@ -11469,11 +11336,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 128,
+        "timelineBase": 125,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 128
+      "mainlineOrder": 125
     },
     {
       "id": "row1021",
@@ -11513,11 +11380,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 129,
+        "timelineBase": 126,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 129
+      "mainlineOrder": 126
     },
     {
       "id": "V2-NINTHD-0126",
@@ -11553,11 +11420,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 130,
+        "timelineBase": 127,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 130
+      "mainlineOrder": 127
     },
     {
       "id": "row1020",
@@ -11601,11 +11468,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 131,
+        "timelineBase": 128,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 131
+      "mainlineOrder": 128
     },
     {
       "id": "row1019",
@@ -11644,10 +11511,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 132,
+        "timelineBase": 129,
         "timelineIndex": 10
       },
-      "mainlineOrder": 132
+      "mainlineOrder": 129
     },
     {
       "id": "row1022",
@@ -11686,10 +11553,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 133,
+        "timelineBase": 130,
         "timelineIndex": 10
       },
-      "mainlineOrder": 133
+      "mainlineOrder": 130
     },
     {
       "id": "CM01-0327",
@@ -11729,11 +11596,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 134,
+        "timelineBase": 131,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 134
+      "mainlineOrder": 131
     },
     {
       "id": "V2-NINTHD-0131",
@@ -11767,11 +11634,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 135,
+        "timelineBase": 132,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 135
+      "mainlineOrder": 132
     },
     {
       "id": "CM01-0337",
@@ -11796,7 +11663,7 @@
         "masterRow": "Ninth Doctor #132",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 132,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0337"
@@ -11805,16 +11672,22 @@
         "locationSource": "first-pass CM01-0337",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"A Groatsworth of Wit\" and \"Krakatoa Eruption (1883)\" in the master order",
+        "mergedFootnoteFrom": "Four Doctors",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 136,
+        "timelineBase": 133,
         "timelineIndex": 10
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 136
+      "mainlineOrder": 133
     },
     {
       "id": "CM01-0337/r133Nint",
@@ -11856,11 +11729,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 137,
+        "timelineBase": 134,
         "timelineIndex": 10
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 137
+      "mainlineOrder": 134
     },
     {
       "id": "V2-NINTHD-0134",
@@ -11893,10 +11766,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 138,
+        "timelineBase": 135,
         "timelineIndex": 10
       },
-      "mainlineOrder": 138
+      "mainlineOrder": 135
     },
     {
       "id": "169b",
@@ -11934,10 +11807,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 139,
+        "timelineBase": 136,
         "timelineIndex": 10
       },
-      "mainlineOrder": 139
+      "mainlineOrder": 136
     },
     {
       "id": "V2-NINTHD-0136",
@@ -11970,10 +11843,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 140,
+        "timelineBase": 137,
         "timelineIndex": 10
       },
-      "mainlineOrder": 140
+      "mainlineOrder": 137
     },
     {
       "id": "V2-NINTHD-0137",
@@ -12006,10 +11879,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 141,
+        "timelineBase": 138,
         "timelineIndex": 10
       },
-      "mainlineOrder": 141
+      "mainlineOrder": 138
     },
     {
       "id": "CM01-0336",
@@ -12034,7 +11907,7 @@
         "masterRow": "Ninth Doctor #138",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 138,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0336"
@@ -12043,17 +11916,21 @@
         "locationSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
         "dateStatus": "matched: title",
         "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
+        "mergedFootnoteFrom": "Prisoners of Time",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 142,
+        "timelineBase": 139,
         "timelineIndex": 10
       },
-      "mainlineOrder": 142
+      "mainlineOrder": 139
     },
     {
       "id": "CM01-0336/r139Nint",
@@ -12098,10 +11975,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 143,
+        "timelineBase": 140,
         "timelineIndex": 10
       },
-      "mainlineOrder": 143
+      "mainlineOrder": 140
     },
     {
       "id": "V2-NINTHD-0140",
@@ -12134,10 +12011,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 144,
+        "timelineBase": 141,
         "timelineIndex": 10
       },
-      "mainlineOrder": 144
+      "mainlineOrder": 141
     },
     {
       "id": "V2-NINTHD-0141",
@@ -12170,10 +12047,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 145,
+        "timelineBase": 142,
         "timelineIndex": 10
       },
-      "mainlineOrder": 145
+      "mainlineOrder": 142
     },
     {
       "id": "V2-NINTHD-0142",
@@ -12206,10 +12083,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 146,
+        "timelineBase": 143,
         "timelineIndex": 10
       },
-      "mainlineOrder": 146
+      "mainlineOrder": 143
     },
     {
       "id": "P31-1657",
@@ -12250,11 +12127,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 147,
+        "timelineBase": 144,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 147
+      "mainlineOrder": 144
     },
     {
       "id": "P31-1718",
@@ -12294,11 +12171,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 148,
+        "timelineBase": 145,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 148
+      "mainlineOrder": 145
     },
     {
       "id": "P31-1645",
@@ -12323,7 +12200,7 @@
         "masterRow": "Ninth Doctor #145",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 145,
-        "media": "footnote (scene in another story)",
+        "media": "Novel",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-1645"
@@ -12332,14 +12209,20 @@
         "locationSource": "first-pass P31-1645",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Prisoners of Time\" and \"The Empty Child / The Doctor Dances\" in the master order",
+        "mergedFootnoteFrom": "The Knight, the Fool and the Dead",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 149,
+        "timelineBase": 146,
         "timelineIndex": 10
       },
-      "mainlineOrder": 149
+      "mainlineOrder": 146
     },
     {
       "id": "P31-1645/r146Nint",
@@ -12381,12 +12264,12 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 150,
+        "timelineBase": 147,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Daleks; Vampires",
-      "mainlineOrder": 150
+      "mainlineOrder": 147
     },
     {
       "id": "CM25-0001",
@@ -12427,12 +12310,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 151,
+        "timelineBase": 148,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 151
+      "mainlineOrder": 148
     },
     {
       "id": "P31-1648",
@@ -12475,11 +12358,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 152,
+        "timelineBase": 149,
         "timelineIndex": 10
       },
       "monsters": "Daleks",
-      "mainlineOrder": 152
+      "mainlineOrder": 149
     },
     {
       "id": "177",
@@ -12517,11 +12400,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 153,
+        "timelineBase": 150,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 153
+      "mainlineOrder": 150
     },
     {
       "id": "CM01-0338",
@@ -12546,7 +12429,7 @@
         "masterRow": "Ninth Doctor #150",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 150,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0338"
@@ -12555,16 +12438,22 @@
         "locationSource": "first-pass CM01-0338",
         "dateStatus": "matched: title",
         "dateSource": "JSON beat MD-2-COM-SOTC (6 candidates, first used)",
+        "mergedFootnoteFrom": "Supremacy of the Cybermen",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 154,
+        "timelineBase": 151,
         "timelineIndex": 10
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 154
+      "mainlineOrder": 151
     },
     {
       "id": "CM01-0338/r151Nint",
@@ -12607,11 +12496,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 155,
+        "timelineBase": 152,
         "timelineIndex": 10
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 155
+      "mainlineOrder": 152
     },
     {
       "id": "CM01-0328",
@@ -12653,12 +12542,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 156,
+        "timelineBase": 153,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Daleks; Cybermen; Sontarans; Time Lords",
-      "mainlineOrder": 156
+      "mainlineOrder": 153
     },
     {
       "id": "NOV-9-04",
@@ -12703,12 +12592,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 157,
+        "timelineBase": 154,
         "timelineIndex": 10
       },
       "friends": "Captain Jack Harkness; Rose Tyler",
       "monsters": "Vampires",
-      "mainlineOrder": 157
+      "mainlineOrder": 154
     },
     {
       "id": "row1210",
@@ -12752,11 +12641,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 158,
+        "timelineBase": 155,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 158
+      "mainlineOrder": 155
     },
     {
       "id": "CM25-0002",
@@ -12801,12 +12690,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 159,
+        "timelineBase": 156,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Judoon",
-      "mainlineOrder": 159
+      "mainlineOrder": 156
     },
     {
       "id": "CM01-0329",
@@ -12847,11 +12736,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 160,
+        "timelineBase": 157,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 160
+      "mainlineOrder": 157
     },
     {
       "id": "CM10-0001",
@@ -12897,11 +12786,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 161,
+        "timelineBase": 158,
         "timelineIndex": 10
       },
       "friends": "Mickey Smith; Rose Tyler",
-      "mainlineOrder": 161
+      "mainlineOrder": 158
     },
     {
       "id": "CM01-0330",
@@ -12941,11 +12830,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 162,
+        "timelineBase": 159,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 162
+      "mainlineOrder": 159
     },
     {
       "id": "CM01-0331",
@@ -12986,12 +12875,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 163,
+        "timelineBase": 160,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Judoon",
-      "mainlineOrder": 163
+      "mainlineOrder": 160
     },
     {
       "id": "V2-NINTHD-0160",
@@ -13025,10 +12914,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 164,
+        "timelineBase": 161,
         "timelineIndex": 10
       },
-      "mainlineOrder": 164
+      "mainlineOrder": 161
     },
     {
       "id": "CM01-0332",
@@ -13067,10 +12956,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 165,
+        "timelineBase": 162,
         "timelineIndex": 10
       },
-      "mainlineOrder": 165
+      "mainlineOrder": 162
     },
     {
       "id": "P31-1822",
@@ -13113,11 +13002,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 166,
+        "timelineBase": 163,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 166
+      "mainlineOrder": 163
     },
     {
       "id": "CM01-0333",
@@ -13157,11 +13046,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 167,
+        "timelineBase": 164,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 167
+      "mainlineOrder": 164
     },
     {
       "id": "CM01-0334",
@@ -13206,12 +13095,12 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 168,
+        "timelineBase": 165,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
       "monsters": "Cyberleader",
-      "mainlineOrder": 168
+      "mainlineOrder": 165
     },
     {
       "id": "NOV-9-05a",
@@ -13253,11 +13142,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 169,
+        "timelineBase": 166,
         "timelineIndex": 10
       },
       "friends": "Captain Jack Harkness; Rose Tyler",
-      "mainlineOrder": 169
+      "mainlineOrder": 166
     },
     {
       "id": "NOV-9-05b",
@@ -13297,11 +13186,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 170,
+        "timelineBase": 167,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 170
+      "mainlineOrder": 167
     },
     {
       "id": "V2-NINTHD-0166",
@@ -13335,11 +13224,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 171,
+        "timelineBase": 168,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 171
+      "mainlineOrder": 168
     },
     {
       "id": "CM01-0339",
@@ -13364,7 +13253,7 @@
         "masterRow": "Ninth Doctor #167",
         "masterGroup": "Ninth Doctor",
         "masterOrder": 167,
-        "media": "footnote (scene in another story)",
+        "media": "Comic",
         "beatSource": "first-pass row",
         "sourceIds": [
           "CM01-0339"
@@ -13373,14 +13262,20 @@
         "locationSource": "first-pass CM01-0339",
         "dateStatus": "matched: title",
         "dateSource": "JSON beat MD-2-COM-LD (6 candidates, first used)",
+        "mergedFootnoteFrom": "The Lost Dimension",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 172,
+        "timelineBase": 169,
         "timelineIndex": 10
       },
-      "mainlineOrder": 172
+      "mainlineOrder": 169
     },
     {
       "id": "CM01-0339/r168Nint",
@@ -13423,11 +13318,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 173,
+        "timelineBase": 170,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 173
+      "mainlineOrder": 170
     },
     {
       "id": "V2-NINTHD-0169",
@@ -13460,10 +13355,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 174,
+        "timelineBase": 171,
         "timelineIndex": 10
       },
-      "mainlineOrder": 174
+      "mainlineOrder": 171
     },
     {
       "id": "V2-NINTHD-0170",
@@ -13500,10 +13395,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 175,
+        "timelineBase": 172,
         "timelineIndex": 10
       },
-      "mainlineOrder": 175
+      "mainlineOrder": 172
     },
     {
       "id": "row1745",
@@ -13549,11 +13444,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 176,
+        "timelineBase": 173,
         "timelineIndex": 10
       },
       "friends": "Jackie Tyler",
-      "mainlineOrder": 176
+      "mainlineOrder": 173
     },
     {
       "id": "V2-NINTHD-0172",
@@ -13590,12 +13485,12 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 177,
+        "timelineBase": 174,
         "timelineIndex": 10
       },
       "monsters": "Daleks; Time Lords; Vampires",
       "foes": "Sutekh",
-      "mainlineOrder": 177
+      "mainlineOrder": 174
     },
     {
       "id": "178",
@@ -13632,11 +13527,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 178,
+        "timelineBase": 175,
         "timelineIndex": 10,
         "orderRating": "high"
       },
-      "mainlineOrder": 178
+      "mainlineOrder": 175
     },
     {
       "id": "NOV-9-06",
@@ -13680,11 +13575,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 179,
+        "timelineBase": 176,
         "timelineIndex": 10
       },
       "friends": "Captain Jack Harkness; Rose Tyler",
-      "mainlineOrder": 179
+      "mainlineOrder": 176
     },
     {
       "id": "TLV-9TH-02",
@@ -13725,10 +13620,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 180,
+        "timelineBase": 177,
         "timelineIndex": 10
       },
-      "mainlineOrder": 180
+      "mainlineOrder": 177
     },
     {
       "id": "TLV-9TH-01",
@@ -13769,10 +13664,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 181,
+        "timelineBase": 178,
         "timelineIndex": 10
       },
-      "mainlineOrder": 181
+      "mainlineOrder": 178
     },
     {
       "id": "SS-9-TSB",
@@ -13810,10 +13705,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 182,
+        "timelineBase": 179,
         "timelineIndex": 10
       },
-      "mainlineOrder": 182
+      "mainlineOrder": 179
     },
     {
       "id": "CM01-0340",
@@ -13852,11 +13747,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 183,
+        "timelineBase": 180,
         "timelineIndex": 10
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 183
+      "mainlineOrder": 180
     },
     {
       "id": "V2-NINTHD-0179",
@@ -13891,10 +13786,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 184,
+        "timelineBase": 181,
         "timelineIndex": 10
       },
-      "mainlineOrder": 184
+      "mainlineOrder": 181
     },
     {
       "id": "179b1",
@@ -13939,13 +13834,13 @@
         "placement": "deliberate",
         "mainDoctor": "9",
         "timelineStory": "screen/The Parting of the Ways",
-        "timelineBase": 185,
+        "timelineBase": 182,
         "timelineIndex": 10,
         "orderRating": "high"
       },
       "foes": "The Dalek Emperor",
       "monsters": "Daleks",
-      "mainlineOrder": 185
+      "mainlineOrder": 182
     },
     {
       "id": "V2-NINTHD-0181",
@@ -13978,10 +13873,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 186,
+        "timelineBase": 183,
         "timelineIndex": 10
       },
-      "mainlineOrder": 186
+      "mainlineOrder": 183
     },
     {
       "id": "V2-NINTHD-0182",
@@ -14016,10 +13911,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 187,
+        "timelineBase": 184,
         "timelineIndex": 10
       },
-      "mainlineOrder": 187
+      "mainlineOrder": 184
     },
     {
       "id": "179b2",
@@ -14062,14 +13957,14 @@
         "timelineStory": "screen/The Parting of the Ways",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 188,
+        "timelineBase": 185,
         "timelineIndex": 10,
         "orderRating": "high"
       },
       "friends": "Mickey Smith; Rose Tyler",
       "foes": "The Dalek Emperor",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 188
+      "mainlineOrder": 185
     }
   ],
   "timelineRevision": 1
