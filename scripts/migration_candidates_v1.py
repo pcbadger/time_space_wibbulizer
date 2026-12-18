@@ -8,7 +8,26 @@ import csv, glob, json, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLOT_ONLY = re.compile(r"not verified|inferred|proxy|interpolat|midpoint|placeholder|not a story date|plotting", re.I)
 EVIDENCED = ("sourced", "researched", "pass 2", "pass 5", "matched")   # dateStatus / locationStatus prefixes that name a source claim
-DIVERGENT = ("The Ultimate Adventure", "The Star Beast", "Human Nature", "The Lodger")   # known divergent-timeline adaptations (Chas, PR 80 review)
+DIVERGENT = ("The Ultimate Adventure", "The Star Beast", "Human Nature", "The Lodger", "Shada")
+# The Dude's definitive list (18 Dec 2026, 16:56): (title, Doctor, medium words, role). Any other beat with the same title and Doctor is an adaptation.
+DEFINITIVE = (("The Ultimate Adventure", "3rd Doctor", ("live", "stage"), "divergent"), ("The Ultimate Adventure", "6th Doctor", ("live", "stage"), "canon"),
+              ("The Star Beast", "4th Doctor", ("comic",), "divergent"), ("The Star Beast", "14th Doctor", ("tv",), "canon"),
+              ("Human Nature", "7th Doctor", ("novel",), "divergent"), ("Human Nature", "10th Doctor", ("tv",), "canon"),
+              ("The Lodger", "10th Doctor", ("prose",), "divergent"), ("The Lodger", "11th Doctor", ("tv",), "canon"),
+              ("Shada", "4th Doctor", ("tv", "video"), "canon"), ("Shada", "8th Doctor", ("tv", "video"), "divergent"))
+def story_key(t):
+    t = norm(t)
+    for pre in ("doctor who and the ", "doctor who and ", "dr who and the "):
+        if t.startswith(pre): t = t[len(pre):]; break
+    return t[4:] if t.startswith("the ") else t
+def divergent_role(b, B=None):
+    """Role of a beat under the definitive list: canon, divergent, adaptation (same title and Doctor, another medium), or not covered (another Doctor)."""
+    t = story_key(b.get("title")); media = str(v2(b).get("media", "")).lower()
+    if not media and B and b["id"][-1:].isalpha() and (b["id"][:-1] + "a") in B: media = str(v2(B[b["id"][:-1] + "a"]).get("media", "")).lower()   # later beats of a multi-beat story take the first beat's medium
+    for title, doc, words, role in DEFINITIVE:
+        if t.startswith(story_key(title)) and b.get("doctor") == doc:
+            return role if any(w in media for w in words) else "adaptation (same title and Doctor as the %s entry)" % role
+    return "not covered by the list (other Doctor or different title)"
 
 def load_beats(root):
     """All beats from data/*.json in file order. Returns (by_id, order, duplicates) where duplicates lists (id, file, ordinal) for every repeat."""
@@ -74,11 +93,11 @@ def main(links_path, root=ROOT):
         w = csv.writer(f); w.writerow(["beat id", "repeat in file", "repeat ordinal", "first seen at"]); w.writerows(dups)
     linked = {l["adaptation beat"] for l in links} | {l["parent beat"] for l in links}
     with open(os.path.join(out, "divergent_adaptation_checks_v1.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(["divergent title", "beat id", "beat title", "doctor", "media", "in links file", "note"])
+        w = csv.writer(f); w.writerow(["divergent title", "beat id", "beat title", "doctor", "media", "in links file", "role under the definitive list", "note"])
         for t in DIVERGENT:
             hit = [B[i] for i in ORDER if norm(t) in norm(B[i].get("title"))]
-            if not hit: w.writerow([t, "", "", "", "", "", "no beat with this title in the data"])
-            for b in hit: w.writerow([t, b["id"], b.get("title"), b.get("doctor"), v2(b).get("media"), "yes" if b["id"] in linked else "no", "same adventure, separate versions and Doctor-specific beats; no cross-version merging"])
+            if not hit: w.writerow([t, "", "", "", "", "", "", "no beat with this title in the data"])
+            for b in hit: w.writerow([t, b["id"], b.get("title"), b.get("doctor"), v2(b).get("media"), "yes" if b["id"] in linked else "no", divergent_role(b, B), "same adventure, separate versions and Doctor-specific beats; no cross-version merging"])
     with open(os.path.join(out, "migration_review_summary_v1.md"), "w", encoding="utf-8") as f:
         f.write("# Migration review lists v1 (read-only, no removal recommended)\n\nBeats in data: %d. Duplicate IDs found: %d (see duplicate_ids_v1.csv).\n\n## Adaptation-linked beats\n\n%d candidate links from PR 72 (%d tied, %d directed; none verified or disputed). Differences detected in checked fields: %d. No difference detected in checked fields (manual identity and beat review required, not removable): %d.\n\n## Footnote beats\n\n%d beats carry the footnote media label. They are appearances in another story and may be genuine chronology beats; the label is not evidence of redundancy. Kept, to be merged into the host story (The Dude, 18 Dec 2026).\n"
                 % (len(B), len(dups), len(rows), st["tied (candidate, undirected)"], st["directed (candidate, unverified)"], st["differences"], st["no difference"], len(fn)))

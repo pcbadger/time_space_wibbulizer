@@ -24,6 +24,16 @@ b2 = beat("p2", location="Skaro", mainlineOrder=11); check("separated beat is fl
 check("different Doctor is flagged as a version", any("different Doctor" in x for x in m.compare(beat("x", doctor="6th Doctor"), p)))
 # 5. identical beats report nothing, which still means manual review (the label says so)
 check("no difference detected means an empty list only", m.compare(beat("same"), beat("same2")) == [])
+# definitive divergent list (The Dude, 18 Dec 2026)
+role = lambda title, doc, media: m.divergent_role(beat("z", title=title, doctor=doc, v2={"media": media}))
+check("Star Beast 14th TV is canon", role("The Star Beast", "14th Doctor", "TV") == "canon")
+check("Star Beast 4th comic is divergent", role("The Star Beast", "4th Doctor", "Comic") == "divergent")
+check("Shada 8th TV is divergent and 4th TV canon", role("Shada", "8th Doctor", "TV") == "divergent" and role("Shada", "4th Doctor", "TV") == "canon")
+check("another medium for the same title and Doctor is an adaptation", role("The Lodger", "11th Doctor", "Prose").startswith("adaptation"))
+check("a Doctor not on the list is not covered", role("Human Nature", "6th Doctor", "Audio").startswith("not covered"))
+check("a novelisation-style prefixed title is matched", role("Doctor Who and the Star Beast", "4th Doctor", "Comic") == "divergent")
+Bm = {"302a": beat("302a", doctor="14th Doctor", title="The Star Beast", v2={"media": "TV"}), "302b": beat("302b", doctor="14th Doctor", title="The Star Beast", v2={})}
+check("a later beat of a multi-beat story is not an adaptation", m.divergent_role(Bm["302b"], Bm) == "canon")
 # 6. duplicate IDs are reported with file and ordinal, not dropped silently
 with tempfile.TemporaryDirectory() as t:
     os.makedirs(os.path.join(t, "data"))
