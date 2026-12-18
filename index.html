@@ -343,6 +343,8 @@
         #magnifyTrack, #speedTrack, #zFocusTrack {
             perspective:190px; perspective-origin:50% 50%;
         }
+        /* Keep the Z Focus 3D tilt but remove perspective displacement of its tip. */
+        #zFocusTrack { perspective:none; }
         #magnifyTrack .magnify-lever-slot,
         #speedTrack .magnify-lever-slot,
         #zFocusTrack .magnify-lever-slot { overflow:visible; }
@@ -1524,7 +1526,12 @@
             const angle=(1-reach)*65*Math.PI/180;
             const rodLength=projected*perspective/
                 Math.max(1,perspective*Math.cos(angle)+projected*Math.sin(angle));
-            track.style.setProperty("--lever-3d-length",rodLength+"px");
+            // Z Focus uses orthographic 3D foreshortening: the shaft still
+            // tilts in 3D, but its projected tip is exactly at the knob.
+            // Perspective on this short track was displacing the endpoint.
+            const alignedLength=track.id==="zFocusTrack"
+                ? projected/Math.max(0.1,Math.cos(angle)) : rodLength;
+            track.style.setProperty("--lever-3d-length",alignedLength+"px");
             track.style.setProperty("--lever-3d-angle",(angle*180/Math.PI)+"deg");
             track.style.setProperty("--lever-3d-direction",horizontal
                 ? (farSide?"90deg":"-90deg") : (farSide?"180deg":"0deg"));
