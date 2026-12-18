@@ -10,18 +10,25 @@
 - **Original source of the migrated planning files:** the conversation's attached/generated documents and user-provided Eyespider CSV.
 - **Important:** because this is a branch off the timeline editor branch, it contains that branch's pre-existing code/data as well. The migration-specific additions are confined to `migration_plan/`. Future changes to the editor branch are **not** automatically reflected here.
 
+## Confirmed editorial policy (2026-12-18)
+
+**Start with [the consolidated editorial rules](decisions/consolidated_editorial_rules.md)** (questions 1–17): canonical adventure identity, narrative beats, fixed chronology anchors, date/location confidence, source-evidence tiers, UI highlighting, adaptation exceptions and executive authority. These confirmed decisions **supersede conflicting speculative wording in earlier planning documents**. In particular, *The Trial of a Time Lord* is **exactly four adventures**, with the framing narrative belonging to *The Ultimate Foe*; *Born Again* and *The TV Movie* are executive display-title rulings. The location model is already specified in the **build guide** and must be consulted before implementing location changes.
+
+No production data modification, permanent ID allocation, merge or deployment is authorised.
+
 ## Human starting point
 
 Read [the proposal](proposal/graph_lord_migration_proposal_v1.md) **from the top** for the human-readable summary, architectural choice, safety constraints and Fifth Doctor pilot findings.
 
 ## AI / implementation starting point
 
-1. Read [the migration proposal](proposal/graph_lord_migration_proposal_v1.md) in full: its human summary and AI-optimised technical specification are **both in the same document**.
-2. Read [the AI-optimised reference audit specification](audit/graph_lord_reference_audit_ai_spec_v1.md).
-3. Read the **latest** [matching rules v4](matching_rules/graph_lord_matching_rules_v4.md); older rules are archived for provenance, not competing instructions.
-4. Read [the handover](handover/Graph_Lord_Handover.md) and [research method](handover/Graph_Lord_research_method.txt).
-5. Use [the complete Eyespider catalogue](reference/eyespider_complete_adventures.csv) as the highly reliable initial identity reference, not as a guarantee of completeness.
-6. Use [the Fifth Doctor pilot](pilot/fifth_doctor_migration_pilot.py) and [its tests](pilot/test_fifth_doctor_migration_pilot.py) to reproduce deterministic **candidate** queues against a snapshot of `data/doctor_05.json`. The script does not approve or execute a migration.
+1. Read [the consolidated editorial rules](decisions/consolidated_editorial_rules.md) first; they supersede conflicting older proposals.
+2. Read [the migration proposal](proposal/graph_lord_migration_proposal_v1.md) in full: its human summary and AI-optimised technical specification are **both in the same document**.
+3. Read [the AI-optimised reference audit specification](audit/graph_lord_reference_audit_ai_spec_v1.md).
+4. Read the **latest** [matching rules v4](matching_rules/graph_lord_matching_rules_v4.md); older rules are archived for provenance, not competing instructions.
+5. Read [the handover](handover/Graph_Lord_Handover.md) and [research method](handover/Graph_Lord_research_method.txt).
+6. Use [the complete Eyespider catalogue](reference/eyespider_complete_adventures.csv) as the highly reliable initial identity reference, not as a guarantee of completeness.
+7. Use [the Fifth Doctor pilot](pilot/fifth_doctor_migration_pilot.py) and [its tests](pilot/test_fifth_doctor_migration_pilot.py) to reproduce deterministic **candidate** queues against a snapshot of `data/doctor_05.json`. The script does not approve or execute a migration.
 
 ## File inventory
 
@@ -75,6 +82,7 @@ python -m unittest -v test_fifth_doctor_migration_pilot.py
 
 ## Decision, schema and validation addenda
 
+- [Confirmed consolidated editorial rules](decisions/consolidated_editorial_rules.md) — authoritative user decisions from questions 1–17; read before older design proposals.
 - [Decision governance](decisions/README.md) — The Dude's authority and how decisions are recorded.
 - [Identity decisions and known exceptions](decisions/identity_decisions.md) — evidence-led case register; confirmed versus proposed findings.
 - [Current and target schema](schema/current_and_target_schema.md) — observed JSON fields and proposed story/source/beat/appearance/crosswalk structure.
