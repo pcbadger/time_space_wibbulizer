@@ -2,17 +2,18 @@
 
 [App](build_guide_app.md) · [Editor](build_guide_editor.md) · [Quick start](../README.MD) · [Archived original guide](build_guide_archived.md)
 
-Use this guide for shared files, data, evidence, chronology and release checks. **Read only the guides needed for the task.** The original guide is retained as an archive; the addendum is opt-in.
+Use this guide for shared files, data, evidence, chronology and release checks. **Read only the guides needed for the task.** The original guide is archived; the research guide and technical addendum are opt-in.
 
 ## AI reading route — start here
 
 | Task | Read | Stop rule |
 |---|---|---|
-| Console UI, rendering, controls, sound, Zoom | [App guide](build_guide_app.md) + this general guide | Do not read the editor guide or addendum unless the task crosses into them. |
-| Beat desk, timeline editor, corrections, preview or local deployment | [Editor guide](build_guide_editor.md) + this general guide | Do not read the app guide except to validate the viewer. |
+| Console UI, rendering, controls, sound, Zoom | [App guide](build_guide_app.md) + this general guide | Do not read unrelated guides unless the task crosses into them. |
+| Beat desk, timeline editor, corrections, preview or local deployment | [Editor guide](build_guide_editor.md) + this general guide | Do not read the app guide except to validate the viewer; skip both optional references. |
 | Ordinary data fixes, chronology, regeneration, Doctor attribution, spatial placement or mentions | This general guide + the relevant app/editor guide only if needed | The chronology, confusing-story, multi-Doctor, extra-solar and mentions rules are already here. |
-| Deep research, evidence-gate assessment, historical investigation or unresolved conflict | This guide, then [optional research addendum](build_guide_research.md) | **Do not open the addendum unless explicitly instructed or deep timeline/chronology research requires it.** |
-| Audit an old decision or recover a superseded implementation | Relevant guide, then [original historical guide](build_guide.md) if necessary | The original is reference material, not automatic authority over newer rulings. |
+| Deep research, evidence-gate assessment, historical investigation or unresolved conflict | This guide, then [optional research guide](build_guide_research.md) | **Do not open the research guide unless explicitly instructed or deep timeline/chronology research requires it.** |
+| Extended technical implementation or historical regression | Relevant guide, then [optional technical addendum](build_guide_addendum.md) | Do not open the addendum for routine work. |
+| Audit an old decision or recover a superseded implementation | Relevant guide, then [archived original guide](build_guide_archived.md) if necessary | The archive is reference material, not authority over newer rulings. |
 
 Read current owner rulings, branch state and applicable code before acting; guides do not substitute for approval. If two instructions conflict, **do not silently choose**: identify the conflict and ask the owner before changing protected data or shipping a migration.
 
@@ -309,7 +310,7 @@ The Zoom test checks the original 1a → 1b route and the migrated 1a → 1a/r78
 
 ## Research chronology and specialist rulings (original guide)
 
-These sections reproduce owner rulings and specialist research rules from the original `build_guide.md`. Apply alongside the newer timeline build contract above; where rules conflict, verify the latest explicit owner ruling before changing data. Further historical investigations and detailed procedures are in [the opt-in addendum](build_guide_research.md).
+These sections reproduce owner rulings and specialist research rules from the original `build_guide.md`. Apply alongside the newer timeline build contract above; where rules conflict, verify the latest explicit owner ruling before changing data. Further historical investigations and detailed procedures are in [the opt-in research guide](build_guide_research.md).
 
 ### 3.2.2 Placing extra-solar stories in time and space
 
