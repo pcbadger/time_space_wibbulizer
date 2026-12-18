@@ -2,7 +2,7 @@
 
 [General guide and file list](build_guide_general.md) · [App guide](build_guide_app.md) · [Quick start](../README.MD)
 
-The Beat desk is a single-user, local pre-alpha. It opens a working projection of the Doctor files. **Save edits records a correction. Preview build checks the rebuilt data. DEPLOY replaces local Doctor files only after confirmation.** Those actions are separate.
+> **Authority and release gate:** Follow the [general guide's decision-status policy](build_guide_general.md#decision-status-and-authority). An owner request for editor behaviour does **not** by itself approve the builder migration, replacement of local data, changes to frozen catalogues, or a GitHub merge. A successful Preview build is a technical check, not release approval. For the 17 December timeline changes, the general guide explicitly records **release decision pending**; preserve that hold until the owner approves the exact scope.\n\nThe Beat desk is a single-user, local pre-alpha. It opens a working projection of the Doctor files. **Save edits records a correction. Preview build checks the rebuilt data. DEPLOY replaces local Doctor files only after confirmation.** Those actions are separate.
 
 ## Start the desk
 
