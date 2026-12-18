@@ -349,7 +349,7 @@
                 calc(100% - var(--lever-shaft-bottom-inset)) 100%,
                 var(--lever-shaft-bottom-inset) 100%
             );
-            mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #00000028 5%, #0008 10%, #000000d9 15%, #000 20%);
+            mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #00000028 5%, #0008 10%, #000000d9 15%, #000 40%);
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
@@ -4202,6 +4202,7 @@
         let padFrame = 0, padLast = 0;
         function stopRotationPad(e) {
             if (!padDrag || (e?.pointerId != null && e.pointerId !== padDrag.id)) return;
+            if (e?.clientX != null && e?.clientY != null) aimRotationPad(e);
             const id = padDrag.id;
             padDrag = null;
             if (rotationPad.hasPointerCapture(id)) rotationPad.releasePointerCapture(id);
@@ -4215,9 +4216,14 @@
             const strength = Math.max(0, (Math.min(distance / radius,1) - .1) / .9);
             const gain = strength / (distance || 1);
             padVelocity = {x:x*gain,y:y*gain,roll:e.shiftKey};
-            if (strength < .08) padVelocity = {x:0,y:0,roll:false};
+            // A generous central dead zone makes the joystick snap precisely to zero.
+            if (distance / radius < .22) padVelocity = {x:0,y:0,roll:false};
             rotationPad.style.setProperty("--dx", padVelocity.x * radius + "px");
             rotationPad.style.setProperty("--dy", padVelocity.y * radius + "px");
+            if ((padVelocity.x || padVelocity.y) && !padFrame && state.threeDMode) {
+                padLast=performance.now();
+                padFrame=requestAnimationFrame(rotateHeld);
+            }
         }
         function rotateHeld(now) {
             if (!state.threeDMode) { padFrame=0; return; }
