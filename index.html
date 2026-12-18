@@ -4262,7 +4262,6 @@
                     const horizontal = target.id !== "magnifyTrack";
                     const length = horizontal ? contentRect.width : contentRect.height;
                     if (!length) continue;
-                    leverLengths.set(target, length - 24);
                     syncLever(target.querySelector("input"), target, horizontal);
                 }
             });
