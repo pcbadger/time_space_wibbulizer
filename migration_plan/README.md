@@ -1,0 +1,73 @@
+# Graph Lord migration plan — index
+
+**Status:** design and read-only pilot only. **No catalogue edits, ID reassignment, merges, deletions, or deployments are authorised by this branch.**
+
+## Branch provenance
+
+- **This documentation branch:** `chore/graph-lord-migration-plan`
+- **Created from:** `chas/doctor-timeline-editor` (the active Graph Lord timeline editor branch, as it stood when this branch was created on 2026-12-18).
+- **Fifth Doctor dataset used for investigation:** `data/doctor_05.json` on `chas/doctor-timeline-editor`.
+- **Original source of the migrated planning files:** the conversation's attached/generated documents and user-provided Eyespider CSV.
+- **Important:** because this is a branch off the timeline editor branch, it contains that branch's pre-existing code/data as well. The migration-specific additions are confined to `migration_plan/`. Future changes to the editor branch are **not** automatically reflected here.
+
+## Human starting point
+
+Read [the proposal](proposal/graph_lord_migration_proposal_v1.md) **from the top** for the human-readable summary, architectural choice, safety constraints and Fifth Doctor pilot findings.
+
+## AI / implementation starting point
+
+1. Read [the migration proposal](proposal/graph_lord_migration_proposal_v1.md) in full: its human summary and AI-optimised technical specification are **both in the same document**.
+2. Read [the AI-optimised reference audit specification](audit/graph_lord_reference_audit_ai_spec_v1.md).
+3. Read the **latest** [matching rules v4](matching_rules/graph_lord_matching_rules_v4.md); older rules are archived for provenance, not competing instructions.
+4. Read [the handover](handover/Graph_Lord_Handover.md) and [research method](handover/Graph_Lord_research_method.txt).
+5. Use [the complete Eyespider catalogue](reference/eyespider_complete_adventures.csv) as the highly reliable initial identity reference, not as a guarantee of completeness.
+6. Use [the Fifth Doctor pilot](pilot/fifth_doctor_migration_pilot.py) and [its tests](pilot/test_fifth_doctor_migration_pilot.py) to reproduce deterministic **candidate** queues against a snapshot of `data/doctor_05.json`. The script does not approve or execute a migration.
+
+## File inventory
+
+| Path | Purpose |
+| --- | --- |
+| `proposal/graph_lord_migration_proposal_v1.md` | Human-readable summary **and** AI-optimised migration plan in one file |
+| `audit/graph_lord_reference_audit_ai_spec_v1.md` | AI-optimised Eyespider matching / exception-audit rules |
+| `audit/fifth_doctor_reference_audit_initial.md` | Earlier Fifth Doctor preliminary audit and limitations |
+| `matching_rules/graph_lord_matching_rules_original.md` | Original matching rules |
+| `matching_rules/graph_lord_matching_rules_updated.md` | Intermediate revised matching rules |
+| `matching_rules/graph_lord_matching_rules_v3.md` | v3 rules |
+| `matching_rules/graph_lord_matching_rules_v4.md` | v4 rules; latest archived revision |
+| `handover/Graph_Lord_Handover.md` | Human/agent handover |
+| `handover/Graph_Lord_research_method.txt` | Research-method notes |
+| `reference/eyespider_complete_adventures.csv` | Complete user-supplied Eyespider reference list |
+| `reference/eyespider_sample_reference_table.md` | Earlier reference-list sample / example table |
+| `reference/doctor_who_seasons_1_3_episode_titles.csv` | Supplemental episode-title reference |
+| `pilot/fifth_doctor_migration_pilot.py` | Read-only stdlib Python triage prototype |
+| `pilot/test_fifth_doctor_migration_pilot.py` | Eight unit/integration tests |
+| `pilot/README_migration_pilot.md` | Original pilot bundle readme and reproducibility notes |
+
+## Reproduce the pilot
+
+From the repository root, with Python 3:
+
+```bash
+python -m unittest -v migration_plan/pilot/test_fifth_doctor_migration_pilot.py
+python migration_plan/pilot/fifth_doctor_migration_pilot.py \
+  migration_plan/reference/eyespider_complete_adventures.csv \
+  data/doctor_05.json --out /tmp/graph_lord_fifth_audit
+```
+
+Run the tests with the pilot directory on `PYTHONPATH`, or run them from inside `migration_plan/pilot/`:
+
+```bash
+cd migration_plan/pilot
+python -m unittest -v test_fifth_doctor_migration_pilot.py
+```
+
+**Reproducibility note:** the original 520-record analysis was run in memory against the connected GitHub editor branch. The standalone script had eight tests passing against a synthetic fixture; it had **not** been executed end-to-end against a locally exported 520-record snapshot at the time of the proposal. Re-running on this branch's inherited JSON may differ if the editor branch was updated before branch creation.
+
+## Review and authority
+
+- Eyespider is a strong baseline, not exhaustive; absence is a review trigger, **not** proof of fabrication.
+- Verify story identity, Doctor attribution and publication/source **separately**. Publication is mainly research metadata, not timeline display text.
+- Keep legitimate separate beats and cross-Doctor appearances; don't automatically merge same-title stories, adaptations, or source containers.
+- Preserve every original record and legacy ID in an auditable crosswalk.
+- Do not allocate final canonical IDs or alter frozen datasets until **The Dude** explicitly approves the migration.
+- Treat automated queue classifications as leads, not verdicts.
