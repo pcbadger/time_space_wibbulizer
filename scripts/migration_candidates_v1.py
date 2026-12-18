@@ -1,44 +1,87 @@
 #!/usr/bin/env python3
-"""Read-only review list for the migration: adaptation beats and footnote beats, and the data each would lose if removed.
+"""Read-only review lists for the migration: adaptation-linked beats and footnote beats.
+Nothing here recommends removal. A beat with no difference in the checked fields still needs manual identity and beat review
+(same-Doctor adaptations are one adventure but their extra beats stay ordinary timeline beats; every legacy beat stays in the crosswalk).
 Usage (repo root): python3 -I scripts/migration_candidates_v1.py ADAPTATION_LINKS_CSV
-Writes docs/migration_review/adaptation_beats_review_v1.csv, footnote_beats_review_v1.csv and migration_review_summary_v1.md. Changes no data."""
-import csv, glob, json, os, sys, collections
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "docs", "migration_review"); os.makedirs(OUT, exist_ok=True)
-B = {}; ORDER = []
-for f in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
-    d = json.load(open(f, encoding="utf-8"))
-    for b in d.get("beats", []) if isinstance(d, dict) else []:
-        B[b["id"]] = b; ORDER.append(b["id"])
+Writes docs/migration_review/: adaptation_beats_review_v1.csv, footnote_beats_review_v1.csv, duplicate_ids_v1.csv, divergent_adaptation_checks_v1.csv, migration_review_summary_v1.md."""
+import csv, glob, json, os, re, sys, collections
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLOT_ONLY = re.compile(r"not verified|inferred|proxy|interpolat|midpoint|placeholder|not a story date|plotting", re.I)
+EVIDENCED = ("sourced", "researched", "pass 2", "pass 5", "matched")   # dateStatus / locationStatus prefixes that name a source claim
+DIVERGENT = ("The Ultimate Adventure", "The Star Beast", "Human Nature", "The Lodger")   # known divergent-timeline adaptations (Chas, PR 80 review)
+
+def load_beats(root):
+    """All beats from data/*.json in file order. Returns (by_id, order, duplicates) where duplicates lists (id, file, ordinal) for every repeat."""
+    by_id, order, dups, first = {}, [], [], {}
+    for f in sorted(glob.glob(os.path.join(root, "data", "*.json"))):
+        if os.path.basename(f) == "manifest.json": continue
+        d = json.load(open(f, encoding="utf-8"))
+        for n, b in enumerate(d.get("beats", []) if isinstance(d, dict) else []):
+            i = b["id"]
+            if i in by_id: dups.append((i, os.path.basename(f), n, first[i]))
+            else: by_id[i] = b; order.append(i); first[i] = "%s #%d" % (os.path.basename(f), n)
+    return by_id, order, dups
+
+def v2(b): return b.get("v2") or {}
+def evidenced_date(b):
+    """A date is independently evidenced only if its status names a source AND the label is not a plot-only value."""
+    return str(v2(b).get("dateStatus", "")).startswith(EVIDENCED) and not PLOT_ONLY.search(str(b.get("yearLabel", "")))
+def evidenced_location(b):
+    return str(v2(b).get("locationStatus", "")).startswith(EVIDENCED) and not v2(b).get("unknownLocationProxy")
 def cast(b): return {x.strip().lower() for k in ("companions", "friends", "foes", "monsters") for x in str(b.get(k) or "").replace(";", ",").split(",") if x.strip()}
-def sourced(b, f): return (b.get("v2") or {}).get(f + "Status") not in (None, "", "unknown", "default", "missing")
-def row(b): return [b["id"], b.get("title"), (b.get("v2") or {}).get("media"), b.get("doctor"), b.get("yearLabel"), b.get("year"), b.get("location")]
-links = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
-hdr = ["beat id", "title", "media", "doctor", "year label", "year", "location", "parent beat id", "parent title", "link direction", "same Doctor", "parent year", "parent location",
-       "year differs from parent (more than 1 year)", "location differs", "cast not in parent", "has own sourced date", "has own sourced location", "unique data to carry over before removal"]
-rows = []; stat = collections.Counter()
-for l in links:
-    b = B.get(l["adaptation beat"]); p = B.get(l["parent beat"])
-    if not b: continue
-    same = "yes" if p and b.get("doctor") == p.get("doctor") else ("no" if p else "")
-    yd = bool(p and isinstance(b.get("year"), (int, float)) and isinstance(p.get("year"), (int, float)) and abs(b["year"] - p["year"]) > 1)
-    ld = bool(p and (b.get("location") or "").strip().lower() != (p.get("location") or "").strip().lower())
-    extra = sorted(cast(b) - cast(p)) if p else []
-    carry = []
-    if yd and sourced(b, "date"): carry.append("own sourced date")
-    if ld and sourced(b, "location"): carry.append("own sourced location")
-    if extra: carry.append("extra cast")
-    if same == "no": carry.append("different Doctor version (keep as a version, not removable)")
-    if not p: carry.append("parent beat not found")
-    stat["no carry" if not carry else "carry"] += 1; stat["different Doctor"] += same == "no"
-    rows.append(row(b) + [l["parent beat"], l["parent title"], l["direction"], same, p.get("yearLabel") if p else "", p.get("location") if p else "", "yes" if yd else "", "yes" if ld else "", "; ".join(extra[:8]), "yes" if sourced(b, "date") else "", "yes" if sourced(b, "location") else "", "; ".join(carry)])
-with open(os.path.join(OUT, "adaptation_beats_review_v1.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f); w.writerow(hdr); w.writerows(sorted(rows, key=lambda r: (r[3] or "", r[1] or "")))
-fn = [B[i] for i in ORDER if "footnote" in str((B[i].get("v2") or {}).get("media", "")).lower()]
-with open(os.path.join(OUT, "footnote_beats_review_v1.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f); w.writerow(["beat id", "title", "doctor", "year label", "location", "event (first 100)", "has own sourced date", "has own sourced location", "same title elsewhere (ids)"])
-    byt = collections.defaultdict(list)
-    for i in ORDER: byt[(B[i].get("title") or "").lower()].append(i)
-    for b in fn: w.writerow([b["id"], b.get("title"), b.get("doctor"), b.get("yearLabel"), b.get("location"), (b.get("event") or "")[:100], "yes" if sourced(b, "date") else "", "yes" if sourced(b, "location") else "", "; ".join(i for i in byt[(b.get("title") or "").lower()] if i != b["id"])[:120]])
-with open(os.path.join(OUT, "migration_review_summary_v1.md"), "w", encoding="utf-8") as f:
-    f.write("# Migration review lists v1 (read-only)\n\nBeats in data: %d.\n\n## Adaptation beats\n\n%d linked adaptation beats (from the adaptation links file). Removable without carry-over: %d. Carry data over first: %d. Different-Doctor versions (not removable): %d.\n\n## Footnote beats\n\n%d beats are marked 'footnote (scene in another story)'.\n" % (len(B), len(rows), stat["no carry"], stat["carry"], stat["different Doctor"], len(fn)))
-print(open(os.path.join(OUT, "migration_review_summary_v1.md")).read())
+def norm(s): return re.sub(r"[^a-z0-9]+", " ", str(s or "").lower()).strip()
+
+def compare(b, p):
+    """Fields where the adaptation-linked beat differs from its parent. An empty list means no difference was detected in the checked fields only."""
+    d = []
+    if not p: return ["parent beat not found"]
+    if b.get("doctor") != p.get("doctor"): d.append("different Doctor (version, never merged across versions)")
+    if norm(b.get("event")) != norm(p.get("event")) and (b.get("event") or p.get("event")): d.append("event text differs")
+    if isinstance(b.get("year"), (int, float)) and isinstance(p.get("year"), (int, float)) and abs(b["year"] - p["year"]) > 1: d.append("calendar year differs" + (" (evidenced)" if evidenced_date(b) else " (not evidenced)"))
+    if norm(b.get("location")) != norm(p.get("location")): d.append("location differs" + (" (evidenced)" if evidenced_location(b) else " (not evidenced)"))
+    if b.get("mainlineOrder") != p.get("mainlineOrder"): d.append("Doctor chronology order differs")
+    if (v2(b).get("sourceIds") or []) != (v2(p).get("sourceIds") or []) and (v2(b).get("masterRow") != v2(p).get("masterRow")): d.append("source identity differs")
+    extra = sorted(cast(b) - cast(p))
+    if extra: d.append("cast not in parent: " + ", ".join(extra[:6]))
+    return d
+
+def link_status(l):
+    """Candidate status only. Nothing in the links file is verified or disputed yet."""
+    return "tied (candidate, undirected)" if l.get("direction", "").lower().startswith("tie") or l.get("direction", "") in ("", "tied", "tie") else "directed (candidate, unverified)"
+
+def main(links_path, root=ROOT):
+    out = os.path.join(root, "docs", "migration_review"); os.makedirs(out, exist_ok=True)
+    B, ORDER, dups = load_beats(root)
+    links = list(csv.DictReader(open(links_path, encoding="utf-8")))
+    hdr = ["beat id", "title", "media", "doctor", "year label", "location", "parent beat id", "parent title", "link status", "date claim status", "date evidenced",
+           "location claim status", "location evidenced", "differences detected", "review result"]
+    rows = []; st = collections.Counter()
+    for l in links:
+        b = B.get(l["adaptation beat"]); p = B.get(l["parent beat"])
+        if not b: continue
+        diff = compare(b, p)
+        res = "differences detected: manual review" if diff else "no difference detected in checked fields: manual identity and beat review required"
+        st["differences" if diff else "no difference"] += 1; st[link_status(l)] += 1
+        rows.append([b["id"], b.get("title"), v2(b).get("media"), b.get("doctor"), b.get("yearLabel"), b.get("location"), l["parent beat"], l["parent title"], link_status(l),
+                     v2(b).get("dateStatus"), "yes" if evidenced_date(b) else "no", v2(b).get("locationStatus"), "yes" if evidenced_location(b) else "no", "; ".join(diff), res])
+    with open(os.path.join(out, "adaptation_beats_review_v1.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(hdr); w.writerows(sorted(rows, key=lambda r: (r[3] or "", r[1] or "")))
+    fn = [B[i] for i in ORDER if "footnote" in str(v2(B[i]).get("media", "")).lower()]
+    with open(os.path.join(out, "footnote_beats_review_v1.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(["beat id", "title", "doctor", "year label", "location", "event (first 100)", "date evidenced", "location evidenced", "default"])
+        for b in fn: w.writerow([b["id"], b.get("title"), b.get("doctor"), b.get("yearLabel"), b.get("location"), (b.get("event") or "")[:100], "yes" if evidenced_date(b) else "no", "yes" if evidenced_location(b) else "no", "keep (The Dude, 18 Dec); merge into host story pending host identification"])
+    with open(os.path.join(out, "duplicate_ids_v1.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(["beat id", "repeat in file", "repeat ordinal", "first seen at"]); w.writerows(dups)
+    linked = {l["adaptation beat"] for l in links} | {l["parent beat"] for l in links}
+    with open(os.path.join(out, "divergent_adaptation_checks_v1.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(["divergent title", "beat id", "beat title", "doctor", "media", "in links file", "note"])
+        for t in DIVERGENT:
+            hit = [B[i] for i in ORDER if norm(t) in norm(B[i].get("title"))]
+            if not hit: w.writerow([t, "", "", "", "", "", "no beat with this title in the data"])
+            for b in hit: w.writerow([t, b["id"], b.get("title"), b.get("doctor"), v2(b).get("media"), "yes" if b["id"] in linked else "no", "same adventure, separate versions and Doctor-specific beats; no cross-version merging"])
+    with open(os.path.join(out, "migration_review_summary_v1.md"), "w", encoding="utf-8") as f:
+        f.write("# Migration review lists v1 (read-only, no removal recommended)\n\nBeats in data: %d. Duplicate IDs found: %d (see duplicate_ids_v1.csv).\n\n## Adaptation-linked beats\n\n%d candidate links from PR 72 (%d tied, %d directed; none verified or disputed). Differences detected in checked fields: %d. No difference detected in checked fields (manual identity and beat review required, not removable): %d.\n\n## Footnote beats\n\n%d beats carry the footnote media label. They are appearances in another story and may be genuine chronology beats; the label is not evidence of redundancy. Kept, to be merged into the host story (The Dude, 18 Dec 2026).\n"
+                % (len(B), len(dups), len(rows), st["tied (candidate, undirected)"], st["directed (candidate, unverified)"], st["differences"], st["no difference"], len(fn)))
+    return open(os.path.join(out, "migration_review_summary_v1.md")).read()
+
+if __name__ == "__main__": print(main(sys.argv[1]))
