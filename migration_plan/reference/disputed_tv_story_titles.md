@@ -39,19 +39,19 @@ The on-screen title includes `Doctor Who and the`; it is not merely a novelisati
 - One continuous **14-episode season/umbrella title**, *The Trial of a Time Lord*, shown on screen.
 - Four narrative chapters with script/novelisation names: *The Mysterious Planet*, *Mindwarp*, *Terror of the Vervoids*, *The Ultimate Foe*.
 - A continuous trial/framing device connects them; the fourth chapter also resolves the framing story.
-- Model **one umbrella arc + four linked narrative components + shared framing beats**. Do not turn 14 episodes into one undifferentiated beat; do not invent four separate on-screen titles; avoid counting the umbrella as a fifth unrelated adventure. Exact canonical story-count policy requires approval.
+- **Confirmed editorial decision (2026-12-18): exactly four canonical adventures.** The trial framing is part of *The Ultimate Foe* (its beats extend through the season), not a separate fifth adventure. *The Trial of a Time Lord* is an umbrella/grouping title, not an additional canonical adventure. Preserve the 14 episodes and all individual timeline beats; the four narrative titles are the timeline display titles. This confirmed ruling supersedes earlier speculative framing models.
 
 ### Eighth Doctor: 1996 television movie
 
 - No distinctive on-screen story title; broadcast as *Doctor Who*. The script was also simply *Doctor Who* according to the user.
 - Common descriptive title *The TV Movie*; producer-suggested *The Enemy Within*; DVD *Doctor Who: The Movie*; later novelisation/audiobook edition *The TV Movie*. Other labels include *Out of the Ashes* and *Doctor Who: The Film* by implication.
-- Treat these as title claims for **one film**, with editions/adaptations separately; do not conflate the generic `Doctor Who` title with the series or a new story.
+- **Executive display-title ruling:** *The TV Movie*. Treat other labels as title claims for **one film**, with editions/adaptations separately; do not conflate the generic `Doctor Who` title with the series or a new story.
 
 ### Tenth Doctor: 2005 Children in Need mini-episode
 
 - No on-screen episode title. User reports script title *CIN Cutaway*.
 - Often called *Born Again*; other titles include *Children in Need Special*, *Children in Need*, and *Pudsey Cutaway*.
-- The saved Fandom reference says *Born Again* was used in a 2009 licensed reference book and *Children in Need Special* on BBC DVD; that makes `Born Again` a **reference title**, not an on-screen title. Treat as **one mini-episode**, not multiple adventures.
+- The saved Fandom reference says *Born Again* was used in a 2009 licensed reference book and *Children in Need Special* on BBC DVD; that makes `Born Again` a **reference title**, not an on-screen title. **Executive display-title ruling:** *Born Again*. Treat as **one mini-episode**, not multiple adventures.
 
 ### Other cases from the supplied reference (outside core TV migration)
 
@@ -66,7 +66,7 @@ The on-screen title includes `Doctor Who and the`; it is not merely a novelisati
 2. *The Edge of Destruction* must not accept *Beyond the Sun* as a valid alias.
 3. *Mission to the Unknown* TV episode and same-title novelisation volume: distinct work/source relationships.
 4. *Doctor Who and the Silurians* TV: preserve full on-screen title.
-5. *Trial of a Time Lord*: 14 episodes, four chapters, one umbrella framing story; no false fifth standalone adventure.
+5. *Trial of a Time Lord*: 14 episodes, **exactly four canonical adventures**; trial framing belongs to *The Ultimate Foe*; no fifth standalone framing adventure.
 6. 1996 movie: `Doctor Who`, `The TV Movie`, `The Enemy Within` are candidate claims for one film.
 7. 2005 mini-episode: `CIN Cutaway`, `Born Again`, `Children in Need Special` are candidate claims for one mini-episode.
 8. Preserve all original labels and provenance; no auto-mutation of dataset.
