@@ -127,77 +127,6 @@
             box-shadow: none;
         }
 
-        /* Temporary button styling comparison; preview only, no plot actions. */
-        #buttonStyleLab[hidden] { display:none; }
-        #buttonStyleLab { position:fixed; right:14px; bottom:14px; z-index:95;
-            max-width:min(420px,calc(100vw - 28px)); padding:12px 14px;
-            border:2px solid var(--control-rim); border-radius:12px;
-            background:var(--panel-bg); color:var(--text-primary,#eee);
-            box-shadow:0 8px 32px #000c; font:12px system-ui,sans-serif; }
-        #buttonStyleLab .button-lab-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; font-weight:700; }
-        #buttonStyleLab .button-lab-close { color:inherit; background:var(--control-finish); border:1px solid var(--control-rim); border-radius:5px; padding:2px 8px; cursor:pointer; }
-        #buttonStyleLab .button-lab-row { display:flex; align-items:center; gap:7px; margin:8px 0; flex-wrap:wrap; }
-        #buttonStyleLab .button-lab-label { font-size:11px; line-height:1.25; flex:0 0 92px; }
-        #buttonStyleLab .button-lab-btn { position:relative; display:inline-flex; align-items:center; justify-content:center;
-            min-width:28px; height:25px; padding:0 6px; border-radius:6px; font-size:13px; line-height:1;
-            cursor:pointer; user-select:none; transition:transform .08s,box-shadow .15s,filter .15s,opacity .15s; }
-        #buttonStyleLab .button-lab-btn:active { transform:translateY(2px); }
-        #buttonStyleLab .button-lab-btn:focus-visible { outline:2px solid var(--seam-accent); outline-offset:2px; }
-        /* A: theme-sourced material and rim, without illumination. */
-        #buttonStyleLab .lab-material { color:var(--text-primary,#eee);
-            border:2px solid var(--control-rim);
-            background:linear-gradient(165deg,var(--panel-highlight),var(--panel-bg) 48%,var(--panel-shadow));
-            box-shadow:inset 0 2px 1px #fff4,inset 0 -3px 4px #0007,0 3px 0 var(--panel-shadow); }
-        /* B: the button face itself glows, rather than casting light underneath. */
-        #buttonStyleLab .lab-light {
-            color:var(--text-primary,#eee);
-            border:2px solid var(--panel-shadow);
-            background:linear-gradient(180deg,var(--control-finish),var(--panel-shadow));
-            box-shadow:inset 0 1px 2px #fff4,inset 0 -2px 3px #0007;
-        }
-        /* C: themed metal face with an illuminated translucent surface. */
-        #buttonStyleLab .lab-combined {
-            color:var(--text-primary,#eee);
-            border:2px solid var(--control-rim);
-            background:radial-gradient(ellipse at 40% 15%,#fff5,transparent 58%),
-                linear-gradient(160deg,var(--panel-highlight),var(--panel-bg) 45%,var(--panel-shadow));
-            text-shadow:0 1px 2px #000;
-            box-shadow:inset 0 1px 1px #fff6,inset 0 -3px 4px #0008,0 3px 0 var(--panel-shadow);
-        }
-        /* Highlight is emitted by the illuminated face INSIDE the rim. */
-        #buttonStyleLab .lab-light.state-highlight {
-            color:#fff;
-            border-color:var(--panel-shadow);
-            background:radial-gradient(ellipse at 48% 35%,
-                color-mix(in srgb,var(--seam-accent),white 58%) 0%,
-                color-mix(in srgb,var(--seam-accent),white 22%) 48%,
-                var(--seam-accent) 100%);
-            text-shadow:0 0 3px #fff,0 0 6px var(--seam-accent);
-            box-shadow:inset 0 1px 4px #fff9,inset 0 -3px 5px #0005,0 2px 0 var(--panel-shadow);
-        }
-        #buttonStyleLab .lab-combined.state-highlight {
-            color:#fff;
-            border-color:var(--control-rim);
-            background:radial-gradient(ellipse at 42% 28%,#fff8,transparent 65%),
-                linear-gradient(160deg,
-                    color-mix(in srgb,var(--seam-accent),white 45%),
-                    var(--seam-accent) 65%,
-                    color-mix(in srgb,var(--seam-accent),black 40%));
-            text-shadow:0 0 3px #fff,0 1px 2px #0008;
-            box-shadow:inset 0 1px 3px #fff9,inset 0 -3px 4px #0008,0 2px 0 var(--panel-shadow);
-        }
-        #buttonStyleLab .lab-material.state-highlight {
-            filter:brightness(1.2) saturate(1.15);
-            border-color:var(--control-rim);
-            box-shadow:inset 0 2px 2px #fff8,inset 0 -3px 4px #0006,0 2px 0 var(--panel-shadow);
-        }
-        #buttonStyleLab .button-lab-btn.state-highlight { transform:translateY(1px); }
-        #buttonStyleLab .button-lab-btn.state-off {
-            opacity:.45; filter:grayscale(.8) brightness(.7);
-            text-shadow:none; box-shadow:inset 0 2px 4px #000b;
-            transform:translateY(2px);
-        }
-        #buttonStyleLab .button-lab-note { margin-top:8px; font-size:10px; opacity:.8; }
         /* Tactile 3D Physical Emoji Buttons */
         .phys-btn {
             display: inline-flex;
@@ -214,19 +143,19 @@
             transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
         }
         .phys-btn.state-on {
-            background: linear-gradient(180deg, #475569 0%, #334155 55%, #1e293b 100%);
+            background: linear-gradient(180deg, var(--panel-highlight) 0%, var(--panel-bg) 55%, var(--panel-shadow) 100%);
             border: 1.5px solid #94a3b8;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #090d14, 0 4px 6px rgba(0, 0, 0, 0.55);
         }
         .phys-btn.state-on:hover { filter: brightness(1.12); }
         .phys-btn.state-highlight {
-            background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 52%, color-mix(in srgb, var(--seam-accent), black 38%) 100%);
             border: 1.5px solid #ffffff;
             box-shadow: inset 0 1px 2px #ffffff, 0 0 12px rgba(251, 191, 36, 0.85), 0 2px 0 #451a03;
             transform: translateY(1px);
         }
         .phys-btn.state-off {
-            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            background: linear-gradient(180deg, var(--panel-shadow) 0%, color-mix(in srgb, var(--panel-shadow), black 45%) 100%);
             border: 1.5px solid #334155;
             box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
             opacity: 0.45;
@@ -696,30 +625,6 @@
 
             </div>
         </div>
-
-        <!-- Temporary comparison of three themed button treatments. -->
-        <section id="buttonStyleLab" aria-label="Button style comparison">
-            <div class="button-lab-head"><span>BUTTON STYLE TEST</span><button type="button" id="buttonLabClose" class="button-lab-close" aria-label="Close button style comparison">×</button></div>
-            <div class="button-lab-row"><span class="button-lab-label">A · Materials</span>
-                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials play preview">▶</button>
-                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials pin preview">📍</button>
-                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials zoom preview">🧐</button>
-                <button type="button" class="button-lab-btn lab-material state-on" aria-pressed="true" aria-label="Materials trace preview">✨</button>
-            </div>
-            <div class="button-lab-row"><span class="button-lab-label">B · Lighting</span>
-                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting play preview">▶</button>
-                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting pin preview">📍</button>
-                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting zoom preview">🧐</button>
-                <button type="button" class="button-lab-btn lab-light state-on" aria-pressed="true" aria-label="Lighting trace preview">✨</button>
-            </div>
-            <div class="button-lab-row"><span class="button-lab-label">C · Combined</span>
-                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined play preview">▶</button>
-                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined pin preview">📍</button>
-                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined zoom preview">🧐</button>
-                <button type="button" class="button-lab-btn lab-combined state-on" aria-pressed="true" aria-label="Combined trace preview">✨</button>
-            </div>
-            <div class="button-lab-note">Switch console themes to compare. Click preview buttons to cycle on → highlight → off; they do not operate the plot.</div>
-        </section>
 
         <!-- COLLAPSIBLE CONTROLS BODY -->
         <div id="collapsibleControlsBody" class="flex flex-col gap-1.5">
@@ -1618,21 +1523,6 @@
         magnifySlider.addEventListener("input", () => {
             updateMagnifyLabel();
             if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
-        });
-
-        // Preview-only comparison buttons; no graph control handlers.
-        document.getElementById("buttonLabClose").addEventListener("click",()=>{
-            document.getElementById("buttonStyleLab").hidden=true;
-        });
-        document.querySelectorAll("#buttonStyleLab .button-lab-btn").forEach(button=>{
-            button.addEventListener("click",()=>{
-                const current=["on","highlight","off"].find(mode=>button.classList.contains("state-"+mode))||"on";
-                const next=current==="on"?"highlight":current==="highlight"?"off":"on";
-                button.classList.remove("state-on","state-highlight","state-off");
-                button.classList.add("state-"+next);
-                button.setAttribute("aria-pressed",String(next!=="off"));
-                button.title="Preview state: "+next;
-            });
         });
 
         // The shaft endpoint follows the native 24px slider thumb's actual centre.
