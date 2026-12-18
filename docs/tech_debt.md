@@ -44,3 +44,4 @@ The branch builds (7,618 beats, audit problems 0) and all Python tests pass. The
 
 - Divergent-adaptation checks: `docs/migration/divergent_adaptation_checks_v1.csv` (34 rows checking the divergent-version cases, from the PR 80 review) is kept for reference. Not acted on yet (The Dude, 19 Dec 2026). Revisit with the variant Doctors work.
 - Historical rulings: `docs/migration/historical_rulings_v1.csv` keeps The Dude's rulings from the PR 80 review lists (18 Dec 2026) and the Daleks list (19 Dec 2026) for reference. He may not keep it long term.
+- Shada: the Curator reading of Tom Baker's VHS narration is a fan theory, left out of the data and the migration (The Dude, 18 Dec 2026). May return with the variant Doctors work.
