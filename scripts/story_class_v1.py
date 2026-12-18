@@ -279,7 +279,9 @@ def main():
         if need_era and r["era"] in ("", "unknown"):
             if cands:
                 ys = [y for _, y in cands]; mid = statistics.mean(ys); cls = {bc.era_of(y) for y in ys}
-                r["era"] = bc.era_of(mid); r["mid"] = int(mid)
+                r["mid"] = int(mid)
+                # disagreeing sources keep the era open: the midpoint is a display proxy only (Chas, round 248)
+                r["era"] = bc.era_of(mid) if len(cls) == 1 else "unknown"
                 ev.append((("sources agree on %s, year %d" % (r["era"], mid)) if len(cands) > 1 else ("single source: %s, year %d" % (cands[0][0], mid))) if len(cls) == 1 else ("sources disagree (%s); midpoint %d" % (", ".join("%s %d" % (n, y) for n, y in cands), mid)))
             elif ce["era"]: r["era"] = ce["era"]
         if ev: r["evidence"] = (r["evidence"] + "; " if r["evidence"] else "") + "; ".join(ev)

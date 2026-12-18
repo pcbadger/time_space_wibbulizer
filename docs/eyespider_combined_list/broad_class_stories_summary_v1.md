@@ -2,24 +2,24 @@
 
 Beats left unknown by the first pass: 2154, in 1924 stories plus 20 untitled beats (see broad_class_untitled_v1.csv).
 
-Stories with a selected wiki page: 1475; with no wiki page: 449 (of which 0 use a local story-text fallback).
-Stories fully resolved: 383 (426 beats).
-Setting known but species or era open: 337 stories.
-Mixed earth/space: 70 stories. Still unknown setting: 1134 stories (1254 beats).
+Stories with a selected wiki page: 1461; with no wiki page: 463 (of which 12 use a local story-text fallback).
+Stories fully resolved: 385 (430 beats).
+Setting known but species or era open: 366 stories.
+Mixed earth/space: 81 stories. Still unknown setting: 1092 stories (1210 beats).
 
 ## Result by setting / species / era (stories)
 
-* unknown / - / -: 1134
-* earth / - / present: 152
-* space / unknown / -: 141
-* earth / - / unknown: 87
-* space / human / future: 77
-* earth / - / past: 73
-* mixed / - / -: 66
-* space / alien / unknown: 63
-* earth / - / -: 39
-* outside / - / -: 29
+* unknown / - / -: 1092
+* space / unknown / -: 158
+* earth / - / present: 155
+* earth / - / unknown: 100
+* space / human / future: 87
+* mixed / - / -: 77
+* space / alien / unknown: 69
+* earth / - / past: 67
+* earth / - / -: 32
 * earth / - / future: 28
+* outside / - / -: 24
 * space / alien / future: 9
 * space / alien / past: 8
 * space / alien / present: 7
@@ -29,16 +29,16 @@ Mixed earth/space: 70 stories. Still unknown setting: 1134 stories (1254 beats).
 
 ## Unknown setting by media (stories)
 
-* Audio: 285
+* Audio: 286
 * Comic: 265
-* Short story: 254
-* Prose: 118
+* Short story: 215
+* Prose: 115
 * TV: 67
 * Interactive: 49
-* footnote (scene in another story): 47
+* footnote (scene in another story): 43
 * Other: 18
 * Novel: 15
-* Video: 9
+* Video: 12
 * Live: 7
 
 ## Accuracy check (first method, wiki infobox and plot)

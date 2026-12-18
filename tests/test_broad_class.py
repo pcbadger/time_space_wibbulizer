@@ -59,6 +59,9 @@ check("no link has a blank media", all(l["media"] and l["parent media"] for l in
 check("scene and footnote beats are never linked", not any("footnote" in l["media"] or "footnote" in l["parent media"] for l in L))
 check("An Unearthly Child segments are not linked", not any(l["title"].startswith("An Unearthly Child") and l["parent title"].startswith("An Unearthly Child") for l in L))
 check("Star Beast audio is linked to the comic (not excluded as independent)", any(l["adaptation beat"] == "V2-FOURTH-0654" and "Star Beast" in l["parent title"] for l in L))
+# disagreeing era sources keep the era open (the midpoint is a display proxy)
+Rr = list(csv.DictReader(open("docs/eyespider_combined_list/broad_class_stories_v1.csv")))
+check("sources-disagree rows keep era open", all(r["era"] in ("unknown", "") for r in Rr if "sources disagree" in r["evidence"] and r["confidence"] != "ruling"))
 # inheritance is child to parent only (Pond Life: 233.5a and V2-ELEVEN-0426 are not both donors)
 P = "docs/eyespider_combined_list/adaptation_inheritance_proposed_v1.csv"
 if os.path.exists(P):
