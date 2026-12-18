@@ -1524,14 +1524,12 @@
             const angle=(1-reach)*65*Math.PI/180;
             const rodLength=projected*perspective/
                 Math.max(1,perspective*Math.cos(angle)+projected*Math.sin(angle));
-            // The short Z Focus track exposes a gap from the generic 3D projection.
-            // Its shaft endpoint must meet the screen-facing knob exactly.
-            const zFocus=track.id==="zFocusTrack";
-            track.style.setProperty("--lever-3d-length",(zFocus?projected:rodLength)+"px");
-            track.style.setProperty("--lever-3d-angle",(zFocus?0:angle*180/Math.PI)+"deg");
+            track.style.setProperty("--lever-3d-length",rodLength+"px");
+            track.style.setProperty("--lever-3d-angle",(angle*180/Math.PI)+"deg");
             track.style.setProperty("--lever-3d-direction",horizontal
                 ? (farSide?"90deg":"-90deg") : (farSide?"180deg":"0deg"));
-            track.style.setProperty("--lever-3d-tip-half",(4+5*reach)+"px");
+            // Near end broadens towards the viewer (centre), matching the knob.
+            track.style.setProperty("--lever-3d-tip-half",(9-5*reach)+"px");
             track.style.setProperty("--lever-3d-knob-scale",String(1.45-0.35*reach));
 
             // Stronger fading as the lever extends, while the knob end remains opaque.
