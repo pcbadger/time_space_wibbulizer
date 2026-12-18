@@ -467,7 +467,9 @@
         #btnResetFocus:active { transform:translateY(2px); filter:brightness(.88); }
         #debugDrawer.hidden { display: none; }
         #debugDrawer.flex { display: flex; }
-        #threeDPopupPanel { background:var(--panel-bg); border-color:var(--seam-accent); color:var(--text-primary); box-shadow:0 6px 20px #0008; }
+        #threeDPopupPanel { background:color-mix(in srgb, var(--panel-bg) 60%, transparent); border-color:var(--seam-accent); color:var(--text-primary); box-shadow:0 6px 20px #0008; }
+        #doctorControlBay button { min-width:19px; width:auto; height:24px; padding:0 3px; font-family:"Orbitron",monospace; font-size:10px; font-weight:800; letter-spacing:0; }
+        #doctorControlBay #btnIncarnationAll { min-width:36px; padding:0 5px; }
         #rotationPad {
             position:relative; width:92px; height:92px; margin:0 auto 8px; border-radius:50%;
             touch-action:none; cursor:crosshair; user-select:none;
@@ -1124,7 +1126,7 @@
                                 🎲 3D BRAID NAV
                             </div>
                             <div id="rotationPad" aria-hidden="true" title="Hold and drag to tilt and turn. Shift switches turn to roll."></div>
-                            <div class="text-center text-[9px] text-sky-200 mb-1">POSITION SETS ROTATION · CENTRE STOPS · SHIFT ROLL</div>
+                            
                             <div class="hidden grid grid-cols-3 gap-1 w-24 h-24 items-center justify-items-center">
                                 <div></div>
                                 <button id="btnDpadUp" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate -X Axis (Up)">▲</button>
@@ -1399,6 +1401,7 @@
             drumIndex: 4,
             doctorFilter: "all",
             doctorModes: {},
+            doctorGroupMode: "all",
             ninthCycle: "canon",
             tenthCycle: "canon",
             thirteenthCycle: "canon",
@@ -1761,6 +1764,8 @@
                 if (state.catModes[cat] === "off") return false;
 
                 if (state.doctorFilter === "all") {
+                    if(state.doctorGroupMode==="all") return true;
+                    if(state.doctorGroupMode==="off") return false;
                     const primary=doctorKeyForBeat(b);
                     const shared=b.sharedWith ? doctorKeyForBeat({doctor:b.sharedWith}) : null;
                     return (state.doctorModes[primary] || "on") !== "off" ||
@@ -1813,7 +1818,7 @@
             if (state.searchIds) return state.searchIds.has(beat.beatId);
             if (state.highlightedStoryName) return getStoryBaseName(beat.title) === state.highlightedStoryName;
             const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight";
-            const anyDoctorHighlight = Object.values(state.doctorModes).includes("highlight");
+            const anyDoctorHighlight = state.doctorGroupMode==="any" && Object.values(state.doctorModes).includes("highlight");
             if (!anyCatHighlight && !anyDoctorHighlight) return true;
             const cat = beat.category || "tv";
             return (anyDoctorHighlight && (state.doctorModes[doctorKeyForBeat(beat)] === "highlight" ||
@@ -2247,7 +2252,7 @@
                 ctx.strokeStyle = isStorySeg ? "#fbbf24" : pt.color;
                 ctx.lineWidth = (isStorySeg ? 3.6 : (isAdjacentToSelected ? 3.2 : (pt.isVariant ? 2.2 : 2.8))) * lwScale;
                 if (isStorySeg) { ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12; }
-                else if (pt.highlighted && Object.values(state.doctorModes).includes("highlight") && (state.doctorModes[doctorKeyForBeat(pt)]==="highlight" || state.doctorModes[doctorKeyForBeat(prevPt)]==="highlight")) {ctx.shadowColor=pt.color;ctx.shadowBlur=13;ctx.lineWidth*=1.25;}
+                else if (pt.highlighted && state.doctorGroupMode==="any" && Object.values(state.doctorModes).includes("highlight") && (state.doctorModes[doctorKeyForBeat(pt)]==="highlight" || state.doctorModes[doctorKeyForBeat(prevPt)]==="highlight")) {ctx.shadowColor=pt.color;ctx.shadowBlur=13;ctx.lineWidth*=1.25;}
                 if (pt.category === "untelevised") ctx.setLineDash([2.5, 4.5]);
                 else if (pt.isVariant || pt.branchId || pt.category !== "tv") ctx.setLineDash([6, 3]);
                 ctx.beginPath();
@@ -2350,7 +2355,7 @@
                 }
                 ctx.save();
                 ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
-                if(pt.highlighted && state.doctorModes[doctorKeyForBeat(pt)]==="highlight"){ctx.shadowColor=pt.color;ctx.shadowBlur=18;}
+                if(pt.highlighted && state.doctorGroupMode==="any" && state.doctorModes[doctorKeyForBeat(pt)]==="highlight"){ctx.shadowColor=pt.color;ctx.shadowBlur=18;}
                 if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * nodeScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
                 if (isSelected || isHovered || isStoryMatch) {
                     ctx.beginPath();
@@ -2934,7 +2939,14 @@
                 btn.setAttribute("aria-pressed",String(mode!=="off"));
             });
             const all=document.getElementById("btnIncarnationAll");
-            if(all) {all.className="phys-btn state-"+(DOCTOR_BUTTONS.every(([,key])=>doctorMode(key)==="on")?"on":"highlight");all.title="Reset all Doctors to On";}
+            if(all) {
+                const group=state.doctorGroupMode;
+                all.textContent=group.toUpperCase();
+                all.className="phys-btn state-"+(group==="all"?"on":group==="any"?"highlight":"off");
+                all.title="Doctor group: "+group.toUpperCase()+" (click: ALL → ANY → OFF → ALL)";
+                all.setAttribute("aria-label",all.title);
+                all.setAttribute("aria-pressed",String(group!=="off"));
+            }
         }
         function refreshDoctorSelection() {
             state.doctorFilter="all";
@@ -2946,11 +2958,16 @@
             resizeAndRender();
         }
         document.getElementById("btnIncarnationAll").addEventListener("click",()=>{
-            state.doctorModes={};refreshDoctorSelection();
+            const group=state.doctorGroupMode;
+            state.doctorGroupMode=group==="all"?"any":group==="any"?"off":"all";
+            if(state.doctorGroupMode==="off") DOCTOR_BUTTONS.forEach(([,key])=>state.doctorModes[key]="off");
+            if(state.doctorGroupMode==="all") state.doctorModes={};
+            refreshDoctorSelection();
         });
         DOCTOR_BUTTONS.forEach(([id,key])=>document.getElementById(id)?.addEventListener("click",()=>{
             const current=doctorMode(key);
             state.doctorModes[key]=current==="on"?"highlight":current==="highlight"?"off":"on";
+            state.doctorGroupMode="any";
             refreshDoctorSelection();
         }));
 
