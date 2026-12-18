@@ -71,3 +71,16 @@ python -m unittest -v test_fifth_doctor_migration_pilot.py
 - Preserve every original record and legacy ID in an auditable crosswalk.
 - Do not allocate final canonical IDs or alter frozen datasets until **The Dude** explicitly approves the migration.
 - Treat automated queue classifications as leads, not verdicts.
+
+
+## Decision, schema and validation addenda
+
+- [Decision governance](decisions/README.md) — The Dude's authority and how decisions are recorded.
+- [Identity decisions and known exceptions](decisions/identity_decisions.md) — evidence-led case register; confirmed versus proposed findings.
+- [Current and target schema](schema/current_and_target_schema.md) — observed JSON fields and proposed story/source/beat/appearance/crosswalk structure.
+- [Migration acceptance criteria](validation/migration_acceptance_criteria.md) — conservation, regression, approval and rollback gates.
+
+## First Doctor episode titles and variant novelisation titles
+
+- **Episode titles:** [Season 1–3 episode title CSV](reference/doctor_who_seasons_1_3_episode_titles.csv) is present; its scope is First Doctor television seasons 1–3, **not** the entire First Doctor run.
+- **Variant novelisation titles:** [Matching rules v4](matching_rules/graph_lord_matching_rules_v4.md) discusses the `Doctor Who and` prefix and *Mission to the Unknown* / *The Daleks' Master Plan* exception. The Eyespider CSV contains story and publication data. **There is not yet a dedicated, verified, exhaustive First Doctor TV-to-novelisation variant-title crosswalk.** Do not infer one automatically from normalised title collisions. This remains a planned research deliverable.
