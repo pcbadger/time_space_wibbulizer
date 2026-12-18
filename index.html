@@ -346,11 +346,13 @@
         #magnifyTrack { perspective:190px; perspective-origin:50% 50%; }
         #magnifyTrack .magnify-lever-slot { overflow:visible; }
         #magnifyTrack .magnify-lever-shaft {
-            inset:auto; left:50%; bottom:50%; width:9px;
+            inset:auto; left:50%; bottom:50%; width:20px;
             height:var(--lever-3d-length, 0px);
             transform-origin:50% 100%;
             transform:translateX(-50%) rotate(var(--lever-3d-direction, 0deg)) rotateX(var(--lever-3d-angle, 0deg));
             background:linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
+            /* Taper from a narrow recessed pivot to a broad near-end shaft. */
+            clip-path:polygon(37% 100%,63% 100%,calc(50% + var(--lever-3d-tip-half, 6px)) 0,calc(50% - var(--lever-3d-tip-half, 6px)) 0);
             border-radius:4px;
             filter:drop-shadow(2px 2px 2px #0008);
         }
@@ -359,7 +361,7 @@
             content:""; position:absolute; z-index:2; pointer-events:none;
             left:50%; top:var(--lever-position, 50%);
             width:24px; height:24px; box-sizing:border-box;
-            transform:translate(-50%,-50%) scale(var(--lever-knob-scale,1));
+            transform:translate(-50%,-50%) scale(var(--lever-3d-knob-scale,1.2));
             border:1px solid color-mix(in srgb,var(--seam-accent),black 45%);
             border-radius:50%;
             background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--seam-accent),white 55%),var(--seam-accent) 32%,color-mix(in srgb,var(--seam-accent),black 68%) 100%);
@@ -1510,6 +1512,10 @@
                 const rodLength=projected*perspective/
                     Math.max(1,perspective*Math.cos(angle)+projected*Math.sin(angle));
                 track.style.setProperty("--lever-3d-length",rodLength+"px");
+                // Perspective is visible in the shaft silhouette, not just its length.
+                track.style.setProperty("--lever-3d-tip-half",(4+5*reach)+"px");
+                // Keep the screen-facing ball substantial at the pivot, too.
+                track.style.setProperty("--lever-3d-knob-scale",String(1.2+0.12*reach));
                 track.style.setProperty("--lever-3d-angle",(angle*180/Math.PI)+"deg");
                 track.style.setProperty("--lever-3d-direction",farSide?"180deg":"0deg");
             }
