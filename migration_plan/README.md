@@ -84,3 +84,10 @@ python -m unittest -v test_fifth_doctor_migration_pilot.py
 
 - **Episode titles:** [Season 1–3 episode title CSV](reference/doctor_who_seasons_1_3_episode_titles.csv) is present; its scope is First Doctor television seasons 1–3, **not** the entire First Doctor run.
 - **Variant novelisation titles:** [Matching rules v4](matching_rules/graph_lord_matching_rules_v4.md) discusses the `Doctor Who and` prefix and *Mission to the Unknown* / *The Daleks' Master Plan* exception. The Eyespider CSV contains story and publication data. **There is not yet a dedicated, verified, exhaustive First Doctor TV-to-novelisation variant-title crosswalk.** Do not infer one automatically from normalised title collisions. This remains a planned research deliverable.
+
+## User-supplied novelisation exceptions and original novel volumes (2026-12-18)
+
+- [Novelisation title matching rules and Interference bibliographic evidence](reference/novelisation_title_matching_rules.md) — human summary and AI-optimised exception policy, including *The Daleks' Master Plan* two-book novelisation and the *Interference* original novel's two volumes.
+- [Explicit TV-to-novelisation title exception crosswalk](reference/novelisation_title_exceptions.csv) — user-supplied Doctor 1–4 exceptions and alternate names; **not** an exhaustive all-Doctor catalogue.
+
+**Supersedes the previous statement that no variant-title crosswalk exists:** a targeted exception crosswalk now exists, but the complete First Doctor season 4 episode list and a fully verified all-serial adaptation mapping remain outstanding.
