@@ -43,4 +43,8 @@ with tempfile.TemporaryDirectory() as t:
     check("duplicate IDs are reported with file and ordinal", [(a, b, c) for a, b, c, _ in dups] == [("d1", "doctor_05.json", 1), ("d1", "doctor_06.json", 0)] and len(B) == 1)
     L = os.path.join(t, "l.csv"); open(L, "w").write("adaptation beat,title,media,parent beat,parent title,parent media,doctor group,parent strength,beat strength,direction\n")
     s = m.main(L, t); check("report runs and writes the divergent-adaptation checks for all four titles", all(x in open(os.path.join(t, "docs/migration_review/divergent_adaptation_checks_v1.csv")).read() for x in m.DIVERGENT))
+import probable_duplicates_v1 as pdv
+check("title key strips prefix, brackets and The", pdv.key("Doctor Who and the Star Beast") == pdv.key("The Star Beast (Comic - DWM)") == "star beast")
+check("title key keeps the two bracket exceptions", pdv.key("The Man Who (Nearly) Killed Christmas") != pdv.key("The Man Who Killed Christmas"))
+check("parts of a multi-beat story share a family", len({pdv.stem(i) for i in ("302a", "302b", "211e1", "211e2")}) == 2 and pdv.stem("SPL-CM01-0362-2") == "CM01-0362" and pdv.stem("1a/r78Firs") == pdv.stem("1a"))
 print("RESULT:", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
