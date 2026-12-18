@@ -148,25 +148,50 @@
             border:2px solid var(--control-rim);
             background:linear-gradient(165deg,var(--panel-highlight),var(--panel-bg) 48%,var(--panel-shadow));
             box-shadow:inset 0 2px 1px #fff4,inset 0 -3px 4px #0007,0 3px 0 var(--panel-shadow); }
-        /* B: restrained button body, theme-coloured illuminated face. */
-        #buttonStyleLab .lab-light { color:var(--seam-accent);
+        /* B: the button face itself glows, rather than casting light underneath. */
+        #buttonStyleLab .lab-light {
+            color:var(--text-primary,#eee);
             border:2px solid var(--panel-shadow);
             background:linear-gradient(180deg,var(--control-finish),var(--panel-shadow));
-            text-shadow:0 0 5px var(--seam-accent),0 0 11px var(--seam-accent);
-            box-shadow:inset 0 1px 2px #fff4,0 0 7px color-mix(in srgb,var(--seam-accent),transparent 45%); }
-        /* C: theme material + backlit inset symbol + mechanical depth. */
-        #buttonStyleLab .lab-combined { color:var(--text-primary,#eee);
+            box-shadow:inset 0 1px 2px #fff4,inset 0 -2px 3px #0007;
+        }
+        /* C: themed metal face with an illuminated translucent surface. */
+        #buttonStyleLab .lab-combined {
+            color:var(--text-primary,#eee);
             border:2px solid var(--control-rim);
             background:radial-gradient(ellipse at 40% 15%,#fff5,transparent 58%),
                 linear-gradient(160deg,var(--panel-highlight),var(--panel-bg) 45%,var(--panel-shadow));
-            text-shadow:0 0 5px var(--seam-accent),0 1px 2px #000;
-            box-shadow:inset 0 1px 1px #fff6,inset 0 -3px 4px #0008,0 3px 0 var(--panel-shadow),0 0 5px color-mix(in srgb,var(--seam-accent),transparent 65%); }
-        #buttonStyleLab .button-lab-btn.state-highlight {
-            filter:brightness(1.25) saturate(1.3);
-            border-color:var(--seam-accent);
-            box-shadow:inset 0 1px 2px #fff8,0 0 10px var(--seam-accent),0 2px 0 var(--panel-shadow);
-            transform:translateY(1px);
+            text-shadow:0 1px 2px #000;
+            box-shadow:inset 0 1px 1px #fff6,inset 0 -3px 4px #0008,0 3px 0 var(--panel-shadow);
         }
+        /* Highlight is emitted by the illuminated face INSIDE the rim. */
+        #buttonStyleLab .lab-light.state-highlight {
+            color:#fff;
+            border-color:var(--panel-shadow);
+            background:radial-gradient(ellipse at 48% 35%,
+                color-mix(in srgb,var(--seam-accent),white 58%) 0%,
+                color-mix(in srgb,var(--seam-accent),white 22%) 48%,
+                var(--seam-accent) 100%);
+            text-shadow:0 0 3px #fff,0 0 6px var(--seam-accent);
+            box-shadow:inset 0 1px 4px #fff9,inset 0 -3px 5px #0005,0 2px 0 var(--panel-shadow);
+        }
+        #buttonStyleLab .lab-combined.state-highlight {
+            color:#fff;
+            border-color:var(--control-rim);
+            background:radial-gradient(ellipse at 42% 28%,#fff8,transparent 65%),
+                linear-gradient(160deg,
+                    color-mix(in srgb,var(--seam-accent),white 45%),
+                    var(--seam-accent) 65%,
+                    color-mix(in srgb,var(--seam-accent),black 40%));
+            text-shadow:0 0 3px #fff,0 1px 2px #0008;
+            box-shadow:inset 0 1px 3px #fff9,inset 0 -3px 4px #0008,0 2px 0 var(--panel-shadow);
+        }
+        #buttonStyleLab .lab-material.state-highlight {
+            filter:brightness(1.2) saturate(1.15);
+            border-color:var(--control-rim);
+            box-shadow:inset 0 2px 2px #fff8,inset 0 -3px 4px #0006,0 2px 0 var(--panel-shadow);
+        }
+        #buttonStyleLab .button-lab-btn.state-highlight { transform:translateY(1px); }
         #buttonStyleLab .button-lab-btn.state-off {
             opacity:.45; filter:grayscale(.8) brightness(.7);
             text-shadow:none; box-shadow:inset 0 2px 4px #000b;
