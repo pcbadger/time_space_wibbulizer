@@ -284,6 +284,29 @@ The Zoom test checks the original 1a → 1b route and the migrated 1a → 1a/r78
 
 ---
 
+## Existing rulings — status register (18 December 2026)
+
+**These labels classify the text, not the deployed state.** Owner attributions come from the existing guide and have not been independently reconfirmed. A documented owner research ruling does not authorize production edits, migration, deployment or merge. Mixed sections can contain approved conventions alongside uncertain individual claims: apply status **per claim**, not to the entire section.
+
+| Decision | Status | Limits |
+|---|---|---|
+| §3.2.2 extra-solar rules | OWNER-APPROVED RULE for expressly attributed owner definitions; UNVERIFIED for inferred individual placements | Heuristics are not verified dates or production permission. |
+| §3.5 multi-Doctor participation | OWNER-APPROVED RULE (documented editorial standard) | Doctor and cast presence still require scene-level evidence. |
+| §7.1 First Doctor reconstruction | UNVERIFIED / CONFLICTING for speculative dates and sequence | Possibly, presumably and assume are not verified placements. |
+| §7.2 Second Doctor Season 6B | OWNER-APPROVED RULE for dated 11 Dec owner rulings; UNVERIFIED for exact sequence | Block and companion windows do not establish calendar dates. |
+| §7.3 Third Doctor UNIT convention | OWNER-APPROVED RULE for attributed conventions; HISTORICAL / SUPERSEDED for overridden 1980s intention | Companion years are bearings only; inferred groupings stay labelled. |
+| §7.6 Sixth Doctor Mel chronology | UNVERIFIED / CONFLICTING where no explicit owner attribution exists | Working narrative reconstruction, not automatic production authority. |
+| §7.8 Eighth Doctor A/B timeline | OWNER-APPROVED RULE (documented build convention); UNVERIFIED for expressly uncertain exceptions | Legacy branch alias remains until approved migration; uncertain stories stay uncertain. |
+| §7.50 extra-solar general date heuristic | UNVERIFIED / CONFLICTING as a precise date | Broad bearing only; stronger evidence overrides. |
+| §7.51 confusing-story rulings | OWNER-APPROVED RULE for expressly dated The Dude decisions; UNVERIFIED for undated attribution | Preserve each case's stated inference, proxy and source limits. |
+| §8.4 mentions register | OWNER-APPROVED RULE (documented editorial standard); PROPOSED IMPLEMENTATION for promotion without evidence | A mention is not a physical visit. |
+| 17 Dec owner-requested timeline behaviour and proxies | OWNER-APPROVED RULE for requested behaviour; IMPLEMENTED — RELEASE NOT APPROVED for migration | Release decision pending; no automatic freeze exception. |
+| GL-11-CALL derived ID | PROPOSED IMPLEMENTATION | Flashforward requested; separate ID explicitly an implementation choice. |
+| The Giggle branch reconciliation | UNVERIFIED / CONFLICTING | Reconcile branches before migrating; avoid duplicate scenes. |
+| Older conflicting dates and assumptions | HISTORICAL / SUPERSEDED where later owner rulings override | Preserve audit history, do not restore superseded values. |
+
+**Verification required:** Treat disputed attribution as **UNVERIFIED / CONFLICTING** pending an explicit owner decision. Record new approvals with date, source, affected IDs, scope and remaining release approvals. This register is a documentation audit, not a new owner ruling.
+
 ## Research chronology and specialist rulings (original guide)
 
 These sections reproduce owner rulings and specialist research rules from the original `build_guide.md`. Apply alongside the newer timeline build contract above; where rules conflict, verify the latest explicit owner ruling before changing data. Further historical investigations and detailed procedures are in [the opt-in addendum](build_guide_addendum.md).
