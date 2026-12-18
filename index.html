@@ -127,6 +127,41 @@
             box-shadow: none;
         }
 
+        /* Temporary button styling comparison; preview only, no plot actions. */
+        #buttonStyleLab[hidden] { display:none; }
+        #buttonStyleLab { position:fixed; right:14px; bottom:14px; z-index:95;
+            max-width:min(420px,calc(100vw - 28px)); padding:12px 14px;
+            border:2px solid var(--control-rim); border-radius:12px;
+            background:var(--panel-bg); color:var(--text-primary,#eee);
+            box-shadow:0 8px 32px #000c; font:12px system-ui,sans-serif; }
+        #buttonStyleLab .button-lab-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; font-weight:700; }
+        #buttonStyleLab .button-lab-close { color:inherit; background:var(--control-finish); border:1px solid var(--control-rim); border-radius:5px; padding:2px 8px; cursor:pointer; }
+        #buttonStyleLab .button-lab-row { display:grid; grid-template-columns:92px repeat(4, minmax(0,1fr)); gap:7px; align-items:center; margin:8px 0; }
+        #buttonStyleLab .button-lab-label { font-size:11px; line-height:1.25; }
+        #buttonStyleLab .button-lab-btn { position:relative; display:grid; place-items:center; height:36px; min-width:0;
+            font-size:17px; cursor:pointer; border-radius:7px; transition:transform .1s,box-shadow .1s,filter .1s; }
+        #buttonStyleLab .button-lab-btn:active { transform:translateY(2px); }
+        #buttonStyleLab .button-lab-btn:focus-visible { outline:2px solid var(--seam-accent); outline-offset:2px; }
+        /* A: theme-sourced material and rim, without illumination. */
+        #buttonStyleLab .lab-material { color:var(--text-primary,#eee);
+            border:2px solid var(--control-rim);
+            background:linear-gradient(165deg,var(--panel-highlight),var(--panel-bg) 48%,var(--panel-shadow));
+            box-shadow:inset 0 2px 1px #fff4,inset 0 -3px 4px #0007,0 3px 0 var(--panel-shadow); }
+        /* B: restrained button body, theme-coloured illuminated face. */
+        #buttonStyleLab .lab-light { color:var(--seam-accent);
+            border:2px solid var(--panel-shadow);
+            background:linear-gradient(180deg,var(--control-finish),var(--panel-shadow));
+            text-shadow:0 0 5px var(--seam-accent),0 0 11px var(--seam-accent);
+            box-shadow:inset 0 1px 2px #fff4,0 0 7px color-mix(in srgb,var(--seam-accent),transparent 45%); }
+        /* C: theme material + backlit inset symbol + mechanical depth. */
+        #buttonStyleLab .lab-combined { color:var(--text-primary,#eee);
+            border:2px solid var(--control-rim);
+            background:radial-gradient(ellipse at 40% 15%,#fff5,transparent 58%),
+                linear-gradient(160deg,var(--panel-highlight),var(--panel-bg) 45%,var(--panel-shadow));
+            text-shadow:0 0 5px var(--seam-accent),0 1px 2px #000;
+            box-shadow:inset 0 1px 1px #fff6,inset 0 -3px 4px #0008,0 3px 0 var(--panel-shadow),0 0 5px color-mix(in srgb,var(--seam-accent),transparent 65%); }
+        #buttonStyleLab .button-lab-btn[aria-pressed="false"] { filter:saturate(.65) brightness(.75); text-shadow:none; box-shadow:inset 0 2px 4px #0008; transform:translateY(2px); }
+        #buttonStyleLab .button-lab-note { margin-top:8px; font-size:10px; opacity:.8; }
         /* Tactile 3D Physical Emoji Buttons */
         .phys-btn {
             display: inline-flex;
@@ -625,6 +660,30 @@
 
             </div>
         </div>
+
+        <!-- Temporary comparison of three themed button treatments. -->
+        <section id="buttonStyleLab" aria-label="Button style comparison">
+            <div class="button-lab-head"><span>BUTTON STYLE TEST</span><button type="button" id="buttonLabClose" class="button-lab-close" aria-label="Close button style comparison">×</button></div>
+            <div class="button-lab-row"><span class="button-lab-label">A · Materials</span>
+                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials play preview">▶</button>
+                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials pin preview">📍</button>
+                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials zoom preview">🧐</button>
+                <button type="button" class="button-lab-btn lab-material" aria-pressed="true" aria-label="Materials trace preview">✨</button>
+            </div>
+            <div class="button-lab-row"><span class="button-lab-label">B · Lighting</span>
+                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting play preview">▶</button>
+                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting pin preview">📍</button>
+                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting zoom preview">🧐</button>
+                <button type="button" class="button-lab-btn lab-light" aria-pressed="true" aria-label="Lighting trace preview">✨</button>
+            </div>
+            <div class="button-lab-row"><span class="button-lab-label">C · Combined</span>
+                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined play preview">▶</button>
+                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined pin preview">📍</button>
+                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined zoom preview">🧐</button>
+                <button type="button" class="button-lab-btn lab-combined" aria-pressed="true" aria-label="Combined trace preview">✨</button>
+            </div>
+            <div class="button-lab-note">Switch console themes to compare. Click preview buttons to toggle their on/off appearance; they do not operate the plot.</div>
+        </section>
 
         <!-- COLLAPSIBLE CONTROLS BODY -->
         <div id="collapsibleControlsBody" class="flex flex-col gap-1.5">
@@ -1523,6 +1582,16 @@
         magnifySlider.addEventListener("input", () => {
             updateMagnifyLabel();
             if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
+        });
+
+        // Preview-only comparison buttons; no graph control handlers.
+        document.getElementById("buttonLabClose").addEventListener("click",()=>{
+            document.getElementById("buttonStyleLab").hidden=true;
+        });
+        document.querySelectorAll("#buttonStyleLab .button-lab-btn").forEach(button=>{
+            button.addEventListener("click",()=>{
+                button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed")!=="true"));
+            });
         });
 
         // The shaft endpoint follows the native 24px slider thumb's actual centre.
