@@ -407,16 +407,23 @@
                 linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
         }
         /* B: stationary recessed shadow at the pivot, independent of rod length. */
-        #leverLightingLab .lab-shadow .magnify-lever-slot::after,
-        #leverLightingLab .lab-combined .magnify-lever-slot::after {
+        #leverLightingLab .lab-shadow .magnify-lever-slot::after {
             content:""; position:absolute; left:50%; top:50%; width:30px; height:38px;
             transform:translate(-50%,-50%); pointer-events:none; border-radius:50%;
             background:radial-gradient(ellipse,#000e 0%,#0009 30%,transparent 75%);
             z-index:1;
         }
         #leverLightingLab .lab-combined .magnify-lever-shaft {
-            background:linear-gradient(to top,#080a0eb8 0%,transparent 85%),
+            /* The shaft's own clipping contains both lighting layers:
+               no shadow is painted on the surrounding housing. */
+            background:linear-gradient(to top,#080a0e80 0%,transparent 85%),
                 linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 35%,var(--panel-bg) 72%,var(--panel-shadow));
+        }
+        #leverLightingLab .lab-combined .magnify-lever-shaft::before {
+            content:""; position:absolute; inset:0; pointer-events:none;
+            /* Softer, more transparent pivot shadow, confined to the rod. */
+            background:radial-gradient(ellipse 90% 45% at 50% 100%,
+                #0008 0%,#0004 40%,transparent 100%);
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
