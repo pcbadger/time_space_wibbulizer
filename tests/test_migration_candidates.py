@@ -47,4 +47,5 @@ import probable_duplicates_v1 as pdv
 check("title key strips prefix, brackets and The", pdv.key("Doctor Who and the Star Beast") == pdv.key("The Star Beast (Comic - DWM)") == "star beast")
 check("title key keeps the two bracket exceptions", pdv.key("The Man Who (Nearly) Killed Christmas") != pdv.key("The Man Who Killed Christmas"))
 check("parts of a multi-beat story share a family", len({pdv.stem(i) for i in ("302a", "302b", "211e1", "211e2")}) == 2 and pdv.stem("SPL-CM01-0362-2") == "CM01-0362" and pdv.stem("1a/r78Firs") == pdv.stem("1a"))
+check("prefixed ids with letter suffixes share a family", pdv.stem("PDA-37a") == pdv.stem("PDA-37b") == "PDA-37" and pdv.stem("302e2b") == "302" and pdv.stem("V2-FIRSTD-0269") == "V2-FIRSTD-0269" and pdv.stem("row1241") == "row1241")
 print("RESULT:", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)

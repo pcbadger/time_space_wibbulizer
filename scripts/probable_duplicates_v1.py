@@ -19,7 +19,7 @@ def stem(i):
     i = re.sub(r"/r\d+\w*$", "", i)
     m = re.match(r"^SPL-(.+)-\d+$", i)
     if m: i = m.group(1)
-    m = re.match(r"^(\d+(?:\.\d+)?)[a-z]+\d*$", i)
+    m = re.match(r"^(.+?\d)(?:[a-z]+\d*)+$", i)   # 302e2b -> 302, PDA-37a -> PDA-37, AUD-1-101c -> AUD-1-101
     return m.group(1) if m else i
 def media_of(b): return str(mc.v2(b).get("media", "")).lower() or "(blank)"
 def main(root=ROOT):
@@ -31,7 +31,10 @@ def main(root=ROOT):
         if len(ids) < 2 or not k: continue
         if len({stem(i) for i in ids}) < 2: continue   # one multi-beat story
         media = [media_of(B[i]) for i in ids]
-        real = [m for m in media if m != "(blank)" and "footnote" not in m]   # blank media is a later part of a multi-beat story; footnotes are appearances
+        fam = {}
+        for i, m in zip(ids, media):
+            if m != "(blank)" and "footnote" not in m: fam.setdefault(stem(i), m)   # one medium per family: parts of one story are not repeats
+        real = list(fam.values())   # blank media is a later part of a multi-beat story; footnotes are appearances
         kinds = []
         if any("footnote" in m for m in media): kinds.append("includes footnote beat(s): appearance in another story")
         if len(set(real)) < len(real): kinds.append("same medium repeated: probable duplicate")
