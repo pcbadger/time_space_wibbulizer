@@ -319,7 +319,7 @@
         "masterRow": "Fugitive Doctor #8",
         "masterGroup": "Fugitive Doctor",
         "masterOrder": 8,
-        "media": "footnote (scene in another story)",
+        "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -327,6 +327,12 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Story and the Engine\" and \"Fugitive of the Judoon\" in the master order",
         "newBeat": true,
+        "mergedFootnoteFrom": "Coda ‐ The Final Act",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -505,7 +511,7 @@
       "id": "FUG-01",
       "doctor": "Fugitive Doctor",
       "era": "Division",
-      "title": "Fugitive of the Judoon (Fugitive Doctor)",
+      "title": "Fugitive of the Judoon",
       "location": "England — Gloucester Cathedral (2020)",
       "year": 2020.08,
       "yearLabel": "2020 CE (Gloucester)",
@@ -524,7 +530,7 @@
         "masterRow": "Fugitive Doctor #13",
         "masterGroup": "Fugitive Doctor",
         "masterOrder": 13,
-        "media": "footnote (scene in another story)",
+        "media": "TV",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "FUG-01"
@@ -533,6 +539,12 @@
         "locationSource": "JSON beat FUG-01",
         "dateStatus": "existing",
         "dateSource": "JSON beat FUG-01",
+        "mergedFootnoteFrom": "Fugitive of the Judoon (Fugitive Doctor)",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Fugitive of the Judoon (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
@@ -542,7 +554,8 @@
         "timelineStory": "screen/Fugitive of the Judoon",
         "multiDoctorStory": true,
         "timelineBase": 13,
-        "timelineIndex": 0
+        "timelineIndex": 0,
+        "orderRating": "high"
       },
       "monsters": "Judoon",
       "mainlineOrder": 13
@@ -671,7 +684,7 @@
     {
       "id": "CM27-0001",
       "era": "Comic",
-      "title": "Untitled",
+      "title": "Untitled 0017",
       "location": "Outer solar system",
       "year": 2025.0,
       "yearLabel": "~2025 (inferred, not a story date)",
@@ -701,6 +714,9 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Fugitive of the Judoon\" and \"Calling the Doctor\" in the master order",
         "multiDoctorStory": true,
+        "corrected": [
+          "title"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Untitled (Countdown for TV Action Annual 1973 comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -1658,46 +1674,6 @@
       "mainlineOrder": 5
     },
     {
-      "id": "V2-THIRTE-0005",
-      "era": "Prose",
-      "title": "Twice Upon a Time",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Earth Orbit — Crashing TARDIS Console (2018)",
-      "y": 7.12,
-      "transit": "vortex",
-      "year": 2018.76,
-      "yearLabel": "~2019 CE (matched from JSON beat 282c-13; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #5",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 5,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 282c-13",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 282c-13",
-        "multiDoctorStory": true,
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: Twice Upon a Time (novelisation); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 6,
-        "timelineIndex": 14
-      },
-      "monsters": "Cybermen",
-      "mainlineOrder": 6
-    },
-    {
       "id": "NOV-13-LD01",
       "doctor": "13th Doctor",
       "era": "Short Story • Doctor Who: Lockdown! (2020)",
@@ -1734,10 +1710,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 7,
+        "timelineBase": 6,
         "timelineIndex": 14
       },
-      "mainlineOrder": 7
+      "mainlineOrder": 6
     },
     {
       "id": "285",
@@ -1775,11 +1751,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 8,
+        "timelineBase": 7,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 8
+      "mainlineOrder": 7
     },
     {
       "id": "CM01-0472",
@@ -1818,11 +1794,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 9,
+        "timelineBase": 8,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 9
+      "mainlineOrder": 8
     },
     {
       "id": "V2-THIRTE-0010",
@@ -1858,12 +1834,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 10,
+        "timelineBase": 9,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Sontarans",
-      "mainlineOrder": 10
+      "mainlineOrder": 9
     },
     {
       "id": "P41-0025",
@@ -1906,11 +1882,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 11,
+        "timelineBase": 10,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 11
+      "mainlineOrder": 10
     },
     {
       "id": "286",
@@ -1948,11 +1924,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 12,
+        "timelineBase": 11,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 12
+      "mainlineOrder": 11
     },
     {
       "id": "CM25-0041",
@@ -1990,10 +1966,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 13,
+        "timelineBase": 12,
         "timelineIndex": 14
       },
-      "mainlineOrder": 13
+      "mainlineOrder": 12
     },
     {
       "id": "CM01-0468",
@@ -2037,11 +2013,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 14,
+        "timelineBase": 13,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 14
+      "mainlineOrder": 13
     },
     {
       "id": "287",
@@ -2082,11 +2058,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 15,
+        "timelineBase": 14,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 15
+      "mainlineOrder": 14
     },
     {
       "id": "P31-0356",
@@ -2128,11 +2104,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 16,
+        "timelineBase": 15,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 16
+      "mainlineOrder": 15
     },
     {
       "id": "NOV-13-ST",
@@ -2176,54 +2152,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 17,
+        "timelineBase": 16,
         "timelineIndex": 14
       },
-      "mainlineOrder": 17
-    },
-    {
-      "id": "NOV-13-ANN21",
-      "doctor": "13th Doctor",
-      "era": "Short Story • Official Annual 2021",
-      "title": "The Christmas Invasion (13th Doctor — Official Annual 2021)",
-      "location": "Greater London — Festive London & Alien Visitors (2020)",
-      "year": 2020.98,
-      "yearLabel": "Dec 25, 2020 CE (Official Annual 2021)",
-      "y": 1.916,
-      "transit": "vortex",
-      "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
-      "event": "[📖] Doctor Who Official Annual 2021 Short Story",
-      "note": "13th Doctor & fam festive story from BBC's Official Annual 2021.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Thirteenth Doctor #18",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 18,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NOV-13-ANN21"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-13-ANN21",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-ANN21",
-        "corrected": [
-          "y"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "day",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 18,
-        "timelineIndex": 14
-      },
-      "mainlineOrder": 18
+      "mainlineOrder": 16
     },
     {
       "id": "CM08-0019",
@@ -2267,11 +2199,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 19,
+        "timelineBase": 17,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 19
+      "mainlineOrder": 17
     },
     {
       "id": "288",
@@ -2310,12 +2242,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 20,
+        "timelineBase": 18,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 20
+      "mainlineOrder": 18
     },
     {
       "id": "P31-0484",
@@ -2356,11 +2288,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 21,
+        "timelineBase": 19,
         "timelineIndex": 14
       },
       "monsters": "Judoon",
-      "mainlineOrder": 21
+      "mainlineOrder": 19
     },
     {
       "id": "289a",
@@ -2403,11 +2335,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 22,
+        "timelineBase": 20,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 22
+      "mainlineOrder": 20
     },
     {
       "id": "289b",
@@ -2441,11 +2373,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 23,
+        "timelineBase": 21,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 23
+      "mainlineOrder": 21
     },
     {
       "id": "P31-0525",
@@ -2488,11 +2420,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 24,
+        "timelineBase": 22,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 24
+      "mainlineOrder": 22
     },
     {
       "id": "290",
@@ -2530,47 +2462,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 25,
+        "timelineBase": 23,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 25
-    },
-    {
-      "id": "V2-THIRTE-0025",
-      "era": "Prose",
-      "title": "Kerblam!",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Outer Solar System / Moon — Kerblam! Warehouse, Kandoka's Moon",
-      "y": 11.89,
-      "transit": "vortex",
-      "year": 4950.0,
-      "yearLabel": "~4950 CE (matched from JSON beat 290; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #25",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 25,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat 290",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat 290",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 26,
-        "timelineIndex": 14
-      },
-      "mainlineOrder": 26
+      "mainlineOrder": 23
     },
     {
       "id": "297.5",
@@ -2608,10 +2504,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 27,
+        "timelineBase": 24,
         "timelineIndex": 14
       },
-      "mainlineOrder": 27
+      "mainlineOrder": 24
     },
     {
       "id": "CM07-0246",
@@ -2656,11 +2552,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 28,
+        "timelineBase": 25,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 28
+      "mainlineOrder": 25
     },
     {
       "id": "291",
@@ -2699,52 +2595,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 29,
+        "timelineBase": 26,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 29
-    },
-    {
-      "id": "V2-THIRTE-0029",
-      "era": "Prose",
-      "title": "The Witchfinders",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Bilehurst Cragg",
-      "y": 3.69,
-      "transit": "vortex",
-      "year": 1612.5,
-      "yearLabel": "~1612 CE (novelisation of the TV story The Witchfinders (TV story); same date as that story)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #29",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 29,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: The Witchfinders (novelisation) (wiki dump) | level 4 | infobox setting: \"Bilehurst Cragg, early 17th century\"; Tardis-categories-20261214101947.xml rev 3736766; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: The Witchfinders (novelisation) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101947.xml rev 3736766; match: doctor+title+media",
-        "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
-        "notes": "wiki page \"The Witchfinders (novelisation)\" (Tardis-categories-20261214101947.xml rev 3736766); infobox doctor: Thirteenth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Witchfinders (novelisation)\" (Tardis-categories-20261214101947.xml rev 3736766); infobox doctor: Thirteenth Doctor; same work: novelisation of \"The Witchfinders (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 291; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "pass2Cast": "fan wiki | listing: The Witchfinders (novelisation) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3736766; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 30,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 30
+      "mainlineOrder": 26
     },
     {
       "id": "NOV-13-TSB1",
@@ -2784,11 +2640,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 31,
+        "timelineBase": 27,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 31
+      "mainlineOrder": 27
     },
     {
       "id": "292a",
@@ -2833,12 +2689,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 32,
+        "timelineBase": 28,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 32
+      "mainlineOrder": 28
     },
     {
       "id": "292b",
@@ -2874,13 +2730,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 33,
+        "timelineBase": 29,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Vampires",
-      "mainlineOrder": 33
+      "mainlineOrder": 29
     },
     {
       "id": "292c",
@@ -2915,12 +2771,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 34,
+        "timelineBase": 30,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 34
+      "mainlineOrder": 30
     },
     {
       "id": "NOV-13-NSA03",
@@ -2964,11 +2820,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 35,
+        "timelineBase": 31,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 35
+      "mainlineOrder": 31
     },
     {
       "id": "NOV-13-NSA02",
@@ -3008,11 +2864,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 36,
+        "timelineBase": 32,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 36
+      "mainlineOrder": 32
     },
     {
       "id": "P31-0373",
@@ -3055,11 +2911,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 37,
+        "timelineBase": 33,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 37
+      "mainlineOrder": 33
     },
     {
       "id": "P31-0518",
@@ -3103,11 +2959,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 38,
+        "timelineBase": 34,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 38
+      "mainlineOrder": 34
     },
     {
       "id": "293",
@@ -3150,12 +3006,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 39,
+        "timelineBase": 35,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 39
+      "mainlineOrder": 35
     },
     {
       "id": "CM25-0042",
@@ -3194,11 +3050,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 40,
+        "timelineBase": 36,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 40
+      "mainlineOrder": 36
     },
     {
       "id": "V2-THIRTE-0038",
@@ -3232,11 +3088,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 41,
+        "timelineBase": 37,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 41
+      "mainlineOrder": 37
     },
     {
       "id": "V2-THIRTE-0039",
@@ -3270,11 +3126,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 42,
+        "timelineBase": 38,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien",
-      "mainlineOrder": 42
+      "mainlineOrder": 38
     },
     {
       "id": "V2-THIRTE-0040",
@@ -3308,10 +3164,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 43,
+        "timelineBase": 39,
         "timelineIndex": 14
       },
-      "mainlineOrder": 43
+      "mainlineOrder": 39
     },
     {
       "id": "V2-THIRTE-0041",
@@ -3346,11 +3202,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 44,
+        "timelineBase": 40,
         "timelineIndex": 14
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 44
+      "mainlineOrder": 40
     },
     {
       "id": "V2-THIRTE-0042",
@@ -3387,12 +3243,12 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 45,
+        "timelineBase": 41,
         "timelineIndex": 14
       },
       "monsters": "Daleks; Time Lords; Vampires",
       "foes": "Sutekh",
-      "mainlineOrder": 45
+      "mainlineOrder": 41
     },
     {
       "id": "V2-THIRTE-0043",
@@ -3425,10 +3281,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 46,
+        "timelineBase": 42,
         "timelineIndex": 14
       },
-      "mainlineOrder": 46
+      "mainlineOrder": 42
     },
     {
       "id": "294",
@@ -3470,60 +3326,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 47,
+        "timelineBase": 43,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 47
-    },
-    {
-      "id": "NOV-13-ANN19",
-      "doctor": "13th Doctor",
-      "era": "Short Story • Official Annual 2019",
-      "title": "The Secret in Vault 13 (Short — Official Annual 2019)",
-      "location": "Planet — Galactic Vault 13 & Temporal Echo",
-      "year": 3622,
-      "yearLabel": "~3622 CE (Official Annual 2019)",
-      "y": 12.512,
-      "transit": "vortex",
-      "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
-      "event": "[📖] Doctor Who Official Annual 2019 Short Story",
-      "note": "13th Doctor & fam short story from BBC's Official Annual 2019.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Thirteenth Doctor #45",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 45,
-        "media": "Novel",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NOV-13-ANN19",
-          "NOV-13-NSA04",
-          "P31-1659"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-13-ANN19",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-ANN19",
-        "notes": "2 JSON beats for this story; values from the first",
-        "pass2Cast": "fan wiki | listing: The Secret in Vault 13 (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3675921; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: The Secret in Vault 13 (novel); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 48,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "monsters": "Time Lords",
-      "mainlineOrder": 48
+      "mainlineOrder": 43
     },
     {
       "id": "NOV-13-NSA04",
@@ -3561,12 +3369,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 49,
+        "timelineBase": 44,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Time Lords",
-      "mainlineOrder": 49
+      "mainlineOrder": 44
     },
     {
       "id": "NOV-13-NSA06",
@@ -3610,11 +3418,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 50,
+        "timelineBase": 45,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 50
+      "mainlineOrder": 45
     },
     {
       "id": "CM01-0473",
@@ -3653,11 +3461,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 51,
+        "timelineBase": 46,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 51
+      "mainlineOrder": 46
     },
     {
       "id": "V2-THIRTE-0048",
@@ -3690,10 +3498,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 52,
+        "timelineBase": 47,
         "timelineIndex": 14
       },
-      "mainlineOrder": 52
+      "mainlineOrder": 47
     },
     {
       "id": "V2-THIRTE-0049",
@@ -3727,10 +3535,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 53,
+        "timelineBase": 48,
         "timelineIndex": 14
       },
-      "mainlineOrder": 53
+      "mainlineOrder": 48
     },
     {
       "id": "V2-THIRTE-0050",
@@ -3763,10 +3571,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 54,
+        "timelineBase": 49,
         "timelineIndex": 14
       },
-      "mainlineOrder": 54
+      "mainlineOrder": 49
     },
     {
       "id": "V2-THIRTE-0051",
@@ -3801,10 +3609,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 55,
+        "timelineBase": 50,
         "timelineIndex": 14
       },
-      "mainlineOrder": 55
+      "mainlineOrder": 50
     },
     {
       "id": "CM01-0474",
@@ -3845,11 +3653,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 56,
+        "timelineBase": 51,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 56
+      "mainlineOrder": 51
     },
     {
       "id": "GL01-0033",
@@ -3890,10 +3698,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 57,
+        "timelineBase": 52,
         "timelineIndex": 14
       },
-      "mainlineOrder": 57
+      "mainlineOrder": 52
     },
     {
       "id": "P31-0459",
@@ -3935,11 +3743,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 58,
+        "timelineBase": 53,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 58
+      "mainlineOrder": 53
     },
     {
       "id": "P31-1664",
@@ -3964,7 +3772,7 @@
         "masterRow": "Thirteenth Doctor #55",
         "masterGroup": "Thirteenth Doctor",
         "masterOrder": 55,
-        "media": "footnote (scene in another story)",
+        "media": "Novel",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-1664"
@@ -3973,14 +3781,20 @@
         "locationSource": "JSON beat NOV-4-SCRATCH",
         "dateStatus": "matched: title",
         "dateSource": "JSON beat NOV-4-SCRATCH",
+        "mergedFootnoteFrom": "Scratchman",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 59,
+        "timelineBase": 54,
         "timelineIndex": 14
       },
-      "mainlineOrder": 59
+      "mainlineOrder": 54
     },
     {
       "id": "P31-1664/r56Thir",
@@ -4022,10 +3836,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 60,
+        "timelineBase": 55,
         "timelineIndex": 14
       },
-      "mainlineOrder": 60
+      "mainlineOrder": 55
     },
     {
       "id": "V2-THIRTE-0057",
@@ -4059,10 +3873,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 61,
+        "timelineBase": 56,
         "timelineIndex": 14
       },
-      "mainlineOrder": 61
+      "mainlineOrder": 56
     },
     {
       "id": "V2-THIRTE-0058",
@@ -4095,10 +3909,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 62,
+        "timelineBase": 57,
         "timelineIndex": 14
       },
-      "mainlineOrder": 62
+      "mainlineOrder": 57
     },
     {
       "id": "V2-THIRTE-0059",
@@ -4133,11 +3947,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 63,
+        "timelineBase": 58,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 63
+      "mainlineOrder": 58
     },
     {
       "id": "GL01-0101",
@@ -4176,10 +3990,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 64,
+        "timelineBase": 59,
         "timelineIndex": 14
       },
-      "mainlineOrder": 64
+      "mainlineOrder": 59
     },
     {
       "id": "GAME-13-DB",
@@ -4218,11 +4032,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 65,
+        "timelineBase": 60,
         "timelineIndex": 14
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 65
+      "mainlineOrder": 60
     },
     {
       "id": "GL01-0011",
@@ -4263,11 +4077,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 66,
+        "timelineBase": 61,
         "timelineIndex": 14
       },
       "monsters": "Daleks",
-      "mainlineOrder": 66
+      "mainlineOrder": 61
     },
     {
       "id": "GAME-13-DOD",
@@ -4305,10 +4119,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 67,
+        "timelineBase": 62,
         "timelineIndex": 14
       },
-      "mainlineOrder": 67
+      "mainlineOrder": 62
     },
     {
       "id": "P31-1779",
@@ -4347,10 +4161,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 68,
+        "timelineBase": 63,
         "timelineIndex": 14
       },
-      "mainlineOrder": 68
+      "mainlineOrder": 63
     },
     {
       "id": "GL02-0004",
@@ -4389,10 +4203,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 69,
+        "timelineBase": 64,
         "timelineIndex": 14
       },
-      "mainlineOrder": 69
+      "mainlineOrder": 64
     },
     {
       "id": "GL01-0009",
@@ -4433,10 +4247,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 70,
+        "timelineBase": 65,
         "timelineIndex": 14
       },
-      "mainlineOrder": 70
+      "mainlineOrder": 65
     },
     {
       "id": "V2-THIRTE-0067",
@@ -4469,10 +4283,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 71,
+        "timelineBase": 66,
         "timelineIndex": 14
       },
-      "mainlineOrder": 71
+      "mainlineOrder": 66
     },
     {
       "id": "V2-THIRTE-0068",
@@ -4505,10 +4319,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 72,
+        "timelineBase": 67,
         "timelineIndex": 14
       },
-      "mainlineOrder": 72
+      "mainlineOrder": 67
     },
     {
       "id": "GAME-13-LIT",
@@ -4549,10 +4363,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 73,
+        "timelineBase": 68,
         "timelineIndex": 14
       },
-      "mainlineOrder": 73
+      "mainlineOrder": 68
     },
     {
       "id": "GL01-0013",
@@ -4590,10 +4404,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 74,
+        "timelineBase": 69,
         "timelineIndex": 14
       },
-      "mainlineOrder": 74
+      "mainlineOrder": 69
     },
     {
       "id": "GAME-13-NEM",
@@ -4631,10 +4445,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 75,
+        "timelineBase": 70,
         "timelineIndex": 14
       },
-      "mainlineOrder": 75
+      "mainlineOrder": 70
     },
     {
       "id": "GAME-13-RUN",
@@ -4673,10 +4487,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 76,
+        "timelineBase": 71,
         "timelineIndex": 14
       },
-      "mainlineOrder": 76
+      "mainlineOrder": 71
     },
     {
       "id": "GAME-13-EOR",
@@ -4717,10 +4531,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 77,
+        "timelineBase": 72,
         "timelineIndex": 14
       },
-      "mainlineOrder": 77
+      "mainlineOrder": 72
     },
     {
       "id": "P31-1714",
@@ -4764,11 +4578,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 78,
+        "timelineBase": 73,
         "timelineIndex": 14
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 78
+      "mainlineOrder": 73
     },
     {
       "id": "V2-THIRTE-0075",
@@ -4801,52 +4615,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 79,
+        "timelineBase": 74,
         "timelineIndex": 14
       },
-      "mainlineOrder": 79
-    },
-    {
-      "id": "P31-0534",
-      "era": "Prose",
-      "title": "A Message from the Doctor",
-      "location": "Unknown location (inferred: 13th Doctor's typical placement, in the Vortex)",
-      "year": 2136.0,
-      "yearLabel": "~2136 (inferred, not a story date)",
-      "y": -3.73,
-      "transit": "vortex",
-      "category": "novel",
-      "doctor": "13th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #76",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 76,
-        "media": "Prose",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P31-0534"
-        ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Doctor Who: The Edge of Reality (13\" and \"Doctors Assemble!\" in the master order",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 80,
-        "timelineIndex": 14
-      },
-      "mainlineOrder": 80
+      "mainlineOrder": 74
     },
     {
       "id": "V2-THIRTE-0077",
@@ -4883,10 +4655,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 81,
+        "timelineBase": 75,
         "timelineIndex": 14
       },
-      "mainlineOrder": 81
+      "mainlineOrder": 75
     },
     {
       "id": "GAME-13-EOT",
@@ -4925,11 +4697,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 82,
+        "timelineBase": 76,
         "timelineIndex": 14
       },
       "monsters": "Daleks",
-      "mainlineOrder": 82
+      "mainlineOrder": 76
     },
     {
       "id": "NOV-13-WTP1",
@@ -4967,10 +4739,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 83,
+        "timelineBase": 77,
         "timelineIndex": 14
       },
-      "mainlineOrder": 83
+      "mainlineOrder": 77
     },
     {
       "id": "GAME-13-TLA",
@@ -5011,11 +4783,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 84,
+        "timelineBase": 78,
         "timelineIndex": 14
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 84
+      "mainlineOrder": 78
     },
     {
       "id": "NOV-13-AIL4",
@@ -5053,10 +4825,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 85,
+        "timelineBase": 79,
         "timelineIndex": 14
       },
-      "mainlineOrder": 85
+      "mainlineOrder": 79
     },
     {
       "id": "P31-0476",
@@ -5095,11 +4867,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 86,
+        "timelineBase": 80,
         "timelineIndex": 14
       },
       "monsters": "Judoon",
-      "mainlineOrder": 86
+      "mainlineOrder": 80
     },
     {
       "id": "NOV-13-12AW3",
@@ -5137,10 +4909,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 87,
+        "timelineBase": 81,
         "timelineIndex": 14
       },
-      "mainlineOrder": 87
+      "mainlineOrder": 81
     },
     {
       "id": "CM01-0469",
@@ -5180,11 +4952,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 88,
+        "timelineBase": 82,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 88
+      "mainlineOrder": 82
     },
     {
       "id": "CM01-0470",
@@ -5224,11 +4996,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 89,
+        "timelineBase": 83,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 89
+      "mainlineOrder": 83
     },
     {
       "id": "V2-THIRTE-0086",
@@ -5262,11 +5034,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 90,
+        "timelineBase": 84,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 90
+      "mainlineOrder": 84
     },
     {
       "id": "NOV-13-AIL5",
@@ -5304,10 +5076,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 91,
+        "timelineBase": 85,
         "timelineIndex": 14
       },
-      "mainlineOrder": 91
+      "mainlineOrder": 85
     },
     {
       "id": "NOV-13-AIL3",
@@ -5345,10 +5117,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 92,
+        "timelineBase": 86,
         "timelineIndex": 14
       },
-      "mainlineOrder": 92
+      "mainlineOrder": 86
     },
     {
       "id": "CM01-0471",
@@ -5388,11 +5160,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 93,
+        "timelineBase": 87,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 93
+      "mainlineOrder": 87
     },
     {
       "id": "V2-THIRTE-0090",
@@ -5425,10 +5197,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 94,
+        "timelineBase": 88,
         "timelineIndex": 14
       },
-      "mainlineOrder": 94
+      "mainlineOrder": 88
     },
     {
       "id": "P31-0526",
@@ -5468,11 +5240,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 95,
+        "timelineBase": 89,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 95
+      "mainlineOrder": 89
     },
     {
       "id": "NOV-13-AIL7",
@@ -5510,10 +5282,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 96,
+        "timelineBase": 90,
         "timelineIndex": 14
       },
-      "mainlineOrder": 96
+      "mainlineOrder": 90
     },
     {
       "id": "P31-0527",
@@ -5554,11 +5326,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 97,
+        "timelineBase": 91,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 97
+      "mainlineOrder": 91
     },
     {
       "id": "V2-THIRTE-0094",
@@ -5592,10 +5364,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 98,
+        "timelineBase": 92,
         "timelineIndex": 14
       },
-      "mainlineOrder": 98
+      "mainlineOrder": 92
     },
     {
       "id": "P49-0002",
@@ -5634,11 +5406,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 99,
+        "timelineBase": 93,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 99
+      "mainlineOrder": 93
     },
     {
       "id": "P49-0003",
@@ -5678,11 +5450,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 100,
+        "timelineBase": 94,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 100
+      "mainlineOrder": 94
     },
     {
       "id": "CM10-0045",
@@ -5721,11 +5493,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 101,
+        "timelineBase": 95,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 101
+      "mainlineOrder": 95
     },
     {
       "id": "row1391",
@@ -5766,11 +5538,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 102,
+        "timelineBase": 96,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair",
-      "mainlineOrder": 102
+      "mainlineOrder": 96
     },
     {
       "id": "V2-THIRTE-0099",
@@ -5803,10 +5575,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 103,
+        "timelineBase": 97,
         "timelineIndex": 14
       },
-      "mainlineOrder": 103
+      "mainlineOrder": 97
     },
     {
       "id": "NOV-13-LD02a",
@@ -5845,10 +5617,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 104,
+        "timelineBase": 98,
         "timelineIndex": 14
       },
-      "mainlineOrder": 104
+      "mainlineOrder": 98
     },
     {
       "id": "V2-THIRTE-0101",
@@ -5881,10 +5653,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 105,
+        "timelineBase": 99,
         "timelineIndex": 14
       },
-      "mainlineOrder": 105
+      "mainlineOrder": 99
     },
     {
       "id": "V2-THIRTE-0102",
@@ -5918,51 +5690,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 106,
+        "timelineBase": 100,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "foes": "The Master / Missy",
-      "mainlineOrder": 106
-    },
-    {
-      "id": "V2-THIRTE-0103",
-      "era": "Prose",
-      "title": "Spyfall",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 13th Doctor's typical placement, in the Vortex)",
-      "y": -3.73,
-      "year": 2020.0,
-      "yearLabel": "~2020 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #103",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 103,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Press Play\" and \"Spyfall - Part 1\" in the master order",
-        "pass2Cast": "fan wiki | listing: Spyfall (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3646585; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 107,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "foes": "The Master / Missy",
-      "mainlineOrder": 107
+      "mainlineOrder": 100
     },
     {
       "id": "295a1",
@@ -6007,11 +5740,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 108,
+        "timelineBase": 101,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 108
+      "mainlineOrder": 101
     },
     {
       "id": "295a2",
@@ -6048,11 +5781,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 109,
+        "timelineBase": 102,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 109
+      "mainlineOrder": 102
     },
     {
       "id": "295a3",
@@ -6089,11 +5822,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 110,
+        "timelineBase": 103,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 110
+      "mainlineOrder": 103
     },
     {
       "id": "295a4",
@@ -6127,11 +5860,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 111,
+        "timelineBase": 104,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 111
+      "mainlineOrder": 104
     },
     {
       "id": "295b1",
@@ -6174,11 +5907,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 112,
+        "timelineBase": 105,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 112
+      "mainlineOrder": 105
     },
     {
       "id": "295b2",
@@ -6212,11 +5945,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 113,
+        "timelineBase": 106,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 113
+      "mainlineOrder": 106
     },
     {
       "id": "295b3",
@@ -6253,11 +5986,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 114,
+        "timelineBase": 107,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 114
+      "mainlineOrder": 107
     },
     {
       "id": "295b4",
@@ -6291,11 +6024,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 115,
+        "timelineBase": 108,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 115
+      "mainlineOrder": 108
     },
     {
       "id": "295b5",
@@ -6332,11 +6065,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 116,
+        "timelineBase": 109,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 116
+      "mainlineOrder": 109
     },
     {
       "id": "NOV-13-NSA01",
@@ -6376,11 +6109,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 117,
+        "timelineBase": 110,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 117
+      "mainlineOrder": 110
     },
     {
       "id": "296",
@@ -6419,52 +6152,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 118,
+        "timelineBase": 111,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 118
-    },
-    {
-      "id": "V2-THIRTE-0108",
-      "era": "Prose",
-      "title": "Orphan 55",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Parallel Earth — Tranquility Spa, Orphan 55",
-      "y": -1.92,
-      "transit": "vortex",
-      "year": 5500,
-      "yearLabel": "~5500 CE (novelisation of the TV story Orphan 55 (TV story); same date as that story)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #108",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 108,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: Orphan 55 (DWAN short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3741143; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Orphan 55 (DWAN short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3741143; match: doctor+title+media",
-        "notes": "wiki page \"Orphan 55 (DWAN short story)\" (Tardis-categories-20261214101510.xml rev 3741143); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Orphan 55 (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 296; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Orphan 55 (DWAN short story)\" (Tardis-categories-20261214101510.xml rev 3741143); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Orphan 55 (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 296; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "bandBasis": "same place as the TV story beat 296",
-        "pass2Cast": "fan wiki | listing: Orphan 55 (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3849824; match: doctor+title",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 119,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 119
+      "mainlineOrder": 111
     },
     {
       "id": "NOV-13-LD02b",
@@ -6510,12 +6203,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 120,
+        "timelineBase": 112,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Draconians",
-      "mainlineOrder": 120
+      "mainlineOrder": 112
     },
     {
       "id": "NOV-13-TSB2",
@@ -6553,10 +6246,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 121,
+        "timelineBase": 113,
         "timelineIndex": 14
       },
-      "mainlineOrder": 121
+      "mainlineOrder": 113
     },
     {
       "id": "297a",
@@ -6598,13 +6291,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 122,
+        "timelineBase": 114,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Silurians",
-      "mainlineOrder": 122
+      "mainlineOrder": 114
     },
     {
       "id": "297b",
@@ -6642,52 +6335,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 123,
+        "timelineBase": 115,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 123
-    },
-    {
-      "id": "V2-THIRTE-0112",
-      "era": "Prose",
-      "title": "Nikola Tesla's Night of Terror",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Earth — Niagara Falls, New York",
-      "y": 6.115,
-      "transit": "vortex",
-      "year": 1903.49,
-      "yearLabel": "~1903 CE (novelisation of the TV story Nikola Tesla's Night of Terror (TV story); same date as that story)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #112",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 112,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: Nikola Tesla's Night of Terror (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645403; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Nikola Tesla's Night of Terror (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645403; match: doctor+title+media",
-        "notes": "wiki page \"Nikola Tesla's Night of Terror (short story)\" (Tardis-categories-20261214101510.xml rev 3645403); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Nikola Tesla's Night of Terror (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 297a; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Nikola Tesla's Night of Terror (short story)\" (Tardis-categories-20261214101510.xml rev 3645403); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Nikola Tesla's Night of Terror (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 297a; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "bandBasis": "same place as the TV story beat 297a",
-        "pass2Cast": "fan wiki | listing: Nikola Tesla's Night of Terror (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3645403; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 124,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 124
+      "mainlineOrder": 115
     },
     {
       "id": "row1359",
@@ -6727,11 +6380,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 125,
+        "timelineBase": 116,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 125
+      "mainlineOrder": 116
     },
     {
       "id": "P49-0005",
@@ -6774,10 +6427,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 126,
+        "timelineBase": 117,
         "timelineIndex": 14
       },
-      "mainlineOrder": 126
+      "mainlineOrder": 117
     },
     {
       "id": "CM10-0046",
@@ -6826,12 +6479,12 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 127,
+        "timelineBase": 118,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 127
+      "mainlineOrder": 118
     },
     {
       "id": "CM01-0476",
@@ -6878,10 +6531,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 128,
+        "timelineBase": 119,
         "timelineIndex": 14
       },
-      "mainlineOrder": 128
+      "mainlineOrder": 119
     },
     {
       "id": "298a1",
@@ -6926,13 +6579,13 @@
         "placement": "deliberate",
         "mainDoctor": "13",
         "timelineStory": "screen/Fugitive of the Judoon",
-        "timelineBase": 129,
+        "timelineBase": 120,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Cybermen; Judoon",
-      "mainlineOrder": 129
+      "mainlineOrder": 120
     },
     {
       "id": "298a2",
@@ -6971,55 +6624,13 @@
         "multiDoctorStory": true,
         "mainDoctor": "13",
         "timelineStory": "screen/Fugitive of the Judoon",
-        "timelineBase": 130,
+        "timelineBase": 121,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Judoon",
-      "mainlineOrder": 130
-    },
-    {
-      "id": "V2-THIRTE-0118",
-      "era": "Prose",
-      "title": "Fugitive of the Judoon",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "England — Gloucester",
-      "y": 3.63,
-      "transit": "vortex",
-      "year": 2020.08,
-      "yearLabel": "~2020 CE (novelisation of the TV story Fugitive of the Judoon (TV story); same date as that story)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #118",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 118,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: Fugitive of the Judoon (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3644098; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Fugitive of the Judoon (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3644098; match: doctor+title+media",
-        "notes": "wiki page \"Fugitive of the Judoon (short story)\" (Tardis-categories-20261214101510.xml rev 3644098); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Fugitive of the Judoon (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Fugitive of the Judoon (short story)\" (Tardis-categories-20261214101510.xml rev 3644098); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Fugitive of the Judoon (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "bandBasis": "same place as the TV story beat 298a1",
-        "pass2Cast": "fan wiki | listing: Fugitive of the Judoon (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3644098; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: Fugitive of the Judoon (short story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 131,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "monsters": "Judoon",
-      "mainlineOrder": 131
+      "mainlineOrder": 121
     },
     {
       "id": "298b1",
@@ -7062,12 +6673,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 132,
+        "timelineBase": 122,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 132
+      "mainlineOrder": 122
     },
     {
       "id": "298b2",
@@ -7102,12 +6713,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 133,
+        "timelineBase": 123,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 133
+      "mainlineOrder": 123
     },
     {
       "id": "298b3",
@@ -7145,12 +6756,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 134,
+        "timelineBase": 124,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 134
+      "mainlineOrder": 124
     },
     {
       "id": "298b4",
@@ -7185,52 +6796,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 135,
+        "timelineBase": 125,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 135
-    },
-    {
-      "id": "V2-THIRTE-0120",
-      "era": "Prose",
-      "title": "Praxeus",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Earth — Madagascar",
-      "y": 6.52,
-      "transit": "vortex",
-      "year": 2020.12,
-      "yearLabel": "~2020 CE (novelisation of the TV story Praxeus (TV story); same date as that story)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #120",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 120,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: Praxeus (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645797; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Praxeus (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3645797; match: doctor+title+media",
-        "notes": "wiki page \"Praxeus (short story)\" (Tardis-categories-20261214101510.xml rev 3645797); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Praxeus (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298b1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Praxeus (short story)\" (Tardis-categories-20261214101510.xml rev 3645797); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Praxeus (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 298b1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "bandBasis": "same place as the TV story beat 298b1",
-        "pass2Cast": "fan wiki | listing: Praxeus (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3645797; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 136,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 136
+      "mainlineOrder": 125
     },
     {
       "id": "NOV-13-NSA05",
@@ -7273,11 +6844,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 137,
+        "timelineBase": 126,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 137
+      "mainlineOrder": 126
     },
     {
       "id": "CM25-0035",
@@ -7318,11 +6889,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 138,
+        "timelineBase": 127,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 138
+      "mainlineOrder": 127
     },
     {
       "id": "CM06-0010",
@@ -7361,10 +6932,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 139,
+        "timelineBase": 128,
         "timelineIndex": 14
       },
-      "mainlineOrder": 139
+      "mainlineOrder": 128
     },
     {
       "id": "299a1",
@@ -7409,12 +6980,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 140,
+        "timelineBase": 129,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 140
+      "mainlineOrder": 129
     },
     {
       "id": "299a2",
@@ -7449,12 +7020,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 141,
+        "timelineBase": 130,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 141
+      "mainlineOrder": 130
     },
     {
       "id": "299a3",
@@ -7489,55 +7060,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 142,
+        "timelineBase": 131,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 142
-    },
-    {
-      "id": "V2-THIRTE-0125",
-      "era": "Prose",
-      "title": "Can You Hear Me?",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "England — Sheffield",
-      "y": 3.229,
-      "transit": "vortex",
-      "year": 2020.15,
-      "yearLabel": "~2020 CE (novelisation of the TV story Can You Hear Me? (TV story); same date as that story)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #125",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 125,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: Can You Hear Me? (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3642550; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: Can You Hear Me? (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3642550; match: doctor+title+media",
-        "notes": "wiki page \"Can You Hear Me? (short story)\" (Tardis-categories-20261214101510.xml rev 3642550); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Can You Hear Me? (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Can You Hear Me? (short story)\" (Tardis-categories-20261214101510.xml rev 3642550); infobox doctor: Thirteenth Doctor; same work: novelisation of \"Can You Hear Me? (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299a1; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "bandBasis": "same place as the TV story beat 299a1",
-        "corrected": [
-          "y"
-        ],
-        "pass2Cast": "fan wiki | listing: Can You Hear Me? (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3642550; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 143,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 143
+      "mainlineOrder": 131
     },
     {
       "id": "299b",
@@ -7577,55 +7105,13 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 144,
+        "timelineBase": 132,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "monsters": "Cybermen",
-      "mainlineOrder": 144
-    },
-    {
-      "id": "V2-THIRTE-0127",
-      "era": "Prose",
-      "title": "The Haunting of Villa Diodati",
-      "doctor": "13th Doctor",
-      "category": "novel",
-      "location": "Europe — Villa Diodati, Lake Geneva",
-      "y": 5.24,
-      "transit": "vortex",
-      "year": 1816.46,
-      "yearLabel": "~1816 CE (novelisation of the TV story The Haunting of Villa Diodati (TV story); same date as that story)",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "Thirteenth Doctor #127",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 127,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "pass 2: fan wiki",
-        "locationSource": "fan wiki | listing: The Haunting of Villa Diodati (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3648006; match: doctor+title+media",
-        "dateStatus": "pass 2: fan wiki",
-        "dateSource": "fan wiki | listing: The Haunting of Villa Diodati (short story) (wiki dump) | level 4 | infobox \"novelisation of\"; Tardis-categories-20261214101510.xml rev 3648006; match: doctor+title+media",
-        "notes": "wiki page \"The Haunting of Villa Diodati (short story)\" (Tardis-categories-20261214101510.xml rev 3648006); infobox doctor: Thirteenth Doctor; same work: novelisation of \"The Haunting of Villa Diodati (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299b; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Haunting of Villa Diodati (short story)\" (Tardis-categories-20261214101510.xml rev 3648006); infobox doctor: Thirteenth Doctor; same work: novelisation of \"The Haunting of Villa Diodati (TV story)\" (infobox \"novelisation of\"); value copied from TV beat 299b; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "bandBasis": "same place as the TV story beat 299b",
-        "pass2Cast": "fan wiki | listing: The Haunting of Villa Diodati (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3648006; match: doctor+title+media",
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: The Haunting of Villa Diodati (short story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 145,
-        "timelineIndex": 14
-      },
-      "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "monsters": "Cybermen",
-      "mainlineOrder": 145
+      "mainlineOrder": 132
     },
     {
       "id": "NOV-13-15D",
@@ -7663,51 +7149,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 146,
+        "timelineBase": 133,
         "timelineIndex": 14
       },
-      "mainlineOrder": 146
-    },
-    {
-      "id": "NOV-13-ANN20",
-      "doctor": "13th Doctor",
-      "era": "Short Story • Official Annual 2020",
-      "title": "The Ice Kings (Official Annual 2020)",
-      "location": "Planet — Frozen Sovereign Citadel",
-      "year": 3840,
-      "yearLabel": "~3840 CE (Official Annual 2020)",
-      "y": 12.645,
-      "transit": "vortex",
-      "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
-      "event": "[📖] Doctor Who Official Annual 2020 Short Story",
-      "note": "13th Doctor & fam short story from BBC's Official Annual 2020.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Thirteenth Doctor #129",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 129,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NOV-13-ANN20"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-13-ANN20",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-ANN20",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 147,
-        "timelineIndex": 14
-      },
-      "mainlineOrder": 147
+      "mainlineOrder": 133
     },
     {
       "id": "NOV-13-12AW2",
@@ -7745,10 +7190,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 148,
+        "timelineBase": 134,
         "timelineIndex": 14
       },
-      "mainlineOrder": 148
+      "mainlineOrder": 134
     },
     {
       "id": "300a1",
@@ -7791,12 +7236,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 149,
+        "timelineBase": 135,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 149
+      "mainlineOrder": 135
     },
     {
       "id": "300a2",
@@ -7831,12 +7276,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 150,
+        "timelineBase": 136,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 150
+      "mainlineOrder": 136
     },
     {
       "id": "300b1",
@@ -7872,14 +7317,14 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 151,
+        "timelineBase": 137,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "foes": "The Master / Missy",
       "monsters": "Cybermen; Time Lords",
-      "mainlineOrder": 151
+      "mainlineOrder": 137
     },
     {
       "id": "300b2",
@@ -7915,14 +7360,14 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 152,
+        "timelineBase": 138,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
       "foes": "The Master / Missy",
       "monsters": "Cybermen; Time Lords",
-      "mainlineOrder": 152
+      "mainlineOrder": 138
     },
     {
       "id": "V2-THIRTE-0132",
@@ -7956,11 +7401,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 153,
+        "timelineBase": 139,
         "timelineIndex": 14
       },
       "monsters": "Judoon",
-      "mainlineOrder": 153
+      "mainlineOrder": 139
     },
     {
       "id": "V2-THIRTE-0133",
@@ -7994,11 +7439,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 154,
+        "timelineBase": 140,
         "timelineIndex": 14
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 154
+      "mainlineOrder": 140
     },
     {
       "id": "CM25-0043",
@@ -8037,10 +7482,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 155,
+        "timelineBase": 141,
         "timelineIndex": 14
       },
-      "mainlineOrder": 155
+      "mainlineOrder": 141
     },
     {
       "id": "NOV-13-WTP2",
@@ -8078,53 +7523,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 156,
+        "timelineBase": 142,
         "timelineIndex": 14
       },
-      "mainlineOrder": 156
-    },
-    {
-      "id": "NOV-13-ANN23",
-      "doctor": "13th Doctor",
-      "era": "Short Story • Official Annual 2023",
-      "title": "The Ghost of the Daleks (Official Annual 2023)",
-      "location": "Planet Skaro — Spectral Dalek Ruins",
-      "year": 4560,
-      "yearLabel": "~4560 CE (Official Annual 2023)",
-      "y": 12.337,
-      "transit": "vortex",
-      "companions": "Yasmin Khan, Dan Lewis",
-      "event": "[📖] Doctor Who Official Annual 2023 Short Story (Daleks)",
-      "note": "13th Doctor, Yaz, and Dan short story from BBC's Official Annual 2023.",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Thirteenth Doctor #136",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 136,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NOV-13-ANN23"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-13-ANN23",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-ANN23",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 157,
-        "timelineIndex": 14
-      },
-      "monsters": "Daleks",
-      "mainlineOrder": 157
+      "mainlineOrder": 142
     },
     {
       "id": "301a",
@@ -8168,12 +7570,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 158,
+        "timelineBase": 143,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Daleks; Judoon",
-      "mainlineOrder": 158
+      "mainlineOrder": 143
     },
     {
       "id": "301b",
@@ -8208,12 +7610,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 159,
+        "timelineBase": 144,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 159
+      "mainlineOrder": 144
     },
     {
       "id": "301c",
@@ -8248,12 +7650,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 160,
+        "timelineBase": 145,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 160
+      "mainlineOrder": 145
     },
     {
       "id": "301d",
@@ -8288,12 +7690,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 161,
+        "timelineBase": 146,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 161
+      "mainlineOrder": 146
     },
     {
       "id": "301e",
@@ -8331,12 +7733,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 162,
+        "timelineBase": 147,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 162
+      "mainlineOrder": 147
     },
     {
       "id": "V2-THIRTE-0138",
@@ -8369,10 +7771,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 163,
+        "timelineBase": 148,
         "timelineIndex": 14
       },
-      "mainlineOrder": 163
+      "mainlineOrder": 148
     },
     {
       "id": "NOV-13-AIL1",
@@ -8412,11 +7814,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 164,
+        "timelineBase": 149,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 164
+      "mainlineOrder": 149
     },
     {
       "id": "NOV-13-NSA07",
@@ -8460,11 +7862,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 165,
+        "timelineBase": 150,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien; Ryan Sinclair; Yasmin Khan",
-      "mainlineOrder": 165
+      "mainlineOrder": 150
     },
     {
       "id": "P31-0293",
@@ -8506,10 +7908,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 166,
+        "timelineBase": 151,
         "timelineIndex": 14
       },
-      "mainlineOrder": 166
+      "mainlineOrder": 151
     },
     {
       "id": "P31-0541",
@@ -8553,11 +7955,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 167,
+        "timelineBase": 152,
         "timelineIndex": 14
       },
       "monsters": "Daleks",
-      "mainlineOrder": 167
+      "mainlineOrder": 152
     },
     {
       "id": "V2-THIRTE-0143",
@@ -8592,12 +7994,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 168,
+        "timelineBase": 153,
         "timelineIndex": 14
       },
       "foes": "The Master / Missy",
       "monsters": "Time Lords",
-      "mainlineOrder": 168
+      "mainlineOrder": 153
     },
     {
       "id": "P31-0361",
@@ -8642,10 +8044,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 169,
+        "timelineBase": 154,
         "timelineIndex": 14
       },
-      "mainlineOrder": 169
+      "mainlineOrder": 154
     },
     {
       "id": "V2-THIRTE-0145",
@@ -8679,11 +8081,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 170,
+        "timelineBase": 155,
         "timelineIndex": 14
       },
       "friends": "Graham O'Brien",
-      "mainlineOrder": 170
+      "mainlineOrder": 155
     },
     {
       "id": "NOV-13-AIL2",
@@ -8724,52 +8126,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 171,
+        "timelineBase": 156,
         "timelineIndex": 14
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 171
-    },
-    {
-      "id": "NOV-13-ANN22",
-      "doctor": "13th Doctor",
-      "era": "Short Story • Official Annual 2022",
-      "title": "The Time-Jumpers (Official Annual 2022)",
-      "location": "Time Vortex — Leaping Temporal Anomaly (2021)",
-      "year": 2021.3,
-      "yearLabel": "2021 CE (Official Annual 2022)",
-      "y": -3.14,
-      "transit": "vortex",
-      "companions": "Graham O'Brien, Ryan Sinclair, Yasmin Khan",
-      "event": "[📖] Doctor Who Official Annual 2022 Short Story (Band -03)",
-      "note": "13th Doctor & fam short story from BBC's Official Annual 2022 (Band -03).",
-      "category": "novel",
-      "flags": [
-        "novel"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Thirteenth Doctor #147",
-        "masterGroup": "Thirteenth Doctor",
-        "masterOrder": 147,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NOV-13-ANN22"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-13-ANN22",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-13-ANN22",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "year",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 172,
-        "timelineIndex": 14
-      },
-      "mainlineOrder": 172
+      "mainlineOrder": 156
     },
     {
       "id": "NOV-13-TK",
@@ -8807,10 +8168,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 173,
+        "timelineBase": 157,
         "timelineIndex": 14
       },
-      "mainlineOrder": 173
+      "mainlineOrder": 157
     },
     {
       "id": "V2-THIRTE-0149",
@@ -8845,11 +8206,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 174,
+        "timelineBase": 158,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 174
+      "mainlineOrder": 158
     },
     {
       "id": "NOV-13-AIL6",
@@ -8887,10 +8248,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 175,
+        "timelineBase": 159,
         "timelineIndex": 14
       },
-      "mainlineOrder": 175
+      "mainlineOrder": 159
     },
     {
       "id": "CM25-0036",
@@ -8929,10 +8290,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 176,
+        "timelineBase": 160,
         "timelineIndex": 14
       },
-      "mainlineOrder": 176
+      "mainlineOrder": 160
     },
     {
       "id": "V2-THIRTE-0152",
@@ -8967,10 +8328,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 177,
+        "timelineBase": 161,
         "timelineIndex": 14
       },
-      "mainlineOrder": 177
+      "mainlineOrder": 161
     },
     {
       "id": "GL05-0023",
@@ -9009,10 +8370,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 178,
+        "timelineBase": 162,
         "timelineIndex": 14
       },
-      "mainlineOrder": 178
+      "mainlineOrder": 162
     },
     {
       "id": "GL06-0012",
@@ -9055,11 +8416,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 179,
+        "timelineBase": 163,
         "timelineIndex": 14
       },
       "monsters": "Daleks",
-      "mainlineOrder": 179
+      "mainlineOrder": 163
     },
     {
       "id": "row1126",
@@ -9101,12 +8462,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 180,
+        "timelineBase": 164,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
       "monsters": "Vampires",
-      "mainlineOrder": 180
+      "mainlineOrder": 164
     },
     {
       "id": "row1127",
@@ -9146,11 +8507,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 181,
+        "timelineBase": 165,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 181
+      "mainlineOrder": 165
     },
     {
       "id": "P31-1767",
@@ -9191,12 +8552,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 182,
+        "timelineBase": 166,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
       "foes": "The Master / Missy",
-      "mainlineOrder": 182
+      "mainlineOrder": 166
     },
     {
       "id": "row1128",
@@ -9237,11 +8598,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 183,
+        "timelineBase": 167,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 183
+      "mainlineOrder": 167
     },
     {
       "id": "row1129",
@@ -9281,11 +8642,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 184,
+        "timelineBase": 168,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 184
+      "mainlineOrder": 168
     },
     {
       "id": "row1130",
@@ -9326,11 +8687,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 185,
+        "timelineBase": 169,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 185
+      "mainlineOrder": 169
     },
     {
       "id": "row1131",
@@ -9370,11 +8731,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 186,
+        "timelineBase": 170,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 186
+      "mainlineOrder": 170
     },
     {
       "id": "row1132",
@@ -9416,12 +8777,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 187,
+        "timelineBase": 171,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
       "monsters": "Ice Warriors; Judoon",
-      "mainlineOrder": 187
+      "mainlineOrder": 171
     },
     {
       "id": "row1133",
@@ -9461,11 +8822,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 188,
+        "timelineBase": 172,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
-      "mainlineOrder": 188
+      "mainlineOrder": 172
     },
     {
       "id": "row1134",
@@ -9506,12 +8867,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 189,
+        "timelineBase": 173,
         "timelineIndex": 14
       },
       "friends": "Yasmin Khan",
       "monsters": "Daleks",
-      "mainlineOrder": 189
+      "mainlineOrder": 173
     },
     {
       "id": "P31-1800",
@@ -9550,10 +8911,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 190,
+        "timelineBase": 174,
         "timelineIndex": 14
       },
-      "mainlineOrder": 190
+      "mainlineOrder": 174
     },
     {
       "id": "NOV-13-AIH",
@@ -9591,10 +8952,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 191,
+        "timelineBase": 175,
         "timelineIndex": 14
       },
-      "mainlineOrder": 191
+      "mainlineOrder": 175
     },
     {
       "id": "302a1",
@@ -9647,11 +9008,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 192,
+        "timelineBase": 176,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 192
+      "mainlineOrder": 176
     },
     {
       "id": "302a2",
@@ -9685,11 +9046,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 193,
+        "timelineBase": 177,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 193
+      "mainlineOrder": 177
     },
     {
       "id": "302a3",
@@ -9723,11 +9084,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 194,
+        "timelineBase": 178,
         "timelineIndex": 14,
         "orderRating": "high"
       },
-      "mainlineOrder": 194
+      "mainlineOrder": 178
     },
     {
       "id": "302b1",
@@ -9763,13 +9124,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 195,
+        "timelineBase": 179,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Sontarans",
-      "mainlineOrder": 195
+      "mainlineOrder": 179
     },
     {
       "id": "302b2",
@@ -9805,13 +9166,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 196,
+        "timelineBase": 180,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Sontarans",
-      "mainlineOrder": 196
+      "mainlineOrder": 180
     },
     {
       "id": "302c1",
@@ -9847,13 +9208,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 197,
+        "timelineBase": 181,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 197
+      "mainlineOrder": 181
     },
     {
       "id": "302c2",
@@ -9888,12 +9249,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 198,
+        "timelineBase": 182,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
-      "mainlineOrder": 198
+      "mainlineOrder": 182
     },
     {
       "id": "302d1",
@@ -9929,13 +9290,13 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 199,
+        "timelineBase": 183,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 199
+      "mainlineOrder": 183
     },
     {
       "id": "302d2",
@@ -9971,13 +9332,13 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 200,
+        "timelineBase": 184,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 200
+      "mainlineOrder": 184
     },
     {
       "id": "302e1",
@@ -10012,12 +9373,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 201,
+        "timelineBase": 185,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Weeping Angels; Time Lords",
-      "mainlineOrder": 201
+      "mainlineOrder": 185
     },
     {
       "id": "302e2a",
@@ -10052,12 +9413,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 202,
+        "timelineBase": 186,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 202
+      "mainlineOrder": 186
     },
     {
       "id": "302e2b",
@@ -10092,12 +9453,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 203,
+        "timelineBase": 187,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Sontarans; Weeping Angels",
-      "mainlineOrder": 203
+      "mainlineOrder": 187
     },
     {
       "id": "302f1",
@@ -10133,13 +9494,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 204,
+        "timelineBase": 188,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Sontarans",
-      "mainlineOrder": 204
+      "mainlineOrder": 188
     },
     {
       "id": "302f2",
@@ -10175,13 +9536,13 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 205,
+        "timelineBase": 189,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Sontarans",
-      "mainlineOrder": 205
+      "mainlineOrder": 189
     },
     {
       "id": "302f3",
@@ -10217,13 +9578,13 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 206,
+        "timelineBase": 190,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Daleks; Cybermen; Sontarans; Rutans",
-      "mainlineOrder": 206
+      "mainlineOrder": 190
     },
     {
       "id": "V2-THIRTE-0168",
@@ -10259,12 +9620,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 207,
+        "timelineBase": 191,
         "timelineIndex": 14
       },
       "friends": "Dan Lewis; Yasmin Khan",
       "monsters": "Sontarans; Weeping Angels",
-      "mainlineOrder": 207
+      "mainlineOrder": 191
     },
     {
       "id": "CM25-0037",
@@ -10303,10 +9664,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 208,
+        "timelineBase": 192,
         "timelineIndex": 14
       },
-      "mainlineOrder": 208
+      "mainlineOrder": 192
     },
     {
       "id": "V2-THIRTE-0170",
@@ -10341,10 +9702,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 209,
+        "timelineBase": 193,
         "timelineIndex": 14
       },
-      "mainlineOrder": 209
+      "mainlineOrder": 193
     },
     {
       "id": "303",
@@ -10383,12 +9744,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 210,
+        "timelineBase": 194,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 210
+      "mainlineOrder": 194
     },
     {
       "id": "CM25-0038",
@@ -10427,10 +9788,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 211,
+        "timelineBase": 195,
         "timelineIndex": 14
       },
-      "mainlineOrder": 211
+      "mainlineOrder": 195
     },
     {
       "id": "304a",
@@ -10471,12 +9832,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 212,
+        "timelineBase": 196,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Sea Devils",
-      "mainlineOrder": 212
+      "mainlineOrder": 196
     },
     {
       "id": "304b",
@@ -10511,12 +9872,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 213,
+        "timelineBase": 197,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "monsters": "Sea Devils",
-      "mainlineOrder": 213
+      "mainlineOrder": 197
     },
     {
       "id": "NOV-13-12AW1",
@@ -10556,10 +9917,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 214,
+        "timelineBase": 198,
         "timelineIndex": 14
       },
-      "mainlineOrder": 214
+      "mainlineOrder": 198
     },
     {
       "id": "SPIN-ANTH-12AW-R",
@@ -10595,11 +9956,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 215,
+        "timelineBase": 199,
         "timelineIndex": 14
       },
       "doctor": "13th Doctor",
-      "mainlineOrder": 215
+      "mainlineOrder": 199
     },
     {
       "id": "P31-1725",
@@ -10640,16 +10001,16 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 216,
+        "timelineBase": 200,
         "timelineIndex": 14
       },
-      "mainlineOrder": 216
+      "mainlineOrder": 200
     },
     {
       "id": "MD-13-RW",
       "doctor": "13th Doctor",
       "era": "Disney Who • S2 Echo",
-      "title": "The Reality War (Fifteenth Doctor's TARDIS — Time Schism)",
+      "title": "The Reality War",
       "location": "Time Vortex — Fifteenth Doctor's TARDIS (Time Schism)",
       "year": 2025.415,
       "yearLabel": "Time Schism (Time Vortex)",
@@ -10669,7 +10030,7 @@
         "masterRow": "Thirteenth Doctor #176",
         "masterGroup": "Thirteenth Doctor",
         "masterOrder": 176,
-        "media": "footnote (scene in another story)",
+        "media": "TV",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "MD-13-RW"
@@ -10678,6 +10039,12 @@
         "locationSource": "JSON beat MD-13-RW",
         "dateStatus": "existing",
         "dateSource": "JSON beat MD-13-RW",
+        "mergedFootnoteFrom": "The Reality War (Fifteenth Doctor's TARDIS — Time Schism)",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -10685,10 +10052,11 @@
         "mainDoctor": "15",
         "timelineStory": "screen/The Reality War",
         "multiDoctorStory": true,
-        "timelineBase": 217,
-        "timelineIndex": 14
+        "timelineBase": 201,
+        "timelineIndex": 14,
+        "orderRating": "high"
       },
-      "mainlineOrder": 217
+      "mainlineOrder": 201
     },
     {
       "id": "MD-13-RW/r177Thir",
@@ -10731,12 +10099,12 @@
         "placement": "deliberate",
         "mainDoctor": "15",
         "timelineStory": "screen/The Reality War",
-        "timelineBase": 218,
+        "timelineBase": 202,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "foes": "The Rani",
-      "mainlineOrder": 218
+      "mainlineOrder": 202
     },
     {
       "id": "CM25-0039",
@@ -10776,11 +10144,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 219,
+        "timelineBase": 203,
         "timelineIndex": 14
       },
       "friends": "Dan Lewis; Yasmin Khan",
-      "mainlineOrder": 219
+      "mainlineOrder": 203
     },
     {
       "id": "CM25-0040",
@@ -10820,11 +10188,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 220,
+        "timelineBase": 204,
         "timelineIndex": 14
       },
       "friends": "Dan Lewis; Yasmin Khan",
-      "mainlineOrder": 220
+      "mainlineOrder": 204
     },
     {
       "id": "row1434",
@@ -10863,10 +10231,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 221,
+        "timelineBase": 205,
         "timelineIndex": 14
       },
-      "mainlineOrder": 221
+      "mainlineOrder": 205
     },
     {
       "id": "row1435",
@@ -10907,11 +10275,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 222,
+        "timelineBase": 206,
         "timelineIndex": 14
       },
       "foes": "The Rani",
-      "mainlineOrder": 222
+      "mainlineOrder": 206
     },
     {
       "id": "row1440",
@@ -10952,11 +10320,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 223,
+        "timelineBase": 207,
         "timelineIndex": 14
       },
       "monsters": "Daleks; Judoon",
-      "mainlineOrder": 223
+      "mainlineOrder": 207
     },
     {
       "id": "row1441",
@@ -10996,10 +10364,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 224,
+        "timelineBase": 208,
         "timelineIndex": 14
       },
-      "mainlineOrder": 224
+      "mainlineOrder": 208
     },
     {
       "id": "V2-THIRTE-0184",
@@ -11032,10 +10400,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 225,
+        "timelineBase": 209,
         "timelineIndex": 14
       },
-      "mainlineOrder": 225
+      "mainlineOrder": 209
     },
     {
       "id": "V2-THIRTE-0185",
@@ -11070,10 +10438,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 226,
+        "timelineBase": 210,
         "timelineIndex": 14
       },
-      "mainlineOrder": 226
+      "mainlineOrder": 210
     },
     {
       "id": "row1442",
@@ -11120,11 +10488,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 227,
+        "timelineBase": 211,
         "timelineIndex": 14
       },
       "monsters": "Silurians",
-      "mainlineOrder": 227
+      "mainlineOrder": 211
     },
     {
       "id": "305a",
@@ -11172,14 +10540,14 @@
         "placement": "deliberate",
         "mainDoctor": "13",
         "timelineStory": "screen/The Power of the Doctor",
-        "timelineBase": 228,
+        "timelineBase": 212,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Graham O'Brien; Yasmin Khan",
       "foes": "The Master / Missy",
       "monsters": "Cybermen",
-      "mainlineOrder": 228
+      "mainlineOrder": 212
     },
     {
       "id": "305b",
@@ -11218,14 +10586,14 @@
         "multiDoctorStory": true,
         "mainDoctor": "13",
         "timelineStory": "screen/The Power of the Doctor",
-        "timelineBase": 229,
+        "timelineBase": 213,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Graham O'Brien; Yasmin Khan",
       "foes": "The Master / Missy",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 229
+      "mainlineOrder": 213
     },
     {
       "id": "305c",
@@ -11264,13 +10632,13 @@
         "multiDoctorStory": true,
         "mainDoctor": "13",
         "timelineStory": "screen/The Power of the Doctor",
-        "timelineBase": 230,
+        "timelineBase": 214,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "foes": "The Master",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 230
+      "mainlineOrder": 214
     },
     {
       "id": "305d",
@@ -11309,13 +10677,13 @@
         "multiDoctorStory": true,
         "mainDoctor": "13",
         "timelineStory": "screen/The Power of the Doctor",
-        "timelineBase": 231,
+        "timelineBase": 215,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "foes": "The Master",
       "monsters": "Cybermen",
-      "mainlineOrder": 231
+      "mainlineOrder": 215
     },
     {
       "id": "305e",
@@ -11361,14 +10729,14 @@
         "timelineStory": "screen/The Power of the Doctor",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 232,
+        "timelineBase": 216,
         "timelineIndex": 14,
         "orderRating": "high"
       },
       "friends": "Dan Lewis; Graham O'Brien; Yasmin Khan",
       "foes": "The Master / Missy",
       "monsters": "Daleks; Cybermen; Time Lords",
-      "mainlineOrder": 232
+      "mainlineOrder": 216
     }
   ],
   "timelineRevision": 1

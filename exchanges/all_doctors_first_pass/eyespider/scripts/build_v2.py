@@ -204,6 +204,7 @@ TYPICAL_ORDER = ['1st Doctor','2nd Doctor','3rd Doctor','4th Doctor','5th Doctor
 TYPICAL_Y = {n: round(-3.99 + 0.02 * i, 3) for i, n in enumerate(TYPICAL_ORDER)}
 DROP_NEW = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_new_beats_v1.csv', encoding='utf-8-sig'))} if os.path.exists(D + 'dropped_new_beats_v1.csv') else set()
 DROPPED = {r['beat id'] for r in csv.DictReader(open(D + 'dropped_old_beats_v1.csv', encoding='utf-8-sig'))}
+GONE = DROPPED | DROP_NEW   # side files (pass 2 fills, cast, status, AHistory dates, corrections) may still name a dropped beat; those rows are skipped, not an error
 carried = 0
 for i, lst in JB.items():
     for (name, ob, conf, pos) in lst:
@@ -275,6 +276,7 @@ if os.path.exists(P2F):
     P2FR = list(csv.DictReader(open(P2F, encoding='utf-8-sig')))
     if os.path.exists(D + 'pass2_fills_chas_v1.csv'): P2FR += list(csv.DictReader(open(D + 'pass2_fills_chas_v1.csv', encoding='utf-8-sig')))
     for r in P2FR:
+        if r['beat id'] in GONE: continue
         b = allb.get(r['beat id']); assert b is not None, 'pass 2 fill for an unknown beat ' + r['beat id']
         fld = r['field']; assert fld in ('location', 'date'), fld
         assert (r['beat id'], fld) not in seen, 'two pass 2 fills for ' + r['beat id'] + ' ' + fld; seen.add((r['beat id'], fld))
@@ -295,6 +297,7 @@ P2N = D + 'pass2_nosource_v1.csv'
 if os.path.exists(P2N):
     allb = {b['id']: b for fn in out for _, b in out[fn]}
     for r in csv.DictReader(open(P2N, encoding='utf-8-sig')):
+        if r['beat id'] in GONE: continue
         b = allb.get(r['beat id']); assert b is not None, 'pass 2 status for an unknown beat ' + r['beat id']
         assert r['status'] in ('unsourced after pass 2', 'wiki not checked (rate limit)'), r['status']
         assert in_pool(b, r['field']), 'pass 2 status on a field not in the pool: %s %s' % (r['beat id'], r['field'])
@@ -367,6 +370,7 @@ if os.path.exists(P2C):
     allb = {b['id']: b for fn in out for _, b in out[fn]}
     seenc = set()
     for r in csv.DictReader(open(P2C, encoding='utf-8-sig')):
+        if r['beat id'] in GONE: continue
         b = allb.get(r['beat id']); assert b is not None, 'pass 2 cast for an unknown beat ' + r['beat id']
         assert r['beat id'] not in seenc; seenc.add(r['beat id'])
         assert not b.get('friends') and not b.get('foes'), 'pass 2 cast would overwrite existing friends/foes on ' + r['beat id']
@@ -381,6 +385,7 @@ if os.path.exists(AHD):
     for fn in out:
         for _, b in out[fn]: allb2.setdefault(b['id'], []).append(b)
     for r in csv.DictReader(open(AHD, encoding='utf-8')):
+        if r['beat id'] in GONE: continue
         bl = allb2.get(r['beat id']); assert bl and len(bl) == 1, 'AHistory date for an unknown or duplicated beat ' + r['beat id']
         b = bl[0]; old = b.get('year')
         b['year'] = (float(r['year']) if '.' in r['year'] else int(r['year'])); b['yearLabel'] = '%s (AHistory dating%s)' % (r['ahistory_date_label'], ', arbitrary year' if r['arbitrary'] else '')
@@ -582,7 +587,7 @@ for fname,doc in doctor_docs.items():
         manifest.append(fname)
 total += len(built) - len(original_ids)
 print('Timeline migration: retired', RETIRED, 'added', sorted(SOURCES), 'editor overrides',len(DESK))
-assert applied_corr >= (set(CORR) - DROP_NEW), 'beat corrections not applied: %s' % (set(CORR) - DROP_NEW - applied_corr)
+assert applied_corr >= (set(CORR) - GONE), 'beat corrections not applied: %s' % (set(CORR) - GONE - applied_corr)
 import collections as _co
 _cl = _co.defaultdict(lambda: {'default': 0, 'deliberate': 0, 'locs': _co.Counter()})
 for _y, _pl, _loc, _why in PLACEMENT_ROWS:
