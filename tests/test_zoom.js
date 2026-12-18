@@ -34,11 +34,22 @@ function runZoomChecks(html, raw) {
     const z=win.GraphLordZoom,r=z.routeOf(filtered),frames=z.buildFrames(r,[]),tests=[];
     const R=[r.find(x=>x.id==="1a"),r.find(x=>x.id==="1b"),r.find(x=>x.id==="2")];   // fixtures by ID: the route no longer starts at 1a (it now starts with The Five Doctors Special Edition)
     const check=(label,pass)=>{tests.push([label,!!pass]);if(!pass)throw Error(label);};
+    check("Zoom accepts Sixteen and future numbered Doctors without including spin-offs",
+        z.routeOf(["16th Doctor","17th Doctor","Spin-Offs"].map(doctor=>({...R[0],doctor}))).length===2);
     const at=id=>frames.find(f=>f.beat.id===id);
     nodes.get("btn3D").addEventListener("click",()=>{st.threeDMode=!st.threeDMode;if(!st.threeDMode)st.threeDRotationX=st.threeDRotationY=st.threeDRotationZ=0;z.refresh();});
     check("personal depth follows beat sequence, not calendar order",frames[0].pos.z===0&&frames.slice(1).every((f,i)=>f.pos.z-frames[i].pos.z===z.personalGap(frames[i].beat,f.beat)));
     const iUC=frames.findIndex(f=>f.beat.id==="1a"),iUD=frames.findIndex(f=>f.beat.id==="2");
-    check("same-story TV legs have half spacing and different stories full spacing",iUC>=0&&frames[iUC+1].beat.id==="1b"&&frames[iUC+1].pos.z-frames[iUC].pos.z===.5&&iUD>0&&frames[iUD].pos.z-frames[iUD-1].pos.z===1);
+    // Timeline revision 1 puts the second catalogue occurrence of part 1
+    // beside it. Keep testing each leg and reject any unrelated interloper.
+    const endUC=frames.findIndex(f=>f.beat.id==="1b");
+    const opening=frames.slice(iUC,endUC+1);
+    const expectedOpening=raw.timelineRevision===1 ? "1a,1a/r78Firs,1b" : "1a,1b";
+    check("TV-only route preserves both parts and the expected catalogue occurrences",
+        iUC>=0 && endUC>iUC && opening.map(f=>f.beat.id).join(",")===expectedOpening);
+    check("same-story TV legs have half spacing and different stories full spacing",
+        opening.slice(1).every((f,i)=>f.pos.z-opening[i].pos.z===.5) &&
+        iUD>endUC && frames[iUD].pos.z-frames[iUD-1].pos.z===1);
     const storySample={series:"1st Doctor",category:"tv",storyId:"ABC",title:"Story (part 1)"};
     check("explicit story ID takes precedence over titles",z.sameStory(storySample,{...storySample,title:"Different title"})&&!z.sameStory(storySample,{...storySample,storyId:"XYZ"}));
     check("legacy title grouping is scoped by incarnation and medium",z.sameStory({...storySample,storyId:""},{...storySample,storyId:"",title:"Story (part 2)"})&&!z.sameStory(storySample,{...storySample,category:"audio"})&&!z.sameStory(storySample,{...storySample,series:"2nd Doctor"}));
@@ -46,7 +57,6 @@ function runZoomChecks(html, raw) {
     const importSource=html.slice(html.indexOf("function normalizeImportedBeat("),html.indexOf("// A file with",html.indexOf("function normalizeImportedBeat(")));
     const normalize=new Function("inferCategoryFromLegacy","normalizeTransit","remapLegacySpaceY",importSource+";return normalizeImportedBeat;")((b)=>b.category,x=>x,x=>x);
     check("runtime importer preserves story IDs",normalize({...storySample,year:1,y:0},0).storyId==="ABC"&&normalize({title:"Legacy"},1).storyId==="");
-    check("TV-only route keeps 1a then 1b, and The Daleks (2) after them",r.findIndex(x=>x.id==="1a")>=0&&r[r.findIndex(x=>x.id==="1a")+1].id==="1b"&&r.findIndex(x=>x.id==="2")>r.findIndex(x=>x.id==="1b"));
     check("non-plot variants and echoes filtered",r.every(x=>!x.isVariant&&!x.isEcho&&!x.branchId));
     check("Marco Polo local transit path",at("4b").paths.some(x=>x.to.name==="Ian Chesterton"&&x.style==="local")&&JSON.stringify(z.dash.local)!==JSON.stringify(z.dash.vortex));
     const susan=at("10b").actors.get("susan foreman");

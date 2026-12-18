@@ -333,8 +333,21 @@ def apply_precision(bs):
     return cnt
 PREC = Counter()
 
+# Editor patches are a final overlay. The host, split, corrections and
+# owner defaults must exist before a cleared flag can be replayed.
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
+from editor.chronology import initialize, apply_field, RETIRED, SOURCES
+from editor.app import load_beats, resolve, project, FIELDS
+DESK = {}
 CORR = {}
 for r in csv.DictReader(open(D + 'beat_corrections_v1.csv', encoding='utf-8-sig')):
+    if r['reason'].startswith('[Desk '):
+        if r['field'] not in FIELDS:
+            raise ValueError('Unsupported editor field '+r['field'])
+        DESK.setdefault(r['beat id'], {})[r['field']] = json.loads(r['new value (JSON)'])
+        continue
     CORR.setdefault(r['beat id'], []).append((r['field'], json.loads(r['new value (JSON)'])))
 applied_corr = set()
 for fn in out:
@@ -376,6 +389,26 @@ if os.path.exists(AHD):
         b['v2']['dateBeforeAHistory'] = old
         stats['AHistory dates applied'] += 1
 P6 = {'m': None}; p6_stats = Counter()
+def normalize_multi_doctor_stories(beats):
+    """Mark all beats of an identified story, without inferring scene participation."""
+    legacy = 'multi-doctor'
+    marked = set()
+    for beat in beats:
+        meta = beat.get('v2') or {}
+        flags = beat.get('flags') or []
+        if legacy in flags:
+            beat['flags'] = [flag for flag in flags if flag != legacy]
+            meta = beat.setdefault('v2', {})
+            meta['multiDoctorStory'] = True
+        if meta.get('multiDoctorStory') is True and meta.get('masterRow'):
+            marked.add(meta['masterRow'])
+    for beat in beats:
+        meta = beat.get('v2') or {}
+        if meta.get('masterRow') in marked:
+            meta['multiDoctorStory'] = True
+
+
+doctor_docs = {}
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
     if fname == 'doctor_01.json' and os.path.exists(D + 'first_doctor_interlude_moves_v1.csv'):
@@ -522,11 +555,33 @@ for fname in sorted(out):
         if b.get('y') is not None:
             pl, why = _placement(b); b.setdefault('v2', {})['placement'] = pl
             PLACEMENT_ROWS.append((round(float(b['y']), 3), pl, b['location'], why))
+    normalize_multi_doctor_stories(beats)
     h['beats'] = beats
     if cb is not None: h['companionBranches'] = cb
-    json.dump(h, open(OUT + fname, 'w', encoding='utf-8'), indent=2, ensure_ascii=False); open(OUT + fname, 'a').write('\n')
+    if fname.startswith('doctor_'):
+        doctor_docs[fname] = h
+    else:
+        Path(OUT, fname).write_text(json.dumps(h, indent=2, ensure_ascii=False)+'\n', encoding='utf8')
     manifest.append(fname); total += len(beats)
     print(fname, len(beats))
+original_ids = {b['id'] for d in doctor_docs.values() for b in d['beats']}
+initialize(doctor_docs)
+built = {b['id']:b for d in doctor_docs.values() for b in d['beats']}
+if set(built) != (original_ids - {RETIRED}) | set(SOURCES):
+    raise ValueError('Unexpected migration ID changes')
+for k, fields in DESK.items():
+    if k == RETIRED:
+        continue
+    for name,value in fields.items():
+        apply_field(built[k],name,value)
+flat = load_beats(Path(REPO),doctor_docs)
+resolve(flat)
+for fname,doc in doctor_docs.items():
+    Path(OUT,fname).write_text(project(doc,flat)+'\n',encoding='utf8')
+    if fname not in manifest:
+        manifest.append(fname)
+total += len(built) - len(original_ids)
+print('Timeline migration: retired', RETIRED, 'added', sorted(SOURCES), 'editor overrides',len(DESK))
 assert applied_corr >= (set(CORR) - DROP_NEW), 'beat corrections not applied: %s' % (set(CORR) - DROP_NEW - applied_corr)
 import collections as _co
 _cl = _co.defaultdict(lambda: {'default': 0, 'deliberate': 0, 'locs': _co.Counter()})

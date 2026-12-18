@@ -1,0 +1,57 @@
+"""Run with Python Playwright and Chromium. No saves or deployments."""
+import sys
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'editor'))
+from app import Desk, Handler, HTTPServer
+
+
+def check(page):
+    page.wait_for_selector('tr.selected')
+    assert page.locator('#beforeBeat').bounding_box()['y'] < page.locator('#afterBeat').bounding_box()['y']
+    assert page.locator('#media option', has_text='Stage').count()
+    assert not page.locator('#media option', has_text='Live').count()
+    for width in (1440, 390):
+        page.set_viewport_size({'width': width, 'height': 900})
+        caption = page.locator('.confidence-group strong').bounding_box()
+        place = page.locator('#place').bounding_box()
+        assert abs(caption['x'] + caption['width']/2 - place['x'] - place['width']/2) < 2
+        assert caption['y'] < place['y'] and caption['x'] + caption['width'] <= width
+    page.set_viewport_size({'width': 1440, 'height': 900})
+    page.select_option('#band', '6')
+    page.check('#labels')
+    page.click('#advanced')
+    assert page.input_value('#band') == '6'
+    assert '6 ≤ Y < 7' in page.inner_text('#plotScope')
+    plot = page.locator('#plot')
+    plot.scroll_into_view_if_needed()
+    rect = plot.bounding_box()
+    for offset, expected in [(6, 6.99), (rect['height']-6, 6)]:
+        page.mouse.click(rect['x'] + 90, rect['y'] + offset)
+        assert float(page.input_value('#f-y')) == expected
+    for choice, bounds in [('-1', '-1 ≤ Y < 0'), ('13.15', '13 ≤ Y < 14'), ('', 'All bands')]:
+        page.select_option('#band', choice)
+        assert bounds in page.inner_text('#plotScope')
+
+
+if __name__ == '__main__':
+    with HTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright() as pw:
+        server.address = '127.0.0.1:%s' % server.server_port
+        server.desk = Desk(ROOT)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        browser = pw.chromium.launch()
+        try:
+            page = browser.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.goto('http://' + server.address)
+            check(page)
+            assert not errors, errors
+            print('Editor controls and band zoom passed')
+        finally:
+            browser.close()
+            server.shutdown()
