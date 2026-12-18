@@ -349,7 +349,8 @@
                 calc(100% - var(--lever-shaft-bottom-inset)) 100%,
                 var(--lever-shaft-bottom-inset) 100%
             );
-            mask-image: linear-gradient(var(--lever-fade-direction), transparent 0%, #00000028 5%, #0008 10%, #000000d9 15%, #000 40%);
+            /* Keep the pivot fade a fixed physical length on long shafts: percentages stretched it as the lever moved. */
+            mask-image: linear-gradient(var(--lever-fade-direction), transparent 0, #00000028 min(5%, 5px), #0008 min(10%, 11px), #000000d9 min(15%, 17px), #000 min(40%, 42px));
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
@@ -4217,7 +4218,7 @@
             const gain = strength / (distance || 1);
             padVelocity = {x:x*gain,y:y*gain,roll:e.shiftKey};
             // A generous central dead zone makes the joystick snap precisely to zero.
-            if (distance / radius < .22) padVelocity = {x:0,y:0,roll:false};
+            if (distance / radius < .34) padVelocity = {x:0,y:0,roll:false};
             rotationPad.style.setProperty("--dx", padVelocity.x * radius + "px");
             rotationPad.style.setProperty("--dy", padVelocity.y * radius + "px");
             if ((padVelocity.x || padVelocity.y) && !padFrame && state.threeDMode) {
