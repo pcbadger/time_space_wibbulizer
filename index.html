@@ -336,8 +336,8 @@
                 calc(100% - var(--shaft-bottom-inset)) 100%,var(--shaft-bottom-inset) 100%);
             border-radius:3px;
             /* Uniform fade over the whole shaft, from pivot to knob. */
-            -webkit-mask-image:linear-gradient(var(--shaft-fade-direction, to bottom),transparent 0%,#000 100%);
-            mask-image:linear-gradient(var(--shaft-fade-direction, to bottom),transparent 0%,#000 100%);
+            -webkit-mask-image:linear-gradient(var(--shaft-fade-direction, to bottom),rgba(0,0,0,var(--shaft-pivot-opacity,0.45)) 0%,rgba(0,0,0,var(--shaft-mid-opacity,0.8)) 50%,#000 100%);
+            mask-image:linear-gradient(var(--shaft-fade-direction, to bottom),rgba(0,0,0,var(--shaft-pivot-opacity,0.45)) 0%,rgba(0,0,0,var(--shaft-mid-opacity,0.8)) 50%,#000 100%);
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
@@ -1473,6 +1473,9 @@
             const knobInset=6-4*reach;
             const farSide=position>length/2;
             track.style.setProperty("--lever-position",position+"px");
+            // Stronger fading as the lever extends, while the knob end remains opaque.
+            track.style.setProperty("--shaft-pivot-opacity",String(0.45*(1-reach)));
+            track.style.setProperty("--shaft-mid-opacity",String(0.8-0.5*reach));
             track.style.setProperty("--shaft-fade-direction",horizontal?(farSide?"to right":"to left"):(farSide?"to bottom":"to top"));
             track.style.setProperty("--lever-knob-scale",String(1+0.35*reach));
             // The narrow end always belongs to the centre pivot; the wider end
