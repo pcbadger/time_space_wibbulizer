@@ -309,9 +309,6 @@
         .magnify-lever-track {
             --lever-position: 100%;
             --lever-knob-scale: 1;
-            --lever-fade-direction: to bottom;
-            --lever-shaft-top-inset: 8px;
-            --lever-shaft-bottom-inset: 8px;
             position: relative;
             flex: 1;
             min-height: 52px;
@@ -328,29 +325,36 @@
             background: var(--recess-bg);
             box-shadow: inset 0 2px 5px #000c, 0 0 0 1px var(--control-rim);
         }
+        /* Top-down lever: constant-width metal rod, fixed pivot collar, theme-coloured ball. */
         .magnify-lever-shaft {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            /* Cast the shadow from the masked shaft onto the surrounding plate. */
-            filter: drop-shadow(2px 2px 1.5px rgb(0 0 0 / 82.5%));
         }
         .magnify-lever-shaft::after {
             content: "";
             position: absolute;
-            inset-inline: -6px;
+            left: calc(50% - 4px);
+            width: 8px;
             top: min(50%, var(--lever-position));
             bottom: calc(100% - max(50%, var(--lever-position)));
             border-radius: 4px;
-            background: linear-gradient(90deg, var(--panel-shadow), var(--panel-highlight) 38%, var(--panel-bg) 65%, var(--panel-shadow));
-            clip-path: polygon(
-                var(--lever-shaft-top-inset) 0,
-                calc(100% - var(--lever-shaft-top-inset)) 0,
-                calc(100% - var(--lever-shaft-bottom-inset)) 100%,
-                var(--lever-shaft-bottom-inset) 100%
-            );
-            /* Keep the pivot fade a fixed physical length on long shafts: percentages stretched it as the lever moved. */
-            mask-image: linear-gradient(var(--lever-fade-direction), transparent 0, #00000028 min(5%, 5px), #0008 min(10%, 11px), #000000d9 min(15%, 17px), #000 min(40%, 42px));
+            background: linear-gradient(90deg, var(--panel-shadow), var(--panel-highlight) 32%, var(--panel-bg) 70%, var(--panel-shadow));
+            box-shadow: 2px 2px 2px #0009, inset 0 0 0 1px var(--control-rim);
+        }
+        .magnify-lever-shaft::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            left: 50%;
+            top: 50%;
+            width: 14px;
+            height: 14px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 2px solid var(--control-rim);
+            background: radial-gradient(circle at 35% 28%, var(--panel-highlight), var(--control-finish) 58%, var(--panel-shadow));
+            box-shadow: 0 2px 3px #000a, inset 0 1px 1px #fff5;
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
@@ -379,7 +383,7 @@
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
-            transform: scale(var(--lever-knob-scale));
+            transform: scale(1);
         }
         .magnify-lever input::-moz-range-thumb {
             box-sizing: border-box;
@@ -389,7 +393,7 @@
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
-            transform: scale(var(--lever-knob-scale));
+            transform: scale(1);
         }
         .magnify-lever input:disabled { opacity: .45; cursor: default; }
         /* Emoji toggle states (The Dude, 16 Dec 2026): resting = normal, lit = illuminated, dim = faded */
@@ -437,10 +441,13 @@
         .horizontal-lever input::-webkit-slider-runnable-track { height:32px; }
         .horizontal-lever input::-webkit-slider-thumb { margin:4px 0 0; }
         .horizontal-lever .magnify-lever-shaft::after {
-            inset: -6px min(50%, var(--lever-position)) -6px calc(100% - max(50%, var(--lever-position)));
-            background:linear-gradient(var(--panel-shadow), var(--panel-highlight) 38%, var(--panel-bg) 65%, var(--panel-shadow));
-            clip-path:polygon(0 var(--lever-shaft-bottom-inset), 100% var(--lever-shaft-top-inset),
-                100% calc(100% - var(--lever-shaft-top-inset)), 0 calc(100% - var(--lever-shaft-bottom-inset)));
+            top: calc(50% - 4px);
+            bottom: auto;
+            height: 8px;
+            left: min(50%, var(--lever-position));
+            right: calc(100% - max(50%, var(--lever-position)));
+            width: auto;
+            background: linear-gradient(var(--panel-shadow), var(--panel-highlight) 32%, var(--panel-bg) 70%, var(--panel-shadow));
         }
         #speedBay { flex:0 0 182px; }
         #themeCorner { display:flex; margin-left:auto; align-items:center; gap:6px; }
@@ -1471,33 +1478,11 @@
             if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
         });
 
-        function getLeverAppearance(travel, usableLength = 240) {
-            // 24px ball, up to 1px extra diameter per 20px of travel.
-            const growth = Math.min(1, Math.max(0, usableLength) / 240);
-            const midpointWeight = growth * Math.pow(Math.sin(Math.PI * travel), 0.65);
-            const knobAbovePivot = travel > 0.5;
-            // The shaft drawing is 24 px wide. An 8 px inset leaves an 8 px pivot.
-            const pivotInset = 6;
-            const knobEndInset = pivotInset * (1 - midpointWeight);
-            return {
-                position: 100 * (1 - travel),
-                knobScale: 1 + 0.5 * midpointWeight,
-                fadeDirection: knobAbovePivot ? "to top" : "to bottom",
-                shaftTopInset: knobAbovePivot ? knobEndInset : pivotInset,
-                shaftBottomInset: knobAbovePivot ? pivotInset : knobEndInset
-            };
-        }
-
-        const leverLengths = new WeakMap();
+        // Only the position changes: the rod and knob keep their dimensions.
         function syncLever(slider, track, horizontal) {
-            const travel = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
-            const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset } =
-                getLeverAppearance(travel, leverLengths.get(track));
-            track.style.setProperty("--lever-position", `${position}%`);
-            track.style.setProperty("--lever-knob-scale", knobScale);
-            track.style.setProperty("--lever-fade-direction", horizontal ? (travel > 0.5 ? "to right" : "to left") : fadeDirection);
-            track.style.setProperty("--lever-shaft-top-inset", `${shaftTopInset}px`);
-            track.style.setProperty("--lever-shaft-bottom-inset", `${shaftBottomInset}px`);
+            const span = Number(slider.max) - Number(slider.min);
+            const travel = span ? Math.max(0, Math.min(1, (Number(slider.value) - Number(slider.min)) / span)) : 0.5;
+            track.style.setProperty("--lever-position", `${100 * (1 - travel)}%`);
         }
 
         function updateSpeedLever() {
