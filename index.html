@@ -524,7 +524,7 @@
                     <div id="lastControl" class="font-mono-tech text-[10px] text-amber-300 leading-tight" aria-live="polite">LAST CONTROL:&#10;—</div>
                 </div>
 
-                <div id="doctorControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
+                <div id="doctorControlBay" class="px-0.5 py-0.5 flex items-center gap-0.5 flex-wrap" style="background:transparent;border:0;box-shadow:none">
                     <button id="btnIncarnationAll" class="console-key bg-sky-600 text-white border border-sky-300/60">ALL</button>
                     <button id="btnDoc1" class="console-key bg-slate-800 text-slate-300 hover:text-white">1</button>
                     <button id="btnDoc2" class="console-key bg-slate-800 text-slate-300 hover:text-white">2</button>
@@ -757,7 +757,7 @@
                         </div>
                         <output id="pulseSpeedVal" for="pulseSpeedSlider">0.22×</output>
                     </div>
-                    <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
+                    <div class="flex items-center gap-1">
                         <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="phys-btn state-on"><span class="tog-glyph">✏️</span></button>
                     </div>
                 </div>
@@ -1761,8 +1761,10 @@
                 if (state.catModes[cat] === "off") return false;
 
                 if (state.doctorFilter === "all") {
-                    const key = b.doctor === "9th Doctor" || b.doctor === "Shalka Doctor" ? "9th" : b.doctor === "10th Doctor" || b.doctor === "Meta-Crisis Doctor" ? "10th" : b.doctor === "13th Doctor" || b.doctor === "Fugitive Doctor" ? "13th" : b.doctor === "14th Doctor" || b.doctor === "14th Doctor (Post-Bi-Gen)" ? "14th" : b.doctor;
-                    return (state.doctorModes[key] || "on") !== "off";
+                    const primary=doctorKeyForBeat(b);
+                    const shared=b.sharedWith ? doctorKeyForBeat({doctor:b.sharedWith}) : null;
+                    return (state.doctorModes[primary] || "on") !== "off" ||
+                        (shared && (state.doctorModes[shared] || "on") !== "off");
                 }
                 if (b.sharedWith && (state.doctorFilter === b.sharedWith ||
                     (state.doctorFilter === "9th" && state.ninthCycle !== "shalka" && b.sharedWith === "9th Doctor"))) return true;
@@ -1799,13 +1801,24 @@
         function displayStoryTitle(title) { return String(title || "").trim(); }
         function getStoryBaseName(title) { return String(title || "").split("(")[0].trim().toLowerCase(); }
 
+        function doctorKeyForBeat(beat) {
+            const doctor=String(beat.doctor||"");
+            if (doctor==="9th Doctor" || doctor==="Shalka Doctor") return "9th";
+            if (doctor==="10th Doctor" || doctor==="Meta-Crisis Doctor") return "10th";
+            if (doctor==="13th Doctor" || doctor==="Fugitive Doctor") return "13th";
+            if (doctor==="14th Doctor" || doctor==="14th Doctor (Post-Bi-Gen)") return "14th";
+            return doctor;
+        }
         function isBeatHighlighted(beat) {
             if (state.searchIds) return state.searchIds.has(beat.beatId);
             if (state.highlightedStoryName) return getStoryBaseName(beat.title) === state.highlightedStoryName;
             const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight";
-            if (!anyCatHighlight) return true;
+            const anyDoctorHighlight = Object.values(state.doctorModes).includes("highlight");
+            if (!anyCatHighlight && !anyDoctorHighlight) return true;
             const cat = beat.category || "tv";
-            return state.catModes[cat] === "highlight" || (state.variantMode === "highlight" && beat.isVariant);
+            return (anyDoctorHighlight && (state.doctorModes[doctorKeyForBeat(beat)] === "highlight" ||
+                (beat.sharedWith && state.doctorModes[doctorKeyForBeat({doctor:beat.sharedWith})] === "highlight"))) ||
+                (anyCatHighlight && (state.catModes[cat] === "highlight" || (state.variantMode === "highlight" && beat.isVariant)));
         }
 
         function drawDirectionArrow(ctx, p1, p2, color, isIncoming) {
@@ -2234,6 +2247,7 @@
                 ctx.strokeStyle = isStorySeg ? "#fbbf24" : pt.color;
                 ctx.lineWidth = (isStorySeg ? 3.6 : (isAdjacentToSelected ? 3.2 : (pt.isVariant ? 2.2 : 2.8))) * lwScale;
                 if (isStorySeg) { ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12; }
+                else if (pt.highlighted && Object.values(state.doctorModes).includes("highlight") && (state.doctorModes[doctorKeyForBeat(pt)]==="highlight" || state.doctorModes[doctorKeyForBeat(prevPt)]==="highlight")) {ctx.shadowColor=pt.color;ctx.shadowBlur=13;ctx.lineWidth*=1.25;}
                 if (pt.category === "untelevised") ctx.setLineDash([2.5, 4.5]);
                 else if (pt.isVariant || pt.branchId || pt.category !== "tv") ctx.setLineDash([6, 3]);
                 ctx.beginPath();
@@ -2336,6 +2350,7 @@
                 }
                 ctx.save();
                 ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
+                if(pt.highlighted && state.doctorModes[doctorKeyForBeat(pt)]==="highlight"){ctx.shadowColor=pt.color;ctx.shadowBlur=18;}
                 if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * nodeScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
                 if (isSelected || isHovered || isStoryMatch) {
                     ctx.beginPath();
