@@ -307,7 +307,7 @@
             color: var(--panel-highlight);
         }
         .magnify-lever-track {
-            --lever-position: 100%;
+            --lever-position: 12px;
             --lever-knob-scale: 1;
             position: relative;
             flex: 1;
@@ -325,36 +325,16 @@
             background: var(--recess-bg);
             box-shadow: inset 0 2px 5px #000c, 0 0 0 1px var(--control-rim);
         }
-        /* Top-down lever: constant-width metal rod, fixed pivot collar, theme-coloured ball. */
-        .magnify-lever-shaft {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
+        /* Perspective lever: one tapered shaft from fixed centre to the real thumb centre. */
+        .magnify-lever-shaft { position:absolute; inset:0; pointer-events:none; filter:drop-shadow(2px 2px 2px #000a); }
         .magnify-lever-shaft::after {
-            content: "";
-            position: absolute;
-            left: calc(50% - 4px);
-            width: 8px;
-            top: min(50%, var(--lever-position));
-            bottom: calc(100% - max(50%, var(--lever-position)));
-            border-radius: 4px;
-            background: linear-gradient(90deg, var(--panel-shadow), var(--panel-highlight) 32%, var(--panel-bg) 70%, var(--panel-shadow));
-            box-shadow: 2px 2px 2px #0009, inset 0 0 0 1px var(--control-rim);
-        }
-        .magnify-lever-shaft::before {
-            content: "";
-            position: absolute;
-            z-index: 1;
-            left: 50%;
-            top: 50%;
-            width: 14px;
-            height: 14px;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            border: 2px solid var(--control-rim);
-            background: radial-gradient(circle at 35% 28%, var(--panel-highlight), var(--control-finish) 58%, var(--panel-shadow));
-            box-shadow: 0 2px 3px #000a, inset 0 1px 1px #fff5;
+            content:""; position:absolute; left:-6px; right:-6px;
+            top:min(50%, var(--lever-position));
+            bottom:calc(100% - max(50%, var(--lever-position)));
+            background:linear-gradient(90deg,var(--panel-shadow),var(--panel-highlight) 36%,var(--panel-bg) 70%,var(--panel-shadow));
+            clip-path:polygon(var(--shaft-top-inset) 0,calc(100% - var(--shaft-top-inset)) 0,
+                calc(100% - var(--shaft-bottom-inset)) 100%,var(--shaft-bottom-inset) 100%);
+            border-radius:3px;
         }
         .magnify-lever input {
             --lever-knob: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--seam-accent), white 55%) 0%, var(--seam-accent) 32%, color-mix(in srgb, var(--seam-accent), black 30%) 65%, color-mix(in srgb, var(--seam-accent), black 68%) 100%);
@@ -383,7 +363,7 @@
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
-            transform: scale(1);
+            transform: scale(var(--lever-knob-scale));
         }
         .magnify-lever input::-moz-range-thumb {
             box-sizing: border-box;
@@ -393,7 +373,7 @@
             border-radius: 50%;
             background: var(--lever-knob);
             box-shadow: 0 3px 4px #0009;
-            transform: scale(1);
+            transform: scale(var(--lever-knob-scale));
         }
         .magnify-lever input:disabled { opacity: .45; cursor: default; }
         /* Emoji toggle states (The Dude, 16 Dec 2026): resting = normal, lit = illuminated, dim = faded */
@@ -441,13 +421,12 @@
         .horizontal-lever input::-webkit-slider-runnable-track { height:32px; }
         .horizontal-lever input::-webkit-slider-thumb { margin:4px 0 0; }
         .horizontal-lever .magnify-lever-shaft::after {
-            top: calc(50% - 4px);
-            bottom: auto;
-            height: 8px;
-            left: min(50%, var(--lever-position));
-            right: calc(100% - max(50%, var(--lever-position)));
-            width: auto;
-            background: linear-gradient(var(--panel-shadow), var(--panel-highlight) 32%, var(--panel-bg) 70%, var(--panel-shadow));
+            top:-6px; bottom:-6px;
+            left:min(50%, var(--lever-position));
+            right:calc(100% - max(50%, var(--lever-position)));
+            background:linear-gradient(var(--panel-shadow),var(--panel-highlight) 36%,var(--panel-bg) 70%,var(--panel-shadow));
+            clip-path:polygon(0 var(--shaft-left-inset),100% var(--shaft-right-inset),
+                100% calc(100% - var(--shaft-right-inset)),0 calc(100% - var(--shaft-left-inset)));
         }
         #speedBay { flex:0 0 182px; }
         #themeCorner { display:flex; margin-left:auto; align-items:center; gap:6px; }
@@ -1478,11 +1457,21 @@
             if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
         });
 
-        // Only the position changes: the rod and knob keep their dimensions.
+        // The shaft endpoint follows the native 24px slider thumb's actual centre.
+        // Width and ball size change together to suggest depth, without a deforming fade.
         function syncLever(slider, track, horizontal) {
-            const span = Number(slider.max) - Number(slider.min);
-            const travel = span ? Math.max(0, Math.min(1, (Number(slider.value) - Number(slider.min)) / span)) : 0.5;
-            track.style.setProperty("--lever-position", `${100 * (1 - travel)}%`);
+            const span=Number(slider.max)-Number(slider.min);
+            const travel=span?Math.max(0,Math.min(1,(Number(slider.value)-Number(slider.min))/span)):0.5;
+            const length=horizontal?track.clientWidth:track.clientHeight;
+            const position=12+(horizontal?travel:1-travel)*Math.max(0,length-24);
+            const depth=Math.pow(Math.sin(Math.PI*travel),0.8);
+            const wide=6-4*depth;
+            track.style.setProperty("--lever-position",position+"px");
+            track.style.setProperty("--lever-knob-scale",String(1+0.35*depth));
+            track.style.setProperty("--shaft-top-inset",(position>length/2?wide:6)+"px");
+            track.style.setProperty("--shaft-bottom-inset",(position>length/2?6:wide)+"px");
+            track.style.setProperty("--shaft-left-inset",(position>length/2?6:wide)+"px");
+            track.style.setProperty("--shaft-right-inset",(position>length/2?wide:6)+"px");
         }
 
         function updateSpeedLever() {
