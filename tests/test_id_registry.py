@@ -16,4 +16,15 @@ class T(unittest.TestCase):
         self.assertEqual(missing[:5], [], 'beats without an ID')
         for r in beats: self.assertIn(r['story id'], stories)
         self.assertEqual(len(load('identity_drift_v1.csv')), 0, 'a beat now groups into a different story than its registry entry')
+    def test_rerun_changes_nothing(self):
+        # Rerunning the allocation on a copy of the registries must add no IDs, report no drift and leave every registry row unchanged.
+        import shutil, subprocess, sys, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for n in ('story_ids_v1.csv', 'beat_ids_v1.csv'): shutil.copy(ROOT + '/docs/migration/' + n, tmp + '/' + n)
+            env = dict(os.environ, GL_MIG_DIR=tmp)
+            r = subprocess.run([sys.executable, '-I', ROOT + '/scripts/story_register_v1.py'], capture_output=True, text=True, env=env, cwd=ROOT)
+            self.assertEqual(r.returncode, 0, r.stderr[-500:])
+            self.assertIn('new story IDs 0 new beat IDs 0 drift 0', r.stdout)
+            for n in ('story_ids_v1.csv', 'beat_ids_v1.csv'):
+                self.assertEqual(open(tmp + '/' + n, 'rb').read(), open(ROOT + '/docs/migration/' + n, 'rb').read(), n + ' changed on a rerun')
 if __name__ == '__main__': unittest.main()

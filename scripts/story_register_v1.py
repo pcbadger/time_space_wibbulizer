@@ -48,7 +48,7 @@ for b in beats:
     groups.setdefault((b['_s'], k, sub, f), []).append(b)
 counter = collections.Counter(); rows = []; cross = []
 # Persistent registries (The Dude, 19 Dec 2026): IDs are allocated once and never change when this script is rerun.
-MIG = ROOT + '/docs/migration'
+MIG = os.environ.get('GL_MIG_DIR') or (ROOT + '/docs/migration')   # tests point this at a temporary copy
 def load(p):
     return list(csv.DictReader(open(p, encoding='utf-8-sig'))) if os.path.exists(p) else []
 story_reg = {r['match key']: r for r in load(MIG + '/story_ids_v1.csv')}
@@ -94,12 +94,12 @@ with open(MIG + '/beat_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh
     w.writerows(beat_reg.values())
 with open(MIG + '/identity_drift_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['legacy beat id', 'story id in the registry (kept)', 'story id the grouping now gives']); w.writerows(drift)
-os.makedirs(ROOT + '/docs/migration', exist_ok=True)
-with open(ROOT + '/docs/migration/story_register_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+os.makedirs(MIG, exist_ok=True)
+with open(MIG + '/story_register_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['story id (provisional)', 'story title', 'series', 'beats', 'Doctors or groups', 'media', 'check']); w.writerows(rows)
-with open(ROOT + '/docs/migration/beat_story_crosswalk_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+with open(MIG + '/beat_story_crosswalk_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['beat id (legacy)', 'file', 'beat title', 'story id', 'beat id (new)']); w.writerows(cross)
-with open(ROOT + '/docs/migration/story_register_check_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+with open(MIG + '/story_register_check_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['story id (provisional)', 'story title', 'series', 'beats', 'Doctors or groups', 'media', 'check']); w.writerows([r for r in rows if r[6]])
 print('new story IDs', len(new_story), 'new beat IDs', len(new_beat), 'drift', len(drift))
 print(len(beats), 'beats ->', len(rows), 'stories', dict(counter), 'flagged', sum(1 for r in rows if r[6]))
