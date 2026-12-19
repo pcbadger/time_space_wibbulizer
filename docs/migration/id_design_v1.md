@@ -1,4 +1,4 @@
-# Story and beat ID design v1 (draft, nothing here is permanent until The Dude approves)
+# Story and beat ID design v1
 
 ## Story IDs
 - Format: series prefix, a hyphen and a 5-digit number, for example DW-00001. The number carries no meaning.
@@ -14,7 +14,8 @@
 - Legacy beat IDs (NEW-1-052, row1036/r171Four and so on) are kept forever in `beat_story_crosswalk_v1.csv` as immutable lookup keys. The `/r…` rows that are second rows for the same beat map to the same new ID.
 - Editor-created beats (GL-…) get IDs in the same way.
 
-## Status
-- Provisional story IDs and the legacy crosswalk exist (`story_register_v1.csv`, `beat_story_crosswalk_v1.csv`).
-- Checked stories are recorded in `story_checks_v1.csv` so they are not flagged again.
-- Not done, awaiting approval: allocating permanent story IDs, allocating beat IDs, migrating the app to the new IDs.
+## Status (19 Dec 2026)
+- IDs are allocated: `story_ids_v1.csv` (5,853 stories) and `beat_ids_v1.csv` (7,319 beats, BT-000001 onward). `scripts/story_register_v1.py` reads them and only adds IDs for new stories and beats; rerunning never changes an existing ID.
+- If the grouping would now put a beat in a different story than its registry entry, the registry entry is kept and the beat is listed in `identity_drift_v1.csv` until a row in `identity_changes_v1.csv` authorises the move. `tests/test_id_registry.py` fails on any beat without an ID and on any drift.
+- RT, MT, K9 and Adric under CA are still my proposals.
+- Not done: putting the new IDs into data/*.json and the app, retiring legacy IDs in the app.
