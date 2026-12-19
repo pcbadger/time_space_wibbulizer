@@ -1068,7 +1068,7 @@
         "masterRow": "First Doctor #43",
         "masterGroup": "First Doctor",
         "masterOrder": 25,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "MD-1-STREP"
@@ -1081,7 +1081,8 @@
         "sceneLabel": "1st Doctor — Short Trips: Repercussions",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.media"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
@@ -2017,7 +2018,7 @@
         "masterRow": "First Doctor #59",
         "masterGroup": "First Doctor",
         "masterOrder": 41,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [
           "P31-0924-ESFirstD"
@@ -2027,6 +2028,9 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Quinnis\" and \"The Test of Time\" in the master order",
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -2219,7 +2223,7 @@
         "masterRow": "First Doctor #40",
         "masterGroup": "First Doctor",
         "masterOrder": 22,
-        "media": "Audio",
+        "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "NEW-1-090"
@@ -2238,7 +2242,8 @@
           "v2.dateBeforeCorrection",
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.media"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
@@ -8410,7 +8415,7 @@
         "masterRow": "First Doctor #194",
         "masterGroup": "First Doctor",
         "masterOrder": 165,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -8419,6 +8424,9 @@
         "dateSource": "fan wiki | listing: White Man's Burden (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3860443; match: title+media",
         "multiDoctorStory": true,
         "notes": "wiki page \"White Man's Burden (short story)\" (Tardis-categories-20261214101510.xml rev 3860443); infobox doctor: Fifth Doctor; provisional: page is for a different Doctor than this row (same title and media)",
+        "corrected": [
+          "v2.media"
+        ],
         "pass2Cast": "fan wiki | listing: White Man's Burden (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3860443; match: title+media",
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "day",
@@ -14665,7 +14673,7 @@
         "masterRow": "First Doctor #388",
         "masterGroup": "First Doctor",
         "masterOrder": 270,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "NEW-1-078"
@@ -14676,6 +14684,9 @@
         "dateSource": "fan wiki | listing: Do You Smell Carrots? (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3826935; match: title+media",
         "multiDoctorStory": true,
         "notes": "wiki page \"Do You Smell Carrots? (short story)\" (Tardis-categories-20261214101510.xml rev 3826935); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -15079,7 +15090,7 @@
         "masterRow": "First Doctor #9",
         "masterGroup": "First Doctor",
         "masterOrder": 284,
-        "media": "Prose",
+        "media": "Novel",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "matched: title+media",
@@ -15089,6 +15100,9 @@
         "notes": "removed beat NEW-1-082 (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "masterOrderBeforeMove": 9,
         "interludeMove": "blank cast",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -15382,7 +15396,7 @@
         "masterRow": "First Doctor #18",
         "masterGroup": "First Doctor",
         "masterOrder": 290,
-        "media": "Audio",
+        "media": "Novel",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "matched: title",
@@ -15394,7 +15408,8 @@
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.media"
         ],
         "masterOrderBeforeMove": 18,
         "interludeMove": "blank cast",
@@ -15950,47 +15965,6 @@
       "mainlineOrder": 326
     },
     {
-      "id": "V2-FIRSTD-0119",
-      "era": "Other",
-      "title": "Doctor Who Evergreen",
-      "doctor": "1st Doctor",
-      "category": "untelevised",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
-      "year": 1468.0,
-      "yearLabel": "~1468 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised",
-        "massacre-interlude"
-      ],
-      "v2": {
-        "masterRow": "First Doctor #119",
-        "masterGroup": "First Doctor",
-        "masterOrder": 303,
-        "media": "Other",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Tick-Tock World\" and \"Return to Skaro\" in the master order",
-        "multiDoctorStory": true,
-        "masterOrderBeforeMove": 119,
-        "interludeMove": "blank cast",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "mainDoctor": null,
-        "timelineBase": 327,
-        "timelineIndex": 1
-      },
-      "mainlineOrder": 327
-    },
-    {
       "id": "V2-FIRSTD-0124",
       "era": "Novel",
       "title": "Campaign",
@@ -16025,10 +15999,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 328,
+        "timelineBase": 327,
         "timelineIndex": 1
       },
-      "mainlineOrder": 328
+      "mainlineOrder": 327
     },
     {
       "id": "V2-FIRSTD-0146",
@@ -16065,11 +16039,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 329,
+        "timelineBase": 328,
         "timelineIndex": 1
       },
       "monsters": "Judoon",
-      "mainlineOrder": 329
+      "mainlineOrder": 328
     },
     {
       "id": "V2-FIRSTD-0147",
@@ -16105,10 +16079,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 330,
+        "timelineBase": 329,
         "timelineIndex": 1
       },
-      "mainlineOrder": 330
+      "mainlineOrder": 329
     },
     {
       "id": "NEW-1-022/r304Firs",
@@ -16142,7 +16116,7 @@
         "masterRow": "First Doctor #304",
         "masterGroup": "First Doctor",
         "masterOrder": 327,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "NEW-1-022"
@@ -16152,6 +16126,9 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NEW-1-022",
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "masterOrderBeforeMove": 304,
         "interludeMove": "blank cast",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -16159,11 +16136,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 331,
+        "timelineBase": 330,
         "priorPersonalOrder": 246,
         "timelineIndex": 1
       },
-      "mainlineOrder": 331
+      "mainlineOrder": 330
     },
     {
       "id": "V2-FIRSTD-0168",
@@ -16199,10 +16176,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 332,
+        "timelineBase": 331,
         "timelineIndex": 1
       },
-      "mainlineOrder": 332
+      "mainlineOrder": 331
     },
     {
       "id": "V2-FIRSTD-0204",
@@ -16241,10 +16218,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 333,
+        "timelineBase": 332,
         "timelineIndex": 1
       },
-      "mainlineOrder": 333
+      "mainlineOrder": 332
     },
     {
       "id": "NEW-1-040",
@@ -16296,11 +16273,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 334,
+        "timelineBase": 333,
         "priorPersonalOrder": 247,
         "timelineIndex": 1
       },
-      "mainlineOrder": 334
+      "mainlineOrder": 333
     },
     {
       "id": "NEW-1-052",
@@ -16352,11 +16329,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 335,
+        "timelineBase": 334,
         "priorPersonalOrder": 248,
         "timelineIndex": 1
       },
-      "mainlineOrder": 335
+      "mainlineOrder": 334
     },
     {
       "id": "V2-FIRSTD-0248",
@@ -16392,10 +16369,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 336,
+        "timelineBase": 335,
         "timelineIndex": 1
       },
-      "mainlineOrder": 336
+      "mainlineOrder": 335
     },
     {
       "id": "V2-FIRSTD-0260",
@@ -16433,10 +16410,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 337,
+        "timelineBase": 336,
         "timelineIndex": 1
       },
-      "mainlineOrder": 337
+      "mainlineOrder": 336
     },
     {
       "id": "V2-FIRSTD-0267",
@@ -16473,10 +16450,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 338,
+        "timelineBase": 337,
         "timelineIndex": 1
       },
-      "mainlineOrder": 338
+      "mainlineOrder": 337
     },
     {
       "id": "V2-FIRSTD-0284",
@@ -16518,12 +16495,12 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 339,
+        "timelineBase": 338,
         "timelineIndex": 1
       },
       "foes": "The Master / Missy",
       "monsters": "Cybermen; Time Lords",
-      "mainlineOrder": 339
+      "mainlineOrder": 338
     },
     {
       "id": "V2-FIRSTD-0289",
@@ -16559,10 +16536,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 340,
+        "timelineBase": 339,
         "timelineIndex": 1
       },
-      "mainlineOrder": 340
+      "mainlineOrder": 339
     },
     {
       "id": "V2-FIRSTD-0291",
@@ -16600,10 +16577,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 341,
+        "timelineBase": 340,
         "timelineIndex": 1
       },
-      "mainlineOrder": 341
+      "mainlineOrder": 340
     },
     {
       "id": "V2-FIRSTD-0292",
@@ -16641,10 +16618,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 342,
+        "timelineBase": 341,
         "timelineIndex": 1
       },
-      "mainlineOrder": 342
+      "mainlineOrder": 341
     },
     {
       "id": "NEW-1-052/r382Firs",
@@ -16692,11 +16669,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 343,
+        "timelineBase": 342,
         "priorPersonalOrder": 248,
         "timelineIndex": 1
       },
-      "mainlineOrder": 343
+      "mainlineOrder": 342
     },
     {
       "id": "V2-FIRSTD-0295",
@@ -16733,10 +16710,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 344,
+        "timelineBase": 343,
         "timelineIndex": 1
       },
-      "mainlineOrder": 344
+      "mainlineOrder": 343
     },
     {
       "id": "NEW-1-077",
@@ -16785,11 +16762,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 345,
+        "timelineBase": 344,
         "priorPersonalOrder": 249,
         "timelineIndex": 1
       },
-      "mainlineOrder": 345
+      "mainlineOrder": 344
     },
     {
       "id": "NEW-1-095",
@@ -16839,11 +16816,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 346,
+        "timelineBase": 345,
         "priorPersonalOrder": 250,
         "timelineIndex": 1
       },
-      "mainlineOrder": 346
+      "mainlineOrder": 345
     },
     {
       "id": "NEW-1-096",
@@ -16893,12 +16870,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 347,
+        "timelineBase": 346,
         "priorPersonalOrder": 251,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 347
+      "mainlineOrder": 346
     },
     {
       "id": "V2-FIRSTD-0299",
@@ -16934,10 +16911,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 348,
+        "timelineBase": 347,
         "timelineIndex": 1
       },
-      "mainlineOrder": 348
+      "mainlineOrder": 347
     },
     {
       "id": "V2-FIRSTD-0300",
@@ -16973,10 +16950,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 349,
+        "timelineBase": 348,
         "timelineIndex": 1
       },
-      "mainlineOrder": 349
+      "mainlineOrder": 348
     },
     {
       "id": "V2-FIRSTD-0302",
@@ -17019,10 +16996,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 350,
+        "timelineBase": 349,
         "timelineIndex": 1
       },
-      "mainlineOrder": 350
+      "mainlineOrder": 349
     },
     {
       "id": "NEW-1-097",
@@ -17077,12 +17054,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 351,
+        "timelineBase": 350,
         "priorPersonalOrder": 252,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 351
+      "mainlineOrder": 350
     },
     {
       "id": "NEW-1-192",
@@ -17130,11 +17107,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 352,
+        "timelineBase": 351,
         "priorPersonalOrder": 253,
         "timelineIndex": 1
       },
-      "mainlineOrder": 352
+      "mainlineOrder": 351
     },
     {
       "id": "NEW-1-119",
@@ -17178,11 +17155,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 353,
+        "timelineBase": 352,
         "priorPersonalOrder": 254,
         "timelineIndex": 1
       },
-      "mainlineOrder": 353
+      "mainlineOrder": 352
     },
     {
       "id": "NEW-1-125",
@@ -17234,11 +17211,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 354,
+        "timelineBase": 353,
         "priorPersonalOrder": 255,
         "timelineIndex": 1
       },
-      "mainlineOrder": 354
+      "mainlineOrder": 353
     },
     {
       "id": "NEW-1-126",
@@ -17285,11 +17262,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 355,
+        "timelineBase": 354,
         "priorPersonalOrder": 256,
         "timelineIndex": 1
       },
-      "mainlineOrder": 355
+      "mainlineOrder": 354
     },
     {
       "id": "COM-CM01-0001-01",
@@ -17342,11 +17319,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 356,
+        "timelineBase": 355,
         "priorPersonalOrder": 257,
         "timelineIndex": 1
       },
-      "mainlineOrder": 356
+      "mainlineOrder": 355
     },
     {
       "id": "COM-CM01-0001-02",
@@ -17397,11 +17374,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 357,
+        "timelineBase": 356,
         "priorPersonalOrder": 258,
         "timelineIndex": 1
       },
-      "mainlineOrder": 357
+      "mainlineOrder": 356
     },
     {
       "id": "COM-CM01-0002-03",
@@ -17450,11 +17427,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 358,
+        "timelineBase": 357,
         "priorPersonalOrder": 259,
         "timelineIndex": 1
       },
-      "mainlineOrder": 358
+      "mainlineOrder": 357
     },
     {
       "id": "COM-CM01-0002-01",
@@ -17509,11 +17486,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 359,
+        "timelineBase": 358,
         "priorPersonalOrder": 260,
         "timelineIndex": 1
       },
-      "mainlineOrder": 359
+      "mainlineOrder": 358
     },
     {
       "id": "COM-CM01-0002-02",
@@ -17560,11 +17537,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 360,
+        "timelineBase": 359,
         "priorPersonalOrder": 261,
         "timelineIndex": 1
       },
-      "mainlineOrder": 360
+      "mainlineOrder": 359
     },
     {
       "id": "COM-CM01-0002-04",
@@ -17612,11 +17589,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 361,
+        "timelineBase": 360,
         "priorPersonalOrder": 262,
         "timelineIndex": 1
       },
-      "mainlineOrder": 361
+      "mainlineOrder": 360
     },
     {
       "id": "COM-CM01-0002-05",
@@ -17665,11 +17642,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 362,
+        "timelineBase": 361,
         "priorPersonalOrder": 263,
         "timelineIndex": 1
       },
-      "mainlineOrder": 362
+      "mainlineOrder": 361
     },
     {
       "id": "COM-CM01-0003-01",
@@ -17719,11 +17696,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 363,
+        "timelineBase": 362,
         "priorPersonalOrder": 264,
         "timelineIndex": 1
       },
-      "mainlineOrder": 363
+      "mainlineOrder": 362
     },
     {
       "id": "V2-FIRSTD-0316",
@@ -17760,10 +17737,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 364,
+        "timelineBase": 363,
         "timelineIndex": 1
       },
-      "mainlineOrder": 364
+      "mainlineOrder": 363
     },
     {
       "id": "V2-FIRSTD-0317",
@@ -17800,10 +17777,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 365,
+        "timelineBase": 364,
         "timelineIndex": 1
       },
-      "mainlineOrder": 365
+      "mainlineOrder": 364
     },
     {
       "id": "COM-CM01-0004-01",
@@ -17849,12 +17826,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 366,
+        "timelineBase": 365,
         "priorPersonalOrder": 265,
         "timelineIndex": 1
       },
       "monsters": "Zarbi",
-      "mainlineOrder": 366
+      "mainlineOrder": 365
     },
     {
       "id": "COM-CM01-0005-01",
@@ -17906,11 +17883,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 367,
+        "timelineBase": 366,
         "priorPersonalOrder": 266,
         "timelineIndex": 1
       },
-      "mainlineOrder": 367
+      "mainlineOrder": 366
     },
     {
       "id": "COM-CM01-0005-02",
@@ -17958,11 +17935,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 368,
+        "timelineBase": 367,
         "priorPersonalOrder": 267,
         "timelineIndex": 1
       },
-      "mainlineOrder": 368
+      "mainlineOrder": 367
     },
     {
       "id": "V2-FIRSTD-0320",
@@ -18002,10 +17979,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 369,
+        "timelineBase": 368,
         "timelineIndex": 1
       },
-      "mainlineOrder": 369
+      "mainlineOrder": 368
     },
     {
       "id": "COM-CM03-0002-01",
@@ -18053,11 +18030,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 370,
+        "timelineBase": 369,
         "priorPersonalOrder": 268,
         "timelineIndex": 1
       },
-      "mainlineOrder": 370
+      "mainlineOrder": 369
     },
     {
       "id": "NEW-1-102",
@@ -18103,11 +18080,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 371,
+        "timelineBase": 370,
         "priorPersonalOrder": 269,
         "timelineIndex": 1
       },
-      "mainlineOrder": 371
+      "mainlineOrder": 370
     },
     {
       "id": "NEW-1-103",
@@ -18154,11 +18131,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 372,
+        "timelineBase": 371,
         "priorPersonalOrder": 270,
         "timelineIndex": 1
       },
-      "mainlineOrder": 372
+      "mainlineOrder": 371
     },
     {
       "id": "V2-FIRSTD-0323",
@@ -18194,10 +18171,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 373,
+        "timelineBase": 372,
         "timelineIndex": 1
       },
-      "mainlineOrder": 373
+      "mainlineOrder": 372
     },
     {
       "id": "COM-CM03-0003-02",
@@ -18248,11 +18225,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 374,
+        "timelineBase": 373,
         "priorPersonalOrder": 271,
         "timelineIndex": 1
       },
-      "mainlineOrder": 374
+      "mainlineOrder": 373
     },
     {
       "id": "NEW-1-104",
@@ -18300,11 +18277,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 375,
+        "timelineBase": 374,
         "priorPersonalOrder": 272,
         "timelineIndex": 1
       },
-      "mainlineOrder": 375
+      "mainlineOrder": 374
     },
     {
       "id": "NEW-1-105",
@@ -18348,11 +18325,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 376,
+        "timelineBase": 375,
         "priorPersonalOrder": 273,
         "timelineIndex": 1
       },
-      "mainlineOrder": 376
+      "mainlineOrder": 375
     },
     {
       "id": "NEW-1-106",
@@ -18397,11 +18374,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 377,
+        "timelineBase": 376,
         "priorPersonalOrder": 274,
         "timelineIndex": 1
       },
-      "mainlineOrder": 377
+      "mainlineOrder": 376
     },
     {
       "id": "NEW-1-107",
@@ -18447,11 +18424,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 378,
+        "timelineBase": 377,
         "priorPersonalOrder": 275,
         "timelineIndex": 1
       },
-      "mainlineOrder": 378
+      "mainlineOrder": 377
     },
     {
       "id": "COM-CM01-0007-01",
@@ -18497,11 +18474,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 379,
+        "timelineBase": 378,
         "priorPersonalOrder": 276,
         "timelineIndex": 1
       },
-      "mainlineOrder": 379
+      "mainlineOrder": 378
     },
     {
       "id": "V2-FIRSTD-0330",
@@ -18539,10 +18516,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 380,
+        "timelineBase": 379,
         "timelineIndex": 1
       },
-      "mainlineOrder": 380
+      "mainlineOrder": 379
     },
     {
       "id": "COM-CM01-0008-01",
@@ -18587,11 +18564,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 381,
+        "timelineBase": 380,
         "priorPersonalOrder": 277,
         "timelineIndex": 1
       },
-      "mainlineOrder": 381
+      "mainlineOrder": 380
     },
     {
       "id": "NEW-1-108",
@@ -18638,11 +18615,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 382,
+        "timelineBase": 381,
         "priorPersonalOrder": 278,
         "timelineIndex": 1
       },
-      "mainlineOrder": 382
+      "mainlineOrder": 381
     },
     {
       "id": "COM-CM03-0008-02",
@@ -18694,11 +18671,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 383,
+        "timelineBase": 382,
         "priorPersonalOrder": 279,
         "timelineIndex": 1
       },
-      "mainlineOrder": 383
+      "mainlineOrder": 382
     },
     {
       "id": "V2-FIRSTD-0333",
@@ -18734,10 +18711,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 384,
+        "timelineBase": 383,
         "timelineIndex": 1
       },
-      "mainlineOrder": 384
+      "mainlineOrder": 383
     },
     {
       "id": "NEW-1-109",
@@ -18782,11 +18759,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 385,
+        "timelineBase": 384,
         "priorPersonalOrder": 280,
         "timelineIndex": 1
       },
-      "mainlineOrder": 385
+      "mainlineOrder": 384
     },
     {
       "id": "V2-FIRSTD-0337",
@@ -18825,10 +18802,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 386,
+        "timelineBase": 385,
         "timelineIndex": 1
       },
-      "mainlineOrder": 386
+      "mainlineOrder": 385
     },
     {
       "id": "NEW-1-110",
@@ -18872,11 +18849,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 387,
+        "timelineBase": 386,
         "priorPersonalOrder": 281,
         "timelineIndex": 1
       },
-      "mainlineOrder": 387
+      "mainlineOrder": 386
     },
     {
       "id": "COM-CM03-0011-01",
@@ -18921,11 +18898,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 388,
+        "timelineBase": 387,
         "priorPersonalOrder": 282,
         "timelineIndex": 1
       },
-      "mainlineOrder": 388
+      "mainlineOrder": 387
     },
     {
       "id": "COM-CM01-0019-01",
@@ -18970,11 +18947,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 389,
+        "timelineBase": 388,
         "priorPersonalOrder": 283,
         "timelineIndex": 1
       },
-      "mainlineOrder": 389
+      "mainlineOrder": 388
     },
     {
       "id": "NEW-1-116",
@@ -19020,11 +18997,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 390,
+        "timelineBase": 389,
         "priorPersonalOrder": 284,
         "timelineIndex": 1
       },
-      "mainlineOrder": 390
+      "mainlineOrder": 389
     },
     {
       "id": "NEW-1-111",
@@ -19068,11 +19045,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 391,
+        "timelineBase": 390,
         "priorPersonalOrder": 285,
         "timelineIndex": 1
       },
-      "mainlineOrder": 391
+      "mainlineOrder": 390
     },
     {
       "id": "NEW-1-112",
@@ -19118,11 +19095,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 392,
+        "timelineBase": 391,
         "priorPersonalOrder": 286,
         "timelineIndex": 1
       },
-      "mainlineOrder": 392
+      "mainlineOrder": 391
     },
     {
       "id": "COM-2-TVC16",
@@ -19168,10 +19145,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 393,
+        "timelineBase": 392,
         "timelineIndex": 1
       },
-      "mainlineOrder": 393
+      "mainlineOrder": 392
     },
     {
       "id": "COM-CM01-0013-01",
@@ -19217,11 +19194,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 394,
+        "timelineBase": 393,
         "priorPersonalOrder": 287,
         "timelineIndex": 1
       },
-      "mainlineOrder": 394
+      "mainlineOrder": 393
     },
     {
       "id": "COM-CM01-0014-01",
@@ -19266,11 +19243,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 395,
+        "timelineBase": 394,
         "priorPersonalOrder": 288,
         "timelineIndex": 1
       },
-      "mainlineOrder": 395
+      "mainlineOrder": 394
     },
     {
       "id": "V2-FIRSTD-0347",
@@ -19307,10 +19284,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 396,
+        "timelineBase": 395,
         "timelineIndex": 1
       },
-      "mainlineOrder": 396
+      "mainlineOrder": 395
     },
     {
       "id": "V2-FIRSTD-0348",
@@ -19346,10 +19323,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 397,
+        "timelineBase": 396,
         "timelineIndex": 1
       },
-      "mainlineOrder": 397
+      "mainlineOrder": 396
     },
     {
       "id": "NEW-1-113",
@@ -19394,11 +19371,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 398,
+        "timelineBase": 397,
         "priorPersonalOrder": 289,
         "timelineIndex": 1
       },
-      "mainlineOrder": 398
+      "mainlineOrder": 397
     },
     {
       "id": "NEW-1-114",
@@ -19444,11 +19421,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 399,
+        "timelineBase": 398,
         "priorPersonalOrder": 290,
         "timelineIndex": 1
       },
-      "mainlineOrder": 399
+      "mainlineOrder": 398
     },
     {
       "id": "COM-CM01-0006-01",
@@ -19496,11 +19473,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 400,
+        "timelineBase": 399,
         "priorPersonalOrder": 291,
         "timelineIndex": 1
       },
-      "mainlineOrder": 400
+      "mainlineOrder": 399
     },
     {
       "id": "NEW-1-117",
@@ -19546,11 +19523,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 401,
+        "timelineBase": 400,
         "priorPersonalOrder": 292,
         "timelineIndex": 1
       },
-      "mainlineOrder": 401
+      "mainlineOrder": 400
     },
     {
       "id": "NEW-1-118",
@@ -19595,11 +19572,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 402,
+        "timelineBase": 401,
         "priorPersonalOrder": 293,
         "timelineIndex": 1
       },
-      "mainlineOrder": 402
+      "mainlineOrder": 401
     },
     {
       "id": "COM-2-TVC09",
@@ -19643,11 +19620,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 403,
+        "timelineBase": 402,
         "timelineIndex": 1
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 403
+      "mainlineOrder": 402
     },
     {
       "id": "NEW-1-101",
@@ -19694,11 +19671,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 404,
+        "timelineBase": 403,
         "priorPersonalOrder": 294,
         "timelineIndex": 1
       },
-      "mainlineOrder": 404
+      "mainlineOrder": 403
     },
     {
       "id": "NEW-1-115",
@@ -19744,11 +19721,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 405,
+        "timelineBase": 404,
         "priorPersonalOrder": 295,
         "timelineIndex": 1
       },
-      "mainlineOrder": 405
+      "mainlineOrder": 404
     },
     {
       "id": "ANN-66-01",
@@ -19806,11 +19783,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 406,
+        "timelineBase": 405,
         "priorPersonalOrder": 296,
         "timelineIndex": 1
       },
-      "mainlineOrder": 406
+      "mainlineOrder": 405
     },
     {
       "id": "ANN-66-02",
@@ -19869,12 +19846,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 407,
+        "timelineBase": 406,
         "priorPersonalOrder": 297,
         "timelineIndex": 1
       },
       "monsters": "Zarbi",
-      "mainlineOrder": 407
+      "mainlineOrder": 406
     },
     {
       "id": "ANN-66-03",
@@ -19935,11 +19912,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 408,
+        "timelineBase": 407,
         "priorPersonalOrder": 298,
         "timelineIndex": 1
       },
-      "mainlineOrder": 408
+      "mainlineOrder": 407
     },
     {
       "id": "ANN-66-04",
@@ -19999,12 +19976,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 409,
+        "timelineBase": 408,
         "priorPersonalOrder": 299,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 409
+      "mainlineOrder": 408
     },
     {
       "id": "ANN-66-06",
@@ -20062,11 +20039,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 410,
+        "timelineBase": 409,
         "priorPersonalOrder": 300,
         "timelineIndex": 1
       },
-      "mainlineOrder": 410
+      "mainlineOrder": 409
     },
     {
       "id": "ANN-66-07",
@@ -20127,12 +20104,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 411,
+        "timelineBase": 410,
         "priorPersonalOrder": 301,
         "timelineIndex": 1
       },
       "monsters": "Zarbi",
-      "mainlineOrder": 411
+      "mainlineOrder": 410
     },
     {
       "id": "ANN-67-01",
@@ -20190,11 +20167,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 412,
+        "timelineBase": 411,
         "priorPersonalOrder": 302,
         "timelineIndex": 1
       },
-      "mainlineOrder": 412
+      "mainlineOrder": 411
     },
     {
       "id": "ANN-67-02",
@@ -20252,11 +20229,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 413,
+        "timelineBase": 412,
         "priorPersonalOrder": 303,
         "timelineIndex": 1
       },
-      "mainlineOrder": 413
+      "mainlineOrder": 412
     },
     {
       "id": "V2-FIRSTD-0367",
@@ -20299,10 +20276,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 414,
+        "timelineBase": 413,
         "timelineIndex": 1
       },
-      "mainlineOrder": 414
+      "mainlineOrder": 413
     },
     {
       "id": "ANN-67-03",
@@ -20360,11 +20337,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 415,
+        "timelineBase": 414,
         "priorPersonalOrder": 304,
         "timelineIndex": 1
       },
-      "mainlineOrder": 415
+      "mainlineOrder": 414
     },
     {
       "id": "ANN-67-04",
@@ -20422,11 +20399,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 416,
+        "timelineBase": 415,
         "priorPersonalOrder": 305,
         "timelineIndex": 1
       },
-      "mainlineOrder": 416
+      "mainlineOrder": 415
     },
     {
       "id": "ANN-67-05",
@@ -20484,11 +20461,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 417,
+        "timelineBase": 416,
         "priorPersonalOrder": 306,
         "timelineIndex": 1
       },
-      "mainlineOrder": 417
+      "mainlineOrder": 416
     },
     {
       "id": "ANN-67-06",
@@ -20546,11 +20523,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 418,
+        "timelineBase": 417,
         "priorPersonalOrder": 307,
         "timelineIndex": 1
       },
-      "mainlineOrder": 418
+      "mainlineOrder": 417
     },
     {
       "id": "ANN-67-07",
@@ -20606,11 +20583,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 419,
+        "timelineBase": 418,
         "priorPersonalOrder": 308,
         "timelineIndex": 1
       },
-      "mainlineOrder": 419
+      "mainlineOrder": 418
     },
     {
       "id": "V2-FIRSTD-0375",
@@ -20648,10 +20625,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 420,
+        "timelineBase": 419,
         "timelineIndex": 1
       },
-      "mainlineOrder": 420
+      "mainlineOrder": 419
     },
     {
       "id": "V2-FIRSTD-0377",
@@ -20687,10 +20664,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 421,
+        "timelineBase": 420,
         "timelineIndex": 1
       },
-      "mainlineOrder": 421
+      "mainlineOrder": 420
     },
     {
       "id": "V2-FIRSTD-0378",
@@ -20733,10 +20710,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 422,
+        "timelineBase": 421,
         "timelineIndex": 1
       },
-      "mainlineOrder": 422
+      "mainlineOrder": 421
     },
     {
       "id": "V2-FIRSTD-0379",
@@ -20777,11 +20754,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 423,
+        "timelineBase": 422,
         "timelineIndex": 1
       },
       "friends": "River Song",
-      "mainlineOrder": 423
+      "mainlineOrder": 422
     },
     {
       "id": "NEW-1-191",
@@ -20828,11 +20805,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 424,
+        "timelineBase": 423,
         "priorPersonalOrder": 309,
         "timelineIndex": 1
       },
-      "mainlineOrder": 424
+      "mainlineOrder": 423
     },
     {
       "id": "NEW-1-148",
@@ -20880,11 +20857,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 425,
+        "timelineBase": 424,
         "priorPersonalOrder": 310,
         "timelineIndex": 1
       },
-      "mainlineOrder": 425
+      "mainlineOrder": 424
     },
     {
       "id": "NEW-1-006",
@@ -20936,11 +20913,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 426,
+        "timelineBase": 425,
         "priorPersonalOrder": 311,
         "timelineIndex": 1
       },
-      "mainlineOrder": 426
+      "mainlineOrder": 425
     },
     {
       "id": "NEW-1-006/r384Firs",
@@ -20993,11 +20970,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 427,
+        "timelineBase": 426,
         "priorPersonalOrder": 311,
         "timelineIndex": 1
       },
-      "mainlineOrder": 427
+      "mainlineOrder": 426
     },
     {
       "id": "AUD-1-113",
@@ -21042,11 +21019,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 428,
+        "timelineBase": 427,
         "priorPersonalOrder": 312,
         "timelineIndex": 1
       },
-      "mainlineOrder": 428
+      "mainlineOrder": 427
     },
     {
       "id": "MD-1-50th",
@@ -21111,12 +21088,12 @@
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
         "multiDoctorStory": true,
-        "timelineBase": 429,
+        "timelineBase": 428,
         "priorPersonalOrder": 313,
         "timelineIndex": 1,
         "orderRating": "high"
       },
-      "mainlineOrder": 429
+      "mainlineOrder": 428
     },
     {
       "id": "MD-1-50th/r310Firs",
@@ -21181,13 +21158,13 @@
         "placement": "deliberate",
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 430,
+        "timelineBase": 429,
         "priorPersonalOrder": 313,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 430
+      "mainlineOrder": 429
     },
     {
       "id": "21b1",
@@ -21235,12 +21212,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 431,
+        "timelineBase": 430,
         "priorPersonalOrder": 314,
         "timelineIndex": 1,
         "orderRating": "high"
       },
-      "mainlineOrder": 431
+      "mainlineOrder": 430
     },
     {
       "id": "V2-FIRSTD-0429",
@@ -21279,11 +21256,11 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 433,
+        "timelineBase": 432,
         "timelineIndex": 1
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 433
+      "mainlineOrder": 432
     },
     {
       "id": "PDA-27",
@@ -21336,12 +21313,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 434,
+        "timelineBase": 433,
         "priorPersonalOrder": 315,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 434
+      "mainlineOrder": 433
     },
     {
       "id": "22a",
@@ -21396,12 +21373,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 435,
+        "timelineBase": 434,
         "priorPersonalOrder": 316,
         "timelineIndex": 1,
         "orderRating": "high"
       },
-      "mainlineOrder": 435
+      "mainlineOrder": 434
     },
     {
       "id": "22b",
@@ -21449,12 +21426,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 436,
+        "timelineBase": 435,
         "priorPersonalOrder": 317,
         "timelineIndex": 1,
         "orderRating": "high"
       },
-      "mainlineOrder": 436
+      "mainlineOrder": 435
     },
     {
       "id": "AUD-1-085",
@@ -21498,11 +21475,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 437,
+        "timelineBase": 436,
         "priorPersonalOrder": 318,
         "timelineIndex": 1
       },
-      "mainlineOrder": 437
+      "mainlineOrder": 436
     },
     {
       "id": "23",
@@ -21550,12 +21527,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 438,
+        "timelineBase": 437,
         "priorPersonalOrder": 319,
         "timelineIndex": 1,
         "orderRating": "high"
       },
-      "mainlineOrder": 438
+      "mainlineOrder": 437
     },
     {
       "id": "24",
@@ -21603,12 +21580,12 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 439,
+        "timelineBase": 438,
         "priorPersonalOrder": 320,
         "timelineIndex": 1,
         "orderRating": "high"
       },
-      "mainlineOrder": 439
+      "mainlineOrder": 438
     },
     {
       "id": "AUD-1-090",
@@ -21652,11 +21629,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 440,
+        "timelineBase": 439,
         "priorPersonalOrder": 321,
         "timelineIndex": 1
       },
-      "mainlineOrder": 440
+      "mainlineOrder": 439
     },
     {
       "id": "AUD-1-084",
@@ -21697,11 +21674,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 441,
+        "timelineBase": 440,
         "priorPersonalOrder": 322,
         "timelineIndex": 1
       },
-      "mainlineOrder": 441
+      "mainlineOrder": 440
     },
     {
       "id": "NEW-1-031",
@@ -21749,11 +21726,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 442,
+        "timelineBase": 441,
         "priorPersonalOrder": 323,
         "timelineIndex": 1
       },
-      "mainlineOrder": 442
+      "mainlineOrder": 441
     },
     {
       "id": "AUD-1-087",
@@ -21794,11 +21771,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 443,
+        "timelineBase": 442,
         "priorPersonalOrder": 324,
         "timelineIndex": 1
       },
-      "mainlineOrder": 443
+      "mainlineOrder": 442
     },
     {
       "id": "NEW-1-030",
@@ -21852,11 +21829,11 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 444,
+        "timelineBase": 443,
         "priorPersonalOrder": 325,
         "timelineIndex": 1
       },
-      "mainlineOrder": 444
+      "mainlineOrder": 443
     },
     {
       "id": "V2-FIRSTD-0405",
@@ -21898,12 +21875,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 445,
+        "timelineBase": 444,
         "timelineIndex": 1
       },
       "friends": "Dodo Chaplet; Steven Taylor",
       "monsters": "Daleks",
-      "mainlineOrder": 445
+      "mainlineOrder": 444
     },
     {
       "id": "NEW-1-030/r421Firs",
@@ -21936,7 +21913,7 @@
         "masterRow": "First Doctor #421",
         "masterGroup": "First Doctor",
         "masterOrder": 427,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "NEW-1-030"
@@ -21946,16 +21923,19 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NEW-1-030",
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 446,
+        "timelineBase": 445,
         "priorPersonalOrder": 325,
         "timelineIndex": 1
       },
-      "mainlineOrder": 446
+      "mainlineOrder": 445
     },
     {
       "id": "NEW-1-037",
@@ -22004,11 +21984,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 447,
+        "timelineBase": 446,
         "priorPersonalOrder": 327,
         "timelineIndex": 1
       },
-      "mainlineOrder": 447
+      "mainlineOrder": 446
     },
     {
       "id": "PDA-44",
@@ -22061,11 +22041,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 448,
+        "timelineBase": 447,
         "priorPersonalOrder": 328,
         "timelineIndex": 1
       },
-      "mainlineOrder": 448
+      "mainlineOrder": 447
     },
     {
       "id": "AUD-1-088",
@@ -22109,11 +22089,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 449,
+        "timelineBase": 448,
         "priorPersonalOrder": 329,
         "timelineIndex": 1
       },
-      "mainlineOrder": 449
+      "mainlineOrder": 448
     },
     {
       "id": "AUD-1-086",
@@ -22160,11 +22140,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 450,
+        "timelineBase": 449,
         "priorPersonalOrder": 330,
         "timelineIndex": 1
       },
-      "mainlineOrder": 450
+      "mainlineOrder": 449
     },
     {
       "id": "AUD-1-089",
@@ -22208,11 +22188,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 451,
+        "timelineBase": 450,
         "priorPersonalOrder": 331,
         "timelineIndex": 1
       },
-      "mainlineOrder": 451
+      "mainlineOrder": 450
     },
     {
       "id": "25",
@@ -22261,13 +22241,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 452,
+        "timelineBase": 451,
         "priorPersonalOrder": 332,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 452
+      "mainlineOrder": 451
     },
     {
       "id": "AUD-1-093",
@@ -22311,11 +22291,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 453,
+        "timelineBase": 452,
         "priorPersonalOrder": 333,
         "timelineIndex": 1
       },
-      "mainlineOrder": 453
+      "mainlineOrder": 452
     },
     {
       "id": "V2-FIRSTD-0417",
@@ -22355,10 +22335,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 454,
+        "timelineBase": 453,
         "timelineIndex": 1
       },
-      "mainlineOrder": 454
+      "mainlineOrder": 453
     },
     {
       "id": "AUD-1-094",
@@ -22405,11 +22385,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 455,
+        "timelineBase": 454,
         "priorPersonalOrder": 334,
         "timelineIndex": 1
       },
-      "mainlineOrder": 455
+      "mainlineOrder": 454
     },
     {
       "id": "AUD-1-095",
@@ -22455,11 +22435,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 457,
+        "timelineBase": 456,
         "priorPersonalOrder": 335,
         "timelineIndex": 1
       },
-      "mainlineOrder": 457
+      "mainlineOrder": 456
     },
     {
       "id": "AUD-1-096",
@@ -22501,11 +22481,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 458,
+        "timelineBase": 457,
         "priorPersonalOrder": 336,
         "timelineIndex": 1
       },
-      "mainlineOrder": 458
+      "mainlineOrder": 457
     },
     {
       "id": "V2-FIRSTD-0422",
@@ -22545,10 +22525,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 459,
+        "timelineBase": 458,
         "timelineIndex": 1
       },
-      "mainlineOrder": 459
+      "mainlineOrder": 458
     },
     {
       "id": "V2-FIRSTD-0423",
@@ -22584,10 +22564,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 460,
+        "timelineBase": 459,
         "timelineIndex": 1
       },
-      "mainlineOrder": 460
+      "mainlineOrder": 459
     },
     {
       "id": "AUD-1-097",
@@ -22631,11 +22611,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 461,
+        "timelineBase": 460,
         "priorPersonalOrder": 337,
         "timelineIndex": 1
       },
-      "mainlineOrder": 461
+      "mainlineOrder": 460
     },
     {
       "id": "AUD-1-098",
@@ -22677,11 +22657,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 462,
+        "timelineBase": 461,
         "priorPersonalOrder": 338,
         "timelineIndex": 1
       },
-      "mainlineOrder": 462
+      "mainlineOrder": 461
     },
     {
       "id": "AUD-1-099",
@@ -22723,11 +22703,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 463,
+        "timelineBase": 462,
         "priorPersonalOrder": 339,
         "timelineIndex": 1
       },
-      "mainlineOrder": 463
+      "mainlineOrder": 462
     },
     {
       "id": "AUD-1-100",
@@ -22769,11 +22749,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 464,
+        "timelineBase": 463,
         "priorPersonalOrder": 340,
         "timelineIndex": 1
       },
-      "mainlineOrder": 464
+      "mainlineOrder": 463
     },
     {
       "id": "NEW-1-004",
@@ -22823,13 +22803,13 @@
         "placement": "deliberate",
         "mainDoctor": "7",
         "timelineStory": "screen/Dimensions in Time",
-        "timelineBase": 465,
+        "timelineBase": 464,
         "priorPersonalOrder": 341,
         "timelineIndex": 1
       },
       "friends": "Susan Foreman",
       "foes": "The Rani",
-      "mainlineOrder": 465
+      "mainlineOrder": 464
     },
     {
       "id": "NEW-1-024",
@@ -22877,11 +22857,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 466,
+        "timelineBase": 465,
         "priorPersonalOrder": 342,
         "timelineIndex": 1
       },
-      "mainlineOrder": 466
+      "mainlineOrder": 465
     },
     {
       "id": "NEW-1-036",
@@ -22927,11 +22907,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 467,
+        "timelineBase": 466,
         "priorPersonalOrder": 343,
         "timelineIndex": 1
       },
-      "mainlineOrder": 467
+      "mainlineOrder": 466
     },
     {
       "id": "DEC-2-6TH",
@@ -22973,11 +22953,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 468,
+        "timelineBase": 467,
         "timelineIndex": 1
       },
       "friends": "Dodo Chaplet",
-      "mainlineOrder": 468
+      "mainlineOrder": 467
     },
     {
       "id": "AUD-1-101a",
@@ -23028,12 +23008,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 469,
+        "timelineBase": 468,
         "priorPersonalOrder": 344,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 469
+      "mainlineOrder": 468
     },
     {
       "id": "AUD-1-101b",
@@ -23085,12 +23065,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 470,
+        "timelineBase": 469,
         "priorPersonalOrder": 345,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 470
+      "mainlineOrder": 469
     },
     {
       "id": "AUD-1-101c",
@@ -23141,12 +23121,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 471,
+        "timelineBase": 470,
         "priorPersonalOrder": 346,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 471
+      "mainlineOrder": 470
     },
     {
       "id": "AUD-1-101d",
@@ -23196,12 +23176,12 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 472,
+        "timelineBase": 471,
         "priorPersonalOrder": 347,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 472
+      "mainlineOrder": 471
     },
     {
       "id": "AUD-1-101e",
@@ -23251,12 +23231,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 473,
+        "timelineBase": 472,
         "priorPersonalOrder": 348,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 473
+      "mainlineOrder": 472
     },
     {
       "id": "AUD-1-101f",
@@ -23308,12 +23288,12 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 475,
+        "timelineBase": 474,
         "priorPersonalOrder": 349,
         "timelineIndex": 1
       },
       "monsters": "Daleks",
-      "mainlineOrder": 475
+      "mainlineOrder": 474
     },
     {
       "id": "VMA-11",
@@ -23364,11 +23344,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 476,
+        "timelineBase": 475,
         "priorPersonalOrder": 350,
         "timelineIndex": 1
       },
-      "mainlineOrder": 476
+      "mainlineOrder": 475
     },
     {
       "id": "26",
@@ -23417,13 +23397,13 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 477,
+        "timelineBase": 476,
         "priorPersonalOrder": 351,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 477
+      "mainlineOrder": 476
     },
     {
       "id": "AUD-1-102",
@@ -23466,11 +23446,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 478,
+        "timelineBase": 477,
         "priorPersonalOrder": 352,
         "timelineIndex": 1
       },
-      "mainlineOrder": 478
+      "mainlineOrder": 477
     },
     {
       "id": "NEW-1-120",
@@ -23513,11 +23493,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 479,
+        "timelineBase": 478,
         "priorPersonalOrder": 353,
         "timelineIndex": 1
       },
-      "mainlineOrder": 479
+      "mainlineOrder": 478
     },
     {
       "id": "27",
@@ -23572,12 +23552,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 480,
+        "timelineBase": 479,
         "priorPersonalOrder": 354,
         "timelineIndex": 1,
         "orderRating": "high"
       },
-      "mainlineOrder": 480
+      "mainlineOrder": 479
     },
     {
       "id": "V2-FIRSTD-0441",
@@ -23610,10 +23590,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 481,
+        "timelineBase": 480,
         "timelineIndex": 1
       },
-      "mainlineOrder": 481
+      "mainlineOrder": 480
     },
     {
       "id": "AUD-1-103",
@@ -23655,11 +23635,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 482,
+        "timelineBase": 481,
         "priorPersonalOrder": 355,
         "timelineIndex": 1
       },
-      "mainlineOrder": 482
+      "mainlineOrder": 481
     },
     {
       "id": "AUD-1-104",
@@ -23704,11 +23684,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 483,
+        "timelineBase": 482,
         "priorPersonalOrder": 356,
         "timelineIndex": 1
       },
-      "mainlineOrder": 483
+      "mainlineOrder": 482
     },
     {
       "id": "AUD-1-105",
@@ -23750,11 +23730,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 484,
+        "timelineBase": 483,
         "priorPersonalOrder": 357,
         "timelineIndex": 1
       },
-      "mainlineOrder": 484
+      "mainlineOrder": 483
     },
     {
       "id": "AUD-1-106",
@@ -23798,11 +23778,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 485,
+        "timelineBase": 484,
         "priorPersonalOrder": 358,
         "timelineIndex": 1
       },
-      "mainlineOrder": 485
+      "mainlineOrder": 484
     },
     {
       "id": "NEW-1-028",
@@ -23860,11 +23840,11 @@
         "placement": "default",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 486,
+        "timelineBase": 485,
         "priorPersonalOrder": 359,
         "timelineIndex": 1
       },
-      "mainlineOrder": 486
+      "mainlineOrder": 485
     },
     {
       "id": "NEW-1-028/r463Firs",
@@ -23899,7 +23879,7 @@
         "masterRow": "First Doctor #463",
         "masterGroup": "First Doctor",
         "masterOrder": 405,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "NEW-1-028"
@@ -23909,6 +23889,9 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NEW-1-028",
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "masterOrderBeforeMove": 463,
         "interludeMove": "blank cast",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -23916,11 +23899,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 487,
+        "timelineBase": 486,
         "priorPersonalOrder": 359,
         "timelineIndex": 1
       },
-      "mainlineOrder": 487
+      "mainlineOrder": 486
     },
     {
       "id": "NEW-1-153",
@@ -23970,11 +23953,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 488,
+        "timelineBase": 487,
         "priorPersonalOrder": 360,
         "timelineIndex": 1
       },
-      "mainlineOrder": 488
+      "mainlineOrder": 487
     },
     {
       "id": "NEW-1-067",
@@ -24020,11 +24003,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 489,
+        "timelineBase": 488,
         "priorPersonalOrder": 361,
         "timelineIndex": 1
       },
-      "mainlineOrder": 489
+      "mainlineOrder": 488
     },
     {
       "id": "PDA-54",
@@ -24077,11 +24060,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 490,
+        "timelineBase": 489,
         "priorPersonalOrder": 362,
         "timelineIndex": 1
       },
-      "mainlineOrder": 490
+      "mainlineOrder": 489
     },
     {
       "id": "AUD-1-107",
@@ -24131,11 +24114,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 491,
+        "timelineBase": 490,
         "priorPersonalOrder": 363,
         "timelineIndex": 1
       },
-      "mainlineOrder": 491
+      "mainlineOrder": 490
     },
     {
       "id": "AUD-1-107/r373Firs",
@@ -24181,11 +24164,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 492,
+        "timelineBase": 491,
         "priorPersonalOrder": 363,
         "timelineIndex": 1
       },
-      "mainlineOrder": 492
+      "mainlineOrder": 491
     },
     {
       "id": "28a",
@@ -24245,13 +24228,13 @@
         "placement": "deliberate",
         "mainDoctor": "1",
         "timelineStory": "screen/The Tenth Planet",
-        "timelineBase": 493,
+        "timelineBase": 492,
         "priorPersonalOrder": 364,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 493
+      "mainlineOrder": 492
     },
     {
       "id": "AUD-1-092",
@@ -24294,11 +24277,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 494,
+        "timelineBase": 493,
         "priorPersonalOrder": 365,
         "timelineIndex": 1
       },
-      "mainlineOrder": 494
+      "mainlineOrder": 493
     },
     {
       "id": "NEW-1-155",
@@ -24351,12 +24334,12 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 495,
+        "timelineBase": 494,
         "priorPersonalOrder": 366,
         "timelineIndex": 1
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 495
+      "mainlineOrder": 494
     },
     {
       "id": "V2-FIRSTD-0461",
@@ -24390,11 +24373,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 496,
+        "timelineBase": 495,
         "timelineIndex": 1
       },
       "friends": "Barbara Wright; Ian Chesterton; Susan Foreman",
-      "mainlineOrder": 496
+      "mainlineOrder": 495
     },
     {
       "id": "MD-1-TUAT-1",
@@ -24461,14 +24444,14 @@
         "placement": "deliberate",
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 497,
+        "timelineBase": 496,
         "priorPersonalOrder": 367,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 497
+      "mainlineOrder": 496
     },
     {
       "id": "MD-1-TUAT-1b",
@@ -24526,14 +24509,14 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 498,
+        "timelineBase": 497,
         "priorPersonalOrder": 368,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 498
+      "mainlineOrder": 497
     },
     {
       "id": "MD-1-TUAT-2",
@@ -24591,14 +24574,14 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 499,
+        "timelineBase": 498,
         "priorPersonalOrder": 369,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks",
-      "mainlineOrder": 499
+      "mainlineOrder": 498
     },
     {
       "id": "MD-1-TUAT-3",
@@ -24655,13 +24638,13 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 500,
+        "timelineBase": 499,
         "priorPersonalOrder": 370,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 500
+      "mainlineOrder": 499
     },
     {
       "id": "MD-1-TUAT-4",
@@ -24721,14 +24704,14 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 501,
+        "timelineBase": 500,
         "priorPersonalOrder": 371,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 501
+      "mainlineOrder": 500
     },
     {
       "id": "V2-FIRSTD-0468",
@@ -24777,12 +24760,12 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 502,
+        "timelineBase": 501,
         "timelineIndex": 1
       },
       "friends": "Ben Jackson; Polly Wright",
       "monsters": "Daleks",
-      "mainlineOrder": 502
+      "mainlineOrder": 501
     },
     {
       "id": "28b",
@@ -24839,13 +24822,13 @@
         "timelineStory": "screen/The Tenth Planet",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 503,
+        "timelineBase": 502,
         "priorPersonalOrder": 372,
         "timelineIndex": 1,
         "orderRating": "high"
       },
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 503
+      "mainlineOrder": 502
     },
     {
       "id": "NEW-1-045",
@@ -25293,7 +25276,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 432
+        "timelineBase": 431
       },
       "monsters": "Rutans"
     },
@@ -25338,7 +25321,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 456
+        "timelineBase": 455
       },
       "monsters": "Cyberleader"
     },
@@ -25392,7 +25375,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 474
+        "timelineBase": 473
       },
       "monsters": "Daleks"
     }

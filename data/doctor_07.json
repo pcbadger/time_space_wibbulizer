@@ -1698,7 +1698,7 @@
         "masterRow": "Seventh Doctor #38",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 38,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "MD-7-YB93"
@@ -1711,7 +1711,8 @@
         "sceneLabel": "7th Doctor — 1993 Yearbook",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.media"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
@@ -2179,7 +2180,7 @@
         "masterRow": "Seventh Doctor #49",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 49,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "MD-7-STREP",
@@ -2193,7 +2194,8 @@
         "sceneLabel": "7th Doctor — Short Trips: Repercussions",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.media"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
@@ -4832,7 +4834,7 @@
         "masterRow": "Seventh Doctor #103",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 103,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-0434"
@@ -4844,6 +4846,9 @@
         "notes": "date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
@@ -7403,7 +7408,7 @@
         "masterRow": "Seventh Doctor #161",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 161,
-        "media": "Prose",
+        "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "P31-1412",
@@ -7417,7 +7422,8 @@
         "sceneLabel": "7th Doctor & Ace",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.media"
         ],
         "pass2Cast": "fan wiki | listing: The Colony of Lies (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3836023; match: title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -15496,44 +15502,6 @@
       "mainlineOrder": 340
     },
     {
-      "id": "V2-SEVENT-0330",
-      "era": "Audio",
-      "title": "All-Consuming Fire",
-      "doctor": "7th Doctor",
-      "category": "audio",
-      "location": "Greater London — 221B Baker Street, London (1887)",
-      "y": 1.565,
-      "transit": "vortex",
-      "year": 1887.5,
-      "yearLabel": "~1888 CE (matched from JSON beat VNA-27a (2 candidates, first used); not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "audio"
-      ],
-      "v2": {
-        "masterRow": "Seventh Doctor #330",
-        "masterGroup": "Seventh Doctor",
-        "masterOrder": 330,
-        "media": "Audio",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat VNA-27a (3 candidates, first used)",
-        "dateStatus": "matched: Doctor+title",
-        "dateSource": "JSON beat VNA-27a (2 candidates, first used)",
-        "pass2Cast": "story text | listing: All Consuming Fire (medium differs: Audio) | level 3 | name counts (>=8): Bernice Summerfield 145, Ace 111",
-        "sceneAnalysis": "story level (scene not located)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 341,
-        "timelineIndex": 7
-      },
-      "friends": "Bernice Summerfield; Ace",
-      "mainlineOrder": 341
-    },
-    {
       "id": "row644",
       "era": "Audio • BF 13",
       "title": "The Shadow of the Scourge",
@@ -15573,11 +15541,11 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 342,
+        "timelineBase": 341,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 342
+      "mainlineOrder": 341
     },
     {
       "id": "COM-7-YB94",
@@ -15622,11 +15590,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 343,
+        "timelineBase": 342,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 343
+      "mainlineOrder": 342
     },
     {
       "id": "P31-0765",
@@ -15667,11 +15635,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 344,
+        "timelineBase": 343,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 344
+      "mainlineOrder": 343
     },
     {
       "id": "row673",
@@ -15712,11 +15680,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 345,
+        "timelineBase": 344,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 345
+      "mainlineOrder": 344
     },
     {
       "id": "V2-SEVENT-0335",
@@ -15755,10 +15723,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 346,
+        "timelineBase": 345,
         "timelineIndex": 7
       },
-      "mainlineOrder": 346
+      "mainlineOrder": 345
     },
     {
       "id": "P31-1012",
@@ -15796,10 +15764,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 347,
+        "timelineBase": 346,
         "timelineIndex": 7
       },
-      "mainlineOrder": 347
+      "mainlineOrder": 346
     },
     {
       "id": "P38-0003",
@@ -15844,10 +15812,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 348,
+        "timelineBase": 347,
         "timelineIndex": 7
       },
-      "mainlineOrder": 348
+      "mainlineOrder": 347
     },
     {
       "id": "P38-0003/r338Seve",
@@ -15872,7 +15840,7 @@
         "masterRow": "Seventh Doctor #338",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 338,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P38-0003"
@@ -15886,17 +15854,18 @@
         "multiDoctorStory": true,
         "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
         "corrected": [
-          "y"
+          "y",
+          "v2.media"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 349,
+        "timelineBase": 348,
         "timelineIndex": 7
       },
-      "mainlineOrder": 349
+      "mainlineOrder": 348
     },
     {
       "id": "row1738",
@@ -15937,11 +15906,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 350,
+        "timelineBase": 349,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 350
+      "mainlineOrder": 349
     },
     {
       "id": "VNA-28a",
@@ -15989,12 +15958,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 351,
+        "timelineBase": 350,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Romana I",
       "monsters": "Vampires",
-      "mainlineOrder": 351
+      "mainlineOrder": 350
     },
     {
       "id": "VNA-28b",
@@ -16037,12 +16006,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 352,
+        "timelineBase": 351,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Romana I",
       "monsters": "Vampires",
-      "mainlineOrder": 352
+      "mainlineOrder": 351
     },
     {
       "id": "VNA-29",
@@ -16084,12 +16053,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 353,
+        "timelineBase": 352,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
       "monsters": "Time Lords",
-      "mainlineOrder": 353
+      "mainlineOrder": 352
     },
     {
       "id": "VNA-30",
@@ -16134,13 +16103,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 354,
+        "timelineBase": 353,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
       "foes": "The Master / Missy",
       "monsters": "Daleks",
-      "mainlineOrder": 354
+      "mainlineOrder": 353
     },
     {
       "id": "VNA-31",
@@ -16181,11 +16150,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 355,
+        "timelineBase": 354,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 355
+      "mainlineOrder": 354
     },
     {
       "id": "VNA-32",
@@ -16226,12 +16195,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 356,
+        "timelineBase": 355,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 356
+      "mainlineOrder": 355
     },
     {
       "id": "VNA-33",
@@ -16271,11 +16240,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 357,
+        "timelineBase": 356,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 357
+      "mainlineOrder": 356
     },
     {
       "id": "P31-1280",
@@ -16314,10 +16283,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 358,
+        "timelineBase": 357,
         "timelineIndex": 7
       },
-      "mainlineOrder": 358
+      "mainlineOrder": 357
     },
     {
       "id": "VNA-34",
@@ -16361,11 +16330,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 359,
+        "timelineBase": 358,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 359
+      "mainlineOrder": 358
     },
     {
       "id": "VNA-35a",
@@ -16414,12 +16383,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 360,
+        "timelineBase": 359,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart",
       "monsters": "Daleks",
-      "mainlineOrder": 360
+      "mainlineOrder": 359
     },
     {
       "id": "SPL-VNA-35a-2",
@@ -16465,10 +16434,10 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 361,
+        "timelineBase": 360,
         "timelineIndex": 7
       },
-      "mainlineOrder": 361
+      "mainlineOrder": 360
     },
     {
       "id": "SPL-VNA-35a-3",
@@ -16514,10 +16483,10 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 362,
+        "timelineBase": 361,
         "timelineIndex": 7
       },
-      "mainlineOrder": 362
+      "mainlineOrder": 361
     },
     {
       "id": "VNA-35b",
@@ -16560,11 +16529,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 363,
+        "timelineBase": 362,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
-      "mainlineOrder": 363
+      "mainlineOrder": 362
     },
     {
       "id": "V2-SEVENT-0349",
@@ -16598,11 +16567,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 364,
+        "timelineBase": 363,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 364
+      "mainlineOrder": 363
     },
     {
       "id": "VNA-36",
@@ -16643,12 +16612,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 365,
+        "timelineBase": 364,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 365
+      "mainlineOrder": 364
     },
     {
       "id": "SPL-VNA-36-2",
@@ -16694,10 +16663,10 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 366,
+        "timelineBase": 365,
         "timelineIndex": 7
       },
-      "mainlineOrder": 366
+      "mainlineOrder": 365
     },
     {
       "id": "P31-0835",
@@ -16737,11 +16706,11 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 367,
+        "timelineBase": 366,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 367
+      "mainlineOrder": 366
     },
     {
       "id": "P31-0022",
@@ -16782,11 +16751,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 368,
+        "timelineBase": 367,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 368
+      "mainlineOrder": 367
     },
     {
       "id": "row492",
@@ -16830,11 +16799,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 369,
+        "timelineBase": 368,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 369
+      "mainlineOrder": 368
     },
     {
       "id": "VNA-37",
@@ -16879,12 +16848,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 370,
+        "timelineBase": 369,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield",
       "monsters": "Daleks",
-      "mainlineOrder": 370
+      "mainlineOrder": 369
     },
     {
       "id": "VNA-38",
@@ -16925,12 +16894,12 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 371,
+        "timelineBase": 370,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
       "monsters": "Time Lords",
-      "mainlineOrder": 371
+      "mainlineOrder": 370
     },
     {
       "id": "row1588",
@@ -16970,11 +16939,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 372,
+        "timelineBase": 371,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 372
+      "mainlineOrder": 371
     },
     {
       "id": "V2-SEVENT-0357",
@@ -17009,11 +16978,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 373,
+        "timelineBase": 372,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 373
+      "mainlineOrder": 372
     },
     {
       "id": "P31-1165",
@@ -17054,11 +17023,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 374,
+        "timelineBase": 373,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 374
+      "mainlineOrder": 373
     },
     {
       "id": "VNA-39",
@@ -17100,12 +17069,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 375,
+        "timelineBase": 374,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Cybermen; Draconians; Zygons; Time Lords; Ogrons",
-      "mainlineOrder": 375
+      "mainlineOrder": 374
     },
     {
       "id": "V2-SEVENT-0360",
@@ -17142,12 +17111,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 376,
+        "timelineBase": 375,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Roz Forrester; Chris Cwej",
       "monsters": "Daleks; Cybermen; Draconians; Zygons; Time Lords; Ogrons",
-      "mainlineOrder": 376
+      "mainlineOrder": 375
     },
     {
       "id": "VNA-40",
@@ -17188,12 +17157,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 377,
+        "timelineBase": 376,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Cybermen; Draconians; Time Lords; Vampires",
-      "mainlineOrder": 377
+      "mainlineOrder": 376
     },
     {
       "id": "VNA-41",
@@ -17234,11 +17203,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 378,
+        "timelineBase": 377,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
-      "mainlineOrder": 378
+      "mainlineOrder": 377
     },
     {
       "id": "VNA-42a",
@@ -17287,12 +17256,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 379,
+        "timelineBase": 378,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Ogrons",
-      "mainlineOrder": 379
+      "mainlineOrder": 378
     },
     {
       "id": "VNA-42b",
@@ -17336,12 +17305,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 380,
+        "timelineBase": 379,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Ogrons",
-      "mainlineOrder": 380
+      "mainlineOrder": 379
     },
     {
       "id": "VNA-43",
@@ -17382,12 +17351,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 381,
+        "timelineBase": 380,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart; Chris Cwej; Melanie Bush; Roz Forrester",
       "monsters": "Daleks; Silurians; Time Lords",
-      "mainlineOrder": 381
+      "mainlineOrder": 380
     },
     {
       "id": "VNA-44",
@@ -17429,12 +17398,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 382,
+        "timelineBase": 381,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Cybermen; Sontarans; Silurians; Time Lords",
-      "mainlineOrder": 382
+      "mainlineOrder": 381
     },
     {
       "id": "P31-0948",
@@ -17473,11 +17442,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 383,
+        "timelineBase": 382,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej",
-      "mainlineOrder": 383
+      "mainlineOrder": 382
     },
     {
       "id": "VNA-45",
@@ -17518,12 +17487,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 384,
+        "timelineBase": 383,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Sontarans; Rutans; Time Lords; Ogrons",
-      "mainlineOrder": 384
+      "mainlineOrder": 383
     },
     {
       "id": "VNA-46",
@@ -17566,11 +17535,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 385,
+        "timelineBase": 384,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Melanie Bush; Roz Forrester",
-      "mainlineOrder": 385
+      "mainlineOrder": 384
     },
     {
       "id": "VNA-47",
@@ -17611,12 +17580,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 386,
+        "timelineBase": 385,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "foes": "The Master / Missy",
-      "mainlineOrder": 386
+      "mainlineOrder": 385
     },
     {
       "id": "VNA-48",
@@ -17657,12 +17626,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 387,
+        "timelineBase": 386,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks",
-      "mainlineOrder": 387
+      "mainlineOrder": 386
     },
     {
       "id": "VNA-49",
@@ -17707,12 +17676,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 388,
+        "timelineBase": 387,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 388
+      "mainlineOrder": 387
     },
     {
       "id": "VNA-50",
@@ -17756,13 +17725,13 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 389,
+        "timelineBase": 388,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart; Chris Cwej; Romana I; Romana II; Roz Forrester",
       "foes": "The Master / Missy",
       "monsters": "Daleks; Ice Warriors; Silurians; Time Lords",
-      "mainlineOrder": 389
+      "mainlineOrder": 388
     },
     {
       "id": "VNA-51",
@@ -17804,13 +17773,13 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 390,
+        "timelineBase": 389,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Ice Warriors; Vampires",
       "foes": "Sutekh",
-      "mainlineOrder": 390
+      "mainlineOrder": 389
     },
     {
       "id": "P31-0888",
@@ -17851,11 +17820,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 391,
+        "timelineBase": 390,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
-      "mainlineOrder": 391
+      "mainlineOrder": 390
     },
     {
       "id": "P31-0900",
@@ -17896,11 +17865,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 392,
+        "timelineBase": 391,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej",
-      "mainlineOrder": 392
+      "mainlineOrder": 391
     },
     {
       "id": "row253",
@@ -17940,11 +17909,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 393,
+        "timelineBase": 392,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
-      "mainlineOrder": 393
+      "mainlineOrder": 392
     },
     {
       "id": "row254",
@@ -17985,11 +17954,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 394,
+        "timelineBase": 393,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
-      "mainlineOrder": 394
+      "mainlineOrder": 393
     },
     {
       "id": "row255",
@@ -18029,11 +17998,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 395,
+        "timelineBase": 394,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
-      "mainlineOrder": 395
+      "mainlineOrder": 394
     },
     {
       "id": "row256",
@@ -18075,11 +18044,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 396,
+        "timelineBase": 395,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
-      "mainlineOrder": 396
+      "mainlineOrder": 395
     },
     {
       "id": "VNA-52",
@@ -18123,12 +18092,12 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 397,
+        "timelineBase": 396,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Cybermen; Time Lords",
-      "mainlineOrder": 397
+      "mainlineOrder": 396
     },
     {
       "id": "VNA-53",
@@ -18169,12 +18138,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 398,
+        "timelineBase": 397,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Time Lords; Ogrons",
-      "mainlineOrder": 398
+      "mainlineOrder": 397
     },
     {
       "id": "SPL-VNA-53-2",
@@ -18220,10 +18189,10 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 399,
+        "timelineBase": 398,
         "timelineIndex": 7
       },
-      "mainlineOrder": 399
+      "mainlineOrder": 398
     },
     {
       "id": "SPL-VNA-53-3",
@@ -18269,10 +18238,10 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 400,
+        "timelineBase": 399,
         "timelineIndex": 7
       },
-      "mainlineOrder": 400
+      "mainlineOrder": 399
     },
     {
       "id": "V2-SEVENT-0382",
@@ -18294,7 +18263,7 @@
         "masterRow": "Seventh Doctor #382",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 382,
-        "media": "Audio",
+        "media": "Novel",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "matched: title",
@@ -18306,59 +18275,17 @@
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.media"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 401,
+        "timelineBase": 400,
         "timelineIndex": 7
       },
-      "mainlineOrder": 401
-    },
-    {
-      "id": "V2-SEVENT-0383",
-      "era": "Audio",
-      "title": "Cold Fusion",
-      "doctor": "7th Doctor",
-      "category": "audio",
-      "location": "Planet — Human Colony Ice World (2592 CE)",
-      "y": 11.43,
-      "transit": "vortex",
-      "year": 2592.0,
-      "yearLabel": "~2592 CE (matched from JSON beat VMA-29; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "audio"
-      ],
-      "v2": {
-        "masterRow": "Seventh Doctor #383",
-        "masterGroup": "Seventh Doctor",
-        "masterOrder": 383,
-        "media": "Audio",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title",
-        "locationSource": "JSON beat VMA-29 (2 candidates, first used)",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat VMA-29",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
-        "lowConfidence": true,
-        "multiDoctorStory": true,
-        "pass2Cast": "story text | listing: Cold Fusion | level 3 | name counts (>=8) in the story text",
-        "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 402,
-        "timelineIndex": 7
-      },
-      "friends": "Chris Cwej; Roz Forrester",
-      "foes": "The Master / Missy",
-      "mainlineOrder": 402
+      "mainlineOrder": 400
     },
     {
       "id": "P31-1342",
@@ -18403,12 +18330,12 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 403,
+        "timelineBase": 401,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
       "foes": "The Master / Missy",
-      "mainlineOrder": 403
+      "mainlineOrder": 401
     },
     {
       "id": "VNA-54",
@@ -18451,11 +18378,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 404,
+        "timelineBase": 402,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
-      "mainlineOrder": 404
+      "mainlineOrder": 402
     },
     {
       "id": "SPL-VNA-54-2",
@@ -18501,10 +18428,10 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 405,
+        "timelineBase": 403,
         "timelineIndex": 7
       },
-      "mainlineOrder": 405
+      "mainlineOrder": 403
     },
     {
       "id": "SPL-VNA-54-3",
@@ -18550,10 +18477,10 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 406,
+        "timelineBase": 404,
         "timelineIndex": 7
       },
-      "mainlineOrder": 406
+      "mainlineOrder": 404
     },
     {
       "id": "SPL-VNA-54-4",
@@ -18599,10 +18526,10 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 407,
+        "timelineBase": 405,
         "timelineIndex": 7
       },
-      "mainlineOrder": 407
+      "mainlineOrder": 405
     },
     {
       "id": "VNA-55",
@@ -18645,53 +18572,12 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 408,
+        "timelineBase": 406,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 408
-    },
-    {
-      "id": "V2-SEVENT-0387",
-      "era": "Audio",
-      "title": "Damaged Goods",
-      "doctor": "7th Doctor",
-      "category": "audio",
-      "location": "Greater London — 1987 Housing Estate",
-      "y": 1.62,
-      "transit": "vortex",
-      "year": 1987.54,
-      "yearLabel": "17 July 1987 CE (text: \"The year is 1987\"; first dated chapter 17 July 1987)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "pass 2 (story text)",
-      "flags": [
-        "audio"
-      ],
-      "v2": {
-        "masterRow": "Seventh Doctor #387",
-        "masterGroup": "Seventh Doctor",
-        "masterOrder": 387,
-        "media": "Audio",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: Doctor+title",
-        "locationSource": "JSON beat VNA-55",
-        "dateStatus": "pass 2: story text",
-        "dateSource": "story text | listing: Damaged Goods (New Adventures novel) | level 3 | private text file (epub, not in git); quote in the label",
-        "notes": "novel text; this row is the Big Finish audio adaptation (medium differs)",
-        "pass2Cast": "story text | listing: Damaged Goods (medium differs: Audio) | level 3 | name counts (>=8): Chris Cwej 267, Roz Forrester 250",
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: Damaged Goods (audio story); text: adaptation: prose text of the same Doctor (audio beat)",
-        "datePrecision": "day",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 409,
-        "timelineIndex": 7
-      },
-      "friends": "Chris Cwej; Roz Forrester",
-      "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 409
+      "mainlineOrder": 406
     },
     {
       "id": "VNA-56",
@@ -18732,12 +18618,12 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 410,
+        "timelineBase": 407,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Ice Warriors; Time Lords; Vampires; Ogrons",
-      "mainlineOrder": 410
+      "mainlineOrder": 407
     },
     {
       "id": "V2-SEVENT-0389",
@@ -18771,10 +18657,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 411,
+        "timelineBase": 408,
         "timelineIndex": 7
       },
-      "mainlineOrder": 411
+      "mainlineOrder": 408
     },
     {
       "id": "VNA-57",
@@ -18817,11 +18703,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 412,
+        "timelineBase": 409,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Peri Brown; Roz Forrester",
-      "mainlineOrder": 412
+      "mainlineOrder": 409
     },
     {
       "id": "P31-0847",
@@ -18865,11 +18751,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 413,
+        "timelineBase": 410,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej",
-      "mainlineOrder": 413
+      "mainlineOrder": 410
     },
     {
       "id": "SS-7-SOTE",
@@ -18914,10 +18800,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 414,
+        "timelineBase": 411,
         "timelineIndex": 7
       },
-      "mainlineOrder": 414
+      "mainlineOrder": 411
     },
     {
       "id": "P31-0895",
@@ -18961,11 +18847,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 415,
+        "timelineBase": 412,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej",
-      "mainlineOrder": 415
+      "mainlineOrder": 412
     },
     {
       "id": "P31-1205",
@@ -19006,11 +18892,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 416,
+        "timelineBase": 413,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej",
-      "mainlineOrder": 416
+      "mainlineOrder": 413
     },
     {
       "id": "VNA-58",
@@ -19050,11 +18936,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 417,
+        "timelineBase": 414,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
-      "mainlineOrder": 417
+      "mainlineOrder": 414
     },
     {
       "id": "VNA-59",
@@ -19099,12 +18985,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 418,
+        "timelineBase": 415,
         "timelineIndex": 7
       },
       "friends": "Chris Cwej; Roz Forrester",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 418
+      "mainlineOrder": 415
     },
     {
       "id": "SS-7-12DOC",
@@ -19148,10 +19034,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 419,
+        "timelineBase": 416,
         "timelineIndex": 7
       },
-      "mainlineOrder": 419
+      "mainlineOrder": 416
     },
     {
       "id": "SS-7-15D",
@@ -19195,10 +19081,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 420,
+        "timelineBase": 417,
         "timelineIndex": 7
       },
-      "mainlineOrder": 420
+      "mainlineOrder": 417
     },
     {
       "id": "VNA-60",
@@ -19239,13 +19125,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 421,
+        "timelineBase": 418,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Chris Cwej; Romana I; Roz Forrester",
       "foes": "The Master / Missy",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 421
+      "mainlineOrder": 418
     },
     {
       "id": "row1736",
@@ -19291,10 +19177,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 423,
+        "timelineBase": 420,
         "timelineIndex": 7
       },
-      "mainlineOrder": 423
+      "mainlineOrder": 420
     },
     {
       "id": "row267",
@@ -19334,10 +19220,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 424,
+        "timelineBase": 421,
         "timelineIndex": 7
       },
-      "mainlineOrder": 424
+      "mainlineOrder": 421
     },
     {
       "id": "V2-SEVENT-0403",
@@ -19374,10 +19260,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 425,
+        "timelineBase": 422,
         "timelineIndex": 7
       },
-      "mainlineOrder": 425
+      "mainlineOrder": 422
     },
     {
       "id": "row1519",
@@ -19421,10 +19307,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 426,
+        "timelineBase": 423,
         "timelineIndex": 7
       },
-      "mainlineOrder": 426
+      "mainlineOrder": 423
     },
     {
       "id": "row1519/r405Seve",
@@ -19466,10 +19352,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 427,
+        "timelineBase": 424,
         "timelineIndex": 7
       },
-      "mainlineOrder": 427
+      "mainlineOrder": 424
     },
     {
       "id": "row482",
@@ -19514,11 +19400,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 428,
+        "timelineBase": 425,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 428
+      "mainlineOrder": 425
     },
     {
       "id": "row691",
@@ -19560,11 +19446,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 429,
+        "timelineBase": 426,
         "timelineIndex": 7
       },
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 429
+      "mainlineOrder": 426
     },
     {
       "id": "P31-0883",
@@ -19604,10 +19490,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 430,
+        "timelineBase": 427,
         "timelineIndex": 7
       },
-      "mainlineOrder": 430
+      "mainlineOrder": 427
     },
     {
       "id": "row700",
@@ -19648,10 +19534,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 431,
+        "timelineBase": 428,
         "timelineIndex": 7
       },
-      "mainlineOrder": 431
+      "mainlineOrder": 428
     },
     {
       "id": "P31-0956",
@@ -19696,10 +19582,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 432,
+        "timelineBase": 429,
         "timelineIndex": 7
       },
-      "mainlineOrder": 432
+      "mainlineOrder": 429
     },
     {
       "id": "P31-0956/r411Seve",
@@ -19724,7 +19610,7 @@
         "masterRow": "Seventh Doctor #411",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 411,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-0956"
@@ -19734,16 +19620,19 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Harvest\" and \"Night Thoughts\" in the master order",
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 433,
+        "timelineBase": 430,
         "timelineIndex": 7
       },
-      "mainlineOrder": 433
+      "mainlineOrder": 430
     },
     {
       "id": "P31-0955",
@@ -19783,10 +19672,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 434,
+        "timelineBase": 431,
         "timelineIndex": 7
       },
-      "mainlineOrder": 434
+      "mainlineOrder": 431
     },
     {
       "id": "row707",
@@ -19833,10 +19722,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 435,
+        "timelineBase": 432,
         "timelineIndex": 7
       },
-      "mainlineOrder": 435
+      "mainlineOrder": 432
     },
     {
       "id": "row707/r414Seve",
@@ -19882,11 +19771,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 436,
+        "timelineBase": 433,
         "timelineIndex": 7
       },
       "friends": "Melanie Bush",
-      "mainlineOrder": 436
+      "mainlineOrder": 433
     },
     {
       "id": "row708",
@@ -19930,11 +19819,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 437,
+        "timelineBase": 434,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 437
+      "mainlineOrder": 434
     },
     {
       "id": "P31-0984",
@@ -19977,10 +19866,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 438,
+        "timelineBase": 435,
         "timelineIndex": 7
       },
-      "mainlineOrder": 438
+      "mainlineOrder": 435
     },
     {
       "id": "row905",
@@ -20019,11 +19908,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 439,
+        "timelineBase": 436,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 439
+      "mainlineOrder": 436
     },
     {
       "id": "row906",
@@ -20063,11 +19952,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 440,
+        "timelineBase": 437,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 440
+      "mainlineOrder": 437
     },
     {
       "id": "row713",
@@ -20110,11 +19999,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 441,
+        "timelineBase": 438,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 441
+      "mainlineOrder": 438
     },
     {
       "id": "V2-SEVENT-0420",
@@ -20154,10 +20043,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 442,
+        "timelineBase": 439,
         "timelineIndex": 7
       },
-      "mainlineOrder": 442
+      "mainlineOrder": 439
     },
     {
       "id": "row717",
@@ -20195,10 +20084,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 443,
+        "timelineBase": 440,
         "timelineIndex": 7
       },
-      "mainlineOrder": 443
+      "mainlineOrder": 440
     },
     {
       "id": "row724",
@@ -20238,10 +20127,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 444,
+        "timelineBase": 441,
         "timelineIndex": 7
       },
-      "mainlineOrder": 444
+      "mainlineOrder": 441
     },
     {
       "id": "row730",
@@ -20281,11 +20170,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 445,
+        "timelineBase": 442,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 445
+      "mainlineOrder": 442
     },
     {
       "id": "P31-1090",
@@ -20325,11 +20214,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 446,
+        "timelineBase": 443,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 446
+      "mainlineOrder": 443
     },
     {
       "id": "V2-SEVENT-0425",
@@ -20366,10 +20255,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 447,
+        "timelineBase": 444,
         "timelineIndex": 7
       },
-      "mainlineOrder": 447
+      "mainlineOrder": 444
     },
     {
       "id": "row746",
@@ -20414,10 +20303,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 448,
+        "timelineBase": 445,
         "timelineIndex": 7
       },
-      "mainlineOrder": 448
+      "mainlineOrder": 445
     },
     {
       "id": "row746/r427Seve",
@@ -20459,10 +20348,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 449,
+        "timelineBase": 446,
         "timelineIndex": 7
       },
-      "mainlineOrder": 449
+      "mainlineOrder": 446
     },
     {
       "id": "row755",
@@ -20502,11 +20391,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 450,
+        "timelineBase": 447,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 450
+      "mainlineOrder": 447
     },
     {
       "id": "row925",
@@ -20552,11 +20441,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 451,
+        "timelineBase": 448,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 451
+      "mainlineOrder": 448
     },
     {
       "id": "row959",
@@ -20597,11 +20486,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 452,
+        "timelineBase": 449,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 452
+      "mainlineOrder": 449
     },
     {
       "id": "row960",
@@ -20642,11 +20531,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 453,
+        "timelineBase": 450,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 453
+      "mainlineOrder": 450
     },
     {
       "id": "row767",
@@ -20687,11 +20576,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 454,
+        "timelineBase": 451,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 454
+      "mainlineOrder": 451
     },
     {
       "id": "row768",
@@ -20731,11 +20620,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 455,
+        "timelineBase": 452,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 455
+      "mainlineOrder": 452
     },
     {
       "id": "row769",
@@ -20779,11 +20668,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 456,
+        "timelineBase": 453,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 456
+      "mainlineOrder": 453
     },
     {
       "id": "row770",
@@ -20824,11 +20713,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 457,
+        "timelineBase": 454,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 457
+      "mainlineOrder": 454
     },
     {
       "id": "row775",
@@ -20871,11 +20760,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 458,
+        "timelineBase": 455,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 458
+      "mainlineOrder": 455
     },
     {
       "id": "row776",
@@ -20916,12 +20805,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 459,
+        "timelineBase": 456,
         "timelineIndex": 7
       },
       "friends": "Ace",
       "monsters": "Daleks",
-      "mainlineOrder": 459
+      "mainlineOrder": 456
     },
     {
       "id": "row777",
@@ -20964,11 +20853,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 460,
+        "timelineBase": 457,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 460
+      "mainlineOrder": 457
     },
     {
       "id": "row798",
@@ -21010,11 +20899,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 461,
+        "timelineBase": 458,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 461
+      "mainlineOrder": 458
     },
     {
       "id": "row799",
@@ -21058,11 +20947,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 462,
+        "timelineBase": 459,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 462
+      "mainlineOrder": 459
     },
     {
       "id": "row800",
@@ -21103,11 +20992,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 463,
+        "timelineBase": 460,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 463
+      "mainlineOrder": 460
     },
     {
       "id": "P31-1042",
@@ -21149,12 +21038,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 464,
+        "timelineBase": 461,
         "timelineIndex": 7
       },
       "friends": "Ace",
       "monsters": "Daleks",
-      "mainlineOrder": 464
+      "mainlineOrder": 461
     },
     {
       "id": "row811",
@@ -21194,10 +21083,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 465,
+        "timelineBase": 462,
         "timelineIndex": 7
       },
-      "mainlineOrder": 465
+      "mainlineOrder": 462
     },
     {
       "id": "row816",
@@ -21240,10 +21129,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 466,
+        "timelineBase": 463,
         "timelineIndex": 7
       },
-      "mainlineOrder": 466
+      "mainlineOrder": 463
     },
     {
       "id": "row817",
@@ -21283,10 +21172,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 467,
+        "timelineBase": 464,
         "timelineIndex": 7
       },
-      "mainlineOrder": 467
+      "mainlineOrder": 464
     },
     {
       "id": "row535",
@@ -21326,10 +21215,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 468,
+        "timelineBase": 465,
         "timelineIndex": 7
       },
-      "mainlineOrder": 468
+      "mainlineOrder": 465
     },
     {
       "id": "row827",
@@ -21372,11 +21261,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 469,
+        "timelineBase": 466,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 469
+      "mainlineOrder": 466
     },
     {
       "id": "row828",
@@ -21419,11 +21308,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 470,
+        "timelineBase": 467,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 470
+      "mainlineOrder": 467
     },
     {
       "id": "row829",
@@ -21464,11 +21353,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 471,
+        "timelineBase": 468,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 471
+      "mainlineOrder": 468
     },
     {
       "id": "row849",
@@ -21509,11 +21398,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 472,
+        "timelineBase": 469,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 472
+      "mainlineOrder": 469
     },
     {
       "id": "row860",
@@ -21557,11 +21446,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 473,
+        "timelineBase": 470,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 473
+      "mainlineOrder": 470
     },
     {
       "id": "row861",
@@ -21603,11 +21492,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 474,
+        "timelineBase": 471,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 474
+      "mainlineOrder": 471
     },
     {
       "id": "row862",
@@ -21648,11 +21537,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 475,
+        "timelineBase": 472,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 475
+      "mainlineOrder": 472
     },
     {
       "id": "row878",
@@ -21692,11 +21581,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 476,
+        "timelineBase": 473,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 476
+      "mainlineOrder": 473
     },
     {
       "id": "row879",
@@ -21736,11 +21625,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 477,
+        "timelineBase": 474,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 477
+      "mainlineOrder": 474
     },
     {
       "id": "row880",
@@ -21780,11 +21669,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 478,
+        "timelineBase": 475,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 478
+      "mainlineOrder": 475
     },
     {
       "id": "row881",
@@ -21825,12 +21714,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 479,
+        "timelineBase": 476,
         "timelineIndex": 7
       },
       "friends": "Ace",
       "monsters": "Draconians",
-      "mainlineOrder": 479
+      "mainlineOrder": 476
     },
     {
       "id": "row888",
@@ -21874,11 +21763,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 480,
+        "timelineBase": 477,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 480
+      "mainlineOrder": 477
     },
     {
       "id": "CM17-0012",
@@ -21918,12 +21807,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 481,
+        "timelineBase": 478,
         "timelineIndex": 7
       },
       "foes": "Ace",
       "monsters": "Cybermen",
-      "mainlineOrder": 481
+      "mainlineOrder": 478
     },
     {
       "id": "row889",
@@ -21964,11 +21853,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 482,
+        "timelineBase": 479,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 482
+      "mainlineOrder": 479
     },
     {
       "id": "row890",
@@ -22013,11 +21902,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 483,
+        "timelineBase": 480,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 483
+      "mainlineOrder": 480
     },
     {
       "id": "row907",
@@ -22061,11 +21950,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 484,
+        "timelineBase": 481,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 484
+      "mainlineOrder": 481
     },
     {
       "id": "row908",
@@ -22106,11 +21995,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 485,
+        "timelineBase": 482,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 485
+      "mainlineOrder": 482
     },
     {
       "id": "row909",
@@ -22152,12 +22041,12 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 486,
+        "timelineBase": 483,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
       "monsters": "Silurians",
-      "mainlineOrder": 486
+      "mainlineOrder": 483
     },
     {
       "id": "V2-SEVENT-0465",
@@ -22192,10 +22081,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 487,
+        "timelineBase": 484,
         "timelineIndex": 7
       },
-      "mainlineOrder": 487
+      "mainlineOrder": 484
     },
     {
       "id": "row921",
@@ -22234,11 +22123,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 488,
+        "timelineBase": 485,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 488
+      "mainlineOrder": 485
     },
     {
       "id": "row922",
@@ -22279,11 +22168,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 489,
+        "timelineBase": 486,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 489
+      "mainlineOrder": 486
     },
     {
       "id": "row923",
@@ -22324,11 +22213,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 490,
+        "timelineBase": 487,
         "timelineIndex": 7
       },
       "friends": "Ace; Melanie Bush",
-      "mainlineOrder": 490
+      "mainlineOrder": 487
     },
     {
       "id": "P31-0889",
@@ -22368,10 +22257,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 491,
+        "timelineBase": 488,
         "timelineIndex": 7
       },
-      "mainlineOrder": 491
+      "mainlineOrder": 488
     },
     {
       "id": "MD-7-50th-A/r470Seve",
@@ -22426,12 +22315,12 @@
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
         "multiDoctorStory": true,
-        "timelineBase": 492,
+        "timelineBase": 489,
         "timelineIndex": 7,
         "orderRating": "high"
       },
       "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 492
+      "mainlineOrder": 489
     },
     {
       "id": "row1506",
@@ -22474,10 +22363,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 493,
+        "timelineBase": 490,
         "timelineIndex": 7
       },
-      "mainlineOrder": 493
+      "mainlineOrder": 490
     },
     {
       "id": "row677",
@@ -22521,10 +22410,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 494,
+        "timelineBase": 491,
         "timelineIndex": 7
       },
-      "mainlineOrder": 494
+      "mainlineOrder": 491
     },
     {
       "id": "row681",
@@ -22571,11 +22460,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 495,
+        "timelineBase": 492,
         "timelineIndex": 7
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 495
+      "mainlineOrder": 492
     },
     {
       "id": "P31-0877",
@@ -22615,10 +22504,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 496,
+        "timelineBase": 493,
         "timelineIndex": 7
       },
-      "mainlineOrder": 496
+      "mainlineOrder": 493
     },
     {
       "id": "row268",
@@ -22656,10 +22545,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 497,
+        "timelineBase": 494,
         "timelineIndex": 7
       },
-      "mainlineOrder": 497
+      "mainlineOrder": 494
     },
     {
       "id": "P31-1037",
@@ -22698,10 +22587,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 498,
+        "timelineBase": 495,
         "timelineIndex": 7
       },
-      "mainlineOrder": 498
+      "mainlineOrder": 495
     },
     {
       "id": "row736",
@@ -22740,10 +22629,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 499,
+        "timelineBase": 496,
         "timelineIndex": 7
       },
-      "mainlineOrder": 499
+      "mainlineOrder": 496
     },
     {
       "id": "row739",
@@ -22781,10 +22670,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 500,
+        "timelineBase": 497,
         "timelineIndex": 7
       },
-      "mainlineOrder": 500
+      "mainlineOrder": 497
     },
     {
       "id": "P31-1147",
@@ -22823,10 +22712,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 501,
+        "timelineBase": 498,
         "timelineIndex": 7
       },
-      "mainlineOrder": 501
+      "mainlineOrder": 498
     },
     {
       "id": "row758",
@@ -22865,10 +22754,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 502,
+        "timelineBase": 499,
         "timelineIndex": 7
       },
-      "mainlineOrder": 502
+      "mainlineOrder": 499
     },
     {
       "id": "row759",
@@ -22911,10 +22800,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 503,
+        "timelineBase": 500,
         "timelineIndex": 7
       },
-      "mainlineOrder": 503
+      "mainlineOrder": 500
     },
     {
       "id": "P31-1154",
@@ -22953,10 +22842,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 504,
+        "timelineBase": 501,
         "timelineIndex": 7
       },
-      "mainlineOrder": 504
+      "mainlineOrder": 501
     },
     {
       "id": "row762",
@@ -22998,11 +22887,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 505,
+        "timelineBase": 502,
         "timelineIndex": 7
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 505
+      "mainlineOrder": 502
     },
     {
       "id": "row1483",
@@ -23042,11 +22931,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 506,
+        "timelineBase": 503,
         "timelineIndex": 7
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 506
+      "mainlineOrder": 503
     },
     {
       "id": "P31-1193",
@@ -23085,10 +22974,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 507,
+        "timelineBase": 504,
         "timelineIndex": 7
       },
-      "mainlineOrder": 507
+      "mainlineOrder": 504
     },
     {
       "id": "SS-6-CIT",
@@ -23134,10 +23023,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 508,
+        "timelineBase": 505,
         "timelineIndex": 7
       },
-      "mainlineOrder": 508
+      "mainlineOrder": 505
     },
     {
       "id": "V2-SEVENT-0487",
@@ -23170,10 +23059,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 509,
+        "timelineBase": 506,
         "timelineIndex": 7
       },
-      "mainlineOrder": 509
+      "mainlineOrder": 506
     },
     {
       "id": "MD-7-COM-LD",
@@ -23218,10 +23107,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 510,
+        "timelineBase": 507,
         "timelineIndex": 7
       },
-      "mainlineOrder": 510
+      "mainlineOrder": 507
     },
     {
       "id": "MD-7-COM-LD/r489Seve",
@@ -23268,11 +23157,11 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 511,
+        "timelineBase": 508,
         "timelineIndex": 7
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 511
+      "mainlineOrder": 508
     },
     {
       "id": "MD-7-COM-MLDW",
@@ -23317,10 +23206,10 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 512,
+        "timelineBase": 509,
         "timelineIndex": 7
       },
-      "mainlineOrder": 512
+      "mainlineOrder": 509
     },
     {
       "id": "CM35-0006",
@@ -23364,11 +23253,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 513,
+        "timelineBase": 510,
         "timelineIndex": 7
       },
       "monsters": "Ice Warriors",
-      "mainlineOrder": 513
+      "mainlineOrder": 510
     },
     {
       "id": "row788",
@@ -23410,10 +23299,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 514,
+        "timelineBase": 511,
         "timelineIndex": 7
       },
-      "mainlineOrder": 514
+      "mainlineOrder": 511
     },
     {
       "id": "row789",
@@ -23452,10 +23341,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 515,
+        "timelineBase": 512,
         "timelineIndex": 7
       },
-      "mainlineOrder": 515
+      "mainlineOrder": 512
     },
     {
       "id": "row790",
@@ -23495,10 +23384,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 516,
+        "timelineBase": 513,
         "timelineIndex": 7
       },
-      "mainlineOrder": 516
+      "mainlineOrder": 513
     },
     {
       "id": "row791",
@@ -23536,10 +23425,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 517,
+        "timelineBase": 514,
         "timelineIndex": 7
       },
-      "mainlineOrder": 517
+      "mainlineOrder": 514
     },
     {
       "id": "row832",
@@ -23580,10 +23469,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 518,
+        "timelineBase": 515,
         "timelineIndex": 7
       },
-      "mainlineOrder": 518
+      "mainlineOrder": 515
     },
     {
       "id": "P31-0989",
@@ -23623,10 +23512,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 519,
+        "timelineBase": 516,
         "timelineIndex": 7
       },
-      "mainlineOrder": 519
+      "mainlineOrder": 516
     },
     {
       "id": "row252",
@@ -23667,11 +23556,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 520,
+        "timelineBase": 517,
         "timelineIndex": 7
       },
       "monsters": "Daleks; Ogrons",
-      "mainlineOrder": 520
+      "mainlineOrder": 517
     },
     {
       "id": "CM27-0005",
@@ -23712,11 +23601,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 521,
+        "timelineBase": 518,
         "timelineIndex": 7
       },
       "friends": "Ace",
-      "mainlineOrder": 521
+      "mainlineOrder": 518
     },
     {
       "id": "V2-SEVENT-0500",
@@ -23749,10 +23638,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 522,
+        "timelineBase": 519,
         "timelineIndex": 7
       },
-      "mainlineOrder": 522
+      "mainlineOrder": 519
     },
     {
       "id": "V2-SEVENT-0501",
@@ -23785,10 +23674,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 523,
+        "timelineBase": 520,
         "timelineIndex": 7
       },
-      "mainlineOrder": 523
+      "mainlineOrder": 520
     },
     {
       "id": "V2-SEVENT-0502",
@@ -23827,10 +23716,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 524,
+        "timelineBase": 521,
         "timelineIndex": 7
       },
-      "mainlineOrder": 524
+      "mainlineOrder": 521
     },
     {
       "id": "P41-0022",
@@ -23874,10 +23763,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 525,
+        "timelineBase": 522,
         "timelineIndex": 7
       },
-      "mainlineOrder": 525
+      "mainlineOrder": 522
     },
     {
       "id": "P41-0022/r504Seve",
@@ -23902,7 +23791,7 @@
         "masterRow": "Seventh Doctor #504",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 504,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P41-0022"
@@ -23915,17 +23804,18 @@
         "bandBasis": "same place as 25 sourced beat(s) already placed (median y of the main band; 25 of 25 in that band)",
         "notes": "wiki page \"Never Seen Cairo (short story)\" (Tardis-categories-20261214101510.xml rev 3764872); infobox doctor: Fifth Doctor; provisional: page is for a different Doctor than this row (same title and media); wiki page \"Never Seen Cairo (short story)\" (Tardis-categories-20261214101510.xml rev 3764872); infobox doctor: Fifth Doctor; provisional: page is for a different Doctor than this row (same title and media)",
         "corrected": [
-          "y"
+          "y",
+          "v2.media"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 526,
+        "timelineBase": 523,
         "timelineIndex": 7
       },
-      "mainlineOrder": 526
+      "mainlineOrder": 523
     },
     {
       "id": "row684",
@@ -23970,10 +23860,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 527,
+        "timelineBase": 524,
         "timelineIndex": 7
       },
-      "mainlineOrder": 527
+      "mainlineOrder": 524
     },
     {
       "id": "row684/r506Seve",
@@ -24018,10 +23908,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 528,
+        "timelineBase": 525,
         "timelineIndex": 7
       },
-      "mainlineOrder": 528
+      "mainlineOrder": 525
     },
     {
       "id": "V2-SEVENT-0507",
@@ -24056,10 +23946,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 529,
+        "timelineBase": 526,
         "timelineIndex": 7
       },
-      "mainlineOrder": 529
+      "mainlineOrder": 526
     },
     {
       "id": "P31-1029",
@@ -24099,10 +23989,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 530,
+        "timelineBase": 527,
         "timelineIndex": 7
       },
-      "mainlineOrder": 530
+      "mainlineOrder": 527
     },
     {
       "id": "SPL-P31-1029-2",
@@ -24147,10 +24037,10 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 531,
+        "timelineBase": 528,
         "timelineIndex": 7
       },
-      "mainlineOrder": 531
+      "mainlineOrder": 528
     },
     {
       "id": "row947",
@@ -24194,11 +24084,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 532,
+        "timelineBase": 529,
         "timelineIndex": 7
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 532
+      "mainlineOrder": 529
     },
     {
       "id": "row931",
@@ -24241,10 +24131,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 533,
+        "timelineBase": 530,
         "timelineIndex": 7
       },
-      "mainlineOrder": 533
+      "mainlineOrder": 530
     },
     {
       "id": "row932",
@@ -24287,10 +24177,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 534,
+        "timelineBase": 531,
         "timelineIndex": 7
       },
-      "mainlineOrder": 534
+      "mainlineOrder": 531
     },
     {
       "id": "row933",
@@ -24332,50 +24222,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 535,
+        "timelineBase": 532,
         "timelineIndex": 7
       },
       "friends": "Ace",
       "monsters": "Vampires",
-      "mainlineOrder": 535
-    },
-    {
-      "id": "V2-SEVENT-0513",
-      "era": "Other",
-      "title": "Doctor Who Evergreen",
-      "doctor": "7th Doctor",
-      "category": "untelevised",
-      "location": "Unknown location (inferred: 7th Doctor's typical placement, in the Vortex)",
-      "y": -3.87,
-      "year": 1977.0,
-      "yearLabel": "~1977 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised"
-      ],
-      "v2": {
-        "masterRow": "Seventh Doctor #513",
-        "masterGroup": "Seventh Doctor",
-        "masterOrder": 513,
-        "media": "Other",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Wormery\" and \"Bullet Time\" in the master order",
-        "multiDoctorStory": true,
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "mainDoctor": null,
-        "timelineBase": 536,
-        "timelineIndex": 7
-      },
-      "mainlineOrder": 536
+      "mainlineOrder": 532
     },
     {
       "id": "P31-1229",
@@ -24416,10 +24268,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 537,
+        "timelineBase": 533,
         "timelineIndex": 7
       },
-      "mainlineOrder": 537
+      "mainlineOrder": 533
     },
     {
       "id": "P31-1189",
@@ -24458,10 +24310,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 538,
+        "timelineBase": 534,
         "timelineIndex": 7
       },
-      "mainlineOrder": 538
+      "mainlineOrder": 534
     },
     {
       "id": "PDA-23",
@@ -24503,10 +24355,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 539,
+        "timelineBase": 535,
         "timelineIndex": 7
       },
-      "mainlineOrder": 539
+      "mainlineOrder": 535
     },
     {
       "id": "V2-SEVENT-0517",
@@ -24542,10 +24394,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 540,
+        "timelineBase": 536,
         "timelineIndex": 7
       },
-      "mainlineOrder": 540
+      "mainlineOrder": 536
     },
     {
       "id": "SS-7-RUMP",
@@ -24588,10 +24440,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 541,
+        "timelineBase": 537,
         "timelineIndex": 7
       },
-      "mainlineOrder": 541
+      "mainlineOrder": 537
     },
     {
       "id": "P31-0929",
@@ -24631,10 +24483,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 542,
+        "timelineBase": 538,
         "timelineIndex": 7
       },
-      "mainlineOrder": 542
+      "mainlineOrder": 538
     },
     {
       "id": "P31-0909",
@@ -24673,10 +24525,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 543,
+        "timelineBase": 539,
         "timelineIndex": 7
       },
-      "mainlineOrder": 543
+      "mainlineOrder": 539
     },
     {
       "id": "P31-0935",
@@ -24715,10 +24567,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 544,
+        "timelineBase": 540,
         "timelineIndex": 7
       },
-      "mainlineOrder": 544
+      "mainlineOrder": 540
     },
     {
       "id": "P31-0922",
@@ -24759,10 +24611,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 545,
+        "timelineBase": 541,
         "timelineIndex": 7
       },
-      "mainlineOrder": 545
+      "mainlineOrder": 541
     },
     {
       "id": "row1763",
@@ -24802,11 +24654,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 546,
+        "timelineBase": 542,
         "timelineIndex": 7
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 546
+      "mainlineOrder": 542
     },
     {
       "id": "SS-7-FOBW",
@@ -24850,10 +24702,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 547,
+        "timelineBase": 543,
         "timelineIndex": 7
       },
-      "mainlineOrder": 547
+      "mainlineOrder": 543
     },
     {
       "id": "MD-7-STXMAS",
@@ -24898,10 +24750,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 548,
+        "timelineBase": 544,
         "timelineIndex": 7
       },
-      "mainlineOrder": 548
+      "mainlineOrder": 544
     },
     {
       "id": "row1669",
@@ -24943,12 +24795,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 549,
+        "timelineBase": 545,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
       "monsters": "Time Lords",
-      "mainlineOrder": 549
+      "mainlineOrder": 545
     },
     {
       "id": "row1292",
@@ -24995,11 +24847,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 550,
+        "timelineBase": 546,
         "timelineIndex": 7
       },
       "friends": "Bernice Summerfield",
-      "mainlineOrder": 550
+      "mainlineOrder": 546
     },
     {
       "id": "row1293",
@@ -25041,12 +24893,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 551,
+        "timelineBase": 547,
         "timelineIndex": 7
       },
       "friends": "Ace",
       "monsters": "Daleks",
-      "mainlineOrder": 551
+      "mainlineOrder": 547
     },
     {
       "id": "row1295",
@@ -25095,10 +24947,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 552,
+        "timelineBase": 548,
         "timelineIndex": 7
       },
-      "mainlineOrder": 552
+      "mainlineOrder": 548
     },
     {
       "id": "SPL-row1295-1",
@@ -25137,10 +24989,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 553,
+        "timelineBase": 549,
         "timelineIndex": 7
       },
-      "mainlineOrder": 553
+      "mainlineOrder": 549
     },
     {
       "id": "row1296",
@@ -25185,11 +25037,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 554,
+        "timelineBase": 550,
         "timelineIndex": 7
       },
       "foes": "Sutekh",
-      "mainlineOrder": 554
+      "mainlineOrder": 550
     },
     {
       "id": "SPL-row1296-20",
@@ -25228,10 +25080,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 555,
+        "timelineBase": 551,
         "timelineIndex": 7
       },
-      "mainlineOrder": 555
+      "mainlineOrder": 551
     },
     {
       "id": "SPL-row1296-21",
@@ -25270,10 +25122,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 556,
+        "timelineBase": 552,
         "timelineIndex": 7
       },
-      "mainlineOrder": 556
+      "mainlineOrder": 552
     },
     {
       "id": "SPL-row1296-22",
@@ -25312,10 +25164,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 557,
+        "timelineBase": 553,
         "timelineIndex": 7
       },
-      "mainlineOrder": 557
+      "mainlineOrder": 553
     },
     {
       "id": "P31-1137",
@@ -25355,10 +25207,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 558,
+        "timelineBase": 554,
         "timelineIndex": 7
       },
-      "mainlineOrder": 558
+      "mainlineOrder": 554
     },
     {
       "id": "row1307",
@@ -25399,10 +25251,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 559,
+        "timelineBase": 555,
         "timelineIndex": 7
       },
-      "mainlineOrder": 559
+      "mainlineOrder": 555
     },
     {
       "id": "row1335",
@@ -25445,10 +25297,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 560,
+        "timelineBase": 556,
         "timelineIndex": 7
       },
-      "mainlineOrder": 560
+      "mainlineOrder": 556
     },
     {
       "id": "row843",
@@ -25486,10 +25338,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 561,
+        "timelineBase": 557,
         "timelineIndex": 7
       },
-      "mainlineOrder": 561
+      "mainlineOrder": 557
     },
     {
       "id": "SPL-row843-2",
@@ -25534,10 +25386,10 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 562,
+        "timelineBase": 558,
         "timelineIndex": 7
       },
-      "mainlineOrder": 562
+      "mainlineOrder": 558
     },
     {
       "id": "row844",
@@ -25576,11 +25428,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 563,
+        "timelineBase": 559,
         "timelineIndex": 7
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 563
+      "mainlineOrder": 559
     },
     {
       "id": "row845",
@@ -25622,12 +25474,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 564,
+        "timelineBase": 560,
         "timelineIndex": 7
       },
       "foes": "Davros",
       "monsters": "Daleks",
-      "mainlineOrder": 564
+      "mainlineOrder": 560
     },
     {
       "id": "row887",
@@ -25667,11 +25519,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 565,
+        "timelineBase": 561,
         "timelineIndex": 7
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 565
+      "mainlineOrder": 561
     },
     {
       "id": "row924",
@@ -25712,11 +25564,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 566,
+        "timelineBase": 562,
         "timelineIndex": 7
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 566
+      "mainlineOrder": 562
     },
     {
       "id": "row948",
@@ -25756,10 +25608,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 567,
+        "timelineBase": 563,
         "timelineIndex": 7
       },
-      "mainlineOrder": 567
+      "mainlineOrder": 563
     },
     {
       "id": "row975",
@@ -25803,10 +25655,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 568,
+        "timelineBase": 564,
         "timelineIndex": 7
       },
-      "mainlineOrder": 568
+      "mainlineOrder": 564
     },
     {
       "id": "row975/r541Seve",
@@ -25848,10 +25700,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 569,
+        "timelineBase": 565,
         "timelineIndex": 7
       },
-      "mainlineOrder": 569
+      "mainlineOrder": 565
     },
     {
       "id": "V2-SEVENT-0542",
@@ -25886,10 +25738,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 570,
+        "timelineBase": 566,
         "timelineIndex": 7
       },
-      "mainlineOrder": 570
+      "mainlineOrder": 566
     },
     {
       "id": "row260",
@@ -25929,10 +25781,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 571,
+        "timelineBase": 567,
         "timelineIndex": 7
       },
-      "mainlineOrder": 571
+      "mainlineOrder": 567
     },
     {
       "id": "row261",
@@ -25973,11 +25825,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 572,
+        "timelineBase": 568,
         "timelineIndex": 7
       },
       "monsters": "Daleks",
-      "mainlineOrder": 572
+      "mainlineOrder": 568
     },
     {
       "id": "row262",
@@ -26017,10 +25869,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 573,
+        "timelineBase": 569,
         "timelineIndex": 7
       },
-      "mainlineOrder": 573
+      "mainlineOrder": 569
     },
     {
       "id": "row263",
@@ -26063,11 +25915,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 574,
+        "timelineBase": 570,
         "timelineIndex": 7
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 574
+      "mainlineOrder": 570
     },
     {
       "id": "row270",
@@ -26109,11 +25961,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 575,
+        "timelineBase": 571,
         "timelineIndex": 7
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 575
+      "mainlineOrder": 571
     },
     {
       "id": "row271",
@@ -26155,10 +26007,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 576,
+        "timelineBase": 572,
         "timelineIndex": 7
       },
-      "mainlineOrder": 576
+      "mainlineOrder": 572
     },
     {
       "id": "SPL-row271-20",
@@ -26197,10 +26049,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 577,
+        "timelineBase": 573,
         "timelineIndex": 7
       },
-      "mainlineOrder": 577
+      "mainlineOrder": 573
     },
     {
       "id": "SPL-row271-21",
@@ -26239,10 +26091,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 578,
+        "timelineBase": 574,
         "timelineIndex": 7
       },
-      "mainlineOrder": 578
+      "mainlineOrder": 574
     },
     {
       "id": "row1475",
@@ -26281,10 +26133,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 579,
+        "timelineBase": 575,
         "timelineIndex": 7
       },
-      "mainlineOrder": 579
+      "mainlineOrder": 575
     },
     {
       "id": "row275",
@@ -26323,10 +26175,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 580,
+        "timelineBase": 576,
         "timelineIndex": 7
       },
-      "mainlineOrder": 580
+      "mainlineOrder": 576
     },
     {
       "id": "row276",
@@ -26367,10 +26219,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 581,
+        "timelineBase": 577,
         "timelineIndex": 7
       },
-      "mainlineOrder": 581
+      "mainlineOrder": 577
     },
     {
       "id": "row277",
@@ -26409,10 +26261,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 582,
+        "timelineBase": 578,
         "timelineIndex": 7
       },
-      "mainlineOrder": 582
+      "mainlineOrder": 578
     },
     {
       "id": "row1264",
@@ -26457,12 +26309,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 583,
+        "timelineBase": 579,
         "timelineIndex": 7
       },
       "friends": "Ace",
       "monsters": "Cybermen",
-      "mainlineOrder": 583
+      "mainlineOrder": 579
     },
     {
       "id": "row1500",
@@ -26501,10 +26353,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 584,
+        "timelineBase": 580,
         "timelineIndex": 7
       },
-      "mainlineOrder": 584
+      "mainlineOrder": 580
     },
     {
       "id": "row1472",
@@ -26544,11 +26396,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 585,
+        "timelineBase": 581,
         "timelineIndex": 7
       },
       "monsters": "The Silence",
-      "mainlineOrder": 585
+      "mainlineOrder": 581
     },
     {
       "id": "row763",
@@ -26592,10 +26444,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 586,
+        "timelineBase": 582,
         "timelineIndex": 7
       },
-      "mainlineOrder": 586
+      "mainlineOrder": 582
     },
     {
       "id": "NOV-7-CP",
@@ -26643,10 +26495,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 587,
+        "timelineBase": 583,
         "timelineIndex": 7
       },
-      "mainlineOrder": 587
+      "mainlineOrder": 583
     },
     {
       "id": "row269",
@@ -26686,10 +26538,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 588,
+        "timelineBase": 584,
         "timelineIndex": 7
       },
-      "mainlineOrder": 588
+      "mainlineOrder": 584
     },
     {
       "id": "V2-SEVENT-0559",
@@ -26723,10 +26575,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 589,
+        "timelineBase": 585,
         "timelineIndex": 7
       },
-      "mainlineOrder": 589
+      "mainlineOrder": 585
     },
     {
       "id": "DCTT-7TH-1",
@@ -26773,10 +26625,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 590,
+        "timelineBase": 586,
         "timelineIndex": 7
       },
-      "mainlineOrder": 590
+      "mainlineOrder": 586
     },
     {
       "id": "DCTT-7TH-2",
@@ -26820,11 +26672,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 591,
+        "timelineBase": 587,
         "timelineIndex": 7
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 591
+      "mainlineOrder": 587
     },
     {
       "id": "row946",
@@ -26864,10 +26716,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 592,
+        "timelineBase": 588,
         "timelineIndex": 7
       },
-      "mainlineOrder": 592
+      "mainlineOrder": 588
     },
     {
       "id": "row328",
@@ -26909,11 +26761,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 593,
+        "timelineBase": 589,
         "timelineIndex": 7
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 593
+      "mainlineOrder": 589
     },
     {
       "id": "MD-7-EDA01",
@@ -26959,10 +26811,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 594,
+        "timelineBase": 590,
         "timelineIndex": 7
       },
-      "mainlineOrder": 594
+      "mainlineOrder": 590
     },
     {
       "id": "MD-7-EDA01/r564Seve",
@@ -26987,7 +26839,7 @@
         "masterRow": "Seventh Doctor #564",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 564,
-        "media": "Prose",
+        "media": "Novel",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "MD-7-EDA01",
@@ -27001,7 +26853,8 @@
         "sceneLabel": "7th Doctor",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.media"
         ],
         "pass2Cast": "story text | listing: The Eight Doctors (7th Doctor) | level 3 | name counts (>=8) in the story text",
         "dateBeforeAHistory": 2300.1,
@@ -27010,12 +26863,12 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 595,
+        "timelineBase": 591,
         "timelineIndex": 7
       },
       "friends": "Brigadier Lethbridge-Stewart; Jamie McCrimmon; Romana I",
       "foes": "The Master / Missy; The Valeyard",
-      "mainlineOrder": 595
+      "mainlineOrder": 591
     },
     {
       "id": "V2-SEVENT-0565",
@@ -27049,11 +26902,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 596,
+        "timelineBase": 592,
         "timelineIndex": 7
       },
       "monsters": "Daleks",
-      "mainlineOrder": 596
+      "mainlineOrder": 592
     },
     {
       "id": "row265",
@@ -27094,13 +26947,13 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 597,
+        "timelineBase": 593,
         "timelineIndex": 7
       },
       "friends": "Ace; Bernice Summerfield; Chris Cwej; Melanie Bush; Roz Forrester",
       "foes": "The Master / Missy",
       "monsters": "Sontarans; Ogrons",
-      "mainlineOrder": 597
+      "mainlineOrder": 593
     },
     {
       "id": "V2-SEVENT-0567",
@@ -27135,10 +26988,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 598,
+        "timelineBase": 594,
         "timelineIndex": 7
       },
-      "mainlineOrder": 598
+      "mainlineOrder": 594
     },
     {
       "id": "V2-SEVENT-0568",
@@ -27171,10 +27024,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 599,
+        "timelineBase": 595,
         "timelineIndex": 7
       },
-      "mainlineOrder": 599
+      "mainlineOrder": 595
     },
     {
       "id": "P31-0780",
@@ -27219,10 +27072,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 600,
+        "timelineBase": 596,
         "timelineIndex": 7
       },
-      "mainlineOrder": 600
+      "mainlineOrder": 596
     },
     {
       "id": "P31-0780/r570Seve",
@@ -27247,7 +27100,7 @@
         "masterRow": "Seventh Doctor #570",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 570,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-0780"
@@ -27260,17 +27113,18 @@
         "lowConfidence": true,
         "multiDoctorStory": true,
         "corrected": [
-          "y"
+          "y",
+          "v2.media"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 601,
+        "timelineBase": 597,
         "timelineIndex": 7
       },
-      "mainlineOrder": 601
+      "mainlineOrder": 597
     },
     {
       "id": "162",
@@ -27321,11 +27175,11 @@
         "mainDoctor": null,
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 602,
+        "timelineBase": 598,
         "timelineIndex": 7,
         "orderRating": "high"
       },
-      "mainlineOrder": 602
+      "mainlineOrder": 598
     },
     {
       "id": "P31-1162/r195Seve",
@@ -27417,7 +27271,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 422
+        "timelineBase": 419
       }
     }
   ],
