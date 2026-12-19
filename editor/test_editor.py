@@ -49,6 +49,14 @@ class EditorTest(unittest.TestCase):
         import app
         self.assertNotIn("rawsave", Path(app.__file__).read_text())
 
+    def test_branch_table_is_read_only_and_counts_live(self):
+        (self.root / "docs/migration").mkdir(parents=True)
+        (self.root / "docs/migration/divergent_branches_v1.csv").write_text("branch id,name,beats today,splits from,end state,rejoin,note\nb1,One,9,,ends,,n\n", encoding="utf-8")
+        doc = json.loads(self.data.read_text()); doc["beats"][0]["branchId"] = "b1"; doc["beats"][1]["branchId"] = "zz"; self.data.write_text(json.dumps(doc))
+        before = self.csv.read_bytes(); d = Desk(self.root)
+        self.assertEqual(d.state()["branches"], [["b1", "One", 1, "", "ends", "", "n"], ["zz", "(not in the table yet)", 1, "", "", "", ""]])
+        self.assertEqual(before, self.csv.read_bytes())
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):

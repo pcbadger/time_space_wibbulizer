@@ -70,7 +70,7 @@ tr.dropbefore td{box-shadow:inset 0 3px var(--mint)}tr.dropafter td{box-shadow:i
 td:nth-child(2).bright,td:nth-child(2).bright small{color:#091528}
 </style></head>
 <body><header><span class="logo">✦</span><h1>Graph Lord <span class="dim">/</span> Beat desk</h1><span class="tag">PRE-ALPHA</span><label class="row">View <select id="sort" aria-label="Order"><option value="slot">Doctor’s timeline</option><option value="year">Calendar year</option><option value="master">Catalogue order</option></select></label>
-<nav><button id="advanced" aria-pressed="false">Advanced</button><button id="queue">Review weak</button><button id="batch">Batch · 0</button><button id="history">Changes</button><button id="undo" disabled>Undo</button><button id="build">Preview build</button><button id="deploy" hidden>DEPLOY</button></nav></header>
+<nav><button id="advanced" aria-pressed="false">Advanced</button><button id="queue">Review weak</button><button id="batch">Batch · 0</button><button id="branches">Branches</button><button id="history">Changes</button><button id="undo" disabled>Undo</button><button id="build">Preview build</button><button id="deploy" hidden>DEPLOY</button></nav></header>
 <main><section><div id="filters">
 <input type="search" id="q" placeholder="Search title, ID, media, place or cast" aria-label="Search">
 <select id="doctor" aria-label="Doctor"></select><select id="media" aria-label="Media"></select>
@@ -130,7 +130,7 @@ function advancedPanel(d){
  const bounds=state.boundaries[d.who]||{};
  const endpoint=side=>esc(byId.get(bounds[side])?.title||'Open');
  return '<div id="advancedFields" class="bay"><h3>Advanced · Timeline</h3><div class="grid">'+
- '<small class="full mono">Story ID · '+esc(d.storyId||'not yet allocated')+'<br>Beat ID · '+esc(d.btId||'not yet allocated')+'<br>Legacy ID · '+esc(d.id)+'</small>'+
+ '<small class="full mono">Branch · '+esc(d.branchId?d.branchId+' · '+(state.branches.find(r=>r[0]===d.branchId)?.[1]||'not in the table'):'none')+'<br>Story ID · '+esc(d.storyId||'not yet allocated')+'<br>Beat ID · '+esc(d.btId||'not yet allocated')+'<br>Legacy ID · '+esc(d.id)+'</small>'+
  '<div class="full row"><button id="rawOpen">View raw JSON</button><a id="rawTab" class="mono" target="_blank" rel="noopener" href="/raw/'+encodeURIComponent(d.id)+'">Open in new tab ↗</a></div>'+
  Object.entries(checks).map(([k,label])=>'<label><input type="checkbox" data-check="'+k+'" '+(d[k]?'checked ':'')+(d['v2.boundary']&&k==='v2.fixedAnchor'?'disabled':'')+'> '+label+'</label>').join('')+
  '<label>Main Doctor<select id="lead">'+choice('','Default',!d['v2.mainDoctor'])+doctors.map(([id,label])=>choice(id,label,d['v2.mainDoctor']===id)).join('')+'</select></label>'+
@@ -494,6 +494,7 @@ $('batch').onclick=()=>{
  }
  $('val').oninput=preview;$('op').onchange=()=>{$('val').value='';preview()};$('apply').onclick=()=>save(edits);preview()
 };
+$('branches').onclick=()=>modal('Divergent branches (read-only)','<p class="dim">Edit docs/migration/divergent_branches_v1.csv, then restart the editor. Names marked DRAFT are proposals awaiting The Dude.</p>'+table(['Branch ID','Name','Beats now','Splits from','End state','Rejoin','Note'],state.branches));
 $('history').onclick=()=>modal('Changes and audit','<h3>Current session</h3>'+table(['ID','Field','Before','After','Reason'],state.changes.slice().reverse())+'<h3>Latest 200 editor rows</h3>'+table(['ID','Field','Value','Reason'],state.history.slice().reverse()));
 function confirmDeploy(){
  if(!ticket)return;

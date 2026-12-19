@@ -65,7 +65,7 @@ def load_beats(root, docs=None):
             family = v.get("timelineStory") or v.get("masterRow")
             if k in SOURCES or k in (LOOM,'256c'):
                 family = None
-            flat.update(storyId=b.get('storyId'),btId=v.get('btId'),who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
+            flat.update(branchId=b.get('branchId') or v.get('branchId'),storyId=b.get('storyId'),btId=v.get('btId'),who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
                         fullTV=is_anchor(b),family=family, id=k, title=b.get("title", ""), doctor=b.get("doctor") or path.stem,
                         media=classify(b), dataset=path.name, gold=is_anchor(b), order=v.get("masterOrder"),
                         group=LABELS.get(who) or v.get("masterGroup") or b.get("doctor"), anchor=b.get("afterTV"),
@@ -131,11 +131,29 @@ class Desk:
                     return raw, name
         raise ValueError("Unknown beat " + key)
 
+    def branch_table(self):
+        # Read-only: docs/migration/divergent_branches_v1.csv is edited as a CSV. Counts are live from the loaded data.
+        path = self.root / "docs/migration/divergent_branches_v1.csv"
+        count = {}
+        for doc in self.docs.values():
+            for raw in doc["beats"]:
+                x = raw.get("branchId") or (raw.get("v2") or {}).get("branchId")
+                if x:
+                    count[x] = count.get(x, 0) + 1
+        out = []
+        for r in rows(path) if path.exists() else []:
+            vals = list(r.values())
+            out.append([r["branch id"], *vals[1:2], count.get(r["branch id"], 0), *vals[3:]])
+        known = {r[0] for r in out}
+        out += [[k, "(not in the table yet)", n, "", "", "", ""] for k, n in sorted(count.items()) if k not in known]
+        return out
+
     def state(self):
         bounds = validate(self.beats) or {}
         return dict(doctors=LABELS,boundaries={k:{side:bounds[k,side]['id'] if (k,side) in bounds else None
                     for side in ('start','end')} for k in LABELS},beats=list(self.beats.values()), proposals=self.proposals,
-                    history=self.history[-200:], undo=len(self.undo), changes=self.changes)
+                    history=self.history[-200:], undo=len(self.undo), changes=self.changes,
+                    branches=self.branch_table())
 
     def check_branch(self):
         # The existing builder handles both top-level and v2.* fields in file order.
