@@ -52,6 +52,7 @@ def check(page):
     # Beat-level branch dropdown and class overrides become drafts
     save0 = page.inner_text('#save')
     assert page.locator('#branchSel option').count() >= 2 and page.locator('select[data-cls]').count() == 4
+    assert page.locator('select[data-cls="apocryphal"] option[value="true"]').get_attribute('disabled') is not None
     page.select_option('select[data-cls="companionOnly"]', 'true')
     page.select_option('select[data-cls="apocryphal"]', 'unknown')
     assert page.inner_text('#save') != save0 and page.evaluate("Object.keys(drafts.get(current)).filter(k=>k.startsWith('v2.cls_')).length") == 2

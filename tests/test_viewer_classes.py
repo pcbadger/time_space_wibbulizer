@@ -17,23 +17,28 @@ with sync_playwright() as p:
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000); pg.wait_for_timeout(500)
     n = pg.evaluate("TIMELINE_BEATS.length")
     check("beats carry classes from the data", pg.evaluate("TIMELINE_BEATS.some(b=>b.classes&&b.classes.spinoff===true)&&TIMELINE_BEATS.some(b=>b.classes&&b.classes.divergentTimeline===true)"))
-    spin = pg.evaluate("TIMELINE_BEATS.filter(b=>b.classes&&b.classes.spinoff===true).length")
     check("four class buttons exist", pg.locator("button[data-class]").count() == 4)
-    visible = pg.evaluate("getFilteredBeats().length")
-    pg.click("#btnClassSpinoff"); modes = [pg.evaluate("state.classModes.spinoff")]
-    check("first click highlights", modes == ["highlight"], str(modes))
-    hl = pg.evaluate("TIMELINE_BEATS.filter(b=>isBeatHighlighted(b)).length")
-    check("highlight keeps every beat visible but highlights only class-true beats", pg.evaluate("getFilteredBeats().length") == visible)
-    check("highlighted beats are the class-true beats", hl == spin, "%d vs %d" % (hl, spin))
-    pg.click("#btnClassSpinoff")
-    check("second click turns off and hides only class-true beats", pg.evaluate("state.classModes.spinoff") == "off" and pg.evaluate("getFilteredBeats().every(b=>b.classes.spinoff!==true)") and pg.evaluate("getFilteredBeats().length") == visible - pg.evaluate("getFilteredBeats().length*0+TIMELINE_BEATS.filter(b=>b.classes.spinoff===true&&b.category!==undefined).length") + pg.evaluate("0"))
-    check("beats with unknown class are not hidden", pg.evaluate("getFilteredBeats().filter(b=>b.classes.spinoff!==true).length") == visible - spin)
-    pg.click("#btnClassSpinoff")
-    check("third click returns to on", pg.evaluate("state.classModes.spinoff") == "on")
-    # companion-only is unknown nearly everywhere: turning it off must hide nothing that is unknown
-    before = pg.evaluate("getFilteredBeats().length"); pg.click("#btnClassCompanionOnly"); pg.click("#btnClassCompanionOnly")
-    check("companion-only off hides only known companion-only beats", pg.evaluate("getFilteredBeats().length") >= before - pg.evaluate("TIMELINE_BEATS.filter(b=>b.classes.companionOnly===true).length"))
-    pg.click("#btnClassCompanionOnly")
+    # Synthetic fixtures for every class and every state: one true, one false, one unknown beat per class.
+    for k, btn in [("spinoff", "#btnClassSpinoff"), ("divergentTimeline", "#btnClassDivergentTimeline"), ("companionOnly", "#btnClassCompanionOnly"), ("apocryphal", "#btnClassApocryphal")]:
+        pg.evaluate("""(k) => { window.__saved = {}; const vis = getFilteredBeats().slice(0, 40);
+            window.__fx = {t: vis[0].beatId, f: vis[1].beatId, u: vis[2].beatId};
+            for (const id of Object.values(window.__fx)) { const b = TIMELINE_BEATS.find(x => x.beatId === id); window.__saved[id] = JSON.stringify(b.classes); }
+            const get = id => TIMELINE_BEATS.find(x => x.beatId === id);
+            get(window.__fx.t).classes = {...get(window.__fx.t).classes, [k]: true};
+            get(window.__fx.f).classes = {...get(window.__fx.f).classes, [k]: false};
+            const u = {...get(window.__fx.u).classes}; delete u[k]; get(window.__fx.u).classes = u; }""", k)
+        base = set(pg.evaluate("getFilteredBeats().map(b=>b.beatId)"))
+        trues = set(pg.evaluate("(k)=>TIMELINE_BEATS.filter(b=>b.classes&&b.classes[k]===true).map(b=>b.beatId)", k))
+        fx = pg.evaluate("window.__fx")
+        pg.click(btn)
+        check(k + ": highlight marks only the true beats", pg.evaluate("(k)=>state.classModes[k]", k) == "highlight" and pg.evaluate("(f)=>[isBeatHighlighted(TIMELINE_BEATS.find(b=>b.beatId===f.t)),isBeatHighlighted(TIMELINE_BEATS.find(b=>b.beatId===f.f)),isBeatHighlighted(TIMELINE_BEATS.find(b=>b.beatId===f.u))]", fx) == [True, False, False])
+        pg.click(btn)
+        shown = set(pg.evaluate("getFilteredBeats().map(b=>b.beatId)"))
+        check(k + ": off hides exactly the true beats (false and unknown stay)", shown == base - trues and fx["t"] not in shown and fx["f"] in shown and fx["u"] in shown)
+        pg.click(btn)
+        check(k + ": third click is on and restores every beat", pg.evaluate("(k)=>state.classModes[k]", k) == "on" and set(pg.evaluate("getFilteredBeats().map(b=>b.beatId)")) == base)
+        pg.evaluate("""() => { for (const [id, c] of Object.entries(window.__saved)) TIMELINE_BEATS.find(x => x.beatId === id).classes = JSON.parse(c); }""")
+    check("apocryphal is true on no real beat (none applied)", pg.evaluate("TIMELINE_BEATS.every(b=>!(b.classes&&b.classes.apocryphal===true))"))
     # badge in the inspector for a divergent beat
     pg.evaluate("updateInspector(TIMELINE_BEATS.find(b=>b.classes.divergentTimeline===true&&b.branchId))")
     badge = pg.inner_text("#insClassBadges")

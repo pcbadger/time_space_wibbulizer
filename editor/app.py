@@ -2,6 +2,7 @@
 import csv
 import datetime
 import getpass
+import importlib.util
 import io
 import urllib.parse
 import json
@@ -88,6 +89,7 @@ class Desk:
         self.archive = None
         self.history = []
         self.undo = []
+        self._eff = None
         self.changes = []
         self.proposals = {r["beat id"]: r for r in rows(root / DOC / "present_day_interp_v1.csv")}
         self.cast_fills = {r["beat id"] for r in rows(root / DOC / "pass2_cast_v1.csv")}
@@ -131,6 +133,52 @@ class Desk:
                 if str(raw["id"]) == key:
                     return raw, name
         raise ValueError("Unknown beat " + key)
+
+    def branch_ids(self):
+        # Selectable branches: only rows of the CSV table. branch_table() also lists unregistered IDs for inspection; those are not selectable.
+        path = self.root / "docs/migration/divergent_branches_v1.csv"
+        return {r["branch id"] for r in rows(path)} if path.exists() else set()
+
+    def check_classes(self, edits):
+        """Validate the final effective state (all datasets, saved corrections, this save) with the builder's own projection,
+        so a save the build would reject is refused before any CSV write. Covers branch-only edits, story peers outside the desk,
+        undo, batches and the story/beat override table."""
+        if not any(fields for fields in edits.values()):
+            return
+        if self._eff is None:
+            self._eff = {}
+            for path in sorted((self.root / "data").glob("*.json")):
+                if path.name == "manifest.json":
+                    continue
+                doc = json.loads(path.read_text(encoding="utf-8"))
+                for b in doc.get("beats", []) if isinstance(doc, dict) else []:
+                    v = b.get("v2") or {}
+                    self._eff[str(b["id"])] = {"id": b["id"], "storyId": b.get("storyId"), "flags": b.get("flags", []), "branchId": b.get("branchId"),
+                        "v2": {k: x for k, x in v.items() if k in ("btId", "doctorsPresent", "branchId") or k.startswith("cls_")}}
+        beats = deepcopy(self._eff)
+        def put(key, f, value):
+            b = beats.get(str(key))
+            if b is None:
+                return
+            if f.startswith("v2."):
+                b["v2"][f[3:]] = value
+            else:
+                b[f] = value
+        for r in rows(self.csv):                                   # corrections already saved but not yet built
+            if r["field"] == "branchId" or r["field"].startswith("v2.cls_"):
+                put(r["beat id"], r["field"], json.loads(r["new value (JSON)"]))
+        for key, fields in edits.items():
+            for f, v in fields.items():
+                put(key, f, v)
+        script = self.root / SCRIPTS / "story_classes_v1.py"
+        if not script.exists():                                      # test roots carry only data; use this checkout's copy
+            script = Path(__file__).resolve().parents[1] / SCRIPTS / "story_classes_v1.py"
+        spec = importlib.util.spec_from_file_location("story_classes_v1", script)
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        try:
+            module.project(list(beats.values()), module.load_overrides(self.root / "docs/migration/story_classifications_v1.csv"))
+        except ValueError as error:
+            raise ValueError("Refused, the build would reject this: %s" % error) from error
 
     def branch_table(self):
         # Read-only: docs/migration/divergent_branches_v1.csv is edited as a CSV. Counts are live from the loaded data.
@@ -184,8 +232,8 @@ class Desk:
                     raise ValueError("Full TV episode order is fixed.")
                 if f not in FIELDS:
                     raise ValueError("Unsupported field " + f)
-                if f == "branchId" and new and new not in {r[0] for r in self.branch_table()}:
-                    raise ValueError("Unknown branch " + str(new))
+                if f == "branchId" and new and not undoing and new not in self.branch_ids():
+                    raise ValueError("Unknown branch " + str(new) + " (only branches in divergent_branches_v1.csv can be assigned)")
                 if f in ("friends", "foes") and key in self.cast_fills and new:
                     raise ValueError("This cast is filled after corrections by pass2_cast_v1.csv.")
                 if f in ("year", "y") and new is None and not undoing:
@@ -208,6 +256,7 @@ class Desk:
             raise ValueError("No changes to save.")
         candidate = {k: dict(b, **edits.get(k, {})) for k, b in self.beats.items()}
         resolve(candidate)
+        self.check_classes({k: {f: v for f, v in fields.items() if f == "branchId" or f.startswith("v2.cls_")} for k, fields in edits.items()})
         if not undoing:
             for k,b in candidate.items():
                 prior = self.beats[k]

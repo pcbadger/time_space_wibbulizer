@@ -246,6 +246,8 @@ def expand(beats, edits):
                 raise ValueError('Class override must be true, false, unknown or automatic')
             if field == 'branchId' and value is not None and (not isinstance(value,str) or not value.strip() or value != value.strip()):
                 raise ValueError('Branch must be a branch ID or none')
+            if field == 'v2.cls_apocryphal' and value == 'true':
+                raise ValueError('Apocryphal yes is not selectable until The Dude approves the display-without-connecting rendering')
             if field == 'v2.cls_divergentTimeline' and value == 'false' and (fields.get('branchId',b.get('branchId')) or any(p.get('storyId') and p.get('storyId')==b.get('storyId') and plans.get(k,{}).get('branchId',p.get('branchId')) for k,p in beats.items())):
                 raise ValueError('Divergent timeline cannot be false while the beat is on a branch')
             if field == 'v2.mainDoctor' and value is not None and value not in REGISTRY:
