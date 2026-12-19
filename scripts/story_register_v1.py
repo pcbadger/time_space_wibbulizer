@@ -43,11 +43,28 @@ for b in beats:
         f = 'Novel' if 'Novel' in fs else 'Short story'
     if f in (None, 'None'):
         same = [x for x in beats if x['_s'] == b['_s'] and key(x['title']) == k and x['_doc'] == b['_doc'] and x['v2'].get('media') not in (None, 'None')]
-        f = family(same[0]['v2'].get('media')) if same else (sorted(fs)[0] if fs else 'None')
+        CATM = {'tv': 'TV', 'audio': 'Audio', 'comic': 'Comic', 'novel': 'Novel', 'short': 'Short story', 'game': 'Interactive', 'mini': 'Video', 'stage': 'Live'}
+        f = family(same[0]['v2'].get('media')) if same else (CATM.get(b.get('category')) or (sorted(fs)[0] if fs else 'None'))
     groups.setdefault((b['_s'], k, sub, f), []).append(b)
 counter = collections.Counter(); rows = []; cross = []
+# Persistent registries (The Dude, 19 Dec 2026): IDs are allocated once and never change when this script is rerun.
+MIG = ROOT + '/docs/migration'
+def load(p):
+    return list(csv.DictReader(open(p, encoding='utf-8-sig'))) if os.path.exists(p) else []
+story_reg = {r['match key']: r for r in load(MIG + '/story_ids_v1.csv')}
+beat_reg = {r['legacy beat id']: r for r in load(MIG + '/beat_ids_v1.csv')}
+next_story = collections.Counter()
+for r in story_reg.values(): next_story[r['story id'].split('-')[0]] = max(next_story[r['story id'].split('-')[0]], int(r['story id'].split('-')[1]))
+next_beat = max([int(r['beat id'].split('-')[1]) for r in beat_reg.values()] or [0])
+new_story = []; new_beat = []; drift = []
 for (s, k, sub, fam), bl in groups.items():
-    counter[s] += 1; sid = '%s-%05d' % (s, counter[s])
+    counter[s] += 1
+    mkey = '|'.join([s, k, str(sub), fam])
+    if mkey in story_reg: sid = story_reg[mkey]['story id']
+    else:
+        next_story[s] += 1; sid = '%s-%05d' % (s, next_story[s])
+        title0 = collections.Counter(b['title'] for b in bl).most_common(1)[0][0]
+        story_reg[mkey] = {'story id': sid, 'series': s, 'display title': title0, 'match key': mkey, 'status': 'active', 'allocated': '19 Dec 2026'}; new_story.append(sid)
     docs = sorted({b['_doc'] for b in bl}); core = sorted({b['_doc'] for b in bl if not b['v2'].get('mergedFootnoteFrom')}); media = sorted({str(b['v2'].get('media')) for b in bl})
     multi = any(b['v2'].get('multiDoctorStory') for b in bl)
     flag = ''
@@ -55,14 +72,29 @@ for (s, k, sub, fam), bl in groups.items():
     if 'Prose' in nm and nm & {'Novel', 'Short story'}: nm.discard('Prose')   # Prose is merged into Novel or Short story (The Dude, 19 Dec 2026)
     if len(core) > 1 and (s, k) not in CHECKED and k not in MULTI and k not in DIVERGENT and not multi:
         flag = 'same title and medium, several Doctors, not marked multi-Doctor: check'
-    titles = collections.Counter(b['title'] for b in bl)
-    rows.append([sid, titles.most_common(1)[0][0], s, len(bl), '; '.join(docs), '; '.join(media), flag])
-    for b in bl: cross.append([b['id'], b['_f'], b['title'], sid])
+    rows.append([sid, story_reg[mkey]['display title'], s, len(bl), '; '.join(docs), '; '.join(media), flag])
+    for b in bl:
+        old = beat_reg.get(b['id'])
+        if old:
+            if old['story id'] != sid: drift.append([b['id'], old['story id'], sid]); sid_use = old['story id']
+            else: sid_use = sid
+            btid = old['beat id']
+        else:
+            next_beat += 1; btid = 'BT-%06d' % next_beat; sid_use = sid
+            beat_reg[b['id']] = {'beat id': btid, 'legacy beat id': b['id'], 'story id': sid, 'file': b['_f'], 'title at allocation': b['title'], 'allocated': '19 Dec 2026'}; new_beat.append(btid)
+        cross.append([b['id'], b['_f'], b['title'], sid_use, btid])
+with open(MIG + '/story_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+    w = csv.DictWriter(fh, fieldnames=['story id', 'series', 'display title', 'match key', 'status', 'allocated'], lineterminator='\n'); w.writeheader(); w.writerows(story_reg.values())
+with open(MIG + '/beat_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+    w = csv.DictWriter(fh, fieldnames=['beat id', 'legacy beat id', 'story id', 'file', 'title at allocation', 'allocated'], lineterminator='\n'); w.writeheader(); w.writerows(beat_reg.values())
+with open(MIG + '/identity_drift_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+    w = csv.writer(fh, lineterminator='\n'); w.writerow(['legacy beat id', 'story id in the registry (kept)', 'story id the grouping now gives']); w.writerows(drift)
 os.makedirs(ROOT + '/docs/migration', exist_ok=True)
 with open(ROOT + '/docs/migration/story_register_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['story id (provisional)', 'story title', 'series', 'beats', 'Doctors or groups', 'media', 'check']); w.writerows(rows)
 with open(ROOT + '/docs/migration/beat_story_crosswalk_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
-    w = csv.writer(fh, lineterminator='\n'); w.writerow(['beat id (legacy)', 'file', 'beat title', 'story id (provisional)']); w.writerows(cross)
+    w = csv.writer(fh, lineterminator='\n'); w.writerow(['beat id (legacy)', 'file', 'beat title', 'story id', 'beat id (new)']); w.writerows(cross)
 with open(ROOT + '/docs/migration/story_register_check_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['story id (provisional)', 'story title', 'series', 'beats', 'Doctors or groups', 'media', 'check']); w.writerows([r for r in rows if r[6]])
+print('new story IDs', len(new_story), 'new beat IDs', len(new_beat), 'drift', len(drift))
 print(len(beats), 'beats ->', len(rows), 'stories', dict(counter), 'flagged', sum(1 for r in rows if r[6]))
