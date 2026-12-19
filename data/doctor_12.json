@@ -9,7 +9,7 @@
       "id": "252c-12",
       "doctor": "12th Doctor",
       "era": "Specials • 12th Debut",
-      "title": "The Time of the Doctor (TARDIS in Trenzalore Orbit)",
+      "title": "The Time of the Doctor",
       "location": "Planet Trenzalore — TARDIS in Trenzalore Orbit (Far Future)",
       "year": 5800.01,
       "yearLabel": "Far Future (Trenzalore Orbit)",
@@ -39,6 +39,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 252c-12",
         "multiDoctorStory": true,
+        "sceneLabel": "TARDIS in Trenzalore Orbit",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Time of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3859997; match: title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
@@ -85,8 +90,10 @@
         "locationSource": "JSON beat 253b",
         "dateStatus": "existing",
         "dateSource": "JSON beat 253b",
+        "multiDoctorStory": true,
         "corrected": [
-          "y"
+          "y",
+          "v2.multiDoctorStory"
         ],
         "pass2Cast": "fan wiki | listing: Deep Breath (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3836457; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -97,6 +104,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
+        "mainDoctor": null,
         "boundary": "start",
         "fixedAnchor": true,
         "timelineBase": 2,
@@ -170,7 +178,7 @@
       "id": "MD-12-50th/r3Twel",
       "doctor": "12th Doctor",
       "era": "Nu-Who • 50th Echo",
-      "title": "The Day of the Doctor (TARDIS / Gallifrey Orbit — 'All Thirteen!')",
+      "title": "The Day of the Doctor",
       "location": "Gallifrey — TARDIS / Gallifrey Orbit (Last Day of Time War)",
       "year": 4063.007,
       "yearLabel": "4063 CE (the last day of the Time War: The Moment, Gallifrey)",
@@ -200,12 +208,15 @@
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: end of the Time War, 4063 (The Moment, Day of the Doctor)",
         "multiDoctorStory": true,
+        "sceneLabel": "TARDIS / Gallifrey Orbit — 'All Thirteen!'",
         "corrected": [
           "year",
           "yearLabel",
           "dateConfidence",
           "v2.dateStatus",
-          "v2.dateSource"
+          "v2.dateSource",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: The Day of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3859996; match: title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -313,7 +324,7 @@
       "id": "SS-12-MG",
       "doctor": "12th Doctor",
       "era": "Short Story • Twelve Angels Weeping (2018)",
-      "title": "The Missy's Gambit (Twelve Angels Weeping)",
+      "title": "The Missy's Gambit",
       "location": "Deep Space — Orbital Chessboard & Missy's Trap",
       "year": 3900,
       "yearLabel": "~3900 CE (Twelve Angels Weeping — Dave Rudden)",
@@ -341,6 +352,11 @@
         "locationSource": "JSON beat SS-12-MG",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-12-MG",
+        "sceneLabel": "Twelve Angels Weeping",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -354,7 +370,7 @@
       "id": "254a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Into the Dalek (1. Rebel Spaceship Aristotle)",
+      "title": "Into the Dalek",
       "location": "Deep Space — Rebel Spaceship Aristotle (Far Future)",
       "year": 4450.0,
       "yearLabel": "Far Future (Aristotle)",
@@ -384,6 +400,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 254a",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Rebel Spaceship Aristotle",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -400,7 +421,7 @@
       "id": "254b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Into the Dalek (2. Coal Hill School — London 2014)",
+      "title": "Into the Dalek",
       "location": "Greater London — Coal Hill School, London (2014)",
       "year": 2014.65,
       "yearLabel": "2014 CE (Coal Hill School)",
@@ -424,6 +445,11 @@
         "dateSource": "JSON beat 254b",
         "masterRow": "Twelfth Doctor #9",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Coal Hill School — London 2014",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
@@ -793,7 +819,7 @@
       "id": "255a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Robot of Sherwood (1. Sherwood Forest — 1190)",
+      "title": "Robot of Sherwood",
       "location": "England — Sherwood Forest (1190)",
       "year": 1190.5,
       "yearLabel": "1190 CE (Sherwood Forest)",
@@ -823,6 +849,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 255a",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Sherwood Forest — 1190",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Robot of Sherwood (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3646167; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
@@ -839,7 +870,7 @@
       "id": "255b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Robot of Sherwood (2. Nottingham Castle — Sheriff's Gold Spaceship 1190)",
+      "title": "Robot of Sherwood",
       "location": "England — Nottingham Castle & Sheriff's Spaceship (1190)",
       "year": 1190.51,
       "yearLabel": "1190 CE (Nottingham Castle)",
@@ -863,6 +894,11 @@
         "dateSource": "JSON beat 255b",
         "masterRow": "Twelfth Doctor #18",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Nottingham Castle — Sheriff's Gold Spaceship 1190",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Robot of Sherwood (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3646167; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
@@ -1105,7 +1141,7 @@
       "id": "256a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Listen (1. London 2014)",
+      "title": "Listen",
       "location": "Greater London — Clara's Flat, London (2014)",
       "year": 2014.68,
       "yearLabel": "2014 CE (London)",
@@ -1138,8 +1174,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 256a",
         "notes": "4 JSON beats for this story; values from the first",
+        "sceneLabel": "1. London 2014",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -1155,7 +1194,7 @@
       "id": "256b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Listen (2. Rupert Pink's Children's Home — Gloucester 1990s)",
+      "title": "Listen",
       "location": "England — Rupert Pink's Children's Home, Gloucester (1990s)",
       "year": 1995.5,
       "yearLabel": "1990s CE (Gloucester)",
@@ -1179,6 +1218,11 @@
         "dateSource": "JSON beat 256b",
         "masterRow": "Twelfth Doctor #25",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Rupert Pink's Children's Home — Gloucester 1990s",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
@@ -1193,7 +1237,7 @@
       "id": "256d",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Listen (4. Orson Pink's Spaceship — End of the Universe)",
+      "title": "Listen",
       "location": "Deep Space — Orson Pink's Time-Ship (c. 18 Billion AD)",
       "year": 18000000000,
       "yearLabel": "c. 18 Billion AD (End of Universe)",
@@ -1217,6 +1261,11 @@
         "dateSource": "JSON beat 256d",
         "masterRow": "Twelfth Doctor #25",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "4. Orson Pink's Spaceship — End of the Universe",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1302,7 +1351,7 @@
         "masterRow": "Twelfth Doctor #27",
         "masterGroup": "Twelfth Doctor",
         "masterOrder": 27,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-0436"
@@ -1315,7 +1364,8 @@
         "lowConfidence": true,
         "multiDoctorStory": true,
         "corrected": [
-          "y"
+          "y",
+          "v2.media"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
@@ -2007,7 +2057,7 @@
       "id": "NOV-12-AA01",
       "doctor": "12th Doctor",
       "era": "Short Story • American Adventures (2017)",
-      "title": "A Long Way Down (American Adventures)",
+      "title": "A Long Way Down",
       "location": "Earth — Grand Canyon, Arizona (1930s / Modern)",
       "year": 1933.6,
       "yearLabel": "1933 CE (American Adventures #1)",
@@ -2036,6 +2086,11 @@
         "locationSource": "JSON beat NOV-12-AA01",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-AA01",
+        "sceneLabel": "American Adventures",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: A Long Way Down (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3641860; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -2051,7 +2106,7 @@
       "id": "259a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Kill the Moon (1. The Moon — 2049)",
+      "title": "Kill the Moon",
       "location": "The Moon — Lunar Surface & Mexico Base (2049)",
       "year": 2049.5,
       "yearLabel": "2049 CE (The Moon)",
@@ -2081,6 +2136,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 259a",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "1. The Moon — 2049",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -2095,7 +2155,7 @@
       "id": "259b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Kill the Moon (2. Beach on Earth — 2049)",
+      "title": "Kill the Moon",
       "location": "Earth — Shoreline Beach (2049)",
       "year": 2049.51,
       "yearLabel": "2049 CE (Beach on Earth)",
@@ -2119,6 +2179,11 @@
         "dateSource": "JSON beat 259b",
         "masterRow": "Twelfth Doctor #44",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Beach on Earth — 2049",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -2844,7 +2909,7 @@
       "id": "263a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Dark Water (3W Institute / St. Paul's Cathedral — London 2014)",
+      "title": "Dark Water",
       "location": "Greater London — 3W Institute / St. Paul's Cathedral, London (2014)",
       "year": 2014.88,
       "yearLabel": "2014 CE (3W / St. Paul's)",
@@ -2874,8 +2939,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 263a",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "3W Institute / St. Paul's Cathedral — London 2014",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: Dark Water (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3862278; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -2896,7 +2964,7 @@
       "id": "263b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8",
-      "title": "Death in Heaven (London & UNIT Plane Boat One — 2014)",
+      "title": "Death in Heaven",
       "location": "Greater London — London Skies & UNIT Plane Boat One (2014)",
       "year": 2014.89,
       "yearLabel": "2014 CE (London & Boat One)",
@@ -2920,6 +2988,11 @@
         "dateSource": "JSON beat 263b",
         "masterRow": "Twelfth Doctor #63",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "London & UNIT Plane Boat One — 2014",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Death in Heaven (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3851505; match: doctor+title",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Death in Heaven (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -2976,7 +3049,7 @@
       "id": "SHORT-12-BY",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8 Short",
-      "title": "Behind You (BBC Website Mini-Episode)",
+      "title": "Behind You",
       "location": "Time Vortex — TARDIS Console (2014)",
       "year": 2014.92,
       "yearLabel": "Nov 2014 CE (Mini-Episode)",
@@ -3005,6 +3078,11 @@
         "locationSource": "JSON beat SHORT-12-BY",
         "dateStatus": "existing",
         "dateSource": "JSON beat SHORT-12-BY",
+        "sceneLabel": "BBC Website Mini-Episode",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "month",
         "dateOffsetDerived": false,
@@ -3018,7 +3096,7 @@
       "id": "264a",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Last Christmas (1. North Pole Research Base — 2014 Dream / Reality)",
+      "title": "Last Christmas",
       "location": "Earth — North Pole Research Base (2014 Dream / Reality)",
       "year": 2014.98,
       "yearLabel": "2014 CE (Dream / Reality)",
@@ -3048,8 +3126,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 264a",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "1. North Pole Research Base — 2014 Dream / Reality",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: Last Christmas (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214131025-part01.xml rev 3851509; match: doctor+title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -3067,7 +3148,7 @@
       "id": "264b",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Last Christmas (2. Clara's Flat — London 2014)",
+      "title": "Last Christmas",
       "location": "Greater London — Clara's Flat, London (2014)",
       "year": 2014.99,
       "yearLabel": "Dec 25, 2014 CE (Clara's Flat)",
@@ -3091,8 +3172,11 @@
         "dateSource": "JSON beat 264b",
         "masterRow": "Twelfth Doctor #66",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Clara's Flat — London 2014",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: Last Christmas (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214131025-part01.xml rev 3851509; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -3859,7 +3943,7 @@
       "id": "NOV-12-TLFT",
       "doctor": "12th Doctor",
       "era": "Short Story • Time Lord Fairy Tales (2015)",
-      "title": "The Gingerbread Trap (Time Lord Fairy Tales)",
+      "title": "The Gingerbread Trap",
       "location": "Vortex & Dimensions — Candy Cottage & Temporal Witch",
       "year": 2015.25,
       "yearLabel": "2015 CE (Time Lord Fairy Tales)",
@@ -3887,6 +3971,11 @@
         "locationSource": "JSON beat NOV-12-TLFT",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-TLFT",
+        "sceneLabel": "Time Lord Fairy Tales",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -4149,7 +4238,7 @@
         "masterRow": "Twelfth Doctor #90",
         "masterGroup": "Twelfth Doctor",
         "masterOrder": 90,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-0437"
@@ -4161,6 +4250,9 @@
         "multiDoctorStory": true,
         "bandBasis": "gazetteer_v1: Earth global: distance from the Near East",
         "notes": "wiki page \"Who-Dini? (short story)\" (Tardis-categories-20261214101510.xml rev 3769839); infobox doctor: Thirteenth Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"Who-Dini? (short story)\" (Tardis-categories-20261214101510.xml rev 3769839); infobox doctor: Thirteenth Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -4825,7 +4917,7 @@
       "id": "265a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Magician's Apprentice (1. Skaro Battlefield — Young Davros)",
+      "title": "The Magician's Apprentice",
       "location": "Skaro — Handmine Battlefield (Unspecified Past)",
       "year": -8020,
       "yearLabel": "Unspecified Time (Past — Skaro)",
@@ -4859,6 +4951,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 265a",
         "notes": "6 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Skaro Battlefield — Young Davros",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
@@ -4873,7 +4970,7 @@
       "id": "265b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Magician's Apprentice (2. Essex 1138 — Axe Battle)",
+      "title": "The Magician's Apprentice",
       "location": "England — Essex (1138)",
       "year": 1138.02,
       "yearLabel": "1138 CE (Essex)",
@@ -4897,8 +4994,11 @@
         "dateSource": "JSON beat 265b",
         "masterRow": "Twelfth Doctor #106",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Essex 1138 — Axe Battle",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -4914,7 +5014,7 @@
       "id": "265c",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Magician's Apprentice (3. Karn — ~1,000 Yrs After Night of the Doctor)",
+      "title": "The Magician's Apprentice",
       "location": "Planet Karn — Sisterhood Sanctuary (~3463 CE)",
       "year": 4363.0,
       "yearLabel": "~4363 CE (1,000 years after Night of the Doctor, 3363)",
@@ -4938,13 +5038,16 @@
         "dateSource": "The Dude ruling 16 Dec 2026: Night of the Doctor moved to 3363, so one thousand years later is 4363; was 3463",
         "masterRow": "Twelfth Doctor #106",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. Karn — ~1,000 Yrs After Night of the Doctor",
         "corrected": [
           "y",
           "year",
           "yearLabel",
           "dateConfidence",
           "v2.dateStatus",
-          "v2.dateSource"
+          "v2.dateSource",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -4960,7 +5063,7 @@
       "id": "265d",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Magician's Apprentice (4. Maldovarium)",
+      "title": "The Magician's Apprentice",
       "location": "Deep Space — The Maldovarium (Unspecified Time)",
       "year": 5146,
       "yearLabel": "Unspecified Time (Maldovarium)",
@@ -4984,6 +5087,11 @@
         "dateSource": "JSON beat 265d",
         "masterRow": "Twelfth Doctor #106",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "4. Maldovarium",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
@@ -4998,7 +5106,7 @@
       "id": "265e1",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Magician's Apprentice (5. Skaro — Rebuilt Dalek City Arrival)",
+      "title": "The Magician's Apprentice",
       "location": "Skaro — Rebuilt Dalek City Throne Room",
       "year": 4600,
       "yearLabel": "Unspecified Time (Dalek City)",
@@ -5022,6 +5130,11 @@
         "dateSource": "JSON beat 265e1",
         "masterRow": "Twelfth Doctor #106",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "5. Skaro — Rebuilt Dalek City Arrival",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -5038,7 +5151,7 @@
       "id": "265e2",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Witch's Familiar (6. Skaro — Dalek Sewers & Missy Alliance)",
+      "title": "The Witch's Familiar",
       "location": "Skaro — Dalek City Sewers & Control Vault",
       "year": 4600.01,
       "yearLabel": "Unspecified Time (Dalek Sewers)",
@@ -5062,6 +5175,11 @@
         "dateSource": "JSON beat 265e2",
         "masterRow": "Twelfth Doctor #106",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "6. Skaro — Dalek Sewers & Missy Alliance",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Witch's Familiar (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3854168; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: The Witch's Familiar (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -5157,7 +5275,7 @@
       "id": "266a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "Under the Lake (The Drum Underwater Base — Caithness 2119)",
+      "title": "Under the Lake",
       "location": "United Kingdom — The Drum Underwater Base, Caithness (2119)",
       "year": 2119.0,
       "yearLabel": "2119 CE (The Drum, Caithness)",
@@ -5188,6 +5306,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 266a",
         "notes": "3 JSON beats for this story; values from the first",
+        "sceneLabel": "The Drum Underwater Base — Caithness 2119",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Under the Lake (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3851530; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -5204,7 +5327,7 @@
       "id": "266b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "Before the Flood (1. Pre-Flood Scottish Village — Caithness 1980)",
+      "title": "Before the Flood",
       "location": "United Kingdom — Pre-Flood Scottish Village, Caithness (1980)",
       "year": 1980.4,
       "yearLabel": "1980 CE (Pre-Flood Caithness)",
@@ -5228,6 +5351,11 @@
         "dateSource": "JSON beat 266b",
         "masterRow": "Twelfth Doctor #109",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "1. Pre-Flood Scottish Village — Caithness 1980",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Before the Flood (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3862480; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Before the Flood (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -5248,7 +5376,7 @@
       "id": "266c",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "Before the Flood (2. Return to The Drum Underwater Base — 2119)",
+      "title": "Before the Flood",
       "location": "United Kingdom — The Drum Underwater Base, Caithness (2119)",
       "year": 2119.01,
       "yearLabel": "2119 CE (The Drum, Caithness)",
@@ -5272,6 +5400,11 @@
         "dateSource": "JSON beat 266c",
         "masterRow": "Twelfth Doctor #109",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Return to The Drum Underwater Base — 2119",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Before the Flood (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3862480; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Before the Flood (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -5428,7 +5561,7 @@
       "id": "267a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Girl Who Died (Viking Village — 9th Century)",
+      "title": "The Girl Who Died",
       "location": "Europe — Viking Village (9th Century)",
       "year": 850,
       "yearLabel": "9th Century CE (Viking Village)",
@@ -5456,8 +5589,11 @@
         "locationSource": "JSON beat 267a",
         "dateStatus": "existing",
         "dateSource": "JSON beat 267a",
+        "sceneLabel": "Viking Village — 9th Century",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: The Girl Who Died (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3862400; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -5649,7 +5785,7 @@
       "id": "NOV-12-AA03",
       "doctor": "12th Doctor",
       "era": "Short Story • American Adventures (2017)",
-      "title": "The Golden Gate (American Adventures)",
+      "title": "The Golden Gate",
       "location": "Earth — Golden Gate Bridge, San Francisco (1937)",
       "year": 1937.4,
       "yearLabel": "May 1937 CE (American Adventures #3)",
@@ -5677,8 +5813,11 @@
         "locationSource": "JSON beat NOV-12-AA03",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-AA03",
+        "sceneLabel": "American Adventures",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
@@ -5693,7 +5832,7 @@
       "id": "SS-12-LDCH",
       "doctor": "12th Doctor",
       "era": "Short Story • Fifteen Doctors 15 Stories (2023)",
-      "title": "The Last Day at Coal Hill (Fifteen Doctors 15 Stories)",
+      "title": "The Last Day at Coal Hill",
       "location": "Greater London — Coal Hill School & Farewell Bell (2015)",
       "year": 2015.3,
       "yearLabel": "2015 CE (Fifteen Doctors 15 Stories — Rory Power)",
@@ -5721,6 +5860,11 @@
         "locationSource": "JSON beat SS-12-LDCH",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-12-LDCH",
+        "sceneLabel": "Fifteen Doctors 15 Stories",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -5734,7 +5878,7 @@
       "id": "NOV-12-LOA",
       "doctor": "12th Doctor",
       "era": "Novellas • BBC Books (2015)",
-      "title": "The Legends of Ashildr (4 Linked Novellas)",
+      "title": "The Legends of Ashildr",
       "location": "England & Europe — Ashildr's Immortal Chronicles (10th–17th C.)",
       "year": 1350.5,
       "yearLabel": "10th–17th C. CE (BBC Books — Justin Richards, James Goss, Una McCormack, Cavan Scott)",
@@ -5762,8 +5906,11 @@
         "locationSource": "JSON beat NOV-12-LOA",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-LOA",
+        "sceneLabel": "4 Linked Novellas",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -6123,7 +6270,7 @@
       "id": "267b1",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Woman Who Lived (1. Highwayman Road — England 1651)",
+      "title": "The Woman Who Lived",
       "location": "England — Highwayman Road, West Country (1651)",
       "year": 1651.5,
       "yearLabel": "1651 CE (Highwayman Road)",
@@ -6153,8 +6300,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 267b1",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Highwayman Road — England 1651",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: The Woman Who Lived (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3649386; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
@@ -6172,7 +6322,7 @@
       "id": "267b2",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Woman Who Lived (2. Tyburn Gallows — London 1651)",
+      "title": "The Woman Who Lived",
       "location": "Greater London — Tyburn Gallows, London (1651)",
       "year": 1651.51,
       "yearLabel": "1651 CE (Tyburn, London)",
@@ -6196,6 +6346,11 @@
         "dateSource": "JSON beat 267b2",
         "masterRow": "Twelfth Doctor #131",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Tyburn Gallows — London 1651",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Woman Who Lived (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3649386; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
@@ -6431,7 +6586,7 @@
       "id": "NOV-12-AA02",
       "doctor": "12th Doctor",
       "era": "Short Story • American Adventures (2017)",
-      "title": "The Phantom of the Empire State (American Adventures)",
+      "title": "The Phantom of the Empire State",
       "location": "Earth — Empire State Building, New York City (1931)",
       "year": 1931.4,
       "yearLabel": "1931 CE (American Adventures #2)",
@@ -6459,8 +6614,11 @@
         "locationSource": "JSON beat NOV-12-AA02",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-AA02",
+        "sceneLabel": "American Adventures",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -6475,7 +6633,7 @@
       "id": "SS-12-REL",
       "doctor": "12th Doctor",
       "era": "Short Story • Twelve Angels Weeping (2018)",
-      "title": "The Red-Eyed Lady (Twelve Angels Weeping)",
+      "title": "The Red-Eyed Lady",
       "location": "Europe — Gothic Manor & Crimson Specter (19th C.)",
       "year": 1875.5,
       "yearLabel": "1875 CE (Twelve Angels Weeping — Dave Rudden)",
@@ -6503,6 +6661,11 @@
         "locationSource": "JSON beat SS-12-REL",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-12-REL",
+        "sceneLabel": "Twelve Angels Weeping",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -6679,7 +6842,7 @@
       "id": "GAME-12-LEG",
       "doctor": "12th Doctor",
       "era": "Game • Mobile Adventure",
-      "title": "Doctor Who: Legacy (12th Doctor Chapters)",
+      "title": "Doctor Who: Legacy",
       "location": "Time Vortex & Series 8–10 Fronts",
       "year": 2016.2,
       "yearLabel": "2016 CE (Tiny Rebel Games)",
@@ -6709,6 +6872,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat GAME-12-LEG",
         "multiDoctorStory": true,
+        "sceneLabel": "12th Doctor Chapters",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -6892,7 +7060,7 @@
       "id": "268a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Zygon Invasion (1. Turmezistan — 2015)",
+      "title": "The Zygon Invasion",
       "location": "Earth — Turmezistan (2015)",
       "year": 2015.8,
       "yearLabel": "2015 CE (Turmezistan)",
@@ -6924,6 +7092,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 268a",
         "notes": "4 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Turmezistan — 2015",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
@@ -6940,7 +7113,7 @@
       "id": "268b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Zygon Invasion (2. Truth or Consequences — New Mexico 2015)",
+      "title": "The Zygon Invasion",
       "location": "Earth — Truth or Consequences, New Mexico (2015)",
       "year": 2015.802,
       "yearLabel": "2015 CE (New Mexico)",
@@ -6964,6 +7137,11 @@
         "dateSource": "JSON beat 268b",
         "masterRow": "Twelfth Doctor #149",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Truth or Consequences — New Mexico 2015",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
@@ -6980,7 +7158,7 @@
       "id": "268c",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Zygon Invasion (3. London — 2015)",
+      "title": "The Zygon Invasion",
       "location": "Greater London — London Streets & Bonnie's Ambush (2015)",
       "year": 2015.804,
       "yearLabel": "2015 CE (London)",
@@ -7004,8 +7182,11 @@
         "dateSource": "JSON beat 268c",
         "masterRow": "Twelfth Doctor #149",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. London — 2015",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -7023,7 +7204,7 @@
       "id": "268d",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "The Zygon Inversion (Tower of London — Black Archive 2015)",
+      "title": "The Zygon Inversion",
       "location": "Greater London — Tower of London Black Archive (2015)",
       "year": 2015.81,
       "yearLabel": "2015 CE (Black Archive)",
@@ -7047,8 +7228,11 @@
         "dateSource": "JSON beat 268d",
         "masterRow": "Twelfth Doctor #149",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "Tower of London — Black Archive 2015",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: The Zygon Inversion (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214131025-part01.xml rev 3862928; match: doctor+title",
         "sceneAnalysis": "whole story",
@@ -7479,7 +7663,7 @@
       "id": "271",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "Heaven Sent (The Confession Dial Castle)",
+      "title": "Heaven Sent",
       "location": "Pocket Universe — The Confession Dial Castle (Spanning 4.5 Billion Years)",
       "year": 4500000000,
       "yearLabel": "Spanning 4.5 Billion Years (Pocket Universe)",
@@ -7507,6 +7691,11 @@
         "locationSource": "JSON beat 271",
         "dateStatus": "existing",
         "dateSource": "JSON beat 271",
+        "sceneLabel": "The Confession Dial Castle",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Heaven Sent (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3840032; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Heaven Sent (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -7569,7 +7758,7 @@
       "id": "272a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "Hell Bent (1. Gallifrey Ruins & Capitol — End of the Universe)",
+      "title": "Hell Bent",
       "location": "Gallifrey — Drylands Ruins & Capitol (End of the Universe)",
       "year": 99999999999990,
       "yearLabel": "End of the Universe (Gallifrey)",
@@ -7600,6 +7789,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 272a",
         "notes": "3 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Gallifrey Ruins & Capitol — End of the Universe",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Hell Bent (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3854362; match: doctor+title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "monstersBasis": "scene (located in the wiki plot or the text); page: Hell Bent (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -7618,7 +7812,7 @@
       "id": "272b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "Hell Bent (2. Gallifrey Barn — Same Location as Listen)",
+      "title": "Hell Bent",
       "location": "Gallifrey — Drylands Barn (End of the Universe)",
       "year": 99999999999991,
       "yearLabel": "End of the Universe (Gallifrey Barn)",
@@ -7642,6 +7836,11 @@
         "dateSource": "JSON beat 272b",
         "masterRow": "Twelfth Doctor #163",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Gallifrey Barn — Same Location as Listen",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Hell Bent (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3854362; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "monstersBasis": "scene (located in the wiki plot or the text); page: Hell Bent (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -7660,7 +7859,7 @@
       "id": "272c",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S9",
-      "title": "Hell Bent (3. Nevada Desert Diner — 2015 / End of Universe)",
+      "title": "Hell Bent",
       "location": "Earth — Nevada Desert Diner (2015 / End of Universe)",
       "year": 2015.92,
       "yearLabel": "2015 CE (or End of Universe)",
@@ -7684,6 +7883,11 @@
         "dateSource": "JSON beat 272c",
         "masterRow": "Twelfth Doctor #163",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. Nevada Desert Diner — 2015 / End of Universe",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Hell Bent (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3854362; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
@@ -8222,44 +8426,6 @@
       "mainlineOrder": 186
     },
     {
-      "id": "V2-TWELFT-0176",
-      "era": "Other",
-      "title": "Doctor Who Evergreen",
-      "doctor": "12th Doctor",
-      "category": "untelevised",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
-      "y": -3.75,
-      "year": 1765.0,
-      "yearLabel": "~1765 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised"
-      ],
-      "v2": {
-        "masterRow": "Twelfth Doctor #176",
-        "masterGroup": "Twelfth Doctor",
-        "masterOrder": 176,
-        "media": "Other",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Astrea Conspiracy\" and \"Doctor Who and the Horror of Coal H\" in the master order",
-        "multiDoctorStory": true,
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "mainDoctor": null,
-        "timelineBase": 187,
-        "timelineIndex": 13
-      },
-      "mainlineOrder": 187
-    },
-    {
       "id": "P31-0529",
       "era": "Short story • American Adventures",
       "title": "Off the Trail",
@@ -8299,10 +8465,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 188,
+        "timelineBase": 187,
         "timelineIndex": 13
       },
-      "mainlineOrder": 188
+      "mainlineOrder": 187
     },
     {
       "id": "P31-0392",
@@ -8346,10 +8512,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 189,
+        "timelineBase": 188,
         "timelineIndex": 13
       },
-      "mainlineOrder": 189
+      "mainlineOrder": 188
     },
     {
       "id": "P31-0392/r179Twel",
@@ -8374,7 +8540,7 @@
         "masterRow": "Twelfth Doctor #179",
         "masterGroup": "Twelfth Doctor",
         "masterOrder": 179,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-0392"
@@ -8387,15 +8553,18 @@
         "lowConfidence": true,
         "multiDoctorStory": true,
         "bandBasis": "gazetteer_v1: Greater London: distance from Shoreditch",
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 190,
+        "timelineBase": 189,
         "timelineIndex": 13
       },
-      "mainlineOrder": 190
+      "mainlineOrder": 189
     },
     {
       "id": "SHORT-12-LD03",
@@ -8433,10 +8602,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 191,
+        "timelineBase": 190,
         "timelineIndex": 13
       },
-      "mainlineOrder": 191
+      "mainlineOrder": 190
     },
     {
       "id": "COM-12-DWM10",
@@ -8479,10 +8648,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 192,
+        "timelineBase": 191,
         "timelineIndex": 13
       },
-      "mainlineOrder": 192
+      "mainlineOrder": 191
     },
     {
       "id": "V2-TWELFT-0182",
@@ -8519,10 +8688,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 193,
+        "timelineBase": 192,
         "timelineIndex": 13
       },
-      "mainlineOrder": 193
+      "mainlineOrder": 192
     },
     {
       "id": "COM-12-DWM11",
@@ -8561,10 +8730,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 194,
+        "timelineBase": 193,
         "timelineIndex": 13
       },
-      "mainlineOrder": 194
+      "mainlineOrder": 193
     },
     {
       "id": "COM-12-DWM12",
@@ -8606,10 +8775,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 195,
+        "timelineBase": 194,
         "timelineIndex": 13
       },
-      "mainlineOrder": 195
+      "mainlineOrder": 194
     },
     {
       "id": "COM-12-DWM13",
@@ -8648,10 +8817,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 196,
+        "timelineBase": 195,
         "timelineIndex": 13
       },
-      "mainlineOrder": 196
+      "mainlineOrder": 195
     },
     {
       "id": "COM-12-DWM14",
@@ -8690,10 +8859,10 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 197,
+        "timelineBase": 196,
         "timelineIndex": 13
       },
-      "mainlineOrder": 197
+      "mainlineOrder": 196
     },
     {
       "id": "COM-12-DWM15",
@@ -8736,11 +8905,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 198,
+        "timelineBase": 197,
         "timelineIndex": 13
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 198
+      "mainlineOrder": 197
     },
     {
       "id": "P31-0530",
@@ -8783,10 +8952,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 199,
+        "timelineBase": 198,
         "timelineIndex": 13
       },
-      "mainlineOrder": 199
+      "mainlineOrder": 198
     },
     {
       "id": "CM07-0236",
@@ -8826,10 +8995,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 200,
+        "timelineBase": 199,
         "timelineIndex": 13
       },
-      "mainlineOrder": 200
+      "mainlineOrder": 199
     },
     {
       "id": "CM07-0237",
@@ -8869,10 +9038,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 201,
+        "timelineBase": 200,
         "timelineIndex": 13
       },
-      "mainlineOrder": 201
+      "mainlineOrder": 200
     },
     {
       "id": "CM07-0238",
@@ -8916,10 +9085,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 202,
+        "timelineBase": 201,
         "timelineIndex": 13
       },
-      "mainlineOrder": 202
+      "mainlineOrder": 201
     },
     {
       "id": "CM07-0239",
@@ -8963,10 +9132,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 203,
+        "timelineBase": 202,
         "timelineIndex": 13
       },
-      "mainlineOrder": 203
+      "mainlineOrder": 202
     },
     {
       "id": "CM07-0240",
@@ -9010,10 +9179,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 204,
+        "timelineBase": 203,
         "timelineIndex": 13
       },
-      "mainlineOrder": 204
+      "mainlineOrder": 203
     },
     {
       "id": "CM07-0241",
@@ -9056,10 +9225,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 205,
+        "timelineBase": 204,
         "timelineIndex": 13
       },
-      "mainlineOrder": 205
+      "mainlineOrder": 204
     },
     {
       "id": "CM07-0242",
@@ -9103,10 +9272,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 206,
+        "timelineBase": 205,
         "timelineIndex": 13
       },
-      "mainlineOrder": 206
+      "mainlineOrder": 205
     },
     {
       "id": "CM07-0243",
@@ -9145,10 +9314,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 207,
+        "timelineBase": 206,
         "timelineIndex": 13
       },
-      "mainlineOrder": 207
+      "mainlineOrder": 206
     },
     {
       "id": "CM07-0244",
@@ -9188,10 +9357,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 208,
+        "timelineBase": 207,
         "timelineIndex": 13
       },
-      "mainlineOrder": 208
+      "mainlineOrder": 207
     },
     {
       "id": "P31-0531",
@@ -9233,10 +9402,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 209,
+        "timelineBase": 208,
         "timelineIndex": 13
       },
-      "mainlineOrder": 209
+      "mainlineOrder": 208
     },
     {
       "id": "row1343",
@@ -9275,10 +9444,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 210,
+        "timelineBase": 209,
         "timelineIndex": 13
       },
-      "mainlineOrder": 210
+      "mainlineOrder": 209
     },
     {
       "id": "CM01-0464",
@@ -9318,10 +9487,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 211,
+        "timelineBase": 210,
         "timelineIndex": 13
       },
-      "mainlineOrder": 211
+      "mainlineOrder": 210
     },
     {
       "id": "V2-TWELFT-0201",
@@ -9355,11 +9524,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 212,
+        "timelineBase": 211,
         "timelineIndex": 13
       },
       "monsters": "Zygons",
-      "mainlineOrder": 212
+      "mainlineOrder": 211
     },
     {
       "id": "CM01-0462",
@@ -9402,11 +9571,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 213,
+        "timelineBase": 212,
         "timelineIndex": 13
       },
       "monsters": "Cybermen; Silurians; Time Lords",
-      "mainlineOrder": 213
+      "mainlineOrder": 212
     },
     {
       "id": "V2-TWELFT-0203",
@@ -9439,10 +9608,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 214,
+        "timelineBase": 213,
         "timelineIndex": 13
       },
-      "mainlineOrder": 214
+      "mainlineOrder": 213
     },
     {
       "id": "CM01-0459",
@@ -9482,10 +9651,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 215,
+        "timelineBase": 214,
         "timelineIndex": 13
       },
-      "mainlineOrder": 215
+      "mainlineOrder": 214
     },
     {
       "id": "CM10-0038",
@@ -9524,10 +9693,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 216,
+        "timelineBase": 215,
         "timelineIndex": 13
       },
-      "mainlineOrder": 216
+      "mainlineOrder": 215
     },
     {
       "id": "CM01-0411-ES12",
@@ -9573,10 +9742,10 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 217,
+        "timelineBase": 216,
         "timelineIndex": 13
       },
-      "mainlineOrder": 217
+      "mainlineOrder": 216
     },
     {
       "id": "row1388",
@@ -9615,10 +9784,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 218,
+        "timelineBase": 217,
         "timelineIndex": 13
       },
-      "mainlineOrder": 218
+      "mainlineOrder": 217
     },
     {
       "id": "P31-0532",
@@ -9658,10 +9827,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 219,
+        "timelineBase": 218,
         "timelineIndex": 13
       },
-      "mainlineOrder": 219
+      "mainlineOrder": 218
     },
     {
       "id": "CM25-0019",
@@ -9700,10 +9869,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 220,
+        "timelineBase": 219,
         "timelineIndex": 13
       },
-      "mainlineOrder": 220
+      "mainlineOrder": 219
     },
     {
       "id": "V2-TWELFT-0210",
@@ -9736,10 +9905,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 221,
+        "timelineBase": 220,
         "timelineIndex": 13
       },
-      "mainlineOrder": 221
+      "mainlineOrder": 220
     },
     {
       "id": "CM25-0010",
@@ -9780,11 +9949,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 222,
+        "timelineBase": 221,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 222
+      "mainlineOrder": 221
     },
     {
       "id": "V2-TWELFT-0213",
@@ -9818,10 +9987,10 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 223,
+        "timelineBase": 222,
         "timelineIndex": 13
       },
-      "mainlineOrder": 223
+      "mainlineOrder": 222
     },
     {
       "id": "CM10-0039",
@@ -9864,10 +10033,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 224,
+        "timelineBase": 223,
         "timelineIndex": 13
       },
-      "mainlineOrder": 224
+      "mainlineOrder": 223
     },
     {
       "id": "P31-0523",
@@ -9912,10 +10081,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 225,
+        "timelineBase": 224,
         "timelineIndex": 13
       },
-      "mainlineOrder": 225
+      "mainlineOrder": 224
     },
     {
       "id": "P31-0523/r216Twel",
@@ -9940,7 +10109,7 @@
         "masterRow": "Twelfth Doctor #216",
         "masterGroup": "Twelfth Doctor",
         "masterOrder": 216,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "first-pass row",
         "sourceIds": [
           "P31-0523"
@@ -9950,16 +10119,19 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Terror of the Cabinet Noir\" and \"The Lost Magic\" in the master order",
         "multiDoctorStory": true,
+        "corrected": [
+          "v2.media"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 226,
+        "timelineBase": 225,
         "timelineIndex": 13
       },
-      "mainlineOrder": 226
+      "mainlineOrder": 225
     },
     {
       "id": "CM10-0040",
@@ -9997,10 +10169,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 227,
+        "timelineBase": 226,
         "timelineIndex": 13
       },
-      "mainlineOrder": 227
+      "mainlineOrder": 226
     },
     {
       "id": "P31-0533",
@@ -10042,10 +10214,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 228,
+        "timelineBase": 227,
         "timelineIndex": 13
       },
-      "mainlineOrder": 228
+      "mainlineOrder": 227
     },
     {
       "id": "CM10-0042",
@@ -10083,10 +10255,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 229,
+        "timelineBase": 228,
         "timelineIndex": 13
       },
-      "mainlineOrder": 229
+      "mainlineOrder": 228
     },
     {
       "id": "V2-TWELFT-0220",
@@ -10124,11 +10296,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 230,
+        "timelineBase": 229,
         "timelineIndex": 13
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 230
+      "mainlineOrder": 229
     },
     {
       "id": "V2-TWELFT-0221",
@@ -10162,10 +10334,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 231,
+        "timelineBase": 230,
         "timelineIndex": 13
       },
-      "mainlineOrder": 231
+      "mainlineOrder": 230
     },
     {
       "id": "row1425",
@@ -10207,10 +10379,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 232,
+        "timelineBase": 231,
         "timelineIndex": 13
       },
-      "mainlineOrder": 232
+      "mainlineOrder": 231
     },
     {
       "id": "CM10-0041",
@@ -10257,11 +10429,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 233,
+        "timelineBase": 232,
         "timelineIndex": 13
       },
       "monsters": "Sontarans; Silurians; Zygons; Judoon",
-      "mainlineOrder": 233
+      "mainlineOrder": 232
     },
     {
       "id": "CM25-0005",
@@ -10308,10 +10480,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 234,
+        "timelineBase": 233,
         "timelineIndex": 13
       },
-      "mainlineOrder": 234
+      "mainlineOrder": 233
     },
     {
       "id": "CM25-0005/r226Twel",
@@ -10355,11 +10527,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 235,
+        "timelineBase": 234,
         "timelineIndex": 13
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 235
+      "mainlineOrder": 234
     },
     {
       "id": "row1257",
@@ -10398,10 +10570,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 236,
+        "timelineBase": 235,
         "timelineIndex": 13
       },
-      "mainlineOrder": 236
+      "mainlineOrder": 235
     },
     {
       "id": "row1662",
@@ -10440,10 +10612,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 237,
+        "timelineBase": 236,
         "timelineIndex": 13
       },
-      "mainlineOrder": 237
+      "mainlineOrder": 236
     },
     {
       "id": "V2-TWELFT-0229",
@@ -10477,11 +10649,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 238,
+        "timelineBase": 237,
         "timelineIndex": 13
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 238
+      "mainlineOrder": 237
     },
     {
       "id": "P31-0480",
@@ -10525,11 +10697,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 239,
+        "timelineBase": 238,
         "timelineIndex": 13
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 239
+      "mainlineOrder": 238
     },
     {
       "id": "V2-TWELFT-0231",
@@ -10562,10 +10734,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 240,
+        "timelineBase": 239,
         "timelineIndex": 13
       },
-      "mainlineOrder": 240
+      "mainlineOrder": 239
     },
     {
       "id": "V2-TWELFT-0232",
@@ -10598,10 +10770,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 241,
+        "timelineBase": 240,
         "timelineIndex": 13
       },
-      "mainlineOrder": 241
+      "mainlineOrder": 240
     },
     {
       "id": "row1427",
@@ -10642,10 +10814,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 242,
+        "timelineBase": 241,
         "timelineIndex": 13
       },
-      "mainlineOrder": 242
+      "mainlineOrder": 241
     },
     {
       "id": "CM07-0245",
@@ -10685,10 +10857,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 243,
+        "timelineBase": 242,
         "timelineIndex": 13
       },
-      "mainlineOrder": 243
+      "mainlineOrder": 242
     },
     {
       "id": "V2-TWELFT-0235",
@@ -10728,10 +10900,10 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 244,
+        "timelineBase": 243,
         "timelineIndex": 13
       },
-      "mainlineOrder": 244
+      "mainlineOrder": 243
     },
     {
       "id": "V2-TWELFT-0236",
@@ -10768,10 +10940,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 245,
+        "timelineBase": 244,
         "timelineIndex": 13
       },
-      "mainlineOrder": 245
+      "mainlineOrder": 244
     },
     {
       "id": "CM25-0011",
@@ -10809,10 +10981,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 246,
+        "timelineBase": 245,
         "timelineIndex": 13
       },
-      "mainlineOrder": 246
+      "mainlineOrder": 245
     },
     {
       "id": "V2-TWELFT-0238",
@@ -10845,10 +11017,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 247,
+        "timelineBase": 246,
         "timelineIndex": 13
       },
-      "mainlineOrder": 247
+      "mainlineOrder": 246
     },
     {
       "id": "V2-TWELFT-0239",
@@ -10881,10 +11053,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 248,
+        "timelineBase": 247,
         "timelineIndex": 13
       },
-      "mainlineOrder": 248
+      "mainlineOrder": 247
     },
     {
       "id": "row1428",
@@ -10926,16 +11098,16 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 249,
+        "timelineBase": 248,
         "timelineIndex": 13
       },
-      "mainlineOrder": 249
+      "mainlineOrder": 248
     },
     {
       "id": "273a1",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "The Husbands of River Song (1. Mendorax Dellora — Christmas 5343)",
+      "title": "The Husbands of River Song",
       "location": "Planet Mendorax Dellora (Christmas 5343)",
       "year": 5343.0,
       "yearLabel": "5343 CE (Christmas)",
@@ -10966,23 +11138,28 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 273a1",
         "notes": "3 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Mendorax Dellora — Christmas 5343",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Husbands of River Song (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3850912; match: doctor+title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 250,
+        "timelineBase": 249,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Nardole; River Song",
-      "mainlineOrder": 250
+      "mainlineOrder": 249
     },
     {
       "id": "273a2",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "The Husbands of River Song (2. Starship Harmony and Redemption — 5343)",
+      "title": "The Husbands of River Song",
       "location": "Deep Space — Starship Harmony and Redemption (5343)",
       "year": 5343.01,
       "yearLabel": "5343 CE (Starship)",
@@ -11006,23 +11183,28 @@
         "dateSource": "JSON beat 273a2",
         "masterRow": "Twelfth Doctor #241",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Starship Harmony and Redemption — 5343",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Husbands of River Song (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3850912; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 251,
+        "timelineBase": 250,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Nardole; River Song",
-      "mainlineOrder": 251
+      "mainlineOrder": 250
     },
     {
       "id": "273b",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "The Husbands of River Song (3. Singing Towers of Darillium — 24 Years)",
+      "title": "The Husbands of River Song",
       "location": "Planet Darillium — Singing Towers (5343–5367, 24 Years)",
       "year": 5367,
       "yearLabel": "5343 CE (Spanning 24 Years)",
@@ -11046,17 +11228,22 @@
         "dateSource": "JSON beat 273b",
         "masterRow": "Twelfth Doctor #241",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. Singing Towers of Darillium — 24 Years",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Husbands of River Song (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3850912; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 252,
+        "timelineBase": 251,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Nardole; River Song",
-      "mainlineOrder": 252
+      "mainlineOrder": 251
     },
     {
       "id": "row1746",
@@ -11102,11 +11289,11 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 253,
+        "timelineBase": 252,
         "timelineIndex": 13
       },
       "friends": "River Song",
-      "mainlineOrder": 253
+      "mainlineOrder": 252
     },
     {
       "id": "V2-TWELFT-0243",
@@ -11139,10 +11326,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 254,
+        "timelineBase": 253,
         "timelineIndex": 13
       },
-      "mainlineOrder": 254
+      "mainlineOrder": 253
     },
     {
       "id": "row1097",
@@ -11181,10 +11368,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 255,
+        "timelineBase": 254,
         "timelineIndex": 13
       },
-      "mainlineOrder": 255
+      "mainlineOrder": 254
     },
     {
       "id": "V2-TWELFT-0245",
@@ -11220,12 +11407,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 256,
+        "timelineBase": 255,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
       "monsters": "Daleks",
-      "mainlineOrder": 256
+      "mainlineOrder": 255
     },
     {
       "id": "V2-TWELFT-0246",
@@ -11259,11 +11446,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 257,
+        "timelineBase": 256,
         "timelineIndex": 13
       },
       "monsters": "Daleks",
-      "mainlineOrder": 257
+      "mainlineOrder": 256
     },
     {
       "id": "row1098",
@@ -11304,10 +11491,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 258,
+        "timelineBase": 257,
         "timelineIndex": 13
       },
-      "mainlineOrder": 258
+      "mainlineOrder": 257
     },
     {
       "id": "row1099",
@@ -11346,10 +11533,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 259,
+        "timelineBase": 258,
         "timelineIndex": 13
       },
-      "mainlineOrder": 259
+      "mainlineOrder": 258
     },
     {
       "id": "row1100",
@@ -11391,10 +11578,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 260,
+        "timelineBase": 259,
         "timelineIndex": 13
       },
-      "mainlineOrder": 260
+      "mainlineOrder": 259
     },
     {
       "id": "row1101",
@@ -11433,10 +11620,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 261,
+        "timelineBase": 260,
         "timelineIndex": 13
       },
-      "mainlineOrder": 261
+      "mainlineOrder": 260
     },
     {
       "id": "row1102",
@@ -11475,17 +11662,17 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 262,
+        "timelineBase": 261,
         "timelineIndex": 13
       },
       "monsters": "Daleks",
-      "mainlineOrder": 262
+      "mainlineOrder": 261
     },
     {
       "id": "274a",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "The Return of Doctor Mysterio (1. New York City — 1992)",
+      "title": "The Return of Doctor Mysterio",
       "location": "Earth — New York City (1992)",
       "year": 1992.98,
       "yearLabel": "1992 CE (New York City)",
@@ -11516,24 +11703,27 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 274a",
         "notes": "3 JSON beats for this story; values from the first",
+        "sceneLabel": "1. New York City — 1992",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 263,
+        "timelineBase": 262,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 263
+      "mainlineOrder": 262
     },
     {
       "id": "274b1",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "The Return of Doctor Mysterio (2. Harmony Shoal HQ — NYC 2016)",
+      "title": "The Return of Doctor Mysterio",
       "location": "Earth — Harmony Shoal HQ, New York City (2016)",
       "year": 2016.98,
       "yearLabel": "2016 CE (Harmony Shoal, NYC)",
@@ -11557,24 +11747,27 @@
         "dateSource": "JSON beat 274b1",
         "masterRow": "Twelfth Doctor #252",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Harmony Shoal HQ — NYC 2016",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 264,
+        "timelineBase": 263,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 264
+      "mainlineOrder": 263
     },
     {
       "id": "274b2",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "The Return of Doctor Mysterio (3. Harmony Shoal Orbital Ship — Earth Orbit 2016)",
+      "title": "The Return of Doctor Mysterio",
       "location": "Earth Orbit — Harmony Shoal Fusion Bomb Ship (2016)",
       "year": 2016.985,
       "yearLabel": "2016 CE (Earth Orbit Ship)",
@@ -11598,15 +11791,20 @@
         "dateSource": "JSON beat 274b2",
         "masterRow": "Twelfth Doctor #252",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. Harmony Shoal Orbital Ship — Earth Orbit 2016",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 265,
+        "timelineBase": 264,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 265
+      "mainlineOrder": 264
     },
     {
       "id": "row1379",
@@ -11646,11 +11844,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 266,
+        "timelineBase": 265,
         "timelineIndex": 13
       },
       "friends": "Nardole",
-      "mainlineOrder": 266
+      "mainlineOrder": 265
     },
     {
       "id": "P31-1715",
@@ -11691,11 +11889,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 267,
+        "timelineBase": 266,
         "timelineIndex": 13
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 267
+      "mainlineOrder": 266
     },
     {
       "id": "row1383",
@@ -11734,11 +11932,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 268,
+        "timelineBase": 267,
         "timelineIndex": 13
       },
       "friends": "Nardole",
-      "mainlineOrder": 268
+      "mainlineOrder": 267
     },
     {
       "id": "row1091",
@@ -11780,10 +11978,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 269,
+        "timelineBase": 268,
         "timelineIndex": 13
       },
-      "mainlineOrder": 269
+      "mainlineOrder": 268
     },
     {
       "id": "row1092",
@@ -11826,10 +12024,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 270,
+        "timelineBase": 269,
         "timelineIndex": 13
       },
-      "mainlineOrder": 270
+      "mainlineOrder": 269
     },
     {
       "id": "SPL-row1092-20",
@@ -11869,10 +12067,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 271,
+        "timelineBase": 270,
         "timelineIndex": 13
       },
-      "mainlineOrder": 271
+      "mainlineOrder": 270
     },
     {
       "id": "V2-TWELFT-0258",
@@ -11907,12 +12105,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 272,
+        "timelineBase": 271,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
       "monsters": "Daleks",
-      "mainlineOrder": 272
+      "mainlineOrder": 271
     },
     {
       "id": "CM25-0021",
@@ -11952,11 +12150,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 273,
+        "timelineBase": 272,
         "timelineIndex": 13
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 273
+      "mainlineOrder": 272
     },
     {
       "id": "V2-TWELFT-0261",
@@ -11989,10 +12187,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 274,
+        "timelineBase": 273,
         "timelineIndex": 13
       },
-      "mainlineOrder": 274
+      "mainlineOrder": 273
     },
     {
       "id": "V2-TWELFT-0262",
@@ -12026,11 +12224,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 275,
+        "timelineBase": 274,
         "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 275
+      "mainlineOrder": 274
     },
     {
       "id": "CM25-0031",
@@ -12075,12 +12273,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 276,
+        "timelineBase": 275,
         "timelineIndex": 13
       },
       "friends": "Clara Oswald",
       "monsters": "Ice Warriors",
-      "mainlineOrder": 276
+      "mainlineOrder": 275
     },
     {
       "id": "CM25-0032",
@@ -12121,11 +12319,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 277,
+        "timelineBase": 276,
         "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 277
+      "mainlineOrder": 276
     },
     {
       "id": "CM25-0033",
@@ -12170,12 +12368,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 278,
+        "timelineBase": 277,
         "timelineIndex": 13
       },
       "friends": "Clara Oswald",
       "monsters": "Silurians; Sea Devils",
-      "mainlineOrder": 278
+      "mainlineOrder": 277
     },
     {
       "id": "CM25-0034",
@@ -12215,11 +12413,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 279,
+        "timelineBase": 278,
         "timelineIndex": 13
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 279
+      "mainlineOrder": 278
     },
     {
       "id": "V2-TWELFT-0267",
@@ -12252,10 +12450,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 280,
+        "timelineBase": 279,
         "timelineIndex": 13
       },
-      "mainlineOrder": 280
+      "mainlineOrder": 279
     },
     {
       "id": "CM25-0022",
@@ -12293,10 +12491,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 281,
+        "timelineBase": 280,
         "timelineIndex": 13
       },
-      "mainlineOrder": 281
+      "mainlineOrder": 280
     },
     {
       "id": "row1621",
@@ -12337,10 +12535,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 282,
+        "timelineBase": 281,
         "timelineIndex": 13
       },
-      "mainlineOrder": 282
+      "mainlineOrder": 281
     },
     {
       "id": "CM25-0007",
@@ -12383,10 +12581,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 283,
+        "timelineBase": 282,
         "timelineIndex": 13
       },
-      "mainlineOrder": 283
+      "mainlineOrder": 282
     },
     {
       "id": "row1631",
@@ -12429,17 +12627,17 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 284,
+        "timelineBase": 283,
         "timelineIndex": 13
       },
       "monsters": "Vampires",
-      "mainlineOrder": 284
+      "mainlineOrder": 283
     },
     {
       "id": "275a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Pilot (1. St. Luke's University — Bristol 2017)",
+      "title": "The Pilot",
       "location": "England — St. Luke's University, Bristol (2017)",
       "year": 2017.29,
       "yearLabel": "2017 CE (St. Luke's, Bristol)",
@@ -12472,21 +12670,26 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 275a",
         "notes": "5 JSON beats for this story; values from the first",
+        "sceneLabel": "1. St. Luke's University — Bristol 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 285,
+        "timelineBase": 284,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 285
+      "mainlineOrder": 284
     },
     {
       "id": "275b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Pilot (2. Sydney — 2017)",
+      "title": "The Pilot",
       "location": "Earth — Sydney Harbour, Australia (2017)",
       "year": 2017.291,
       "yearLabel": "2017 CE (Sydney)",
@@ -12510,24 +12713,27 @@
         "dateSource": "JSON beat 275b",
         "masterRow": "Twelfth Doctor #272",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Sydney — 2017",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 286,
+        "timelineBase": 285,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 286
+      "mainlineOrder": 285
     },
     {
       "id": "275c",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Pilot (3. Movellan / Dalek Battlefield — Far Future)",
+      "title": "The Pilot",
       "location": "Alien Planet — Movellan / Dalek Battlefield (Far Future)",
       "year": 4350,
       "yearLabel": "Far Future (Movellan / Dalek Battlefield)",
@@ -12551,23 +12757,28 @@
         "dateSource": "JSON beat 275c",
         "masterRow": "Twelfth Doctor #272",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. Movellan / Dalek Battlefield — Far Future",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 287,
+        "timelineBase": 286,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 287
+      "mainlineOrder": 286
     },
     {
       "id": "275d",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Pilot (4. Mars — Unspecified Time)",
+      "title": "The Pilot",
       "location": "Inner Solar System — Mars Surface (Unspecified Time)",
       "year": 3000,
       "yearLabel": "Unspecified Time (Mars)",
@@ -12591,21 +12802,26 @@
         "dateSource": "JSON beat 275d",
         "masterRow": "Twelfth Doctor #272",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "4. Mars — Unspecified Time",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 288,
+        "timelineBase": 287,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 288
+      "mainlineOrder": 287
     },
     {
       "id": "275e",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Pilot (5. Return to St. Luke's University — Bristol 2017)",
+      "title": "The Pilot",
       "location": "England — St. Luke's University, Bristol (2017)",
       "year": 2017.295,
       "yearLabel": "2017 CE (St. Luke's, Bristol)",
@@ -12629,21 +12845,26 @@
         "dateSource": "JSON beat 275e",
         "masterRow": "Twelfth Doctor #272",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "5. Return to St. Luke's University — Bristol 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 289,
+        "timelineBase": 288,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 289
+      "mainlineOrder": 288
     },
     {
       "id": "276a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Smile (Gliese 581 d — Far Future)",
+      "title": "Smile",
       "location": "Human Colony Planet — Gliese 581 d (Far Future)",
       "year": 3850,
       "yearLabel": "Far Future (Gliese 581 d)",
@@ -12671,21 +12892,26 @@
         "locationSource": "JSON beat 276a",
         "dateStatus": "existing",
         "dateSource": "JSON beat 276a",
+        "sceneLabel": "Gliese 581 d — Far Future",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 290,
+        "timelineBase": 289,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 290
+      "mainlineOrder": 289
     },
     {
       "id": "276b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Thin Ice (Frost Fair on the River Thames — London 1814)",
+      "title": "Thin Ice",
       "location": "Greater London — Frost Fair on the River Thames, London (1814)",
       "year": 1814.1,
       "yearLabel": "Feb 1814 CE (Thames Frost Fair)",
@@ -12713,15 +12939,20 @@
         "locationSource": "JSON beat 276b",
         "dateStatus": "existing",
         "dateSource": "JSON beat 276b",
+        "sceneLabel": "Frost Fair on the River Thames — London 1814",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 291,
+        "timelineBase": 290,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 291
+      "mainlineOrder": 290
     },
     {
       "id": "V2-TWELFT-0275",
@@ -12755,11 +12986,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 292,
+        "timelineBase": 291,
         "timelineIndex": 13
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 292
+      "mainlineOrder": 291
     },
     {
       "id": "COM-12-DWM16",
@@ -12799,11 +13030,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 293,
+        "timelineBase": 292,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 293
+      "mainlineOrder": 292
     },
     {
       "id": "row1358",
@@ -12845,12 +13076,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 294,
+        "timelineBase": 293,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 294
+      "mainlineOrder": 293
     },
     {
       "id": "NOV-12-NSA08",
@@ -12894,11 +13125,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 295,
+        "timelineBase": 294,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 295
+      "mainlineOrder": 294
     },
     {
       "id": "NOV-12-NSA07",
@@ -12940,17 +13171,17 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 296,
+        "timelineBase": 295,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 296
+      "mainlineOrder": 295
     },
     {
       "id": "SS-12-SMW",
       "doctor": "12th Doctor",
       "era": "Short Story • The Wintertime Paradox (2020)",
-      "title": "The Snowman's Wish (The Wintertime Paradox)",
+      "title": "The Snowman's Wish",
       "location": "England — Snowbound Village & Winter Wish (2017)",
       "year": 2017.32,
       "yearLabel": "2017 CE (The Wintertime Paradox — Dave Rudden)",
@@ -12978,20 +13209,25 @@
         "locationSource": "JSON beat SS-12-SMW",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-12-SMW",
+        "sceneLabel": "The Wintertime Paradox",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 297,
+        "timelineBase": 296,
         "timelineIndex": 13
       },
-      "mainlineOrder": 297
+      "mainlineOrder": 296
     },
     {
       "id": "NOV-12-LD01",
       "doctor": "12th Doctor",
       "era": "Short Story • Doctor Who: Lockdown! (2020)",
-      "title": "The Terror of the Umpty Ums (12th Doctor — Doctor Who: Lockdown!)",
+      "title": "The Terror of the Umpty Ums",
       "location": "England — Amelia Pond's Childhood & Imaginary Friend (1996 / 2017)",
       "year": 1996.3,
       "yearLabel": "1996 CE (Doctor Who: Lockdown! — Steven Moffat)",
@@ -13020,18 +13256,21 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-LD01",
         "multiDoctorStory": true,
+        "sceneLabel": "12th Doctor — Doctor Who: Lockdown!",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 298,
+        "timelineBase": 297,
         "timelineIndex": 13
       },
-      "mainlineOrder": 298
+      "mainlineOrder": 297
     },
     {
       "id": "CM25-0010/r283Twel",
@@ -13072,11 +13311,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 299,
+        "timelineBase": 298,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 299
+      "mainlineOrder": 298
     },
     {
       "id": "V2-TWELFT-0284",
@@ -13110,11 +13349,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 300,
+        "timelineBase": 299,
         "timelineIndex": 13
       },
       "monsters": "Daleks; Silurians",
-      "mainlineOrder": 300
+      "mainlineOrder": 299
     },
     {
       "id": "V2-TWELFT-0285",
@@ -13147,10 +13386,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 301,
+        "timelineBase": 300,
         "timelineIndex": 13
       },
-      "mainlineOrder": 301
+      "mainlineOrder": 300
     },
     {
       "id": "row1709",
@@ -13190,18 +13429,18 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 302,
+        "timelineBase": 301,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
       "monsters": "Daleks",
-      "mainlineOrder": 302
+      "mainlineOrder": 301
     },
     {
       "id": "277a1",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Knock Knock (1. St. Luke's University — Bristol 2017)",
+      "title": "Knock Knock",
       "location": "England — St. Luke's University, Bristol (2017)",
       "year": 2017.34,
       "yearLabel": "2017 CE (St. Luke's, Bristol)",
@@ -13231,21 +13470,26 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 277a1",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "1. St. Luke's University — Bristol 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 303,
+        "timelineBase": 302,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 303
+      "mainlineOrder": 302
     },
     {
       "id": "277a2",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Knock Knock (2. Old House Outside Bristol — 2017)",
+      "title": "Knock Knock",
       "location": "England — Old House Outside Bristol (2017)",
       "year": 2017.345,
       "yearLabel": "2017 CE (Old House, Bristol)",
@@ -13269,15 +13513,20 @@
         "dateSource": "JSON beat 277a2",
         "masterRow": "Twelfth Doctor #287",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Old House Outside Bristol — 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 304,
+        "timelineBase": 303,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 304
+      "mainlineOrder": 303
     },
     {
       "id": "CM25-0020",
@@ -13318,11 +13567,11 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 305,
+        "timelineBase": 304,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 305
+      "mainlineOrder": 304
     },
     {
       "id": "CM25-0013",
@@ -13361,11 +13610,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 306,
+        "timelineBase": 305,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 306
+      "mainlineOrder": 305
     },
     {
       "id": "P31-0736",
@@ -13409,11 +13658,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 307,
+        "timelineBase": 306,
         "timelineIndex": 13
       },
       "friends": "Nardole",
-      "mainlineOrder": 307
+      "mainlineOrder": 306
     },
     {
       "id": "row1651",
@@ -13455,10 +13704,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 308,
+        "timelineBase": 307,
         "timelineIndex": 13
       },
-      "mainlineOrder": 308
+      "mainlineOrder": 307
     },
     {
       "id": "V2-TWELFT-0292",
@@ -13492,16 +13741,16 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 309,
+        "timelineBase": 308,
         "timelineIndex": 13
       },
-      "mainlineOrder": 309
+      "mainlineOrder": 308
     },
     {
       "id": "277b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Oxygen (Chasm Forge Space Station — Far Future)",
+      "title": "Oxygen",
       "location": "Deep Space — Chasm Forge Space Station (Far Future)",
       "year": 3800,
       "yearLabel": "Far Future (Chasm Forge)",
@@ -13529,21 +13778,26 @@
         "locationSource": "JSON beat 277b",
         "dateStatus": "existing",
         "dateSource": "JSON beat 277b",
+        "sceneLabel": "Chasm Forge Space Station — Far Future",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 310,
+        "timelineBase": 309,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 310
+      "mainlineOrder": 309
     },
     {
       "id": "278a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Extremis (1. St. Luke's University — 2017 Simulation)",
+      "title": "Extremis",
       "location": "Vortex & Dimensions — St. Luke's University (2017 Simulation)",
       "year": 2017.4,
       "yearLabel": "2017 CE (Simulation — Bristol)",
@@ -13576,21 +13830,26 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 278a",
         "notes": "4 JSON beats for this story; values from the first",
+        "sceneLabel": "1. St. Luke's University — 2017 Simulation",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 311,
+        "timelineBase": 310,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 311
+      "mainlineOrder": 310
     },
     {
       "id": "278b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Extremis (2. The Vatican — Rome 2017 Simulation)",
+      "title": "Extremis",
       "location": "Vortex & Dimensions — The Vatican, Rome (2017 Simulation)",
       "year": 2017.401,
       "yearLabel": "2017 CE (Simulation — Vatican)",
@@ -13616,21 +13875,26 @@
         "dateSource": "JSON beat 278b",
         "masterRow": "Twelfth Doctor #294",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. The Vatican — Rome 2017 Simulation",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 312,
+        "timelineBase": 311,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 312
+      "mainlineOrder": 311
     },
     {
       "id": "278c",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Extremis (3. CERN — Geneva 2017 Simulation)",
+      "title": "Extremis",
       "location": "Vortex & Dimensions — CERN, Geneva (2017 Simulation)",
       "year": 2017.402,
       "yearLabel": "2017 CE (Simulation — CERN)",
@@ -13656,21 +13920,26 @@
         "dateSource": "JSON beat 278c",
         "masterRow": "Twelfth Doctor #294",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. CERN — Geneva 2017 Simulation",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 313,
+        "timelineBase": 312,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 313
+      "mainlineOrder": 312
     },
     {
       "id": "278d",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Extremis (4. The Pentagon — Washington D.C. 2017 Simulation)",
+      "title": "Extremis",
       "location": "Vortex & Dimensions — The Pentagon, Washington D.C. (2017 Simulation)",
       "year": 2017.403,
       "yearLabel": "2017 CE (Simulation — Pentagon)",
@@ -13696,21 +13965,26 @@
         "dateSource": "JSON beat 278d",
         "masterRow": "Twelfth Doctor #294",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "4. The Pentagon — Washington D.C. 2017 Simulation",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 314,
+        "timelineBase": 313,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 314
+      "mainlineOrder": 313
     },
     {
       "id": "279a1",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Pyramid at the End of the World (1. Turmezistan — 2017)",
+      "title": "The Pyramid at the End of the World",
       "location": "Earth — Turmezistan (2017)",
       "year": 2017.44,
       "yearLabel": "2017 CE (Turmezistan)",
@@ -13740,23 +14014,28 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 279a1",
         "notes": "2 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Turmezistan — 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Pyramid at the End of the World (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3844899; match: doctor+title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 315,
+        "timelineBase": 314,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 315
+      "mainlineOrder": 314
     },
     {
       "id": "279a2",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Pyramid at the End of the World (2. Agrofuel Research Lab — Yorkshire 2017)",
+      "title": "The Pyramid at the End of the World",
       "location": "England — Agrofuel Research Lab, Yorkshire (2017)",
       "year": 2017.445,
       "yearLabel": "2017 CE (Yorkshire Lab)",
@@ -13780,23 +14059,28 @@
         "dateSource": "JSON beat 279a2",
         "masterRow": "Twelfth Doctor #295",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Agrofuel Research Lab — Yorkshire 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Pyramid at the End of the World (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3844899; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 316,
+        "timelineBase": 315,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 316
+      "mainlineOrder": 315
     },
     {
       "id": "279b1",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Lie of the Land (1. Monk-Occupied London — 2017)",
+      "title": "The Lie of the Land",
       "location": "Parallel Earth — Monk-Occupied London (2017)",
       "year": 2017.46,
       "yearLabel": "2017 CE (Monk-Occupied London)",
@@ -13828,21 +14112,26 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat 279b1",
         "notes": "3 JSON beats for this story; values from the first",
+        "sceneLabel": "1. Monk-Occupied London — 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 317,
+        "timelineBase": 316,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 317
+      "mainlineOrder": 316
     },
     {
       "id": "279b2",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Lie of the Land (2. The Doctor's Prison Ship — Earth Orbit 2017)",
+      "title": "The Lie of the Land",
       "location": "Earth Orbit — The Doctor's Prison Ship (2017)",
       "year": 2017.465,
       "yearLabel": "2017 CE (Earth Orbit Prison Ship)",
@@ -13866,21 +14155,26 @@
         "dateSource": "JSON beat 279b2",
         "masterRow": "Twelfth Doctor #296",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. The Doctor's Prison Ship — Earth Orbit 2017",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 318,
+        "timelineBase": 317,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 318
+      "mainlineOrder": 317
     },
     {
       "id": "279b3",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Lie of the Land (3. Monk Pyramid — London 2017)",
+      "title": "The Lie of the Land",
       "location": "Greater London — Monk Pyramid, London (2017)",
       "year": 2017.47,
       "yearLabel": "2017 CE (Monk Pyramid)",
@@ -13904,18 +14198,21 @@
         "dateSource": "JSON beat 279b3",
         "masterRow": "Twelfth Doctor #296",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. Monk Pyramid — London 2017",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 319,
+        "timelineBase": 318,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 319
+      "mainlineOrder": 318
     },
     {
       "id": "V2-TWELFT-0297",
@@ -13950,12 +14247,12 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 320,
+        "timelineBase": 319,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
       "monsters": "Ice Warriors",
-      "mainlineOrder": 320
+      "mainlineOrder": 319
     },
     {
       "id": "row1094",
@@ -13993,10 +14290,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 321,
+        "timelineBase": 320,
         "timelineIndex": 13
       },
-      "mainlineOrder": 321
+      "mainlineOrder": 320
     },
     {
       "id": "row1095",
@@ -14034,10 +14331,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 322,
+        "timelineBase": 321,
         "timelineIndex": 13
       },
-      "mainlineOrder": 322
+      "mainlineOrder": 321
     },
     {
       "id": "row1096",
@@ -14075,10 +14372,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 323,
+        "timelineBase": 322,
         "timelineIndex": 13
       },
-      "mainlineOrder": 323
+      "mainlineOrder": 322
     },
     {
       "id": "P31-1720",
@@ -14122,11 +14419,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 324,
+        "timelineBase": 323,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 324
+      "mainlineOrder": 323
     },
     {
       "id": "COM-12-DWM17",
@@ -14166,11 +14463,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 325,
+        "timelineBase": 324,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 325
+      "mainlineOrder": 324
     },
     {
       "id": "COM-12-DWM18",
@@ -14210,11 +14507,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 326,
+        "timelineBase": 325,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 326
+      "mainlineOrder": 325
     },
     {
       "id": "COM-12-DWM19",
@@ -14254,11 +14551,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 327,
+        "timelineBase": 326,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 327
+      "mainlineOrder": 326
     },
     {
       "id": "COM-12-DWM20",
@@ -14303,12 +14600,12 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 328,
+        "timelineBase": 327,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 328
+      "mainlineOrder": 327
     },
     {
       "id": "NOV-12-NSA09",
@@ -14348,11 +14645,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 329,
+        "timelineBase": 328,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 329
+      "mainlineOrder": 328
     },
     {
       "id": "V2-TWELFT-0307",
@@ -14386,11 +14683,11 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 330,
+        "timelineBase": 329,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 330
+      "mainlineOrder": 329
     },
     {
       "id": "253a",
@@ -14431,10 +14728,10 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 331,
+        "timelineBase": 330,
         "timelineIndex": 13
       },
-      "mainlineOrder": 331
+      "mainlineOrder": 330
     },
     {
       "id": "GL06-0003",
@@ -14477,11 +14774,11 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 332,
+        "timelineBase": 331,
         "timelineIndex": 13
       },
       "monsters": "Daleks",
-      "mainlineOrder": 332
+      "mainlineOrder": 331
     },
     {
       "id": "264.5",
@@ -14522,16 +14819,16 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 333,
+        "timelineBase": 332,
         "timelineIndex": 13
       },
-      "mainlineOrder": 333
+      "mainlineOrder": 332
     },
     {
       "id": "280a",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "Empress of Mars (Mars — 1881)",
+      "title": "Empress of Mars",
       "location": "Inner Solar System — Mars (1881)",
       "year": 1881.5,
       "yearLabel": "1881 CE (Mars)",
@@ -14559,21 +14856,26 @@
         "locationSource": "JSON beat 280a",
         "dateStatus": "existing",
         "dateSource": "JSON beat 280a",
+        "sceneLabel": "Mars — 1881",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 334,
+        "timelineBase": 333,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 334
+      "mainlineOrder": 333
     },
     {
       "id": "280b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Eaters of Light (Aberdeenshire — Scotland, 2nd Century AD)",
+      "title": "The Eaters of Light",
       "location": "United Kingdom — Aberdeenshire, Scotland (2nd Century AD)",
       "year": 150,
       "yearLabel": "2nd Century AD (Aberdeenshire)",
@@ -14601,23 +14903,28 @@
         "locationSource": "JSON beat 280b",
         "dateStatus": "existing",
         "dateSource": "JSON beat 280b",
+        "sceneLabel": "Aberdeenshire — Scotland, 2nd Century AD",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Eaters of Light (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3770270; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 335,
+        "timelineBase": 334,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 335
+      "mainlineOrder": 334
     },
     {
       "id": "SS-12-EH",
       "doctor": "12th Doctor",
       "era": "Short Story • Scientific Secrets of Doctor Who (2015)",
-      "title": "The Event Horizon (Scientific Secrets of Doctor Who)",
+      "title": "The Event Horizon",
       "location": "Deep Space — Black Hole Boundary & Time Dilation",
       "year": 3905,
       "yearLabel": "~3905 CE (Scientific Secrets of Doctor Who — BBC Books)",
@@ -14645,14 +14952,19 @@
         "locationSource": "JSON beat SS-12-EH",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-12-EH",
+        "sceneLabel": "Scientific Secrets of Doctor Who",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 336,
+        "timelineBase": 335,
         "timelineIndex": 13
       },
-      "mainlineOrder": 336
+      "mainlineOrder": 335
     },
     {
       "id": "row1706",
@@ -14696,11 +15008,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 337,
+        "timelineBase": 336,
         "timelineIndex": 13
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 337
+      "mainlineOrder": 336
     },
     {
       "id": "P31-0478",
@@ -14741,11 +15053,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 338,
+        "timelineBase": 337,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 338
+      "mainlineOrder": 337
     },
     {
       "id": "CM10-0043",
@@ -14789,12 +15101,12 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 339,
+        "timelineBase": 338,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
       "monsters": "Ice Warriors",
-      "mainlineOrder": 339
+      "mainlineOrder": 338
     },
     {
       "id": "CM01-0463",
@@ -14837,11 +15149,11 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 340,
+        "timelineBase": 339,
         "timelineIndex": 13
       },
       "friends": "Madame Vastra; Petronella Osgood",
-      "mainlineOrder": 340
+      "mainlineOrder": 339
     },
     {
       "id": "CM10-0044",
@@ -14882,11 +15194,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 341,
+        "timelineBase": 340,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 341
+      "mainlineOrder": 340
     },
     {
       "id": "P31-0519",
@@ -14930,11 +15242,11 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 342,
+        "timelineBase": 341,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 342
+      "mainlineOrder": 341
     },
     {
       "id": "GL01-0042",
@@ -14974,12 +15286,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 343,
+        "timelineBase": 342,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole; Petronella Osgood",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 343
+      "mainlineOrder": 342
     },
     {
       "id": "V2-TWELFT-0322",
@@ -15014,10 +15326,10 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 344,
+        "timelineBase": 343,
         "timelineIndex": 13
       },
-      "mainlineOrder": 344
+      "mainlineOrder": 343
     },
     {
       "id": "CM01-0466",
@@ -15063,13 +15375,13 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 345,
+        "timelineBase": 344,
         "timelineIndex": 13
       },
       "friends": "Bill Potts; Nardole",
       "foes": "The Master / Missy",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 345
+      "mainlineOrder": 344
     },
     {
       "id": "CM35-0025",
@@ -15114,10 +15426,10 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 346,
+        "timelineBase": 345,
         "timelineIndex": 13
       },
-      "mainlineOrder": 346
+      "mainlineOrder": 345
     },
     {
       "id": "CM35-0025/r325Twel",
@@ -15160,10 +15472,10 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 347,
+        "timelineBase": 346,
         "timelineIndex": 13
       },
-      "mainlineOrder": 347
+      "mainlineOrder": 346
     },
     {
       "id": "CM25-0014",
@@ -15203,11 +15515,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 348,
+        "timelineBase": 347,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 348
+      "mainlineOrder": 347
     },
     {
       "id": "CM17-0003",
@@ -15247,12 +15559,12 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 349,
+        "timelineBase": 348,
         "timelineIndex": 13
       },
       "friends": "Bill Potts",
       "monsters": "Daleks",
-      "mainlineOrder": 349
+      "mainlineOrder": 348
     },
     {
       "id": "V2-TWELFT-0328",
@@ -15285,10 +15597,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 350,
+        "timelineBase": 349,
         "timelineIndex": 13
       },
-      "mainlineOrder": 350
+      "mainlineOrder": 349
     },
     {
       "id": "V2-TWELFT-0329",
@@ -15321,10 +15633,10 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 351,
+        "timelineBase": 350,
         "timelineIndex": 13
       },
-      "mainlineOrder": 351
+      "mainlineOrder": 350
     },
     {
       "id": "CM22-0008",
@@ -15363,11 +15675,11 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 352,
+        "timelineBase": 351,
         "timelineIndex": 13
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 352
+      "mainlineOrder": 351
     },
     {
       "id": "V2-TWELFT-0331",
@@ -15402,17 +15714,17 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 353,
+        "timelineBase": 352,
         "timelineIndex": 13
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 353
+      "mainlineOrder": 352
     },
     {
       "id": "281a1",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "World Enough and Time (1. Colony Ship Floor 1 — Black Hole Event Horizon)",
+      "title": "World Enough and Time",
       "location": "Deep Space — Colony Ship Floor 1 (Black Hole Event Horizon)",
       "year": 5200.0,
       "yearLabel": "Far Future (Colony Ship Floor 1)",
@@ -15444,22 +15756,27 @@
         "dateSource": "JSON beat 281a1",
         "notes": "3 JSON beats for this story; values from the first",
         "multiDoctorStory": true,
+        "sceneLabel": "1. Colony Ship Floor 1 — Black Hole Event Horizon",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 354,
+        "timelineBase": 353,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 354
+      "mainlineOrder": 353
     },
     {
       "id": "281a2",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "World Enough and Time (2. Colony Ship Floor 1056 — ~10 Years Later, Saxon Master)",
+      "title": "World Enough and Time",
       "location": "Deep Space — Colony Ship Floor 1056 (Black Hole Event Horizon)",
       "year": 5210.0,
       "yearLabel": "Far Future (About 10 Years Later)",
@@ -15483,23 +15800,28 @@
         "dateSource": "JSON beat 281a2",
         "masterRow": "Twelfth Doctor #332",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Colony Ship Floor 1056 — ~10 Years Later, Saxon Master",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 355,
+        "timelineBase": 354,
         "timelineIndex": 13,
         "orderRating": "high"
       },
-      "mainlineOrder": 355
+      "mainlineOrder": 354
     },
     {
       "id": "281b",
       "doctor": "12th Doctor",
       "era": "Nu-Who • S10",
-      "title": "The Doctor Falls (Colony Ship — Floor 507 Solar Farm)",
+      "title": "The Doctor Falls",
       "location": "Deep Space — Colony Ship Floor 507 Solar Farm (Far Future)",
       "year": 5210.1,
       "yearLabel": "Far Future (Floor 507 Solar Farm)",
@@ -15523,6 +15845,11 @@
         "dateSource": "JSON beat 281b",
         "masterRow": "Twelfth Doctor #332",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "Colony Ship — Floor 507 Solar Farm",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: The Doctor Falls (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3807951; match: doctor+title",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Doctor Falls (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -15531,14 +15858,14 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 356,
+        "timelineBase": 355,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Nardole",
       "foes": "The Master / Missy",
       "monsters": "Cybermen; Time Lords",
-      "mainlineOrder": 356
+      "mainlineOrder": 355
     },
     {
       "id": "CM25-0015",
@@ -15578,16 +15905,16 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 357,
+        "timelineBase": 356,
         "timelineIndex": 13
       },
-      "mainlineOrder": 357
+      "mainlineOrder": 356
     },
     {
       "id": "282a1",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Twice Upon a Time (1. South Pole 1986 Frozen in Time — Meets 1st Doctor)",
+      "title": "Twice Upon a Time",
       "location": "Earth — South Pole (1986, Frozen in Time)",
       "year": 1986.96,
       "yearLabel": "1986 CE (Frozen in Time)",
@@ -15622,8 +15949,11 @@
         "dateSource": "JSON beat 282a1",
         "notes": "6 JSON beats for this story; values from the first",
         "multiDoctorStory": true,
+        "sceneLabel": "1. South Pole 1986 Frozen in Time — Meets 1st Doctor",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -15633,19 +15963,19 @@
         "placement": "deliberate",
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 358,
+        "timelineBase": 357,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 358
+      "mainlineOrder": 357
     },
     {
       "id": "282a2",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Twice Upon a Time (2. Villengard — Far Future)",
+      "title": "Twice Upon a Time",
       "location": "Planet Villengard — Weapon Factories (Far Future)",
       "year": 5150.0,
       "yearLabel": "Far Future (Villengard)",
@@ -15669,6 +15999,11 @@
         "dateSource": "JSON beat 282a2",
         "masterRow": "Twelfth Doctor #334",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "2. Villengard — Far Future",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "monstersBasis": "scene (located in the wiki plot or the text); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -15678,19 +16013,19 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 359,
+        "timelineBase": 358,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks",
-      "mainlineOrder": 359
+      "mainlineOrder": 358
     },
     {
       "id": "282a3",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Twice Upon a Time (3. Ypres Battlefield — Belgium, Christmas 1914)",
+      "title": "Twice Upon a Time",
       "location": "Earth — Ypres Battlefield, Belgium (Christmas 1914)",
       "year": 1914.98,
       "yearLabel": "Christmas 1914 CE (Ypres)",
@@ -15714,8 +16049,11 @@
         "dateSource": "JSON beat 282a3",
         "masterRow": "Twelfth Doctor #334",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "3. Ypres Battlefield — Belgium, Christmas 1914",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -15725,18 +16063,18 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 360,
+        "timelineBase": 359,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
-      "mainlineOrder": 360
+      "mainlineOrder": 359
     },
     {
       "id": "282a4",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Twice Upon a Time (4. Return to South Pole — 1986, 1st Doctor Leaves)",
+      "title": "Twice Upon a Time",
       "location": "Earth — South Pole (1986)",
       "year": 1986.965,
       "yearLabel": "1986 CE (South Pole)",
@@ -15760,8 +16098,11 @@
         "dateSource": "JSON beat 282a4",
         "masterRow": "Twelfth Doctor #334",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "4. Return to South Pole — 1986, 1st Doctor Leaves",
         "corrected": [
-          "y"
+          "y",
+          "title",
+          "v2.sceneLabel"
         ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -15772,19 +16113,19 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 361,
+        "timelineBase": 360,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Cybermen",
-      "mainlineOrder": 361
+      "mainlineOrder": 360
     },
     {
       "id": "282b1",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Twice Upon a Time (5. TARDIS — Time Vortex Departure)",
+      "title": "Twice Upon a Time",
       "location": "Time Vortex — Pewter TARDIS Console",
       "year": 2017.975,
       "yearLabel": "Dec 25, 2017 CE (Time Vortex)",
@@ -15808,6 +16149,11 @@
         "dateSource": "JSON beat 282b1",
         "masterRow": "Twelfth Doctor #334",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "5. TARDIS — Time Vortex Departure",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "monstersBasis": "scene (located in the wiki plot or the text); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -15817,13 +16163,13 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 362,
+        "timelineBase": 361,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks",
-      "mainlineOrder": 362
+      "mainlineOrder": 361
     },
     {
       "id": "V2-TWELFT-0336",
@@ -15856,16 +16202,16 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 363,
+        "timelineBase": 362,
         "timelineIndex": 13
       },
-      "mainlineOrder": 363
+      "mainlineOrder": 362
     },
     {
       "id": "282b2",
       "doctor": "12th Doctor",
       "era": "Specials",
-      "title": "Twice Upon a Time (6. TARDIS — Twelfth Regeneration)",
+      "title": "Twice Upon a Time",
       "location": "Time Vortex — Burning TARDIS Console Room",
       "year": 2017.98,
       "yearLabel": "Dec 25, 2017 CE (Regeneration)",
@@ -15891,6 +16237,11 @@
         "dateSource": "JSON beat 282b2",
         "masterRow": "Twelfth Doctor #334",
         "masterGroup": "Twelfth Doctor",
+        "sceneLabel": "6. TARDIS — Twelfth Regeneration",
+        "corrected": [
+          "title",
+          "v2.sceneLabel"
+        ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Twice Upon a Time (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -15902,13 +16253,13 @@
         "timelineStory": "screen/Twice Upon a Time",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 364,
+        "timelineBase": 363,
         "timelineIndex": 13,
         "orderRating": "high"
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 364
+      "mainlineOrder": 363
     }
   ],
   "timelineRevision": 1
