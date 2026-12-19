@@ -602,7 +602,7 @@ _xw = {}
 _xp = REPO + 'docs/migration/beat_story_crosswalk_v1.csv'
 if os.path.exists(_xp):
     for _r in csv.DictReader(open(_xp, encoding='utf-8-sig')): _xw[_r['beat id (legacy)']] = (_r['story id'], _r['beat id (new)'])
-_idn = 0
+_idn = 0; _docs = {}
 for _fn in sorted(manifest):
     if _fn == 'manifest.json': continue
     _doc = json.load(open(OUT + _fn, encoding='utf8'))
@@ -610,6 +610,12 @@ for _fn in sorted(manifest):
         _ids = _xw.get(str(_b['id']))
         if _ids:
             _b['storyId'] = _ids[0]; _b.setdefault('v2', {})['btId'] = _ids[1]; _idn += 1
+    _docs[_fn] = _doc
+# Story classifications (scripts/story_classes_v1.py): projected onto v2.classes / v2.classSources, existing flags untouched.
+import importlib.util as _iu
+_spec = _iu.spec_from_file_location('story_classes_v1', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'story_classes_v1.py')); _sc = _iu.module_from_spec(_spec); _spec.loader.exec_module(_sc)
+_sc.project([_b for _d in _docs.values() for _b in _d['beats']], _sc.load_overrides(REPO + 'docs/migration/story_classifications_v1.csv'))
+for _fn, _doc in _docs.items():
     Path(OUT, _fn).write_text(json.dumps(_doc, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
 print('persistent IDs written to', _idn, 'beats')
 json.dump({'datasets': sorted(manifest)}, open(OUT + 'manifest.json', 'w'), indent=2); open(OUT + 'manifest.json', 'a').write('\n')

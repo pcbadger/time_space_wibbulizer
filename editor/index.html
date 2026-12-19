@@ -130,7 +130,7 @@ function advancedPanel(d){
  const bounds=state.boundaries[d.who]||{};
  const endpoint=side=>esc(byId.get(bounds[side])?.title||'Open');
  return '<div id="advancedFields" class="bay"><h3>Advanced · Timeline</h3><div class="grid">'+
- '<small class="full mono">Branch · '+esc(d.branchId?d.branchId+' · '+(state.branches.find(r=>r[0]===d.branchId)?.[1]||'not in the table'):'none')+'<br>Story ID · '+esc(d.storyId||'not yet allocated')+'<br>Beat ID · '+esc(d.btId||'not yet allocated')+'<br>Legacy ID · '+esc(d.id)+'</small>'+
+ '<small class="full mono">Branch · '+esc(d.branchId?d.branchId+' · '+(state.branches.find(r=>r[0]===d.branchId)?.[1]||'not in the table'):'none')+'<br>Classes (as of the last build) · '+esc(['spinoff:Spin-off','divergentTimeline:Divergent timeline','companionOnly:Companion-only','apocryphal:Apocryphal'].map(s=>{const[k,l]=s.split(':');const v=(d.classes||{})[k];return l+' '+(v===true?'yes':v===false?'no':'unknown')+(v===undefined?'':' ['+(d.classSources[k]||'')+']')}).join(' · '))+'<br>Story ID · '+esc(d.storyId||'not yet allocated')+'<br>Beat ID · '+esc(d.btId||'not yet allocated')+'<br>Legacy ID · '+esc(d.id)+'</small>'+
  '<div class="full row"><button id="rawOpen">View raw JSON</button><a id="rawTab" class="mono" target="_blank" rel="noopener" href="/raw/'+encodeURIComponent(d.id)+'">Open in new tab ↗</a></div>'+
  Object.entries(checks).map(([k,label])=>'<label><input type="checkbox" data-check="'+k+'" '+(d[k]?'checked ':'')+(d['v2.boundary']&&k==='v2.fixedAnchor'?'disabled':'')+'> '+label+'</label>').join('')+
  '<label>Main Doctor<select id="lead">'+choice('','Default',!d['v2.mainDoctor'])+doctors.map(([id,label])=>choice(id,label,d['v2.mainDoctor']===id)).join('')+'</select></label>'+
