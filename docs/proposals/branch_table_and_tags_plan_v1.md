@@ -19,6 +19,9 @@ Follows PR 91 (Chas, 19 Dec 2026) and The Dude's rulings: most but not all diver
 - **Companion-only** is derived where every beat of a story has `v2.doctorsPresent` empty ("No Doctor"), with a per-story override. Unknown doctorsPresent counts as unknown, never as companion-only. It stays independent of `spinoff`; the exceptions (companion-only but not spin-off, and the reverse) are listed for review.
 - Open implementation check: whether the viewer already has a "display without connecting" state that apocryphal can reuse (plotScope values and the unmapped-branch state are the candidates) before adding a new one.
 
+## End state default (The Dude, 19 Dec 2026, 15:06)
+Every branch defaults to end state `ends` (does not rejoin the main timeline). It is a default, recorded as such in each row's note, not a verified fact; a branch that reconnects is changed individually, with its rejoin reference.
+
 ## Size
 Steps 1 to 4 are a modest data and test change. Step 5 (beat-level branch dropdown and flags) is small because it reuses the corrections route; a branch-table editor is medium because it needs a new write route and its own validation.
 
