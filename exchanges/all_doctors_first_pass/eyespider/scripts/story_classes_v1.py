@@ -2,53 +2,72 @@
 Projects spin-off, divergent-timeline, companion-only and apocryphal onto each beat as
   v2.classes {name: bool}   (a missing name means UNKNOWN, never false)
   v2.classSources {name: how it was decided}
-without touching the existing `flags` tokens. Precedence, highest first: beat override, story override
-(docs/migration/story_classifications_v1.csv, an explicit false beats any derived true), then derivation:
+without touching the existing `flags` tokens. Values are as of the last build: editing a flag does not reproject until the next build.
+Precedence, highest first: beat override, story override (docs/migration/story_classifications_v1.csv), then derivation:
   spinoff            existing `spinoff` flag on a beat of the story -> true; else series prefix != DW -> true; else DW -> false (default only)
-  divergentTimeline  any beat of the story has a branchId -> true
+  divergentTimeline  any beat of the story has a branchId -> true. The source says whether THIS beat is on a branch or only another beat of its story is
+                     (inherited), so a story-level class is never mistaken for branch membership
   companionOnly      every beat of the story has v2.doctorsPresent == [] -> true; all known and some non-empty -> false; any unknown -> unknown
   apocryphal         only from the table (nothing is derived; none are applied without review)
+Override table rules: a row with value true/false sets the class; a row with value `unknown` is an explicit suppression (the derived value is
+dropped and the class stays unknown); a duplicate (id, classification) row is an error, as is a divergent-timeline `false` for a story or beat
+that sits on a branch (a branchId cannot contradict the class). A beat with no storyId is classified on its own, never grouped with other unregistered beats.
 """
 import csv, os
 NAMES = {'spinoff': 'spinoff', 'divergent-timeline': 'divergentTimeline', 'companion-only': 'companionOnly', 'apocryphal': 'apocryphal'}
-VALUES = {'true': True, 'false': False}
+VALUES = {'true': True, 'false': False, 'unknown': None}
 
 
 def load_overrides(path):
     out = {}
     if os.path.exists(path):
-        for r in csv.DictReader(open(path, encoding='utf-8-sig')):
-            v = r['value'].strip().lower()
-            if v in VALUES:
-                out[(r['story_id'].strip(), NAMES[r['classification'].strip()])] = (VALUES[v], 'override: ' + (r.get('source/evidence') or '').strip() + ' (' + (r.get('decided_by') or '') + ' ' + (r.get('decision_date') or '') + ')')
+        for n, r in enumerate(csv.DictReader(open(path, encoding='utf-8-sig')), 2):
+            v, c, i = r['value'].strip().lower(), r['classification'].strip(), r['story_id'].strip()
+            if v not in VALUES or c not in NAMES or not i:
+                raise ValueError('story_classifications_v1.csv line %d: bad row %r' % (n, r))
+            if (i, NAMES[c]) in out:
+                raise ValueError('story_classifications_v1.csv line %d: duplicate row for %s %s' % (n, i, c))
+            out[(i, NAMES[c])] = (VALUES[v], 'override: ' + (r.get('source/evidence') or '').strip() + ' (' + (r.get('decided_by') or '') + ' ' + (r.get('decision_date') or '') + ')')
     return out
 
 
 def project(beats, overrides):
     """beats: list of beat dicts (with storyId and v2). Mutates v2 in place."""
     stories = {}
-    for b in beats:
-        stories.setdefault(b.get('storyId'), []).append(b)
+    for n, b in enumerate(beats):
+        stories.setdefault(b.get('storyId') or ('unregistered', n), []).append(b)
+    on_branch = lambda b: b.get('branchId') or (b.get('v2') or {}).get('branchId')
     for sid, bl in stories.items():
+        registered = isinstance(sid, str)
         derived = {}
-        if sid:
+        if registered:
             if any('spinoff' in b.get('flags', []) for b in bl):
                 derived['spinoff'] = (True, 'derived: spinoff flag on a beat of the story')
             elif not sid.startswith('DW-'):
                 derived['spinoff'] = (True, 'derived: series prefix ' + sid.split('-')[0])
             else:
                 derived['spinoff'] = (False, 'derived: DW series prefix (default, overridable)')
-        if any(b.get('branchId') or (b.get('v2') or {}).get('branchId') for b in bl):
-            derived['divergentTimeline'] = (True, 'derived: branchId')
+        elif any('spinoff' in b.get('flags', []) for b in bl):
+            derived['spinoff'] = (True, 'derived: spinoff flag on the beat')
         dp = [(b.get('v2') or {}).get('doctorsPresent') for b in bl]
         if all(x is not None for x in dp):
             derived['companionOnly'] = (all(x == [] for x in dp), 'derived: doctorsPresent')
+        story_branch = any(on_branch(b) for b in bl)
         for b in bl:
             res = dict(derived)
+            if on_branch(b):
+                res['divergentTimeline'] = (True, 'derived: this beat is on branch ' + str(on_branch(b)))
+            elif story_branch:
+                res['divergentTimeline'] = (True, 'derived (inherited): another beat of the story is on a branch')
+            bt = (b.get('v2') or {}).get('btId')
             for name in NAMES.values():
-                if (sid, name) in overrides: res[name] = overrides[(sid, name)]
-                bt = (b.get('v2') or {}).get('btId')
-                if (bt, name) in overrides: res[name] = overrides[(bt, name)]
+                for key in ((sid if registered else None), bt):          # story override first, beat override wins
+                    if key and (key, name) in overrides:
+                        val = overrides[(key, name)]
+                        if name == 'divergentTimeline' and val[0] is False and (on_branch(b) or story_branch):
+                            raise ValueError('divergent-timeline false for %s contradicts a branchId' % key)
+                        if val[0] is None: res.pop(name, None)           # explicit unknown: suppress the derived value
+                        else: res[name] = val
             v = b.setdefault('v2', {})
             v.pop('classes', None); v.pop('classSources', None)
             if res:

@@ -21,6 +21,36 @@ class T(unittest.TestCase):
         self.assertIs(c(2)['spinoff'], False)            # DW default only
         for b in bl: self.assertNotIn('apocryphal', b['v2']['classes'])   # never derived
         self.assertIn('override', bl[0]['v2']['classSources']['spinoff'])
+    def test_unregistered_beats_are_isolated(self):
+        bl = [beat(None, 'BT-1', branchId='x', v2={'doctorsPresent': []}), beat(None, 'BT-2'), beat('', 'BT-3', flags=['spinoff'])]
+        sc.project(bl, {})
+        self.assertIn('divergentTimeline', bl[0]['v2']['classes']); self.assertNotIn('divergentTimeline', bl[1]['v2'].get('classes', {}))
+        self.assertIs(bl[0]['v2']['classes']['companionOnly'], True); self.assertNotIn('companionOnly', bl[1]['v2'].get('classes', {}))
+        self.assertNotIn('spinoff', bl[1]['v2'].get('classes', {})); self.assertIs(bl[2]['v2']['classes']['spinoff'], True)
+    def test_divergence_cannot_be_contradicted_and_inheritance_is_labelled(self):
+        bl = [beat('DW-1', 'BT-1', branchId='x'), beat('DW-1', 'BT-2')]
+        sc.project(bl, {})
+        self.assertIn('this beat is on branch x', bl[0]['v2']['classSources']['divergentTimeline'])
+        self.assertIn('inherited', bl[1]['v2']['classSources']['divergentTimeline'])
+        for key in ('DW-1', 'BT-1'):
+            with self.assertRaises(ValueError): sc.project(bl, {(key, 'divergentTimeline'): (False, 'override: x')})
+        sc.project([beat('DW-9', 'BT-9')], {('DW-9', 'divergentTimeline'): (False, 'override: x')})   # fine with no branch
+    def test_unknown_override_suppresses_and_mixed_doctors_present(self):
+        bl = [beat('SJ-1', 'BT-1'), beat('DW-2', 'BT-2', v2={'doctorsPresent': []}), beat('DW-2', 'BT-3')]
+        sc.project(bl, {('SJ-1', 'spinoff'): (None, 'override: unknown')})
+        self.assertNotIn('spinoff', bl[0]['v2'].get('classes', {}))           # suppressed, not false
+        self.assertNotIn('companionOnly', bl[1]['v2']['classes'])             # one beat unknown -> story unknown
+    def test_csv_loading_rules(self):
+        import tempfile
+        hdr = 'story_id,classification,value,source/evidence,decided_by,decision_date\r\n'
+        def load(body):
+            with tempfile.NamedTemporaryFile('w', suffix='.csv', delete=False, encoding='utf-8') as f: f.write(hdr + body)
+            try: return sc.load_overrides(f.name)
+            finally: os.unlink(f.name)
+        ok = load('DW-1,spinoff,false,ruling,The Dude,2026-12-19\r\nDW-2,spinoff,unknown,review,The Dude,2026-12-19\r\n')
+        self.assertEqual(ok[('DW-1', 'spinoff')][0], False); self.assertIsNone(ok[('DW-2', 'spinoff')][0])
+        for bad in ('DW-1,spinoff,false,a,b,c\r\nDW-1,spinoff,true,a,b,c\r\n', 'DW-1,nonsense,true,a,b,c\r\n', 'DW-1,spinoff,maybe,a,b,c\r\n', ',spinoff,true,a,b,c\r\n'):
+            with self.assertRaises(ValueError): load(bad)
     def test_table_and_branches(self):
         rows = list(csv.DictReader(open(ROOT + '/docs/migration/story_classifications_v1.csv', encoding='utf-8-sig')))
         stories = {r['story id'] for r in csv.DictReader(open(ROOT + '/docs/migration/story_ids_v1.csv', encoding='utf-8-sig'))}
@@ -42,7 +72,8 @@ class T(unittest.TestCase):
         for f in sorted(glob.glob(ROOT + '/data/*.json')):
             d = json.load(open(f, encoding='utf-8'))
             if isinstance(d, dict) and 'beats' in d: files[f] = d; allb += d['beats']
-        before = json.dumps([b['v2'].get('classes') for b in allb], sort_keys=True)
+        snap = lambda: json.dumps([[b['v2'].get('classes'), b['v2'].get('classSources')] for b in allb], sort_keys=True)
+        before = snap()
         sc.project(allb, sc.load_overrides(ROOT + '/docs/migration/story_classifications_v1.csv'))
-        self.assertEqual(before, json.dumps([b['v2'].get('classes') for b in allb], sort_keys=True), 'data/ is stale: rerun build_v2.py')
+        self.assertEqual(before, snap(), 'data/ is stale (classes or classSources): rerun build_v2.py')
 if __name__ == '__main__': unittest.main()

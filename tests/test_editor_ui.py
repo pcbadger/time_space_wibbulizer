@@ -40,7 +40,7 @@ def check(page):
     # Advanced mode: IDs, flag checkboxes, raw JSON link
     panel = page.inner_text('#advancedFields')
     assert 'Story ID' in panel and 'Beat ID' in panel and 'Legacy ID' in panel and ('BT-' in panel or 'not yet allocated' in panel), panel[:200]
-    assert 'Classes · Spin-off' in panel and 'Apocryphal' in panel, panel[:300]
+    assert 'Classes (as of the last build) · Spin-off' in panel and 'Apocryphal' in panel, panel[:300]
     for flag in ('flags.spinoff', 'flags.variant', 'v2.multiDoctorStory'):
         assert page.locator('[data-check="%s"]' % flag).count() == 1, flag
     assert page.locator('#rawTab').get_attribute('href').startswith('/raw/')
