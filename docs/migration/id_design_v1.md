@@ -19,3 +19,6 @@
 - If the grouping would now put a beat in a different story than its registry entry, the registry entry is kept and the beat is listed in `identity_drift_v1.csv` until a row in `identity_changes_v1.csv` authorises the move. `tests/test_id_registry.py` fails on any beat without an ID and on any drift.
 - RT, MT, K9 and Adric under CA are still my proposals.
 - Not done: putting the new IDs into data/*.json and the app, retiring legacy IDs in the app.
+
+## IDs in the data (19 Dec 2026, authorised by The Dude)
+`build_v2.py` now writes the persistent IDs into `data/*.json` from `beat_story_crosswalk_v1.csv`: `storyId` (the field the viewer already reads) and `v2.btId` (the new `BT-` beat ID). Legacy `id` is unchanged and remains the key everywhere. A beat not yet in the crosswalk gets no IDs until `story_register_v1.py` has run and the build is repeated. The editor's preview build copies `docs/migration` so a deploy keeps the IDs.
