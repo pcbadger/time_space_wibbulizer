@@ -100,14 +100,16 @@ def initialize(docs):
         raise ValueError('Review existing Doctor 16 before migration')
     docs['doctor_16.json'] = dict(doctorIndex=16, doctor=LABELS['16'], datasetType='conformed', beats=[])
     for key,owner,title,foot in [
-        (TRIAL,'2','The War Games (2nd/3rd Doctor Regeneration)',False),
-        (WAR,'war','The Day of the Doctor (War/9th Doctor Regeneration)',True),
-        (CALL,'11','Deep Breath (Phone call from Trenzalore)',False),
-        (SIXTEEN,'16','The Reality War (15th/16th Doctor Regeneration)',False),
+        (TRIAL,'2','The War Games',False),
+        (WAR,'war','The Day of the Doctor',True),
+        (CALL,'11','Deep Breath',False),
+        (SIXTEEN,'16','The Reality War',False),
         (RETURN,'16','Doctor Who Will Return',True)]:
         b = new_beat(ids[SOURCES[key]],key,owner,title,foot)
         ids[key] = b
         docs[filename(owner)]['beats'].append(b)
+    for key,lab in ((TRIAL,'2nd/3rd Doctor Regeneration'),(WAR,'War/9th Doctor Regeneration'),(CALL,'Phone call from Trenzalore'),(SIXTEEN,'15th/16th Doctor Regeneration')):
+        ids[key]['v2']['sceneLabel'] = lab   # bracket text is a scene label, not part of the story title (The Dude, 18 Dec 2026)
     ids[CALL].update(friends='Clara Oswald', event='The Eleventh Doctor calls Clara.')
     ids[TRIAL]['v2'].update(mainDoctor='2', doctorsPresent=['2','3'], sharedWith=LABELS['3'])
     ids[WAR]['v2'].update(mainDoctor='war', doctorsPresent=['war','9'], sharedWith=LABELS['9'])
