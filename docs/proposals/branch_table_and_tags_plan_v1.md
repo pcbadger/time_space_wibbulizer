@@ -13,6 +13,12 @@ Follows PR 91 (Chas, 19 Dec 2026) and The Dude's rulings: most but not all diver
 4. **Viewer**: badges and filters only, no navigation edges from a flag alone.
 5. **Editor** (separate, later step): a branch dropdown and the three new flag checkboxes on a beat, saved as ordinary corrections. Editing the branch table itself stays a CSV edit at first; an editor screen for it would be a further step.
 
+## Rulings and refinements (The Dude, 19 Dec 2026, 14:50 onwards)
+- **Apocryphal** means the story is displayed but not connected to the timeline (no line or navigation edge to or from the main sequence). It is not applied to any story currently in the data without careful review; the token exists, unused, until the 28-group review decides which groups qualify. File membership of variants_apocrypha.json does not decide it, and `variant` is not `apocryphal`.
+- **Divergent timeline** is derived from a beat or story having a `branchId`; a separate explicit flag is only for known-divergent stories whose branch is not mapped yet, so the two cannot contradict.
+- **Companion-only** is derived where every beat of a story has `v2.doctorsPresent` empty ("No Doctor"), with a per-story override. Unknown doctorsPresent counts as unknown, never as companion-only. It stays independent of `spinoff`; the exceptions (companion-only but not spin-off, and the reverse) are listed for review.
+- Open implementation check: whether the viewer already has a "display without connecting" state that apocryphal can reuse (plotScope values and the unmapped-branch state are the candidates) before adding a new one.
+
 ## Size
 Steps 1 to 4 are a modest data and test change. Step 5 (beat-level branch dropdown and flags) is small because it reuses the corrections route; a branch-table editor is medium because it needs a new write route and its own validation.
 
