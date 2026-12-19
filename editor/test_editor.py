@@ -37,6 +37,23 @@ class EditorTest(unittest.TestCase):
         self.assertEqual(len(list(rows(self.csv))), 9)
         self.assertEqual(raw, self.data.read_bytes())
 
+    def test_raw_json_edit(self):
+        raw, _ = self.d.raw_beat("A")
+        new = json.loads(json.dumps(raw)); new["title"] = "Trial of a Time Lord"; new["v2"]["dateStatus"] = "owner"; new["flags"] = ["spinoff"]
+        before = self.csv.read_bytes()
+        self.d.raw_save({"id": "A", "json": json.dumps(new), "reason": "raw test"})
+        got = {(r["field"]): json.loads(r["new value (JSON)"]) for r in rows(self.csv) if r["reason"].startswith("[Desk") and "Raw JSON" in r["reason"]}
+        self.assertEqual(got, {"title": "Trial of a Time Lord", "v2.dateStatus": "owner", "flags": ["spinoff"]})
+        self.assertTrue(self.csv.read_bytes().startswith(before))
+        self.assertTrue(self.d.beats["A"]["flags.spinoff"])
+        for bad in ('{"id":"B"}', "[1]", "{", json.dumps(dict(new, storyId="DW-9"))):
+            size = self.csv.stat().st_size
+            with self.assertRaises(ValueError):
+                self.d.raw_save({"id": "A", "json": bad})
+            self.assertEqual(size, self.csv.stat().st_size)
+        with self.assertRaises(ValueError):
+            self.d.raw_save({"id": "A", "json": json.dumps(new)})   # no further change
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):

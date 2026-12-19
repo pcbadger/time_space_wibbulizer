@@ -33,6 +33,24 @@ def check(page):
     for offset, expected in [(6, 6.99), (rect['height']-6, 6)]:
         page.mouse.click(rect['x'] + 90, rect['y'] + offset)
         assert float(page.input_value('#f-y')) == expected
+    # Advanced mode: IDs, flag checkboxes, raw JSON link
+    panel = page.inner_text('#advancedFields')
+    assert 'Story ID' in panel and 'Beat ID' in panel and 'BT-' in panel and 'DW-' in panel or 'not yet allocated' in panel, panel[:200]
+    for flag in ('flags.spinoff', 'flags.variant', 'v2.multiDoctorStory'):
+        assert page.locator('[data-check="%s"]' % flag).count() == 1, flag
+    assert page.locator('#rawTab').get_attribute('href').startswith('/raw/')
+    page.click('#rawOpen')
+    assert '"title"' in page.input_value('#rawText')
+    page.click('#modal button:has-text("Close")')
+    # Story picker: Doctor's stories first, then the rest; choosing a story shows its beats and defaults to the first
+    page.click('#afterBeat')
+    assert page.locator('.pick h5').count() >= 1
+    first = page.locator('.pick button').first
+    assert ' · ' in first.inner_text()
+    first.click()
+    beats = page.locator('#afterBeat').locator('xpath=ancestor::label/following-sibling::select[1]')
+    assert beats.is_visible() and beats.locator('option').count() >= 1
+    assert page.input_value('#afterBeat')
     for choice, bounds in [('-1', '-1 ≤ Y < 0'), ('13.15', '13 ≤ Y < 14'), ('', 'All bands')]:
         page.select_option('#band', choice)
         assert bounds in page.inner_text('#plotScope')

@@ -3,6 +3,7 @@ import csv
 import datetime
 import getpass
 import io
+import urllib.parse
 import json
 import math
 import os
@@ -64,7 +65,7 @@ def load_beats(root, docs=None):
             family = v.get("timelineStory") or v.get("masterRow")
             if k in SOURCES or k in (LOOM,'256c'):
                 family = None
-            flat.update(who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
+            flat.update(storyId=b.get('storyId'),btId=v.get('btId'),who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
                         fullTV=is_anchor(b),family=family, id=k, title=b.get("title", ""), doctor=b.get("doctor") or path.stem,
                         media=classify(b), dataset=path.name, gold=is_anchor(b), order=v.get("masterOrder"),
                         group=LABELS.get(who) or v.get("masterGroup") or b.get("doctor"), anchor=b.get("afterTV"),
@@ -122,6 +123,79 @@ class Desk:
                              "\n".join(relevant)) from error
         if not self.beats or not self.csv.exists():
             raise ValueError("Run from a full Graph Lord checkout with built data and corrections.")
+
+    def raw_beat(self, key):
+        for name, doc in self.docs.items():
+            for raw in doc["beats"]:
+                if str(raw["id"]) == key:
+                    return raw, name
+        raise ValueError("Unknown beat " + key)
+
+    def raw_save(self, request):
+        """Edit one beat as raw JSON. Each changed top-level field (and each changed v2 field) becomes one corrections row,
+        exactly as the builder already reads them. A removed field is written as null. IDs cannot change."""
+        self.check_branch()
+        key = str(request.get("id"))
+        old, name = self.raw_beat(key)
+        if key.startswith("GL-"):
+            raise ValueError("Editor-created beats cannot take corrections; edit them in the editor fields.")
+        try:
+            new = json.loads(request.get("json", ""))
+        except json.JSONDecodeError as error:
+            raise ValueError("Not valid JSON: %s" % error) from error
+        if not isinstance(new, dict) or not isinstance(new.get("v2", {}), dict):
+            raise ValueError("Expected one beat object (with v2 as an object).")
+        for locked in ("id", "storyId"):
+            if new.get(locked) != old.get(locked):
+                raise ValueError(locked + " cannot be changed here.")
+        if new.get("v2", {}).get("btId") != old.get("v2", {}).get("btId"):
+            raise ValueError("v2.btId cannot be changed here.")
+        edits = {}
+        for f in set(old) | set(new):
+            if f in ("v2", "id"):
+                continue
+            if old.get(f) != new.get(f):
+                edits[f] = new.get(f)
+        for f in set(old.get("v2", {})) | set(new.get("v2", {})):
+            if old.get("v2", {}).get(f) != new.get("v2", {}).get(f):
+                edits["v2." + f] = new.get("v2", {}).get(f)
+        if not edits:
+            raise ValueError("No changes to save.")
+        stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        reason = "[Desk %s %s] Raw JSON: %s" % (stamp, getpass.getuser(), request.get("reason") or "Manual raw edit")
+        # Dry run on copies first: nothing is written if the beat no longer resolves.
+        trial = json.loads(json.dumps(old)); trial.update({k: v for k, v in new.items() if k != "v2"}); trial["v2"] = new.get("v2", {})
+        flat = load_beats(self.root, {name: {"beats": [trial]}}).get(key)
+        candidate = {k: dict(b) for k, b in self.beats.items()}
+        if flat is not None and key in candidate:
+            candidate[key].update({f: flat[f] for f in FIELDS if f in flat})
+        resolve(candidate)
+        buf = io.StringIO(newline="")
+        writer = csv.writer(buf)
+        for f, v in edits.items():
+            writer.writerow([key, f, json.dumps(v, ensure_ascii=False), reason])
+        with self.csv.open("rb+") as out:
+            if next(csv.reader([out.readline().decode("utf-8-sig")])) != HEADER:
+                raise ValueError("Unexpected corrections header.")
+            out.seek(-1, 2)
+            prefix = b"" if out.read(1) in (b"\n", b"\r") else b"\n"
+            out.seek(0, 2)
+            out.write(prefix + buf.getvalue().encode())
+        old.clear(); old.update(trial)
+        if flat is not None and key in self.beats:
+            b = self.beats[key]
+            for f in FIELDS:
+                if f in flat and b.get(f) != flat[f]:
+                    b.setdefault("original", {}).setdefault(f, b.get(f))
+                    self.changes.append([key, f, b.get(f), flat[f], reason]); self.history.append([key, f, flat[f], reason])
+                    b[f] = flat[f]
+            resolve(self.beats)
+        for f, v in edits.items():
+            if not (f in FIELDS):
+                self.changes.append([key, f, None, v, reason]); self.history.append([key, f, v, reason])
+        self.approved = None
+        self.archive = None
+        return self.state()
 
     def state(self):
         bounds = validate(self.beats) or {}
@@ -329,6 +403,12 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+        elif self.path.startswith("/raw/"):
+            try:
+                raw, _ = self.server.desk.raw_beat(urllib.parse.unquote(self.path[5:]))
+            except ValueError:
+                return self.send_error(404)
+            self.send(json.dumps(raw, indent=2, ensure_ascii=False), "text/plain")
         elif self.path == "/state":
             self.send(self.server.desk.state())
         else:
@@ -343,6 +423,8 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             if self.path == "/save":
                 self.send(self.server.desk.save(payload))
+            elif self.path == "/rawsave":
+                self.send(self.server.desk.raw_save(payload))
             elif self.path == "/deploy":
                 self.send(self.server.desk.deploy(payload))
             elif self.path == "/preview":
