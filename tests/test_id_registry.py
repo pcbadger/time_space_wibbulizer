@@ -16,6 +16,15 @@ class T(unittest.TestCase):
         self.assertEqual(missing[:5], [], 'beats without an ID')
         for r in beats: self.assertIn(r['story id'], stories)
         self.assertEqual(len(load('identity_drift_v1.csv')), 0, 'a beat now groups into a different story than its registry entry')
+    def test_data_carries_registered_ids(self):
+        # Every beat in data/ holds the story ID and beat ID the registries give its legacy ID (catches moved, new or unregistered beats).
+        cw = {r['beat id (legacy)']: r for r in load('beat_story_crosswalk_v1.csv')}; bad = []
+        for f in glob.glob(ROOT + '/data/*.json'):
+            d = json.load(open(f, encoding='utf-8'))
+            for b in d.get('beats', []) if isinstance(d, dict) else []:
+                r = cw.get(str(b['id']))
+                if not r or b.get('storyId') != r['story id'] or (b.get('v2') or {}).get('btId') != r['beat id (new)']: bad.append(b['id'])
+        self.assertEqual(bad[:5], [], 'beats whose IDs differ from the registry: rerun story_register_v1.py then the build (%d)' % len(bad))
     def test_rerun_changes_nothing(self):
         # Rerunning the allocation on a copy of the registries must add no IDs, report no drift and leave every registry row unchanged.
         import shutil, subprocess, sys, tempfile

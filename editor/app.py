@@ -245,8 +245,10 @@ class Desk:
         # Only the builder's input directories are needed. Never point GL_REPO at the checkout.
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp)
-            for sub in [DOC, Path("data/archive_v1")]:
-                shutil.copytree(self.root / sub, dest / sub)
+            # docs/migration holds the ID crosswalk the builder writes into the data; optional so older checkouts still build.
+            for sub in [DOC, Path("data/archive_v1"), Path("docs/migration")]:
+                if sub.name != "migration" or (self.root / sub).exists():
+                    shutil.copytree(self.root / sub, dest / sub)
             folder = SCRIPTS.parents[1]
             (dest / folder).mkdir(parents=True)
             for file in (self.root / folder).glob("doctor_*_first_pass_v*.csv"):

@@ -17,7 +17,7 @@ class RoundTrip(unittest.TestCase):
     def test_save_deploy_rebuild(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for sub in (DOC, SCRIPTS, Path("data")):
+            for sub in (DOC, SCRIPTS, Path("data"), Path("docs/migration")):
                 shutil.copytree(ROOT/sub, root/sub, ignore=shutil.ignore_patterns("archive", "__pycache__"))
             for f in (ROOT/SCRIPTS.parents[1]).glob("doctor_*_first_pass_v*.csv"):
                 shutil.copy(f, root/SCRIPTS.parents[1])
