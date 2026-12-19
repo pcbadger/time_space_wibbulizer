@@ -33,6 +33,10 @@ def check(page):
     for offset, expected in [(6, 6.99), (rect['height']-6, 6)]:
         page.mouse.click(rect['x'] + 90, rect['y'] + offset)
         assert float(page.input_value('#f-y')) == expected
+    page.click('#branches')
+    body = page.inner_text('#body')
+    assert 'eighth-A' in body and 'Beats now' in body and 'divergent_branches_v1.csv' in body
+    page.click('#modal button:has-text("Close")')
     # Advanced mode: IDs, flag checkboxes, raw JSON link
     panel = page.inner_text('#advancedFields')
     assert 'Story ID' in panel and 'Beat ID' in panel and 'Legacy ID' in panel and ('BT-' in panel or 'not yet allocated' in panel), panel[:200]
