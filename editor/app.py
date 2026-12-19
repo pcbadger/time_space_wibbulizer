@@ -65,7 +65,7 @@ def load_beats(root, docs=None):
             family = v.get("timelineStory") or v.get("masterRow")
             if k in SOURCES or k in (LOOM,'256c'):
                 family = None
-            flat.update(branchId=b.get('branchId') or v.get('branchId'),storyId=b.get('storyId'),btId=v.get('btId'),who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
+            flat.update(classes=v.get('classes') or {},classSources=v.get('classSources') or {},branchId=b.get('branchId') or v.get('branchId'),storyId=b.get('storyId'),btId=v.get('btId'),who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
                         fullTV=is_anchor(b),family=family, id=k, title=b.get("title", ""), doctor=b.get("doctor") or path.stem,
                         media=classify(b), dataset=path.name, gold=is_anchor(b), order=v.get("masterOrder"),
                         group=LABELS.get(who) or v.get("masterGroup") or b.get("doctor"), anchor=b.get("afterTV"),
