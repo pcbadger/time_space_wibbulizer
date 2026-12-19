@@ -60,7 +60,9 @@ new_story = []; new_beat = []; drift = []
 for (s, k, sub, fam), bl in groups.items():
     counter[s] += 1
     mkey = '|'.join([s, k, str(sub), fam])
-    if mkey in story_reg: sid = story_reg[mkey]['story id']
+    known = collections.Counter(beat_reg[b['id']]['story id'] for b in bl if b['id'] in beat_reg)
+    if known: sid = known.most_common(1)[0][0]     # the story its beats already belong to (a story keeps its ID when other beats are dropped or its grouping key changes)
+    elif mkey in story_reg: sid = story_reg[mkey]['story id']
     else:
         next_story[s] += 1; sid = '%s-%05d' % (s, next_story[s])
         title0 = collections.Counter(b['title'] for b in bl).most_common(1)[0][0]
@@ -72,7 +74,7 @@ for (s, k, sub, fam), bl in groups.items():
     if 'Prose' in nm and nm & {'Novel', 'Short story'}: nm.discard('Prose')   # Prose is merged into Novel or Short story (The Dude, 19 Dec 2026)
     if len(core) > 1 and (s, k) not in CHECKED and k not in MULTI and k not in DIVERGENT and not multi:
         flag = 'same title and medium, several Doctors, not marked multi-Doctor: check'
-    rows.append([sid, story_reg[mkey]['display title'], s, len(bl), '; '.join(docs), '; '.join(media), flag])
+    rows.append([sid, next((r['display title'] for r in story_reg.values() if r['story id'] == sid), story_reg.get(mkey, {}).get('display title', '')), s, len(bl), '; '.join(docs), '; '.join(media), flag])
     for b in bl:
         old = beat_reg.get(b['id'])
         if old:
@@ -86,7 +88,10 @@ for (s, k, sub, fam), bl in groups.items():
 with open(MIG + '/story_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.DictWriter(fh, fieldnames=['story id', 'series', 'display title', 'match key', 'status', 'allocated'], lineterminator='\n'); w.writeheader(); w.writerows(story_reg.values())
 with open(MIG + '/beat_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
-    w = csv.DictWriter(fh, fieldnames=['beat id', 'legacy beat id', 'story id', 'file', 'title at allocation', 'allocated'], lineterminator='\n'); w.writeheader(); w.writerows(beat_reg.values())
+    w = csv.DictWriter(fh, fieldnames=['beat id', 'legacy beat id', 'story id', 'file', 'title at allocation', 'allocated', 'status'], lineterminator='\n'); w.writeheader()
+    live = {b['id'] for b in beats}
+    for r in beat_reg.values(): r['status'] = 'active' if r['legacy beat id'] in live else 'retired (dropped from data; ID never reused)'
+    w.writerows(beat_reg.values())
 with open(MIG + '/identity_drift_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['legacy beat id', 'story id in the registry (kept)', 'story id the grouping now gives']); w.writerows(drift)
 os.makedirs(ROOT + '/docs/migration', exist_ok=True)
