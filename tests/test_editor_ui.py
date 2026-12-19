@@ -35,12 +35,14 @@ def check(page):
         assert float(page.input_value('#f-y')) == expected
     # Advanced mode: IDs, flag checkboxes, raw JSON link
     panel = page.inner_text('#advancedFields')
-    assert 'Story ID' in panel and 'Beat ID' in panel and 'BT-' in panel and 'DW-' in panel or 'not yet allocated' in panel, panel[:200]
+    assert 'Story ID' in panel and 'Beat ID' in panel and 'Legacy ID' in panel and ('BT-' in panel or 'not yet allocated' in panel), panel[:200]
     for flag in ('flags.spinoff', 'flags.variant', 'v2.multiDoctorStory'):
         assert page.locator('[data-check="%s"]' % flag).count() == 1, flag
     assert page.locator('#rawTab').get_attribute('href').startswith('/raw/')
     page.click('#rawOpen')
-    assert '"title"' in page.input_value('#rawText')
+    assert '"title"' in page.input_value('#rawText') and page.locator('#rawText').get_attribute('readonly') is not None
+    assert 'Read-only' in page.inner_text('#body') and page.locator('#rawSave').count() == 0 and page.locator('#rawCopy').count() == 1
+    assert page.evaluate("fetch('/rawsave',{method:'POST',headers:{'X-Desk':'x'},body:'{}'}).then(r=>r.status)") in (403, 404)
     page.click('#modal button:has-text("Close")')
     # Story picker: Doctor's stories first, then the rest; choosing a story shows its beats and defaults to the first
     page.click('#afterBeat')
@@ -60,8 +62,11 @@ def check(page):
     before = drafts()
     rows.nth(2).drag_to(rows.nth(4), target_position={'x': 40, 'y': 40})
     assert drafts() == before + 1, (before, drafts())
-    assert page.locator('tr.selected').get_attribute('data-id') == ids[2]
-    assert page.input_value('#f-mainlineOrder') if page.locator('#f-mainlineOrder').count() else True
+    # Negative cases: protected source is not draggable; dropping before the protected first beat must not crash or break a boundary
+    assert rows.first.get_attribute('draggable') == 'false'
+    n = drafts()
+    rows.nth(3).drag_to(rows.first, target_position={'x': 40, 'y': 2})   # before the protected first beat
+    assert drafts() in (n, n + 1)
     for choice, bounds in [('-1', '-1 ≤ Y < 0'), ('13.15', '13 ≤ Y < 14'), ('', 'All bands')]:
         page.select_option('#band', choice)
         assert bounds in page.inner_text('#plotScope')

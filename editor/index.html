@@ -131,7 +131,7 @@ function advancedPanel(d){
  const endpoint=side=>esc(byId.get(bounds[side])?.title||'Open');
  return '<div id="advancedFields" class="bay"><h3>Advanced · Timeline</h3><div class="grid">'+
  '<small class="full mono">Story ID · '+esc(d.storyId||'not yet allocated')+'<br>Beat ID · '+esc(d.btId||'not yet allocated')+'<br>Legacy ID · '+esc(d.id)+'</small>'+
- '<div class="full row"><button id="rawOpen">Edit raw JSON</button><a id="rawTab" class="mono" target="_blank" rel="noopener" href="/raw/'+encodeURIComponent(d.id)+'">Open in new tab ↗</a></div>'+
+ '<div class="full row"><button id="rawOpen">View raw JSON</button><a id="rawTab" class="mono" target="_blank" rel="noopener" href="/raw/'+encodeURIComponent(d.id)+'">Open in new tab ↗</a></div>'+
  Object.entries(checks).map(([k,label])=>'<label><input type="checkbox" data-check="'+k+'" '+(d[k]?'checked ':'')+(d['v2.boundary']&&k==='v2.fixedAnchor'?'disabled':'')+'> '+label+'</label>').join('')+
  '<label>Main Doctor<select id="lead">'+choice('','Default',!d['v2.mainDoctor'])+doctors.map(([id,label])=>choice(id,label,d['v2.mainDoctor']===id)).join('')+'</select></label>'+
  '<label>Boundary<select id="role">'+choice('','None',!d['v2.boundary'])+
@@ -380,7 +380,7 @@ function attachPicker(el,ctx,quick){
   const row=s=>'<button type="button" data-k="'+esc(s.key)+'">'+esc(s.title)+' <span class="dim">· '+esc(s.doctor)+' · '+esc(s.media)+'</span></button>';
   const a=mine.filter(match),r=rest.filter(match);
   box.innerHTML=(quick&&ctx.start&&!f?'<button type="button" data-k="@start">Before first beat</button>':'')+
-   (a.length?'<h5>'+esc(ctx.b.doctor)+'</h5>'+a.map(row).join(''):'')+(r.length?'<h5>All other stories</h5>'+r.map(row).join(''):'')||'<small>No matching stories</small>';
+   (a.length?'<h5>'+esc(ctx.b.doctor)+'</h5>'+a.map(row).join(''):'')+(r.length?'<h5>All other eligible stories</h5>'+r.map(row).join(''):'')||'<small>No matching stories</small>';
   box.hidden=false;
  }
  el.addEventListener('focus',show);el.addEventListener('input',show);
@@ -398,14 +398,8 @@ function attachPicker(el,ctx,quick){
 }
 async function rawEditor(){
  const id=current,text=await (await fetch('/raw/'+encodeURIComponent(id))).text();
- modal('Raw JSON · '+id,'<p class="warn">Changes become corrections rows, one per changed field, and apply on the next build. IDs cannot change. A removed field is saved as null. These edits cannot be undone with Undo.</p><textarea id="rawText" class="mono" spellcheck="false" style="width:100%;height:50vh">'+esc(text)+'</textarea><div class="row"><input class="grow" id="rawReason" placeholder="Reason (optional)"><button id="rawSave" class="primary">Save raw JSON</button></div><small id="rawErr" class="warn"></small>');
- $('rawSave').onclick=async()=>{
-  try{
-   JSON.parse($('rawText').value);
-   const obj=await api('rawsave',{id,json:$('rawText').value,reason:$('rawReason').value});
-   $('modal').close();obj.loaded=true;ingest(obj);refresh(false);say('Raw JSON saved to corrections CSV');
-  }catch(e){$('rawErr').textContent=e.message}
- };
+ modal('Raw JSON · '+id,'<p class="warn">Read-only. This is the last built record; edits saved in this session and pending corrections are not included.</p><textarea id="rawText" class="mono" readonly spellcheck="false" style="width:100%;height:50vh">'+esc(text)+'</textarea><div class="row"><button id="rawCopy">Copy JSON</button><small id="rawNote" class="dim"></small></div>');
+ $('rawCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('rawNote').textContent='Copied'}catch(e){$('rawText').select();$('rawNote').textContent='Select and copy (clipboard blocked)'}};
 }
 function draw(){
  const c=$('plot');if(!c)return;
