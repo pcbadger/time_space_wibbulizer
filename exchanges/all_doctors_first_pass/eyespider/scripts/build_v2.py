@@ -597,17 +597,17 @@ with open(D + 'placement_clusters_v1.csv', 'w', newline='', encoding='utf-8-sig'
     for _y, _v in sorted(_cl.items(), key=lambda kv: -(kv[1]['default'] + kv[1]['deliberate'])):
         if _v['default'] + _v['deliberate'] >= 10: _w.writerow([_y, int(_y // 1) if _y >= 0 else -int((-_y) // 1), _v['default'] + _v['deliberate'], _v['default'], _v['deliberate'], '; '.join('%s (%d)' % kv for kv in _v['locs'].most_common(4))])
 # Persistent IDs (The Dude, 19 Dec 2026): story ID goes in beat['storyId'] (the field the viewer already reads), the new beat ID in beat['v2']['btId'].
-# Read from the committed crosswalk (written by scripts/story_register_v1.py); a beat not in it yet gets no ID until the register has run and this build is repeated.
+# Looked up by legacy beat ID alone (unique in the registry), so a beat moved to another file keeps its IDs. Read from the committed crosswalk (written by scripts/story_register_v1.py); a beat not in it yet gets no ID until the register has run and this build is repeated.
 _xw = {}
 _xp = REPO + 'docs/migration/beat_story_crosswalk_v1.csv'
 if os.path.exists(_xp):
-    for _r in csv.DictReader(open(_xp, encoding='utf-8-sig')): _xw[(_r['file'], _r['beat id (legacy)'])] = (_r['story id'], _r['beat id (new)'])
+    for _r in csv.DictReader(open(_xp, encoding='utf-8-sig')): _xw[_r['beat id (legacy)']] = (_r['story id'], _r['beat id (new)'])
 _idn = 0
 for _fn in sorted(manifest):
     if _fn == 'manifest.json': continue
     _doc = json.load(open(OUT + _fn, encoding='utf8'))
     for _b in _doc['beats']:
-        _ids = _xw.get((_fn, str(_b['id'])))
+        _ids = _xw.get(str(_b['id']))
         if _ids:
             _b['storyId'] = _ids[0]; _b.setdefault('v2', {})['btId'] = _ids[1]; _idn += 1
     Path(OUT, _fn).write_text(json.dumps(_doc, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
