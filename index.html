@@ -584,6 +584,11 @@
                     <button id="btnCatMini" class="phys-btn state-on" title="Mini Episodes (screen, under 15 minutes) — Click: Highlight / Off / On">🎬</button>
                     <button id="btnCatUntelevised" class="phys-btn state-on" title="Untelevised Adventures — Click: Highlight / Off / On">📜</button>
                     <button id="btnVariants" class="phys-btn state-on" title="Noted Variants & Divergent Timelines — Click: Highlight / Off / On">⑂</button>
+                    <span class="mx-1 h-4 border-l border-slate-600" aria-hidden="true"></span>
+                    <button id="btnClassSpinoff" data-class="spinoff" class="phys-btn state-on text-[9px] font-mono-tech" title="Spin-off stories — Click: Highlight / Off / On">SPIN</button>
+                    <button id="btnClassDivergentTimeline" data-class="divergentTimeline" class="phys-btn state-on text-[9px] font-mono-tech" title="Divergent-timeline stories — Click: Highlight / Off / On">DIV</button>
+                    <button id="btnClassCompanionOnly" data-class="companionOnly" class="phys-btn state-on text-[9px] font-mono-tech" title="Companion-only stories (no Doctor) — Click: Highlight / Off / On">COMP</button>
+                    <button id="btnClassApocryphal" data-class="apocryphal" class="phys-btn state-on text-[9px] font-mono-tech" title="Apocryphal stories — Click: Highlight / Off / On">APOC</button>
                 </div>
 
                 <button type="button" id="btnTemporalOrbit" data-ctl-name="Temporal orbit"
@@ -1197,6 +1202,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <span id="insDoctorBadge" class="px-1.5 py-0.5 rounded text-[9.5px] font-mono-tech uppercase bg-sky-500/25 text-sky-300 border border-sky-400/40">1st Doctor</span>
                             <span id="insEra" class="font-mono-tech text-[10px] text-slate-400">Classic • S1</span>
+                            <span id="insClassBadges" class="inline-flex flex-wrap gap-1"></span>
                         </div>
                         <h2 id="insTitle" title="Click to highlight all beats from this story" class="text-xs sm:text-sm font-bold text-white leading-snug cursor-pointer hover:text-amber-300 transition-colors underline decoration-dotted decoration-sky-400/60 underline-offset-2">An Unearthly Child (Pt. 1)</h2>
                         <p id="insLocation" class="text-[11px] text-slate-300">76 Totter's Lane, Shoreditch</p>
@@ -1403,6 +1409,7 @@
             fourteenthCycle: "canon",
             catModes: { tv: "on", spinoff: "on", novel: "on", audio: "on", comic: "on", stage: "on", game: "on", short: "on", mini: "on", untelevised: "on" },
             variantMode: "on",
+            classModes: { spinoff: "on", divergentTimeline: "on", companionOnly: "on", apocryphal: "on" },
             companionFilter: "none", foeFilter:"none",
             fadeEnabled: false,
             temporalOrbit: -1,
@@ -1754,6 +1761,7 @@
         function getFilteredBeats() {
             const baseList = TIMELINE_BEATS.filter((b) => {
                 if (state.variantMode === "off" && b.isVariant) return false;
+                for (const k in state.classModes) if (state.classModes[k] === "off" && b.classes && b.classes[k] === true) return false;
                 if(state.foeFilter!=="none"&&!String(b.foes||"").split(/[,;]/).some(n=>n.trim()===state.foeFilter))return false;
                 const cat = b.category || "tv";
                 if (state.catModes[cat] === "off") return false;
@@ -1797,10 +1805,12 @@
         function isBeatHighlighted(beat) {
             if (state.searchIds) return state.searchIds.has(beat.beatId);
             if (state.highlightedStoryName) return getStoryBaseName(beat.title) === state.highlightedStoryName;
-            const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight";
+            const classHit = Object.keys(state.classModes).some(k => state.classModes[k] === "highlight");
+            const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight" || classHit;
             if (!anyCatHighlight) return true;
             const cat = beat.category || "tv";
-            return state.catModes[cat] === "highlight" || (state.variantMode === "highlight" && beat.isVariant);
+            return state.catModes[cat] === "highlight" || (state.variantMode === "highlight" && beat.isVariant)
+                || Object.keys(state.classModes).some(k => state.classModes[k] === "highlight" && beat.classes && beat.classes[k] === true);
         }
 
         function drawDirectionArrow(ctx, p1, p2, color, isIncoming) {
@@ -2460,6 +2470,15 @@
             document.getElementById("inspectorIndex").textContent = `${String(Math.max(1, pos + 1)).padStart(2, "0")}/${String(list.length).padStart(2, "0")}`;
             document.getElementById("insDoctorBadge").textContent = beat.series || beat.doctor;
             document.getElementById("insEra").textContent = beat.era;
+            const CLASS_BADGES = [["spinoff", "SPIN-OFF"], ["divergentTimeline", "DIVERGENT"], ["companionOnly", "COMPANION-ONLY"], ["apocryphal", "APOCRYPHAL"]];
+            const badgeBox = document.getElementById("insClassBadges");
+            badgeBox.replaceChildren(...CLASS_BADGES.filter(([k]) => beat.classes && beat.classes[k] === true).map(([k, label]) => {
+                const s = document.createElement("span");
+                s.className = "px-1.5 py-0.5 rounded text-[9px] font-mono-tech uppercase bg-violet-500/20 text-violet-200 border border-violet-400/40";
+                s.textContent = label + (k === "divergentTimeline" && beat.branchId ? " · " + beat.branchId : "");
+                s.title = (beat.classSources && beat.classSources[k]) || "";
+                return s;
+            }));
             const titleEl = document.getElementById("insTitle");
             const isStoryActive = state.highlightedStoryName && getStoryBaseName(beat.title) === state.highlightedStoryName;
             titleEl.textContent = isStoryActive ? `★ ${displayStoryTitle(beat.title)}` : displayStoryTitle(beat.title);
@@ -2962,6 +2981,19 @@
             resizeAndRender();
         });
 
+        // Class filters (spin-off, divergent, companion-only, apocryphal): Highlight / Off / On like the other filter keys.
+        // Off hides beats whose class is true; unknown (missing) classes are never hidden or highlighted.
+        document.querySelectorAll("button[data-class]").forEach((btn) => btn.addEventListener("click", () => {
+            const k = btn.dataset.class;
+            state.classModes[k] = state.classModes[k] === "on" ? "highlight" : (state.classModes[k] === "highlight" ? "off" : "on");
+            btn.className = `phys-btn state-${state.classModes[k]} text-[9px] font-mono-tech`;
+            const filtered = getFilteredBeats();
+            state.visibleCount = filtered.length;
+            populateJumpDropdown();
+            syncPlaybackUI();
+            resizeAndRender();
+        }));
+
         // Transit vocabulary (guide 5.2): "ship" is now "space", "summons" is now "scoop". A blank transit is unknown;
         // conformed data keeps it blank (shown as UNKNOWN) and older data keeps its old "vortex" default.
         function normalizeTransit(t, conformed) {
@@ -3005,6 +3037,8 @@
                 event: b.event || "",
                 note: b.note || "",
                 category: cat,
+                classes: b.v2?.classes || {},
+                classSources: b.v2?.classSources || {},
                 branchId: b.branchId || null,
                 branchFromId: b.branchFromId || null,
                 isEcho: Boolean(b.isEcho || flags.includes("echo")),

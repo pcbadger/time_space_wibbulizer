@@ -3,7 +3,7 @@ Projects spin-off, divergent-timeline, companion-only and apocryphal onto each b
   v2.classes {name: bool}   (a missing name means UNKNOWN, never false)
   v2.classSources {name: how it was decided}
 without touching the existing `flags` tokens. Values are as of the last build: editing a flag does not reproject until the next build.
-Precedence, highest first: beat override, story override (docs/migration/story_classifications_v1.csv), then derivation:
+Precedence, highest first: beat-level correction (v2.cls_<name>, from the editor), beat override, story override (docs/migration/story_classifications_v1.csv), then derivation:
   spinoff            existing `spinoff` flag on a beat of the story -> true; else series prefix != DW -> true; else DW -> false (default only)
   divergentTimeline  any beat of the story has a branchId -> true. The source says whether THIS beat is on a branch or only another beat of its story is
                      (inherited), so a story-level class is never mistaken for branch membership
@@ -21,7 +21,8 @@ VALUES = {'true': True, 'false': False, 'unknown': None}
 def load_overrides(path):
     out = {}
     if os.path.exists(path):
-        for n, r in enumerate(csv.DictReader(open(path, encoding='utf-8-sig')), 2):
+        with open(path, encoding='utf-8-sig') as fh: table = list(csv.DictReader(fh))
+        for n, r in enumerate(table, 2):
             v, c, i = r['value'].strip().lower(), r['classification'].strip(), r['story_id'].strip()
             if v not in VALUES or c not in NAMES or not i:
                 raise ValueError('story_classifications_v1.csv line %d: bad row %r' % (n, r))
@@ -69,6 +70,13 @@ def project(beats, overrides):
                         if val[0] is None: res.pop(name, None)           # explicit unknown: suppress the derived value
                         else: res[name] = val
             v = b.setdefault('v2', {})
+            for name in NAMES.values():                                  # beat-level editor corrections: v2.cls_<name> = 'true'/'false'/'unknown'
+                ov = v.get('cls_' + name)
+                if ov in ('true', 'false', 'unknown'):
+                    if name == 'divergentTimeline' and ov == 'false' and (on_branch(b) or story_branch):
+                        raise ValueError('divergent-timeline false for %s contradicts a branchId' % bt)
+                    if ov == 'unknown': res.pop(name, None)
+                    else: res[name] = (ov == 'true', 'override: editor correction on this beat')
             v.pop('classes', None); v.pop('classSources', None)
             if res:
                 v['classes'] = {k: x[0] for k, x in sorted(res.items())}

@@ -36,6 +36,8 @@ MOVES = {'256c':'1', '304b/c':'14', '304b/c-2':'15'}
 TAGS = ('regen','flashback','flashforward','spinoff','variant')
 CHECKS = ('v2.multiDoctorStory','v2.multiDoctorBeat','v2.variantDoctor','v2.fixedAnchor')
 STORY = ('v2.multiDoctorStory','v2.mainDoctor')
+CLASSES = ('spinoff','divergentTimeline','companionOnly','apocryphal')
+CLASSFIELDS = ('branchId',) + tuple('v2.cls_'+k for k in CLASSES)   # beat-level branch and class overrides: 'true'/'false'/'unknown' or None for automatic
 EXTRA = CHECKS + ('v2.mainDoctor','v2.doctorsPresent','v2.boundary') + tuple('flags.'+k for k in TAGS)
 # Only screen rows for these exact titles participate. Adaptations stay independent.
 MULTI = {
@@ -240,6 +242,14 @@ def expand(beats, edits):
             if field in CHECKS or field.startswith('flags.'):
                 if type(value) is not bool:
                     raise ValueError('Expected checkbox for '+field)
+            if field.startswith('v2.cls_') and value not in (None,'true','false','unknown'):
+                raise ValueError('Class override must be true, false, unknown or automatic')
+            if field == 'branchId' and value is not None and (not isinstance(value,str) or not value.strip() or value != value.strip()):
+                raise ValueError('Branch must be a branch ID or none')
+            if field == 'v2.cls_apocryphal' and value == 'true':
+                raise ValueError('Apocryphal yes is not selectable until The Dude approves the display-without-connecting rendering')
+            if field == 'v2.cls_divergentTimeline' and value == 'false' and (fields.get('branchId',b.get('branchId')) or any(p.get('storyId') and p.get('storyId')==b.get('storyId') and plans.get(k,{}).get('branchId',p.get('branchId')) for k,p in beats.items())):
+                raise ValueError('Divergent timeline cannot be false while the beat is on a branch')
             if field == 'v2.mainDoctor' and value is not None and value not in REGISTRY:
                 raise ValueError('Unknown main Doctor')
             if field == 'v2.doctorsPresent' and value is not None:

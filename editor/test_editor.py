@@ -57,6 +57,56 @@ class EditorTest(unittest.TestCase):
         self.assertEqual(d.state()["branches"], [["b1", "One", 1, "", "ends", "", "d", "n"], ["zz", "(not in the table yet)", 1, "", "", "", "", ""]])
         self.assertEqual(before, self.csv.read_bytes())
 
+    def classes_root(self, branches=("b1", "b2")):
+        (self.root / "docs/migration").mkdir(parents=True, exist_ok=True)
+        (self.root / "docs/migration/divergent_branches_v1.csv").write_text("branch id,display name,beats today,splits from,end state,rejoin,description,note\n" + "".join("%s,N,0,,ends,,,\n" % x for x in branches), encoding="utf-8")
+        doc = json.loads(self.data.read_text()); doc["beats"][0]["storyId"] = "DW-S1"; doc["beats"][1]["storyId"] = "DW-S1"; self.data.write_text(json.dumps(doc))
+        return Desk(self.root)
+
+    def refused(self, d, edits):
+        size = self.csv.stat().st_size
+        with self.assertRaises(ValueError) as caught:
+            d.save({"edits": edits})
+        self.assertEqual(size, self.csv.stat().st_size, "CSV must not be written on rejection")
+        return str(caught.exception)
+
+    def test_branch_and_class_fields(self):
+        d = self.classes_root()
+        d.save({"edits": {"A": {"branchId": "b1", "v2.cls_spinoff": "false", "v2.cls_companionOnly": "unknown"}}})
+        got = {(r["field"]): json.loads(r["new value (JSON)"]) for r in rows(self.csv) if r["beat id"] == "A"}
+        self.assertEqual((got["branchId"], got["v2.cls_spinoff"], got["v2.cls_companionOnly"]), ("b1", "false", "unknown"))
+        d.save({"undo": True})
+        self.assertIsNone(d.beats["A"]["branchId"])
+        for bad in ({"branchId": "nope"}, {"v2.cls_spinoff": "maybe"}, {"v2.cls_divergentTimeline": "false", "branchId": "b1"}):
+            self.refused(d, {"A": bad})
+        self.assertIn("approves", self.refused(d, {"A": {"v2.cls_apocryphal": "true"}}))
+
+    def test_unregistered_branch_is_diagnostic_only(self):
+        doc = json.loads(self.data.read_text()); doc["beats"][1]["branchId"] = "zz"; self.data.write_text(json.dumps(doc))
+        d = self.classes_root()
+        self.assertIn(["zz", "(not in the table yet)", 1, "", "", "", "", ""], d.state()["branches"])
+        self.assertIn("Unknown branch", self.refused(d, {"A": {"branchId": "zz"}}))
+
+    def test_false_then_branch_is_refused_in_any_order(self):
+        d = self.classes_root()
+        d.save({"edits": {"A": {"v2.cls_divergentTimeline": "false"}}})
+        self.assertIn("build would reject", self.refused(d, {"A": {"branchId": "b1"}}))            # branch-only edit after a saved false
+        self.assertIn("build would reject", self.refused(d, {"B": {"branchId": "b1"}}))            # same-story peer
+        d.save({"edits": {"A": {"v2.cls_divergentTimeline": None, "branchId": "b1"}}})            # clearing the false and branching in one batch is fine
+        self.assertEqual(d.beats["A"]["branchId"], "b1")
+        d.save({"undo": True})                                                                      # undo goes through the same check and works
+        self.assertEqual(d.beats["A"]["v2.cls_divergentTimeline"], "false")
+
+    def test_story_peers_outside_the_desk_and_override_table_count(self):
+        d = self.classes_root()
+        (self.root / "data/spinoffs.json").write_text(json.dumps({"beats": [{"id": "G", "storyId": "DW-S1", "branchId": "b2", "v2": {}}]}))
+        d = Desk(self.root)
+        self.assertIn("build would reject", self.refused(d, {"A": {"v2.cls_divergentTimeline": "false"}}))   # peer on a branch in another dataset
+        (self.root / "data/spinoffs.json").unlink()
+        (self.root / "docs/migration/story_classifications_v1.csv").write_text("story_id,classification,value,source/evidence,decided_by,decision_date\r\nDW-S1,divergent-timeline,false,ruling,The Dude,2026-12-19\r\n", encoding="utf-8")
+        d = Desk(self.root)
+        self.assertIn("build would reject", self.refused(d, {"A": {"branchId": "b1"}}))            # story override false vs a new branch
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):
