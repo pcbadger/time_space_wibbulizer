@@ -8,7 +8,6 @@ PREFIX = {'Sarah Jane Smith': 'SJ', 'Torchwood': 'TW', 'Gallifrey': 'GAL', 'UNIT
 def key(t):
     t = t.strip().lower()
     t = re.sub(r'^(doctor who and|dr\.? who and)\s+', '', t)
-    t = re.sub(r'^(the|a|an)\s+', '', t)
     return re.sub(r'[^a-z0-9]', '', t)
 def series(fn, b):
     if fn == 'spinoffs.json':
@@ -20,19 +19,26 @@ for f in files:
     d = json.load(open(f, encoding='utf-8')); fn = os.path.basename(f)
     for i, b in enumerate(d['beats']):
         b['_f'] = fn; b['_doc'] = d.get('doctor') or b['v2'].get('masterGroup') or fn; b['_s'] = series(fn, b); beats.append(b)
+# The Dude's rulings (19 Dec 2026): these stories have several Doctors (multi-Doctor); these titles are several unrelated stories, one per Doctor and medium
+MULTI = {key(t) for t in ['Five Card Draw', "The Juror's Story", 'Heart of TARDIS', 'All-Consuming Fire', 'The Forgotten', 'The Eight Doctors',
+        'That Time I Nearly Destroyed the World Whilst Looking for a Dress', 'Categorical Imperative', 'Birth of a Renegade']}
+SEPARATE = {key('The Gift'), key('The Revenants'), key('Return of the Daleks'), key('The Return of the Daleks')}
+DIVERGENT = {key(t) for t in ['The Ultimate Adventure', 'The Star Beast', 'Human Nature', 'The Lodger', 'Shada']}
 groups = collections.OrderedDict()
 for b in beats:
-    groups.setdefault((b['_s'], key(b['title'])), []).append(b)
+    k = key(b['title'])
+    sub = (b['_doc'], b['v2'].get('media')) if k in SEPARATE else None
+    groups.setdefault((b['_s'], k, sub), []).append(b)
 counter = collections.Counter(); rows = []; cross = []
-for (s, k), bl in groups.items():
+for (s, k, sub), bl in groups.items():
     counter[s] += 1; sid = '%s-%05d' % (s, counter[s])
     docs = sorted({b['_doc'] for b in bl}); core = sorted({b['_doc'] for b in bl if not b['v2'].get('mergedFootnoteFrom')}); media = sorted({str(b['v2'].get('media')) for b in bl})
     multi = any(b['v2'].get('multiDoctorStory') for b in bl)
     flag = ''
-    if len(core) > 1 and not multi and 'TV' not in media:   # merged footnotes (a guest appearance in another story) do not count as extra Doctors
-        flag = 'same title, several Doctors, not marked multi-Doctor and no TV beat: one story or several?'
-    elif len(docs) == 1 and len(media) > 1 and {'Audio', 'Comic', 'Short story', 'Novel', 'Prose', 'Interactive', 'Video'} & set(media) and len(set(media) - {'None'}) > 2:
-        flag = 'same title and Doctor in several media: check'
+    nm = set(media) - {'None'}
+    if 'Prose' in nm and nm & {'Novel', 'Short story'}: nm.discard('Prose')   # Prose is merged into Novel or Short story (The Dude, 19 Dec 2026)
+    if len(core) > 1 and k not in MULTI and k not in DIVERGENT and 'TV' not in nm and len(nm) > 1:
+        flag = 'same title, several Doctors, different media and no TV beat: suspect'
     titles = collections.Counter(b['title'] for b in bl)
     rows.append([sid, titles.most_common(1)[0][0], s, len(bl), '; '.join(docs), '; '.join(media), flag])
     for b in bl: cross.append([b['id'], b['_f'], b['title'], sid])
