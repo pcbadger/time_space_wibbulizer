@@ -57,6 +57,19 @@ class EditorTest(unittest.TestCase):
         self.assertEqual(d.state()["branches"], [["b1", "One", 1, "", "ends", "", "d", "n"], ["zz", "(not in the table yet)", 1, "", "", "", "", ""]])
         self.assertEqual(before, self.csv.read_bytes())
 
+    def test_branch_and_class_fields(self):
+        (self.root / "docs/migration").mkdir(parents=True, exist_ok=True)
+        (self.root / "docs/migration/divergent_branches_v1.csv").write_text("branch id,display name,beats today,splits from,end state,rejoin,description,note\nb1,One,0,,ends,,,\n", encoding="utf-8")
+        d = Desk(self.root)
+        d.save({"edits": {"A": {"branchId": "b1", "v2.cls_spinoff": "false", "v2.cls_apocryphal": "unknown"}}})
+        got = {(r["field"]): json.loads(r["new value (JSON)"]) for r in rows(self.csv) if r["beat id"] == "A"}
+        self.assertEqual((got["branchId"], got["v2.cls_spinoff"], got["v2.cls_apocryphal"]), ("b1", "false", "unknown"))
+        for bad in ({"branchId": "nope"}, {"v2.cls_spinoff": "maybe"}, {"v2.cls_divergentTimeline": "false"}):
+            size = self.csv.stat().st_size
+            with self.assertRaises(ValueError):
+                d.save({"edits": {"A": bad}})
+            self.assertEqual(size, self.csv.stat().st_size)
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):

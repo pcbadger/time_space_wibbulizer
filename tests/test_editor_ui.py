@@ -49,6 +49,14 @@ def check(page):
     assert 'Read-only' in page.inner_text('#body') and page.locator('#rawSave').count() == 0 and page.locator('#rawCopy').count() == 1
     assert page.evaluate("fetch('/rawsave',{method:'POST',headers:{'X-Desk':'x'},body:'{}'}).then(r=>r.status)") in (403, 404)
     page.click('#modal button:has-text("Close")')
+    # Beat-level branch dropdown and class overrides become drafts
+    save0 = page.inner_text('#save')
+    assert page.locator('#branchSel option').count() >= 2 and page.locator('select[data-cls]').count() == 4
+    page.select_option('select[data-cls="companionOnly"]', 'true')
+    page.select_option('select[data-cls="apocryphal"]', 'unknown')
+    assert page.inner_text('#save') != save0 and page.evaluate("Object.keys(drafts.get(current)).filter(k=>k.startsWith('v2.cls_')).length") == 2
+    page.select_option('select[data-cls="companionOnly"]', '')
+    page.select_option('select[data-cls="apocryphal"]', '')
     # Story picker: Doctor's stories first, then the rest; choosing a story shows its beats and defaults to the first
     page.click('#afterBeat')
     assert page.locator('.pick h5').count() >= 1

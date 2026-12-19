@@ -40,6 +40,15 @@ class T(unittest.TestCase):
         sc.project(bl, {('SJ-1', 'spinoff'): (None, 'override: unknown')})
         self.assertNotIn('spinoff', bl[0]['v2'].get('classes', {}))           # suppressed, not false
         self.assertNotIn('companionOnly', bl[1]['v2']['classes'])             # one beat unknown -> story unknown
+    def test_beat_level_editor_corrections(self):
+        bl = [beat('SJ-1', 'BT-1', v2={'cls_spinoff': 'false', 'cls_apocryphal': 'true'}), beat('SJ-1', 'BT-2', v2={'cls_spinoff': 'unknown'}), beat('DW-3', 'BT-3', branchId='x', v2={'cls_divergentTimeline': 'false'})]
+        with self.assertRaises(ValueError): sc.project(bl, {})                                  # false divergence on a branch beat
+        bl[2]['v2']['cls_divergentTimeline'] = 'true'
+        sc.project(bl, {('SJ-1', 'spinoff'): (True, 'override: story')})
+        self.assertIs(bl[0]['v2']['classes']['spinoff'], False)                                   # beat correction beats the story override
+        self.assertNotIn('spinoff', bl[1]['v2'].get('classes', {}))                                       # explicit unknown suppresses
+        self.assertIs(bl[0]['v2']['classes']['apocryphal'], True)
+        self.assertIn('editor correction', bl[0]['v2']['classSources']['spinoff'])
     def test_csv_loading_rules(self):
         import tempfile
         hdr = 'story_id,classification,value,source/evidence,decided_by,decision_date\r\n'

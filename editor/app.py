@@ -20,7 +20,7 @@ import zipfile
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from copy import deepcopy
-from editor.chronology import (EXTRA, CHECKS, TAGS, KEY, RANK, LABELS, SOURCES, LOOM,
+from editor.chronology import (CLASSFIELDS, EXTRA, CHECKS, TAGS, KEY, RANK, LABELS, SOURCES, LOOM,
                         read_docs, expand, validate)
 from editor.deployment import snapshot, changes, publish
 from editor.timeline import classify, is_anchor, resolve, project, RATINGS, LIMITS, LINKS, LEVELS
@@ -31,6 +31,7 @@ DOC = Path("docs/eyespider_combined_list")
 SCRIPTS = Path("exchanges/all_doctors_first_pass/eyespider/scripts")
 FIELDS = "year yearLabel dateConfidence location y note friends foes monsters mainlineOrder v2.dateStatus v2.dateSource v2.locationStatus v2.locationSource".split()
 FIELDS.extend(EXTRA)
+FIELDS.extend(CLASSFIELDS)
 FIELDS.extend(RATINGS + LIMITS + LINKS + ("v2.seamlessAfter","v2.seamlessBefore"))
 NUMBERS = set(LIMITS) | {"year", "y", "mainlineOrder"}
 HEADER = ["beat id", "field", "new value (JSON)", "reason"]
@@ -183,6 +184,8 @@ class Desk:
                     raise ValueError("Full TV episode order is fixed.")
                 if f not in FIELDS:
                     raise ValueError("Unsupported field " + f)
+                if f == "branchId" and new and new not in {r[0] for r in self.branch_table()}:
+                    raise ValueError("Unknown branch " + str(new))
                 if f in ("friends", "foes") and key in self.cast_fills and new:
                     raise ValueError("This cast is filled after corrections by pass2_cast_v1.csv.")
                 if f in ("year", "y") and new is None and not undoing:
