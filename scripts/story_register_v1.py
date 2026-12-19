@@ -26,10 +26,10 @@ for b in beats:
 counter = collections.Counter(); rows = []; cross = []
 for (s, k), bl in groups.items():
     counter[s] += 1; sid = '%s-%05d' % (s, counter[s])
-    docs = sorted({b['_doc'] for b in bl}); media = sorted({str(b['v2'].get('media')) for b in bl})
+    docs = sorted({b['_doc'] for b in bl}); core = sorted({b['_doc'] for b in bl if not b['v2'].get('mergedFootnoteFrom')}); media = sorted({str(b['v2'].get('media')) for b in bl})
     multi = any(b['v2'].get('multiDoctorStory') for b in bl)
     flag = ''
-    if len(docs) > 1 and not multi and 'TV' not in media:
+    if len(core) > 1 and not multi and 'TV' not in media:   # merged footnotes (a guest appearance in another story) do not count as extra Doctors
         flag = 'same title, several Doctors, not marked multi-Doctor and no TV beat: one story or several?'
     elif len(docs) == 1 and len(media) > 1 and {'Audio', 'Comic', 'Short story', 'Novel', 'Prose', 'Interactive', 'Video'} & set(media) and len(set(media) - {'None'}) > 2:
         flag = 'same title and Doctor in several media: check'
