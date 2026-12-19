@@ -142,10 +142,10 @@ class Desk:
                     count[x] = count.get(x, 0) + 1
         out = []
         for r in rows(path) if path.exists() else []:
-            vals = list(r.values())
-            out.append([r["branch id"], *vals[1:2], count.get(r["branch id"], 0), *vals[3:]])
+            g = lambda prefix: next((v for k, v in r.items() if k.startswith(prefix)), "")   # named columns, tolerant of header suffixes
+            out.append([g("branch id"), g("display name"), count.get(g("branch id"), 0), g("splits from"), g("end state"), g("rejoin"), g("description"), g("evidence")])
         known = {r[0] for r in out}
-        out += [[k, "(not in the table yet)", n, "", "", "", ""] for k, n in sorted(count.items()) if k not in known]
+        out += [[k, "(not in the table yet)", n, "", "", "", "", ""] for k, n in sorted(count.items()) if k not in known]
         return out
 
     def state(self):
