@@ -51,6 +51,17 @@ def check(page):
     beats = page.locator('#afterBeat').locator('xpath=ancestor::label/following-sibling::select[1]')
     assert beats.is_visible() and beats.locator('option').count() >= 1
     assert page.input_value('#afterBeat')
+    # Drag a row in Doctor's timeline view: a move draft appears; protected rows are not draggable
+    page.select_option('#doctor', '1st Doctor') if page.locator('#doctor option', has_text='1st Doctor').count() else None
+    rows = page.locator('tr[data-id]')
+    assert rows.first.get_attribute('draggable') == 'false'
+    ids = [rows.nth(i).get_attribute('data-id') for i in range(6)]
+    drafts = lambda: int(page.inner_text('#summary').split('·')[1].split()[0])
+    before = drafts()
+    rows.nth(2).drag_to(rows.nth(4), target_position={'x': 40, 'y': 40})
+    assert drafts() == before + 1, (before, drafts())
+    assert page.locator('tr.selected').get_attribute('data-id') == ids[2]
+    assert page.input_value('#f-mainlineOrder') if page.locator('#f-mainlineOrder').count() else True
     for choice, bounds in [('-1', '-1 ≤ Y < 0'), ('13.15', '13 ≤ Y < 14'), ('', 'All bands')]:
         page.select_option('#band', choice)
         assert bounds in page.inner_text('#plotScope')
