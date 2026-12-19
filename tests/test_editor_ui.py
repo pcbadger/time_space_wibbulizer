@@ -56,8 +56,15 @@ def check(page):
     page.select_option('select[data-cls="companionOnly"]', 'true')
     page.select_option('select[data-cls="apocryphal"]', 'unknown')
     assert page.inner_text('#save') != save0 and page.evaluate("Object.keys(drafts.get(current)).filter(k=>k.startsWith('v2.cls_')).length") == 2
-    page.select_option('select[data-cls="companionOnly"]', '')
-    page.select_option('select[data-cls="apocryphal"]', '')
+    page.click('#revert')
+    # A beat with unsaved edits asks first (save/discard/cancel); cancelling keeps every draft
+    page.select_option('select[data-cls="companionOnly"]', 'true')
+    n0 = page.evaluate("drafts.size")
+    page.click('#splitOpen'); page.wait_for_selector('#gSave'); assert page.is_visible('#gDiscard')
+    page.click('#gCancel'); assert page.evaluate("drafts.size") == n0 and page.evaluate("drafts.has(current)")
+    page.click('#deleteOpen'); page.wait_for_selector('#gSave'); page.click('#gCancel')
+    assert page.evaluate("drafts.size") == n0
+    page.click('#revert')
     # Split and delete dialogs open and validate without writing anything
     page.click('#splitOpen'); page.click('#spGo')
     page.wait_for_function("document.getElementById('structErr').textContent.length>0"); assert 'own title' in page.inner_text('#structErr'), page.inner_text('#structErr')

@@ -134,7 +134,7 @@ class EditorTest(unittest.TestCase):
         d.beats["A"]["v2.afterBeat"] = "B"                                                    # a link to B, as a saved link would set
         with self.assertRaises(ValueError) as caught:
             d.delete_beat({"id": "B", "reason": "x"})
-        self.assertIn("anchor", str(caught.exception))
+        self.assertIn("referenced", str(caught.exception))
         self.assertEqual(len(list(rows(self.root / DOC / "dropped_new_beats_v1.csv"))), 0)
 
     def test_split_uses_the_split_file_and_undoes_exactly(self):
@@ -153,6 +153,58 @@ class EditorTest(unittest.TestCase):
         self.assertFalse(d.preview()["ok"])
         d.save({"undo": True}); d.save({"undo": True})
         self.assertEqual(before, path.read_bytes()); self.assertEqual(d.state()["structure"]["splits"], [])
+
+    def test_structure_rejections_change_nothing(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"; sp = self.root / DOC / "split_beats_v1.json"
+        for rel, field in (("seamless", "seamlessWith"), ("v2.x", "branchFromId")):
+            doc = json.loads(self.data.read_text()); doc["beats"].append({"id": "R", "year": 1, "y": 1, field: "B"})
+            self.data.write_text(json.dumps(doc)); d = Desk(self.root)
+            before = drop.read_bytes(); keys = set(d.beats)
+            with self.assertRaises(ValueError) as caught:
+                d.delete_beat({"id": "B", "reason": "x"})
+            self.assertIn("referenced", str(caught.exception))
+            self.assertEqual((before, keys), (drop.read_bytes(), set(d.beats)))
+            self.assertEqual(d.state()["structure"]["drops"], [])
+            doc["beats"].pop(); self.data.write_text(json.dumps(doc))
+        d = Desk(self.root)
+        d.split_beat({"id": "A", "title": "Trial (2. X)", "reason": "r"})
+        with self.assertRaises(ValueError):                           # a host with a dependent split cannot be deleted
+            d.delete_beat({"id": "A", "reason": "x"})
+        self.assertEqual(drop.read_bytes(), b"\xef\xbb\xbfbeat id,title,reason\n")
+
+    def test_split_keeps_host_uncertainty_unless_ruled(self):
+        d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        d.split_beat({"id": "A", "title": "Trial (2. Same)", "reason": "r"})
+        d.split_beat({"id": "A", "title": "Trial (3. Entered)", "reason": "r", "year": 1999, "location": "Mars"})
+        d.split_beat({"id": "A", "title": "Trial (4. Ruled)", "reason": "r", "year": 1998, "ownerRuled": True})
+        e = json.loads(sp.read_text())
+        self.assertEqual((e[0]["dateConfidence"], e[0]["dateStatus"], e[0]["provenance"], e[0]["tier"]), ("unknown", "sourced", "editor", "editor"))
+        self.assertEqual((e[1]["dateConfidence"], e[1]["locationConfidence"], e[1]["dateStatus"]), ("unverified (editor entry)",) * 2 + ("editor entry, unverified",))
+        self.assertEqual((e[2]["dateConfidence"], e[2]["locationConfidence"]), ("owner", "owner"))
+        self.assertNotIn("wiki", json.dumps(e[0]).lower())
+
+    def test_numbers_never_reuse_allocated_ids(self):
+        d = self.structure_root(); mig = self.root / "docs/migration"; mig.mkdir(parents=True)
+        (mig / "beat_ids_v1.csv").write_text("beat id,legacy beat id,story id\nBT-1,SPL-A-5,DW-1\n", encoding="utf-8")
+        (self.root / DOC / "dropped_new_beats_v1.csv").write_bytes(b"\xef\xbb\xbfbeat id,title,reason\nSPL-A-7,Gone,old\n")
+        d = Desk(self.root)
+        d.split_beat({"id": "A", "title": "T (2)", "reason": "r"})
+        self.assertEqual(json.loads((self.root / DOC / "split_beats_v1.json").read_text())[-1]["n"], 8)
+        d.save({"undo": True})                                         # an undone, unbuilt proposal is free again
+        d.split_beat({"id": "A", "title": "T (2)", "reason": "r"})
+        self.assertEqual(json.loads((self.root / DOC / "split_beats_v1.json").read_text())[-1]["n"], 8)
+
+    def test_outside_changes_block_writes_and_stale_undo(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"
+        d.delete_beat({"id": "B", "reason": "x"})
+        mine = drop.read_bytes(); drop.write_bytes(mine + b"V2-OTHER,Other,external\n")
+        with self.assertRaises(ValueError):
+            d.save({"undo": True})
+        self.assertTrue(drop.read_bytes().endswith(b"external\n"))     # the external edit was not overwritten
+        with self.assertRaises(ValueError):
+            d.split_beat({"id": "A", "title": "Z (2)", "reason": "r"})
+        with self.assertRaises(ValueError):
+            d.preview()
 
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()

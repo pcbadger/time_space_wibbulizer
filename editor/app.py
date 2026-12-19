@@ -105,6 +105,7 @@ class Desk:
         self.proposals = {r["beat id"]: r for r in rows(root / DOC / "present_day_interp_v1.csv")}
         self.cast_fills = {r["beat id"] for r in rows(root / DOC / "pass2_cast_v1.csv")}
         self.pending_drops = [r for r in rows(root / DROP_FILE) if r["beat id"] in self.beats] if (root / DROP_FILE).exists() else []
+        self._seen = {rel: self._file_bytes(rel) for rel in (DROP_FILE, SPLIT_FILE)}
         for r in self.pending_drops:                                  # deleted in an earlier session, not built yet: hidden from the desk
             self.beats.pop(r["beat id"], None)
         in_data = set()                                              # every dataset, not only the Doctors the desk shows
@@ -161,17 +162,94 @@ class Desk:
             ids |= {str(b["id"]) for b in (doc.get("beats", []) if isinstance(doc, dict) else [])}
         return ids
 
+    def allocated_ids(self):
+        """Every beat ID ever allocated: built data, the ID registry (retired IDs too), and drop rows. A removed split can never reuse one."""
+        ids = self.all_ids() | {r["beat id"] for r in rows(self.root / DROP_FILE)}
+        reg = self.root / "docs/migration/beat_ids_v1.csv"
+        if reg.exists():
+            with reg.open(encoding="utf-8-sig", newline="") as fh:
+                ids |= {r[1] for r in list(csv.reader(fh))[1:] if len(r) > 1}
+        return ids
+
     def split_entries(self):
         path = self.root / SPLIT_FILE
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
+    def story_of_split(self, s):
+        """Which story the build will give the split: the register groups beats by clean title, so an unrelated title makes a NEW story."""
+        k = lambda x: re.sub(r"[^a-z0-9]", "", re.sub(r"^(doctor who and|dr\.? who and)\s+", "", (x or "").strip().lower()))
+        same = [b for b in self.beats.values() if k(b.get("title")) == k(s["title"]) and b.get("storyId")]
+        return same[0]["storyId"] if same else "new story"
+
     def structure_pending(self):
         return {"drops": [[r["beat id"], r["title"], r["reason"]] for r in self.pending_drops],
-                "splits": [["SPL-%s-%d" % (s["host"], s["n"]), s["host"], s["title"], s.get("note", "")] for s in self.pending_splits]}
+                "splits": [["SPL-%s-%d" % (s["host"], s["n"]), s["host"], s["title"], s.get("note", ""), s.get("dateConfidence", ""), self.story_of_split(s)] for s in self.pending_splits],
+                "conflicts": [["SPL-%s-%d" % (s["host"], s["n"]), s["host"]] for s in self.pending_splits if s["host"] in {r["beat id"] for r in self.pending_drops}]}
+
+    def _file_bytes(self, rel):
+        p = self.root / rel
+        return p.read_bytes() if p.exists() else None
+
+    def _guard_files(self):
+        """Refuse when the drop or split file was changed outside this desk (a build, a hand edit): the desk's picture is stale."""
+        for rel in (DROP_FILE, SPLIT_FILE):
+            if self._file_bytes(rel) != self._seen.get(rel):
+                raise ValueError("%s changed outside the editor (a build or another edit). Restart the editor before deleting or splitting." % rel.name)
+
+    def _write(self, rel, data):
+        """Atomic write (temp file then replace); remembers the bytes so a later outside change is detected."""
+        p = self.root / rel
+        tmp = p.with_name(p.name + ".tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, p)
+        self._seen[rel] = data
+
+    def references_to(self, key):
+        """Every effective inbound reference to a beat: all datasets (any field holding the ID, sourceIds, splitFrom, branch anchors),
+        the desk's current values, saved corrections, the branch table and pending splits."""
+        found = []
+        def scan(owner, node, path):
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    scan(owner, v, path + "." + str(k) if path else str(k))
+            elif isinstance(node, list):
+                for v in node:
+                    scan(owner, v, path)
+            elif isinstance(node, str) and node == key and path != "id" and owner != key:
+                found.append((owner, path))
+        for p in (self.root / "data").glob("*.json"):
+            if p.name == "manifest.json":
+                continue
+            for b in json.loads(p.read_text(encoding="utf-8")).get("beats", []):
+                scan(str(b["id"]), b, "")
+        for owner, b in self.beats.items():
+            for f in LINK_FIELDS:
+                if b.get(f) == key and owner != key:
+                    found.append((owner, f))
+        for r in rows(self.csv):
+            try:
+                if r["beat id"] != key and json.loads(r[HEADER[2]]) == key:
+                    found.append((r["beat id"], r["field"]))
+            except (json.JSONDecodeError, KeyError):
+                pass
+        bt = self.root / "docs/migration/divergent_branches_v1.csv"
+        if bt.exists():
+            for r in rows(bt):
+                if key in r.values():
+                    found.append(("branch " + r.get("branch id", "?"), "branch table"))
+        for s in self.split_entries():
+            if s["host"] == key and "SPL-%s-%d" % (s["host"], s["n"]) != key:
+                found.append(("SPL-%s-%d" % (s["host"], s["n"]), "pending or recorded split of this beat"))
+        seen, out = set(), []
+        for x in found:
+            if x not in seen:
+                seen.add(x); out.append(x)
+        return out
 
     def delete_beat(self, request):
-        """Delete = one row in dropped_new_beats_v1.csv (the sanctioned route). The beat leaves the desk now and the data when the build chain runs."""
+        """Delete = one row in dropped_new_beats_v1.csv (the sanctioned route). Everything is validated before anything is written."""
         self.check_branch()
+        self._guard_files()
         key, reason = str(request.get("id")), (request.get("reason") or "").strip()
         b = self.beats.get(key)
         if b is None:
@@ -182,21 +260,27 @@ class Desk:
             raise ValueError("Editor-created beats cannot be deleted here.")
         if b["gold"] or b.get("v2.boundary") or b.get("v2.fixedAnchor") or b.get("fullTV"):
             raise ValueError("Protected, boundary, fixed-anchor and full TV beats cannot be deleted.")
-        linked = [k for k, o in self.beats.items() if k != key and key in (o.get("v2.afterBeat"), o.get("v2.beforeBeat"))]
-        if linked:
-            raise ValueError("Beat %s is the anchor of %s. Clear those links first." % (key, ", ".join(linked[:5])))
-        path = self.root / DROP_FILE
-        before = path.read_bytes()
+        refs = self.references_to(key)
+        if refs:
+            raise ValueError("Beat %s is still referenced by %s. Resolve those first." % (key, "; ".join("%s (%s)" % x for x in refs[:5])))
         stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         buf = io.StringIO(newline="")
         csv.writer(buf, lineterminator="\n").writerow([key, b.get("title") or key, "%s (Desk %s %s)" % (reason, stamp, getpass.getuser())])
-        path.write_bytes(before + (b"" if before.endswith(b"\n") else b"\n") + buf.getvalue().encode())
-        row = [r for r in rows(path)][-1]
+        before = self._file_bytes(DROP_FILE)
+        if before is None:
+            raise ValueError("dropped_new_beats_v1.csv is missing.")
+        after = before + (b"" if before.endswith(b"\n") else b"\n") + buf.getvalue().encode()
+        trial = dict(self.beats); trial.pop(key)
+        resolve(trial)                                               # candidate state must resolve before anything is persisted
+        self._write(DROP_FILE, after)
+        row = [r for r in rows(self.root / DROP_FILE)][-1]
         self.pending_drops.append(row)
         removed = self.beats.pop(key)
         resolve(self.beats)
         def restore():
-            path.write_bytes(before)
+            if self._file_bytes(DROP_FILE) != after:
+                raise ValueError("dropped_new_beats_v1.csv changed after this delete; undo refused. Restart the editor.")
+            self._write(DROP_FILE, before)
             self.pending_drops.remove(row)
             self.beats[key] = removed
             resolve(self.beats)
@@ -206,14 +290,18 @@ class Desk:
         return self.state()
 
     def split_beat(self, request):
-        """Split = one entry in split_beats_v1.json (the sanctioned route): a new beat SPL-<host>-<n> inheriting cast, era, flags and branch from the host."""
+        """Split = one entry in split_beats_v1.json (the sanctioned route): a new beat SPL-<host>-<n> inheriting cast, era, flags and branch from the host.
+        Date and place keep the host's uncertainty unless entered; entered values are 'unverified (editor entry)' and become 'owner' only when ruled."""
         self.check_branch()
+        self._guard_files()
         key, reason = str(request.get("id")), (request.get("reason") or "").strip()
         h = self.beats.get(key)
         if h is None:
             raise ValueError("Unknown beat " + key)
         if key.startswith(("GL-", "SPL-")):
             raise ValueError("Split a story beat; editor-created and split beats cannot be split here.")
+        if key in {r["beat id"] for r in self.pending_drops}:
+            raise ValueError("That beat is pending deletion.")
         title = (request.get("title") or "").strip()
         if not title or title == h.get("title") or len(title) > 200:
             raise ValueError("Give the new beat its own title (different from the host).")
@@ -229,21 +317,37 @@ class Desk:
         year, y = number("year", h["year"]), number("y", h["y"])
         if y is None or year is None:
             raise ValueError("The host has no year or band; enter them.")
+        location = (request.get("location") or "").strip()
+        date_copied = year == h["year"] and y == h["y"] and not (request.get("yearLabel") or "").strip()
+        place_copied = not location or location == (h.get("location") or "")
+        ruled = request.get("ownerRuled") is True
         used = [s["n"] for s in self.split_entries() if s["host"] == key] + [int(re.fullmatch(r"SPL-.+-(\d+)", x).group(1)) for x in
-                self.all_ids() if re.fullmatch(r"SPL-%s-\d+" % re.escape(key), x)]
+                self.allocated_ids() if re.fullmatch(r"SPL-%s-\d+" % re.escape(key), x)]
         stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-        entry = {"host": key, "n": max(used + [1]) + 1, "title": title, "location": (request.get("location") or h.get("location") or "").strip(),
-                 "y": y, "year": year, "yearLabel": (request.get("yearLabel") or "").strip() or ("%s CE (editor split)" % year if h["year"] != year else h.get("yearLabel") or "%s CE" % year),
-                 "band basis": "copied from host unless entered (editor split)", "setting": "", "source": "Editor split (Desk %s %s)" % (stamp, getpass.getuser()),
-                 "page": "Editor", "tier": "owner", "note": "%s (Desk %s %s)" % (reason, stamp, getpass.getuser()),
-                 "locationConfidence": "owner", "dateConfidence": "owner"}
+        who = "Desk %s %s" % (stamp, getpass.getuser())
+        entry = {"host": key, "n": max(used + [1]) + 1, "title": title, "location": location or h.get("location") or "",
+                 "y": y, "year": year,
+                 "yearLabel": (request.get("yearLabel") or "").strip() or (h.get("yearLabel") or "%s CE" % year if date_copied else "%s CE (editor entry)" % year),
+                 "band basis": "copied from host (editor split)" if date_copied else "entered in the editor split",
+                 "setting": "", "source": "Editor split (%s)" % who, "page": "Editor", "tier": "editor", "provenance": "editor",
+                 "note": "%s (%s)" % (reason, who),
+                 "dateConfidence": "owner" if ruled else (h.get("dateConfidence") or "unknown") if date_copied else "unverified (editor entry)",
+                 "locationConfidence": "owner" if ruled else (h.get("locationConfidence") or "unknown") if place_copied else "unverified (editor entry)",
+                 "dateStatus": (h.get("v2.dateStatus") or "unknown") if date_copied else "editor entry, unverified",
+                 "locationStatus": (h.get("v2.locationStatus") or "unknown") if place_copied else "editor entry, unverified"}
+        if date_copied:
+            for f, k in (("v2.datePrecision", "datePrecision"), ("v2.datePrecisionForced", "datePrecisionForced")):
+                if h.get(f):
+                    entry[k] = h[f]
         path = self.root / SPLIT_FILE
-        before = path.read_bytes() if path.exists() else b"[]"
-        entries = json.loads(before) + [entry]
-        path.write_text(json.dumps(entries, indent=1, ensure_ascii=False), encoding="utf-8")
+        before = self._file_bytes(SPLIT_FILE) or b"[]"
+        after = json.dumps(json.loads(before) + [entry], indent=1, ensure_ascii=False).encode("utf-8")
+        self._write(SPLIT_FILE, after)
         self.pending_splits.append(entry)
         def restore():
-            path.write_bytes(before)
+            if self._file_bytes(SPLIT_FILE) != after:
+                raise ValueError("split_beats_v1.json changed after this split; undo refused. Restart the editor.")
+            self._write(SPLIT_FILE, before)
             self.pending_splits.remove(entry)
         self.undo.append(StructUndo(restore))
         self.changes.append([key, "split", None, "SPL-%s-%d" % (key, entry["n"]), reason]); self.history.append([key, "split", entry["title"], reason])
@@ -336,7 +440,8 @@ class Desk:
         if undoing and not self.undo:
             raise ValueError("Nothing to undo in this session.")
         if undoing and isinstance(self.undo[-1], StructUndo):
-            self.undo.pop().restore()
+            self.undo[-1].restore()                                    # raises (and keeps the entry) if the files changed outside
+            self.undo.pop()
             self.changes.append([None, "undo", None, None, "Undo of a delete or split"])
             self.approved = None; self.archive = None
             return self.state()
@@ -433,6 +538,9 @@ class Desk:
 
     def deploy(self, request):
         self.check_branch()
+        self._guard_files()
+        if self.pending_drops or self.pending_splits:
+            raise ValueError("Deleted and split beats are pending; they are applied by the build chain, not by this deploy.")
         if not self.approved or request.get("confirm") != "yes" or request.get("preview") != self.approved[0]:
             raise ValueError("Confirm a passed preview first.")
         _, expected = self.approved
@@ -440,6 +548,7 @@ class Desk:
         return publish(self.root, self.archive, self.csv, expected)
 
     def preview(self):
+        self._guard_files()
         if self.pending_drops or self.pending_splits:
             return {"ok": False, "download": False, "preview": None, "changed": [], "conflicts": [],
                     "log": "Deleted and split beats change the beat set and the ID registry, so they are applied by the build chain "
