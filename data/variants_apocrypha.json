@@ -2192,12 +2192,12 @@
       "series": "Meta-Crisis Doctor",
       "doctor": "Meta-Crisis Doctor",
       "category": "untelevised",
-      "location": "Unknown location (inferred: Meta-Crisis Doctor's typical placement, in the Vortex)",
-      "y": -3.49,
-      "year": 2010.0,
-      "yearLabel": "~2010 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "location": "Outer solar system",
+      "y": 10.5,
+      "year": 1964.0,
+      "yearLabel": "~1964 (matched from first-pass CM14-0002; not verified)",
+      "locationConfidence": "matched, not verified",
+      "dateConfidence": "matched, not verified",
       "flags": [
         "untelevised"
       ],
@@ -2209,7 +2209,7 @@
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest later dated beat \"Meta-Crisis Tenth Doctor (Bad Wolf \"",
         "newBeat": true,
@@ -2217,12 +2217,17 @@
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "year",
+          "yearLabel",
+          "location",
+          "y",
+          "locationConfidence",
+          "dateConfidence"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default"
       }
     },
@@ -3309,43 +3314,6 @@
       "monsters": "Time Lords"
     },
     {
-      "id": "V2-THEVAL-0009",
-      "era": "Prose",
-      "title": "Original Sin",
-      "series": "The Valeyard",
-      "doctor": "The Valeyard",
-      "category": "novel",
-      "location": "Earth — 30th-Century Earth Empire",
-      "y": 11.79,
-      "transit": "vortex",
-      "year": 2975,
-      "yearLabel": "2975 (AHistory dating)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "AHistory",
-      "flags": [
-        "novel"
-      ],
-      "v2": {
-        "masterRow": "The Valeyard #9",
-        "masterGroup": "The Valeyard",
-        "masterOrder": 9,
-        "media": "Prose",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title+media",
-        "locationSource": "JSON beat VNA-39 (2 candidates, first used)",
-        "dateStatus": "sourced",
-        "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: wiki: 2975 (wiki page fetched 15 Dec 2026); The Dude 15 Dec 2026",
-        "dateBeforeAHistory": 2990.0,
-        "sceneAnalysis": "whole story",
-        "monstersBasis": "whole story; page: Original Sin (novel); text: same Doctor and medium | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "year",
-        "dateOffsetDerived": false,
-        "placement": "deliberate"
-      },
-      "monsters": "Daleks; Cybermen; Draconians; Zygons; Time Lords; Ogrons"
-    },
-    {
       "id": "V2-THEVAL-0010",
       "era": "Prose",
       "title": "Millennial Rites",
@@ -4182,44 +4150,6 @@
       }
     },
     {
-      "id": "V2-APOCRY-0003",
-      "era": "Other • ST: Past Tense",
-      "title": "The Thief of Sherwood",
-      "series": "apocrypha",
-      "doctor": "apocrypha",
-      "category": "untelevised",
-      "location": "Nottingham Castle / Sherwood Forest",
-      "y": 3.188,
-      "transit": "vortex",
-      "year": 1190.0,
-      "yearLabel": "~1190 CE (matched from JSON beat NEW-1-049; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "untelevised"
-      ],
-      "v2": {
-        "masterRow": "apocrypha #3",
-        "masterGroup": "apocrypha",
-        "masterOrder": 3,
-        "media": "Other",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title",
-        "locationSource": "JSON beat NEW-1-049",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat NEW-1-049",
-        "newBeat": true,
-        "corrected": [
-          "y"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate"
-      }
-    },
-    {
       "id": "V2-APOCRY-0004",
       "era": "Short story • ST: Christmas Treasury",
       "title": "All Our Christmases",
@@ -4414,41 +4344,6 @@
       }
     },
     {
-      "id": "V2-APOCRY-0008",
-      "era": "Other • The Shakespeare Notebooks",
-      "title": "Hamlet",
-      "series": "apocrypha",
-      "doctor": "apocrypha",
-      "category": "untelevised",
-      "location": "Unknown location (inferred: apocrypha's typical placement, in the Vortex)",
-      "y": -3.31,
-      "year": 1992.0,
-      "yearLabel": "~1992 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised"
-      ],
-      "v2": {
-        "masterRow": "apocrypha #8",
-        "masterGroup": "apocrypha",
-        "masterOrder": 8,
-        "media": "Other",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Meeting\" and \"The Terror of the Umpty Ums\" in the master order",
-        "newBeat": true,
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default"
-      }
-    },
-    {
       "id": "V2-APOCRY-0009",
       "era": "Short story • ST: Terrors",
       "title": "The Comet's Tail",
@@ -4477,46 +4372,6 @@
         "dateSource": "interpolated between \"The Meeting\" and \"The Terror of the Umpty Ums\" in the master order",
         "newBeat": true,
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default"
-      }
-    },
-    {
-      "id": "V2-APOCRY-0010",
-      "era": "Other • ST: How the Doctor...",
-      "title": "Swamp of Horrors - Viewing Notes",
-      "series": "apocrypha",
-      "doctor": "apocrypha",
-      "category": "untelevised",
-      "location": "Unknown location (inferred: apocrypha's typical placement, in the Vortex)",
-      "y": -3.31,
-      "year": 1993.0,
-      "yearLabel": "~1993 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised"
-      ],
-      "v2": {
-        "masterRow": "apocrypha #10",
-        "masterGroup": "apocrypha",
-        "masterOrder": 10,
-        "media": "Other",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Meeting\" and \"The Terror of the Umpty Ums\" in the master order",
-        "newBeat": true,
-        "sceneLabel": "1957",
-        "corrected": [
-          "title",
-          "v2.sceneLabel"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
@@ -4616,41 +4471,6 @@
         "masterGroup": "apocrypha",
         "masterOrder": 13,
         "media": "Short story",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Meeting\" and \"The Terror of the Umpty Ums\" in the master order",
-        "newBeat": true,
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default"
-      }
-    },
-    {
-      "id": "V2-APOCRY-0014",
-      "era": "Other • The Shakespeare Notebooks",
-      "title": "The Tempest - A Work in Progress",
-      "series": "apocrypha",
-      "doctor": "apocrypha",
-      "category": "untelevised",
-      "location": "Unknown location (inferred: apocrypha's typical placement, in the Vortex)",
-      "y": -3.31,
-      "year": 1995.0,
-      "yearLabel": "~1995 (inferred, not a story date)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
-      "flags": [
-        "untelevised"
-      ],
-      "v2": {
-        "masterRow": "apocrypha #14",
-        "masterGroup": "apocrypha",
-        "masterOrder": 14,
-        "media": "Other",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
