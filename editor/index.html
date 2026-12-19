@@ -133,6 +133,8 @@ function advancedPanel(d){
  '<small class="full mono">Branch · '+esc(d.branchId?d.branchId+' · '+(state.branches.find(r=>r[0]===d.branchId)?.[1]||'not in the table'):'none')+'<br>Classes (as of the last build) · '+esc(['spinoff:Spin-off','divergentTimeline:Divergent timeline','companionOnly:Companion-only','apocryphal:Apocryphal'].map(s=>{const[k,l]=s.split(':');const v=(d.classes||{})[k];return l+' '+(v===true?'yes':v===false?'no':'unknown')+(v===undefined?'':' ['+(d.classSources[k]||'')+']')}).join(' · '))+'<br>Story ID · '+esc(d.storyId||'not yet allocated')+'<br>Beat ID · '+esc(d.btId||'not yet allocated')+'<br>Legacy ID · '+esc(d.id)+'</small>'+
  '<label>Branch<select id="branchSel">'+choice('','None',!d.branchId)+state.branches.filter(r=>r[1]!=='(not in the table yet)').map(r=>choice(r[0],r[0]+' · '+r[1],d.branchId===r[0])).join('')+(d.branchId&&!state.branches.some(r=>r[0]===d.branchId&&r[1]!=='(not in the table yet)')?choice(d.branchId,d.branchId+' · not in the branch table',true):'')+'</select></label>'+
  [['spinoff','Spin-off'],['divergentTimeline','Divergent timeline'],['companionOnly','Companion-only'],['apocryphal','Apocryphal']].map(([k,l])=>{const cur=d['v2.cls_'+k],auto=(d.classes||{})[k];return '<label>'+l+'<select data-cls="'+k+'">'+choice('','Automatic (last build: '+(auto===true?'yes':auto===false?'no':'unknown')+')',!cur)+(k==='apocryphal'?'<option value="true" disabled>Yes (not available until approved)</option>':choice('true','Yes',cur==='true'))+choice('false','No',cur==='false')+choice('unknown','Unknown (ignore derived)',cur==='unknown')+'</select></label>'}).join('')+
+ '<div class="full row"><button id="splitOpen">Split this beat…</button><button id="deleteOpen" class="danger">Delete this beat…</button></div>'+
+ '<small class="full dim">Splits and deletes are recorded in split_beats_v1.json and dropped_new_beats_v1.csv and are applied by the build chain, not by Deploy. Undo reverses them.</small>'+
  '<div class="full row"><button id="rawOpen">View raw JSON</button><a id="rawTab" class="mono" target="_blank" rel="noopener" href="/raw/'+encodeURIComponent(d.id)+'">Open in new tab ↗</a></div>'+
  Object.entries(checks).map(([k,label])=>'<label><input type="checkbox" data-check="'+k+'" '+(d[k]?'checked ':'')+(d['v2.boundary']&&k==='v2.fixedAnchor'?'disabled':'')+'> '+label+'</label>').join('')+
  '<label>Main Doctor<select id="lead">'+choice('','Default',!d['v2.mainDoctor'])+doctors.map(([id,label])=>choice(id,label,d['v2.mainDoctor']===id)).join('')+'</select></label>'+
@@ -263,6 +265,7 @@ function detail(){
 
  if(advanced){
   $('rawOpen').onclick=rawEditor;
+  $('splitOpen').onclick=splitDialog;$('deleteOpen').onclick=deleteDialog;
   $('branchSel').onchange=e=>change('branchId',e.target.value||null);
   for(const el of $('advancedFields').querySelectorAll('select[data-cls]'))el.onchange=e=>change('v2.cls_'+el.dataset.cls,e.target.value||null);
   for(const el of $('advancedFields').querySelectorAll('[data-check]')){
@@ -400,6 +403,27 @@ function attachPicker(el,ctx,quick){
  };
  el.addEventListener('blur',()=>setTimeout(()=>{box.hidden=true},120));
 }
+async function structure(path,data,message){
+ if(busy)return;busy=true;
+ try{const obj=await api(path,data);$('modal').close();obj.loaded=true;ingest(obj);if(path==='delete'){current=null;drafts.clear()}refresh(path==='delete');say(message)}
+ catch(e){const m=$('structErr');if(m)m.textContent=e.message;else say(e.message)}
+ finally{busy=false;$('save').disabled=!current}
+}
+function splitDialog(){
+ const b=byId.get(current);if(!b)return;
+ modal('Split · '+b.id,'<p>The new beat SPL-'+esc(b.id)+'-n copies cast, era, flags and branch from this beat. Leave a field empty to copy it from the host.</p><div class="grid">'+
+  '<label class="full">New beat title<input id="spTitle" placeholder="'+esc(b.title)+' (2. Place)"></label>'+
+  '<label>Location<input id="spLoc" placeholder="'+esc(b.location||'')+'"></label><label>Year<input id="spYear" type="number" step="any" placeholder="'+esc(b.year??'')+'"></label>'+
+  '<label>Band (y)<input id="spY" type="number" step="any" placeholder="'+esc(b.y??'')+'"></label><label class="full">Reason<input id="spReason"></label></div>'+
+  '<div class="row"><button id="spGo" class="primary">Record split</button></div><small id="structErr" class="warn"></small>');
+ $('spGo').onclick=()=>structure('split',{id:b.id,title:$('spTitle').value,location:$('spLoc').value,year:$('spYear').value===''?null:Number($('spYear').value),y:$('spY').value===''?null:Number($('spY').value),reason:$('spReason').value},'Split recorded; the build chain applies it');
+}
+function deleteDialog(){
+ const b=byId.get(current);if(!b)return;
+ modal('Delete · '+b.id,'<p class="warn">Records '+esc(b.title)+' in dropped_new_beats_v1.csv. It leaves the desk now and the data when the build chain runs; its IDs are retired, never reused. Undo reverses it this session.</p>'+
+  '<label>Reason<input id="delReason" class="grow"></label><div class="row"><button id="delGo" class="danger">Record delete</button></div><small id="structErr" class="warn"></small>');
+ $('delGo').onclick=()=>structure('delete',{id:b.id,reason:$('delReason').value},'Delete recorded; the build chain applies it');
+}
 async function rawEditor(){
  const id=current,text=await (await fetch('/raw/'+encodeURIComponent(id))).text();
  modal('Raw JSON · '+id,'<p class="warn">Read-only. This is the last built record; edits saved in this session and pending corrections are not included.</p><textarea id="rawText" class="mono" readonly spellcheck="false" style="width:100%;height:50vh">'+esc(text)+'</textarea><div class="row"><button id="rawCopy">Copy JSON</button><small id="rawNote" class="dim"></small></div>');
@@ -499,7 +523,7 @@ $('batch').onclick=()=>{
  $('val').oninput=preview;$('op').onchange=()=>{$('val').value='';preview()};$('apply').onclick=()=>save(edits);preview()
 };
 $('branches').onclick=()=>modal('Divergent branches (read-only)','<p class="dim">Edit docs/migration/divergent_branches_v1.csv, then restart the editor. Names approved by The Dude, 19 Dec 2026. End state “ends” is the owner default, not individually verified; an exception needs an explicit rejoin reference.</p>'+table(['Branch ID','Name','Beats now (last build)','Splits from','End state','Rejoin','Description','Note'],state.branches));
-$('history').onclick=()=>modal('Changes and audit','<h3>Current session</h3>'+table(['ID','Field','Before','After','Reason'],state.changes.slice().reverse())+'<h3>Latest 200 editor rows</h3>'+table(['ID','Field','Value','Reason'],state.history.slice().reverse()));
+$('history').onclick=()=>modal('Changes and audit',(state.structure&&(state.structure.drops.length||state.structure.splits.length)?'<h3>Pending for the build chain</h3>'+table(['Beat','Host or title','Detail'],[...state.structure.drops.map(r=>['delete '+r[0],r[1],r[2]]),...state.structure.splits.map(r=>['split '+r[0],r[2],r[3]])]):'')+'<h3>Current session</h3>'+table(['ID','Field','Before','After','Reason'],state.changes.slice().reverse())+'<h3>Latest 200 editor rows</h3>'+table(['ID','Field','Value','Reason'],state.history.slice().reverse()));
 function confirmDeploy(){
  if(!ticket)return;
  modal('are you sure?', '<p>Archive all local JSON and replace changed Doctor files with this preview?</p><div class="row"><button id="no">No</button><button class="danger" id="yes">Yes</button></div>');

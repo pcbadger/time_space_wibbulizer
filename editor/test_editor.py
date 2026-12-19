@@ -107,6 +107,53 @@ class EditorTest(unittest.TestCase):
         d = Desk(self.root)
         self.assertIn("build would reject", self.refused(d, {"A": {"branchId": "b1"}}))            # story override false vs a new branch
 
+    def structure_root(self):
+        (self.root / DOC / "split_beats_v1.json").write_text("[]", encoding="utf-8")
+        (self.root / DOC / "dropped_new_beats_v1.csv").write_bytes(b"\xef\xbb\xbfbeat id,title,reason\n")
+        return Desk(self.root)
+
+    def test_delete_uses_the_drop_file_and_undoes_exactly(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"; before = drop.read_bytes(); corr = self.csv.read_bytes()
+        for bad in ({"id": "B"}, {"id": "nope", "reason": "x"}, {"id": "GL-1", "reason": "x"}):
+            with self.assertRaises(ValueError):
+                d.delete_beat(bad)
+        self.assertEqual(before, drop.read_bytes())
+        d.delete_beat({"id": "B", "reason": "Not a story, with a comma"})
+        self.assertNotIn("B", d.beats)
+        got = list(rows(drop))
+        self.assertEqual((got[0]["beat id"], "Not a story, with a comma" in got[0]["reason"], "Desk" in got[0]["reason"]), ("B", True, True))
+        self.assertEqual(d.state()["structure"]["drops"][0][0], "B")
+        self.assertEqual(corr, self.csv.read_bytes())                                       # corrections untouched
+        self.assertFalse(d.preview()["ok"]); self.assertIn("build chain", d.preview()["log"])  # deploy refuses while structure is pending
+        self.assertNotIn("B", Desk(self.root).beats)                                         # still hidden after a restart
+        d.save({"undo": True})
+        self.assertEqual(before, drop.read_bytes()); self.assertIn("B", d.beats); self.assertEqual(d.state()["structure"]["drops"], [])
+
+    def test_delete_refuses_anchors(self):
+        d = self.structure_root()
+        d.beats["A"]["v2.afterBeat"] = "B"                                                    # a link to B, as a saved link would set
+        with self.assertRaises(ValueError) as caught:
+            d.delete_beat({"id": "B", "reason": "x"})
+        self.assertIn("anchor", str(caught.exception))
+        self.assertEqual(len(list(rows(self.root / DOC / "dropped_new_beats_v1.csv"))), 0)
+
+    def test_split_uses_the_split_file_and_undoes_exactly(self):
+        d = self.structure_root(); path = self.root / DOC / "split_beats_v1.json"; before = path.read_bytes()
+        for bad in ({"id": "A", "title": "Trial", "reason": "x"}, {"id": "A", "title": "New", "reason": ""}, {"id": "A", "title": "", "reason": "x"}, {"id": "A", "title": "N", "reason": "x", "year": "soon"}):
+            with self.assertRaises(ValueError):
+                d.split_beat(bad)
+        self.assertEqual(before, path.read_bytes())
+        d.split_beat({"id": "A", "title": "Trial (2. Somewhere)", "location": "Somewhere", "year": 1999, "y": 2, "reason": "Two settings"})
+        d.split_beat({"id": "A", "title": "Trial (3. Elsewhere)", "reason": "Third setting"})
+        entries = json.loads(path.read_text())
+        self.assertEqual([(e["host"], e["n"], e["title"]) for e in entries], [("A", 2, "Trial (2. Somewhere)"), ("A", 3, "Trial (3. Elsewhere)")])
+        self.assertEqual((entries[0]["year"], entries[0]["y"], entries[1]["year"], entries[1]["y"]), (1999, 2, 2007, 1))    # defaults come from the host
+        self.assertEqual([s[0] for s in d.state()["structure"]["splits"]], ["SPL-A-2", "SPL-A-3"])
+        self.assertEqual([s[0] for s in Desk(self.root).state()["structure"]["splits"]], ["SPL-A-2", "SPL-A-3"])
+        self.assertFalse(d.preview()["ok"])
+        d.save({"undo": True}); d.save({"undo": True})
+        self.assertEqual(before, path.read_bytes()); self.assertEqual(d.state()["structure"]["splits"], [])
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):

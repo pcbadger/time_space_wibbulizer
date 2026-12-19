@@ -79,6 +79,17 @@ def load_beats(root, docs=None):
     return beats
 
 
+class StructUndo:
+    """One undoable delete or split: restores the input file exactly as it was and re-adds the beat to the desk."""
+    def __init__(self, restore):
+        self.restore = restore
+
+
+DROP_FILE = DOC / "dropped_new_beats_v1.csv"
+SPLIT_FILE = DOC / "split_beats_v1.json"
+LINK_FIELDS = ("v2.afterBeat", "v2.beforeBeat")
+
+
 class Desk:
     def __init__(self, root):
         self.root = root
@@ -93,6 +104,15 @@ class Desk:
         self.changes = []
         self.proposals = {r["beat id"]: r for r in rows(root / DOC / "present_day_interp_v1.csv")}
         self.cast_fills = {r["beat id"] for r in rows(root / DOC / "pass2_cast_v1.csv")}
+        self.pending_drops = [r for r in rows(root / DROP_FILE) if r["beat id"] in self.beats] if (root / DROP_FILE).exists() else []
+        for r in self.pending_drops:                                  # deleted in an earlier session, not built yet: hidden from the desk
+            self.beats.pop(r["beat id"], None)
+        in_data = set()                                              # every dataset, not only the Doctors the desk shows
+        for path in (root / "data").glob("*.json"):
+            doc = json.loads(path.read_text(encoding="utf-8")) if path.name != "manifest.json" else {}
+            in_data |= {str(b["id"]) for b in (doc.get("beats", []) if isinstance(doc, dict) else [])}
+        dropped = {r["beat id"] for r in rows(root / DROP_FILE)}       # an entry whose beat was dropped later, or whose host is gone, is not pending
+        self.pending_splits = [s for s in self.split_entries() if "SPL-%s-%d" % (s["host"], s["n"]) not in in_data | dropped and s["host"] in in_data]
         latest = {}
         line_numbers = {}
         for number, row in enumerate(rows(self.csv), 2):
@@ -133,6 +153,102 @@ class Desk:
                 if str(raw["id"]) == key:
                     return raw, name
         raise ValueError("Unknown beat " + key)
+
+    def all_ids(self):
+        ids = set()
+        for path in (self.root / "data").glob("*.json"):
+            doc = json.loads(path.read_text(encoding="utf-8")) if path.name != "manifest.json" else {}
+            ids |= {str(b["id"]) for b in (doc.get("beats", []) if isinstance(doc, dict) else [])}
+        return ids
+
+    def split_entries(self):
+        path = self.root / SPLIT_FILE
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+    def structure_pending(self):
+        return {"drops": [[r["beat id"], r["title"], r["reason"]] for r in self.pending_drops],
+                "splits": [["SPL-%s-%d" % (s["host"], s["n"]), s["host"], s["title"], s.get("note", "")] for s in self.pending_splits]}
+
+    def delete_beat(self, request):
+        """Delete = one row in dropped_new_beats_v1.csv (the sanctioned route). The beat leaves the desk now and the data when the build chain runs."""
+        self.check_branch()
+        key, reason = str(request.get("id")), (request.get("reason") or "").strip()
+        b = self.beats.get(key)
+        if b is None:
+            raise ValueError("Unknown beat " + key)
+        if not reason:
+            raise ValueError("Give a reason for deleting this beat.")
+        if key.startswith("GL-"):
+            raise ValueError("Editor-created beats cannot be deleted here.")
+        if b["gold"] or b.get("v2.boundary") or b.get("v2.fixedAnchor") or b.get("fullTV"):
+            raise ValueError("Protected, boundary, fixed-anchor and full TV beats cannot be deleted.")
+        linked = [k for k, o in self.beats.items() if k != key and key in (o.get("v2.afterBeat"), o.get("v2.beforeBeat"))]
+        if linked:
+            raise ValueError("Beat %s is the anchor of %s. Clear those links first." % (key, ", ".join(linked[:5])))
+        path = self.root / DROP_FILE
+        before = path.read_bytes()
+        stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        buf = io.StringIO(newline="")
+        csv.writer(buf, lineterminator="\n").writerow([key, b.get("title") or key, "%s (Desk %s %s)" % (reason, stamp, getpass.getuser())])
+        path.write_bytes(before + (b"" if before.endswith(b"\n") else b"\n") + buf.getvalue().encode())
+        row = [r for r in rows(path)][-1]
+        self.pending_drops.append(row)
+        removed = self.beats.pop(key)
+        resolve(self.beats)
+        def restore():
+            path.write_bytes(before)
+            self.pending_drops.remove(row)
+            self.beats[key] = removed
+            resolve(self.beats)
+        self.undo.append(StructUndo(restore))
+        self.changes.append([key, "deleted", b.get("title"), None, reason]); self.history.append([key, "deleted", None, reason])
+        self.approved = None; self.archive = None
+        return self.state()
+
+    def split_beat(self, request):
+        """Split = one entry in split_beats_v1.json (the sanctioned route): a new beat SPL-<host>-<n> inheriting cast, era, flags and branch from the host."""
+        self.check_branch()
+        key, reason = str(request.get("id")), (request.get("reason") or "").strip()
+        h = self.beats.get(key)
+        if h is None:
+            raise ValueError("Unknown beat " + key)
+        if key.startswith(("GL-", "SPL-")):
+            raise ValueError("Split a story beat; editor-created and split beats cannot be split here.")
+        title = (request.get("title") or "").strip()
+        if not title or title == h.get("title") or len(title) > 200:
+            raise ValueError("Give the new beat its own title (different from the host).")
+        if not reason:
+            raise ValueError("Give a reason for the split.")
+        def number(name, default):
+            v = request.get(name)
+            if v in (None, ""):
+                return default
+            if type(v) not in (int, float) or not math.isfinite(v):
+                raise ValueError("Expected a number for " + name)
+            return v
+        year, y = number("year", h["year"]), number("y", h["y"])
+        if y is None or year is None:
+            raise ValueError("The host has no year or band; enter them.")
+        used = [s["n"] for s in self.split_entries() if s["host"] == key] + [int(re.fullmatch(r"SPL-.+-(\d+)", x).group(1)) for x in
+                self.all_ids() if re.fullmatch(r"SPL-%s-\d+" % re.escape(key), x)]
+        stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        entry = {"host": key, "n": max(used + [1]) + 1, "title": title, "location": (request.get("location") or h.get("location") or "").strip(),
+                 "y": y, "year": year, "yearLabel": (request.get("yearLabel") or "").strip() or ("%s CE (editor split)" % year if h["year"] != year else h.get("yearLabel") or "%s CE" % year),
+                 "band basis": "copied from host unless entered (editor split)", "setting": "", "source": "Editor split (Desk %s %s)" % (stamp, getpass.getuser()),
+                 "page": "Editor", "tier": "owner", "note": "%s (Desk %s %s)" % (reason, stamp, getpass.getuser()),
+                 "locationConfidence": "owner", "dateConfidence": "owner"}
+        path = self.root / SPLIT_FILE
+        before = path.read_bytes() if path.exists() else b"[]"
+        entries = json.loads(before) + [entry]
+        path.write_text(json.dumps(entries, indent=1, ensure_ascii=False), encoding="utf-8")
+        self.pending_splits.append(entry)
+        def restore():
+            path.write_bytes(before)
+            self.pending_splits.remove(entry)
+        self.undo.append(StructUndo(restore))
+        self.changes.append([key, "split", None, "SPL-%s-%d" % (key, entry["n"]), reason]); self.history.append([key, "split", entry["title"], reason])
+        self.approved = None; self.archive = None
+        return self.state()
 
     def branch_ids(self):
         # Selectable branches: only rows of the CSV table. branch_table() also lists unregistered IDs for inspection; those are not selectable.
@@ -201,7 +317,7 @@ class Desk:
         bounds = validate(self.beats) or {}
         return dict(doctors=LABELS,boundaries={k:{side:bounds[k,side]['id'] if (k,side) in bounds else None
                     for side in ('start','end')} for k in LABELS},beats=list(self.beats.values()), proposals=self.proposals,
-                    history=self.history[-200:], undo=len(self.undo), changes=self.changes,
+                    history=self.history[-200:], undo=len(self.undo), changes=self.changes, structure=self.structure_pending(),
                     branches=self.branch_table())
 
     def check_branch(self):
@@ -219,6 +335,11 @@ class Desk:
         undoing = request.get("undo")
         if undoing and not self.undo:
             raise ValueError("Nothing to undo in this session.")
+        if undoing and isinstance(self.undo[-1], StructUndo):
+            self.undo.pop().restore()
+            self.changes.append([None, "undo", None, None, "Undo of a delete or split"])
+            self.approved = None; self.archive = None
+            return self.state()
         edits = self.undo[-1] if undoing else expand(self.beats,request["edits"])
         stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         reason = "[Desk %s %s] %s" % (stamp, getpass.getuser(), "Undo" if undoing else request.get("reason") or "Manual edit")
@@ -306,6 +427,8 @@ class Desk:
         if name not in {b["dataset"] for b in self.beats.values()}:
             raise ValueError("Unknown dataset")
         doc = deepcopy(self.docs[name])
+        gone = {r["beat id"] for r in self.pending_drops}
+        doc["beats"] = [b for b in doc["beats"] if str(b["id"]) not in gone]
         return project(doc, self.beats, overlay=True).encode()
 
     def deploy(self, request):
@@ -317,6 +440,11 @@ class Desk:
         return publish(self.root, self.archive, self.csv, expected)
 
     def preview(self):
+        if self.pending_drops or self.pending_splits:
+            return {"ok": False, "download": False, "preview": None, "changed": [], "conflicts": [],
+                    "log": "Deleted and split beats change the beat set and the ID registry, so they are applied by the build chain "
+                           "(build, ID registry, review), not by this deploy. Pending: %d deletes, %d splits. Ask Clive to build them; "
+                           "ordinary corrections can deploy again once they are in the data." % (len(self.pending_drops), len(self.pending_splits))}
         expected = snapshot(self.root, self.csv)
         self.approved = None
         self.archive = None
@@ -427,6 +555,10 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             if self.path == "/save":
                 self.send(self.server.desk.save(payload))
+            elif self.path == "/delete":
+                self.send(self.server.desk.delete_beat(payload))
+            elif self.path == "/split":
+                self.send(self.server.desk.split_beat(payload))
             elif self.path == "/deploy":
                 self.send(self.server.desk.deploy(payload))
             elif self.path == "/preview":
