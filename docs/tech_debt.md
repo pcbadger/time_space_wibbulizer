@@ -41,3 +41,6 @@ The branch builds (7,618 beats, audit problems 0) and all Python tests pass. The
   * Editor round-trip passed with zero unintended file changes. `editor/Start.cmd` was inspected but not executed on Windows; no Windows runtime was available.
   * Low priority, deferred and non-blocking for PR 76. Revisit when Windows support becomes a priority.
   * Close by smoke-testing `editor/Start.cmd` on Windows with Python 3 installed, confirming the editor starts and opens successfully, and recording the result.
+
+- Divergent-adaptation checks: `docs/migration/divergent_adaptation_checks_v1.csv` (34 rows checking the divergent-version cases, from the PR 80 review) is kept for reference. Not acted on yet (The Dude, 19 Dec 2026). Revisit with the variant Doctors work.
+- Historical rulings: `docs/migration/historical_rulings_v1.csv` keeps The Dude's rulings from the PR 80 review lists (18 Dec 2026) and the Daleks list (19 Dec 2026) for reference. He may not keep it long term.
