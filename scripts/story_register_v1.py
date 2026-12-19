@@ -24,6 +24,8 @@ MULTI = {key(t) for t in ['Five Card Draw', "The Juror's Story", 'Heart of TARDI
         'That Time I Nearly Destroyed the World Whilst Looking for a Dress', 'Categorical Imperative', 'Birth of a Renegade']}
 SEPARATE = {key('The Gift'), key('The Revenants'), key('Return of the Daleks'), key('The Return of the Daleks')}
 DIVERGENT = {key(t) for t in ['The Ultimate Adventure', 'The Star Beast', 'Human Nature', 'The Lodger', 'Shada']}
+# Stories already checked (docs/migration/story_checks_v1.csv): the flag below never fires on them again. Add a row there when a story has been checked.
+CHECKED = {(r['series'], key(r['story title'])) for r in csv.DictReader(open(ROOT + '/docs/migration/story_checks_v1.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + '/docs/migration/story_checks_v1.csv') else set()
 groups = collections.OrderedDict()
 for b in beats:
     k = key(b['title'])
@@ -37,7 +39,7 @@ for (s, k, sub), bl in groups.items():
     flag = ''
     nm = set(media) - {'None'}
     if 'Prose' in nm and nm & {'Novel', 'Short story'}: nm.discard('Prose')   # Prose is merged into Novel or Short story (The Dude, 19 Dec 2026)
-    if len(core) > 1 and k not in MULTI and k not in DIVERGENT and 'TV' not in nm and len(nm) > 1:
+    if len(core) > 1 and (s, k) not in CHECKED and k not in MULTI and k not in DIVERGENT and 'TV' not in nm and len(nm) > 1:
         flag = 'same title, several Doctors, different media and no TV beat: suspect'
     titles = collections.Counter(b['title'] for b in bl)
     rows.append([sid, titles.most_common(1)[0][0], s, len(bl), '; '.join(docs), '; '.join(media), flag])
@@ -47,4 +49,6 @@ with open(ROOT + '/docs/migration/story_register_v1.csv', 'w', newline='', encod
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['story id (provisional)', 'story title', 'series', 'beats', 'Doctors or groups', 'media', 'check']); w.writerows(rows)
 with open(ROOT + '/docs/migration/beat_story_crosswalk_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n'); w.writerow(['beat id (legacy)', 'file', 'beat title', 'story id (provisional)']); w.writerows(cross)
+with open(ROOT + '/docs/migration/story_register_check_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
+    w = csv.writer(fh, lineterminator='\n'); w.writerow(['story id (provisional)', 'story title', 'series', 'beats', 'Doctors or groups', 'media', 'check']); w.writerows([r for r in rows if r[6]])
 print(len(beats), 'beats ->', len(rows), 'stories', dict(counter), 'flagged', sum(1 for r in rows if r[6]))
