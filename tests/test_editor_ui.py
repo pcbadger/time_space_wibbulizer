@@ -33,6 +33,40 @@ def check(page):
     for offset, expected in [(6, 6.99), (rect['height']-6, 6)]:
         page.mouse.click(rect['x'] + 90, rect['y'] + offset)
         assert float(page.input_value('#f-y')) == expected
+    # Advanced mode: IDs, flag checkboxes, raw JSON link
+    panel = page.inner_text('#advancedFields')
+    assert 'Story ID' in panel and 'Beat ID' in panel and 'Legacy ID' in panel and ('BT-' in panel or 'not yet allocated' in panel), panel[:200]
+    for flag in ('flags.spinoff', 'flags.variant', 'v2.multiDoctorStory'):
+        assert page.locator('[data-check="%s"]' % flag).count() == 1, flag
+    assert page.locator('#rawTab').get_attribute('href').startswith('/raw/')
+    page.click('#rawOpen')
+    assert '"title"' in page.input_value('#rawText') and page.locator('#rawText').get_attribute('readonly') is not None
+    assert 'Read-only' in page.inner_text('#body') and page.locator('#rawSave').count() == 0 and page.locator('#rawCopy').count() == 1
+    assert page.evaluate("fetch('/rawsave',{method:'POST',headers:{'X-Desk':'x'},body:'{}'}).then(r=>r.status)") in (403, 404)
+    page.click('#modal button:has-text("Close")')
+    # Story picker: Doctor's stories first, then the rest; choosing a story shows its beats and defaults to the first
+    page.click('#afterBeat')
+    assert page.locator('.pick h5').count() >= 1
+    first = page.locator('.pick button').first
+    assert ' · ' in first.inner_text()
+    first.click()
+    beats = page.locator('#afterBeat').locator('xpath=ancestor::label/following-sibling::select[1]')
+    assert beats.is_visible() and beats.locator('option').count() >= 1
+    assert page.input_value('#afterBeat')
+    # Drag a row in Doctor's timeline view: a move draft appears; protected rows are not draggable
+    page.select_option('#doctor', '1st Doctor') if page.locator('#doctor option', has_text='1st Doctor').count() else None
+    rows = page.locator('tr[data-id]')
+    assert rows.first.get_attribute('draggable') == 'false'
+    ids = [rows.nth(i).get_attribute('data-id') for i in range(6)]
+    drafts = lambda: int(page.inner_text('#summary').split('·')[1].split()[0])
+    before = drafts()
+    rows.nth(2).drag_to(rows.nth(4), target_position={'x': 40, 'y': 40})
+    assert drafts() == before + 1, (before, drafts())
+    # Negative cases: protected source is not draggable; dropping before the protected first beat must not crash or break a boundary
+    assert rows.first.get_attribute('draggable') == 'false'
+    n = drafts()
+    rows.nth(3).drag_to(rows.first, target_position={'x': 40, 'y': 2})   # before the protected first beat
+    assert drafts() in (n, n + 1)
     for choice, bounds in [('-1', '-1 ≤ Y < 0'), ('13.15', '13 ≤ Y < 14'), ('', 'All bands')]:
         page.select_option('#band', choice)
         assert bounds in page.inner_text('#plotScope')

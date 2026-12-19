@@ -37,6 +37,18 @@ class EditorTest(unittest.TestCase):
         self.assertEqual(len(list(rows(self.csv))), 9)
         self.assertEqual(raw, self.data.read_bytes())
 
+    def test_raw_json_is_read_only(self):
+        # Raw JSON can be inspected, never written: no raw write method exists and viewing changes nothing.
+        before = self.csv.read_bytes()
+        raw, name = self.d.raw_beat("A")
+        self.assertEqual((raw["id"], name), ("A", "doctor_01.json"))
+        self.assertFalse(hasattr(self.d, "raw_save"))
+        with self.assertRaises(ValueError):
+            self.d.raw_beat("nope")
+        self.assertEqual(before, self.csv.read_bytes())
+        import app
+        self.assertNotIn("rawsave", Path(app.__file__).read_text())
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):

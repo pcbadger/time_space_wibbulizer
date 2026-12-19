@@ -3,6 +3,7 @@ import csv
 import datetime
 import getpass
 import io
+import urllib.parse
 import json
 import math
 import os
@@ -64,7 +65,7 @@ def load_beats(root, docs=None):
             family = v.get("timelineStory") or v.get("masterRow")
             if k in SOURCES or k in (LOOM,'256c'):
                 family = None
-            flat.update(who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
+            flat.update(storyId=b.get('storyId'),btId=v.get('btId'),who=who,sharedWith=v.get('sharedWith'),rank=RANK.get(who,999),base=v.get('timelineBase'),
                         fullTV=is_anchor(b),family=family, id=k, title=b.get("title", ""), doctor=b.get("doctor") or path.stem,
                         media=classify(b), dataset=path.name, gold=is_anchor(b), order=v.get("masterOrder"),
                         group=LABELS.get(who) or v.get("masterGroup") or b.get("doctor"), anchor=b.get("afterTV"),
@@ -122,6 +123,13 @@ class Desk:
                              "\n".join(relevant)) from error
         if not self.beats or not self.csv.exists():
             raise ValueError("Run from a full Graph Lord checkout with built data and corrections.")
+
+    def raw_beat(self, key):
+        for name, doc in self.docs.items():
+            for raw in doc["beats"]:
+                if str(raw["id"]) == key:
+                    return raw, name
+        raise ValueError("Unknown beat " + key)
 
     def state(self):
         bounds = validate(self.beats) or {}
@@ -329,6 +337,12 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+        elif self.path.startswith("/raw/"):
+            try:
+                raw, _ = self.server.desk.raw_beat(urllib.parse.unquote(self.path[5:]))
+            except ValueError:
+                return self.send_error(404)
+            self.send(json.dumps(raw, indent=2, ensure_ascii=False), "text/plain")
         elif self.path == "/state":
             self.send(self.server.desk.state())
         else:

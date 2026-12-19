@@ -64,6 +64,8 @@ td:nth-child(2) small{color:#eee}
 .confidence-group strong{grid-column:1/-1;text-align:center;font-size:12px;line-height:16px;color:#10151c}
 .confidence-group svg{grid-column:1/-1;width:100%;height:10px;stroke:#202831;fill:none}
 .confidence-group select{width:100%;min-width:0;font-size:12px;padding:6px 2px}
+.pick{max-height:240px;overflow:auto;background:#1b1f24;border:1px solid #111317;border-radius:6px;margin:4px 0}.pick button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:5px 8px}.pick button:hover{background:#2d3a40}.pick h5{margin:0;padding:4px 8px;background:#2a2f35;font-size:11px;text-transform:uppercase}.beatpick{width:100%;margin:4px 0 8px}
+tr.dropbefore td{box-shadow:inset 0 3px var(--mint)}tr.dropafter td{box-shadow:inset 0 -3px var(--mint)}tr[draggable=true]{cursor:grab}
 #plotScope{display:block;color:#a3f3ff;margin:4px 0;font:12px monospace}
 td:nth-child(2).bright,td:nth-child(2).bright small{color:#091528}
 </style></head>
@@ -81,7 +83,7 @@ td:nth-child(2).bright,td:nth-child(2).bright small{color:#091528}
 <aside><div id="detail"></div><footer><input class="grow" id="reason" placeholder="Reason (optional)" aria-label="Reason"><a id="download" class="mono" title="Download this Doctor with saved edits">JSON ↓</a><button id="revert">Discard</button><button id="save" class="primary">Save edits</button></footer></aside></main>
 <dialog id="modal"><div class="row"><h2 class="grow" id="heading"></h2><button onclick="$('modal').close()">Close</button></div><div id="body"></div></dialog>
 <div id="msg" role="status" hidden></div>
-<datalist id="places"></datalist><datalist id="targets"></datalist>
+<datalist id="places"></datalist>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -91,7 +93,7 @@ const selected=new Set(), skipped=new Set(), drafts=new Map(), places=new Map(),
 const status=[['doctor','doctor','All Doctors'],['media','media','All media'],['date','v2.dateRating','Date'],['place','v2.placeRating','Place'],['order','v2.orderRating','Timeline']];
 const levels=['high','medium','low','unknown'];
 const plotBands=new Map();
-let labels=false, ticket=null;
+let labels=false, ticket=null, moveHook=null, dragId=null;
 const confidence=v=>levels.includes(v)?v:'unknown';
 function mediaStyle(media){
  if(media.startsWith('Unclassified'))return 'class="unclassified"';
@@ -110,7 +112,7 @@ function options(values){return values.map(v=>'<option value="'+esc(v)+'">'+esc(
 function weak(b){return b.weak||/inferred|interpolat|placeholder|unknown/i.test(b['v2.dateStatus']||'')}
 const checks={'v2.multiDoctorStory':'Multi-Doctor story','v2.multiDoctorBeat':'Multi-Doctor beat',
  'flags.regen':'Regeneration','flags.flashback':'Flashback','flags.flashforward':'Flashforward',
- 'v2.variantDoctor':'Variant Doctor','v2.fixedAnchor':'Fixed anchor'};
+ 'flags.spinoff':'Spin-off','flags.variant':'Variant (timeline flag)','v2.variantDoctor':'Variant Doctor','v2.fixedAnchor':'Fixed anchor'};
 $('flag').innerHTML='<option value="">All flags</option>'+Object.entries({...checks,'v2.mainDoctor':'Main Doctor assigned','v2.boundary':'Boundary'}).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
 let advanced=false;
 $('advanced').onclick=()=>{
@@ -128,6 +130,8 @@ function advancedPanel(d){
  const bounds=state.boundaries[d.who]||{};
  const endpoint=side=>esc(byId.get(bounds[side])?.title||'Open');
  return '<div id="advancedFields" class="bay"><h3>Advanced · Timeline</h3><div class="grid">'+
+ '<small class="full mono">Story ID · '+esc(d.storyId||'not yet allocated')+'<br>Beat ID · '+esc(d.btId||'not yet allocated')+'<br>Legacy ID · '+esc(d.id)+'</small>'+
+ '<div class="full row"><button id="rawOpen">View raw JSON</button><a id="rawTab" class="mono" target="_blank" rel="noopener" href="/raw/'+encodeURIComponent(d.id)+'">Open in new tab ↗</a></div>'+
  Object.entries(checks).map(([k,label])=>'<label><input type="checkbox" data-check="'+k+'" '+(d[k]?'checked ':'')+(d['v2.boundary']&&k==='v2.fixedAnchor'?'disabled':'')+'> '+label+'</label>').join('')+
  '<label>Main Doctor<select id="lead">'+choice('','Default',!d['v2.mainDoctor'])+doctors.map(([id,label])=>choice(id,label,d['v2.mainDoctor']===id)).join('')+'</select></label>'+
  '<label>Boundary<select id="role">'+choice('','None',!d['v2.boundary'])+
@@ -180,11 +184,29 @@ function render(){
  $('prev').onclick=()=>jump(page-1);$('next').onclick=()=>jump(page+1);
  const scroll=$('list').scrollTop;
  $('list').innerHTML='<table><thead><tr><th><input type="checkbox" id="every" title="Select all filtered"></th><th>Story / Doctor</th><th>Year / label</th><th>Place / Y</th><th class="extra">Date / place / order</th><th>Order</th></tr></thead><tbody>'+results.slice(page*size,(page+1)*size).map(b=>
- '<tr data-id="'+esc(b.id)+'" class="'+(b.id===current?'selected':'')+'"><td><input type="checkbox" aria-label="Select '+esc(b.id)+'" '+(selected.has(b.id)?'checked':'')+'></td><td '+mediaStyle(b.media)+'>'+(drafts.has(b.id)?'● ':'')+esc(b.title)+(b['flags.regen']?' ✦':'')+(b['v2.fixedAnchor']?' 🔒':'')+'<small>'+esc(b.doctor)+' · '+esc(b.media)+'</small></td><td class="mono">'+esc(b.midpoint??b.year??'—')+'<small title="'+esc(b.yearLabel)+'">'+esc(b.yearLabel)+'</small></td><td>'+esc(b.location||'—')+'<small>Y '+esc(b.y)+'</small></td><td class="extra '+(weak(b)?'warn':'')+'">'+confidence(b['v2.dateRating'])+'<small>'+confidence(b['v2.placeRating'])+' · '+confidence(b['v2.orderRating'])+'</small></td><td>'+(b.catalogueHint?'≈ ':'')+esc(b.slot??'—')+'<small>Cat. '+esc(b.order)+'</small></td></tr>').join('')+'</tbody></table>';
+ '<tr data-id="'+esc(b.id)+'" draggable="'+($('sort').value==='slot'&&!b.gold)+'" class="'+(b.id===current?'selected':'')+'"><td><input type="checkbox" aria-label="Select '+esc(b.id)+'" '+(selected.has(b.id)?'checked':'')+'></td><td '+mediaStyle(b.media)+'>'+(drafts.has(b.id)?'● ':'')+esc(b.title)+(b['flags.regen']?' ✦':'')+(b['v2.fixedAnchor']?' 🔒':'')+'<small>'+esc(b.doctor)+' · '+esc(b.media)+'</small></td><td class="mono">'+esc(b.midpoint??b.year??'—')+'<small title="'+esc(b.yearLabel)+'">'+esc(b.yearLabel)+'</small></td><td>'+esc(b.location||'—')+'<small>Y '+esc(b.y)+'</small></td><td class="extra '+(weak(b)?'warn':'')+'">'+confidence(b['v2.dateRating'])+'<small>'+confidence(b['v2.placeRating'])+' · '+confidence(b['v2.orderRating'])+'</small></td><td>'+(b.catalogueHint?'≈ ':'')+esc(b.slot??'—')+'<small>Cat. '+esc(b.order)+'</small></td></tr>').join('')+'</tbody></table>';
  $('list').scrollTop=scroll;
  $('every').checked=results.length>0&&results.every(b=>selected.has(b.id));
  $('every').onchange=e=>{for(const b of results)e.target.checked?selected.add(b.id):selected.delete(b.id);render()};
 }
+// Drag a row onto another row (same Doctor, Doctor's timeline order) to place it before or after it. Same rules as Quick move; saved only with Save edits.
+const dropClear=()=>$('list').querySelectorAll('.dropbefore,.dropafter').forEach(r=>r.classList.remove('dropbefore','dropafter'));
+$('list').addEventListener('dragstart',e=>{const tr=e.target.closest?.('tr[data-id]');if(!tr||tr.draggable===false){return}dragId=tr.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
+$('list').addEventListener('dragend',()=>{dragId=null;dropClear()});
+$('list').addEventListener('dragover',e=>{const tr=e.target.closest?.('tr[data-id]');if(!dragId||!tr)return;e.preventDefault();dropClear();const r=tr.getBoundingClientRect();tr.classList.add(e.clientY>r.top+r.height/2?'dropafter':'dropbefore')});
+$('list').addEventListener('drop',e=>{
+ const tr=e.target.closest?.('tr[data-id]');if(!dragId||!tr)return;e.preventDefault();
+ const r=tr.getBoundingClientRect(),after=e.clientY>r.top+r.height/2,m=byId.get(dragId),t=byId.get(tr.dataset.id);dropClear();dragId=null;
+ if(!m||!t||m===t)return;
+ if($('sort').value!=='slot'){say('Switch View to Doctor’s timeline to drag');return}
+ if(m.group!==t.group){say('Drag within one Doctor’s timeline');return}
+ if(t.slot==null){say('That beat has no timeline position');return}
+ current=m.id;render();detail();
+ if(!moveHook){say('This beat is protected and cannot be moved');return}
+ const grp=all.filter(a=>a.group===m.group&&a.id!==m.id&&a.slot!=null).sort((a,b)=>a.slot-b.slot),i=grp.indexOf(t);
+ const x=after?t:i>0?grp[i-1]:{slot:t.slot-1,title:'start'};
+ if(moveHook(x)){render();say('Move pending · Save edits to apply')}
+});
 function jump(p){page=p;current=results[p*size]?.id;$('list').scrollTop=0;render();detail()}
 $('list').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;
  if(e.target.type==='checkbox'){e.target.checked?selected.add(id):selected.delete(id);render();return}
@@ -232,12 +254,13 @@ function detail(){
  '<datalist id="sources">'+options(['Story text','Tardis Wiki','AHistory','Owner','Inferred'])+'</datalist>'+
  '<div class="bay alt"><h3>Place</h3><div class="grid">'+field('location','Location','text',true,'list="places"')+field('y','Y coordinate','number')+'<label>Band<select id="band"><option value="">All bands</option>'+bands.map((x,i)=>'<option value="'+(i===16?13.15:i-3)+'">'+x+'</option>').join('')+'</select></label>'+rating(d,'v2.placeRating','Place')+field('v2.locationSource','Place source','text',false,'list="sources"')+'</div></div>'+
  '<div class="bay"><h3>Doctor’s timeline</h3><div class="grid">'+rating(d,'v2.orderRating','Order',b.fullTV)+
- (b.gold?'<small>'+(b['v2.fixedAnchor']?'Fixed anchor':'Protected order')+'</small>':'<label>Quick move<input id="target" list="targets" placeholder="Place after…"></label>')+
- '</div><h4>Anchor stories</h4>'+['Before','After'].map(side=>'<label>'+side+'<input id="'+side.toLowerCase()+'Beat" list="targets"></label><label><input type="checkbox" id="seamless'+side+'"> Seamless</label>').join('')+'<small id="bracket" style="display:block"></small></div>'+
+ (b.gold?'<small>'+(b['v2.fixedAnchor']?'Fixed anchor':'Protected order')+'</small>':'<label>Quick move<input id="target" autocomplete="off" placeholder="Place after…"></label>')+
+ '</div><h4>Anchor stories</h4>'+['Before','After'].map(side=>'<label>'+side+'<input id="'+side.toLowerCase()+'Beat" autocomplete="off"></label><label><input type="checkbox" id="seamless'+side+'"> Seamless</label>').join('')+'<small id="bracket" style="display:block"></small></div>'+
  (advanced?advancedPanel(d):'')+
  '<div class="bay alt"><h3>Cast</h3><div class="grid">'+rating(d,'v2.castRating','Cast')+'<small>Friends, foes and monsters</small>'+(b.pass2?'<small class="full warn">Friends and foes are supplied separately by the pass 2 cast file.</small>':'')+field('friends','Friends','text',true,b.pass2?'readonly':'')+field('foes','Foes','text',true,b.pass2?'readonly':'')+field('monsters','Monsters','text',true)+'</div></div><div class="bay"><h3>Notes</h3><textarea aria-label="Notes" style="width:100%" id="f-note" data-field="note" rows="3">'+esc(d.note)+'</textarea></div>';
 
  if(advanced){
+  $('rawOpen').onclick=rawEditor;
   for(const el of $('advancedFields').querySelectorAll('[data-check]')){
    el.onchange=()=>change(el.dataset.check,el.checked);
   }
@@ -271,7 +294,6 @@ function detail(){
  }
  const lookup=v=>lookupMap.get(v)||ordered.find(x=>x.id===v);
  const name=id=>[...lookupMap].find(([,x])=>x.id===id)?.[0]||'';
- $('targets').innerHTML=options([...lookupMap.keys()]);
  if(d['v2.yearFrom']!=null&&d['v2.yearTo']!=null&&!drafts.get(current)?.hasOwnProperty('year'))input('year').value=d['v2.yearFrom'];
  function neighbours(){
   const l=input('year').valueAsNumber,h=input('v2.yearTo').valueAsNumber;
@@ -290,20 +312,22 @@ function detail(){
  if(!b.gold){
 
   if(b.outside && ordered.length){
-   const edge=new Option('Before first beat','@start');
-   $('targets').prepend(edge);
   }
  }
- if(!b.gold)$('target').oninput=()=>{
-  const atStart=b.outside&&$('target').value==='@start';
-  const x=atStart?{slot:ordered[0].slot-1,title:'start'}:lookup($('target').value);if(!x)return;
+ const moveAfter=x=>{
   const next=ordered.find(a=>a.slot>x.slot),slot=next?(x.slot+next.slot)/2:x.slot+1;
-  if(b.blocked.some(([lo,hi])=>lo<slot&&slot<hi)){say('That connection is seamless');$('target').value='';return}
+  if(b.blocked.some(([lo,hi])=>lo<slot&&slot<hi)){say('That connection is seamless');if($('target'))$('target').value='';return false}
   for(const side of ['After','Before']){
    const el=$(side.toLowerCase()+'Beat');el.value='';el.oninput();
    const flag=$('seamless'+side);flag.checked=false;flag.onchange()
   }
-  change('mainlineOrder',slot);$('bracket').textContent='Pending immediately after '+title(x)+' · Save edits to apply';
+  change('mainlineOrder',slot);$('bracket').textContent='Pending immediately after '+title(x)+' · Save edits to apply';return true;
+ };
+ moveHook=b.gold?null:moveAfter;
+ if(!b.gold)$('target').oninput=()=>{
+  const atStart=b.outside&&$('target').value==='@start';
+  const x=atStart?{slot:ordered[0].slot-1,title:'start'}:lookup($('target').value);if(!x)return;
+  moveAfter(x);
  };
  $('labels').onchange=e=>{labels=e.target.checked;draw()};
  for(const n of [input('year'),input('v2.yearTo')])n.addEventListener('wheel',e=>{if(document.activeElement===n)e.preventDefault()},{passive:false});
@@ -336,9 +360,47 @@ function detail(){
   }
   if(['year','y','location'].includes(k))draw();
  };
+ const pickCtx={ordered,name,title,b,start:b.outside&&ordered.length};
+ for(const id of ['target','afterBeat','beforeBeat'])if($(id))attachPicker($(id),pickCtx,id==='target');
  neighbours();draw();$('save').textContent='Save edits'+(drafts.has(current)?' · '+Object.keys(drafts.get(current)).length:'');
 }
 
+function attachPicker(el,ctx,quick){
+ // Story picker: this Doctor's stories A-Z, then all other stories A-Z; choosing one shows its beats below (first is the default).
+ const stories=new Map();
+ for(const x of ctx.ordered){const k=x.storyId||'t:'+ctx.title(x)+'|'+x.media;if(!stories.has(k))stories.set(k,{key:k,title:ctx.title(x),doctor:x.doctor||'?',media:x.media||'?',beats:[]});stories.get(k).beats.push(x)}
+ const cmp=(a,b)=>a.title.localeCompare(b.title,'en',{numeric:true})||a.doctor.localeCompare(b.doctor);
+ const mine=[...stories.values()].filter(s=>s.beats.some(x=>x.doctor===ctx.b.doctor)).sort(cmp), rest=[...stories.values()].filter(s=>!mine.includes(s)).sort(cmp);
+ const box=document.createElement('div');box.className='pick';box.hidden=true;
+ const sel=document.createElement('select');sel.className='beatpick';sel.hidden=true;sel.setAttribute('aria-label','Beat in the chosen story');
+ el.closest('label').after(box,sel);
+ const apply=v=>{el.value=v;el.oninput&&el.oninput()};
+ function show(){
+  const f=el.value.trim().toLowerCase(),match=s=>!f||(s.title+' '+s.doctor+' '+s.media).toLowerCase().includes(f);
+  const row=s=>'<button type="button" data-k="'+esc(s.key)+'">'+esc(s.title)+' <span class="dim">· '+esc(s.doctor)+' · '+esc(s.media)+'</span></button>';
+  const a=mine.filter(match),r=rest.filter(match);
+  box.innerHTML=(quick&&ctx.start&&!f?'<button type="button" data-k="@start">Before first beat</button>':'')+
+   (a.length?'<h5>'+esc(ctx.b.doctor)+'</h5>'+a.map(row).join(''):'')+(r.length?'<h5>All other eligible stories</h5>'+r.map(row).join(''):'')||'<small>No matching stories</small>';
+  box.hidden=false;
+ }
+ el.addEventListener('focus',show);el.addEventListener('input',show);
+ box.onmousedown=e=>e.preventDefault();
+ box.onclick=e=>{
+  const k=e.target.closest('button')?.dataset.k;if(!k)return;
+  box.hidden=true;
+  if(k==='@start'){sel.hidden=true;apply('@start');return}
+  const s=stories.get(k);
+  sel.innerHTML=s.beats.map(x=>'<option value="'+esc(x.id)+'">'+esc(ctx.title(x))+' · '+esc(x.midpoint??x.year??'?')+' · '+esc(x.location||'Unknown')+'</option>').join('');
+  sel.hidden=false;sel.onchange=()=>apply(ctx.name(sel.value)||sel.value);
+  sel.onchange();
+ };
+ el.addEventListener('blur',()=>setTimeout(()=>{box.hidden=true},120));
+}
+async function rawEditor(){
+ const id=current,text=await (await fetch('/raw/'+encodeURIComponent(id))).text();
+ modal('Raw JSON · '+id,'<p class="warn">Read-only. This is the last built record; edits saved in this session and pending corrections are not included.</p><textarea id="rawText" class="mono" readonly spellcheck="false" style="width:100%;height:50vh">'+esc(text)+'</textarea><div class="row"><button id="rawCopy">Copy JSON</button><small id="rawNote" class="dim"></small></div>');
+ $('rawCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('rawNote').textContent='Copied'}catch(e){$('rawText').select();$('rawNote').textContent='Select and copy (clipboard blocked)'}};
+}
 function draw(){
  const c=$('plot');if(!c)return;
  const b=byId.get(current),d={...b,...drafts.get(current)},w=c.clientWidth,h=c.clientHeight;
