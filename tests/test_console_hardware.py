@@ -46,6 +46,15 @@ with sync_playwright() as p:
     h = pg.evaluate("document.getElementById('plotControlBay').getBoundingClientRect().height")
     check("the plot bar is slim (%.0f px, was 50)" % h, h <= 38)
     check("the 1st Doctor keys have a dark face with a light raised rim", pg.evaluate("() => { setTheme('1963'); const c = getComputedStyle(document.querySelector('.phys-btn.state-on')); const rgb = (x) => x.match(/\\d+/g).slice(0, 3).map(Number); const face = rgb(c.backgroundImage.match(/rgb\\([^)]*\\)/)[0]), rim = rgb(c.borderTopColor); return face.every((v) => v < 90) && rim.every((v) => v > 200) && parseFloat(c.borderTopWidth) >= 2; }"))
+    # Chas's optional coverage: the small PC window, 1st Doctor selected, a plain Doctor key too, and nothing clipped sideways
+    FIT = """() => { setTheme('1963'); const bay = document.getElementById('plotControlBay'), br = bay.getBoundingClientRect();
+        const rgb = (x) => x.match(/\\d+/g).slice(0, 3).map(Number), rim = (e) => { const c = getComputedStyle(e); return rgb(c.borderTopColor).every((v) => v > 200) && parseFloat(c.borderTopWidth) >= 2 && rgb(c.backgroundImage.match(/rgb\\([^)]*\\)/)[0]).every((v) => v < 90); };
+        const kids = [...bay.querySelectorAll('button, input, #speedBay')].filter((e) => e.getBoundingClientRect().width > 0), out = kids.filter((e) => { const r = e.getBoundingClientRect(); return r.left < br.left - 0.5 || r.right > br.right + 0.5 || r.top < br.top - 0.5 || r.bottom > br.bottom + 0.5; });
+        return { h: br.height, clipped: out.map((e) => e.id || e.className.slice(0, 20)), spread: Math.max(...kids.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; })) - Math.min(...kids.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; })), plainKey: rim(document.getElementById('btnDoc2')), physKey: rim(document.querySelector('#plotControlBay .phys-btn.state-on')), overflow: bay.scrollWidth > bay.clientWidth + 1 }; }"""
+    for vp in ((1400, 820), (1280, 349)):
+        pg.set_viewport_size({"width": vp[0], "height": vp[1]}); pg.wait_for_timeout(500)
+        r = pg.evaluate(FIT)
+        check("1st Doctor at %dx%d: bar slim, nothing clipped, one row, both key kinds have the rim (%s)" % (vp[0], vp[1], r), r["h"] <= 38 and not r["clipped"] and not r["overflow"] and r["spread"] < 14 and r["plainKey"] and r["physKey"])
     check("no JavaScript errors", not errs, str(errs[:2]))
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)
