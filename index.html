@@ -212,6 +212,20 @@
         body.kb-themed #threeDPopupPanel > div:nth-child(3), body.kb-themed #threeDAutoStatus { color:var(--nv-sub); }
         body.kb-themed #rotationPad { border-color:var(--nv-ring); background:linear-gradient(90deg,transparent 49%,var(--nv-ring) 50%,transparent 51%),linear-gradient(transparent 49%,var(--nv-ring) 50%,transparent 51%),radial-gradient(circle,var(--nv-well) 34%,var(--nv-ring) 35%,var(--nv-well) 37%,var(--nv-well) 70%); }
         body.kb-themed #btnDpadCenter { background:var(--nv-core); border-color:var(--nv-coreb); box-shadow:var(--nv-coreg); }
+        /* Era tab: straddles the bottom edge of the graph; same width whatever the era. */
+        #canvasWrapper { overflow: visible; }
+        #canvasWrapper > canvas, #canvasWrapper > .crt-scanlines { border-radius: inherit; }
+        .orbit-tab { position:absolute; left:50%; bottom:0; transform:translate(-50%, 52%); z-index:36; width:156px; height:20px; padding:0 10px; box-sizing:border-box;
+            display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; user-select:none;
+            border-radius:9px; border:1px solid #94a3b8; color:#fcd34d; background:linear-gradient(180deg,#475569,#1e293b 55%,#0f172a); box-shadow:0 2px 4px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.28); }
+        .orbit-tab > span { display:block; width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; text-align:center; }
+        .orbit-tab:hover { filter:brightness(1.15); }
+        .orbit-tab:active { transform:translate(-50%, 56%); filter:brightness(.9); }
+        .orbit-tab:focus-visible { outline:2px solid var(--seam-accent, #38bdf8); outline-offset:2px; }
+        body.kb-themed .orbit-tab { background:linear-gradient(180deg,var(--kb-top),var(--kb-mid) 55%,var(--kb-bot)); border:1.5px solid var(--kb-edge); border-radius:var(--kb-kr); color:var(--kb-text); box-shadow:var(--kb-sh); }
+        /* Max Focus dial follows the console like the keys do. */
+        body.kb-themed .rotary-dial { background:radial-gradient(circle at 35% 30%,var(--kb-top) 0%,var(--kb-mid) 62%,var(--kb-bot) 100%); border-color:var(--kb-edge); box-shadow:0 3px 6px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.35); }
+        body.kb-themed .rotary-dial-pointer { background:var(--kb-text); box-shadow:0 0 3px rgba(0,0,0,.35); }
 
         /* Plot bar: tighter above and below the buttons and slider (The Dude, 20 Dec 2026) */
         #plotControlBay { padding-top:2px; padding-bottom:2px; }
@@ -671,7 +685,7 @@
 
         <!-- COLLAPSIBLE CONTROLS BODY -->
         <div id="collapsibleControlsBody" class="flex flex-col gap-1.5">
-            <!-- Row 2: Media Category Switches + Temporal orbit + Crew & Labels -->
+            <!-- Row 2: Media Category Switches + Crew & Labels (the era tab now sits on the bottom edge of the graph) -->
             <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div id="mediaControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
                     <button id="btnCatTv" class="phys-btn state-on" title="TV Stories — Click: Highlight / Off / On">📺</button>
@@ -692,8 +706,6 @@
                     <button id="btnClassApocryphal" data-class="apocryphal" class="phys-btn state-on text-[9px] font-mono-tech" title="Apocryphal stories — Click: Highlight / Off / On">APOC</button>
                 </div>
 
-                <button type="button" id="btnTemporalOrbit" data-ctl-name="Temporal orbit"
-                    class="console-key bg-slate-800 text-amber-300 px-2" title="Full timeline — cycle date ranges">Temporal orbit</button>
 
                 <div class="recess-bay rounded-lg px-1.5 py-1 flex items-center justify-center shrink-0 gap-2" title="MAX FOCUS Rotary Dial: Drag vertically, scroll wheel, or double-click to reset (scales Space, Z & Time Focus up to 10×)">
                     <span class="font-mono-tech text-[8.5px] uppercase text-amber-300 font-bold tracking-wider">MAX FOCUS</span>
@@ -1220,6 +1232,7 @@
                     <div id="canvasWrapper" class="crt-screen rounded-lg flex-1 w-full h-full min-h-[340px] relative overflow-hidden">
                         <canvas id="telemetryCanvas" class="w-full h-full block cursor-crosshair"></canvas>
                         <div class="crt-scanlines absolute inset-0"></div>
+                        <button type="button" id="btnTemporalOrbit" data-ctl-name="Temporal orbit" class="orbit-tab font-mono-tech" title="Full timeline — click to change the era"><span id="orbitTabLabel">Full timeline era</span></button>
 
                         <div id="threeDPopupPanel" class="hidden absolute bottom-3 right-3 z-30 rounded-xl bg-slate-950/92 border-2 border-sky-400/75 p-2.5 shadow-2xl backdrop-blur-xs">
                             <div class="font-mono-tech text-[9px] text-sky-300 uppercase tracking-wider text-center mb-1.5 font-bold">
@@ -3306,18 +3319,25 @@
         cssFileInput.addEventListener("change", async (e) => { const file = e.target.files && e.target.files[0]; if (file) { const ok = applyLoadedThemeCss(await file.text()); if (ok) window.hideDebugTools(); } e.target.value = ""; });
 
         const orbitButton = document.getElementById("btnTemporalOrbit");
+        function updateOrbitTab() {   // the tab shows the current era ("Full timeline era", "Modern era", ...), never "era era"
+            const name = getDomainBounds().name;
+            document.getElementById("orbitTabLabel").textContent = /\bera$/i.test(name) ? name : name + " era";
+        }
+        updateOrbitTab();
         orbitButton.addEventListener("click", () => {
-            state.temporalOrbit = (state.temporalOrbit + 1) % temporalOrbits.length;
+            state.temporalOrbit = state.temporalOrbit + 1 >= temporalOrbits.length ? -1 : state.temporalOrbit + 1;   // after the last era, back to the full timeline
             const { name, minYear, maxYear } = getDomainBounds();
             const year = n => Math.abs(n).toLocaleString("en-GB") + (n < 0 ? " BCE" : " CE");
-            orbitButton.title = name + " — " + year(minYear) + " to " + year(maxYear);
+            orbitButton.title = name + " — " + year(minYear) + " to " + year(maxYear) + " (click to change the era)";
+            updateOrbitTab();
             updateEffectiveFocus();
             resizeAndRender();
         });
 
         document.getElementById("btnResetFocus").addEventListener("click", () => {
             state.temporalOrbit = -1;
-            orbitButton.title = "Full timeline — cycle date ranges";
+            orbitButton.title = "Full timeline — click to change the era";
+            updateOrbitTab();
             stopRotationPad();
             stop3DAutoSpin();
             magnifySlider.value = "1";
