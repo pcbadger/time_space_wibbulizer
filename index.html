@@ -2034,11 +2034,12 @@
             const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
             const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
             const focalNorm = Math.max(0.001, Math.min(0.999, (state.spaceFocalBand - MIN_SPACE_Y) / SPACE_SPAN));
+            if (!f.zn) f.zn = new Float32Array(n);
             const kT = getTimeFocusK(), kS = state.spaceFocus, three = state.threeDMode;
             const cx = plot.left + plot.width * 0.5, cy = plot.top + plot.height * 0.5, kZ = three ? getZFocusK() : 1;
             const sinX = Math.sin(state.threeDRotationX), cosX = Math.cos(state.threeDRotationX), sinY = Math.sin(state.threeDRotationY), cosY = Math.cos(state.threeDRotationY), sinZ = Math.sin(state.threeDRotationZ), cosZ = Math.cos(state.threeDRotationZ);
             for (let i = 0; i < n; i++) {
-                const rx = xr[i];
+                const rx = xr[i]; let zOut = 0;
                 let bx = (rx < 0 || rx > 1) ? plot.left + rx * plot.width : plot.left + applyFocalWarp(rx, anchorNorm, kT) * plot.width;
                 let by = plot.bottom - applyFocalWarp(yr[i], focalNorm, kS) * plot.height;
                 if (three) {
@@ -2047,10 +2048,11 @@
                     t = y * cosX - z * sinX; z = y * sinX + z * cosX; y = t;
                     t = x * cosY + z * sinY; z = -x * sinY + z * cosY; x = t;
                     t = x * cosZ - y * sinZ; y = x * sinZ + y * cosZ; x = t;
+                    zOut = z / 160;
                     const p = 620 / Math.max(160, 620 + z);
                     bx = cx + x * p; by = cy + y * p;
                 }
-                px[i] = bx; py[i] = by;
+                px[i] = bx; py[i] = by; f.zn[i] = zOut;
             }
             let offX = 0, offY = 0;
             if (magnified) {
@@ -2059,6 +2061,16 @@
                 offX = m.offsetX; offY = m.offsetY;
             }
             for (let i = 0; i < n; i++) { sx[i] = px[i] * scale + offX; sy[i] = py[i] * scale + offY; hl[i] = isBeatHighlighted(ref[i]) ? 1 : 0; }
+            // Fade (same rule as classic: by list distance from the selected beat, or the last beat), in 8 steps so strokes still batch
+            const fadeOn = (state.fadeEnabled || magnified) && n > 1, fl = f.fl || (f.fl = new Uint8Array(n));
+            if (fadeOn) {
+                const sel0 = f.ids.get(state.selectedBeatId), focus = sel0 === undefined ? n - 1 : sel0, span = Math.max(1, n - 1);
+                for (let i = 0; i < n; i++) {
+                    const nd = Math.min(1, Math.abs(focus - i) / Math.max(6, span * 0.65)), al = Math.max(0.14, 1 - Math.pow(nd, 0.85) * 0.86);
+                    fl[i] = Math.round((al - 0.14) / 0.86 * 7);
+                }
+            } else fl.fill(7);
+            const FADE = [0, 1, 2, 3, 4, 5, 6, 7].map((l) => 0.14 + l / 7 * 0.86);
             f.scale = scale; f.offX = offX; f.offY = offY; f.viewport = viewport;
             const lw = state.lineWidthScale, monoFont = "'Share Tech Mono', monospace", is15th = state.theme === "2023-15th", markerScale = getMagnifyMarkerScale(scale);
             const projectPt = (x, y, idx, count) => { const p = project3DPoint(x, y, idx, count, plot); return { px: p.px * scale + offX, py: p.py * scale + offY, zNorm: p.zNorm }; };
@@ -2091,7 +2103,7 @@
                 if (Math.max(x0, x1) < viewport.left - slack || Math.min(x0, x1) > viewport.right + slack || Math.max(y0, y1) < viewport.top - slack || Math.min(y0, y1) > viewport.bottom + slack) continue;
                 if (b === selIdx || a === selIdx || (story && getStoryBaseName(ref[a].title) === story && getStoryBaseName(ref[b].title) === story)) { special.push(s); continue; }
                 const k = kind[b], dash = (k & 4) ? 2 : ((k & 1) || (k & 2) || (k & 8)) ? 1 : 0;
-                const code = (f.cidx[b] * 4 + dash) * 4 + ((k & 1) ? 2 : 0) + (hl[b] ? 1 : 0);
+                const code = ((f.cidx[b] * 4 + dash) * 4 + ((k & 1) ? 2 : 0) + (hl[b] ? 1 : 0)) * 8 + fl[b];
                 let arr = buckets.get(code); if (!arr) buckets.set(code, arr = []); arr.push(s);
             }
             const visibleSegs = special.length + [...buckets.values()].reduce((m, v) => m + v.length, 0);
@@ -2105,41 +2117,63 @@
                 P[0].px = i0 >= 0 ? sx[i0] : sx[a] - (sx[b] - sx[a]); P[0].py = i0 >= 0 ? sy[i0] : sy[a] - (sy[b] - sy[a]);
                 P[1].px = sx[a]; P[1].py = sy[a]; P[2].px = sx[b]; P[2].py = sy[b];
                 P[3].px = i3 >= 0 ? sx[i3] : sx[b] + (sx[b] - sx[a]); P[3].py = i3 >= 0 ? sy[i3] : sy[b] + (sy[b] - sy[a]);
-                const chord = Math.hypot(sx[b] - sx[a], sy[b] - sy[a]), steps = chord < 14 ? 3 : Math.min(24, Math.max(6, Math.ceil(chord / 7)));
+                const chord = Math.hypot(sx[b] - sx[a], sy[b] - sy[a]), steps = chord < 14 ? 3 : gfxLow ? Math.min(8, Math.max(4, Math.ceil(chord / 18))) : Math.min(24, Math.max(6, Math.ceil(chord / 7)));
                 for (let q = 1; q <= steps; q++) { const sp = evalCentripetalCatmullRom(P[0], P[1], P[2], P[3], q / steps); ctx.lineTo(sp.px, sp.py); }
             };
-            // Dashed strokes are the costly part of painting (about 3x). With many segments in view they are drawn solid and fainter; dashes return as you zoom in.
-            const DASHES = [[], [6, 3], [2.5, 4.5]], useDash = visibleSegs <= 2500;
+            // Dashed strokes are the costly part of painting (about 3x), so they go solid and fainter only in the existing draft mode (while a slider or dial is moving on a slow machine).
+            const DASHES = [[], [6, 3], [2.5, 4.5]], useDash = !gfxLow;
             buckets.forEach((list, code) => {
-                const wide = code & 2, hlit = code & 1, dash = (code >> 2) & 3, c = code >> 4;
-                ctx.setLineDash(useDash ? DASHES[dash] : []); ctx.strokeStyle = f.colors[c]; ctx.globalAlpha = (hlit ? 0.95 : 0.16) * (!useDash && dash ? 0.6 : 1); ctx.lineWidth = (wide ? 2.2 : 2.8) * lw;
+                const fv = FADE[code & 7], base = code >> 3, wide = base & 2, hlit = base & 1, dash = (base >> 2) & 3, c = base >> 4;
+                ctx.setLineDash(useDash ? DASHES[dash] : []); ctx.strokeStyle = f.colors[c]; ctx.globalAlpha = (hlit ? 0.95 : 0.16) * fv * (!useDash && dash ? 0.6 : 1); ctx.lineWidth = (wide ? 2.2 : 2.8) * lw;
                 ctx.beginPath(); list.forEach(tracePath); ctx.stroke();
             });
             special.forEach((s) => {
                 const a = segFrom[s], b = segTo[s], isStory = story && getStoryBaseName(ref[a].title) === story && getStoryBaseName(ref[b].title) === story, k = kind[b];
                 ctx.save();
-                ctx.globalAlpha = isStory ? 1 : (hl[b] ? 0.95 : 0.16); ctx.strokeStyle = isStory ? "#fbbf24" : f.colors[f.cidx[b]];
+                ctx.globalAlpha = isStory ? 1 : (hl[b] ? 0.95 : 0.16) * FADE[fl[b]]; ctx.strokeStyle = isStory ? "#fbbf24" : f.colors[f.cidx[b]];
                 ctx.lineWidth = (isStory ? 3.6 : 3.2) * lw;
                 if (isStory) { ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12; }
                 ctx.setLineDash(DASHES[(k & 4) ? 2 : ((k & 1) || (k & 2) || (k & 8)) ? 1 : 0]);
                 ctx.beginPath(); tracePath(s); ctx.stroke(); ctx.restore();
             });
             ctx.setLineDash([]);
-            // Dots, one batched fill per colour; regeneration beats get a larger yellow dot
-            const r = Math.max(1.4, 2.2 * markerScale);
-            for (let c = 0; c < f.colors.length; c++) {
-                ctx.beginPath();
-                for (let i = 0; i < n; i++) {
-                    if (f.cidx[i] !== c) continue;
-                    const x = sx[i], y = sy[i];
-                    if (x < viewport.left - 8 || x > viewport.right + 8 || y < viewport.top - 8 || y > viewport.bottom + 8) continue;
-                    ctx.rect(x - r, y - r, r * 2, r * 2);
+            // Nodes: classic look (outlined circle, hollow for untelevised, larger yellow for regeneration), stamped from small cached sprites, one per colour, kind and size.
+            // Draft mode draws plain batched dots. Alpha is dim for non-highlighted beats and follows the fade level.
+            const nodeR = 5.2 * markerScale, outline = is15th ? "#000000" : "#ffffff", zn = f.zn;
+            if (gfxLow) {
+                const r = Math.max(1.4, 2.2 * markerScale);
+                for (let c = 0; c < f.colors.length; c++) {
+                    ctx.beginPath();
+                    for (let i = 0; i < n; i++) {
+                        if (f.cidx[i] !== c) continue;
+                        const x = sx[i], y = sy[i];
+                        if (x < viewport.left - 8 || x > viewport.right + 8 || y < viewport.top - 8 || y > viewport.bottom + 8) continue;
+                        ctx.rect(x - r, y - r, r * 2, r * 2);
+                    }
+                    ctx.fillStyle = f.colors[c]; ctx.globalAlpha = 1; ctx.fill();
                 }
-                ctx.fillStyle = f.colors[c]; ctx.globalAlpha = 1; ctx.fill();
-            }
-            for (let i = 0; i < n; i++) {
-                if (!(kind[i] & 16)) continue;
-                ctx.beginPath(); ctx.arc(sx[i], sy[i], 6.2 * markerScale, 0, Math.PI * 2); ctx.fillStyle = "#fde047"; ctx.fill(); ctx.strokeStyle = is15th ? "#000000" : "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke();
+            } else {
+                const dpr = window.devicePixelRatio || 1, cache = f.sprites || (f.sprites = new Map());
+                const sprite = (c, untel, regen, sizeQ) => {
+                    const key = c + "|" + untel + "|" + regen + "|" + sizeQ + "|" + markerScale + "|" + outline + "|" + dpr;
+                    let sp = cache.get(key); if (sp) return sp;
+                    const rad = (regen ? 6.2 : 5.2) * markerScale * (0.75 + sizeQ * 0.1), box = Math.ceil((rad + 2) * 2), cv = document.createElement("canvas");
+                    cv.width = Math.ceil(box * dpr); cv.height = Math.ceil(box * dpr);
+                    const g = cv.getContext("2d"); g.scale(dpr, dpr); g.beginPath(); g.arc(box / 2, box / 2, rad, 0, Math.PI * 2);
+                    g.fillStyle = untel ? "#070b14" : (regen ? "#fde047" : f.colors[c]); g.fill();
+                    g.strokeStyle = untel ? f.colors[c] : outline; g.lineWidth = untel ? 2.0 : 1.2; g.stroke();
+                    if (cache.size > 4000) cache.clear();
+                    cache.set(key, sp = { cv, box }); return sp;
+                };
+                for (let i = 0; i < n; i++) {
+                    const x = sx[i], y = sy[i];
+                    if (x < viewport.left - 14 || x > viewport.right + 14 || y < viewport.top - 14 || y > viewport.bottom + 14) continue;
+                    const k = kind[i], regen = (k & 16) ? 1 : 0, sizeQ = three ? Math.max(0, Math.min(5, Math.round((Math.max(0.75, 1 - zn[i] * 0.22) - 0.75) / 0.1))) : 2;
+                    const sp = sprite(f.cidx[i], ref[i].category === "untelevised" ? 1 : 0, regen, sizeQ);
+                    ctx.globalAlpha = (hl[i] ? 1 : 0.18) * FADE[fl[i]];
+                    ctx.drawImage(sp.cv, x - sp.box / 2, y - sp.box / 2, sp.box, sp.box);
+                }
+                ctx.globalAlpha = 1;
             }
             // Highlights: selected, hovered, story and search matches (classic colours)
             const spot = (k, fill, stroke, radius) => {
@@ -2184,7 +2218,7 @@
                 ctx.restore();
             }
             ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillStyle = "rgba(226,232,240,0.85)"; ctx.textAlign = "left"; ctx.textBaseline = "top";
-            ctx.fillText("Fast overview (prototype) · fade, arrows, tour and portraits not yet · ⚡ returns to classic", viewport.left + 8, viewport.top + 6);
+            ctx.fillText("Fast overview (prototype) · arrows, tour and portraits not yet · ⚡ returns to classic", viewport.left + 8, viewport.top + 6);
             ctx.restore();
             state.renderedNodes = []; state.trajectorySegments = [];
             graphHitViewport = { width, height, markerScale: 1 };

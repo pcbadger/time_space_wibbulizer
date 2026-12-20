@@ -38,6 +38,12 @@ with sync_playwright() as p:
         state.selectedBeatId = fastOverview.ref[100].beatId; state.highlightedStoryName = getStoryBaseName(fastOverview.ref[100].title); resizeAndRender();
         state.searchIds = new Set([fastOverview.ref[50].beatId]); resizeAndRender(); state.searchIds = null; state.highlightedStoryName = null; state.companionFilter = 'all'; resizeAndRender(); state.companionFilter = 'none'; resizeAndRender(); }""")
     check("curves, labels, highlights and companion lines draw without errors", not errs)
+    # Fade (classic rule: distance from the selected beat) and outlined node sprites
+    pg.evaluate("state.fadeEnabled = true; state.selectedBeatId = fastOverview.ref[2000].beatId; state.threeDMode = true; resizeAndRender();")
+    fl = pg.evaluate("Array.from(new Set(fastOverview.fl))")
+    check("fade gives several levels, full at the selected beat (%s)" % fl, len(fl) >= 4 and pg.evaluate("fastOverview.fl[2000]") == 7 and pg.evaluate("fastOverview.fl[0]") < 7)
+    check("nodes are drawn from outlined sprites (not draft squares)", pg.evaluate("fastOverview.sprites.size") > 5 and not errs)
+    pg.evaluate("state.fadeEnabled = false; state.threeDMode = false; state.selectedBeatId = null; resizeAndRender();")
     # Colour parity with classic (rainbow: >256 colours, and a branch beat shifting later indices)
     pg.evaluate("state.showRainbow = true; resizeAndRender();")
     bad = pg.evaluate("""() => { const f = fastOverview, list = getFilteredBeats().slice(0, state.visibleCount); let bad = 0;
