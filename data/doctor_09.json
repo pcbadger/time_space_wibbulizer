@@ -12799,9 +12799,7 @@
       "event": "Moves to same time & place on Divergent Earth; Reapers attack",
       "note": "Saving Pete fractures time into a divergent Earth (Band -1.120) at Powell Estate, Nov 7, 1987, besieged by Reapers.",
       "category": "tv",
-      "flags": [
-        "variant"
-      ],
+      "flags": [],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
       "v2": {
@@ -12816,9 +12814,12 @@
         "masterRow": "Ninth Doctor #105",
         "masterGroup": "Ninth Doctor",
         "sceneLabel": "2. Divergent Earth — Reapers Paradox 1987",
+        "cls_divergentTimeline": "true",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "flags",
+          "v2.cls_divergentTimeline"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "day",
@@ -12829,9 +12830,11 @@
         "orderRating": "high",
         "btId": "BT-004790",
         "classes": {
+          "divergentTimeline": true,
           "spinoff": false
         },
         "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },

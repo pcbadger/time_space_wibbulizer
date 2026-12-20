@@ -1891,8 +1891,7 @@
       "note": "The Trickster erases Sarah Jane from 1964, leaving Andrea Yates in Bannerman Road and an asteroid hurtling toward Earth (Band -01).",
       "category": "spinoff",
       "flags": [
-        "spinoff",
-        "variant"
+        "spinoff"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -1910,6 +1909,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat SPIN-SJA-104",
         "newBeat": true,
+        "cls_divergentTimeline": "true",
+        "corrected": [
+          "flags",
+          "v2.cls_divergentTimeline"
+        ],
         "pass2Cast": "fan wiki | listing: Whatever Happened to Sarah Jane? (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3844022; match: title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "month",
@@ -1917,9 +1921,11 @@
         "placement": "deliberate",
         "btId": "BT-006856",
         "classes": {
+          "divergentTimeline": true,
           "spinoff": true
         },
         "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: spinoff flag on a beat of the story"
         }
       },

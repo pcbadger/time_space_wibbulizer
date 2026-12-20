@@ -289,8 +289,7 @@
       "note": "Enigmatic Telos novella featuring an alternate/amnesiac incarnation of the Doctor (Band -01).",
       "category": "novel",
       "flags": [
-        "novel",
-        "variant"
+        "novel"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -308,9 +307,12 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-4-COL",
         "sceneLabel": "Telos Novella #11 — Unbound / Alt",
+        "cls_divergentTimeline": "true",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "flags",
+          "v2.cls_divergentTimeline"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -320,9 +322,11 @@
         "timelineIndex": 4,
         "btId": "BT-001846",
         "classes": {
+          "divergentTimeline": true,
           "spinoff": false
         },
         "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
@@ -3353,9 +3357,7 @@
       "event": "Shows Sarah Jane devastated alternate 1980 Earth",
       "note": "Travels to devastated alternate Earth of 1980 (Band -01).",
       "category": "tv",
-      "flags": [
-        "variant"
-      ],
+      "flags": [],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
       "v2": {
@@ -3370,9 +3372,12 @@
         "masterRow": "Fourth Doctor #61",
         "masterGroup": "Fourth Doctor",
         "sceneLabel": "2. Devastated Alternate Earth 1980",
+        "cls_divergentTimeline": "true",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "flags",
+          "v2.cls_divergentTimeline"
         ],
         "pass2Cast": "fan wiki | listing: Pyramids of Mars (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3860314; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
@@ -3388,9 +3393,11 @@
         "orderRating": "high",
         "btId": "BT-001907",
         "classes": {
+          "divergentTimeline": true,
           "spinoff": false
         },
         "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
@@ -30550,8 +30557,7 @@
       "note": "Borusa's Time Scoop misfire creates a brief divergent time eddy on the River Cam before returning to regular Cambridge (Band -03).",
       "category": "tv",
       "flags": [
-        "tv",
-        "variant"
+        "tv"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -30569,8 +30575,11 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat MD-4-S20",
         "multiDoctorStory": true,
+        "cls_divergentTimeline": "true",
         "corrected": [
-          "title"
+          "title",
+          "flags",
+          "v2.cls_divergentTimeline"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -30583,9 +30592,11 @@
         "orderRating": "high",
         "btId": "BT-000517",
         "classes": {
+          "divergentTimeline": true,
           "spinoff": false
         },
         "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },

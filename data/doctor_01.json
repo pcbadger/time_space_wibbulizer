@@ -1134,6 +1134,77 @@
       "mainlineOrder": 21
     },
     {
+      "id": "NEW-1-157",
+      "doctor": "1st Doctor",
+      "series": "1st Doctor",
+      "era": "Doctor Who: Legacy",
+      "title": "Sonic Adventure",
+      "location": "Parallel timeline — TARDIS quest (destinations unspecified)",
+      "year": 1964.5,
+      "yearLabel": "~1964.5 (variant home-time proxy)",
+      "y": -0.51,
+      "transit": "vortex",
+      "friends": "Captain Jack Harkness, Mickey Smith, Jo Grant, River Song",
+      "event": "First Doctor leads fixed team to recover sonic devices scattered by the Masters.",
+      "note": "Supplied article confirms fixed team for first six levels and First Doctor’s signet ring; Bruce Master main enemy. Prior variant classification retained, band −01 per owner ruling on divergent timelines. Individual destinations, actual dates and branch origin unknown. numeric proxy retained for plotting only. No optional playable roster members inferred. | Variant plotting proxy only; actual dates, destinations and branch origin unknown.",
+      "category": "game",
+      "flags": [
+        "game",
+        "year-placeholder",
+        "location-unconfirmed",
+        "cast-reviewed",
+        "coordinate-estimate",
+        "journey-review",
+        "date-estimate",
+        "chronology-estimate",
+        "location-candidate"
+      ],
+      "plotScope": "main: brief excursion into a divergent timeline",
+      "afterTV": "The Massacre interlude",
+      "confidence": "inferred",
+      "dateConfidence": "low",
+      "locationConfidence": "low",
+      "v2": {
+        "masterRow": "First Doctor #39",
+        "masterGroup": "First Doctor",
+        "masterOrder": 21,
+        "media": "Interactive",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "NEW-1-157"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat NEW-1-157",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat NEW-1-157",
+        "multiDoctorStory": true,
+        "cls_divergentTimeline": "true",
+        "corrected": [
+          "flags",
+          "plotScope",
+          "v2.cls_divergentTimeline"
+        ],
+        "sceneAnalysis": "scene (located in the wiki plot or the text)",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 22,
+        "timelineIndex": 1,
+        "btId": "BT-000938",
+        "classes": {
+          "divergentTimeline": true,
+          "spinoff": false
+        },
+        "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "mainlineOrder": 22,
+      "storyId": "DW-00394"
+    },
+    {
       "id": "MD-1-STREP",
       "doctor": "1st Doctor",
       "series": "1st Doctor",
@@ -3380,6 +3451,67 @@
       "flags": [],
       "mainlineOrder": 61,
       "storyId": "DW-00044"
+    },
+    {
+      "id": "COM-CM01-0034-02",
+      "doctor": "1st Doctor",
+      "series": "1st Doctor",
+      "era": "Variant • Black Guardian altered history",
+      "title": "Time & Time Again",
+      "location": "Parallel Earth — altered London alleyway",
+      "year": 1963,
+      "yearLabel": "1963 CE (altered timeline)",
+      "y": -0.45,
+      "friends": "Susan Foreman; The White Guardian",
+      "event": "Seventh Doctor saves the First Doctor from a Dalek and retrieves his TARDIS instruction manual.",
+      "note": "Timeline summary identifies London encounter and date; Susan’s presence at this particular encounter unverified. Other altered-timeline scenes require panel review. | Seventh Doctor rescues First from Dalek in London; synopsis does not establish Susan present in this scene. | User-supplied synopsis describes First Doctor alone in alley, talking about Susan; she is not shown in this encounter, but overall travelling crew not established. Altered-history scene, not ordinary mainline visit; no established First Doctor journey linking to restored Gallifrey departure. | User confirms Susan as sole companion for both scenes. | Two distinct scenes retained, not continuous travel; user-provided synopsis establishes restored Gallifrey and altered London.",
+      "category": "comic",
+      "plotScope": "main: brief excursion into a divergent timeline",
+      "afterTV": "Before An Unearthly Child",
+      "confidence": "inferred",
+      "dateConfidence": "medium",
+      "locationConfidence": "medium",
+      "v2": {
+        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
+        "sourceIds": [
+          "COM-CM01-0034-02"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat COM-CM01-0034-02",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat COM-CM01-0034-02",
+        "masterRow": "First Doctor #74",
+        "masterGroup": "First Doctor",
+        "sceneLabel": "2. Altered London",
+        "cls_divergentTimeline": "true",
+        "corrected": [
+          "title",
+          "v2.sceneLabel",
+          "plotScope",
+          "v2.cls_divergentTimeline"
+        ],
+        "sceneAnalysis": "story level (scene not located)",
+        "monstersBasis": "story level (scene not located); page: Time & Time Again (comic story); text: none",
+        "pass6Cast": "The Black Guardian added (story level (scene not located); page: Time & Time Again (comic story); text: none); The White Guardian added (story level (scene not located); page: Time & Time Again (comic story); text: none)",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "timelineBase": 62,
+        "timelineIndex": 1,
+        "btId": "BT-000029",
+        "classes": {
+          "divergentTimeline": true,
+          "spinoff": false
+        },
+        "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "monsters": "Daleks; Cybermen; Ice Warriors; Draconians; Sontarans; Silurians; Sea Devils; Zygons; Time Lords",
+      "foes": "The Black Guardian",
+      "mainlineOrder": 62,
+      "storyId": "DW-00010"
     },
     {
       "id": "NEW-1-089",
@@ -7841,8 +7973,7 @@
       "note": "First setting of The Time Travellers: the TARDIS crew arrives in a war-torn divergent 2006 London (Band -01). | y -1.18 → -0.18 (parallel Earth: shift legacy value up one step).",
       "category": "novel",
       "flags": [
-        "novel",
-        "variant"
+        "novel"
       ],
       "plotScope": "main: visited divergent world",
       "storyId": "DW-00111",
@@ -7872,9 +8003,12 @@
         "dateSource": "JSON beat PDA-73a",
         "notes": "3 JSON beats for this story; values from the first",
         "sceneLabel": "1. Divergent War-Torn London — 2006",
+        "cls_divergentTimeline": "true",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "flags",
+          "v2.cls_divergentTimeline"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
@@ -7885,9 +8019,11 @@
         "timelineIndex": 1,
         "btId": "BT-000300",
         "classes": {
+          "divergentTimeline": true,
           "spinoff": false
         },
         "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
@@ -13528,6 +13664,140 @@
       "mainlineOrder": 236
     },
     {
+      "id": "AUD-1-065",
+      "doctor": "1st Doctor",
+      "series": "1st Doctor",
+      "era": "Audio • Boxset (Nov 2019)",
+      "title": "Daughter of the Gods",
+      "location": "Kiria City, Urbinia (alternate reality)",
+      "year": -184,
+      "yearLabel": "~-184 (interpolated)",
+      "y": -0.7,
+      "transit": "vortex",
+      "friends": "Steven Taylor, Katarina",
+      "event": "TARDIS lands in a dangerous reality where several Doctors and companions meet",
+      "note": "Setting is an alternate reality; band and year are judgement calls Year chained from the previous story in timeline order. | Setting per story page: Kiria City, Urbinia, 41st century, alternate timeline; First and Second Doctor beats are separate, companions with their own Doctor. | Owner: Kiria City is regular space in divergent timeline; parallel-world band -01.",
+      "category": "audio",
+      "flags": [
+        "audio",
+        "year-interpolated",
+        "year-placeholder"
+      ],
+      "plotScope": "main: brief excursion into a divergent timeline",
+      "afterTV": "The Myth Makers",
+      "confidence": "inferred",
+      "dateConfidence": "low",
+      "locationConfidence": "medium",
+      "v2": {
+        "masterRow": "First Doctor #263",
+        "masterGroup": "First Doctor",
+        "masterOrder": 230,
+        "media": "Audio",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "AUD-1-065"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat AUD-1-065",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat AUD-1-065",
+        "mergedFootnoteFrom": "Daughter of the Gods",
+        "cls_divergentTimeline": "true",
+        "corrected": [
+          "title",
+          "v2.media",
+          "v2.mergedFootnoteFrom",
+          "plotScope",
+          "v2.cls_divergentTimeline"
+        ],
+        "sceneAnalysis": "story level (scene not located)",
+        "monstersBasis": "story level (scene not located); page: Daughter of the Gods (audio story); text: none",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "timelineBase": 237,
+        "timelineIndex": 1,
+        "btId": "BT-000945",
+        "classes": {
+          "divergentTimeline": true,
+          "spinoff": false
+        },
+        "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "monsters": "Daleks",
+      "mainlineOrder": 237,
+      "storyId": "DW-00396"
+    },
+    {
+      "id": "AUD-1-065/r264Firs",
+      "doctor": "1st Doctor",
+      "series": "1st Doctor",
+      "era": "Audio • Boxset (Nov 2019)",
+      "title": "Daughter of the Gods",
+      "location": "Kiria City, Urbinia (alternate reality)",
+      "year": -184,
+      "yearLabel": "~-184 (interpolated)",
+      "y": -0.7,
+      "transit": "vortex",
+      "friends": "Steven Taylor, Katarina",
+      "event": "TARDIS lands in a dangerous reality where several Doctors and companions meet",
+      "note": "Setting is an alternate reality; band and year are judgement calls Year chained from the previous story in timeline order. | Setting per story page: Kiria City, Urbinia, 41st century, alternate timeline; First and Second Doctor beats are separate, companions with their own Doctor. | Owner: Kiria City is regular space in divergent timeline; parallel-world band -01.",
+      "category": "audio",
+      "flags": [
+        "audio",
+        "year-interpolated",
+        "year-placeholder"
+      ],
+      "plotScope": "main: brief excursion into a divergent timeline",
+      "afterTV": "The Myth Makers",
+      "confidence": "inferred",
+      "dateConfidence": "low",
+      "locationConfidence": "medium",
+      "v2": {
+        "masterRow": "First Doctor #264",
+        "masterGroup": "First Doctor",
+        "masterOrder": 231,
+        "media": "Audio",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "AUD-1-065"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat AUD-1-065",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat AUD-1-065",
+        "multiDoctorStory": true,
+        "cls_divergentTimeline": "true",
+        "corrected": [
+          "plotScope",
+          "v2.cls_divergentTimeline"
+        ],
+        "sceneAnalysis": "scene (located in the wiki plot or the text)",
+        "monstersBasis": "scene (located in the wiki plot or the text); page: Daughter of the Gods (audio story); text: none",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 238,
+        "timelineIndex": 1,
+        "btId": "BT-000946",
+        "classes": {
+          "divergentTimeline": true,
+          "spinoff": false
+        },
+        "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "monsters": "Daleks",
+      "mainlineOrder": 238,
+      "storyId": "DW-00396"
+    },
+    {
       "id": "18",
       "doctor": "1st Doctor",
       "series": "1st Doctor",
@@ -16196,6 +16466,72 @@
       "monsters": "Daleks; Zarbi",
       "mainlineOrder": 285,
       "storyId": "DW-00217"
+    },
+    {
+      "id": "NEW-1-016",
+      "doctor": "1st Doctor",
+      "series": "1st Doctor",
+      "era": "The Shakespeare Notebooks (2014)",
+      "title": "Troilus and Cressida",
+      "location": "Earth — Troy, Anatolia",
+      "year": -1184,
+      "yearLabel": "Trojan War (copied from The Myth Makers)",
+      "y": 6.38,
+      "transit": "vortex",
+      "friends": "Steven Taylor, Vicki Pallister",
+      "event": "Reimagined play featuring the First Doctor",
+      "note": "Variant; reconcile with The Myth Makers. No independent travel. | Medium-confidence cast deduction; variant, not verified co-location.",
+      "category": "short",
+      "flags": [
+        "short",
+        "cast-estimate",
+        "chronology-estimate"
+      ],
+      "plotScope": "main: brief excursion into a divergent timeline",
+      "afterTV": "The Myth Makers",
+      "confidence": "inferred",
+      "dateConfidence": "low",
+      "locationConfidence": "medium",
+      "v2": {
+        "masterRow": "First Doctor #354",
+        "masterGroup": "First Doctor",
+        "masterOrder": 262,
+        "media": "Prose",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "NEW-1-016"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat NEW-1-016",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat NEW-1-016",
+        "sceneLabel": "The Shakespeare Notebooks",
+        "cls_divergentTimeline": "true",
+        "corrected": [
+          "title",
+          "v2.sceneLabel",
+          "flags",
+          "plotScope",
+          "v2.cls_divergentTimeline"
+        ],
+        "sceneAnalysis": "whole story",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "timelineBase": 286,
+        "timelineIndex": 1,
+        "btId": "BT-000950",
+        "classes": {
+          "divergentTimeline": true,
+          "spinoff": false
+        },
+        "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "mainlineOrder": 286,
+      "storyId": "DW-00398"
     },
     {
       "id": "AUD-1-075",
@@ -25861,6 +26197,68 @@
       "storyId": "DW-00360"
     },
     {
+      "id": "NEW-1-124",
+      "doctor": "1st Doctor",
+      "series": "1st Doctor",
+      "era": "Titan Comics",
+      "title": "Prologue: The First Doctor",
+      "location": "Altered London — 76 Totter’s Lane",
+      "year": 1963.896,
+      "yearLabel": "~23 November 1963 (alternate timeline)",
+      "y": -0.5,
+      "friends": "Susan Foreman",
+      "event": "Susan finds the Doctor held captive by CyberMondans.",
+      "note": "possible multi-Doctor story, lead? to be checked. | Synopsis establishes altered first episode and site. Ian and Barbara appear outside in silhouette, not yet travelling crew. No branch link until merge. | parallel Earth midpoint; provisional distinct timeline.",
+      "category": "comic",
+      "flags": [
+        "comic",
+        "date-estimate"
+      ],
+      "plotScope": "main: brief excursion into a divergent timeline",
+      "afterTV": "During An Unearthly Child",
+      "confidence": "inferred",
+      "dateConfidence": "low",
+      "locationConfidence": "medium",
+      "v2": {
+        "masterRow": "First Doctor #419",
+        "masterGroup": "First Doctor",
+        "masterOrder": 425,
+        "media": "Comic",
+        "beatSource": "existing JSON beat",
+        "sourceIds": [
+          "NEW-1-124"
+        ],
+        "locationStatus": "existing",
+        "locationSource": "JSON beat NEW-1-124",
+        "dateStatus": "existing",
+        "dateSource": "JSON beat NEW-1-124",
+        "cls_divergentTimeline": "true",
+        "corrected": [
+          "plotScope",
+          "v2.cls_divergentTimeline"
+        ],
+        "sceneAnalysis": "whole story",
+        "monstersBasis": "whole story; page: Prologue: The First Doctor (comic story); text: none",
+        "datePrecision": "day",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "timelineBase": 454,
+        "timelineIndex": 1,
+        "btId": "BT-000952",
+        "classes": {
+          "divergentTimeline": true,
+          "spinoff": false
+        },
+        "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "monsters": "Cyberleader",
+      "mainlineOrder": 454,
+      "storyId": "DW-00400"
+    },
+    {
       "id": "AUD-1-095",
       "doctor": "1st Doctor",
       "series": "1st Doctor",
@@ -28712,68 +29110,6 @@
       "storyId": "DW-00393"
     },
     {
-      "id": "NEW-1-157",
-      "doctor": "1st Doctor",
-      "series": "1st Doctor",
-      "era": "Doctor Who: Legacy",
-      "title": "Sonic Adventure",
-      "location": "Parallel timeline — TARDIS quest (destinations unspecified)",
-      "year": 1964.5,
-      "yearLabel": "~1964.5 (variant home-time proxy)",
-      "y": -0.51,
-      "transit": "vortex",
-      "friends": "Captain Jack Harkness, Mickey Smith, Jo Grant, River Song",
-      "event": "First Doctor leads fixed team to recover sonic devices scattered by the Masters.",
-      "note": "Supplied article confirms fixed team for first six levels and First Doctor’s signet ring; Bruce Master main enemy. Prior variant classification retained, band −01 per owner ruling on divergent timelines. Individual destinations, actual dates and branch origin unknown. numeric proxy retained for plotting only. No optional playable roster members inferred. | Variant plotting proxy only; actual dates, destinations and branch origin unknown.",
-      "category": "game",
-      "flags": [
-        "game",
-        "year-placeholder",
-        "location-unconfirmed",
-        "variant",
-        "cast-reviewed",
-        "coordinate-estimate",
-        "journey-review",
-        "date-estimate",
-        "chronology-estimate",
-        "location-candidate"
-      ],
-      "plotScope": "variant",
-      "afterTV": "The Massacre interlude",
-      "confidence": "inferred",
-      "dateConfidence": "low",
-      "locationConfidence": "low",
-      "v2": {
-        "masterRow": "First Doctor #39",
-        "masterGroup": "First Doctor",
-        "masterOrder": 21,
-        "media": "Interactive",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NEW-1-157"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NEW-1-157",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NEW-1-157",
-        "multiDoctorStory": true,
-        "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 22,
-        "btId": "BT-000938",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "storyId": "DW-00394"
-    },
-    {
       "id": "AUD-1-007",
       "doctor": "1st Doctor",
       "series": "1st Doctor",
@@ -28823,178 +29159,6 @@
         }
       },
       "storyId": "DW-00395"
-    },
-    {
-      "id": "COM-CM01-0034-02",
-      "doctor": "1st Doctor",
-      "series": "1st Doctor",
-      "era": "Variant • Black Guardian altered history",
-      "title": "Time & Time Again",
-      "location": "Parallel Earth — altered London alleyway",
-      "year": 1963,
-      "yearLabel": "1963 CE (altered timeline)",
-      "y": -0.45,
-      "friends": "Susan Foreman; The White Guardian",
-      "event": "Seventh Doctor saves the First Doctor from a Dalek and retrieves his TARDIS instruction manual.",
-      "note": "Timeline summary identifies London encounter and date; Susan’s presence at this particular encounter unverified. Other altered-timeline scenes require panel review. | Seventh Doctor rescues First from Dalek in London; synopsis does not establish Susan present in this scene. | User-supplied synopsis describes First Doctor alone in alley, talking about Susan; she is not shown in this encounter, but overall travelling crew not established. Altered-history scene, not ordinary mainline visit; no established First Doctor journey linking to restored Gallifrey departure. | User confirms Susan as sole companion for both scenes. | Two distinct scenes retained, not continuous travel; user-provided synopsis establishes restored Gallifrey and altered London.",
-      "category": "comic",
-      "plotScope": "variant",
-      "afterTV": "Before An Unearthly Child",
-      "confidence": "inferred",
-      "dateConfidence": "medium",
-      "locationConfidence": "medium",
-      "v2": {
-        "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
-        "sourceIds": [
-          "COM-CM01-0034-02"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat COM-CM01-0034-02",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat COM-CM01-0034-02",
-        "masterRow": "First Doctor #74",
-        "masterGroup": "First Doctor",
-        "sceneLabel": "2. Altered London",
-        "corrected": [
-          "title",
-          "v2.sceneLabel"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: Time & Time Again (comic story); text: none",
-        "pass6Cast": "The Black Guardian added (story level (scene not located); page: Time & Time Again (comic story); text: none); The White Guardian added (story level (scene not located); page: Time & Time Again (comic story); text: none)",
-        "datePrecision": "year",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 62,
-        "btId": "BT-000029",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "monsters": "Daleks; Cybermen; Ice Warriors; Draconians; Sontarans; Silurians; Sea Devils; Zygons; Time Lords",
-      "foes": "The Black Guardian",
-      "storyId": "DW-00010"
-    },
-    {
-      "id": "AUD-1-065",
-      "doctor": "1st Doctor",
-      "series": "1st Doctor",
-      "era": "Audio • Boxset (Nov 2019)",
-      "title": "Daughter of the Gods",
-      "location": "Kiria City, Urbinia (alternate reality)",
-      "year": -184,
-      "yearLabel": "~-184 (interpolated)",
-      "y": -0.7,
-      "transit": "vortex",
-      "friends": "Steven Taylor, Katarina",
-      "event": "TARDIS lands in a dangerous reality where several Doctors and companions meet",
-      "note": "Setting is an alternate reality; band and year are judgement calls Year chained from the previous story in timeline order. | Setting per story page: Kiria City, Urbinia, 41st century, alternate timeline; First and Second Doctor beats are separate, companions with their own Doctor. | Owner: Kiria City is regular space in divergent timeline; parallel-world band -01.",
-      "category": "audio",
-      "flags": [
-        "audio",
-        "year-interpolated",
-        "year-placeholder"
-      ],
-      "plotScope": "variant",
-      "afterTV": "The Myth Makers",
-      "confidence": "inferred",
-      "dateConfidence": "low",
-      "locationConfidence": "medium",
-      "v2": {
-        "masterRow": "First Doctor #263",
-        "masterGroup": "First Doctor",
-        "masterOrder": 230,
-        "media": "Audio",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "AUD-1-065"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat AUD-1-065",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat AUD-1-065",
-        "mergedFootnoteFrom": "Daughter of the Gods",
-        "corrected": [
-          "title",
-          "v2.media",
-          "v2.mergedFootnoteFrom"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: Daughter of the Gods (audio story); text: none",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 237,
-        "btId": "BT-000945",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "monsters": "Daleks",
-      "storyId": "DW-00396"
-    },
-    {
-      "id": "AUD-1-065/r264Firs",
-      "doctor": "1st Doctor",
-      "series": "1st Doctor",
-      "era": "Audio • Boxset (Nov 2019)",
-      "title": "Daughter of the Gods",
-      "location": "Kiria City, Urbinia (alternate reality)",
-      "year": -184,
-      "yearLabel": "~-184 (interpolated)",
-      "y": -0.7,
-      "transit": "vortex",
-      "friends": "Steven Taylor, Katarina",
-      "event": "TARDIS lands in a dangerous reality where several Doctors and companions meet",
-      "note": "Setting is an alternate reality; band and year are judgement calls Year chained from the previous story in timeline order. | Setting per story page: Kiria City, Urbinia, 41st century, alternate timeline; First and Second Doctor beats are separate, companions with their own Doctor. | Owner: Kiria City is regular space in divergent timeline; parallel-world band -01.",
-      "category": "audio",
-      "flags": [
-        "audio",
-        "year-interpolated",
-        "year-placeholder"
-      ],
-      "plotScope": "variant",
-      "afterTV": "The Myth Makers",
-      "confidence": "inferred",
-      "dateConfidence": "low",
-      "locationConfidence": "medium",
-      "v2": {
-        "masterRow": "First Doctor #264",
-        "masterGroup": "First Doctor",
-        "masterOrder": 231,
-        "media": "Audio",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "AUD-1-065"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat AUD-1-065",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat AUD-1-065",
-        "multiDoctorStory": true,
-        "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "monstersBasis": "scene (located in the wiki plot or the text); page: Daughter of the Gods (audio story); text: none",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 238,
-        "btId": "BT-000946",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "monsters": "Daleks",
-      "storyId": "DW-00396"
     },
     {
       "id": "NEW-1-019",
@@ -29053,65 +29217,6 @@
         }
       },
       "storyId": "DW-00397"
-    },
-    {
-      "id": "NEW-1-016",
-      "doctor": "1st Doctor",
-      "series": "1st Doctor",
-      "era": "The Shakespeare Notebooks (2014)",
-      "title": "Troilus and Cressida",
-      "location": "Earth — Troy, Anatolia",
-      "year": -1184,
-      "yearLabel": "Trojan War (copied from The Myth Makers)",
-      "y": 6.38,
-      "transit": "vortex",
-      "friends": "Steven Taylor, Vicki Pallister",
-      "event": "Reimagined play featuring the First Doctor",
-      "note": "Variant; reconcile with The Myth Makers. No independent travel. | Medium-confidence cast deduction; variant, not verified co-location.",
-      "category": "short",
-      "flags": [
-        "short",
-        "variant",
-        "cast-estimate",
-        "chronology-estimate"
-      ],
-      "plotScope": "variant",
-      "afterTV": "The Myth Makers",
-      "confidence": "inferred",
-      "dateConfidence": "low",
-      "locationConfidence": "medium",
-      "v2": {
-        "masterRow": "First Doctor #354",
-        "masterGroup": "First Doctor",
-        "masterOrder": 262,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NEW-1-016"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NEW-1-016",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NEW-1-016",
-        "sceneLabel": "The Shakespeare Notebooks",
-        "corrected": [
-          "title",
-          "v2.sceneLabel"
-        ],
-        "sceneAnalysis": "whole story",
-        "datePrecision": "year",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 286,
-        "btId": "BT-000950",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "storyId": "DW-00398"
     },
     {
       "id": "NEW-1-015",
@@ -29175,59 +29280,6 @@
       },
       "monsters": "Rutans",
       "storyId": "DW-00399"
-    },
-    {
-      "id": "NEW-1-124",
-      "doctor": "1st Doctor",
-      "series": "1st Doctor",
-      "era": "Titan Comics",
-      "title": "Prologue: The First Doctor",
-      "location": "Altered London — 76 Totter’s Lane",
-      "year": 1963.896,
-      "yearLabel": "~23 November 1963 (alternate timeline)",
-      "y": -0.5,
-      "friends": "Susan Foreman",
-      "event": "Susan finds the Doctor held captive by CyberMondans.",
-      "note": "possible multi-Doctor story, lead? to be checked. | Synopsis establishes altered first episode and site. Ian and Barbara appear outside in silhouette, not yet travelling crew. No branch link until merge. | parallel Earth midpoint; provisional distinct timeline.",
-      "category": "comic",
-      "flags": [
-        "comic",
-        "date-estimate"
-      ],
-      "plotScope": "variant",
-      "afterTV": "During An Unearthly Child",
-      "confidence": "inferred",
-      "dateConfidence": "low",
-      "locationConfidence": "medium",
-      "v2": {
-        "masterRow": "First Doctor #419",
-        "masterGroup": "First Doctor",
-        "masterOrder": 425,
-        "media": "Comic",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NEW-1-124"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NEW-1-124",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NEW-1-124",
-        "sceneAnalysis": "whole story",
-        "monstersBasis": "whole story; page: Prologue: The First Doctor (comic story); text: none",
-        "datePrecision": "day",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 454,
-        "btId": "BT-000952",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "monsters": "Cyberleader",
-      "storyId": "DW-00400"
     },
     {
       "id": "AUD-1-101",
