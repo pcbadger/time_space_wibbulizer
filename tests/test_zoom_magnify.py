@@ -39,6 +39,13 @@ with sync_playwright() as p:
     pg.click("#btnZoomJourney"); pg.wait_for_timeout(500)
     check("re-entering the journey remembers the zoom lever (30 of 80)", read()["value"] == "30", read())
     pg.click("#btnZoomJourney"); pg.wait_for_timeout(300)
+    # Chas, round 363: RESET on the ordinary graph clears the remembered zoom lever too
+    pg.click("#btnZoomJourney"); pg.wait_for_timeout(400); set_lever(30); pg.click("#btnZoomJourney"); pg.wait_for_timeout(300)
+    pg.click("#btnResetFocus"); pg.wait_for_timeout(200)
+    pg.click("#btnZoomJourney"); pg.wait_for_timeout(500)
+    r = read()
+    check("RESET between journeys clears the remembered zoom lever (back to 100%)", r["value"] == "1" and r["out"] == "100%", r)
+    pg.click("#btnZoomJourney"); pg.wait_for_timeout(300)
     check("no JavaScript errors", not errs, errs[:2])
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)
