@@ -47,7 +47,7 @@ Read [the proposal](proposal/graph_lord_migration_proposal_v1.md) **from the top
 | `reference/eyespider_sample_reference_table.md` | Earlier reference-list sample / example table |
 | `reference/doctor_who_seasons_1_3_episode_titles.csv` | Supplemental episode-title reference |
 | `pilot/fifth_doctor_migration_pilot.py` | Read-only stdlib Python triage prototype |
-| `pilot/test_fifth_doctor_migration_pilot.py` | Eight unit/integration tests |
+| `pilot/test_fifth_doctor_migration_pilot.py` | Eight unit/integration tests (the folder has 22 documentation and reference files plus these two Python files) |
 | `pilot/README_migration_pilot.md` | Original pilot bundle readme and reproducibility notes |
 
 ## Reproduce the pilot
@@ -55,7 +55,7 @@ Read [the proposal](proposal/graph_lord_migration_proposal_v1.md) **from the top
 From the repository root, with Python 3:
 
 ```bash
-python -m unittest -v migration_plan/pilot/test_fifth_doctor_migration_pilot.py
+python -m unittest discover -s migration_plan/pilot -v
 python migration_plan/pilot/fifth_doctor_migration_pilot.py \
   migration_plan/reference/eyespider_complete_adventures.csv \
   data/doctor_05.json --out /tmp/graph_lord_fifth_audit
@@ -68,7 +68,7 @@ cd migration_plan/pilot
 python -m unittest -v test_fifth_doctor_migration_pilot.py
 ```
 
-**Reproducibility note:** the original 520-record analysis was run in memory against the connected GitHub editor branch. The standalone script had eight tests passing against a synthetic fixture; it had **not** been executed end-to-end against a locally exported 520-record snapshot at the time of the proposal. Re-running on this branch's inherited JSON may differ if the editor branch was updated before branch creation.
+**Reproducibility note:** the 520 figure is a historical editor snapshot (December 2026, before later splits, drops and ID work); `data/doctor_05.json` on main now has 476 beats with 476 distinct legacy IDs. The pilot leaves new IDs unset and does not carry through the current `storyId` or `v2.btId`, so its output is for candidate review only. The original 520-record analysis was run in memory against the connected GitHub editor branch. The standalone script had eight tests passing against a synthetic fixture; it had **not** been executed end-to-end against a locally exported 520-record snapshot at the time of the proposal. Re-running on this branch's inherited JSON may differ if the editor branch was updated before branch creation.
 
 ## Review and authority
 
