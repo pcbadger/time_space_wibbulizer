@@ -1982,35 +1982,53 @@
             window.GraphLordZoom?.refresh();
         }
 
-        // Overview renderer prototype (The Dude, 20 Dec 2026): the Doctor line only, drawn from flat arrays with batched strokes, for comparing against the classic
-        // renderer. Same projection maths (symlog time, focal warps, 3D rotation, magnify). No tooltips or hit testing yet. state.overviewMode: "classic" | "fast".
-                const fastOverview = { key: null, n: 0, xr: null, yr: null, colors: [], links: null, ids: null, px: null, py: null, ms: 0, frames: 0 };
+        // Overview renderer prototype (The Dude, 20 Dec 2026): flat arrays and batched strokes, for comparing against the classic renderer. Same projection maths
+        // (symlog time, focal warps, 3D rotation, magnify), the same segment routing (mainline, branches, variants, echoes), dashes, curves, highlights and labels.
+        // Not yet: fade by distance, direction arrows, the tour pulse, portraits, companion branch nodes. state.overviewMode: "classic" | "fast".
+        const fastOverview = { key: null, n: 0, ms: 0, frames: 0 };
         function fastOverviewBuild(beats) {
             const { minYear, maxYear } = getDomainBounds();
             const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
-            const main = beats.map((b, i) => [b, i]).filter(([b]) => !b.branchId && !b.isVariant && !b.isEcho);
-            const n = main.length, zr = new Float32Array(n), xr = new Float32Array(n), yr = new Float32Array(n), link = new Int32Array(n).fill(-1), cidx = new Uint16Array(n), ref = new Array(n);
-            const palette = [], palIdx = new Map(); const ids = new Map();
-            let last = -1, lastSeries = null;
-            main.forEach(([b, i], k) => {
-                zr[k] = i / Math.max(1, beats.length - 1);
-                xr[k] = (symlogTransform(b.year) - minLog) / (maxLog - minLog);
-                yr[k] = Math.max(0, Math.min(1, (wobbleY(b) - MIN_SPACE_Y) / SPACE_SPAN));
-                const col = getBeatColor(b, i, beats.length);   // classic indexes colours by position in the whole visible list (Chas, round on PR 101)
+            const n = beats.length, xr = new Float32Array(n), yr = new Float32Array(n), zr = new Float32Array(n), cidx = new Uint16Array(n);
+            const prev = new Int32Array(n).fill(-1), kind = new Uint8Array(n), ref = beats.slice(), ids = new Map(), palette = [], palIdx = new Map();
+            beats.forEach((b, i) => { if (b.beatId) ids.set(b.beatId, i); });
+            let lastMain = -1; const lastBranch = new Map(); const ser = (b) => b.series || b.doctor;
+            for (let i = 0; i < n; i++) {
+                const b = beats[i];
+                xr[i] = (symlogTransform(b.year) - minLog) / (maxLog - minLog);
+                yr[i] = Math.max(0, Math.min(1, (wobbleY(b) - MIN_SPACE_Y) / SPACE_SPAN));
+                zr[i] = i / Math.max(1, n - 1);
+                const col = getBeatColor(b, i, n);   // classic indexes colours by position in the whole visible list
                 if (!palIdx.has(col)) { palIdx.set(col, palette.length); palette.push(col); }
-                cidx[k] = palIdx.get(col); ids.set(b.beatId, k); ref[k] = b;
-                const series = b.series || b.doctor;
-                if (last >= 0 && series === lastSeries) link[k] = last;
-                last = k; lastSeries = series;
-            });
-            Object.assign(fastOverview, { n, ref, zr, xr, yr, links: link, cidx, colors: palette, ids, px: new Float32Array(n), py: new Float32Array(n) });
+                cidx[i] = palIdx.get(col);
+                kind[i] = (b.isVariant ? 1 : 0) | (b.branchId ? 2 : 0) | (b.category === "untelevised" ? 4 : 0) | (b.category !== "tv" ? 8 : 0) | (b.isRegen ? 16 : 0);
+                // Segment routing exactly as classic: a branch continues its own branch, else starts from branchFromId, else the last mainline beat
+                let p = -1;
+                if (b.branchId) {
+                    if (lastBranch.has(b.branchId)) p = lastBranch.get(b.branchId);
+                    else if (b.branchFromId && ids.has(b.branchFromId)) p = ids.get(b.branchFromId);
+                    else p = lastMain;
+                    lastBranch.set(b.branchId, i);
+                } else if (lastMain >= 0 && ser(beats[lastMain]) === ser(b)) p = lastMain;
+                prev[i] = p;
+                if (!b.isVariant && !b.isEcho && !b.branchId) lastMain = i;
+            }
+            const segTo = [], segFrom = [];
+            for (let i = 0; i < n; i++) if (prev[i] >= 0) { segFrom.push(prev[i]); segTo.push(i); }
+            const S = segTo.length, sp0 = new Int32Array(S).fill(-1), sp3 = new Int32Array(S).fill(-1);
+            for (let s = 0; s < S; s++) {   // 4-point windows for Catmull-Rom, as classic links them
+                if (s > 0 && segTo[s - 1] === segFrom[s]) sp0[s] = segFrom[s - 1];
+                if (s < S - 1 && segFrom[s + 1] === segTo[s]) sp3[s] = segTo[s + 1];
+            }
+            Object.assign(fastOverview, { n, ref, ids, xr, yr, zr, cidx, kind, colors: palette, prev, segFrom: Int32Array.from(segFrom), segTo: Int32Array.from(segTo), S, sp0, sp3,
+                px: new Float32Array(n), py: new Float32Array(n), sx: new Float32Array(n), sy: new Float32Array(n), hl: new Uint8Array(n) });
         }
         function drawOverviewFast(width, height, plot) {
             const t0 = performance.now();
             const beats = getFilteredBeats().slice(0, state.visibleCount);
             const key = [beats.length, beats[0]?.beatId, beats[beats.length - 1]?.beatId, state.temporalOrbit, state.theme, state.showRainbow].join("|");
             if (fastOverview.key !== key) { fastOverviewBuild(beats); fastOverview.key = key; }
-            const f = fastOverview, n = f.n, px = f.px, py = f.py, xr = f.xr, yr = f.yr;
+            const f = fastOverview, n = f.n, px = f.px, py = f.py, sx = f.sx, sy = f.sy, xr = f.xr, yr = f.yr, hl = f.hl, ref = f.ref;
             const scale = Number(magnifySlider.value), magnified = scale > 1, viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
             const { minYear, maxYear } = getDomainBounds();
             const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
@@ -2018,7 +2036,7 @@
             const focalNorm = Math.max(0.001, Math.min(0.999, (state.spaceFocalBand - MIN_SPACE_Y) / SPACE_SPAN));
             const kT = getTimeFocusK(), kS = state.spaceFocus, three = state.threeDMode;
             const cx = plot.left + plot.width * 0.5, cy = plot.top + plot.height * 0.5, kZ = three ? getZFocusK() : 1;
-            const sx = Math.sin(state.threeDRotationX), cxr = Math.cos(state.threeDRotationX), sy = Math.sin(state.threeDRotationY), cyr = Math.cos(state.threeDRotationY), sz = Math.sin(state.threeDRotationZ), czr = Math.cos(state.threeDRotationZ);
+            const sinX = Math.sin(state.threeDRotationX), cosX = Math.cos(state.threeDRotationX), sinY = Math.sin(state.threeDRotationY), cosY = Math.cos(state.threeDRotationY), sinZ = Math.sin(state.threeDRotationZ), cosZ = Math.cos(state.threeDRotationZ);
             for (let i = 0; i < n; i++) {
                 const rx = xr[i];
                 let bx = (rx < 0 || rx > 1) ? plot.left + rx * plot.width : plot.left + applyFocalWarp(rx, anchorNorm, kT) * plot.width;
@@ -2026,9 +2044,9 @@
                 if (three) {
                     const z0 = (applyFocalWarp(f.zr[i], state.zAnchorNorm, kZ) * 2 - 1) * 160;
                     let x = bx - cx, y = by - cy, z = z0, t;
-                    t = y * cxr - z * sx; z = y * sx + z * cxr; y = t;
-                    t = x * cyr + z * sy; z = -x * sy + z * cyr; x = t;
-                    t = x * czr - y * sz; y = x * sz + y * czr; x = t;
+                    t = y * cosX - z * sinX; z = y * sinX + z * cosX; y = t;
+                    t = x * cosY + z * sinY; z = -x * sinY + z * cosY; x = t;
+                    t = x * cosZ - y * sinZ; y = x * sinZ + y * cosZ; x = t;
                     const p = 620 / Math.max(160, 620 + z);
                     bx = cx + x * p; by = cy + y * p;
                 }
@@ -2040,60 +2058,132 @@
                 const m = getMagnifyTransform(plot, viewport, scale, sel === undefined ? undefined : { px: px[sel], py: py[sel] });
                 offX = m.offsetX; offY = m.offsetY;
             }
-            const lw = state.lineWidthScale, monoFont = "'Share Tech Mono', monospace", is15th = state.theme === "2023-15th";
+            for (let i = 0; i < n; i++) { sx[i] = px[i] * scale + offX; sy[i] = py[i] * scale + offY; hl[i] = isBeatHighlighted(ref[i]) ? 1 : 0; }
+            f.scale = scale; f.offX = offX; f.offY = offY; f.viewport = viewport;
+            const lw = state.lineWidthScale, monoFont = "'Share Tech Mono', monospace", is15th = state.theme === "2023-15th", markerScale = getMagnifyMarkerScale(scale);
+            const projectPt = (x, y, idx, count) => { const p = project3DPoint(x, y, idx, count, plot); return { px: p.px * scale + offX, py: p.py * scale + offY, zNorm: p.zNorm }; };
             ctx.save();
-            if (three) draw3DBackgroundGrid(ctx, plot, monoFont, is15th, (x, y, idx, count) => { const p = project3DPoint(x, y, idx, count, plot); return { px: p.px * scale + offX, py: p.py * scale + offY, zNorm: p.zNorm }; });
+            if (three) draw3DBackgroundGrid(ctx, plot, monoFont, is15th, projectPt);
             else {
                 ctx.beginPath();
                 SPATIAL_BANDS.forEach((b) => { const y = spaceToY(b.band, plot) * scale + offY; if (y < viewport.top - 4 || y > viewport.bottom + 4) return; ctx.moveTo(viewport.left, y); ctx.lineTo(viewport.right, y); });
                 ctx.strokeStyle = "rgba(148, 163, 184, 0.13)"; ctx.lineWidth = 0.8; ctx.stroke();
             }
-            for (let c = 0; c < f.colors.length; c++) {
-                ctx.strokeStyle = f.colors[c]; ctx.globalAlpha = 0.95; ctx.lineWidth = 2.8 * lw;
-                let cnt = 0;
-                ctx.beginPath();
-                for (let i = 0; i < n; i++) {
-                    if (f.cidx[i] !== c) continue;
-                    const j = f.links[i]; if (j < 0) continue;
-                    const x0 = px[j] * scale + offX, y0 = py[j] * scale + offY, x1 = px[i] * scale + offX, y1 = py[i] * scale + offY;
-                    if (Math.max(x0, x1) < viewport.left - 4 || Math.min(x0, x1) > viewport.right + 4 || Math.max(y0, y1) < viewport.top - 4 || Math.min(y0, y1) > viewport.bottom + 4) continue;
-                    ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
-                    cnt++;
-                }
-                if (cnt) ctx.stroke();
+            // Companion worldlines (only when a companion filter is on), same placement as classic
+            if (state.companionFilter !== "none") {
+                COMPANION_WORLDLINES.forEach((comp) => {
+                    if (state.companionFilter !== "all" && state.companionFilter !== comp.id) return;
+                    if (state.companionFilter === "all" && comp.id === "The Master") return;
+                    ctx.save(); ctx.strokeStyle = is15th && comp.id !== "The Master" ? "#fdba74" : comp.color; ctx.lineWidth = (state.companionFilter === comp.id ? 2.2 : 1.2) * lw;
+                    ctx.globalAlpha = state.companionFilter === comp.id ? 0.92 : 0.45; ctx.setLineDash([4, 4]); ctx.beginPath();
+                    comp.points.forEach((p, idx) => { const q = projectPt(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length); if (idx === 0) ctx.moveTo(q.px, q.py); else ctx.lineTo(q.px, q.py); });
+                    ctx.stroke(); ctx.restore();
+                });
             }
-            const r = Math.max(1.4, 2.2 * getMagnifyMarkerScale(scale));
+            // Segments: bucketed by colour, dash, width and fade so each bucket is one stroke; story and selection-adjacent segments are drawn on their own
+            const S = f.S, segFrom = f.segFrom, segTo = f.segTo, curved = state.curveMode, kind = f.kind;
+            const selIdx = f.ids.get(state.selectedBeatId), story = state.highlightedStoryName;
+            const slack = (curved ? 120 : 0) + 24 * markerScale;
+            const buckets = new Map(), special = [];
+            for (let s = 0; s < S; s++) {
+                const a = segFrom[s], b = segTo[s];
+                const x0 = sx[a], y0 = sy[a], x1 = sx[b], y1 = sy[b];
+                if (Math.max(x0, x1) < viewport.left - slack || Math.min(x0, x1) > viewport.right + slack || Math.max(y0, y1) < viewport.top - slack || Math.min(y0, y1) > viewport.bottom + slack) continue;
+                if (b === selIdx || a === selIdx || (story && getStoryBaseName(ref[a].title) === story && getStoryBaseName(ref[b].title) === story)) { special.push(s); continue; }
+                const k = kind[b], dash = (k & 4) ? 2 : ((k & 1) || (k & 2) || (k & 8)) ? 1 : 0;
+                const code = (f.cidx[b] * 4 + dash) * 4 + ((k & 1) ? 2 : 0) + (hl[b] ? 1 : 0);
+                let arr = buckets.get(code); if (!arr) buckets.set(code, arr = []); arr.push(s);
+            }
+            const visibleSegs = special.length + [...buckets.values()].reduce((m, v) => m + v.length, 0);
+            const steps = visibleSegs > 4000 ? 4 : visibleSegs > 1500 ? 8 : 16;
+            const P = [{ px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }];
+            const tracePath = (s) => {
+                const a = segFrom[s], b = segTo[s];
+                ctx.moveTo(sx[a], sy[a]);
+                if (!curved) { ctx.lineTo(sx[b], sy[b]); return; }
+                const i0 = f.sp0[s], i3 = f.sp3[s];
+                P[0].px = i0 >= 0 ? sx[i0] : sx[a] - (sx[b] - sx[a]); P[0].py = i0 >= 0 ? sy[i0] : sy[a] - (sy[b] - sy[a]);
+                P[1].px = sx[a]; P[1].py = sy[a]; P[2].px = sx[b]; P[2].py = sy[b];
+                P[3].px = i3 >= 0 ? sx[i3] : sx[b] + (sx[b] - sx[a]); P[3].py = i3 >= 0 ? sy[i3] : sy[b] + (sy[b] - sy[a]);
+                for (let q = 1; q <= steps; q++) { const sp = evalCentripetalCatmullRom(P[0], P[1], P[2], P[3], q / steps); ctx.lineTo(sp.px, sp.py); }
+            };
+            // Dashed strokes are the costly part of painting (about 3x). With many segments in view they are drawn solid and fainter; dashes return as you zoom in.
+            const DASHES = [[], [6, 3], [2.5, 4.5]], useDash = visibleSegs <= 2500;
+            buckets.forEach((list, code) => {
+                const wide = code & 2, hlit = code & 1, dash = (code >> 2) & 3, c = code >> 4;
+                ctx.setLineDash(useDash ? DASHES[dash] : []); ctx.strokeStyle = f.colors[c]; ctx.globalAlpha = (hlit ? 0.95 : 0.16) * (!useDash && dash ? 0.6 : 1); ctx.lineWidth = (wide ? 2.2 : 2.8) * lw;
+                ctx.beginPath(); list.forEach(tracePath); ctx.stroke();
+            });
+            special.forEach((s) => {
+                const a = segFrom[s], b = segTo[s], isStory = story && getStoryBaseName(ref[a].title) === story && getStoryBaseName(ref[b].title) === story, k = kind[b];
+                ctx.save();
+                ctx.globalAlpha = isStory ? 1 : (hl[b] ? 0.95 : 0.16); ctx.strokeStyle = isStory ? "#fbbf24" : f.colors[f.cidx[b]];
+                ctx.lineWidth = (isStory ? 3.6 : 3.2) * lw;
+                if (isStory) { ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12; }
+                ctx.setLineDash(DASHES[(k & 4) ? 2 : ((k & 1) || (k & 2) || (k & 8)) ? 1 : 0]);
+                ctx.beginPath(); tracePath(s); ctx.stroke(); ctx.restore();
+            });
+            ctx.setLineDash([]);
+            // Dots, one batched fill per colour; regeneration beats get a larger yellow dot
+            const r = Math.max(1.4, 2.2 * markerScale);
             for (let c = 0; c < f.colors.length; c++) {
                 ctx.beginPath();
                 for (let i = 0; i < n; i++) {
                     if (f.cidx[i] !== c) continue;
-                    const x = px[i] * scale + offX, y = py[i] * scale + offY;
+                    const x = sx[i], y = sy[i];
                     if (x < viewport.left - 8 || x > viewport.right + 8 || y < viewport.top - 8 || y > viewport.bottom + 8) continue;
                     ctx.rect(x - r, y - r, r * 2, r * 2);
                 }
                 ctx.fillStyle = f.colors[c]; ctx.globalAlpha = 1; ctx.fill();
             }
-            f.offX = offX; f.offY = offY; f.scale = scale; f.viewport = viewport;
-            // Highlights: selected, hovered, story and search matches (same colours as classic)
+            for (let i = 0; i < n; i++) {
+                if (!(kind[i] & 16)) continue;
+                ctx.beginPath(); ctx.arc(sx[i], sy[i], 6.2 * markerScale, 0, Math.PI * 2); ctx.fillStyle = "#fde047"; ctx.fill(); ctx.strokeStyle = is15th ? "#000000" : "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke();
+            }
+            // Highlights: selected, hovered, story and search matches (classic colours)
             const spot = (k, fill, stroke, radius) => {
-                const x = px[k] * scale + offX, y = py[k] * scale + offY;
-                ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.globalAlpha = 1; ctx.fill();
+                ctx.beginPath(); ctx.arc(sx[k], sy[k], radius * markerScale, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.globalAlpha = 1; ctx.fill();
                 if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke(); }
             };
-            if (state.highlightedStoryName || state.searchIds) {
+            const hoverId = state.hoveredNode && state.hoveredNode.beatId, matches = new Map();
+            if (story || state.searchIds) {
                 for (let k = 0; k < n; k++) {
-                    const b = f.ref[k];
-                    if (state.searchIds && state.searchIds.has(b.beatId)) spot(k, "rgba(34, 211, 238, 0.22)", "#22d3ee", 9.5);
-                    else if (state.highlightedStoryName && getStoryBaseName(b.title) === state.highlightedStoryName) spot(k, "rgba(251, 191, 36, 0.34)", "#fbbf24", 9);
+                    if (state.searchIds && state.searchIds.has(ref[k].beatId)) { spot(k, "rgba(34, 211, 238, 0.22)", "#22d3ee", 9.5); matches.set(k, 85); }
+                    else if (story && getStoryBaseName(ref[k].title) === story) { spot(k, "rgba(251, 191, 36, 0.34)", "#fbbf24", 9); matches.set(k, 80); }
                 }
             }
-            for (const id of [state.selectedBeatId, state.hoveredNode && state.hoveredNode.beatId]) {
+            const marked = [[state.selectedBeatId, 100], [hoverId, 90]];
+            for (const [id, pr] of marked) {
                 const k = id === undefined || id === null ? undefined : f.ids.get(id);
-                if (k !== undefined) { spot(k, "rgba(251, 191, 36, 0.28)", null, 10); ctx.beginPath(); ctx.arc(px[k] * scale + offX, py[k] * scale + offY, 5.2, 0, Math.PI * 2); ctx.fillStyle = f.colors[f.cidx[k]]; ctx.fill(); ctx.strokeStyle = is15th ? "#000000" : "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke(); }
+                if (k === undefined) continue;
+                matches.set(k, pr); spot(k, "rgba(251, 191, 36, 0.28)", null, 10);
+                ctx.beginPath(); ctx.arc(sx[k], sy[k], 5.2 * markerScale, 0, Math.PI * 2); ctx.fillStyle = f.colors[f.cidx[k]]; ctx.fill(); ctx.strokeStyle = is15th ? "#000000" : "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke();
             }
-            // Banner: this is a prototype view (Chas, PR 101)
+            // Labels: same rules as classic (key labels only at rest, the full budget when magnified; priority, budget and overlap avoidance)
+            if (state.showLabels) {
+                const lblMode = state.labelMode === "auto" && scale <= 1 ? "key" : state.labelMode, cands = [];
+                for (let i = 0; i < n; i++) {
+                    const selected = ref[i].beatId === state.selectedBeatId;
+                    if (!selected && (sx[i] < viewport.left || sx[i] > viewport.right || sy[i] < viewport.top || sy[i] > viewport.bottom)) continue;
+                    const pr = matches.get(i) ?? ((kind[i] & 16) ? 70 : ref[i].category === "tv" ? 40 : 10);
+                    if (lblMode === "key" && pr < 70) continue;
+                    cands.push({ i, selected, priority: pr });
+                }
+                const m = cands.length, ls = Math.max(0.5, Math.min(2, (viewport.right - viewport.left) * (viewport.bottom - viewport.top) / 500000)), budget = lblMode === "all" ? m : Math.max(1, Math.round((m <= 50 ? m : m <= 150 ? 50 : m <= 500 ? 35 : 20) * ls));
+                const occupied = []; ctx.save(); ctx.globalAlpha = 1; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+                cands.sort((a, b) => b.priority - a.priority);
+                for (const item of cands) {
+                    if (occupied.length >= budget && !item.selected) break;
+                    const text = displayStoryTitle(ref[item.i].title).split("(")[0].trim();
+                    ctx.font = item.selected ? `bold ${10.5 * markerScale}px ${monoFont}` : `${9.5 * markerScale}px ${monoFont}`;
+                    const w = ctx.measureText(text).width, x = Math.max(viewport.left, Math.min(sx[item.i] + 8 * markerScale, viewport.right - w)), y = Math.max(viewport.top + 12 * markerScale, Math.min(sy[item.i] - 5 * markerScale, viewport.bottom));
+                    if (lblMode !== "all" && !item.selected && occupied.some((q) => x < q.x + q.w + 4 && x + w + 4 > q.x && Math.abs(y - q.y) < 13 * markerScale)) continue;
+                    ctx.fillStyle = item.selected ? "#ffffff" : "#cbd5e1"; ctx.fillText(text, x, y); occupied.push({ x, y, w });
+                }
+                ctx.restore();
+            }
             ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillStyle = "rgba(226,232,240,0.85)"; ctx.textAlign = "left"; ctx.textBaseline = "top";
-            ctx.fillText("Fast overview (prototype) · Doctor line only · hover and click work · ⚡ returns to classic", viewport.left + 8, viewport.top + 6);
+            ctx.fillText("Fast overview (prototype) · fade, arrows, tour and portraits not yet · ⚡ returns to classic", viewport.left + 8, viewport.top + 6);
             ctx.restore();
             state.renderedNodes = []; state.trajectorySegments = [];
             graphHitViewport = { width, height, markerScale: 1 };
@@ -2700,11 +2790,11 @@
             if (state.overviewMode === "fast" && fastOverview.ref) {   // nearest drawn Doctor-line beat from the flat arrays; the full beat is built only for the hit
                 const f = fastOverview; let best = -1;
                 for (let k = 0; k < f.n; k++) {
-                    const dx = f.px[k] * f.scale + f.offX - x, dy = f.py[k] * f.scale + f.offY - y;
+                    const dx = f.sx[k] - x, dy = f.sy[k] - y;
                     if (dx > minDist || dx < -minDist || dy > minDist || dy < -minDist) continue;
                     const d = Math.hypot(dx, dy); if (d < minDist) { minDist = d; best = k; }
                 }
-                return best < 0 ? null : { ...f.ref[best], px: f.px[best] * f.scale + f.offX, py: f.py[best] * f.scale + f.offY, color: f.colors[f.cidx[best]], highlighted: true, fadeAlpha: 1, zNorm: 0 };
+                return best < 0 ? null : { ...f.ref[best], px: f.sx[best], py: f.sy[best], color: f.colors[f.cidx[best]], highlighted: true, fadeAlpha: 1, zNorm: 0 };
             }
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);

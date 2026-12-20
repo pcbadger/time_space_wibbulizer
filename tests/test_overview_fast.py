@@ -21,11 +21,23 @@ with sync_playwright() as p:
     pg.evaluate("document.getElementById('btnOverviewFast').click()")
     check("switch selects the fast renderer", pg.evaluate("state.overviewMode") == "fast" and pg.get_attribute("#btnOverviewFast", "aria-pressed") == "true")
     n = pg.evaluate("fastOverview.n")
-    check("fast renderer carries the mainline Doctor beats only", 4000 < n < pg.evaluate("TIMELINE_BEATS.length"))
+    check("fast renderer carries every visible beat (branches, variants, echoes too)", n == pg.evaluate("getFilteredBeats().slice(0, state.visibleCount).length") and n > 5000)
     pg.evaluate("""() => { const s = document.getElementById('magnifySlider'); state.timeAnchorYear = 1500; state.spaceFocalBand = 0; state.spaceFocus = 6; resizeAndRender();
         state.threeDMode = true; state.threeDRotationY = 0.7; state.threeDRotationX = 0.3; resizeAndRender(); state.threeDMode = false; s.value = 4; resizeAndRender(); s.value = 1; state.spaceFocus = 1; state.timeAnchorYear = 1963.896; resizeAndRender(); }""")
     check("2D, warped, 3D and magnified frames draw without errors", not errs and pg.evaluate("fastOverview.frames") >= 5)
-    check("every drawn position is finite", pg.evaluate("Array.from(fastOverview.px).every(Number.isFinite) && Array.from(fastOverview.py).every(Number.isFinite)"))
+    check("every drawn position is finite", pg.evaluate("Array.from(fastOverview.sx).every(Number.isFinite) && Array.from(fastOverview.sy).every(Number.isFinite)"))
+    # Segment routing is identical to classic (mainline, branches, variants, echoes)
+    pg.evaluate("document.getElementById('btnOverviewFast').click()")          # back to classic to read its routing
+    classic = pg.evaluate("state.trajectorySegments.map(s => s.join('>'))")
+    pg.evaluate("document.getElementById('btnOverviewFast').click()")
+    fast = pg.evaluate("Array.from({ length: fastOverview.S }, (_, s) => fastOverview.ref[fastOverview.segFrom[s]].beatId + '>' + fastOverview.ref[fastOverview.segTo[s]].beatId)")
+    check("segment routing matches classic (%d segments)" % len(classic), classic == fast and len(classic) > 5000)
+    # Curves, labels (all modes), companion worldline, story and search highlights draw without errors
+    pg.evaluate("""() => { state.curveMode = true; resizeAndRender(); state.curveMode = false;
+        state.showLabels = true; for (const m of ['key', 'auto', 'all']) { state.labelMode = m; resizeAndRender(); }
+        state.selectedBeatId = fastOverview.ref[100].beatId; state.highlightedStoryName = getStoryBaseName(fastOverview.ref[100].title); resizeAndRender();
+        state.searchIds = new Set([fastOverview.ref[50].beatId]); resizeAndRender(); state.searchIds = null; state.highlightedStoryName = null; state.companionFilter = 'all'; resizeAndRender(); state.companionFilter = 'none'; resizeAndRender(); }""")
+    check("curves, labels, highlights and companion lines draw without errors", not errs)
     # Colour parity with classic (rainbow: >256 colours, and a branch beat shifting later indices)
     pg.evaluate("state.showRainbow = true; resizeAndRender();")
     bad = pg.evaluate("""() => { const f = fastOverview, list = getFilteredBeats().slice(0, state.visibleCount); let bad = 0;
@@ -34,10 +46,10 @@ with sync_playwright() as p:
     pg.evaluate("state.showRainbow = false; resizeAndRender();")
     # Hit testing, hover tooltip and click selection work in the fast view
     hit = pg.evaluate("""() => { const f = fastOverview, k = Math.floor(f.n / 2), r = canvas.getBoundingClientRect(), g = graphHitViewport;
-        const cx = r.left + (f.px[k] * f.scale + f.offX) * r.width / g.width, cy = r.top + (f.py[k] * f.scale + f.offY) * r.height / g.height;
+        const cx = r.left + f.sx[k] * r.width / g.width, cy = r.top + f.sy[k] * r.height / g.height;
         const h = findNodeAt(cx, cy); canvas.dispatchEvent(new MouseEvent('mousemove', { clientX: cx, clientY: cy }));
         const tipShown = !tooltip.classList.contains('hidden'); canvas.dispatchEvent(new MouseEvent('click', { clientX: cx, clientY: cy }));
-        return { same: !!h && h.beatId === f.ref[k].beatId || (h && Math.hypot(h.px - (f.px[k] * f.scale + f.offX), h.py - (f.py[k] * f.scale + f.offY)) < 18), tipShown, selected: state.selectedBeatId, want: f.ref[k].beatId }; }""")
+        return { same: !!h && h.beatId === f.ref[k].beatId || (h && Math.hypot(h.px - f.sx[k], h.py - f.sy[k]) < 18), tipShown, selected: state.selectedBeatId, want: f.ref[k].beatId }; }""")
     check("hover finds a beat and shows the tooltip", hit["same"] and hit["tipShown"])
     check("click selects a beat", hit["selected"] is not None)
     pg.evaluate("document.getElementById('btnOverviewFast').click()")
