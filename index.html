@@ -782,7 +782,6 @@
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
                     <button id="btnRainbow" class="phys-btn state-on" title="Toggle Rainbow Progression">🌈</button>
                     <button id="btnSplineCurve" class="phys-btn state-on" title="Toggle Multi-Point Centripetal Catmull-Rom Spline Curves (vs. Straight Lines)">〰️</button>
-                    <button id="btnOverviewFast" class="phys-btn state-on" aria-pressed="false" title="Overview renderer (prototype): classic, or the fast static Doctor-line view (flat arrays, batched drawing). Click to switch.">⚡</button>
                     <span class="text-slate-600 mx-0.5">|</span>
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
@@ -1457,7 +1456,7 @@
             hoveredNode: null,
             showLabels: true, labelMode:"auto",
             showRainbow: false,
-            curveMode: false, overviewMode: "classic",
+            curveMode: false, 
             lineWidthScale: 1.0,
             threeDMode: false,
             threeDRotationX: 0.0,
@@ -1480,8 +1479,7 @@
             soniHarmony: false,
             continuousGlideOsc: null,
             continuousGlideGain: null,
-            continuousGlideFilter: null,
-            renderedNodes: []
+            continuousGlideFilter: null
         };
 
         const canvas = document.getElementById("telemetryCanvas");
@@ -2009,7 +2007,7 @@
 
         // Overview renderer prototype (The Dude, 20 Dec 2026): flat arrays and batched strokes, for comparing against the classic renderer. Same projection maths
         // (symlog time, focal warps, 3D rotation, magnify), the same segment routing (mainline, branches, variants, echoes), dashes, curves, highlights and labels.
-        // Not yet: fade by distance, direction arrows, the tour pulse, portraits, companion branch nodes. state.overviewMode: "classic" | "fast".
+        //
         const fastOverview = { key: null, n: 0, ms: 0, frames: 0 };
         function fastOverviewBuild(beats) {
             const { minYear, maxYear } = getDomainBounds();
@@ -2059,7 +2057,7 @@
             const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
             const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
             const focalNorm = Math.max(0.001, Math.min(0.999, (state.spaceFocalBand - MIN_SPACE_Y) / SPACE_SPAN));
-            if (!f.zn) f.zn = new Float32Array(n);
+            if (!f.zn || f.zn.length !== n) f.zn = new Float32Array(n);
             const kT = getTimeFocusK(), kS = state.spaceFocus, three = state.threeDMode;
             const cx = plot.left + plot.width * 0.5, cy = plot.top + plot.height * 0.5, kZ = three ? getZFocusK() : 1;
             const sinX = Math.sin(state.threeDRotationX), cosX = Math.cos(state.threeDRotationX), sinY = Math.sin(state.threeDRotationY), cosY = Math.cos(state.threeDRotationY), sinZ = Math.sin(state.threeDRotationZ), cosZ = Math.cos(state.threeDRotationZ);
@@ -2092,7 +2090,7 @@
             }
             for (let i = 0; i < n; i++) { sx[i] = px[i] * scale + offX; sy[i] = py[i] * scale + offY; hl[i] = isBeatHighlighted(ref[i]) ? 1 : 0; }
             // Fade (same rule as classic: by list distance from the selected beat, or the last beat), in 8 steps so strokes still batch
-            const fadeOn = (state.fadeEnabled || magnified) && n > 1, fl = f.fl || (f.fl = new Uint8Array(n));
+            const fadeOn = (state.fadeEnabled || magnified) && n > 1, fl = (f.fl && f.fl.length === n) ? f.fl : (f.fl = new Uint8Array(n));
             if (fadeOn) {
                 const sel0 = f.ids.get(state.selectedBeatId), focus = sel0 === undefined ? n - 1 : sel0, span = Math.max(1, n - 1);
                 for (let i = 0; i < n; i++) {
@@ -2286,6 +2284,7 @@
                     else if (story && getStoryBaseName(ref[k].title) === story) { spot(k, "rgba(251, 191, 36, 0.34)", "#fbbf24", 9); matches.set(k, 80); }
                 }
             }
+            f.searchDrawn = state.searchIds ? matches.size : 0;   // drawn search matches (read by tests)
             const marked = [[state.selectedBeatId, 100], [hoverId, 90]];
             for (const [id, pr] of marked) {
                 const k = id === undefined || id === null ? undefined : f.ids.get(id);
@@ -2316,414 +2315,14 @@
                 }
                 ctx.restore();
             }
-            ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillStyle = "rgba(226,232,240,0.85)"; ctx.textAlign = "left"; ctx.textBaseline = "top";
-            ctx.fillText("Fast overview (prototype) · arrows, tour and portraits not yet · ⚡ returns to classic", viewport.left + 8, viewport.top + 6);
             ctx.restore();
-            state.renderedNodes = []; state.trajectorySegments = [];
             graphHitViewport = { width, height, markerScale: 1 };
             f.ms = performance.now() - t0; f.frames++;
         }
 
         function drawChart(width, height) {
             ctx.clearRect(0, 0, width, height);
-            const plot = getPlotRect(width, height);
-            if (state.overviewMode === "fast") { drawOverviewFast(width, height, plot); return; }
-            const activeBeats = getFilteredBeats().slice(0, state.visibleCount);
-            const selectedIdx = activeBeats.findIndex((beat) => beat.beatId === state.selectedBeatId);
-            const selectedCompanion = COMPANION_WORLDLINES.find((comp) => comp.id === state.companionFilter);
-            const selectedBranchIdx = selectedCompanion?.points.findIndex(
-                (_, idx) => graphBranchBeatId(selectedCompanion, idx) === state.selectedBeatId
-            ) ?? -1;
-            const scale = Number(magnifySlider.value);
-            const magnified = scale > 1;
-            const markerScale = getMagnifyMarkerScale(scale);
-            const fadeEnabled = state.fadeEnabled || magnified;
-            // Keep projection geometry stable while reclaiming the axis gutters.
-            const viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
-            const projectBeat = (beat, idx, count) =>
-                project3DPoint(yearToX(beat.year, plot), spaceToY(beat.y, plot), idx, count, plot);
-            let selectedPoint;
-            if (scale !== 1) {
-                if (selectedIdx >= 0) selectedPoint = projectBeat(activeBeats[selectedIdx], selectedIdx, activeBeats.length);
-                else if (selectedBranchIdx >= 0) {
-                    selectedPoint = projectBeat(selectedCompanion.points[selectedBranchIdx], selectedBranchIdx, selectedCompanion.points.length);
-                }
-            }
-            const { offsetX, offsetY } = getMagnifyTransform(plot, viewport, scale, selectedPoint);
-            const magnifyX = (x) => x * scale + offsetX;
-            const magnifyY = (y) => y * scale + offsetY;
-            const project = (x, y, idx, count) => {
-                const point = project3DPoint(x, y, idx, count, plot);
-                return { px: magnifyX(point.px), py: magnifyY(point.py), zNorm: point.zNorm };
-            };
-            graphHitViewport = { width, height, markerScale };
-            const is1963 = state.theme === "1963", is8th = state.theme === "1996-8th", is15th = state.theme === "2023-15th";
-            const lwScale = state.lineWidthScale;
-            const monoFont = is1963 ? "'Courier Prime', monospace" : (is8th ? "'Cinzel', Georgia, serif" : "'Share Tech Mono', monospace");
-            state.renderedNodes = [];
-
-            // The glow follows the camera while scanlines stay on the screen.
-            const anchorX = magnifyX(yearToX(state.timeAnchorYear, plot));
-            const focalY = magnifyY(spaceToY(state.spaceFocalBand, plot));
-            const grad = ctx.createRadialGradient(anchorX, focalY, 12, anchorX, focalY, plot.width * 0.58);
-            grad.addColorStop(0, is15th ? "rgba(249, 115, 22, 0.22)" : "rgba(14, 165, 233, 0.14)");
-            grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctx.fillStyle = grad;
-            ctx.fillRect(viewport.left, viewport.top, viewport.width, viewport.height);
-
-            if (!state.threeDMode) {
-                ctx.save();
-                ctx.font = `10px ${monoFont}`;
-                ctx.textBaseline = "middle";
-                let lastLabelY = Infinity;
-                SPATIAL_BANDS.forEach((b) => {
-                    const py = spaceToY(b.band, plot) * scale + offsetY;
-                    if (py < viewport.top - 4 || py > viewport.bottom + 4) return;
-                    ctx.beginPath();
-                    ctx.moveTo(viewport.left, py);
-                    ctx.lineTo(viewport.right, py);
-                    ctx.strokeStyle = b.band < 0 ? "rgba(251, 191, 36, 0.22)" : "rgba(148, 163, 184, 0.13)";
-                    ctx.lineWidth = b.band < 0 ? 1.0 : 0.8;
-                    ctx.stroke();
-                    if (!magnified && Math.abs(lastLabelY - py) >= 12) {
-                        ctx.fillStyle = b.band < 0 ? "#fbbf24" : "#94a3b8";
-                        ctx.textAlign = "right";
-                        ctx.fillText(b.label.split("•")[0].trim(), viewport.left - 5, py);
-                        lastLabelY = py;
-                    }
-                });
-                ctx.restore();
-
-                const ticks = [
-                    { year: -10000, label: "10K BCE" }, { year: 1000, label: "1000 CE" },
-                    { year: 1963.896, label: "1963", isAnchor: true }, { year: 2025, label: "2025" },
-                    { year: 4000, label: "4000 CE" }, { year: 5000000000, label: "5B CE" }
-                ];
-                ctx.save();
-                ctx.font = `10px ${monoFont}`;
-                ctx.textAlign = "center";
-                ctx.textBaseline = "top";
-                ticks.forEach((tk) => {
-                    const px = yearToX(tk.year, plot) * scale + offsetX;
-                    if (px < viewport.left || px > viewport.right) return;
-                    ctx.beginPath();
-                    ctx.moveTo(px, viewport.top);
-                    ctx.lineTo(px, viewport.bottom);
-                    ctx.strokeStyle = tk.isAnchor ? "rgba(251, 191, 36, 0.45)" : "rgba(148, 163, 184, 0.12)";
-                    ctx.lineWidth = tk.isAnchor ? 1.3 : 0.8;
-                    ctx.stroke();
-                    ctx.fillStyle = tk.isAnchor ? "#fbbf24" : "#94a3b8";
-                    if (!magnified) ctx.fillText(tk.label, px, viewport.bottom + 8);
-                });
-                ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
-                if (!magnified) ctx.strokeRect(viewport.left, viewport.top, plot.width, plot.height);
-                ctx.restore();
-            } else {
-                draw3DBackgroundGrid(ctx, plot, monoFont, is15th, project);
-                ctx.save();
-                ctx.font = `bold 10px ${monoFont}`;
-                ctx.fillStyle = "#38bdf8";
-                ctx.textAlign = "left";
-                const fmtDeg = (rad) => Math.round((((rad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) * 180 / Math.PI);
-                ctx.fillText(`3D PERSONAL BRAID • ROT X:${fmtDeg(state.threeDRotationX)}°  Y:${fmtDeg(state.threeDRotationY)}°  Z:${fmtDeg(state.threeDRotationZ)}°`, viewport.left, viewport.top + 10);
-                ctx.restore();
-            }
-
-            ctx.save();
-            if (state.companionFilter !== "none") {
-                COMPANION_WORLDLINES.forEach((comp) => {
-                    if (state.companionFilter !== "all" && state.companionFilter !== comp.id) return;
-                    if (state.companionFilter === "all" && comp.id === "The Master") return;
-                    ctx.save();
-                    ctx.strokeStyle = is15th && comp.id !== "The Master" ? "#fdba74" : comp.color;
-                    ctx.lineWidth = (state.companionFilter === comp.id ? 2.2 : 1.2) * lwScale;
-                    ctx.globalAlpha = state.companionFilter === comp.id ? 0.92 : 0.45;
-                    ctx.setLineDash([4, 4]);
-                    ctx.beginPath();
-                    comp.points.forEach((p, idx) => {
-                        const projP = project(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length);
-                        if (idx === 0) ctx.moveTo(projP.px, projP.py);
-                        else ctx.lineTo(projP.px, projP.py);
-                    });
-                    ctx.stroke();
-                    ctx.restore();
-
-                    if (state.companionFilter === comp.id) {
-                        const bTotal = comp.points.length;
-                        comp.points.forEach((p, pIdx) => {
-                            const projB = project(yearToX(p.year, plot), spaceToY(p.y, plot), pIdx, bTotal);
-                            const cx = projB.px, cy = projB.py;
-                            const branchBeatId = graphBranchBeatId(comp, pIdx);
-                            const isEndpoint = pIdx === bTotal - 1;
-                            const isBranchSel = state.selectedBeatId === branchBeatId;
-                            const isBranchHov = state.hoveredNode?.beatId === branchBeatId;
-
-                            ctx.save();
-                            if (isBranchSel || isBranchHov) {
-                                ctx.beginPath();
-                                ctx.arc(cx, cy, 10 * markerScale, 0, Math.PI * 2);
-                                ctx.fillStyle = "rgba(251, 191, 36, 0.28)";
-                                ctx.fill();
-                            }
-                            ctx.beginPath();
-                            ctx.arc(cx, cy, (isEndpoint ? 6.0 : 4.6) * markerScale, 0, Math.PI * 2);
-                            ctx.fillStyle = isEndpoint ? "#fbbf24" : comp.color;
-                            ctx.fill();
-                            ctx.strokeStyle = "#ffffff";
-                            ctx.lineWidth = isEndpoint ? 1.6 : 1.1;
-                            ctx.stroke();
-
-                            if (state.showLabels && (isEndpoint || isBranchSel || isBranchHov)) {
-                                ctx.font = isBranchSel || isBranchHov ? `bold ${10 * markerScale}px ${monoFont}` : `${9 * markerScale}px ${monoFont}`;
-                                ctx.fillStyle = isEndpoint ? "#fde68a" : "#e2e8f0";
-                                ctx.textAlign = "left";
-                                ctx.fillText((p.label || `${comp.id} Branch ${pIdx + 1}`).slice(0, 34), cx + 7 * markerScale, cy - 4 * markerScale);
-                            }
-                            ctx.restore();
-
-                            state.renderedNodes.push({
-                                beatId: branchBeatId,
-                                doctor: `${comp.id} (Branch)`,
-                                era: isEndpoint ? `Crew Branch • Endpoint (${comp.id})` : `Crew Branch • Waypoint (${comp.id})`,
-                                title: p.label || `${comp.id} Timeline Branch #${pIdx + 1}`,
-                                location: `Band ${Number(p.y ?? 0).toFixed(3)} • ${p.label || comp.id}`,
-                                year: p.year,
-                                yearLabel: formatAnchorYear(p.year),
-                                y: Number(p.y ?? 0),
-                                transit: "branch",
-                                companions: comp.id,
-                                event: isEndpoint ? `Branch Endpoint for ${comp.id}` : `Personal Timeline Branch Point for ${comp.id}`,
-                                note: p.label || `Companion timeline branch node for ${comp.id}.`,
-                                category: "spinoff",
-                                isBranchNode: true,
-                                px: cx,
-                                py: cy,
-                                zNorm: projB.zNorm
-                            });
-                        });
-                    }
-                });
-            }
-
-            const focusIdx = selectedIdx !== -1 ? selectedIdx : (activeBeats.length - 1);
-            const totalSpan = Math.max(1, activeBeats.length - 1);
-
-            const points = activeBeats.map((beat, idx) => {
-                let fadeAlpha = 1.0;
-                if (fadeEnabled && activeBeats.length > 1) {
-                    const dist = Math.abs(focusIdx - idx);
-                    const normDist = Math.min(1, dist / Math.max(6, totalSpan * 0.65));
-                    fadeAlpha = Math.max(0.14, 1.0 - Math.pow(normDist, 0.85) * 0.86);
-                }
-                const proj = project(yearToX(beat.year, plot), spaceToY(wobbleY(beat), plot), idx, activeBeats.length);
-                return { ...beat, px: proj.px, py: proj.py, zNorm: proj.zNorm, color: getBeatColor(beat, idx, activeBeats.length), highlighted: isBeatHighlighted(beat), fadeAlpha };
-            });
-
-            // Sequential trajectory routing supporting Option 3 (branchId + optional branchFromId)
-            let lastMainPt = null;
-            const lastBranchPtById = {};
-            const pointById = {};
-            points.forEach((pt) => { if (pt.beatId) pointById[pt.beatId] = pt; });
-
-            const segPaths = [];
-            points.forEach((pt) => {
-                let prevPt = null;
-                if (pt.branchId) {
-                    if (lastBranchPtById[pt.branchId]) {
-                        prevPt = lastBranchPtById[pt.branchId];
-                    } else if (pt.branchFromId && pointById[pt.branchFromId]) {
-                        prevPt = pointById[pt.branchFromId];
-                    } else {
-                        prevPt = lastMainPt;
-                    }
-                    lastBranchPtById[pt.branchId] = pt;
-                } else {
-                    const sameSeriesAsPrev = lastMainPt && (lastMainPt.series || lastMainPt.doctor) === (pt.series || pt.doctor);
-                    if (lastMainPt && sameSeriesAsPrev) {
-                        prevPt = lastMainPt;
-                    }
-                }
-
-                if (prevPt) {
-                    segPaths.push({ p0: null, p1: prevPt, p2: pt, p3: null });
-                }
-
-                if (!pt.isVariant && !pt.isEcho && !pt.branchId) {
-                    lastMainPt = pt;
-                }
-            });
-
-            state.trajectorySegments = segPaths.map((sg) => [sg.p1.beatId, sg.p2.beatId]); // read by tests/test_graph.py
-
-            // Link 4-point windows (p0, p1, p2, p3) for Centripetal Catmull-Rom splines
-            for (let i = 0; i < segPaths.length; i++) {
-                if (i > 0 && segPaths[i - 1].p2 === segPaths[i].p1) {
-                    segPaths[i].p0 = segPaths[i - 1].p1;
-                }
-                if (i < segPaths.length - 1 && segPaths[i + 1].p1 === segPaths[i].p2) {
-                    segPaths[i].p3 = segPaths[i + 1].p2;
-                }
-            }
-
-            // Skip segments that lie wholly outside the drawing area (they cost 16 spline samples each when curved)
-            const cullMargin = 24 * (markerScale || 1);
-            const segmentOnScreen = (seg) => {
-                const a = seg.p1, b = seg.p2;
-                const slack = (state.curveMode ? 0.6 * Math.hypot(b.px - a.px, b.py - a.py) : 0) + cullMargin;
-                return !(Math.max(a.px, b.px) < viewport.left - slack || Math.min(a.px, b.px) > viewport.right + slack ||
-                         Math.max(a.py, b.py) < viewport.top - slack || Math.min(a.py, b.py) > viewport.bottom + slack);
-            };
-            segPaths.forEach((seg) => {
-                if (scale > 1 && !segmentOnScreen(seg)) return;
-                const prevPt = seg.p1;
-                const pt = seg.p2;
-                const isStorySeg = state.highlightedStoryName && getStoryBaseName(prevPt.title) === state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
-                const isAdjacentToSelected = prevPt.beatId === state.selectedBeatId || pt.beatId === state.selectedBeatId;
-                ctx.save();
-                ctx.globalAlpha = isStorySeg ? 1.0 : ((!pt.highlighted ? 0.16 : 0.95) * pt.fadeAlpha);
-                ctx.strokeStyle = isStorySeg ? "#fbbf24" : pt.color;
-                ctx.lineWidth = (isStorySeg ? 3.6 : (isAdjacentToSelected ? 3.2 : (pt.isVariant ? 2.2 : 2.8))) * lwScale;
-                if (isStorySeg) { ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12; }
-                if (pt.category === "untelevised") ctx.setLineDash([2.5, 4.5]);
-                else if (pt.isVariant || pt.branchId || pt.category !== "tv") ctx.setLineDash([6, 3]);
-                ctx.beginPath();
-                ctx.moveTo(prevPt.px, prevPt.py);
-                if (state.curveMode) {
-                    const steps = gfxLow ? 4 : 16;
-                    for (let s = 1; s <= steps; s++) {
-                        const sp = sampleSegPoint(seg, s / steps);
-                        ctx.lineTo(sp.px, sp.py);
-                    }
-                } else {
-                    ctx.lineTo(pt.px, pt.py);
-                }
-                ctx.stroke();
-                ctx.restore();
-            });
-
-            segPaths.forEach((seg) => {
-                if (seg.p2.beatId === state.selectedBeatId) {
-                    const pNear = state.curveMode ? sampleSegPoint(seg, 0.72) : seg.p1;
-                    drawDirectionArrow(ctx, pNear, seg.p2, seg.p2.color, true);
-                }
-                if (seg.p1.beatId === state.selectedBeatId) {
-                    const pNear = state.curveMode ? sampleSegPoint(seg, 0.28) : seg.p2;
-                    drawDirectionArrow(ctx, seg.p1, pNear, seg.p2.color, false);
-                }
-            });
-
-            if (state.pulseAnimId && segPaths.length > 0) {
-                const pos = state.pulsePhase * segPaths.length;
-                const segIdx = Math.min(segPaths.length - 1, Math.floor(pos));
-                const t = pos - segIdx, seg = segPaths[segIdx];
-                const headPt = sampleSegPoint(seg, t);
-                const px = headPt.px, py = headPt.py;
-
-                if (state.curveMode && state.soniPitch) {
-                    telemetrySynth.updateContinuousGlide({ ...seg.p2, y: headPt.y });
-                } else {
-                    telemetrySynth.stopContinuousGlide();
-                    if (segIdx !== state.pulseLastSegIdx) {
-                        state.pulseLastSegIdx = segIdx;
-                        sonifyBeat(seg.p2);
-                    }
-                }
-                const trailColor = is15th ? "#f97316" : "#fbbf24";
-
-                const trailSteps = 22;
-                const trailSpan = Math.min(pos, 2.2);
-                for (let s = trailSteps; s >= 1; s--) {
-                    const frac = s / trailSteps;
-                    const samplePos = Math.max(0, pos - trailSpan * frac);
-                    const sIdx = Math.min(segPaths.length - 1, Math.floor(samplePos));
-                    const st = samplePos - sIdx;
-                    const sSeg = segPaths[sIdx];
-                    const tPt = sampleSegPoint(sSeg, st);
-                    const tx = tPt.px;
-                    const ty = tPt.py;
-                    ctx.save();
-                    ctx.globalAlpha = Math.pow(1 - frac, 1.5) * 0.72;
-                    ctx.fillStyle = trailColor;
-                    ctx.shadowColor = trailColor;
-                    ctx.shadowBlur = 10 * (1 - frac);
-                    ctx.beginPath();
-                    ctx.arc(tx, ty, Math.max(1.4, 4.6 * (1 - frac * 0.72)), 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                ctx.save();
-                ctx.fillStyle = "#ffffff";
-                ctx.shadowColor = trailColor;
-                ctx.shadowBlur = 14;
-                ctx.beginPath();
-                ctx.arc(px, py, 5, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            } else {
-                telemetrySynth.stopContinuousGlide();
-            }
-
-            const labelCandidates=[];
-            // Auto labels: key labels only at rest, the full auto budget once the view is magnified (The Dude, 16 Dec 2026)
-            const lblMode = state.labelMode === "auto" && scale <= 1 ? "key" : state.labelMode;
-            const nodeMargin = 30 * (markerScale || 1);
-            points.forEach((pt) => {
-                const isSelected = state.selectedBeatId === pt.beatId;
-                const isHovered = state.hoveredNode?.beatId === pt.beatId;
-                // Magnified: nodes wholly outside the drawing area are not painted (they stay in renderedNodes for lookups)
-                if (scale > 1 && !isSelected && !isHovered && (pt.px < viewport.left - nodeMargin || pt.px > viewport.right + nodeMargin || pt.py < viewport.top - nodeMargin || pt.py > viewport.bottom + nodeMargin)) { state.renderedNodes.push(pt); return; }
-                const isStoryMatch = state.highlightedStoryName && getStoryBaseName(pt.title) === state.highlightedStoryName;
-                const isSearchMatch = Boolean(state.searchIds && state.searchIds.has(pt.beatId));
-                const isUntelevised = pt.category === "untelevised";
-                const nodeScale = markerScale * (state.threeDMode ? Math.max(0.75, 1 - pt.zNorm * 0.22) : 1);
-                if (gfxLow && !isSelected && !isHovered && !isStoryMatch && !isSearchMatch && !pt.isRegen) {
-                    ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
-                    ctx.fillStyle = pt.color;
-                    ctx.beginPath(); ctx.arc(pt.px, pt.py, 5.2 * nodeScale, 0, Math.PI * 2); ctx.fill();
-                    state.renderedNodes.push(pt);
-                    return;
-                }
-                ctx.save();
-                ctx.globalAlpha = (!pt.highlighted ? 0.18 : 1.0) * pt.fadeAlpha;
-                if (isSearchMatch && !isSelected) { ctx.beginPath(); ctx.arc(pt.px, pt.py, 9.5 * nodeScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(34, 211, 238, 0.22)"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 1.6; ctx.stroke(); }
-                if (isSelected || isHovered || isStoryMatch) {
-                    ctx.beginPath();
-                    ctx.arc(pt.px, pt.py, (isStoryMatch && !isSelected ? 9 : 10) * nodeScale, 0, Math.PI * 2);
-                    ctx.fillStyle = isStoryMatch ? "rgba(251, 191, 36, 0.34)" : "rgba(251, 191, 36, 0.28)";
-                    ctx.fill();
-                    if (isStoryMatch) { ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.4; ctx.stroke(); }
-                }
-                ctx.beginPath();
-                ctx.arc(pt.px, pt.py, (pt.isRegen ? 6.2 : 5.2) * nodeScale, 0, Math.PI * 2);
-                ctx.fillStyle = isUntelevised ? "#070b14" : (pt.isRegen ? "#fde047" : pt.color);
-                ctx.fill();
-                ctx.strokeStyle = isUntelevised ? pt.color : (is15th ? "#000000" : "#ffffff");
-                ctx.lineWidth = isUntelevised ? 2.0 : 1.2;
-                ctx.stroke();
-                const portrait=(isSelected||isHovered||pt.isRegen)&&window.graphPortraits?.get(String(pt.doctor||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""));
-                if(portrait?.naturalWidth && (isSelected||isHovered||pt.isRegen)){const r=9*nodeScale,side=Math.min(portrait.naturalWidth,portrait.naturalHeight);ctx.save();ctx.beginPath();ctx.arc(pt.px,pt.py,r,0,Math.PI*2);ctx.clip();ctx.drawImage(portrait,(portrait.naturalWidth-side)/2,(portrait.naturalHeight-side)/2,side,side,pt.px-r,pt.py-r,2*r,2*r);ctx.restore();}
-                if(state.showLabels && !gfxLow && (isSelected || (pt.px>=viewport.left && pt.px<=viewport.right && pt.py>=viewport.top && pt.py<=viewport.bottom))) {
-                    labelCandidates.push({pt,selected:isSelected,priority:isSelected?100:isHovered?90:isSearchMatch?85:isStoryMatch?80:pt.isRegen?70:pt.category==="tv"?40:10});
-                }
-                ctx.restore();
-                state.renderedNodes.push(pt);
-            });
-            if(state.showLabels){
-                const n=labelCandidates.length, scale=Math.max(.5,Math.min(2,(viewport.right-viewport.left)*(viewport.bottom-viewport.top)/500000)), budget=lblMode==="all"?n:Math.max(1,Math.round((n<=50?n:n<=150?50:n<=500?35:20)*scale));
-                const occupied=[];ctx.save();ctx.globalAlpha=1;ctx.textAlign="left";
-                labelCandidates.sort((a,b)=>b.priority-a.priority);
-                for(const item of labelCandidates){
-                    if(occupied.length>=budget&&!item.selected)break;
-                    if(lblMode==="key"&&item.priority<70)continue;
-                    const p=item.pt, text=`${displayStoryTitle(p.title).split("(")[0].trim()}`;
-                    ctx.font = item.selected ? `bold ${10.5 * markerScale}px ${monoFont}` : `${9.5 * markerScale}px ${monoFont}`;
-                    const w=ctx.measureText(text).width,x=Math.max(viewport.left,Math.min(p.px+8*markerScale,viewport.right-w)),y=Math.max(viewport.top+12*markerScale,Math.min(p.py-5*markerScale,viewport.bottom));
-                    const box={x,y,w};if(lblMode!=="all"&&!item.selected&&occupied.some(q=>x<q.x+q.w+4&&x+w+4>q.x&&Math.abs(y-q.y)<13*markerScale))continue;
-                    ctx.fillStyle=item.selected?"#ffffff":"#cbd5e1";ctx.fillText(text,x,y);occupied.push(box);
-                }ctx.restore();
-            }
-            ctx.restore();
+            drawOverviewFast(width, height, getPlotRect(width, height));
         }
 
         function focusOnBeat(beat) {
@@ -2920,8 +2519,8 @@
             const x = (clientX - rect.left) * width / rect.width;
             const y = (clientY - rect.top) * height / rect.height;
             if (x < 0 || x > width || y < 0 || y > height) return null;
-            let closest = null, minDist = Math.max(18, 11 * markerScale);
-            if (state.overviewMode === "fast" && fastOverview.ref) {   // nearest drawn Doctor-line beat from the flat arrays; the full beat is built only for the hit
+            let minDist = Math.max(18, 11 * markerScale);
+            if (fastOverview.ref) {   // nearest drawn Doctor-line beat from the flat arrays; the full beat is built only for the hit
                 const f = fastOverview; let best = -1, bestExtra = null;
                 for (const node of f.extra || []) { const d = Math.hypot(node.px - x, node.py - y); if (d < minDist) { minDist = d; bestExtra = node; } }
                 for (let k = 0; k < f.n; k++) {
@@ -2932,11 +2531,7 @@
                 if (best < 0) return bestExtra;
                 return { ...f.ref[best], px: f.sx[best], py: f.sy[best], color: f.colors[f.cidx[best]], highlighted: true, fadeAlpha: 1, zNorm: 0 };
             }
-            for (const node of state.renderedNodes) {
-                const d = Math.hypot(node.px - x, node.py - y);
-                if (d < minDist) { minDist = d; closest = node; }
-            }
-            return closest;
+            return null;
         }
 
         canvas.addEventListener("mousemove", (e) => {
@@ -4314,25 +3909,17 @@
             resizeAndRender();
         });
 
-        document.getElementById("btnOverviewFast").addEventListener("click", (e) => {
-            state.overviewMode = state.overviewMode === "fast" ? "classic" : "fast";
-            state.hoveredNode = null; tooltip.classList.add("hidden");
-            e.currentTarget.className = state.overviewMode === "fast" ? "phys-btn state-highlight" : "phys-btn state-on";
-            e.currentTarget.setAttribute("aria-pressed", String(state.overviewMode === "fast"));
-            resizeAndRender();
-        });
-
         document.getElementById("btnOverviewBench").addEventListener("click", (e) => {
             const btn = e.currentTarget, saved = { three: state.threeDMode, rx: state.threeDRotationX, ry: state.threeDRotationY, rz: state.threeDRotationZ };
-            const mode = state.overviewMode; let frames = 0; const start = performance.now();
-            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "⏱ TESTING…"; const sw = document.getElementById("btnOverviewFast"); sw.disabled = true;
+            let frames = 0; const start = performance.now();
+            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "⏱ TESTING…";
             const step = (now) => {
                 const elapsed = now - start;
                 if (elapsed < 3000) { state.threeDRotationY = elapsed / 1000 * 1.2; resizeAndRender(); frames++; requestAnimationFrame(step); return; }
                 Object.assign(state, { threeDMode: saved.three, threeDRotationX: saved.rx, threeDRotationY: saved.ry, threeDRotationZ: saved.rz });
-                resizeAndRender(); btn.disabled = false; sw.disabled = false;
+                resizeAndRender(); btn.disabled = false;
                 const fps = (frames / (elapsed / 1000)).toFixed(1);
-                btn.textContent = "⏱ " + fps + " FPS (RUN AGAIN)"; btn.title = "Last test: " + fps + " fps in the " + mode + " renderer (3 s 3D spin, " + getFilteredBeats().length + " beats). Click to run again.";
+                btn.textContent = "⏱ " + fps + " FPS (RUN AGAIN)"; btn.title = "Last test: " + fps + " fps (3 s 3D spin, " + getFilteredBeats().length + " beats). Click to run again.";
             };
             requestAnimationFrame(step);
         });

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fast overview prototype: the switch button toggles renderers, the fast renderer draws the Doctor line (2D, focus warp, 3D, magnified) without errors,
-and switching back restores the classic renderer (renderedNodes repopulated for hit testing). Usage (repo root): python3 tests/test_overview_fast.py"""
+(classic renderer removed 20 Dec 2026). Usage (repo root): python3 tests/test_overview_fast.py"""
 import functools, http.server, os, socketserver, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,21 +17,16 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000)
     pg.wait_for_timeout(1500)
-    check("starts in the classic renderer", pg.evaluate("state.overviewMode") == "classic" and pg.evaluate("state.renderedNodes.length") > 1000)
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    check("switch selects the fast renderer", pg.evaluate("state.overviewMode") == "fast" and pg.get_attribute("#btnOverviewFast", "aria-pressed") == "true")
+    check("the fast renderer is the only renderer (no switch)", pg.evaluate("document.getElementById('btnOverviewFast') === null && typeof state.overviewMode === 'undefined' && fastOverview.frames > 0"))
     n = pg.evaluate("fastOverview.n")
     check("fast renderer carries every visible beat (branches, variants, echoes too)", n == pg.evaluate("getFilteredBeats().slice(0, state.visibleCount).length") and n > 5000)
     pg.evaluate("""() => { const s = document.getElementById('magnifySlider'); state.timeAnchorYear = 1500; state.spaceFocalBand = 0; state.spaceFocus = 6; resizeAndRender();
         state.threeDMode = true; state.threeDRotationY = 0.7; state.threeDRotationX = 0.3; resizeAndRender(); state.threeDMode = false; s.value = 4; resizeAndRender(); s.value = 1; state.spaceFocus = 1; state.timeAnchorYear = 1963.896; resizeAndRender(); }""")
     check("2D, warped, 3D and magnified frames draw without errors", not errs and pg.evaluate("fastOverview.frames") >= 5)
     check("every drawn position is finite", pg.evaluate("Array.from(fastOverview.sx).every(Number.isFinite) && Array.from(fastOverview.sy).every(Number.isFinite)"))
-    # Segment routing is identical to classic (mainline, branches, variants, echoes)
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")          # back to classic to read its routing
-    classic = pg.evaluate("state.trajectorySegments.map(s => s.join('>'))")
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    fast = pg.evaluate("Array.from({ length: fastOverview.S }, (_, s) => fastOverview.ref[fastOverview.segFrom[s]].beatId + '>' + fastOverview.ref[fastOverview.segTo[s]].beatId)")
-    check("segment routing matches classic (%d segments)" % len(classic), classic == fast and len(classic) > 5000)
+    # Segment routing (mainline, branches, variants, echoes) is checked independently in test_graph.py; here: sane and large
+    S = pg.evaluate("fastOverview.S")
+    check("segment routing builds %d segments" % S, S > 5000)
     # Curves, labels (all modes), companion worldline, story and search highlights draw without errors
     pg.evaluate("""() => { state.curveMode = true; resizeAndRender(); state.curveMode = false;
         state.showLabels = true; for (const m of ['key', 'auto', 'all']) { state.labelMode = m; resizeAndRender(); }
@@ -68,15 +63,12 @@ with sync_playwright() as p:
         return { same: !!h && h.beatId === f.ref[k].beatId || (h && Math.hypot(h.px - f.sx[k], h.py - f.sy[k]) < 18), tipShown, selected: state.selectedBeatId, want: f.ref[k].beatId }; }""")
     check("hover finds a beat and shows the tooltip", hit["same"] and hit["tipShown"])
     check("click selects a beat", hit["selected"] is not None)
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    check("entering or leaving clears the tooltip", pg.evaluate("tooltip.classList.contains('hidden')"))
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
+    pg.evaluate("() => { const r = canvas.getBoundingClientRect(); canvas.dispatchEvent(new MouseEvent('mousemove', { clientX: r.left + 1, clientY: r.top + 1 })); }")
+    check("moving off every beat clears the tooltip", pg.evaluate("tooltip.classList.contains('hidden')"))
     pg.evaluate("document.getElementById('btnOverviewBench').click()")
-    check("the switch is disabled during the benchmark", pg.evaluate("document.getElementById('btnOverviewFast').disabled"))
+    check("the benchmark button is disabled while it runs", pg.evaluate("document.getElementById('btnOverviewBench').disabled"))
     pg.wait_for_function("!document.getElementById('btnOverviewBench').disabled", timeout=60000)
-    check("the switch is enabled again afterwards", not pg.evaluate("document.getElementById('btnOverviewFast').disabled"))
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    check("switching back restores the classic renderer", pg.evaluate("state.overviewMode") == "classic" and pg.evaluate("state.renderedNodes.length") > 1000)
+    check("the benchmark reports a frame rate", "FPS" in pg.evaluate("document.getElementById('btnOverviewBench').textContent"))
     check("no page errors", not errs)
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)
