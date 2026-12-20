@@ -26,7 +26,7 @@ check("Paternoster: starts 2 years after Talons, in order, London", abs(y("row17
 ch = lambda i: y(i)
 check("Churchill: first half before Victory of the Daleks, within two years", all(VICTORY - 2 <= ch(i) < VICTORY for i in ("row1714", "row1715", "row1717")), "%.2f" % VICTORY)
 check("Churchill: second half after Victory of the Daleks", all(ch(i) > VICTORY for i in ("row1718", "row1719", "row1720")))
-check("Churchill: 55 BC and 1895 kept (specific, over ten years outside)", B["row1716"]["year"] == -55 and abs(y("row1721") - 1895.5) < 0.01)
+check("Churchill: 55 BC and 1895 kept (specific, over ten years outside)", B["row1716"]["year"] == -55 and abs(y("row1721") - 1895.96) < 0.01)  # December 1895 since the audio transcript check, 20 Dec 2026 (was 1895.5)
 s1 = ["V2-TORCHW-%04d" % n for n in (5, 6, 7, 11, 12, 14, 15, 16, 17, 18, 19)]
 check("Torchwood S1: between Boom Town and Utopia, in order", all(BOOM < y(i) < UTOPIA for i in s1) and [y(i) for i in s1] == sorted(y(i) for i in s1))
 check("Torchwood S1 finale is concurrent with the Utopia Cardiff scene", y("V2-TORCHW-0021") == UTOPIA)
