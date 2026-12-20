@@ -88,7 +88,7 @@ class StructUndo:
 
 DROP_FILE = DOC / "dropped_new_beats_v1.csv"
 SPLIT_FILE = DOC / "split_beats_v1.json"
-DATE_DETAIL = re.compile(r"^(date(?!Source|Status|Before)|year(Low|High|Min|Max|Start|End|Range|Bounds))")
+DATE_DETAIL = re.compile(r"^(date(?!Source|Status|Before)|year(From|To|Low|High|Min|Max|Start|End|Range|Bounds))")
 LINK_FIELDS = ("v2.afterBeat", "v2.beforeBeat")
 
 
@@ -177,25 +177,38 @@ class Desk:
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
     def story_of_split(self, s):
-        """Prediction only (the build decides). The register groups by series, clean title and medium family; one match names the story, none means a new
-        story, several distinct stories means ambiguous: verify after the build."""
+        """Prediction only (the build decides). Follows scripts/story_register_v1.py: a story is one series, clean title and medium family; Prose folds into
+        Novel or Short story of the same title; titles ruled separate or beats with no medium cannot be matched here, so they say verify after build."""
         key = lambda x: re.sub(r"[^a-z0-9]", "", re.sub(r"^(doctor who and|dr\.? who and)\s+", "", (x or "").strip().lower()))
-        family = lambda m: m if m in (None, "None", "Prose", "Novel", "Short story", "Video", "TV") else m
+        PREFIX = {"Sarah Jane Smith": "SJ", "Torchwood": "TW", "Gallifrey": "GAL", "UNIT": "UNIT", "Bernice Summerfield": "BS", "Companions' adventures": "CA",
+                  "Adric": "CA", "Rose Tyler": "RT", "Memory Tardis (Tales of the Tardis)": "MT", "K9 (Australian series)": "K9"}   # keep in step with the register script
+        SEPARATE = {key(x) for x in ("The Daleks", "The Gift", "The Revenants", "Return of the Daleks", "The Return of the Daleks")}
+        series = lambda fname, b: (PREFIX.get((b.get("v2") or {}).get("masterGroup"), "XX") if fname == "spinoffs.json" else "DW")
         try:
             host_raw, host_file = self.raw_beat(s["host"])
         except ValueError:
             return "unknown host"
-        series = lambda fname, b: ("SPIN" if fname == "spinoffs.json" else "DW")
-        fam = family(host_raw.get("v2", {}).get("media"))
-        ids = set()
-        for p in (self.root / "data").glob("*.json"):
+        k, ser = key(s["title"]), series(host_file, host_raw)
+        if k in SEPARATE:
+            return "uncertain: verify after build (title ruled separate per Doctor and medium)"
+        same = []
+        for p in sorted((self.root / "data").glob("*.json")):
             if p.name == "manifest.json":
                 continue
             for b in json.loads(p.read_text(encoding="utf-8")).get("beats", []):
-                if key(b.get("title")) == key(s["title"]) and series(p.name, b) == series(host_file, host_raw) and b.get("storyId"):
-                    bf = family((b.get("v2") or {}).get("media"))
-                    if bf == fam or "Prose" in (bf, fam) or None in (bf, fam, ) or "None" in (bf, fam):
-                        ids.add(b["storyId"])
+                if key(b.get("title")) == k and series(p.name, b) == ser:
+                    same.append(b)
+        media = lambda b: (b.get("v2") or {}).get("media")
+        fs = {media(b) for b in same} - {None, "None"}
+        mine = media(host_raw)
+        if mine in (None, "None"):
+            return "uncertain: verify after build (the host has no medium)"
+        def fold(m):
+            return ("Novel" if "Novel" in fs else "Short story") if m == "Prose" and fs & {"Novel", "Short story"} else m
+        mine = fold(mine)
+        ids = {b.get("storyId") for b in same if media(b) not in (None, "None") and fold(media(b)) == mine and b.get("storyId")}
+        if any(media(b) in (None, "None") for b in same) and not ids:
+            return "uncertain: verify after build (a matching beat has no medium)"
         if not ids:
             return "new story"
         return next(iter(ids)) if len(ids) == 1 else "ambiguous: verify after build (%s)" % ", ".join(sorted(ids))
@@ -342,34 +355,42 @@ class Desk:
             if type(v) not in (int, float) or not math.isfinite(v):
                 raise ValueError("Expected a number for " + name)
             return v
-        year, y = number("year", h["year"]), number("y", h["y"])
+        raw, _ = self.raw_beat(key)
+        rv = raw.get("v2", {})
+        # One effective host snapshot with saved edits applied (the desk's flat record, then its range midpoint) for every copied date and place field
+        mid = h.get("midpoint")
+        eff_year = mid if mid is not None else h["year"]
+        eff_label = ("%s to %s (midpoint)" % (h["v2.yearFrom"] if h.get("v2.yearFrom") is not None else h["year"], h.get("v2.yearTo"))) if mid is not None else (h.get("yearLabel") or raw.get("yearLabel") or "%s CE" % h["year"])
+        eff_conf = "inferred" if mid is not None else (h.get("dateConfidence") or raw.get("dateConfidence") or "unknown")
+        eff_status = "interpolated" if mid is not None else (h.get("v2.dateStatus") or rv.get("dateStatus") or "unknown")
+        eff_loc_status = h.get("v2.locationStatus") or rv.get("locationStatus") or "unknown"
+        year, y = number("year", eff_year), number("y", h["y"])
         if y is None or year is None:
             raise ValueError("The host has no year or band; enter them.")
         location = (request.get("location") or "").strip()
         label_in = (request.get("yearLabel") or "").strip()
-        raw, _ = self.raw_beat(key)
-        rv = raw.get("v2", {})
         # Date and place are judged separately. Date = year and label; place = location text and band (y).
-        date_copied = year == h["year"] and (not label_in or label_in == (raw.get("yearLabel") or ""))
+        date_copied = year == eff_year and (not label_in or label_in == eff_label)
         place_copied = (not location or location == (h.get("location") or "")) and y == h["y"]
         ruled = request.get("ownerRuled") is True
         used = [s["n"] for s in self.split_entries() if s["host"] == key] + [int(re.fullmatch(r"SPL-.+-(\d+)", x).group(1)) for x in
                 self.allocated_ids() if re.fullmatch(r"SPL-%s-\d+" % re.escape(key), x)]
         stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         who = "Desk %s %s" % (stamp, getpass.getuser())
-        host_label = raw.get("yearLabel") or "%s CE" % h["year"]
         entry = {"host": key, "n": max(used + [1]) + 1, "title": title, "location": location or h.get("location") or "",
                  "y": y, "year": year,
-                 "yearLabel": host_label if date_copied else (label_in or "%s CE (editor entry)" % year),
+                 "yearLabel": eff_label if date_copied else (label_in or "%s CE (editor entry)" % year),
                  "band basis": (rv.get("bandBasis") or "copied from host (editor split)") if place_copied else "entered in the editor split",
                  "setting": "", "source": "Editor split (%s)" % who, "page": "Editor", "tier": "editor", "provenance": "editor",
                  "note": "%s (%s)" % (reason, who),
-                 "dateConfidence": "owner" if ruled else (raw.get("dateConfidence") or "unknown") if date_copied else "unverified (editor entry)",
+                 "dateConfidence": "owner" if ruled else eff_conf if date_copied else "unverified (editor entry)",
                  "locationConfidence": "owner" if ruled else (raw.get("locationConfidence") or "unknown") if place_copied else "unverified (editor entry)",
-                 "dateStatus": (rv.get("dateStatus") or "unknown") if date_copied else "editor entry, unverified",
-                 "locationStatus": (rv.get("locationStatus") or "unknown") if place_copied else "editor entry, unverified"}
-        if date_copied:   # every date detail of the host travels with the date: precision, forced precision, bounds, offsets (range endpoints stay with their precision)
+                 "dateStatus": eff_status if date_copied else "editor entry, unverified",
+                 "locationStatus": eff_loc_status if place_copied else "editor entry, unverified"}
+        if date_copied:   # every date detail of the host travels with the date: precision, bounds (yearFrom/yearTo and others), offsets
             extra = {k: copy.deepcopy(v) for k, v in rv.items() if DATE_DETAIL.match(k)}
+            if mid is not None:
+                extra.update(yearFrom=h["v2.yearFrom"] if h.get("v2.yearFrom") is not None else h["year"], yearTo=h.get("v2.yearTo"), datePrecision="range")
             if extra:
                 entry["v2Extra"] = extra
         path = self.root / SPLIT_FILE

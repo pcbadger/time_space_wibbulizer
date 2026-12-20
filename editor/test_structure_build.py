@@ -27,10 +27,12 @@ class StructureBuild(unittest.TestCase):
                 d = Desk(root)
                 free = [k for k, b in d.beats.items() if k.startswith("V2-SIXTHD") and not b["gold"] and not b.get("v2.boundary")
                         and not b.get("v2.fixedAnchor") and not b.get("fullTV") and not d.references_to(k)]
-                gone, host = free[3], free[5]
+                gone, host, ranged = free[3], free[5], free[7]
                 d.save({"edits": {gone: {"note": "saved before delete"}, host: {"flags.flashback": True, "v2.doctorsPresent": ["6", "7"]}}, "reason": "structure build test"})
                 d.delete_beat({"id": gone, "reason": "test delete"})
                 d.split_beat({"id": host, "title": d.beats[host]["title"] + " (2. test)", "reason": "test split"})
+                d.save({"edits": {ranged: {"v2.yearFrom": 1990, "v2.yearTo": 2000}}, "reason": "range before split"})
+                d.split_beat({"id": ranged, "title": d.beats[ranged]["title"] + " (2. range)", "reason": "test range split"})
             env = dict(os.environ, GL_REPO=tmp)
             def run(*cmd):
                 r = subprocess.run([sys.executable, "-I", *cmd], cwd=root, env=env, capture_output=True, encoding="utf-8")
@@ -46,6 +48,12 @@ class StructureBuild(unittest.TestCase):
             self.assertEqual(s["v2"]["doctorsPresent"], ["6", "7"])
             self.assertEqual((s["yearLabel"], s["dateConfidence"], s["locationConfidence"]), (beats[host]["yearLabel"], beats[host]["dateConfidence"], beats[host]["locationConfidence"]))
             self.assertEqual(s["v2"].get("datePrecision"), beats[host]["v2"].get("datePrecision"))
+            r, rs = beats[ranged], beats["SPL-%s-2" % ranged]
+            self.assertEqual((r["year"], r["v2"]["yearFrom"], r["v2"]["yearTo"]), (1995, 1990, 2000))
+            self.assertEqual((rs["year"], rs["v2"]["yearFrom"], rs["v2"]["yearTo"], rs["v2"]["datePrecision"]), (1995, 1990, 2000, "range"))
+            with patch.object(Desk, "check_branch", lambda self: None):
+                after = Desk(root)
+            self.assertEqual(after.beats["SPL-%s-2" % ranged]["midpoint"], after.beats[ranged]["midpoint"])
             self.assertTrue(s.get("storyId") and s["v2"].get("btId"))
             self.assertIn("retired", (root / "docs/migration/beat_ids_v1.csv").read_text(encoding="utf-8").split(gone)[1].split("\n")[0])
 

@@ -256,6 +256,33 @@ class EditorTest(unittest.TestCase):
         self.assertIn("ambiguous", d.state()["structure"]["splits"][0][5])
         self.assertIn("DW-1, DW-2", d.state()["structure"]["splits"][0][5])
 
+    def test_split_copies_range_bounds_and_saved_edits(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][1]["v2"] = {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range", "dateStatus": "sourced"}
+        doc["beats"][1]["yearLabel"] = "2005-09"
+        self.data.write_text(json.dumps(doc)); d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        d.split_beat({"id": "B", "title": "R (2. blank)", "reason": "r"})
+        d.save({"edits": {"A": {"v2.yearFrom": 1990, "v2.yearTo": 2000, "v2.dateStatus": "owner"}}, "reason": "range"})
+        d.split_beat({"id": "A", "title": "R (2. saved first)", "reason": "r"})
+        e = json.loads(sp.read_text())
+        self.assertEqual((e[0]["year"], e[0]["yearLabel"], e[0]["dateConfidence"]), (2007, "2005 to 2009 (midpoint)", "inferred"))
+        self.assertEqual(e[0]["v2Extra"], {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range"})
+        self.assertEqual((e[1]["year"], e[1]["yearLabel"], e[1]["dateConfidence"], e[1]["dateStatus"]), (1995, "1990 to 2000 (midpoint)", "inferred", "interpolated"))
+        self.assertEqual(e[1]["v2Extra"], {"yearFrom": 1990, "yearTo": 2000, "datePrecision": "range"})
+
+    def test_story_prediction_follows_register_grouping(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][0]["v2"]["media"] = "Prose"
+        doc["beats"] += [{"id": "T1", "title": "Same Name", "storyId": "DW-TV", "v2": {"media": "TV"}}]
+        self.data.write_text(json.dumps(doc)); d = self.structure_root()
+        d.split_beat({"id": "A", "title": "Same Name", "reason": "r"})
+        self.assertEqual(d.state()["structure"]["splits"][0][5], "new story")           # Prose + TV alone is not a match
+        doc["beats"] += [{"id": "N1", "title": "Same Name", "storyId": "DW-NOV", "v2": {"media": "Novel"}}]
+        self.data.write_text(json.dumps(doc))
+        self.assertEqual(Desk(self.root).state()["structure"]["splits"][0][5], "DW-NOV")  # Prose folds into the Novel of the same title
+        doc["beats"][0]["v2"]["media"] = None; self.data.write_text(json.dumps(doc))
+        self.assertIn("uncertain", Desk(self.root).state()["structure"]["splits"][0][5])
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):
