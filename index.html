@@ -260,6 +260,27 @@
         body.theme-2014-12th { --lv-plate:linear-gradient(#2a323b,#12161c); --lv-s1:#5a6572; --lv-s2:#d2dce8; --lv-s3:#8b97a6; --lv-s4:#3f4955; }   /* pewter on near-black */
         body.theme-2018-13th { --lv-plate:linear-gradient(#1d5a5e,#0e3235); --lv-s1:#b9791a; --lv-s2:#ffd96e; --lv-s3:#e3a02a; --lv-s4:#8a560f; }   /* amber crystal on teal */
         body.theme-2023-15th { --lv-plate:linear-gradient(#dde1e6,#b4bac2); --lv-s1:#c4cbd3; --lv-s2:#ffffff; --lv-s3:#eef1f5; --lv-s4:#aab2bc; }   /* pearl on light grey */
+                /* Lever perspective trial (The Dude, 20 Dec 2026), default 5th Doctor console only:
+           1. hinge at one end (bottom for upright levers, left for sideways ones): the shaft always runs from the hinge to the knob, thin and far at the hinge, thicker and nearer at the knob, and the knob grows as the lever comes toward you;
+           2. a dished pivot housing (boot) covers the hinge;
+           3. the shadow on the plate lengthens and drifts away as the lever rises. */
+        body:not(.kb-themed) .magnify-lever-track { --pv: 6px; --kn: calc(6px - 4px * var(--lever-travel, 0)); }
+        body:not(.kb-themed) .magnify-lever-slot { z-index: 1; }
+        body:not(.kb-themed) .magnify-lever input { z-index: 3; }
+        body:not(.kb-themed) .magnify-lever input::-webkit-slider-thumb { transform: scale(calc(1 + .42 * var(--lever-travel, 0))); box-shadow: calc(1px + 3px * var(--lever-travel, 0)) calc(2px + 4px * var(--lever-travel, 0)) calc(3px + 3px * var(--lever-travel, 0)) #000a; }
+        body:not(.kb-themed) .magnify-lever input::-moz-range-thumb { transform: scale(calc(1 + .42 * var(--lever-travel, 0))); box-shadow: calc(1px + 3px * var(--lever-travel, 0)) calc(2px + 4px * var(--lever-travel, 0)) calc(3px + 3px * var(--lever-travel, 0)) #000a; }
+        body:not(.kb-themed) .magnify-lever-shaft { filter: drop-shadow(calc(1px + 5px * var(--lever-travel, 0)) calc(1px + 6px * var(--lever-travel, 0)) calc(1px + 2.5px * var(--lever-travel, 0)) rgb(0 0 0 / 68%)); }
+        body:not(.kb-themed) .magnify-lever-shaft::after { top: var(--lever-position); bottom: 0; mask-image: none;
+            clip-path: polygon(var(--kn) 0, calc(100% - var(--kn)) 0, calc(100% - var(--pv)) 100%, var(--pv) 100%); }
+        body:not(.kb-themed) .horizontal-lever .magnify-lever-shaft::after { top: auto; bottom: auto; inset-block: -4px; inset-inline: 0 var(--lever-position);
+            clip-path: polygon(0 var(--pv), 100% var(--kn), 100% calc(100% - var(--kn)), 0 calc(100% - var(--pv))); }
+        body:not(.kb-themed) .horizontal-lever input::-webkit-slider-thumb { transform: scale(calc(1 + .22 * var(--lever-travel, 0))); }   /* sideways levers sit in a slim bar, so the knob grows less */
+        body:not(.kb-themed) .horizontal-lever input::-moz-range-thumb { transform: scale(calc(1 + .22 * var(--lever-travel, 0))); }
+        body:not(.kb-themed) .magnify-lever-track::after { content: ""; position: absolute; z-index: 2; pointer-events: none; width: 20px; height: 20px; border-radius: 50%;
+            left: calc(50% - 10px); bottom: 2px;
+            background: radial-gradient(circle at 50% 50%, #0b0c0e 0 22%, #3a3d44 24% 34%, #c9ced6 38%, #7a808a 62%, #2a2d33 100%);
+            box-shadow: 0 1px 2px #000c, inset 0 1px 1px #ffffffaa; }
+        body:not(.kb-themed) .horizontal-lever .magnify-lever-track::after { left: 3px; bottom: auto; top: calc(50% - 10px); }
         /* 5th Doctor console (default theme): BBC Micro keys. Sharp corners, slightly concave top (dark in the middle, lighter at the rim),
            sides that flare out so the base is wider than the top (thicker, shaded borders), and a hard base shadow. */
         body:not(.kb-themed) .phys-btn, body:not(.kb-themed) #doctorControlBay .console-key { border-radius:0; border-style:solid; border-width:2px 2px 4px 2px; box-sizing:border-box; padding-inline:5px; clip-path:polygon(2px 0,calc(100% - 2px) 0,100% 100%,0 100%); }
@@ -1663,6 +1684,7 @@
             const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset } =
                 getLeverAppearance(travel, leverLengths.get(track));
             track.style.setProperty("--lever-position", `${position}%`);
+            track.style.setProperty("--lever-travel", travel);
             track.style.setProperty("--lever-knob-scale", knobScale);
             track.style.setProperty("--lever-fade-direction", horizontal ? (travel > 0.5 ? "to right" : "to left") : fadeDirection);
             track.style.setProperty("--lever-shaft-top-inset", `${shaftTopInset}px`);
