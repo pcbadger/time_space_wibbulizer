@@ -220,7 +220,7 @@ def main():
         def trajectory_checks(label, hide_variants):
             page.evaluate("resizeAndRender()")
             page.wait_for_timeout(400)
-            got = [tuple(x) for x in page.evaluate("state.trajectorySegments")]
+            got = [tuple(x) for x in page.evaluate("(resizeAndRender(), Array.from({ length: fastOverview.S }, (_, s) => [fastOverview.ref[fastOverview.segFrom[s]].beatId, fastOverview.ref[fastOverview.segTo[s]].beatId]))")]
             exp = expected_segments(beats, hide_variants)
             check(f"{label}: trajectory segments match independent routing", got == exp, f"{len(got)} built, {len(exp)} expected")
             check(f"{label}: no trajectory touches a non-plot row", not any(a in ids_nonplot or b in ids_nonplot for a, b in got))
@@ -244,7 +244,7 @@ def main():
             set_cat(key, btn, "off")
         page.evaluate("resizeAndRender()")
         page.wait_for_timeout(300)
-        check("all categories off: no trajectories", page.evaluate("state.trajectorySegments.length") == 0)
+        check("all categories off: no trajectories", page.evaluate("(resizeAndRender(), fastOverview.S)") == 0)
 
         for q, what in (("nope", "missing file"), ("..%2Fx", "invalid name")):
             pg2 = browser.new_page()

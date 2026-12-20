@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fast overview prototype: the switch button toggles renderers, the fast renderer draws the Doctor line (2D, focus warp, 3D, magnified) without errors,
-and switching back restores the classic renderer (renderedNodes repopulated for hit testing). Usage (repo root): python3 tests/test_overview_fast.py"""
+(classic renderer removed 20 Dec 2026). Usage (repo root): python3 tests/test_overview_fast.py"""
 import functools, http.server, os, socketserver, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,27 +17,48 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000)
     pg.wait_for_timeout(1500)
-    check("starts in the classic renderer", pg.evaluate("state.overviewMode") == "classic" and pg.evaluate("state.renderedNodes.length") > 1000)
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    check("switch selects the fast renderer", pg.evaluate("state.overviewMode") == "fast" and pg.get_attribute("#btnOverviewFast", "aria-pressed") == "true")
+    check("the fast renderer is the only renderer (no switch)", pg.evaluate("document.getElementById('btnOverviewFast') === null && typeof state.overviewMode === 'undefined' && fastOverview.frames > 0"))
     n = pg.evaluate("fastOverview.n")
     check("fast renderer carries every visible beat (branches, variants, echoes too)", n == pg.evaluate("getFilteredBeats().slice(0, state.visibleCount).length") and n > 5000)
     pg.evaluate("""() => { const s = document.getElementById('magnifySlider'); state.timeAnchorYear = 1500; state.spaceFocalBand = 0; state.spaceFocus = 6; resizeAndRender();
         state.threeDMode = true; state.threeDRotationY = 0.7; state.threeDRotationX = 0.3; resizeAndRender(); state.threeDMode = false; s.value = 4; resizeAndRender(); s.value = 1; state.spaceFocus = 1; state.timeAnchorYear = 1963.896; resizeAndRender(); }""")
     check("2D, warped, 3D and magnified frames draw without errors", not errs and pg.evaluate("fastOverview.frames") >= 5)
     check("every drawn position is finite", pg.evaluate("Array.from(fastOverview.sx).every(Number.isFinite) && Array.from(fastOverview.sy).every(Number.isFinite)"))
-    # Segment routing is identical to classic (mainline, branches, variants, echoes)
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")          # back to classic to read its routing
-    classic = pg.evaluate("state.trajectorySegments.map(s => s.join('>'))")
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    fast = pg.evaluate("Array.from({ length: fastOverview.S }, (_, s) => fastOverview.ref[fastOverview.segFrom[s]].beatId + '>' + fastOverview.ref[fastOverview.segTo[s]].beatId)")
-    check("segment routing matches classic (%d segments)" % len(classic), classic == fast and len(classic) > 5000)
+    # Segment routing (mainline, branches, variants, echoes) is checked independently in test_graph.py; here: sane and large
+    S = pg.evaluate("fastOverview.S")
+    check("segment routing builds %d segments" % S, S > 5000)
     # Curves, labels (all modes), companion worldline, story and search highlights draw without errors
     pg.evaluate("""() => { state.curveMode = true; resizeAndRender(); state.curveMode = false;
         state.showLabels = true; for (const m of ['key', 'auto', 'all']) { state.labelMode = m; resizeAndRender(); }
         state.selectedBeatId = fastOverview.ref[100].beatId; state.highlightedStoryName = getStoryBaseName(fastOverview.ref[100].title); resizeAndRender();
         state.searchIds = new Set([fastOverview.ref[50].beatId]); resizeAndRender(); state.searchIds = null; state.highlightedStoryName = null; state.companionFilter = 'all'; resizeAndRender(); state.companionFilter = 'none'; resizeAndRender(); }""")
     check("curves, labels, highlights and companion lines draw without errors", not errs)
+    # Parity extras: companion branch nodes (drawn and hit-testable), direction arrows, pulse trace, portraits, magnify on a branch node
+    r = pg.evaluate("""() => { const comp = COMPANION_WORLDLINES[0]; state.companionFilter = comp.id; resizeAndRender(); const n = fastOverview.extra.length, node = fastOverview.extra[Math.floor(n / 2)];
+        const rc = canvas.getBoundingClientRect(), g = graphHitViewport, hit = findNodeAt(rc.left + node.px * rc.width / g.width, rc.top + node.py * rc.height / g.height);
+        state.selectedBeatId = node.beatId; const m = document.getElementById('magnifySlider'); m.value = 3; resizeAndRender(); m.value = 1; state.selectedBeatId = null;
+        return { n, pts: comp.points.length, hit: !!hit && hit.beatId === node.beatId && hit.isBranchNode }; }""")
+    check("companion branch nodes are drawn and hit-testable (%s)" % r, r["n"] == r["pts"] and r["hit"])
+    pg.evaluate("""() => { state.companionFilter = 'none'; state.curveMode = true; state.selectedBeatId = fastOverview.ref[Math.floor(fastOverview.n / 3)].beatId; resizeAndRender();
+        state.pulseAnimId = 1; state.pulsePhase = 0.4; resizeAndRender(); state.pulseAnimId = 0; telemetrySynth.stopContinuousGlide();
+        window.graphPortraits = new Map([['firstdoctor', { naturalWidth: 0 }]]); resizeAndRender(); state.curveMode = false; state.selectedBeatId = null; resizeAndRender(); }""")
+    check("arrows, pulse trace and portraits draw without errors", not errs)
+    # Pulse pitch: a flat route (every beat in one band) must give one constant band along the curve, interior and endpoint samples alike
+    r = pg.evaluate("""() => { const f = fastOverview, keep = f.ref.map((b) => b.y); f.ref.forEach((b) => { b.y = 8; }); state.curveMode = true; resizeAndRender();
+        let bad = 0, count = 0; for (const s of [0, 1, 2, 3, f.S - 2, f.S - 1]) for (const t of [0, 0.1, 0.5, 0.9, 1]) { count++; if (Math.abs(f.segPoint(s, t).y - 8) > 1e-6) bad++; }
+        f.ref.forEach((b, i) => { b.y = keep[i]; }); state.curveMode = false; resizeAndRender(); return { bad, count }; }""")
+    check("flat route keeps one band along the curve (%s)" % r, r["bad"] == 0 and r["count"] == 30)
+    # Arrows on a short curved segment still draw (eligibility by the whole segment, head follows the local curve)
+    r = pg.evaluate("""() => { const f = fastOverview, calls = []; const real = ctx.fill; ctx.fill = function () { calls.push(1); return real.apply(this, arguments); };
+        let s = -1; for (let k = 0; k < f.S; k++) { const a = f.segFrom[k], b = f.segTo[k]; const d = Math.hypot(f.sx[b] - f.sx[a], f.sy[b] - f.sy[a]); if (d > 12 && d < 40) { s = k; break; } }
+        if (s < 0) { ctx.fill = real; return { skipped: true }; }
+        state.curveMode = true; state.selectedBeatId = f.ref[f.segFrom[s]].beatId; calls.length = 0; resizeAndRender(); const withArrow = calls.length; state.selectedBeatId = null; calls.length = 0; resizeAndRender();
+        ctx.fill = real; state.curveMode = false; state.selectedBeatId = null; resizeAndRender(); return { withArrow, without: calls.length, skipped: false }; }""")
+    check("a short curved segment still gets its arrow (%s)" % r, r.get("skipped") or r["withArrow"] > r["without"])
+    # Growing the visible set after a first draw keeps depth and fade working for every beat
+    r = pg.evaluate("""() => { const keep = state.visibleCount; state.visibleCount = 300; resizeAndRender(); state.visibleCount = keep; state.threeDMode = true; state.fadeEnabled = true; resizeAndRender();
+        const f = fastOverview, ok = f.zn.length === f.n && f.fl.length === f.n && f.zn[f.n - 1] !== 0; state.threeDMode = false; state.fadeEnabled = false; resizeAndRender(); return { n: f.n, ok }; }""")
+    check("small-to-large visibility resizes depth and fade buffers (%s)" % r, r["ok"] and r["n"] > 5000)
     # Fade (classic rule: distance from the selected beat) and outlined node sprites
     pg.evaluate("state.fadeEnabled = true; state.selectedBeatId = fastOverview.ref[2000].beatId; state.threeDMode = true; resizeAndRender();")
     fl = pg.evaluate("Array.from(new Set(fastOverview.fl))")
@@ -58,15 +79,12 @@ with sync_playwright() as p:
         return { same: !!h && h.beatId === f.ref[k].beatId || (h && Math.hypot(h.px - f.sx[k], h.py - f.sy[k]) < 18), tipShown, selected: state.selectedBeatId, want: f.ref[k].beatId }; }""")
     check("hover finds a beat and shows the tooltip", hit["same"] and hit["tipShown"])
     check("click selects a beat", hit["selected"] is not None)
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    check("entering or leaving clears the tooltip", pg.evaluate("tooltip.classList.contains('hidden')"))
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
+    pg.evaluate("() => { const r = canvas.getBoundingClientRect(); canvas.dispatchEvent(new MouseEvent('mousemove', { clientX: r.left + 1, clientY: r.top + 1 })); }")
+    check("moving off every beat clears the tooltip", pg.evaluate("tooltip.classList.contains('hidden')"))
     pg.evaluate("document.getElementById('btnOverviewBench').click()")
-    check("the switch is disabled during the benchmark", pg.evaluate("document.getElementById('btnOverviewFast').disabled"))
+    check("the benchmark button is disabled while it runs", pg.evaluate("document.getElementById('btnOverviewBench').disabled"))
     pg.wait_for_function("!document.getElementById('btnOverviewBench').disabled", timeout=60000)
-    check("the switch is enabled again afterwards", not pg.evaluate("document.getElementById('btnOverviewFast').disabled"))
-    pg.evaluate("document.getElementById('btnOverviewFast').click()")
-    check("switching back restores the classic renderer", pg.evaluate("state.overviewMode") == "classic" and pg.evaluate("state.renderedNodes.length") > 1000)
+    check("the benchmark reports a frame rate", "FPS" in pg.evaluate("document.getElementById('btnOverviewBench').textContent"))
     check("no page errors", not errs)
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)
