@@ -76,5 +76,14 @@ with sync_playwright() as p:
             const inner = (a.clipPath.match(/polygon\\((.*)\\)$/) || [, ''])[1], pts = inner.split(/,(?![^(]*\\))/).map((q) => y(q.trim().split(/\\s+(?![^(]*\\))/)[1] || '0'));
             if (pts.length < 4) return -1; return Math.min(pts[3] - pts[0], pts[2] - pts[1]); }""", val)
         check("speed lever shaft is at least 8px thick at the pivot after clipping, at %s speed" % label, th >= 8, str(th))
+    # short windows (max-height 760px): the Z Focus lever must keep a wide channel and a visible shaft as well
+    for size in ((1280, 700), (1400, 820)):
+        pg.set_viewport_size({"width": size[0], "height": size[1]}); pg.wait_for_timeout(300)
+        zl = pg.evaluate("""() => { const sl = document.getElementById('zFocusSlider'); sl.value = '0.9'; sl.dispatchEvent(new Event('input', { bubbles: true }));
+            const t = document.getElementById('zFocusTrack'), a = getComputedStyle(t.querySelector('.magnify-lever-shaft'), '::after'), h = parseFloat(a.height);
+            const y = (q) => { const n = parseFloat((q.match(/-?[\\d.]+px/) || ['0'])[0]); return /calc/.test(q) ? h - n : n; };
+            const inner = (a.clipPath.match(/polygon\\((.*)\\)$/) || [, ''])[1], pts = inner.split(/,(?![^(]*\\))/).map((q) => y(q.trim().split(/\\s+(?![^(]*\\))/)[1] || '0'));
+            return { slot: t.querySelector('.magnify-lever-slot').getBoundingClientRect().height, thick: pts.length < 4 ? -1 : Math.min(pts[3] - pts[0], pts[2] - pts[1]) }; }""")
+        check("Z Focus lever at %dx%d: channel at least 12px and shaft at least 8px at the pivot" % size, zl["slot"] >= 12 and zl["thick"] >= 8, str(zl))
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)

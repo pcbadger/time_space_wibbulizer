@@ -564,6 +564,11 @@
             header .phys-btn { min-width:24px; height:24px; font-size:13px; }
             .horizontal-lever .magnify-lever-track { height:24px; }
             .horizontal-lever { padding:2px 6px; }
+            /* The slim lever keeps a wide channel and a visible shaft (the Z Focus and speed levers had a 4px channel here, so the shaft vanished). */
+            .horizontal-lever .magnify-lever-slot { inset:4px 12px; }
+            .horizontal-lever .magnify-lever-shaft::after { inset-block:-2px;
+                clip-path:polygon(0 calc(var(--lever-shaft-bottom-inset) * .6), 100% calc(var(--lever-shaft-top-inset) * .6),
+                    100% calc(100% - var(--lever-shaft-top-inset) * .6), 0 calc(100% - var(--lever-shaft-bottom-inset) * .6)); }
             #speedBay { flex-basis:160px; width:160px; }
             #btnResetFocus { flex-basis:44px; width:44px; height:44px; }
             #lastControlBay { flex:0 0 9.5rem; }
