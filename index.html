@@ -1634,8 +1634,10 @@
         magnifySlider.max = 80;
         let graphHitViewport;
         let magnifyFrame = null;
+        const ZOOM_MAX_OUT = 8;   // Zoom journey: the lever's top end shows eight times as much of the journey as its bottom end
         magnifySlider.addEventListener("input", () => {
             updateMagnifyLabel();
+            if (state.zoomActive) { if (state.zoomRefresh) state.zoomRefresh(); return; }   // in a Zoom journey the lever widens the camera instead
             if (magnifyFrame === null) magnifyFrame = requestAnimationFrame(resizeAndRender);
         });
 
@@ -1677,7 +1679,13 @@
         }
 
         function updateMagnifyLabel() {
-            const label = Number(magnifySlider.value).toFixed(1) + "×";
+            // Zoom journey (The Dude, 20 Dec 2026): reversed polarity. Bottom is maximum magnification; moving the lever up zooms out.
+            let label = Number(magnifySlider.value).toFixed(1) + "×";
+            if (state.zoomActive) {
+                const t = (Number(magnifySlider.value) - Number(magnifySlider.min)) / (Number(magnifySlider.max) - Number(magnifySlider.min));
+                state.zoomMag = 1 / (1 + t * (ZOOM_MAX_OUT - 1));
+                label = Math.round(state.zoomMag * 100) + "%";
+            } else state.zoomMag = 1;
             syncLever(magnifySlider, document.getElementById("magnifyTrack"), false);
             magnifyValue.value = label;
             magnifySlider.setAttribute("aria-valuetext", label);
@@ -2227,7 +2235,7 @@
             const key = [beats.length, beats[0]?.beatId, beats[beats.length - 1]?.beatId, state.temporalOrbit, state.theme, state.showRainbow].join("|");
             if (fastOverview.key !== key) { fastOverviewBuild(beats); fastOverview.key = key; }
             const f = fastOverview, n = f.n, px = f.px, py = f.py, sx = f.sx, sy = f.sy, xr = f.xr, yr = f.yr, hl = f.hl, ref = f.ref;
-            const scale = Number(magnifySlider.value), magnified = scale > 1, viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
+            const scale = state.zoomActive ? Number(state.savedMagnify || 1) : Number(magnifySlider.value), magnified = scale > 1, viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
             const { minYear, maxYear } = getDomainBounds();
             const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
             const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
@@ -3406,8 +3414,9 @@
             updateOrbitTab();
             stopRotationPad();
             stop3DAutoSpin();
-            magnifySlider.value = "1";
+            magnifySlider.value = "1"; state.savedMagnify = "1";
             updateMagnifyLabel();
+            if (state.zoomActive && state.zoomRefresh) state.zoomRefresh();
             state.baseSpaceFocus = 1.0; state.baseTimeFocusT = 0.0; state.spaceFocalBand = 6.0; state.timeAnchorYear = ANCHOR_YEAR;
             state.baseZFocusT = 0.0; state.zAnchorNorm = 0.5;
             state.threeDRotationX = 0.0; state.threeDRotationY = 0.0; state.threeDRotationZ = 0.0;
@@ -4828,7 +4837,8 @@
             }
             // One fixed affine scale for all beats, both directions, and resize.
             // The log in travelDuration affects elapsed animation time only.
-            function linearScale(){return focusScale();}
+            function zoomMagnification(){return state.zoomActive&&typeof state.zoomMag==="number"?state.zoomMag:1;}   // the Magnify lever in a Zoom journey
+            function linearScale(){const f=focusScale(),m=zoomMagnification();return {sx:f.sx*m,sy:f.sy*m};}
             // Bounded cubic interpolation through each beat. Tangents use
             // neighbouring waypoints but control points stay within the leg.
             function curvePoint(frames,i,t,curves=state.curveMode){
@@ -4866,7 +4876,7 @@
             }
             // Zoom uses a camera-relative, fixed-scale orthographic projection.
             // Z is the visible personal beat index, not another physical coordinate.
-            function depthScale(){return 32*Math.pow(12,clamp(Number(state.baseZFocusT)||0,0,1));}
+            function depthScale(){return 32*Math.pow(12,clamp(Number(state.baseZFocusT)||0,0,1))*zoomMagnification();}
             // Follow the local tangent rather than the distant destination.
             // Camera angles are in the scaled display space, not geographic bearings.
             function angleDelta(to,from){return Math.atan2(Math.sin(to-from),Math.cos(to-from));}
@@ -5178,7 +5188,7 @@
                 if(curveButton){curveButton.className="phys-btn state-highlight";curveButton.title="Zoom: toggle curved or straight trajectories";}
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
-                panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
+                panel.hidden=false;panel.style.display="block";state.zoomActive=true;state.savedMagnify=magnifySlider.value;magnifySlider.value=state.zoomLeverValue||"1";magnifySlider.disabled=false;magnifySlider.title="Zoom journey: bottom is maximum magnification, move the lever up to zoom out";state.zoomRefresh=refresh;if(typeof updateMagnifyLabel==="function")updateMagnifyLabel();syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
                 el("lineWidthToggle").style.display="none";el("pulseSpeedSlider").max="15";updateSpeedLever();updateZFocusLabel();
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
@@ -5187,7 +5197,7 @@
                 if(!session)return;
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
-                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;magnifySlider.disabled=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
+                const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;state.zoomLeverValue=magnifySlider.value;magnifySlider.value=state.savedMagnify||"1";magnifySlider.disabled=false;magnifySlider.title="Uniformly magnify the graph toward the selected beat";state.zoomMag=1;state.zoomRefresh=null;if(typeof updateMagnifyLabel==="function")updateMagnifyLabel();maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
                 el("lineWidthToggle").style.display="";el("pulseSpeedSlider").max="3";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;updateSpeedLever();
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
