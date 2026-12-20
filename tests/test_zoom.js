@@ -19,7 +19,7 @@ function runZoomChecks(html, raw) {
         if(id)nodes.set(id,n);return n;
     }
     const wrapper=make("canvasWrapper");
-    for(const id of ["pulseSpeedVal","lineWidthToggle","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTourStatic","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal","zFocusSlider","zFocusTrack","zFocusVal","magnifySlider"])make(id);
+    for(const id of ["pulseSpeedVal","lineWidthToggle","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTourStatic","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal","zFocusSlider","zFocusTrack","zFocusVal","magnifySlider"])make(id);
     for(const id of ["lineWidthToggle","pulseSpeedSlider"]){const n=nodes.get(id);if(n&&!n.parentElement)n.parentElement={style:{display:""}};}
     const doc={createElement:()=>make(),getElementById:id=>nodes.get(id),addEventListener:(k,fn)=>(docEvents[k]??=[]).push(fn)};
     const win={devicePixelRatio:1,matchMedia:()=>({matches:reduced}),addEventListener(){}};

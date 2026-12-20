@@ -28,7 +28,7 @@ with sync_playwright() as p:
     # first click on a Doctor: ALL becomes ANY, that Doctor is highlighted, the rest stay visible
     pg.click("#btnDoc5")
     check("a Doctor click turns ALL into ANY", mode() == "any" and label() == "ANY")
-    check("the clicked Doctor is highlighted, others visible, all beats still plotted", st("5th Doctor") == "highlight" and st("4th Doctor") == "visible" and n() == total)
+    check("the clicked Doctor is highlighted, others visible, nearly all beats still plotted", st("5th Doctor") == "highlight" and st("4th Doctor") == "visible" and 0.9 * total < n() <= total)   # ANY applies the variants menu, so non-canon variants drop out
     h = hl(); check("highlighting dims the rest (%d of %d bright)" % (h, total), 0 < h < total * 0.3)
     pg.click("#btnDoc5")
     check("second click turns the Doctor off and hides its beats", st("5th Doctor") == "off" and n() < total and pg.evaluate("getFilteredBeats().every((b) => b.doctor !== '5th Doctor')"))
@@ -54,6 +54,22 @@ with sync_playwright() as p:
     check("9th Canon to Canon + variant", pg.evaluate("state.ninthCycle") == "all" and n() >= canon)
     pg.click("#docVariantMenu [data-key='9th']")
     check("then variant only (Shalka)", pg.evaluate("state.ninthCycle") == "shalka" and pg.evaluate("getFilteredBeats().every((b) => b.doctor === 'Shalka Doctor' || (b.sharedWith && b.sharedWith !== '9th Doctor'))"))
+    # Same variant choice before and after switching off an unrelated Doctor (Chas, 20 Dec): the menu's exclusion must hold
+    pg.keyboard.press("Escape")
+    while mode() != "all": pg.click("#btnIncarnationAll")
+    pg.click("#btnDoc5")   # ANY, the 5th highlighted, nobody off, the 9th still on its Shalka-only choice
+    before = pg.evaluate("getFilteredBeats().filter((b) => b.doctor === '9th Doctor').length")
+    pg.click("#btnDoc5"); pg.click("#btnDoc2"); pg.click("#btnDoc2")   # the 5th off, the 2nd off
+    after = pg.evaluate("getFilteredBeats().filter((b) => b.doctor === '9th Doctor').length")
+    check("canonical 9th stays out under Shalka only, with or without an unrelated Doctor off (%d, %d)" % (before, after), before == 0 and after == 0)
+    check("genuinely unlisted beats stay while nobody is off and go once a Doctor is off", pg.evaluate("TIMELINE_BEATS.some((b) => !DOCTOR_BUTTONS.some(([, k]) => doctorKeyFamily(b, k)))"))
+    pg.click("#btnDoc2")
+    pg.evaluate("DOCTOR_BUTTONS.forEach(([, k]) => { state.doctorStates[k] = 'visible'; }); state.doctorStates['5th Doctor'] = 'highlight'; resizeAndRender()")
+    unl = pg.evaluate("TIMELINE_BEATS.filter((b) => !DOCTOR_BUTTONS.some(([, k]) => doctorKeyFamily(b, k))).length")
+    shown_none_off = pg.evaluate("getFilteredBeats().filter((b) => !DOCTOR_BUTTONS.some(([, k]) => doctorKeyFamily(b, k))).length")
+    pg.evaluate("state.doctorStates['2nd Doctor'] = 'off'")
+    shown_one_off = pg.evaluate("getFilteredBeats().filter((b) => !DOCTOR_BUTTONS.some(([, k]) => doctorKeyFamily(b, k))).length")
+    check("unlisted beats: shown with nothing off, hidden with a Doctor off (%d, %d, %d)" % (unl, shown_none_off, shown_one_off), shown_none_off > 0 and shown_one_off == 0)
     pg.keyboard.press("Escape"); check("Escape closes the menu", pg.evaluate("document.getElementById('docVariantMenu').hidden"))
     check("no JavaScript errors", not errs, str(errs[:2]))
     b.close()

@@ -1836,13 +1836,24 @@
             if (v) { const mode = state[v[0]]; return mode === "canon" ? b.doctor === v[2] : (mode === "all" ? (b.doctor === v[2] || b.doctor === v[1]) : b.doctor === v[1]); }
             return b.doctor === key || b.series === key;
         }
+        // Membership in a button's family, ignoring its Canon / variant choice (so a Doctor the menu excludes is still "listed")
+        function doctorKeyFamily(b, key) {
+            const v = DOCTOR_VARIANTS[key];
+            if (b.sharedWith && (key === b.sharedWith || (key === "9th" && b.sharedWith === "9th Doctor"))) return true;
+            return v ? (b.doctor === v[1] || b.doctor === v[2]) : (b.doctor === key || b.series === key);
+        }
         function doctorState(key) { return state.doctorMode === "all" ? "visible" : (state.doctorMode === "none" ? "off" : (state.doctorStates[key] || "visible")); }
         function doctorPass(b) {
             if (state.doctorMode === "all") return true;
             if (state.doctorMode === "none") return false;
-            let anyOff = false;
-            for (const [, key] of DOCTOR_BUTTONS) { const st = state.doctorStates[key] || "visible"; if (st === "off") anyOff = true; else if (doctorKeyMatches(b, key)) return true; }
-            return !anyOff;   // with nothing switched off, beats that belong to no listed Doctor stay, as in ALL
+            let anyOff = false, listed = false;
+            for (const [, key] of DOCTOR_BUTTONS) {
+                const st = state.doctorStates[key] || "visible";
+                if (st === "off") anyOff = true;
+                else if (doctorKeyMatches(b, key)) return true;
+                if (!listed && doctorKeyFamily(b, key)) listed = true;
+            }
+            return !listed && !anyOff;   // only beats that belong to no Doctor button stay, and only while nothing is off (as in ALL); a Doctor the variants menu excludes stays out
         }
         function doctorHighlightHit(b) { return DOCTOR_BUTTONS.some(([, key]) => state.doctorStates[key] === "highlight" && doctorKeyMatches(b, key)); }
         function anyDoctorHighlight() { return state.doctorMode === "any" && DOCTOR_BUTTONS.some(([, key]) => state.doctorStates[key] === "highlight"); }
@@ -2945,6 +2956,7 @@
             const menu = document.createElement("div");
             menu.id = "docVariantMenu"; menu.hidden = true; menu.setAttribute("role", "menu");
             menu.style.cssText = "position:fixed;z-index:70;background:#0b1220;border:1px solid #475569;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.6)";
+            const note = document.createElement("div"); note.textContent = "Used in ANY. ALL shows every variant."; note.style.cssText = "font:10px 'Share Tech Mono',monospace;color:#94a3b8;padding:0 2px 2px"; menu.appendChild(note);
             Object.keys(DOCTOR_VARIANTS).forEach((key) => {
                 const row = document.createElement("button"); row.type = "button"; row.dataset.key = key; row.className = "console-key bg-slate-800 text-slate-200 hover:text-white text-left px-2";
                 row.addEventListener("click", () => { const v = DOCTOR_VARIANTS[key]; state[v[0]] = state[v[0]] === "canon" ? "all" : (state[v[0]] === "all" ? v[3] : "canon"); applyDoctorSelection(); });
