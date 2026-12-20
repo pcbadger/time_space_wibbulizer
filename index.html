@@ -1131,16 +1131,8 @@
                             </div>
                             <div id="rotationPad" aria-hidden="true" title="Hold and drag to tilt and turn. Shift switches turn to roll."></div>
                             <div class="text-center text-[9px] text-sky-200 mb-1">DRAG · SHIFT ROLL</div>
-                            <div class="grid grid-cols-3 gap-1 w-24 h-24 items-center justify-items-center">
-                                <div></div>
-                                <button id="btnDpadUp" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate -X Axis (Up)">▲</button>
-                                <button id="btnDpadDiagNE" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/60 text-xs" title="Rotate +Z Axis (North-East)">↗</button>
-                                <button id="btnDpadLeft" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate -Y Axis (Left)">◀</button>
+                            <div class="flex justify-center my-1">
                                 <button id="btnDpadCenter" type="button" class="w-7 h-7 rounded-full bg-red-600 hover:bg-red-500 border-2 border-red-200 shadow-[0_0_8px_rgba(239,68,68,0.75)] flex items-center justify-center cursor-pointer transition-transform active:scale-95" title="Toggle Automatic 3D Rotation"></button>
-                                <button id="btnDpadRight" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate +Y Axis (Right)">▶</button>
-                                <button id="btnDpadDiagSW" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/60 text-xs" title="Rotate -Z Axis (South-West)">↙</button>
-                                <button id="btnDpadDown" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate +X Axis (Down)">▼</button>
-                                <div></div>
                             </div>
                             <div id="threeDAutoStatus" class="font-mono-tech text-[8.5px] text-slate-400 text-center mt-1.5">
                                 AUTO: PAUSED
@@ -4140,24 +4132,6 @@
             }
         }
 
-        function handle3DDpadPress(axis, dirSign) {
-            if (!state.threeDMode) {
-                state.threeDMode = true;
-                enable3DModeUI(true);
-            }
-            if (state.threeDAutoSpin) {
-                state.threeDAutoAxis = axis;
-                state.threeDAutoDir = dirSign;
-                update3DAutoStatusText();
-                return;
-            }
-            const twoPi = Math.PI * 2;
-            const deltaRad = (Math.PI / 18) * dirSign;
-            if (axis === "x") state.threeDRotationX = (state.threeDRotationX + deltaRad + twoPi) % twoPi;
-            if (axis === "y") state.threeDRotationY = (state.threeDRotationY + deltaRad + twoPi) % twoPi;
-            if (axis === "z") state.threeDRotationZ = (state.threeDRotationZ + deltaRad + twoPi) % twoPi;
-            resizeAndRender();
-        }
 
         function toggle3DMode() {
             state.threeDMode = !state.threeDMode;
@@ -4532,12 +4506,6 @@
             if (padDrag && e.key === "Shift") padDrag.roll = e.shiftKey;
         });
 
-        document.getElementById("btnDpadLeft").addEventListener("click", () => handle3DDpadPress("y", -1));
-        document.getElementById("btnDpadRight").addEventListener("click", () => handle3DDpadPress("y", 1));
-        document.getElementById("btnDpadUp").addEventListener("click", () => handle3DDpadPress("x", -1));
-        document.getElementById("btnDpadDown").addEventListener("click", () => handle3DDpadPress("x", 1));
-        document.getElementById("btnDpadDiagNE").addEventListener("click", () => handle3DDpadPress("z", 1));
-        document.getElementById("btnDpadDiagSW").addEventListener("click", () => handle3DDpadPress("z", -1));
         document.getElementById("btnDpadCenter").addEventListener("click", toggle3DAutoSpin);
 
         if (window.ResizeObserver && canvasWrapper) {
