@@ -4545,7 +4545,10 @@
             }
             function travelDuration(a,b,rate=1){
                 const distance=Math.hypot((b.x-a.x)*VIEW_SCALE.sx,(b.y-a.y)*VIEW_SCALE.sy);
-                return Math.max(450,Math.min(12000,(700+550*Math.log10(1+distance/120))/Math.sqrt(Math.max(.12,Number(rate)||1))));
+                // Default pace (rate 0.22) is the one people see first, so it has to read as travel: about 1.4 s for a short hop, 2.4 s for 540 px, 3.6 s for 2,000 px
+                // (the old law gave 1.6 s and 2.0 s, a whip across a long leg). Faster rates shorten it by the square root as before; slower rates stretch it almost linearly.
+                const r=Math.max(.02,Number(rate)||.22),pace=r>=.22?Math.sqrt(.22/r):Math.pow(.22/r,.85);
+                return Math.max(700,Math.min(14000,(1400+1100*Math.log10(1+distance/150))*pace));
             }
             const duration=leg=>reduce()?1:travelDuration(session.frames[leg.lo].pos,session.frames[leg.hi].pos,speed());
             const dwell=()=>Math.max(45,Math.min(1400,700/speed()));
