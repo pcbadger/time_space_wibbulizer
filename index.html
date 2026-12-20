@@ -746,6 +746,8 @@
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
                     <button id="btnRainbow" class="phys-btn state-on" title="Toggle Rainbow Progression">🌈</button>
                     <button id="btnSplineCurve" class="phys-btn state-on" title="Toggle Multi-Point Centripetal Catmull-Rom Spline Curves (vs. Straight Lines)">〰️</button>
+                    <button id="btnOverviewBench" class="phys-btn state-on" title="Frame-rate test: spins the view in 3D for 3 seconds in the current renderer and shows the average frames per second here. Run it once in each renderer.">⏱</button>
+                    <button id="btnOverviewFast" class="phys-btn state-on" aria-pressed="false" title="Overview renderer (prototype): classic, or the fast static Doctor-line view (flat arrays, batched drawing). Click to switch.">⚡</button>
                     <span class="text-slate-600 mx-0.5">|</span>
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
@@ -1430,7 +1432,7 @@
             hoveredNode: null,
             showLabels: true, labelMode:"auto",
             showRainbow: false,
-            curveMode: false,
+            curveMode: false, overviewMode: "classic",
             lineWidthScale: 1.0,
             threeDMode: false,
             threeDRotationX: 0.0,
@@ -1980,9 +1982,107 @@
             window.GraphLordZoom?.refresh();
         }
 
+        // Overview renderer prototype (The Dude, 20 Dec 2026): the Doctor line only, drawn from flat arrays with batched strokes, for comparing against the classic
+        // renderer. Same projection maths (symlog time, focal warps, 3D rotation, magnify). No tooltips or hit testing yet. state.overviewMode: "classic" | "fast".
+                const fastOverview = { key: null, n: 0, xr: null, yr: null, colors: [], links: null, ids: null, px: null, py: null, ms: 0, frames: 0 };
+        function fastOverviewBuild(beats) {
+            const { minYear, maxYear } = getDomainBounds();
+            const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
+            const main = beats.map((b, i) => [b, i]).filter(([b]) => !b.branchId && !b.isVariant && !b.isEcho);
+            const n = main.length, zr = new Float32Array(n), xr = new Float32Array(n), yr = new Float32Array(n), link = new Int32Array(n).fill(-1), cidx = new Uint8Array(n);
+            const palette = [], palIdx = new Map(); const ids = new Map();
+            let last = -1, lastSeries = null;
+            main.forEach(([b, i], k) => {
+                zr[k] = i / Math.max(1, beats.length - 1);
+                xr[k] = (symlogTransform(b.year) - minLog) / (maxLog - minLog);
+                yr[k] = Math.max(0, Math.min(1, (wobbleY(b) - MIN_SPACE_Y) / SPACE_SPAN));
+                const col = getBeatColor(b, k, n);
+                if (!palIdx.has(col)) { palIdx.set(col, palette.length); palette.push(col); }
+                cidx[k] = palIdx.get(col); ids.set(b.beatId, k);
+                const series = b.series || b.doctor;
+                if (last >= 0 && series === lastSeries) link[k] = last;
+                last = k; lastSeries = series;
+            });
+            Object.assign(fastOverview, { n, zr, xr, yr, links: link, cidx, colors: palette, ids, px: new Float32Array(n), py: new Float32Array(n) });
+        }
+        function drawOverviewFast(width, height, plot) {
+            const t0 = performance.now();
+            const beats = getFilteredBeats().slice(0, state.visibleCount);
+            const key = [beats.length, beats[0]?.beatId, beats[beats.length - 1]?.beatId, state.temporalOrbit, state.theme, state.showRainbow].join("|");
+            if (fastOverview.key !== key) { fastOverviewBuild(beats); fastOverview.key = key; }
+            const f = fastOverview, n = f.n, px = f.px, py = f.py, xr = f.xr, yr = f.yr;
+            const scale = Number(magnifySlider.value), magnified = scale > 1, viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
+            const { minYear, maxYear } = getDomainBounds();
+            const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
+            const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
+            const focalNorm = Math.max(0.001, Math.min(0.999, (state.spaceFocalBand - MIN_SPACE_Y) / SPACE_SPAN));
+            const kT = getTimeFocusK(), kS = state.spaceFocus, three = state.threeDMode;
+            const cx = plot.left + plot.width * 0.5, cy = plot.top + plot.height * 0.5, kZ = three ? getZFocusK() : 1;
+            const sx = Math.sin(state.threeDRotationX), cxr = Math.cos(state.threeDRotationX), sy = Math.sin(state.threeDRotationY), cyr = Math.cos(state.threeDRotationY), sz = Math.sin(state.threeDRotationZ), czr = Math.cos(state.threeDRotationZ);
+            for (let i = 0; i < n; i++) {
+                const rx = xr[i];
+                let bx = (rx < 0 || rx > 1) ? plot.left + rx * plot.width : plot.left + applyFocalWarp(rx, anchorNorm, kT) * plot.width;
+                let by = plot.bottom - applyFocalWarp(yr[i], focalNorm, kS) * plot.height;
+                if (three) {
+                    const z0 = (applyFocalWarp(f.zr[i], state.zAnchorNorm, kZ) * 2 - 1) * 160;
+                    let x = bx - cx, y = by - cy, z = z0, t;
+                    t = y * cxr - z * sx; z = y * sx + z * cxr; y = t;
+                    t = x * cyr + z * sy; z = -x * sy + z * cyr; x = t;
+                    t = x * czr - y * sz; y = x * sz + y * czr; x = t;
+                    const p = 620 / Math.max(160, 620 + z);
+                    bx = cx + x * p; by = cy + y * p;
+                }
+                px[i] = bx; py[i] = by;
+            }
+            let offX = 0, offY = 0;
+            if (magnified) {
+                const sel = f.ids.get(state.selectedBeatId);
+                const m = getMagnifyTransform(plot, viewport, scale, sel === undefined ? undefined : { px: px[sel], py: py[sel] });
+                offX = m.offsetX; offY = m.offsetY;
+            }
+            const lw = state.lineWidthScale, monoFont = "'Share Tech Mono', monospace", is15th = state.theme === "2023-15th";
+            ctx.save();
+            if (three) draw3DBackgroundGrid(ctx, plot, monoFont, is15th, (x, y, idx, count) => { const p = project3DPoint(x, y, idx, count, plot); return { px: p.px * scale + offX, py: p.py * scale + offY, zNorm: p.zNorm }; });
+            else {
+                ctx.beginPath();
+                SPATIAL_BANDS.forEach((b) => { const y = spaceToY(b.band, plot) * scale + offY; if (y < viewport.top - 4 || y > viewport.bottom + 4) return; ctx.moveTo(viewport.left, y); ctx.lineTo(viewport.right, y); });
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.13)"; ctx.lineWidth = 0.8; ctx.stroke();
+            }
+            for (let c = 0; c < f.colors.length; c++) {
+                ctx.strokeStyle = f.colors[c]; ctx.globalAlpha = 0.95; ctx.lineWidth = 2.8 * lw;
+                let cnt = 0;
+                ctx.beginPath();
+                for (let i = 0; i < n; i++) {
+                    if (f.cidx[i] !== c) continue;
+                    const j = f.links[i]; if (j < 0) continue;
+                    const x0 = px[j] * scale + offX, y0 = py[j] * scale + offY, x1 = px[i] * scale + offX, y1 = py[i] * scale + offY;
+                    if (Math.max(x0, x1) < viewport.left - 4 || Math.min(x0, x1) > viewport.right + 4 || Math.max(y0, y1) < viewport.top - 4 || Math.min(y0, y1) > viewport.bottom + 4) continue;
+                    ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+                    cnt++;
+                }
+                if (cnt) ctx.stroke();
+            }
+            const r = Math.max(1.4, 2.2 * getMagnifyMarkerScale(scale));
+            for (let c = 0; c < f.colors.length; c++) {
+                ctx.beginPath();
+                for (let i = 0; i < n; i++) {
+                    if (f.cidx[i] !== c) continue;
+                    const x = px[i] * scale + offX, y = py[i] * scale + offY;
+                    if (x < viewport.left - 8 || x > viewport.right + 8 || y < viewport.top - 8 || y > viewport.bottom + 8) continue;
+                    ctx.rect(x - r, y - r, r * 2, r * 2);
+                }
+                ctx.fillStyle = f.colors[c]; ctx.globalAlpha = 1; ctx.fill();
+            }
+            ctx.restore();
+            state.renderedNodes = []; state.trajectorySegments = [];
+            graphHitViewport = { width, height, markerScale: 1 };
+            f.ms = performance.now() - t0; f.frames++;
+        }
+
         function drawChart(width, height) {
             ctx.clearRect(0, 0, width, height);
             const plot = getPlotRect(width, height);
+            if (state.overviewMode === "fast") { drawOverviewFast(width, height, plot); return; }
             const activeBeats = getFilteredBeats().slice(0, state.visibleCount);
             const selectedIdx = activeBeats.findIndex((beat) => beat.beatId === state.selectedBeatId);
             const selectedCompanion = COMPANION_WORLDLINES.find((comp) => comp.id === state.companionFilter);
@@ -3942,6 +4042,28 @@
             state.showRainbow = !state.showRainbow;
             e.currentTarget.className = state.showRainbow ? "phys-btn state-highlight" : "phys-btn state-on";
             resizeAndRender();
+        });
+
+        document.getElementById("btnOverviewFast").addEventListener("click", (e) => {
+            state.overviewMode = state.overviewMode === "fast" ? "classic" : "fast";
+            e.currentTarget.className = state.overviewMode === "fast" ? "phys-btn state-highlight" : "phys-btn state-on";
+            e.currentTarget.setAttribute("aria-pressed", String(state.overviewMode === "fast"));
+            resizeAndRender();
+        });
+
+        document.getElementById("btnOverviewBench").addEventListener("click", (e) => {
+            const btn = e.currentTarget, saved = { three: state.threeDMode, rx: state.threeDRotationX, ry: state.threeDRotationY, rz: state.threeDRotationZ };
+            const mode = state.overviewMode; let frames = 0; const start = performance.now();
+            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "…";
+            const step = (now) => {
+                const elapsed = now - start;
+                if (elapsed < 3000) { state.threeDRotationY = elapsed / 1000 * 1.2; resizeAndRender(); frames++; requestAnimationFrame(step); return; }
+                Object.assign(state, { threeDMode: saved.three, threeDRotationX: saved.rx, threeDRotationY: saved.ry, threeDRotationZ: saved.rz });
+                resizeAndRender(); btn.disabled = false;
+                const fps = (frames / (elapsed / 1000)).toFixed(1);
+                btn.textContent = fps + " fps"; btn.title = "Last test: " + fps + " fps in the " + mode + " renderer (3 s 3D spin, " + getFilteredBeats().length + " beats). Click to run again.";
+            };
+            requestAnimationFrame(step);
         });
 
         document.getElementById("btnSplineCurve").addEventListener("click", (e) => {
