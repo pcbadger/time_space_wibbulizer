@@ -487,6 +487,11 @@
         @media (min-width:1000px) {
             #collapsibleControlsBody { flex-direction:row; flex-wrap:wrap; align-items:center; }
             #collapsibleControlsBody > div, #collapsibleControlsBody > div > div.flex-wrap:not(.recess-bay) { display:contents; }
+            /* The plot control bar keeps its full width (one row); the era strip beside it gives way first: its decoration hides, then it drops to a readout. */
+            #plotControlBay { flex:0 0 auto; }
+            #eraStripBay { min-width:11.5rem; }
+            #eraStripBay .era-strip { min-width:0; }
+            #eraStripBay [id^="readout"] { white-space:nowrap; }
         }
         /* Short screens: tighter keys, bays and gaps. */
         @media (max-height:760px) {
@@ -762,7 +767,7 @@
         <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
             <div class="flex flex-wrap items-stretch gap-1.5">
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap max-w-full">
+                <div id="plotControlBay" class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap max-w-full">
                     <button id="btnPrevStep" class="console-key bg-slate-800 text-slate-200">◀</button>
                     <span id="stepCounter" class="font-mono-tech text-[10px] text-amber-300 px-1 min-w-[74px] text-center">ALL</span>
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
@@ -797,7 +802,7 @@
                 </div>
 
                 <!-- Full-Size Era-Specific Interactive Console Greeblie Strips Filling Remaining Row Space -->
-                <div class="flex-1 min-w-[260px] flex items-stretch">
+                <div id="eraStripBay" class="flex-1 min-w-[260px] flex items-stretch">
                     <div class="era-strip strip-1983 w-full flex-wrap items-center justify-between gap-2 px-3 py-1 rounded-lg recess-bay">
                         <div class="flex items-center gap-2">
                             <div class="flex items-center gap-1">
