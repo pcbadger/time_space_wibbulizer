@@ -1671,7 +1671,7 @@
         // with travel from the centre; the knob is closest to the viewer at the midpoint (largest, shaft foreshortened to nothing), and smaller and further
         // away at the ends. Perspective scale = D / (D - height). The shaft is a tube of constant radius, so its far end is drawn at scale 1 and its near
         // end at the knob's scale. The light is top-left, so shadows fall to the bottom-right and lengthen with height.
-        const LEVER_MAX_TILT = 62 * Math.PI / 180, LEVER_CAMERA = 2.0, LEVER_PAD = 14;
+        const LEVER_MAX_TILT = 62 * Math.PI / 180, LEVER_PAD = 14;
         const leverDrawings = new Map();
         const leverRgb = (() => { const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), cache = new Map();
             return (css) => { if (!cache.has(css)) { c.clearRect(0, 0, 1, 1); c.fillStyle = "#000"; c.fillStyle = css; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; cache.set(css, [d[0], d[1], d[2]]); } return cache.get(css); }; })();
@@ -1688,8 +1688,11 @@
             const cs = getComputedStyle(track), tok = (n, fb) => (cs.getPropertyValue(n).trim() || cs.getPropertyValue(fb).trim() || "#888");
             const travel = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
             const len = (horizontal ? tw : th) - 24, a = (travel - 0.5) * len, u = a / (len / 2);
-            const tilt = u * LEVER_MAX_TILT, height = Math.cos(tilt), scale = LEVER_CAMERA / (LEVER_CAMERA - height);
-            const cross = horizontal ? th : tw, R0 = Math.min(8, cross * 0.25), r0 = R0 * 0.5;
+            // A longer lever is longer in the world, so it comes closer to the viewer at its midpoint: the swell grows with the slot length
+            // (Z Focus is about five times the length of the Magnify lever). Camera distance D follows from the midpoint scale: s = D / (D - 1) for a unit lever.
+            const sMid = Math.min(3, Math.max(2, 2 + (len - 120) / 360)), cam = sMid / (sMid - 1);
+            const tilt = u * LEVER_MAX_TILT, height = Math.cos(tilt), scale = cam / (cam - height);
+            const cross = horizontal ? th : tw, R0 = Math.min(8, cross * 0.25, cross * 0.62 / sMid), r0 = R0 * 0.5;
             const ax = horizontal ? [1, 0] : [0, -1], P = [LEVER_PAD + tw / 2, LEVER_PAD + th / 2], K = [P[0] + ax[0] * a, P[1] + ax[1] * a];
             const Rk = R0 * scale, rk = r0 * scale, light = [0.62, 0.78];
             // shadows: longer and softer the higher the knob is
