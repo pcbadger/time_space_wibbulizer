@@ -74,12 +74,12 @@ with sync_playwright() as p:
     check("reset while held stops rotation", pg.evaluate("padDrag === null") and angles() == [0,0,0])
     pg.mouse.up()
     expected = [[1950,2050],[2000,2030],[1960,1990],[-2000,4000],[-1000,1950],[2050,5000],[-1000000,8000]]
-    domains = pg.evaluate("""() => Array.from({length: 8}, () => {
+    domains = pg.evaluate("""() => Array.from({length: 9}, () => {
         document.getElementById('btnTemporalOrbit').click();
         const {minYear,maxYear} = getDomainBounds();
         return [minYear,maxYear];
     })""")
-    check("Temporal orbit cycles all seven ranges", domains == expected + expected[:1])
+    check("Temporal orbit cycles all seven ranges, then the full timeline, then the first again", domains == expected + [[-15000000000, 100000000000000]] + expected[:1])
     pg.evaluate("document.getElementById('btnResetFocus').click()")
     check("reset restores the full timeline", pg.evaluate("state.temporalOrbit === -1 && getDomainBounds().minYear === -15e9 && getDomainBounds().maxYear === 1e14"))
     check("reset clears both axes", pg.evaluate("state.baseTimeFocusT === 0 && state.baseZFocusT === 0 && document.getElementById('zFocusSlider').value === '0'"))
