@@ -260,6 +260,14 @@
         body.theme-2014-12th { --lv-plate:linear-gradient(#2a323b,#12161c); --lv-s1:#5a6572; --lv-s2:#d2dce8; --lv-s3:#8b97a6; --lv-s4:#3f4955; }   /* pewter on near-black */
         body.theme-2018-13th { --lv-plate:linear-gradient(#1d5a5e,#0e3235); --lv-s1:#b9791a; --lv-s2:#ffd96e; --lv-s3:#e3a02a; --lv-s4:#8a560f; }   /* amber crystal on teal */
         body.theme-2023-15th { --lv-plate:linear-gradient(#dde1e6,#b4bac2); --lv-s1:#c4cbd3; --lv-s2:#ffffff; --lv-s3:#eef1f5; --lv-s4:#aab2bc; }   /* pearl on light grey */
+                /* Lever perspective (The Dude, 20 Dec 2026), every console (finish from each console's --lv-* tokens): a top-down view of a lever that pivots at the centre of its slot.
+           The lever is drawn on a canvas (drawLever) from a real perspective model; the native thumb stays as the invisible hit target. */
+        .lever-canvas { display: none; position: absolute; left: -14px; top: -14px; width: calc(100% + 28px); height: calc(100% + 28px); pointer-events: none; z-index: 4; }
+        .lever-canvas { display: block; }
+        .magnify-lever-shaft { opacity: 0; }
+        .magnify-lever input::-webkit-slider-thumb { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }   /* !important: the per-console thumb paint below has the same specificity and comes later (Chas, 20 Dec 2026) */
+        .magnify-lever input::-moz-range-thumb { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }   /* !important: the per-console thumb paint below has the same specificity and comes later (Chas, 20 Dec 2026) */
+        .magnify-lever input:disabled ~ .lever-canvas { opacity: .45; }
         /* 5th Doctor console (default theme): BBC Micro keys. Sharp corners, slightly concave top (dark in the middle, lighter at the rim),
            sides that flare out so the base is wider than the top (thicker, shaded borders), and a hard base shadow. */
         body:not(.kb-themed) .phys-btn, body:not(.kb-themed) #doctorControlBay .console-key { border-radius:0; border-style:solid; border-width:2px 2px 4px 2px; box-sizing:border-box; padding-inline:5px; clip-path:polygon(2px 0,calc(100% - 2px) 0,100% 100%,0 100%); }
@@ -1657,12 +1665,72 @@
             };
         }
 
+
+        // ---- Lever perspective model (The Dude, 20 Dec 2026) ----
+        // The lever pivots at the centre of its slot and swings through the vertical, like a joystick seen from above. Tilt from the vertical grows linearly
+        // with travel from the centre; the knob is closest to the viewer at the midpoint (largest, shaft foreshortened to nothing), and smaller and further
+        // away at the ends. Perspective scale = D / (D - height). The shaft is a tube of constant radius, so its far end is drawn at scale 1 and its near
+        // end at the knob's scale. The light is top-left, so shadows fall to the bottom-right and lengthen with height.
+        const LEVER_MAX_TILT = 62 * Math.PI / 180, LEVER_PAD = 14;
+        const leverDrawings = new Map();
+        const leverRgb = (() => { const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), cache = new Map();
+            return (css) => { if (!cache.has(css)) { c.clearRect(0, 0, 1, 1); c.fillStyle = "#000"; c.fillStyle = css; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; cache.set(css, [d[0], d[1], d[2]]); } return cache.get(css); }; })();
+        const leverMix = (rgb, to, k) => `rgb(${rgb.map((v, i) => Math.round(v + (to[i] - v) * k)).join(",")})`;
+        function drawLever(track, slider, horizontal) {
+            leverDrawings.set(track, { slider, horizontal });
+            let cv = track.querySelector(":scope > .lever-canvas");
+            if (!cv) { cv = document.createElement("canvas"); cv.className = "lever-canvas"; cv.setAttribute("aria-hidden", "true"); track.appendChild(cv); }
+            const tw = track.clientWidth, th = track.clientHeight; if (!tw || !th) return;
+            const dpr = Math.min(3, window.devicePixelRatio || 1), W = tw + 2 * LEVER_PAD, Hh = th + 2 * LEVER_PAD;
+            if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
+            const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, Hh);
+            const cs = getComputedStyle(track), tok = (n, fb) => (cs.getPropertyValue(n).trim() || cs.getPropertyValue(fb).trim() || "#888");
+            const travel = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
+            const len = (horizontal ? tw : th) - 24, a = (travel - 0.5) * len, u = a / (len / 2);
+            // A longer lever is longer in the world, so it comes closer to the viewer at its midpoint: the swell grows with the slot length
+            // (Z Focus is about five times the length of the Magnify lever). Camera distance D follows from the midpoint scale: s = D / (D - 1) for a unit lever.
+            const sMid = Math.min(3, Math.max(2, 2 + (len - 120) / 360)), cam = sMid / (sMid - 1);
+            const tilt = u * LEVER_MAX_TILT, height = Math.cos(tilt), scale = cam / (cam - height);
+            const cross = horizontal ? th : tw, R0 = Math.min(8, cross * 0.25, cross * 0.62 / sMid), r0 = R0 * (0.5 + 0.55 * (sMid - 2));   // longer levers get a sturdier shaft
+            const ax = horizontal ? [1, 0] : [0, -1], P = [LEVER_PAD + tw / 2, LEVER_PAD + th / 2], K = [P[0] + ax[0] * a, P[1] + ax[1] * a];
+            const Rk = R0 * 1.35 * scale, rk = r0 * scale, light = [0.62, 0.78];
+            // shadows: longer and softer the higher the knob is
+            const off = [7 * height * light[0], 7 * height * light[1]], Ks = [K[0] + off[0], K[1] + off[1]];
+            const hull = (p0, r_0, p1, r_1) => { const dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy), path = new Path2D();
+                if (d < Math.abs(r_0 - r_1) + 0.01) { const big = r_1 >= r_0 ? [p1, r_1] : [p0, r_0]; path.arc(big[0][0], big[0][1], big[1], 0, 7); return path; }
+                const al = Math.atan2(dy, dx), ph = Math.acos((r_0 - r_1) / d), c1 = al + ph, c2 = al - ph;
+                path.moveTo(p0[0] + r_0 * Math.cos(c1), p0[1] + r_0 * Math.sin(c1)); path.lineTo(p1[0] + r_1 * Math.cos(c1), p1[1] + r_1 * Math.sin(c1));
+                path.arc(p1[0], p1[1], r_1, c1, c2, true); path.lineTo(p0[0] + r_0 * Math.cos(c2), p0[1] + r_0 * Math.sin(c2)); path.arc(p0[0], p0[1], r_0, c2, c1, true); path.closePath(); return path; };
+            const blur = (px) => { if ("filter" in g) g.filter = px > 0 ? `blur(${px}px)` : "none"; };
+            g.save(); blur(1 + 2.5 * height); g.fillStyle = `rgba(0,0,0,${0.62 - 0.27 * height})`; g.fill(hull(P, r0, Ks, rk * 0.92)); g.restore();
+            // pivot housing: a dished steel bezel around the hinge
+            const Rb = R0 * 1.18, boot = g.createRadialGradient(P[0] - Rb * .25, P[1] - Rb * .3, Rb * .1, P[0], P[1], Rb);
+            boot.addColorStop(0, "#d9dde3"); boot.addColorStop(.55, "#8a909a"); boot.addColorStop(1, "#2b2e34");
+            g.fillStyle = boot; g.beginPath(); g.arc(P[0], P[1], Rb, 0, 7); g.fill(); g.fillStyle = "#0b0c0e"; g.beginPath(); g.arc(P[0], P[1], Rb * .5, 0, 7); g.fill();
+            // shaft: a tube from the hinge (scale 1) to the knob (scale s), shaded across its width, darker toward the far end
+            const shaft = hull(P, r0, K, rk), across = horizontal ? [0, 1] : [1, 0], reach = rk + 1;
+            const sg = g.createLinearGradient(K[0] - across[0] * reach, K[1] - across[1] * reach, K[0] + across[0] * reach, K[1] + across[1] * reach);
+            [[0, "--lv-s1", "--panel-shadow"], [.38, "--lv-s2", "--panel-highlight"], [.65, "--lv-s3", "--panel-bg"], [1, "--lv-s4", "--panel-shadow"]].forEach(([o, n, fb]) => sg.addColorStop(o, tok(n, fb)));
+            g.fillStyle = sg; g.fill(shaft);
+            const dg = g.createLinearGradient(P[0], P[1], K[0], K[1]); dg.addColorStop(0, "rgba(0,0,0,.45)"); dg.addColorStop(1, "rgba(0,0,0,0)");
+            if (Math.hypot(K[0] - P[0], K[1] - P[1]) > 1) { g.fillStyle = dg; g.fill(shaft); }
+            // knob: a sphere, lit from the top left
+            const acc = leverRgb(tok("--seam-accent", "--seam-accent")), kg = g.createRadialGradient(K[0] - Rk * .34, K[1] - Rk * .4, Rk * .08, K[0], K[1], Rk * 1.12);
+            kg.addColorStop(0, leverMix(acc, [255, 255, 255], .58)); kg.addColorStop(.32, leverMix(acc, [255, 255, 255], 0)); kg.addColorStop(.68, leverMix(acc, [0, 0, 0], .32)); kg.addColorStop(1, leverMix(acc, [0, 0, 0], .62));
+            g.fillStyle = kg; g.beginPath(); g.arc(K[0], K[1], Rk, 0, 7); g.fill(); g.lineWidth = 1; g.strokeStyle = leverMix(acc, [0, 0, 0], .5); g.stroke();
+            g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.ellipse(K[0] - Rk * .36, K[1] - Rk * .42, Rk * .2, Rk * .13, -0.6, 0, 7); g.fill();
+        }
+        function redrawLevers() { leverDrawings.forEach((d, track) => drawLever(track, d.slider, d.horizontal)); }
+        if (typeof ResizeObserver === "function") { const ro = new ResizeObserver((es) => es.forEach((e) => { const d = leverDrawings.get(e.target); if (d) drawLever(e.target, d.slider, d.horizontal); })); window.addEventListener("load", () => leverDrawings.forEach((d, t) => ro.observe(t))); window.__leverRO = ro; }
+
         const leverLengths = new WeakMap();
         function syncLever(slider, track, horizontal) {
             const travel = (Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
             const { position, knobScale, fadeDirection, shaftTopInset, shaftBottomInset } =
                 getLeverAppearance(travel, leverLengths.get(track));
             track.style.setProperty("--lever-position", `${position}%`);
+            track.style.setProperty("--lever-travel", travel);
+            drawLever(track, slider, horizontal);
             track.style.setProperty("--lever-knob-scale", knobScale);
             track.style.setProperty("--lever-fade-direction", horizontal ? (travel > 0.5 ? "to right" : "to left") : fadeDirection);
             track.style.setProperty("--lever-shaft-top-inset", `${shaftTopInset}px`);
@@ -2841,6 +2909,7 @@
             } else {
                 led.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
             }
+            if (typeof redrawLevers === "function") redrawLevers();   // after the theme-* class changes, so the lever finish tokens are the new console's
             styleDrumForTheme(mode);
             renderThemeDrum(0);
             resizeAndRender();
