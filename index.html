@@ -549,6 +549,7 @@
                         <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
                             🎨 LOAD CSS
                         </button>
+                        <button type="button" id="btnOverviewBench" class="console-key bg-slate-800 text-slate-200" title="Frame-rate test: spins the view in 3D for 3 seconds in the current renderer and shows the average frames per second here. Run it once in each renderer.">⏱ FRAME RATE TEST</button>
                         <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
                             📂 LOAD JSON
                         </button>
@@ -781,7 +782,6 @@
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
                     <button id="btnRainbow" class="phys-btn state-on" title="Toggle Rainbow Progression">🌈</button>
                     <button id="btnSplineCurve" class="phys-btn state-on" title="Toggle Multi-Point Centripetal Catmull-Rom Spline Curves (vs. Straight Lines)">〰️</button>
-                    <button id="btnOverviewBench" class="phys-btn state-on" title="Frame-rate test: spins the view in 3D for 3 seconds in the current renderer and shows the average frames per second here. Run it once in each renderer.">⏱</button>
                     <button id="btnOverviewFast" class="phys-btn state-on" aria-pressed="false" title="Overview renderer (prototype): classic, or the fast static Doctor-line view (flat arrays, batched drawing). Click to switch.">⚡</button>
                     <span class="text-slate-600 mx-0.5">|</span>
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
@@ -4249,14 +4249,14 @@
         document.getElementById("btnOverviewBench").addEventListener("click", (e) => {
             const btn = e.currentTarget, saved = { three: state.threeDMode, rx: state.threeDRotationX, ry: state.threeDRotationY, rz: state.threeDRotationZ };
             const mode = state.overviewMode; let frames = 0; const start = performance.now();
-            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "…"; const sw = document.getElementById("btnOverviewFast"); sw.disabled = true;
+            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "⏱ TESTING…"; const sw = document.getElementById("btnOverviewFast"); sw.disabled = true;
             const step = (now) => {
                 const elapsed = now - start;
                 if (elapsed < 3000) { state.threeDRotationY = elapsed / 1000 * 1.2; resizeAndRender(); frames++; requestAnimationFrame(step); return; }
                 Object.assign(state, { threeDMode: saved.three, threeDRotationX: saved.rx, threeDRotationY: saved.ry, threeDRotationZ: saved.rz });
                 resizeAndRender(); btn.disabled = false; sw.disabled = false;
                 const fps = (frames / (elapsed / 1000)).toFixed(1);
-                btn.textContent = fps + " fps"; btn.title = "Last test: " + fps + " fps in the " + mode + " renderer (3 s 3D spin, " + getFilteredBeats().length + " beats). Click to run again.";
+                btn.textContent = "⏱ " + fps + " FPS (RUN AGAIN)"; btn.title = "Last test: " + fps + " fps in the " + mode + " renderer (3 s 3D spin, " + getFilteredBeats().length + " beats). Click to run again.";
             };
             requestAnimationFrame(step);
         });
