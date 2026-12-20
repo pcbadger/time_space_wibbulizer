@@ -2889,7 +2889,7 @@
         function setTheme(mode) {
             if (mode !== "2023-15th" && jukeboxAudio.playing) jukeboxAudio.stop();
             state.theme = mode;
-            document.body.classList.toggle("kb-themed", mode !== "1983"); if (typeof redrawLevers === "function") redrawLevers();   // console hardware (keys, buttons, 3D nav) follows every themed console; the 5th Doctor default keeps the steel look
+            document.body.classList.toggle("kb-themed", mode !== "1983");   // console hardware (keys, buttons, 3D nav) follows every themed console; the 5th Doctor default keeps the steel look
             document.body.classList.remove("theme-1963", "theme-1970", "theme-1975", "theme-1976-wood", "theme-1996-8th", "theme-2005-9th", "theme-2010-11th", "theme-2014-12th", "theme-2018-13th", "theme-2023-15th");
             const led = document.getElementById("statusLed");
             const mapCls = {
@@ -2910,6 +2910,7 @@
             } else {
                 led.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
             }
+            if (typeof redrawLevers === "function") redrawLevers();   // after the theme-* class changes, so the lever finish tokens are the new console's
             styleDrumForTheme(mode);
             renderThemeDrum(0);
             resizeAndRender();
