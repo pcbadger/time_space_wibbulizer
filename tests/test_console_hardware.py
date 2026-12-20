@@ -42,7 +42,16 @@ with sync_playwright() as p:
         vals = [res[m][field] for m in MODES]
         check("every console has its own look for the %s (%d distinct of %d)" % (label, len(set(vals)), len(vals)), len(set(vals)) == len(vals))
     check("the highlighted key looks different from a plain key in every console", all(res[m]["hi"] != res[m]["key"] for m in MODES))
-    check("the default console (5th) keeps the original steel look", "rgb(71, 85, 105)" in res["1983"]["phys"] or "71, 85, 105" in res["1983"]["phys"], res["1983"]["phys"][:80])
+    # The Dude, 20 Dec 2026: 5th Doctor keys look like BBC Micro keys (sharp, concave top, flared sides); levers no longer copy the panel colour
+    bbc = pg.evaluate("""() => { setTheme('1983'); const out = {}; for (const sel of ['.phys-btn.state-on', '#doctorControlBay .console-key.bg-slate-800']) { const e = document.querySelector(sel), c = getComputedStyle(e), r = e.getBoundingClientRect();
+        out[sel] = { radius: c.borderTopLeftRadius, concave: /radial-gradient/.test(c.backgroundImage), bottomBorder: parseFloat(c.borderBottomWidth), topBorder: parseFloat(c.borderTopWidth), clip: c.clipPath, w: r.width, h: r.height }; } return out; }""")
+    for sel, v in bbc.items():
+        check("5th Doctor key %s: sharp corners, concave dish, thicker base, flared sides (%s)" % (sel, v), v["radius"] in ("0px", "0px 0px 0px 0px") and v["concave"] and v["bottomBorder"] > v["topBorder"] and "polygon" in v["clip"])
+    lv = pg.evaluate("""(modes) => { const out = {}; for (const m of modes) { setTheme(m); const bar = document.querySelector('#plotControlBay .magnify-lever-track'), panel = getComputedStyle(document.body).getPropertyValue('--panel-bg').trim(), lc = getComputedStyle(bar);
+        out[m] = { plate: lc.backgroundImage, shaft: getComputedStyle(bar.querySelector('.magnify-lever-shaft'), '::after').backgroundImage, panel }; } return out; }""", MODES)
+    check("no console's lever plate is just the panel gradient (every plate differs from every shaft)", all(v["plate"] != v["shaft"] for v in lv.values()))
+    check("every console has its own lever plate finish (%d distinct of %d)" % (len(set(v["plate"] for v in lv.values())), len(lv)), len(set(v["plate"] for v in lv.values())) == len(lv))
+    check("4th Doctor lever is brushed aluminium (fine vertical grain in the plate)", "repeating-linear-gradient" in lv["1975"]["plate"])
     h = pg.evaluate("document.getElementById('plotControlBay').getBoundingClientRect().height")
     check("the plot bar is slim (%.0f px, was 50)" % h, h <= 38)
     check("the 1st Doctor keys have a dark face with a light raised rim", pg.evaluate("() => { setTheme('1963'); const c = getComputedStyle(document.querySelector('.phys-btn.state-on')); const rgb = (x) => x.match(/\\d+/g).slice(0, 3).map(Number); const face = rgb(c.backgroundImage.match(/rgb\\([^)]*\\)/)[0]), rim = rgb(c.borderTopColor); return face.every((v) => v < 90) && rim.every((v) => v > 200) && parseFloat(c.borderTopWidth) >= 2; }"))

@@ -212,6 +212,33 @@
         body.kb-themed #threeDPopupPanel > div:nth-child(3), body.kb-themed #threeDAutoStatus { color:var(--nv-sub); }
         body.kb-themed #rotationPad { border-color:var(--nv-ring); background:linear-gradient(90deg,transparent 49%,var(--nv-ring) 50%,transparent 51%),linear-gradient(transparent 49%,var(--nv-ring) 50%,transparent 51%),radial-gradient(circle,var(--nv-well) 34%,var(--nv-ring) 35%,var(--nv-well) 37%,var(--nv-well) 70%); }
         body.kb-themed #btnDpadCenter { background:var(--nv-core); border-color:var(--nv-coreb); box-shadow:var(--nv-coreg); }
+        /* Lever finishes (The Dude, 20 Dec 2026): the plate and shaft no longer copy the panel colour. 4th Doctor: brushed aluminium. */
+        :root { --lv-plate:linear-gradient(#69707c,#3c424b); --lv-s1:#3f4650; --lv-s2:#e4e8ee; --lv-s3:#9aa3af; --lv-s4:#3f4650; }   /* 5th Doctor default: polished steel on gunmetal */
+        body.theme-1963 { --lv-plate:linear-gradient(#4a4138,#26211c); --lv-s1:#7d8388; --lv-s2:#ffffff; --lv-s3:#b7bcc1; --lv-s4:#6a7075; }   /* bakelite and chrome */
+        body.theme-1970 { --lv-plate:linear-gradient(#5f82a6,#34506d); --lv-s1:#b9c4bb; --lv-s2:#ffffff; --lv-s3:#dfe7de; --lv-s4:#a9b6ab; }   /* blue monitor plate, ivory enamel */
+        body.theme-1975 { --lv-plate:linear-gradient(#cfd4da,#9aa1a9); --lv-s1:#8e949c; --lv-s2:#f4f6f8; --lv-s3:#c3c8ce; --lv-s4:#858b93;
+            --lv-grain-p:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,rgba(0,0,0,.07) 1px 2px,rgba(255,255,255,.12) 2px 3px);
+            --lv-grain-v:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,rgba(0,0,0,.07) 1px 2px,rgba(255,255,255,.12) 2px 3px);
+            --lv-grain-h:repeating-linear-gradient(180deg,rgba(255,255,255,.34) 0 1px,rgba(0,0,0,.07) 1px 2px,rgba(255,255,255,.12) 2px 3px); }   /* brushed aluminium */
+        body.theme-1976-wood { --lv-plate:linear-gradient(#4a2e1b,#2a180c); --lv-s1:#7a5a1e; --lv-s2:#f3d57e; --lv-s3:#c29a3b; --lv-s4:#6a4c16; }   /* brass on mahogany */
+        body.theme-1996-8th { --lv-plate:linear-gradient(#27493f,#15291f); --lv-s1:#7f6a2a; --lv-s2:#ecd681; --lv-s3:#b8963a; --lv-s4:#5f4c1a; }   /* gold-brass on green */
+        body.theme-2005-9th { --lv-plate:linear-gradient(#3a7b79,#1f4a49); --lv-s1:#b9a98c; --lv-s2:#f7eed9; --lv-s3:#d9c9a8; --lv-s4:#9b8a6b; }   /* bone on teal coral */
+        body.theme-2010-11th { --lv-plate:linear-gradient(#4a7a69,#2a4a3f); --lv-s1:#7a3d1c; --lv-s2:#ecaa72; --lv-s3:#c4713a; --lv-s4:#6a3418; }   /* copper on verdigris */
+        body.theme-2014-12th { --lv-plate:linear-gradient(#2a323b,#12161c); --lv-s1:#5a6572; --lv-s2:#d2dce8; --lv-s3:#8b97a6; --lv-s4:#3f4955; }   /* pewter on near-black */
+        body.theme-2018-13th { --lv-plate:linear-gradient(#1d5a5e,#0e3235); --lv-s1:#b9791a; --lv-s2:#ffd96e; --lv-s3:#e3a02a; --lv-s4:#8a560f; }   /* amber crystal on teal */
+        body.theme-2023-15th { --lv-plate:linear-gradient(#dde1e6,#b4bac2); --lv-s1:#c4cbd3; --lv-s2:#ffffff; --lv-s3:#eef1f5; --lv-s4:#aab2bc; }   /* pearl on light grey */
+        /* 5th Doctor console (default theme): BBC Micro keys. Sharp corners, slightly concave top (dark in the middle, lighter at the rim),
+           sides that flare out so the base is wider than the top (thicker, shaded borders), and a hard base shadow. */
+        body:not(.kb-themed) .phys-btn, body:not(.kb-themed) #doctorControlBay .console-key { border-radius:0; border-style:solid; border-width:2px 2px 4px 2px; box-sizing:border-box; padding-inline:5px; clip-path:polygon(2px 0,calc(100% - 2px) 0,100% 100%,0 100%); }
+        body:not(.kb-themed) #doctorControlBay .console-key { height:25px; padding:0 4px; display:inline-flex; align-items:center; justify-content:center; }
+        body:not(.kb-themed) .phys-btn.state-on, body:not(.kb-themed) #doctorControlBay .console-key.bg-slate-800 {
+            background:radial-gradient(ellipse 88% 78% at 50% 42%,#17181b 0%,#232529 52%,#383b41 100%); border-color:#7b8089 #2c2f34 #121316 #43474e; color:#e9ecef;
+            box-shadow:inset 1px 2px 3px rgba(0,0,0,.8), inset -1px -1px 1px rgba(255,255,255,.08); }
+        body:not(.kb-themed) .phys-btn.state-highlight, body:not(.kb-themed) #doctorControlBay .console-key.bg-amber-400 {
+            background:radial-gradient(ellipse 88% 78% at 50% 42%,#c97f08 0%,#eb9f17 52%,#fcc43a 100%); border-color:#fde9a8 #b27508 #5f3b04 #d6a038; color:#1b1204;
+            box-shadow:inset 0 0 6px rgba(255,214,102,.65), inset 1px 2px 3px rgba(80,40,0,.7); }
+        body:not(.kb-themed) .phys-btn.state-off, body:not(.kb-themed) #doctorControlBay .console-key.bg-slate-900 {
+            background:radial-gradient(ellipse 88% 78% at 50% 42%,#0b0c0e 0%,#14161a 55%,#20232a 100%); border-color:#3a3d44 #1b1d21 #0b0c0e #24272c; box-shadow:inset 1px 2px 4px rgba(0,0,0,.9); }
         /* Era tab: straddles the bottom edge of the graph; same width whatever the era. */
         #canvasWrapper { overflow: visible; }
         #canvasWrapper > canvas, #canvasWrapper > .crt-scanlines { border-radius: inherit; }
@@ -391,7 +418,7 @@
             min-height: 52px;
             width: 32px;
             border-radius: 6px;
-            background: var(--control-finish);
+            background: var(--lv-grain-p, none), var(--lv-plate, var(--control-finish));
             box-shadow: inset 0 0 0 1px var(--control-rim), inset 0 1px 2px rgb(255 255 255 / 40%);
         }
         .magnify-lever-slot {
@@ -416,7 +443,7 @@
             top: min(50%, var(--lever-position));
             bottom: calc(100% - max(50%, var(--lever-position)));
             border-radius: 4px;
-            background: linear-gradient(90deg, var(--panel-shadow), var(--panel-highlight) 38%, var(--panel-bg) 65%, var(--panel-shadow));
+            background: var(--lv-grain-v, none), linear-gradient(90deg, var(--lv-s1, var(--panel-shadow)), var(--lv-s2, var(--panel-highlight)) 38%, var(--lv-s3, var(--panel-bg)) 65%, var(--lv-s4, var(--panel-shadow)));
             clip-path: polygon(
                 var(--lever-shaft-top-inset) 0,
                 calc(100% - var(--lever-shaft-top-inset)) 0,
@@ -514,7 +541,7 @@
         .horizontal-lever input::-webkit-slider-thumb { margin:4px 0 0; }
         .horizontal-lever .magnify-lever-shaft::after {
             inset: -6px min(50%, var(--lever-position)) -6px calc(100% - max(50%, var(--lever-position)));
-            background:linear-gradient(var(--panel-shadow), var(--panel-highlight) 38%, var(--panel-bg) 65%, var(--panel-shadow));
+            background:var(--lv-grain-h, none), linear-gradient(var(--lv-s1, var(--panel-shadow)), var(--lv-s2, var(--panel-highlight)) 38%, var(--lv-s3, var(--panel-bg)) 65%, var(--lv-s4, var(--panel-shadow)));
             clip-path:polygon(0 var(--lever-shaft-bottom-inset), 100% var(--lever-shaft-top-inset),
                 100% calc(100% - var(--lever-shaft-top-inset)), 0 calc(100% - var(--lever-shaft-bottom-inset)));
         }
