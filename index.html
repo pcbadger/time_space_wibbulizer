@@ -4789,6 +4789,7 @@
                 return true;
             }
             let session=null, raf=0, last=0;
+            const frameLog=[];   // diagnostics: [frame interval ms, render+audio ms, change in leg progress] for frames spent travelling
             const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
             const speed=()=>Math.max(.05,Number(state.pulseSpeed)||.22);
             // Distance changes travel time, never the camera magnification.
@@ -5214,6 +5215,7 @@
                 raf=0;if(!session)return;
                 if(now-(session.checked||0)>300){session.checked=now;if(signature(routeOf(getFilteredBeats()))!==session.sig){close();return;}}
                 if(last&&(session.playing||(session.leg&&!session.leg.frozen)))perfSample(now-last);
+                const rawDt=last?now-last:0,pBefore=session.leg?session.leg.p:null;
                 const dt=last?Math.min(80,now-last):0;last=now;
                 const leg=session.leg;
                 if(leg&&!leg.frozen){
@@ -5232,7 +5234,8 @@
                         updateReadout();
                     }
                 }else if(!leg&&session.playing&&now>=session.until){begin(1,false);}
-                render();updateAudio();
+                const rt0=performance.now();render();updateAudio();
+                if(rawDt>0&&session.leg)frameLog.push([rawDt,performance.now()-rt0,pBefore===null?0:Math.abs(session.leg.p-pBefore)]);if(frameLog.length>1200)frameLog.shift();
                 if(session&&(session.playing||(session.leg&&!session.leg.frozen)||(!session.leg&&now<session.arrivalUntil+100)||chaseSettling())&&!raf)raf=requestAnimationFrame(tick);
             }
             function playPause(){
@@ -5288,7 +5291,10 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,refresh,previewAudio,routeOf,buildFrames,perfSample,perf:()=>({...perf,scale:PERF_SCALE[perf.level],dpr:perfDpr()}),perfReset:()=>{Object.assign(perf,{level:0,floor:0,sum:0,n:0,fast:0,justUp:false,skip:false,age:0,mode:null});},sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
+            const frameStats=(reset,raw)=>{if(raw)return frameLog.map(x=>x.map(v=>Math.round(v*1000)/1000));const a=frameLog.slice(),q=(arr,k)=>arr.length?arr.slice().sort((x,y)=>x-y)[Math.min(arr.length-1,Math.floor(arr.length*k))]:null,r=x=>x===null?null:Math.round(x*100)/100,dts=a.map(x=>x[0]),rms=a.map(x=>x[1]),dps=a.map(x=>x[2]);
+                if(reset)frameLog.length=0;
+                return {frames:a.length,dpr:window.devicePixelRatio,reduceMotion:reduce(),speed:speed(),perfLevel:perf.level,intervalMs:{p50:r(q(dts,.5)),p95:r(q(dts,.95)),max:r(Math.max(...dts))},over34ms:dts.filter(x=>x>34).length,over100ms:dts.filter(x=>x>100).length,renderMs:{p50:r(q(rms,.5)),p95:r(q(rms,.95)),max:r(Math.max(...rms))},legProgressStep:{p50:q(dps,.5),max:Math.max(...dps),zeroSteps:dps.filter(x=>x===0).length}};};
+            return {close,refresh,previewAudio,routeOf,buildFrames,perfSample,frameStats,perf:()=>({...perf,scale:PERF_SCALE[perf.level],dpr:perfDpr()}),perfReset:()=>{Object.assign(perf,{level:0,floor:0,sum:0,n:0,fast:0,justUp:false,skip:false,age:0,mode:null});},sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
