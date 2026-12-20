@@ -274,6 +274,8 @@
             background:radial-gradient(ellipse 88% 78% at 50% 42%,#0b0c0e 0%,#14161a 55%,#20232a 100%); border-color:#3a3d44 #1b1d21 #0b0c0e #24272c; box-shadow:inset 1px 2px 4px rgba(0,0,0,.9); }
         /* Era tab: straddles the bottom edge of the graph; same width whatever the era. */
         #canvasWrapper { overflow: visible; }
+        #hoverTooltip { max-width:240px; max-height:130px; overflow:hidden; }   /* Chas, 20 Dec 2026: capped so it can be clamped inside the graph */
+        #hoverTooltip #ttComp { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; }
         #canvasWrapper > canvas, #canvasWrapper > .crt-scanlines { border-radius: inherit; }
         .orbit-tab { position:absolute; left:50%; bottom:0; transform:translate(-50%, 52%); z-index:36; width:156px; height:20px; padding:0 10px; box-sizing:border-box;
             display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; user-select:none;
@@ -762,10 +764,10 @@
                     <button id="btnCatUntelevised" class="phys-btn state-on" title="Untelevised Adventures — Click: Highlight / Off / On">📜</button>
                     <button id="btnVariants" class="phys-btn state-on" title="Noted Variants & Divergent Timelines — Click: Highlight / Off / On">⑂</button>
                     <span class="mx-1 h-4 border-l border-slate-600" aria-hidden="true"></span>
-                    <button id="btnClassSpinoff" data-class="spinoff" class="phys-btn state-on" title="Spin-off stories — Click: Highlight / Off / On">🛸</button>
-                    <button id="btnClassDivergentTimeline" data-class="divergentTimeline" class="phys-btn state-on" title="Divergent-timeline stories — Click: Highlight / Off / On">🔀</button>
-                    <button id="btnClassCompanionOnly" data-class="companionOnly" class="phys-btn state-on" title="Companion-only stories (no Doctor) — Click: Highlight / Off / On">👥</button>
-                    <button id="btnClassApocryphal" data-class="apocryphal" class="phys-btn state-on" title="Apocryphal stories — Click: Highlight / Off / On">❓</button>
+                    <button id="btnClassSpinoff" data-class="spinoff" class="phys-btn state-on" aria-label="Spin-off stories, on" title="Spin-off stories — Click: Highlight / Off / On">🛸</button>
+                    <button id="btnClassDivergentTimeline" data-class="divergentTimeline" class="phys-btn state-on" aria-label="Divergent-timeline stories, on" title="Divergent-timeline stories — Click: Highlight / Off / On">🔀</button>
+                    <button id="btnClassCompanionOnly" data-class="companionOnly" class="phys-btn state-on" aria-label="Companion-only stories (no Doctor), on" title="Companion-only stories (no Doctor) — Click: Highlight / Off / On">👥</button>
+                    <button id="btnClassApocryphal" data-class="apocryphal" class="phys-btn state-on" aria-label="Apocryphal stories, on" title="Apocryphal stories — Click: Highlight / Off / On">❓</button>
                 </div>
 
 
@@ -2718,15 +2720,16 @@
             state.hoveredNode = hit;
             if (hit) {
                 canvas.style.cursor = "pointer";
-                const rect = canvasWrapper.getBoundingClientRect();
-                tooltip.style.left = `${Math.min(rect.width - 240, Math.max(10, e.clientX - rect.left + 12))}px`;
-                tooltip.style.top = `${Math.min(rect.height - 105, Math.max(10, e.clientY - rect.top - 10))}px`;
                 tooltip.classList.remove("hidden");
                 document.getElementById("ttBadge").textContent = hit.series || hit.doctor;
                 document.getElementById("ttCoords").textContent = `Y: ${Number(hit.y ?? 0).toFixed(3)}`;
                 document.getElementById("ttTitle").textContent = displayStoryTitle(hit.title);
                 document.getElementById("ttSub").textContent = `${hit.location} • ${compactYearLabel(hit)}`;
                 document.getElementById("ttComp").textContent = `Crew: ${hit.castUnknown ? "unknown" : (hit.friends || hit.companions)}`;
+                // Fill first, then clamp with the measured size so the tooltip never leaves the graph (the era tab needs visible overflow).
+                const rect = canvasWrapper.getBoundingClientRect(), tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+                tooltip.style.left = `${Math.max(4, Math.min(rect.width - tw - 4, e.clientX - rect.left + 12))}px`;
+                tooltip.style.top = `${Math.max(4, Math.min(rect.height - th - 4, e.clientY - rect.top - 10))}px`;
             } else {
                 canvas.style.cursor = "crosshair";
                 tooltip.classList.add("hidden");
@@ -3150,6 +3153,7 @@
             const k = btn.dataset.class;
             state.classModes[k] = state.classModes[k] === "on" ? "highlight" : (state.classModes[k] === "highlight" ? "off" : "on");
             btn.className = `phys-btn state-${state.classModes[k]}`;
+            btn.setAttribute("aria-label", `${btn.title.split(" — ")[0]}, ${state.classModes[k]}`);   // name and current mode for screen readers
             const filtered = getFilteredBeats();
             state.visibleCount = filtered.length;
             populateJumpDropdown();
