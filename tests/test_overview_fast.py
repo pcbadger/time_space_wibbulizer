@@ -38,6 +38,16 @@ with sync_playwright() as p:
         state.selectedBeatId = fastOverview.ref[100].beatId; state.highlightedStoryName = getStoryBaseName(fastOverview.ref[100].title); resizeAndRender();
         state.searchIds = new Set([fastOverview.ref[50].beatId]); resizeAndRender(); state.searchIds = null; state.highlightedStoryName = null; state.companionFilter = 'all'; resizeAndRender(); state.companionFilter = 'none'; resizeAndRender(); }""")
     check("curves, labels, highlights and companion lines draw without errors", not errs)
+    # Parity extras: companion branch nodes (drawn and hit-testable), direction arrows, pulse trace, portraits, magnify on a branch node
+    r = pg.evaluate("""() => { const comp = COMPANION_WORLDLINES[0]; state.companionFilter = comp.id; resizeAndRender(); const n = fastOverview.extra.length, node = fastOverview.extra[Math.floor(n / 2)];
+        const rc = canvas.getBoundingClientRect(), g = graphHitViewport, hit = findNodeAt(rc.left + node.px * rc.width / g.width, rc.top + node.py * rc.height / g.height);
+        state.selectedBeatId = node.beatId; const m = document.getElementById('magnifySlider'); m.value = 3; resizeAndRender(); m.value = 1; state.selectedBeatId = null;
+        return { n, pts: comp.points.length, hit: !!hit && hit.beatId === node.beatId && hit.isBranchNode }; }""")
+    check("companion branch nodes are drawn and hit-testable (%s)" % r, r["n"] == r["pts"] and r["hit"])
+    pg.evaluate("""() => { state.companionFilter = 'none'; state.curveMode = true; state.selectedBeatId = fastOverview.ref[Math.floor(fastOverview.n / 3)].beatId; resizeAndRender();
+        state.pulseAnimId = 1; state.pulsePhase = 0.4; resizeAndRender(); state.pulseAnimId = 0; telemetrySynth.stopContinuousGlide();
+        window.graphPortraits = new Map([['firstdoctor', { naturalWidth: 0 }]]); resizeAndRender(); state.curveMode = false; state.selectedBeatId = null; resizeAndRender(); }""")
+    check("arrows, pulse trace and portraits draw without errors", not errs)
     # Fade (classic rule: distance from the selected beat) and outlined node sprites
     pg.evaluate("state.fadeEnabled = true; state.selectedBeatId = fastOverview.ref[2000].beatId; state.threeDMode = true; resizeAndRender();")
     fl = pg.evaluate("Array.from(new Set(fastOverview.fl))")

@@ -2082,7 +2082,12 @@
             let offX = 0, offY = 0;
             if (magnified) {
                 const sel = f.ids.get(state.selectedBeatId);
-                const m = getMagnifyTransform(plot, viewport, scale, sel === undefined ? undefined : { px: px[sel], py: py[sel] });
+                let focusPt = sel === undefined ? undefined : { px: px[sel], py: py[sel] };
+                if (focusPt === undefined) {   // a selected companion branch node centres the magnified view too
+                    const comp = COMPANION_WORLDLINES.find((c) => c.id === state.companionFilter), bi = comp ? comp.points.findIndex((_, i) => graphBranchBeatId(comp, i) === state.selectedBeatId) : -1;
+                    if (bi >= 0) focusPt = project3DPoint(yearToX(comp.points[bi].year, plot), spaceToY(comp.points[bi].y, plot), bi, comp.points.length, plot);
+                }
+                const m = getMagnifyTransform(plot, viewport, scale, focusPt);
                 offX = m.offsetX; offY = m.offsetY;
             }
             for (let i = 0; i < n; i++) { sx[i] = px[i] * scale + offX; sy[i] = py[i] * scale + offY; hl[i] = isBeatHighlighted(ref[i]) ? 1 : 0; }
@@ -2106,7 +2111,8 @@
                 SPATIAL_BANDS.forEach((b) => { const y = spaceToY(b.band, plot) * scale + offY; if (y < viewport.top - 4 || y > viewport.bottom + 4) return; ctx.moveTo(viewport.left, y); ctx.lineTo(viewport.right, y); });
                 ctx.strokeStyle = "rgba(148, 163, 184, 0.13)"; ctx.lineWidth = 0.8; ctx.stroke();
             }
-            // Companion worldlines (only when a companion filter is on), same placement as classic
+            // Companion worldlines (only when a companion filter is on), same placement as classic; the selected companion's branch nodes are drawn and can be hovered and clicked
+            const extra = f.extra = [];
             if (state.companionFilter !== "none") {
                 COMPANION_WORLDLINES.forEach((comp) => {
                     if (state.companionFilter !== "all" && state.companionFilter !== comp.id) return;
@@ -2115,6 +2121,28 @@
                     ctx.globalAlpha = state.companionFilter === comp.id ? 0.92 : 0.45; ctx.setLineDash([4, 4]); ctx.beginPath();
                     comp.points.forEach((p, idx) => { const q = projectPt(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length); if (idx === 0) ctx.moveTo(q.px, q.py); else ctx.lineTo(q.px, q.py); });
                     ctx.stroke(); ctx.restore();
+                    if (state.companionFilter === comp.id) {
+                        const bTotal = comp.points.length;
+                        comp.points.forEach((p, pIdx) => {
+                            const projB = projectPt(yearToX(p.year, plot), spaceToY(p.y, plot), pIdx, bTotal), cx = projB.px, cy = projB.py;
+                            const branchBeatId = graphBranchBeatId(comp, pIdx), isEndpoint = pIdx === bTotal - 1;
+                            const isBranchSel = state.selectedBeatId === branchBeatId, isBranchHov = state.hoveredNode?.beatId === branchBeatId;
+                            ctx.save();
+                            if (isBranchSel || isBranchHov) { ctx.beginPath(); ctx.arc(cx, cy, 10 * markerScale, 0, Math.PI * 2); ctx.fillStyle = "rgba(251, 191, 36, 0.28)"; ctx.fill(); }
+                            ctx.beginPath(); ctx.arc(cx, cy, (isEndpoint ? 6.0 : 4.6) * markerScale, 0, Math.PI * 2);
+                            ctx.fillStyle = isEndpoint ? "#fbbf24" : comp.color; ctx.fill(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = isEndpoint ? 1.6 : 1.1; ctx.stroke();
+                            if (state.showLabels && (isEndpoint || isBranchSel || isBranchHov)) {
+                                ctx.font = isBranchSel || isBranchHov ? `bold ${10 * markerScale}px ${monoFont}` : `${9 * markerScale}px ${monoFont}`;
+                                ctx.fillStyle = isEndpoint ? "#fde68a" : "#e2e8f0"; ctx.textAlign = "left";
+                                ctx.fillText((p.label || `${comp.id} Branch ${pIdx + 1}`).slice(0, 34), cx + 7 * markerScale, cy - 4 * markerScale);
+                            }
+                            ctx.restore();
+                            extra.push({ beatId: branchBeatId, doctor: `${comp.id} (Branch)`, era: isEndpoint ? `Crew Branch • Endpoint (${comp.id})` : `Crew Branch • Waypoint (${comp.id})`,
+                                title: p.label || `${comp.id} Timeline Branch #${pIdx + 1}`, location: `Band ${Number(p.y ?? 0).toFixed(3)} • ${p.label || comp.id}`, year: p.year, yearLabel: formatAnchorYear(p.year),
+                                y: Number(p.y ?? 0), transit: "branch", companions: comp.id, event: isEndpoint ? `Branch Endpoint for ${comp.id}` : `Personal Timeline Branch Point for ${comp.id}`,
+                                note: p.label || `Companion timeline branch node for ${comp.id}.`, category: "spinoff", isBranchNode: true, px: cx, py: cy, zNorm: projB.zNorm });
+                        });
+                    }
                 });
             }
             // Segments: bucketed by colour, dash, width and fade so each bucket is one stroke; story and selection-adjacent segments are drawn on their own
@@ -2162,6 +2190,38 @@
                 ctx.beginPath(); tracePath(s); ctx.stroke(); ctx.restore();
             });
             ctx.setLineDash([]);
+            // Point on segment s at t, same spline as the stroked curve (straight when curves are off)
+            const Q = [{ px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }];
+            const segPoint = (sg, t) => {
+                const a = segFrom[sg], b = segTo[sg];
+                if (!curved) return { px: sx[a] + (sx[b] - sx[a]) * t, py: sy[a] + (sy[b] - sy[a]) * t, y: Number(ref[a].y ?? 0) + (Number(ref[b].y ?? 0) - Number(ref[a].y ?? 0)) * t };
+                const i0 = f.sp0[sg], i3 = f.sp3[sg];
+                Q[0].px = i0 >= 0 ? sx[i0] : sx[a] - (sx[b] - sx[a]); Q[0].py = i0 >= 0 ? sy[i0] : sy[a] - (sy[b] - sy[a]);
+                Q[1].px = sx[a]; Q[1].py = sy[a]; Q[1].y = Number(ref[a].y ?? 0); Q[2].px = sx[b]; Q[2].py = sy[b]; Q[2].y = Number(ref[b].y ?? 0);
+                Q[3].px = i3 >= 0 ? sx[i3] : sx[b] + (sx[b] - sx[a]); Q[3].py = i3 >= 0 ? sy[i3] : sy[b] + (sy[b] - sy[a]);
+                return evalCentripetalCatmullRom(Q[0], Q[1], Q[2], Q[3], t);
+            };
+            // Direction arrows on the segments in and out of the selected beat
+            if (selIdx !== undefined) {
+                for (let sg = 0; sg < S; sg++) {
+                    const a = segFrom[sg], b = segTo[sg];
+                    if (b === selIdx) drawDirectionArrow(ctx, curved ? segPoint(sg, 0.72) : { px: sx[a], py: sy[a] }, { px: sx[b], py: sy[b] }, null, true);
+                    if (a === selIdx) drawDirectionArrow(ctx, { px: sx[a], py: sy[a] }, curved ? segPoint(sg, 0.28) : { px: sx[b], py: sy[b] }, null, false);
+                }
+            }
+            // Pulse trace: glowing head and fading trail along the route, with the same sonification hooks as classic
+            if (state.pulseAnimId && S > 0) {
+                const pos = state.pulsePhase * S, segIdx = Math.min(S - 1, Math.floor(pos)), t = pos - segIdx, headPt = segPoint(segIdx, t);
+                if (curved && state.soniPitch) telemetrySynth.updateContinuousGlide({ ...ref[segTo[segIdx]], y: headPt.y });
+                else { telemetrySynth.stopContinuousGlide(); if (segIdx !== state.pulseLastSegIdx) { state.pulseLastSegIdx = segIdx; sonifyBeat(ref[segTo[segIdx]]); } }
+                const trailColor = is15th ? "#f97316" : "#fbbf24", trailSteps = 22, trailSpan = Math.min(pos, 2.2);
+                for (let st = trailSteps; st >= 1; st--) {
+                    const frac = st / trailSteps, samplePos = Math.max(0, pos - trailSpan * frac), sIdx = Math.min(S - 1, Math.floor(samplePos)), tPt = segPoint(sIdx, samplePos - sIdx);
+                    ctx.save(); ctx.globalAlpha = Math.pow(1 - frac, 1.5) * 0.72; ctx.fillStyle = trailColor; ctx.shadowColor = trailColor; ctx.shadowBlur = 10 * (1 - frac);
+                    ctx.beginPath(); ctx.arc(tPt.px, tPt.py, Math.max(1.4, 4.6 * (1 - frac * 0.72)), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                }
+                ctx.save(); ctx.fillStyle = "#ffffff"; ctx.shadowColor = trailColor; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(headPt.px, headPt.py, 5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            } else telemetrySynth.stopContinuousGlide();
             // Nodes: classic look (outlined circle, hollow for untelevised, larger yellow for regeneration), stamped from small cached sprites, one per colour, kind and size.
             // Draft mode draws plain batched dots. Alpha is dim for non-highlighted beats and follows the fade level.
             const nodeR = 5.2 * markerScale, outline = is15th ? "#000000" : "#ffffff", zn = f.zn;
@@ -2199,6 +2259,20 @@
                     ctx.drawImage(sp.cv, x - sp.box / 2, y - sp.box / 2, sp.box, sp.box);
                 }
                 ctx.globalAlpha = 1;
+                // Portraits (when loaded) on the selected, hovered and regeneration beats, as classic
+                if (window.graphPortraits && window.graphPortraits.size) {
+                    const hovId = state.hoveredNode && state.hoveredNode.beatId, hk = hovId === undefined || hovId === null ? undefined : f.ids.get(hovId);
+                    for (let i = 0; i < n; i++) {
+                        if (!((kind[i] & 16) || i === selIdx || i === hk)) continue;
+                        const x = sx[i], y = sy[i];
+                        if (x < viewport.left - 14 || x > viewport.right + 14 || y < viewport.top - 14 || y > viewport.bottom + 14) continue;
+                        const portrait = window.graphPortraits.get(String(ref[i].doctor || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""));
+                        if (!portrait || !portrait.naturalWidth) continue;
+                        const r = 9 * markerScale * (three ? Math.max(0.75, 1 - zn[i] * 0.22) : 1), side = Math.min(portrait.naturalWidth, portrait.naturalHeight);
+                        ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+                        ctx.drawImage(portrait, (portrait.naturalWidth - side) / 2, (portrait.naturalHeight - side) / 2, side, side, x - r, y - r, 2 * r, 2 * r); ctx.restore();
+                    }
+                }
             }
             // Highlights: selected, hovered, story and search matches (classic colours)
             const spot = (k, fill, stroke, radius) => {
@@ -2848,13 +2922,15 @@
             if (x < 0 || x > width || y < 0 || y > height) return null;
             let closest = null, minDist = Math.max(18, 11 * markerScale);
             if (state.overviewMode === "fast" && fastOverview.ref) {   // nearest drawn Doctor-line beat from the flat arrays; the full beat is built only for the hit
-                const f = fastOverview; let best = -1;
+                const f = fastOverview; let best = -1, bestExtra = null;
+                for (const node of f.extra || []) { const d = Math.hypot(node.px - x, node.py - y); if (d < minDist) { minDist = d; bestExtra = node; } }
                 for (let k = 0; k < f.n; k++) {
                     const dx = f.sx[k] - x, dy = f.sy[k] - y;
                     if (dx > minDist || dx < -minDist || dy > minDist || dy < -minDist) continue;
                     const d = Math.hypot(dx, dy); if (d < minDist) { minDist = d; best = k; }
                 }
-                return best < 0 ? null : { ...f.ref[best], px: f.sx[best], py: f.sy[best], color: f.colors[f.cidx[best]], highlighted: true, fadeAlpha: 1, zNorm: 0 };
+                if (best < 0) return bestExtra;
+                return { ...f.ref[best], px: f.sx[best], py: f.sy[best], color: f.colors[f.cidx[best]], highlighted: true, fadeAlpha: 1, zNorm: 0 };
             }
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);
