@@ -489,7 +489,8 @@
             #collapsibleControlsBody { flex-direction:row; flex-wrap:wrap; align-items:center; }
             #collapsibleControlsBody > div, #collapsibleControlsBody > div > div.flex-wrap:not(.recess-bay) { display:contents; }
             /* The plot control bar keeps its full width (one row); the era strip beside it gives way first: its decoration hides, then it drops to a readout. */
-            #plotControlBay { flex:0 0 auto; }
+            #plotControlBay { flex:0 0 auto; flex-wrap:nowrap; }   /* one row; if a browser measures it a little short, its buttons squeeze instead of the speed lever dropping to a second row */
+            #speedBay { width:182px; }   /* explicit, so the bar's measured width includes all of it */
             #eraStripBay { min-width:11.5rem; }
             #eraStripBay .era-strip { min-width:0; }
             #eraStripBay [id^="readout"] { white-space:nowrap; }
@@ -503,7 +504,7 @@
             header .phys-btn { min-width:24px; height:24px; font-size:13px; }
             .horizontal-lever .magnify-lever-track { height:24px; }
             .horizontal-lever { padding:2px 6px; }
-            #speedBay { flex-basis:160px; }
+            #speedBay { flex-basis:160px; width:160px; }
             #btnResetFocus { flex-basis:44px; width:44px; height:44px; }
             #lastControlBay { flex:0 0 9.5rem; }
             #consoleIdentity > .recess-bay:first-child { max-width:15rem; }
