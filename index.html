@@ -97,6 +97,39 @@
             background-image: linear-gradient(180deg, transparent 40%, #dc2626 40%, #dc2626 60%, transparent 60%),
                               linear-gradient(90deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%);
         }
+        /* Firefox twins of the base slider track and thumb (Firefox ignores the WebKit pseudo-elements) */
+        input[type="range"].horizontal-slider::-moz-range-track {
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #090a0d 0%, #1f242d 100%);
+            border: 1px solid #475569;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+        }
+        input[type="range"].horizontal-slider::-moz-range-thumb {
+            width: 18px;
+            height: 20px;
+            border-radius: 3px;
+            border: 1.5px solid #0f172a;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85), inset 0 1px 0 #ffffff;
+            background-image: linear-gradient(90deg, transparent 42%, #dc2626 42%, #dc2626 58%, transparent 58%),
+                                      linear-gradient(180deg, #e2e8f0 0%, #94a3b8 48%, #475569 100%);
+        }
+        input[type="range"].vertical-slider::-moz-range-track {
+            width: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #090a0d 0%, #1f242d 100%);
+            border: 1px solid #475569;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+        }
+        input[type="range"].vertical-slider::-moz-range-thumb {
+            width: 22px;
+            height: 15px;
+            border-radius: 3px;
+            border: 1.5px solid #0f172a;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85), inset 0 1px 0 #ffffff;
+            background-image: linear-gradient(180deg, transparent 40%, #dc2626 40%, #dc2626 60%, transparent 60%),
+                                      linear-gradient(90deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%);
+        }
 
         .console-facia {
             background: linear-gradient(145deg, var(--panel-highlight) 0%, var(--panel-bg) 52%, var(--panel-shadow) 100%);
@@ -469,6 +502,7 @@
             touch-action: none;
         }
         .magnify-lever input::-webkit-slider-runnable-track { width: 100%; }
+        .magnify-lever input::-moz-range-track { width: 100%; background: transparent; border: 0; }
         .magnify-lever input::-webkit-slider-thumb {
             appearance: none;
             box-sizing: border-box;
@@ -538,7 +572,9 @@
         .horizontal-lever .magnify-lever-slot { inset:10px 12px; }
         .horizontal-lever input { writing-mode:horizontal-tb; direction:ltr; cursor:ew-resize; }
         .horizontal-lever input::-webkit-slider-runnable-track { height:32px; }
+        .horizontal-lever input::-moz-range-track { height:32px; background:transparent; border:0; }
         .horizontal-lever input::-webkit-slider-thumb { margin:4px 0 0; }
+        .horizontal-lever input::-moz-range-thumb { margin:0; }
         .horizontal-lever .magnify-lever-shaft::after {
             inset: -6px min(50%, var(--lever-position)) -6px calc(100% - max(50%, var(--lever-position)));
             background:var(--lv-grain-h, none), linear-gradient(var(--lv-s1, var(--panel-shadow)), var(--lv-s2, var(--panel-highlight)) 38%, var(--lv-s3, var(--panel-bg)) 65%, var(--lv-s4, var(--panel-shadow)));
@@ -716,7 +752,6 @@
             <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div id="mediaControlBay" class="recess-bay px-1.5 py-1 rounded-lg flex items-center gap-1 flex-wrap">
                     <button id="btnCatTv" class="phys-btn state-on" title="TV Stories — Click: Highlight / Off / On">📺</button>
-                    <button id="btnCatSpinoff" class="phys-btn state-on" title="Spin-Offs — Click: Highlight / Off / On">🛸</button>
                     <button id="btnCatNovel" class="phys-btn state-on" title="Novels & Novellas — Click: Highlight / Off / On">📖</button>
                     <button id="btnCatAudio" class="phys-btn state-on" title="Audios — Click: Highlight / Off / On">🎧</button>
                     <button id="btnCatComic" class="phys-btn state-on" title="Comics — Click: Highlight / Off / On">💬</button>
@@ -727,10 +762,10 @@
                     <button id="btnCatUntelevised" class="phys-btn state-on" title="Untelevised Adventures — Click: Highlight / Off / On">📜</button>
                     <button id="btnVariants" class="phys-btn state-on" title="Noted Variants & Divergent Timelines — Click: Highlight / Off / On">⑂</button>
                     <span class="mx-1 h-4 border-l border-slate-600" aria-hidden="true"></span>
-                    <button id="btnClassSpinoff" data-class="spinoff" class="phys-btn state-on text-[9px] font-mono-tech" title="Spin-off stories — Click: Highlight / Off / On">SPIN</button>
-                    <button id="btnClassDivergentTimeline" data-class="divergentTimeline" class="phys-btn state-on text-[9px] font-mono-tech" title="Divergent-timeline stories — Click: Highlight / Off / On">DIV</button>
-                    <button id="btnClassCompanionOnly" data-class="companionOnly" class="phys-btn state-on text-[9px] font-mono-tech" title="Companion-only stories (no Doctor) — Click: Highlight / Off / On">COMP</button>
-                    <button id="btnClassApocryphal" data-class="apocryphal" class="phys-btn state-on text-[9px] font-mono-tech" title="Apocryphal stories — Click: Highlight / Off / On">APOC</button>
+                    <button id="btnClassSpinoff" data-class="spinoff" class="phys-btn state-on" title="Spin-off stories — Click: Highlight / Off / On">🛸</button>
+                    <button id="btnClassDivergentTimeline" data-class="divergentTimeline" class="phys-btn state-on" title="Divergent-timeline stories — Click: Highlight / Off / On">🔀</button>
+                    <button id="btnClassCompanionOnly" data-class="companionOnly" class="phys-btn state-on" title="Companion-only stories (no Doctor) — Click: Highlight / Off / On">👥</button>
+                    <button id="btnClassApocryphal" data-class="apocryphal" class="phys-btn state-on" title="Apocryphal stories — Click: Highlight / Off / On">❓</button>
                 </div>
 
 
@@ -3094,7 +3129,7 @@
             resizeAndRender();
         }
 
-        [["tv", "btnCatTv"], ["spinoff", "btnCatSpinoff"], ["novel", "btnCatNovel"], ["audio", "btnCatAudio"], ["comic", "btnCatComic"], ["stage", "btnCatStage"], ["game", "btnCatGame"], ["short", "btnCatShort"], ["mini", "btnCatMini"], ["untelevised", "btnCatUntelevised"]].forEach(([catKey, btnId]) => {
+        [["tv", "btnCatTv"], ["novel", "btnCatNovel"], ["audio", "btnCatAudio"], ["comic", "btnCatComic"], ["stage", "btnCatStage"], ["game", "btnCatGame"], ["short", "btnCatShort"], ["mini", "btnCatMini"], ["untelevised", "btnCatUntelevised"]].forEach(([catKey, btnId]) => {
             document.getElementById(btnId).addEventListener("click", () => cycleCategoryButton(catKey, btnId));
         });
 
@@ -3114,7 +3149,7 @@
         document.querySelectorAll("button[data-class]").forEach((btn) => btn.addEventListener("click", () => {
             const k = btn.dataset.class;
             state.classModes[k] = state.classModes[k] === "on" ? "highlight" : (state.classModes[k] === "highlight" ? "off" : "on");
-            btn.className = `phys-btn state-${state.classModes[k]} text-[9px] font-mono-tech`;
+            btn.className = `phys-btn state-${state.classModes[k]}`;
             const filtered = getFilteredBeats();
             state.visibleCount = filtered.length;
             populateJumpDropdown();

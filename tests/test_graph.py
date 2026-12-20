@@ -240,7 +240,7 @@ def main():
         check("variants off: no trajectory touches a variant", not any(a in variant_ids or b in variant_ids for a, b in got_nv))
 
         # 9. nothing selected -> no trajectories; bad ?data= is visible
-        for key, btn in (("tv", "#btnCatTv"), ("novel", "#btnCatNovel"), ("audio", "#btnCatAudio"), ("comic", "#btnCatComic"), ("game", "#btnCatGame"), ("short", "#btnCatShort"), ("untelevised", "#btnCatUntelevised"), ("spinoff", "#btnCatSpinoff"), ("stage", "#btnCatStage")):
+        for key, btn in (("tv", "#btnCatTv"), ("novel", "#btnCatNovel"), ("audio", "#btnCatAudio"), ("comic", "#btnCatComic"), ("game", "#btnCatGame"), ("short", "#btnCatShort"), ("untelevised", "#btnCatUntelevised"), ("stage", "#btnCatStage")):
             set_cat(key, btn, "off")
         page.evaluate("resizeAndRender()")
         page.wait_for_timeout(300)

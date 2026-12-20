@@ -983,3 +983,94 @@ header.console-facia > div:first-child > div:first-child > .recess-bay:first-chi
 header.console-facia > div:first-child > div:first-child > .recess-bay:first-child h1, #subtitleEra { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; }
 #doctorControlBay { flex:none; max-width:100%; min-height:46px; }
 body.theme-1976-wood { background-image:linear-gradient(115deg,#10060388,#10060399 45%,#100603aa),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22240%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.085%20.008%22%20numOctaves%3D%224%22%20seed%3D%2242%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%22.36%200%200%200%20.08%20.20%200%200%200%20.035%20.12%200%200%200%20.015%200%200%200%201%200%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22fine%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.55%20.035%22%20numOctaves%3D%223%22%20seed%3D%2217%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22320%22%20height%3D%22240%22%20filter%3D%22url(%23grain)%22%2F%3E%3Crect%20width%3D%22320%22%20height%3D%22240%22%20filter%3D%22url(%23fine)%22%20opacity%3D%22.13%22%20style%3D%22mix-blend-mode%3Asoft-light%22%2F%3E%3C%2Fsvg%3E"); background-size:auto,320px 240px; }
+
+/* Firefox slider parity (The Dude, 20 Dec 2026): every WebKit track and thumb rule above now has a Firefox twin, so sliders render in Firefox on every console, not only the 4th Doctor secondary room. */
+body.theme-1996-8th input[type="range"].horizontal-slider::-moz-range-track,
+body.theme-2010-11th input[type="range"].horizontal-slider::-moz-range-track {
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #f59e0b 0%, #b45309 48%, #592607 100%);
+    border: 1px solid #241404;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 248, 220, 0.6);
+}
+body.theme-1996-8th input[type="range"].horizontal-slider::-moz-range-thumb,
+body.theme-2010-11th input[type="range"].horizontal-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    border: 2px solid #211203;
+    background: radial-gradient(circle at 35% 30%, #fef08a 0%, #ea580c 52%, #592206 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), inset 0 1px 1px #ffffff;
+}
+body.theme-1996-8th input[type="range"].vertical-slider::-moz-range-track,
+body.theme-2010-11th input[type="range"].vertical-slider::-moz-range-track {
+    width: 7px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #f59e0b 0%, #b45309 48%, #592607 100%);
+    border: 1px solid #241404;
+}
+body.theme-1996-8th input[type="range"].vertical-slider::-moz-range-thumb,
+body.theme-2010-11th input[type="range"].vertical-slider::-moz-range-thumb {
+    width: 20px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 2px solid #211203;
+    background: radial-gradient(circle at 35% 30%, #fef08a 0%, #ea580c 52%, #592206 100%);
+}
+body.theme-2018-13th input[type="range"].horizontal-slider::-moz-range-track {
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 30%, #f59e0b 70%, #fef08a 100%);
+    border: 1px solid #1e1810;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+}
+body.theme-2018-13th input[type="range"].horizontal-slider::-moz-range-thumb {
+    width: 18px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1.5px solid #fef08a;
+    background: linear-gradient(180deg, #574632 0%, #2b2217 55%, #17120c 100%);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+body.theme-2018-13th input[type="range"].vertical-slider::-moz-range-track {
+    width: 7px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #38bdf8 0%, #f59e0b 65%, #fef08a 100%);
+    border: 1px solid #1e1810;
+}
+body.theme-2018-13th input[type="range"].vertical-slider::-moz-range-thumb {
+    width: 22px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid #fef08a;
+    background: linear-gradient(90deg, #574632 0%, #2b2217 55%, #17120c 100%);
+}
+body.theme-2023-15th input[type="range"].horizontal-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+    border: 1px solid #94a3b8;
+}
+body.theme-2023-15th input[type="range"].horizontal-slider::-moz-range-thumb {
+    width: 18px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1.5px solid #334155;
+    background-image: linear-gradient(90deg, transparent 42%, #f97316 42%, #f97316 58%, transparent 58%),
+                      linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #cbd5e1 100%);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.35);
+}
+body.theme-2023-15th input[type="range"].vertical-slider::-moz-range-track {
+    width: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+    border: 1px solid #94a3b8;
+}
+body.theme-2023-15th input[type="range"].vertical-slider::-moz-range-thumb {
+    width: 22px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid #334155;
+    background-image: linear-gradient(180deg, transparent 40%, #f97316 40%, #f97316 60%, transparent 60%),
+                      linear-gradient(90deg, #ffffff 0%, #e2e8f0 55%, #cbd5e1 100%);
+}
