@@ -26,6 +26,27 @@ with sync_playwright() as p:
         state.threeDMode = true; state.threeDRotationY = 0.7; state.threeDRotationX = 0.3; resizeAndRender(); state.threeDMode = false; s.value = 4; resizeAndRender(); s.value = 1; state.spaceFocus = 1; state.timeAnchorYear = 1963.896; resizeAndRender(); }""")
     check("2D, warped, 3D and magnified frames draw without errors", not errs and pg.evaluate("fastOverview.frames") >= 5)
     check("every drawn position is finite", pg.evaluate("Array.from(fastOverview.px).every(Number.isFinite) && Array.from(fastOverview.py).every(Number.isFinite)"))
+    # Colour parity with classic (rainbow: >256 colours, and a branch beat shifting later indices)
+    pg.evaluate("state.showRainbow = true; resizeAndRender();")
+    bad = pg.evaluate("""() => { const f = fastOverview, list = getFilteredBeats().slice(0, state.visibleCount); let bad = 0;
+        for (let k = 0; k < f.n; k++) { if (f.colors[f.cidx[k]] !== getBeatColor(f.ref[k], list.indexOf(f.ref[k]), list.length)) bad++; } return [bad, f.colors.length, f.n]; }""")
+    check("rainbow colours match classic for every mainline beat (%s)" % bad, bad[0] == 0 and bad[1] > 256)
+    pg.evaluate("state.showRainbow = false; resizeAndRender();")
+    # Hit testing, hover tooltip and click selection work in the fast view
+    hit = pg.evaluate("""() => { const f = fastOverview, k = Math.floor(f.n / 2), r = canvas.getBoundingClientRect(), g = graphHitViewport;
+        const cx = r.left + (f.px[k] * f.scale + f.offX) * r.width / g.width, cy = r.top + (f.py[k] * f.scale + f.offY) * r.height / g.height;
+        const h = findNodeAt(cx, cy); canvas.dispatchEvent(new MouseEvent('mousemove', { clientX: cx, clientY: cy }));
+        const tipShown = !tooltip.classList.contains('hidden'); canvas.dispatchEvent(new MouseEvent('click', { clientX: cx, clientY: cy }));
+        return { same: !!h && h.beatId === f.ref[k].beatId || (h && Math.hypot(h.px - (f.px[k] * f.scale + f.offX), h.py - (f.py[k] * f.scale + f.offY)) < 18), tipShown, selected: state.selectedBeatId, want: f.ref[k].beatId }; }""")
+    check("hover finds a beat and shows the tooltip", hit["same"] and hit["tipShown"])
+    check("click selects a beat", hit["selected"] is not None)
+    pg.evaluate("document.getElementById('btnOverviewFast').click()")
+    check("entering or leaving clears the tooltip", pg.evaluate("tooltip.classList.contains('hidden')"))
+    pg.evaluate("document.getElementById('btnOverviewFast').click()")
+    pg.evaluate("document.getElementById('btnOverviewBench').click()")
+    check("the switch is disabled during the benchmark", pg.evaluate("document.getElementById('btnOverviewFast').disabled"))
+    pg.wait_for_function("!document.getElementById('btnOverviewBench').disabled", timeout=60000)
+    check("the switch is enabled again afterwards", not pg.evaluate("document.getElementById('btnOverviewFast').disabled"))
     pg.evaluate("document.getElementById('btnOverviewFast').click()")
     check("switching back restores the classic renderer", pg.evaluate("state.overviewMode") == "classic" and pg.evaluate("state.renderedNodes.length") > 1000)
     check("no page errors", not errs)

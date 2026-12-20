@@ -1989,21 +1989,21 @@
             const { minYear, maxYear } = getDomainBounds();
             const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
             const main = beats.map((b, i) => [b, i]).filter(([b]) => !b.branchId && !b.isVariant && !b.isEcho);
-            const n = main.length, zr = new Float32Array(n), xr = new Float32Array(n), yr = new Float32Array(n), link = new Int32Array(n).fill(-1), cidx = new Uint8Array(n);
+            const n = main.length, zr = new Float32Array(n), xr = new Float32Array(n), yr = new Float32Array(n), link = new Int32Array(n).fill(-1), cidx = new Uint16Array(n), ref = new Array(n);
             const palette = [], palIdx = new Map(); const ids = new Map();
             let last = -1, lastSeries = null;
             main.forEach(([b, i], k) => {
                 zr[k] = i / Math.max(1, beats.length - 1);
                 xr[k] = (symlogTransform(b.year) - minLog) / (maxLog - minLog);
                 yr[k] = Math.max(0, Math.min(1, (wobbleY(b) - MIN_SPACE_Y) / SPACE_SPAN));
-                const col = getBeatColor(b, k, n);
+                const col = getBeatColor(b, i, beats.length);   // classic indexes colours by position in the whole visible list (Chas, round on PR 101)
                 if (!palIdx.has(col)) { palIdx.set(col, palette.length); palette.push(col); }
-                cidx[k] = palIdx.get(col); ids.set(b.beatId, k);
+                cidx[k] = palIdx.get(col); ids.set(b.beatId, k); ref[k] = b;
                 const series = b.series || b.doctor;
                 if (last >= 0 && series === lastSeries) link[k] = last;
                 last = k; lastSeries = series;
             });
-            Object.assign(fastOverview, { n, zr, xr, yr, links: link, cidx, colors: palette, ids, px: new Float32Array(n), py: new Float32Array(n) });
+            Object.assign(fastOverview, { n, ref, zr, xr, yr, links: link, cidx, colors: palette, ids, px: new Float32Array(n), py: new Float32Array(n) });
         }
         function drawOverviewFast(width, height, plot) {
             const t0 = performance.now();
@@ -2073,6 +2073,27 @@
                 }
                 ctx.fillStyle = f.colors[c]; ctx.globalAlpha = 1; ctx.fill();
             }
+            f.offX = offX; f.offY = offY; f.scale = scale; f.viewport = viewport;
+            // Highlights: selected, hovered, story and search matches (same colours as classic)
+            const spot = (k, fill, stroke, radius) => {
+                const x = px[k] * scale + offX, y = py[k] * scale + offY;
+                ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.globalAlpha = 1; ctx.fill();
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke(); }
+            };
+            if (state.highlightedStoryName || state.searchIds) {
+                for (let k = 0; k < n; k++) {
+                    const b = f.ref[k];
+                    if (state.searchIds && state.searchIds.has(b.beatId)) spot(k, "rgba(34, 211, 238, 0.22)", "#22d3ee", 9.5);
+                    else if (state.highlightedStoryName && getStoryBaseName(b.title) === state.highlightedStoryName) spot(k, "rgba(251, 191, 36, 0.34)", "#fbbf24", 9);
+                }
+            }
+            for (const id of [state.selectedBeatId, state.hoveredNode && state.hoveredNode.beatId]) {
+                const k = id === undefined || id === null ? undefined : f.ids.get(id);
+                if (k !== undefined) { spot(k, "rgba(251, 191, 36, 0.28)", null, 10); ctx.beginPath(); ctx.arc(px[k] * scale + offX, py[k] * scale + offY, 5.2, 0, Math.PI * 2); ctx.fillStyle = f.colors[f.cidx[k]]; ctx.fill(); ctx.strokeStyle = is15th ? "#000000" : "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke(); }
+            }
+            // Banner: this is a prototype view (Chas, PR 101)
+            ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillStyle = "rgba(226,232,240,0.85)"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+            ctx.fillText("Fast overview (prototype) · Doctor line only · hover and click work · ⚡ returns to classic", viewport.left + 8, viewport.top + 6);
             ctx.restore();
             state.renderedNodes = []; state.trajectorySegments = [];
             graphHitViewport = { width, height, markerScale: 1 };
@@ -2676,6 +2697,15 @@
             const y = (clientY - rect.top) * height / rect.height;
             if (x < 0 || x > width || y < 0 || y > height) return null;
             let closest = null, minDist = Math.max(18, 11 * markerScale);
+            if (state.overviewMode === "fast" && fastOverview.ref) {   // nearest drawn Doctor-line beat from the flat arrays; the full beat is built only for the hit
+                const f = fastOverview; let best = -1;
+                for (let k = 0; k < f.n; k++) {
+                    const dx = f.px[k] * f.scale + f.offX - x, dy = f.py[k] * f.scale + f.offY - y;
+                    if (dx > minDist || dx < -minDist || dy > minDist || dy < -minDist) continue;
+                    const d = Math.hypot(dx, dy); if (d < minDist) { minDist = d; best = k; }
+                }
+                return best < 0 ? null : { ...f.ref[best], px: f.px[best] * f.scale + f.offX, py: f.py[best] * f.scale + f.offY, color: f.colors[f.cidx[best]], highlighted: true, fadeAlpha: 1, zNorm: 0 };
+            }
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);
                 if (d < minDist) { minDist = d; closest = node; }
@@ -4046,6 +4076,7 @@
 
         document.getElementById("btnOverviewFast").addEventListener("click", (e) => {
             state.overviewMode = state.overviewMode === "fast" ? "classic" : "fast";
+            state.hoveredNode = null; tooltip.classList.add("hidden");
             e.currentTarget.className = state.overviewMode === "fast" ? "phys-btn state-highlight" : "phys-btn state-on";
             e.currentTarget.setAttribute("aria-pressed", String(state.overviewMode === "fast"));
             resizeAndRender();
@@ -4054,12 +4085,12 @@
         document.getElementById("btnOverviewBench").addEventListener("click", (e) => {
             const btn = e.currentTarget, saved = { three: state.threeDMode, rx: state.threeDRotationX, ry: state.threeDRotationY, rz: state.threeDRotationZ };
             const mode = state.overviewMode; let frames = 0; const start = performance.now();
-            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "…";
+            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "…"; const sw = document.getElementById("btnOverviewFast"); sw.disabled = true;
             const step = (now) => {
                 const elapsed = now - start;
                 if (elapsed < 3000) { state.threeDRotationY = elapsed / 1000 * 1.2; resizeAndRender(); frames++; requestAnimationFrame(step); return; }
                 Object.assign(state, { threeDMode: saved.three, threeDRotationX: saved.rx, threeDRotationY: saved.ry, threeDRotationZ: saved.rz });
-                resizeAndRender(); btn.disabled = false;
+                resizeAndRender(); btn.disabled = false; sw.disabled = false;
                 const fps = (frames / (elapsed / 1000)).toFixed(1);
                 btn.textContent = fps + " fps"; btn.title = "Last test: " + fps + " fps in the " + mode + " renderer (3 s 3D spin, " + getFilteredBeats().length + " beats). Click to run again.";
             };
