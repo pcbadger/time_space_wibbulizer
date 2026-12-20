@@ -4790,7 +4790,21 @@
             }
             let session=null, raf=0, last=0;
             const frameLog=[];   // diagnostics: [frame interval ms, render+audio ms, change in leg progress] for frames spent travelling
-            const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+            // The system "reduce motion" setting makes Zoom jump between beats (no travel, no camera swing). It is respected by default, but it is easy to miss,
+            // so Zoom says so on screen and offers a one-click override that is remembered in this browser (The Dude, 20 Dec 2026: a fast PC had it on and Zoom looked broken).
+            const systemReduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+            let animateAnyway=false; try{animateAnyway=localStorage.getItem("graphLordZoomAnimate")==="1";}catch(e){}
+            const reduce=()=>systemReduce()&&!animateAnyway;
+            const motionNote=document.createElement("button");
+            motionNote.type="button";motionNote.id="zoomMotionNote";motionNote.hidden=true;
+            motionNote.style.cssText="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:92%;padding:6px 12px;border-radius:8px;border:1px solid #fbbf24;background:#1c1405e6;color:#fde68a;font:600 11px system-ui,sans-serif;cursor:pointer;z-index:5";
+            panel.appendChild(motionNote);
+            function syncMotionNote(){
+                const sys=systemReduce();
+                motionNote.hidden=!sys;
+                motionNote.textContent=animateAnyway?"Reduced-motion setting overridden: Zoom is animating. Click to follow your system again.":"Your system asks for reduced motion, so Zoom jumps between beats. Click to animate anyway.";
+            }
+            motionNote.addEventListener("click",()=>{animateAnyway=!animateAnyway;try{localStorage.setItem("graphLordZoomAnimate",animateAnyway?"1":"0");}catch(e){}syncMotionNote();if(session){if(animateAnyway&&!session.playing)playPause();else queue();}});
             const speed=()=>Math.max(.05,Number(state.pulseSpeed)||.22);
             // Distance changes travel time, never the camera magnification.
             const VIEW_SCALE=Object.freeze({sx:1,sy:60}); // base CSS pixels per year / spatial band
@@ -5250,6 +5264,7 @@
                 if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
                 stopTour();if(state.pulseAnimId)togglePulse();
                 perf.floor=0;perf.age=0;perf.skip=true;perf.mode=null;   // a fresh Zoom session starts without an inherited floor
+                syncMotionNote();
                 savedDpadZ=dpad?.style.zIndex||"";
                 previousCurvePresentation={value:state.curveMode,className:curveButton?.className,title:curveButton?.title};
                 state.curveMode=true;
