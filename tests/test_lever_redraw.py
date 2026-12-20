@@ -18,6 +18,12 @@ with sync_playwright() as p:
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000); pg.wait_for_timeout(1200)
     pg.evaluate("setTheme('1983')"); pg.wait_for_timeout(200)
     canv = lambda: pg.evaluate("() => [...document.querySelectorAll('.lever-canvas')].map(c => c.toDataURL())")
+    import base64
+    def pixel_diff(a, b):   # largest per-channel difference between two PNG screenshots (gradient dithering and the brushed grain move by a few levels; a painted thumb differs by far more)
+        return pg.evaluate('''async ([a, b]) => { const load = (u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = 'data:image/png;base64,' + u; });
+            const [x, y] = await Promise.all([load(a), load(b)]), c = document.createElement('canvas'); c.width = x.width; c.height = x.height; const g = c.getContext('2d', { willReadFrequently: true });
+            g.drawImage(x, 0, 0); const p = g.getImageData(0, 0, c.width, c.height).data; g.clearRect(0, 0, c.width, c.height); g.drawImage(y, 0, 0); const q = g.getImageData(0, 0, c.width, c.height).data;
+            let m = 0; for (let i = 0; i < p.length; i++) m = Math.max(m, Math.abs(p[i] - q[i])); return m; }''', [base64.b64encode(a).decode(), base64.b64encode(b).decode()])
     first = canv()
     check("the default console has lever drawings", len(first) >= 3 and all(len(d) > 500 for d in first), len(first))
     pg.evaluate("setTheme('1963')"); pg.wait_for_timeout(200); pg.evaluate("setTheme('1983')"); pg.wait_for_timeout(200)
@@ -45,6 +51,17 @@ with sync_playwright() as p:
             const hidden = getComputedStyle(document.querySelector('#zFocusSlider').closest('.magnify-lever').querySelector('.magnify-lever-shaft')).opacity;
             return { shown: getComputedStyle(c).display !== 'none', n, hidden, url: c.toDataURL() }; }""")
         sigs[m] = info["url"]
+        # the native thumb must paint nothing: with the drawn lever hidden, the track looks the same wherever the lever is
+        pg.add_style_tag(content=".lever-canvas{visibility:hidden !important}") if m == MODES[0] else None
+        shots = []
+        for sid in ("zFocusSlider", "magnifySlider", "pulseSpeedSlider"):
+            vals = []
+            for f in (0, 0.5, 1):
+                pg.evaluate("([id, f]) => { const e = document.getElementById(id); e.value = +e.min + (+e.max - +e.min) * f; e.dispatchEvent(new Event('input', { bubbles: true })); }", [sid, f]); pg.wait_for_timeout(40)
+                box = pg.evaluate("id => { const t = document.getElementById(id).parentElement; t.scrollIntoView({block:'center'}); const r = t.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }", sid)
+                vals.append(pg.screenshot(clip=box))
+            dmax = max(pixel_diff(vals[0], vals[1]), pixel_diff(vals[0], vals[2])); shots.append(dmax <= 16 or dmax)
+        check("%s: the native thumb paints nothing under the drawn lever (track identical at both ends and the midpoint, %d levers)" % (m, len(shots)), all(x is True for x in shots), "largest pixel differences: " + str(shots))
         check("%s: the perspective lever is drawn and the old shaft is hidden" % m, info["shown"] and info["n"] > 200 and info["hidden"] == "0", str({k: v for k, v in info.items() if k != "url"}))
     check("every console's lever has its own finish (%d distinct of %d)" % (len(set(sigs.values())), len(MODES)), len(set(sigs.values())) == len(MODES))
     pg.evaluate("setTheme('1983')")

@@ -265,8 +265,8 @@
         .lever-canvas { display: none; position: absolute; left: -14px; top: -14px; width: calc(100% + 28px); height: calc(100% + 28px); pointer-events: none; z-index: 4; }
         .lever-canvas { display: block; }
         .magnify-lever-shaft { opacity: 0; }
-        .magnify-lever input::-webkit-slider-thumb { background: transparent; border-color: transparent; box-shadow: none; }
-        .magnify-lever input::-moz-range-thumb { background: transparent; border-color: transparent; box-shadow: none; }
+        .magnify-lever input::-webkit-slider-thumb { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }   /* !important: the per-console thumb paint below has the same specificity and comes later (Chas, 20 Dec 2026) */
+        .magnify-lever input::-moz-range-thumb { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }   /* !important: the per-console thumb paint below has the same specificity and comes later (Chas, 20 Dec 2026) */
         .magnify-lever input:disabled ~ .lever-canvas { opacity: .45; }
         /* 5th Doctor console (default theme): BBC Micro keys. Sharp corners, slightly concave top (dark in the middle, lighter at the rim),
            sides that flare out so the base is wider than the top (thicker, shaded borders), and a hard base shadow. */
