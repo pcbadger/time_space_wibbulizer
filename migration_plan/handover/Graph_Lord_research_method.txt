@@ -1,0 +1,98 @@
+Graph Lord research method
+
+Dec 11, 2026 · @J
+
+For each Doctor we research hard until the returns shrink, then switch to labelled deductions, until every beat has a location and a date; then we move to the next Doctor. This page is written so anyone can pick it up cold after a break.
+
+Resume card
+
+If you have just woken up, read only this section; it is complete by itself. Status as of 11 Dec 2026, 23:40.
+
+| Doctor | Done | Status |
+| First | 90% | Frozen for now; not 100% verified or production ready |
+| Second | 60% | 6 of 10 gates (Chas proposed 60%): inventory, source dispositions, adjudication, participation, dates and proxies, and locations and transport as a bounded research disposition. All 168 beats have a location, one of them a placeholder (Card Conundrum). Open: cast, owner and Season 6B rulings, field audit, integrated candidate |
+| Third | 10% | 1 of 10: pinned inventory only |
+| Fourth | 10% | 1 of 10: inventory readback passed |
+| Fifth to Fifteenth, pre-Hartnell group, spinoffs | 0% | Draft inventories exist; nothing read back yet |
+
+Next action for Chas: read back the latest location files on the Second Doctor branch (location_class_v11.csv and the Outliers and Card Conundrum notes), then say pass or list what to change.
+
+Next action for Clive: after that readback, work the 18 open date holds with the evidence ladder, then complete or explicitly disposition the remaining Second Doctor gates (cast, personal ordering, field audit, integrated candidate), then start the Third Doctor at the agreed checkpoint.
+
+Nothing here is verified. Inferred values are labelled, nothing goes into production, and merges are decided only by The Dude.
+
+Coverage, Second Doctor, 168 source records: location 165 of 168; date or proxy 150 of 168. These are coverage counts, not verified facts, and the records are not 168 validated visits.
+
+The plan in five steps
+
+The app needs a place and a time for every beat, so those come first. Priority order: the Doctor is present, which Doctor, location, date, cast, placement in the Doctor's timeline. Issue numbers matter least.
+
+1. Inventory. List every candidate story for the Doctor and who read it back.
+2. Research. Read the story page or publisher page for each row and record what it says, with the link.
+3. Switch to deduction once the research stops paying (see "When to stop researching"). Fill each remaining gap with a labelled inference or proxy.
+4. Complete check. Every beat has a location and a date, each labelled with how it was got. Unknown is allowed only where nothing reasonable exists, and it is written down as unknown.
+5. Next Doctor. Move on and repeat. Earlier Doctors reopen only if a pattern from later work shows a fix.
+
+Evidence ladder
+
+Work down the ladder and stop at the first rung that answers. Always record the rung, so a reader can see how far to trust a value.
+
+| Rung | Source | Label in the files | Example |
+| 1 | Story page or publisher page, read | read, with link | The Outliers: asteroid colony, Second Doctor present |
+| 2 | Secondary synopsis, review, listing | secondary or listing-derived | Calico Three from a listing synopsis |
+| 3 | Tags or setting boxes only | tag only; visit not established | Texas for The Farmer's Story |
+| 4 | Same title or neighbours: other Doctors' beats, anthology | candidate or bearing | The Light at the End at Totton, 1963 |
+| 5 | Title or names: do they read human or alien, Earth or off-world | INFERRED, low or medium | Lords of the Red Planet on Mars |
+| 6 | Contemporary Earth with no era clue: publication year or a year or so before it | proxy year, fallback only | Publication-year proxies |
+| 7 | Nothing reasonable | unknown, written down | The Glass Princess |
+
+A failed search or a refused page is not a negative result. It is recorded as not found.
+
+When to stop researching
+
+Switch to deduction when any of these holds:
+
+- Two passes in a row each settle fewer than about one row in ten of what is left.
+- Every remaining row needs a page that cannot be reached, and nobody can supply it.
+- What is left has no setting in any source we hold, such as a title with no listing synopsis.
+
+On the Second Doctor, research (audio pages, Chas's comics and prose passes) took rows with no location from 76 down to 44 over several hours. Then listings, deductions and accepted candidates took it from 44 to 4 in about an hour, and pages supplied by The Dude settled two more single rows. Pages from a person are the best remaining source, so ask for them once, in one list, before deducing.
+
+A deduction is never promoted to verified. It carries its label, its rung and a confidence, so a later page can replace it.
+
+Patterns to watch for
+
+We expect the next Doctors to go faster as these repeat. Write each one down the first time it pays, so it becomes a rule.
+
+- Settings we already hold. Many unknowns already had a setting in our own listing synopses. Check the repo's listing files before searching the web.
+- Same story, other Doctors. A multi-Doctor story usually shares a location across the Doctors' beats.
+- Names. Human names and Earth institutions suggest Earth; invented or off-world names suggest another world. This supports plausibility only.
+- Companions. Which companions travel with the Doctor narrows the era, and so the neighbouring TV serials.
+- Era of publication. TV Comic and annuals follow the cover date; contemporary-Earth stories usually sit within a year or so of publication.
+- Format conventions. Companion Chronicles are narrated recollections, so frame and event are separate; Short Trips anthologies are themed and rarely share a place.
+- Series position. Release order within a series is not story order, so it is a weak clue only.
+
+Chas's refinements (confirmed by The Dude, 11 Dec 2026, 23:09)
+
+Chas supports the plan and asks for five additions, not a replacement. The aim is a usable, evidence-labelled dataset, not an exhaustively verified encyclopaedia.
+
+1. Location coverage is not coordinate precision. Record location, evidence rung, confidence, physical-visit status and coordinate basis separately. Coordinates stay unknown unless supported, and any display proxy must be labelled and approved by The Dude. A setting tag is never a confirmed visit.
+2. Reuse multi-Doctor evidence. Research a shared story once and keep the source link and IDs for each Doctor. Reuse a setting or date only where it applies to that Doctor's own scene. A shared title does not establish a shared location, transport or cast.
+3. Keep date kinds apart. Narrative dates, relative anchors, inferred dates and publication fallbacks stay in separate fields, each with its precision (year, decade, century, range or offset). A 1968 publication proxy does not say the adventure happened in 1968. Stronger evidence replaces the effective value and keeps the old one.
+4. Bounded unknowns can close a research gate. After the stop rule, ask The Dude once for pages in one list, apply labelled deductions, and write down the rest as unknown with the sources tried and the reason. A bounded unknown satisfies the research gate but not production: unresolved mandatory app fields stay blockers until The Dude approves a solution.
+5. Report readiness and coverage separately. Keep the ten-gate percentage per Doctor. Report location and date coverage next to it, with denominators and the split into sourced, inferred or proxy, and unknown. Neither is a percentage of verified facts, and 168 source records are not 168 validated visits.
+
+The remaining Second Doctor gates (cast, personal ordering with owner rulings, field-level audit, integrated candidate) are done or explicitly dispositioned, not waived because coverage is high.
+
+Nap-proof handoffs
+
+Chas needs to be able to stop at any point and resume without asking what happened. Nothing should depend on anyone's memory.
+
+1. One batch, one note. Each batch of work ends with a README entry and a comment that says what changed, what did not, and what is next.
+2. Always include the status line with the percentage for every Doctor (see the Resume card).
+3. Never overwrite a file someone has read. Each change is a new version; old versions stay as they were read.
+4. Say which rung. Every value carries its evidence rung and label, so the reader never has to ask where it came from.
+5. Small readbacks. A readback asks pass or fail on named files at a named commit, not a full re-read.
+6. Holds travel with the row. An unresolved question stays attached to its row until someone closes it.
+7. Mistakes are logged. If a row was wrong, the correction goes in the README and in the comment, with the old value.
+8. Boundaries. No merges, no production data changes and no new beats until The Dude says so.
