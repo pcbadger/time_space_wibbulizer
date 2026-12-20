@@ -17,6 +17,6 @@ for f in files:
                      b.get('year'), b.get('yearLabel'), dc, v.get('dateStatus'), b.get('location'), lc, v.get('locationStatus'), b.get('y')])
 with open(ROOT + '/docs/migration/beat_chronology_report_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.writer(fh, lineterminator='\n')
-    w.writerow(['beat id', 'title', 'file', 'Doctor or group', 'master group', 'catalogue order (masterOrder)', 'effective personal slot (mainlineOrder)', 'order confidence', 'priorPersonalOrder', 'Eighth Doctor timeline', 'calendar year', 'calendar date label', 'date confidence', 'date status', 'location', 'location confidence', 'location status', 'height band (y)'])
+    w.writerow(['legacy beat id', 'title', 'file', 'Doctor or group', 'master group', 'catalogue order (masterOrder)', 'effective personal slot (mainlineOrder)', 'order confidence', 'priorPersonalOrder', 'Eighth Doctor timeline', 'calendar year', 'calendar date label', 'date confidence', 'date status', 'location', 'location confidence', 'location status', 'height band (y)'])
     w.writerows(rows)
 print(len(rows), 'beats'); print('date confidence', dict(cnt_d.most_common())); print('order confidence', dict(cnt_o.most_common())); print('location confidence', dict(cnt_l.most_common()))
