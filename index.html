@@ -411,6 +411,7 @@
         .era-strip { position:relative; }
         .greeblie-bank { position:absolute; right:0; top:50%; transform:translateY(-50%); visibility:hidden; }
         .greeblie-bank.greeblie-fits { visibility:visible; }
+        .decor-off { display:none !important; }
         /* Reserve the readout's footprint even when a long status arrives. */
         #consoleTop { display:flex; align-items:flex-start; flex-wrap:nowrap; gap:8px; }
         #consoleIdentity { flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
@@ -3715,6 +3716,38 @@
             window.addEventListener("resize",fitCircuit);requestAnimationFrame(fitCircuit);
             const observer=new ResizeObserver(fitBanks);strips.forEach(strip=>observer.observe(strip));
             window.addEventListener("resize",fitBanks);requestAnimationFrame(fitBanks);
+            // The other decorative parts of each strip (circuit drawings, lamps, keycaps, LED counters, decorative keys, the hex-rotor badge) also give way when the strip
+            // would otherwise wrap onto a second row, hidden in this order until it fits (The Dude, 20 Dec 2026). Readouts and gauges are never hidden.
+            const decorGroups=strip=>{
+                const up=el=>el.closest("div,span")||el, uniq=list=>[...new Set(list)];
+                return [
+                    [...strip.querySelectorAll("svg")].filter(v=>!v.classList.contains("hex-crystal-pulse")&&!v.closest("button")),
+                    [...strip.querySelectorAll(".dome-lamp,.dome-lamp-red,.dome-lamp-green")],
+                    uniq([...strip.querySelectorAll(".keycap-sq")].map(el=>el.parentElement)),
+                    uniq([...strip.querySelectorAll("[data-decor-counter]")].map(el=>el.parentElement)),
+                    [...strip.querySelectorAll(".greeblie-key")],
+                    uniq([...strip.querySelectorAll(".hex-crystal-pulse")].map(el=>el.parentElement))
+                ].filter(g=>g.length);
+            };
+            const wrapped=strip=>{
+                const kids=[...strip.children].filter(el=>el.getClientRects().length&&!el.classList.contains("greeblie-bank")).map(el=>el.getBoundingClientRect());
+                if(kids.length<2)return false;
+                const top=Math.min(...kids.map(r=>r.top)),tallest=Math.max(...kids.map(r=>r.height));
+                return kids.some(r=>r.top-top>Math.max(4,tallest*.5));
+            };
+            const fitDecor=()=>{
+                strips.forEach(strip=>{
+                    if(!strip.getClientRects().length)return;
+                    const groups=decorGroups(strip);
+                    groups.forEach(g=>g.forEach(el=>el.classList.remove("decor-off")));
+                    for(const g of groups){
+                        if(!wrapped(strip))break;
+                        g.forEach(el=>el.classList.add("decor-off"));
+                    }
+                });
+            };
+            const decorObserver=new ResizeObserver(fitDecor);strips.forEach(strip=>decorObserver.observe(strip));
+            window.addEventListener("resize",fitDecor);requestAnimationFrame(fitDecor);
             const reduced=matchMedia("(prefers-reduced-motion: reduce)");
             setInterval(()=>{
                 const visible=strips.filter(el=>el.getClientRects().length);
