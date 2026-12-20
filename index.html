@@ -395,21 +395,24 @@
         .tog-dim .tog-glyph { opacity: .38; filter: grayscale(.7); }
         .tog-lit { box-shadow: inset 0 0 0 2px #fde047, 0 0 6px rgba(253,224,71,.65); }
         .tog-lit .tog-glyph { filter: brightness(1.3); }
+        .phys-btn.tog-lit { box-shadow: inset 0 0 0 2px #fde047, 0 0 8px rgba(253,224,71,.7), 0 3px 0 #090d14; }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
-        @media (min-width:1280px) {
-            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,13.75%); }
+        /* Side-by-side graph and telemetry from 1100 px (was 1280), so a 1.5x-scaled full-HD screen is not stacked (The Dude, 20 Dec 2026). */
+        @media (min-width:1100px) {
+            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,max(13.75%,250px)); }
             #mainGrid.tele-var > section, #mainGrid.tele-var > aside { grid-column:auto; }
             #mainGrid.tele-var.tele-off { grid-template-columns:minmax(0,1fr); }
         }
-        @media (max-width:1279px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
+        @media (max-width:1099px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
     
         header.console-facia { position:relative; }
         #controlsTab { position:absolute; left:50%; top:100%; transform:translateX(-50%); z-index:45; }
         .era-strip { position:relative; }
         .greeblie-bank { position:absolute; right:0; top:50%; transform:translateY(-50%); visibility:hidden; }
         .greeblie-bank.greeblie-fits { visibility:visible; }
+        .decor-off { display:none !important; }
         /* Reserve the readout's footprint even when a long status arrives. */
         #consoleTop { display:flex; align-items:flex-start; flex-wrap:nowrap; gap:8px; }
         #consoleIdentity { flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
@@ -480,6 +483,38 @@
             background:radial-gradient(circle at 32% 25%,white,var(--seam-accent) 38%,#000 98%);
             box-shadow:0 3px 5px #0009; transform:translate(var(--dx,0px),var(--dy,0px));
         }
+        /* Wide enough: the control rows flow as one wrapping set, so bays fill the width instead of leaving gaps (The Dude, 20 Dec 2026).
+           The body keeps its own box, so the height-based collapse still works. */
+        @media (min-width:1000px) {
+            #collapsibleControlsBody { flex-direction:row; flex-wrap:wrap; align-items:center; }
+            #collapsibleControlsBody > div, #collapsibleControlsBody > div > div.flex-wrap:not(.recess-bay) { display:contents; }
+            /* The plot control bar keeps its full width (one row); the era strip beside it gives way first: its decoration hides, then it drops to a readout. */
+            #plotControlBay { flex:0 0 auto; flex-wrap:nowrap; }   /* one row; if a browser measures it a little short, its buttons squeeze instead of the speed lever dropping to a second row */
+            #speedBay { width:182px; }   /* explicit, so the bar's measured width includes all of it */
+            #eraStripBay { min-width:11.5rem; }
+            #eraStripBay .era-strip { min-width:0; }
+            #eraStripBay [id^="readout"] { white-space:nowrap; }
+        }
+        /* Short screens: tighter keys, bays and gaps. */
+        @media (max-height:760px) {
+            header.console-facia { padding:6px; margin-bottom:6px; gap:4px; }
+            #collapsibleControlsBody { gap:4px; }
+            header .recess-bay { padding-top:2px; padding-bottom:2px; }
+            header .console-key { padding:2px 5px; font-size:10px; }
+            header .phys-btn { min-width:24px; height:24px; font-size:13px; }
+            .horizontal-lever .magnify-lever-track { height:24px; }
+            .horizontal-lever { padding:2px 6px; }
+            #speedBay { flex-basis:160px; width:160px; }
+            #btnResetFocus { flex-basis:44px; width:44px; height:44px; }
+            #lastControlBay { flex:0 0 9.5rem; }
+            #consoleIdentity > .recess-bay:first-child { max-width:15rem; }
+            #consoleIdentity > .recess-bay:first-child p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:11rem; }
+            #searchInput { min-width:0; width:5.5rem; }
+            #collapsibleControlsBody select { max-width:5.5rem; }
+            header .rotary-dial { width:32px; height:32px; }
+            #maxFocusDial ~ * { white-space:nowrap; }
+            #collapsibleControlsBody > div > .recess-bay { flex:0 1 auto; max-width:100%; }
+        }
         @media (max-width:720px) {
             #consoleTop { flex-wrap:wrap; }
             #consoleIdentity { display:contents; }
@@ -514,6 +549,7 @@
                         <button id="btnLoadCss" class="console-key bg-sky-800 text-white hover:bg-sky-700 border border-sky-300/60" title="Load external theme CSS (allthemes.css / graph_lord_themes.css)">
                             🎨 LOAD CSS
                         </button>
+                        <button type="button" id="btnOverviewBench" class="console-key bg-slate-800 text-slate-200" title="Frame-rate test: spins the view in 3D for 3 seconds in the current renderer and shows the average frames per second here. Run it once in each renderer.">⏱ FRAME RATE TEST</button>
                         <button id="btnLoadJson" class="console-key bg-emerald-700 text-white hover:bg-emerald-600 border border-emerald-300/60" title="Load one or more per-Doctor JSON files">
                             📂 LOAD JSON
                         </button>
@@ -734,7 +770,7 @@
         <div class="flex flex-col gap-1.5">
             <!-- Row 3: Playback / Visual Mode Switches + Inline Era Console Greeblie Strip -->
             <div class="flex flex-wrap items-stretch gap-1.5">
-                <div class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap max-w-full">
+                <div id="plotControlBay" class="recess-bay px-2 py-1 rounded-lg flex items-center gap-1 flex-wrap max-w-full">
                     <button id="btnPrevStep" class="console-key bg-slate-800 text-slate-200">◀</button>
                     <span id="stepCounter" class="font-mono-tech text-[10px] text-amber-300 px-1 min-w-[74px] text-center">ALL</span>
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
@@ -746,13 +782,15 @@
                     <button id="btn3D" class="phys-btn state-on" title="Toggle 3D Personal-Timeline Braid & D-Pad Controls">🎲</button>
                     <button id="btnRainbow" class="phys-btn state-on" title="Toggle Rainbow Progression">🌈</button>
                     <button id="btnSplineCurve" class="phys-btn state-on" title="Toggle Multi-Point Centripetal Catmull-Rom Spline Curves (vs. Straight Lines)">〰️</button>
+                    <button id="btnOverviewFast" class="phys-btn state-on" aria-pressed="false" title="Overview renderer (prototype): classic, or the fast static Doctor-line view (flat arrays, batched drawing). Click to switch.">⚡</button>
                     <span class="text-slate-600 mx-0.5">|</span>
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
                     <button id="btnSoniHarmony" class="phys-btn state-on" title="Sonification: Crew Chords & Regeneration/Event Swells (Plot & Pulse)">🎶</button>
-                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="console-key bg-sky-700 text-white"><span class="tog-glyph">🏷️</span></button>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="phys-btn state-on"><span class="tog-glyph">🏷️</span></button>
+                    <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="phys-btn state-on"><span class="tog-glyph">✏️</span></button>
                     <div id="speedBay" class="magnify-lever horizontal-lever rounded-lg font-mono-tech">
-                        <label for="pulseSpeedSlider">SPEED</label>
+                        <label for="pulseSpeedSlider" title="Playback speed" aria-label="Speed">⏱️</label>
                         <div id="speedTrack" class="magnify-lever-track">
                             <span class="magnify-lever-slot" aria-hidden="true">
                                 <span class="magnify-lever-shaft"></span>
@@ -761,13 +799,10 @@
                         </div>
                         <output id="pulseSpeedVal" for="pulseSpeedSlider">0.22×</output>
                     </div>
-                    <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="console-key bg-slate-800 text-sky-300"><span class="tog-glyph">✏️</span></button>
-                    </div>
                 </div>
 
                 <!-- Full-Size Era-Specific Interactive Console Greeblie Strips Filling Remaining Row Space -->
-                <div class="flex-1 min-w-[260px] flex items-stretch">
+                <div id="eraStripBay" class="flex-1 min-w-[260px] flex items-stretch">
                     <div class="era-strip strip-1983 w-full flex-wrap items-center justify-between gap-2 px-3 py-1 rounded-lg recess-bay">
                         <div class="flex items-center gap-2">
                             <div class="flex items-center gap-1">
@@ -1129,16 +1164,8 @@
                             </div>
                             <div id="rotationPad" aria-hidden="true" title="Hold and drag to tilt and turn. Shift switches turn to roll."></div>
                             <div class="text-center text-[9px] text-sky-200 mb-1">DRAG · SHIFT ROLL</div>
-                            <div class="grid grid-cols-3 gap-1 w-24 h-24 items-center justify-items-center">
-                                <div></div>
-                                <button id="btnDpadUp" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate -X Axis (Up)">▲</button>
-                                <button id="btnDpadDiagNE" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/60 text-xs" title="Rotate +Z Axis (North-East)">↗</button>
-                                <button id="btnDpadLeft" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate -Y Axis (Left)">◀</button>
+                            <div class="flex justify-center my-1">
                                 <button id="btnDpadCenter" type="button" class="w-7 h-7 rounded-full bg-red-600 hover:bg-red-500 border-2 border-red-200 shadow-[0_0_8px_rgba(239,68,68,0.75)] flex items-center justify-center cursor-pointer transition-transform active:scale-95" title="Toggle Automatic 3D Rotation"></button>
-                                <button id="btnDpadRight" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate +Y Axis (Right)">▶</button>
-                                <button id="btnDpadDiagSW" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/60 text-xs" title="Rotate -Z Axis (South-West)">↙</button>
-                                <button id="btnDpadDown" type="button" class="console-key w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-500 text-xs" title="Rotate +X Axis (Down)">▼</button>
-                                <div></div>
                             </div>
                             <div id="threeDAutoStatus" class="font-mono-tech text-[8.5px] text-slate-400 text-center mt-1.5">
                                 AUTO: PAUSED
@@ -1430,7 +1457,7 @@
             hoveredNode: null,
             showLabels: true, labelMode:"auto",
             showRainbow: false,
-            curveMode: false,
+            curveMode: false, overviewMode: "classic",
             lineWidthScale: 1.0,
             threeDMode: false,
             threeDRotationX: 0.0,
@@ -1980,9 +2007,253 @@
             window.GraphLordZoom?.refresh();
         }
 
+        // Overview renderer prototype (The Dude, 20 Dec 2026): flat arrays and batched strokes, for comparing against the classic renderer. Same projection maths
+        // (symlog time, focal warps, 3D rotation, magnify), the same segment routing (mainline, branches, variants, echoes), dashes, curves, highlights and labels.
+        // Not yet: fade by distance, direction arrows, the tour pulse, portraits, companion branch nodes. state.overviewMode: "classic" | "fast".
+        const fastOverview = { key: null, n: 0, ms: 0, frames: 0 };
+        function fastOverviewBuild(beats) {
+            const { minYear, maxYear } = getDomainBounds();
+            const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
+            const n = beats.length, xr = new Float32Array(n), yr = new Float32Array(n), zr = new Float32Array(n), cidx = new Uint16Array(n);
+            const prev = new Int32Array(n).fill(-1), kind = new Uint8Array(n), ref = beats.slice(), ids = new Map(), palette = [], palIdx = new Map();
+            beats.forEach((b, i) => { if (b.beatId) ids.set(b.beatId, i); });
+            let lastMain = -1; const lastBranch = new Map(); const ser = (b) => b.series || b.doctor;
+            for (let i = 0; i < n; i++) {
+                const b = beats[i];
+                xr[i] = (symlogTransform(b.year) - minLog) / (maxLog - minLog);
+                yr[i] = Math.max(0, Math.min(1, (wobbleY(b) - MIN_SPACE_Y) / SPACE_SPAN));
+                zr[i] = i / Math.max(1, n - 1);
+                const col = getBeatColor(b, i, n);   // classic indexes colours by position in the whole visible list
+                if (!palIdx.has(col)) { palIdx.set(col, palette.length); palette.push(col); }
+                cidx[i] = palIdx.get(col);
+                kind[i] = (b.isVariant ? 1 : 0) | (b.branchId ? 2 : 0) | (b.category === "untelevised" ? 4 : 0) | (b.category !== "tv" ? 8 : 0) | (b.isRegen ? 16 : 0);
+                // Segment routing exactly as classic: a branch continues its own branch, else starts from branchFromId, else the last mainline beat
+                let p = -1;
+                if (b.branchId) {
+                    if (lastBranch.has(b.branchId)) p = lastBranch.get(b.branchId);
+                    else if (b.branchFromId && ids.has(b.branchFromId)) p = ids.get(b.branchFromId);
+                    else p = lastMain;
+                    lastBranch.set(b.branchId, i);
+                } else if (lastMain >= 0 && ser(beats[lastMain]) === ser(b)) p = lastMain;
+                prev[i] = p;
+                if (!b.isVariant && !b.isEcho && !b.branchId) lastMain = i;
+            }
+            const segTo = [], segFrom = [];
+            for (let i = 0; i < n; i++) if (prev[i] >= 0) { segFrom.push(prev[i]); segTo.push(i); }
+            const S = segTo.length, sp0 = new Int32Array(S).fill(-1), sp3 = new Int32Array(S).fill(-1);
+            for (let s = 0; s < S; s++) {   // 4-point windows for Catmull-Rom, as classic links them
+                if (s > 0 && segTo[s - 1] === segFrom[s]) sp0[s] = segFrom[s - 1];
+                if (s < S - 1 && segFrom[s + 1] === segTo[s]) sp3[s] = segTo[s + 1];
+            }
+            Object.assign(fastOverview, { n, ref, ids, xr, yr, zr, cidx, kind, colors: palette, prev, segFrom: Int32Array.from(segFrom), segTo: Int32Array.from(segTo), S, sp0, sp3,
+                px: new Float32Array(n), py: new Float32Array(n), sx: new Float32Array(n), sy: new Float32Array(n), hl: new Uint8Array(n) });
+        }
+        function drawOverviewFast(width, height, plot) {
+            const t0 = performance.now();
+            const beats = getFilteredBeats().slice(0, state.visibleCount);
+            const key = [beats.length, beats[0]?.beatId, beats[beats.length - 1]?.beatId, state.temporalOrbit, state.theme, state.showRainbow].join("|");
+            if (fastOverview.key !== key) { fastOverviewBuild(beats); fastOverview.key = key; }
+            const f = fastOverview, n = f.n, px = f.px, py = f.py, sx = f.sx, sy = f.sy, xr = f.xr, yr = f.yr, hl = f.hl, ref = f.ref;
+            const scale = Number(magnifySlider.value), magnified = scale > 1, viewport = magnified ? { left: 0, right: width, top: 0, bottom: height, width, height } : plot;
+            const { minYear, maxYear } = getDomainBounds();
+            const minLog = symlogTransform(minYear), maxLog = symlogTransform(maxYear);
+            const anchorNorm = Math.max(0.001, Math.min(0.999, (symlogTransform(state.timeAnchorYear) - minLog) / (maxLog - minLog)));
+            const focalNorm = Math.max(0.001, Math.min(0.999, (state.spaceFocalBand - MIN_SPACE_Y) / SPACE_SPAN));
+            if (!f.zn) f.zn = new Float32Array(n);
+            const kT = getTimeFocusK(), kS = state.spaceFocus, three = state.threeDMode;
+            const cx = plot.left + plot.width * 0.5, cy = plot.top + plot.height * 0.5, kZ = three ? getZFocusK() : 1;
+            const sinX = Math.sin(state.threeDRotationX), cosX = Math.cos(state.threeDRotationX), sinY = Math.sin(state.threeDRotationY), cosY = Math.cos(state.threeDRotationY), sinZ = Math.sin(state.threeDRotationZ), cosZ = Math.cos(state.threeDRotationZ);
+            for (let i = 0; i < n; i++) {
+                const rx = xr[i]; let zOut = 0;
+                let bx = (rx < 0 || rx > 1) ? plot.left + rx * plot.width : plot.left + applyFocalWarp(rx, anchorNorm, kT) * plot.width;
+                let by = plot.bottom - applyFocalWarp(yr[i], focalNorm, kS) * plot.height;
+                if (three) {
+                    const z0 = (applyFocalWarp(f.zr[i], state.zAnchorNorm, kZ) * 2 - 1) * 160;
+                    let x = bx - cx, y = by - cy, z = z0, t;
+                    t = y * cosX - z * sinX; z = y * sinX + z * cosX; y = t;
+                    t = x * cosY + z * sinY; z = -x * sinY + z * cosY; x = t;
+                    t = x * cosZ - y * sinZ; y = x * sinZ + y * cosZ; x = t;
+                    zOut = z / 160;
+                    const p = 620 / Math.max(160, 620 + z);
+                    bx = cx + x * p; by = cy + y * p;
+                }
+                px[i] = bx; py[i] = by; f.zn[i] = zOut;
+            }
+            let offX = 0, offY = 0;
+            if (magnified) {
+                const sel = f.ids.get(state.selectedBeatId);
+                const m = getMagnifyTransform(plot, viewport, scale, sel === undefined ? undefined : { px: px[sel], py: py[sel] });
+                offX = m.offsetX; offY = m.offsetY;
+            }
+            for (let i = 0; i < n; i++) { sx[i] = px[i] * scale + offX; sy[i] = py[i] * scale + offY; hl[i] = isBeatHighlighted(ref[i]) ? 1 : 0; }
+            // Fade (same rule as classic: by list distance from the selected beat, or the last beat), in 8 steps so strokes still batch
+            const fadeOn = (state.fadeEnabled || magnified) && n > 1, fl = f.fl || (f.fl = new Uint8Array(n));
+            if (fadeOn) {
+                const sel0 = f.ids.get(state.selectedBeatId), focus = sel0 === undefined ? n - 1 : sel0, span = Math.max(1, n - 1);
+                for (let i = 0; i < n; i++) {
+                    const nd = Math.min(1, Math.abs(focus - i) / Math.max(6, span * 0.65)), al = Math.max(0.14, 1 - Math.pow(nd, 0.85) * 0.86);
+                    fl[i] = Math.round((al - 0.14) / 0.86 * 7);
+                }
+            } else fl.fill(7);
+            const FADE = [0, 1, 2, 3, 4, 5, 6, 7].map((l) => 0.14 + l / 7 * 0.86);
+            f.scale = scale; f.offX = offX; f.offY = offY; f.viewport = viewport;
+            const lw = state.lineWidthScale, monoFont = "'Share Tech Mono', monospace", is15th = state.theme === "2023-15th", markerScale = getMagnifyMarkerScale(scale);
+            const projectPt = (x, y, idx, count) => { const p = project3DPoint(x, y, idx, count, plot); return { px: p.px * scale + offX, py: p.py * scale + offY, zNorm: p.zNorm }; };
+            ctx.save();
+            if (three) draw3DBackgroundGrid(ctx, plot, monoFont, is15th, projectPt);
+            else {
+                ctx.beginPath();
+                SPATIAL_BANDS.forEach((b) => { const y = spaceToY(b.band, plot) * scale + offY; if (y < viewport.top - 4 || y > viewport.bottom + 4) return; ctx.moveTo(viewport.left, y); ctx.lineTo(viewport.right, y); });
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.13)"; ctx.lineWidth = 0.8; ctx.stroke();
+            }
+            // Companion worldlines (only when a companion filter is on), same placement as classic
+            if (state.companionFilter !== "none") {
+                COMPANION_WORLDLINES.forEach((comp) => {
+                    if (state.companionFilter !== "all" && state.companionFilter !== comp.id) return;
+                    if (state.companionFilter === "all" && comp.id === "The Master") return;
+                    ctx.save(); ctx.strokeStyle = is15th && comp.id !== "The Master" ? "#fdba74" : comp.color; ctx.lineWidth = (state.companionFilter === comp.id ? 2.2 : 1.2) * lw;
+                    ctx.globalAlpha = state.companionFilter === comp.id ? 0.92 : 0.45; ctx.setLineDash([4, 4]); ctx.beginPath();
+                    comp.points.forEach((p, idx) => { const q = projectPt(yearToX(p.year, plot), spaceToY(p.y, plot), idx, comp.points.length); if (idx === 0) ctx.moveTo(q.px, q.py); else ctx.lineTo(q.px, q.py); });
+                    ctx.stroke(); ctx.restore();
+                });
+            }
+            // Segments: bucketed by colour, dash, width and fade so each bucket is one stroke; story and selection-adjacent segments are drawn on their own
+            const S = f.S, segFrom = f.segFrom, segTo = f.segTo, curved = state.curveMode, kind = f.kind;
+            const selIdx = f.ids.get(state.selectedBeatId), story = state.highlightedStoryName;
+            const slack = (curved ? 120 : 0) + 24 * markerScale;
+            const buckets = new Map(), special = [];
+            for (let s = 0; s < S; s++) {
+                const a = segFrom[s], b = segTo[s];
+                const x0 = sx[a], y0 = sy[a], x1 = sx[b], y1 = sy[b];
+                if (Math.max(x0, x1) < viewport.left - slack || Math.min(x0, x1) > viewport.right + slack || Math.max(y0, y1) < viewport.top - slack || Math.min(y0, y1) > viewport.bottom + slack) continue;
+                if (b === selIdx || a === selIdx || (story && getStoryBaseName(ref[a].title) === story && getStoryBaseName(ref[b].title) === story)) { special.push(s); continue; }
+                const k = kind[b], dash = (k & 4) ? 2 : ((k & 1) || (k & 2) || (k & 8)) ? 1 : 0;
+                const code = ((f.cidx[b] * 4 + dash) * 4 + ((k & 1) ? 2 : 0) + (hl[b] ? 1 : 0)) * 8 + fl[b];
+                let arr = buckets.get(code); if (!arr) buckets.set(code, arr = []); arr.push(s);
+            }
+            const visibleSegs = special.length + [...buckets.values()].reduce((m, v) => m + v.length, 0);
+            // Curve smoothness follows the on-screen length of each segment (one sample per ~7 px, 6 to 24), so long arcs stay round and short ones stay cheap.
+            const P = [{ px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }, { px: 0, py: 0, y: 0 }];
+            const tracePath = (s) => {
+                const a = segFrom[s], b = segTo[s];
+                ctx.moveTo(sx[a], sy[a]);
+                if (!curved) { ctx.lineTo(sx[b], sy[b]); return; }
+                const i0 = f.sp0[s], i3 = f.sp3[s];
+                P[0].px = i0 >= 0 ? sx[i0] : sx[a] - (sx[b] - sx[a]); P[0].py = i0 >= 0 ? sy[i0] : sy[a] - (sy[b] - sy[a]);
+                P[1].px = sx[a]; P[1].py = sy[a]; P[2].px = sx[b]; P[2].py = sy[b];
+                P[3].px = i3 >= 0 ? sx[i3] : sx[b] + (sx[b] - sx[a]); P[3].py = i3 >= 0 ? sy[i3] : sy[b] + (sy[b] - sy[a]);
+                const chord = Math.hypot(sx[b] - sx[a], sy[b] - sy[a]), steps = chord < 14 ? 3 : gfxLow ? Math.min(8, Math.max(4, Math.ceil(chord / 18))) : Math.min(24, Math.max(6, Math.ceil(chord / 7)));
+                for (let q = 1; q <= steps; q++) { const sp = evalCentripetalCatmullRom(P[0], P[1], P[2], P[3], q / steps); ctx.lineTo(sp.px, sp.py); }
+            };
+            // Dashed strokes are the costly part of painting (about 3x), so they go solid and fainter only in the existing draft mode (while a slider or dial is moving on a slow machine).
+            const DASHES = [[], [6, 3], [2.5, 4.5]], useDash = !gfxLow;
+            buckets.forEach((list, code) => {
+                const fv = FADE[code & 7], base = code >> 3, wide = base & 2, hlit = base & 1, dash = (base >> 2) & 3, c = base >> 4;
+                ctx.setLineDash(useDash ? DASHES[dash] : []); ctx.strokeStyle = f.colors[c]; ctx.globalAlpha = (hlit ? 0.95 : 0.16) * fv * (!useDash && dash ? 0.6 : 1); ctx.lineWidth = (wide ? 2.2 : 2.8) * lw;
+                ctx.beginPath(); list.forEach(tracePath); ctx.stroke();
+            });
+            special.forEach((s) => {
+                const a = segFrom[s], b = segTo[s], isStory = story && getStoryBaseName(ref[a].title) === story && getStoryBaseName(ref[b].title) === story, k = kind[b];
+                ctx.save();
+                ctx.globalAlpha = isStory ? 1 : (hl[b] ? 0.95 : 0.16) * FADE[fl[b]]; ctx.strokeStyle = isStory ? "#fbbf24" : f.colors[f.cidx[b]];
+                ctx.lineWidth = (isStory ? 3.6 : 3.2) * lw;
+                if (isStory) { ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12; }
+                ctx.setLineDash(DASHES[(k & 4) ? 2 : ((k & 1) || (k & 2) || (k & 8)) ? 1 : 0]);
+                ctx.beginPath(); tracePath(s); ctx.stroke(); ctx.restore();
+            });
+            ctx.setLineDash([]);
+            // Nodes: classic look (outlined circle, hollow for untelevised, larger yellow for regeneration), stamped from small cached sprites, one per colour, kind and size.
+            // Draft mode draws plain batched dots. Alpha is dim for non-highlighted beats and follows the fade level.
+            const nodeR = 5.2 * markerScale, outline = is15th ? "#000000" : "#ffffff", zn = f.zn;
+            if (gfxLow) {
+                const r = Math.max(1.4, 2.2 * markerScale);
+                for (let c = 0; c < f.colors.length; c++) {
+                    ctx.beginPath();
+                    for (let i = 0; i < n; i++) {
+                        if (f.cidx[i] !== c) continue;
+                        const x = sx[i], y = sy[i];
+                        if (x < viewport.left - 8 || x > viewport.right + 8 || y < viewport.top - 8 || y > viewport.bottom + 8) continue;
+                        ctx.rect(x - r, y - r, r * 2, r * 2);
+                    }
+                    ctx.fillStyle = f.colors[c]; ctx.globalAlpha = 1; ctx.fill();
+                }
+            } else {
+                const dpr = window.devicePixelRatio || 1, cache = f.sprites || (f.sprites = new Map());
+                const sprite = (c, untel, regen, sizeQ) => {
+                    const key = c + "|" + untel + "|" + regen + "|" + sizeQ + "|" + markerScale + "|" + outline + "|" + dpr;
+                    let sp = cache.get(key); if (sp) return sp;
+                    const rad = (regen ? 6.2 : 5.2) * markerScale * (0.75 + sizeQ * 0.1), box = Math.ceil((rad + 2) * 2), cv = document.createElement("canvas");
+                    cv.width = Math.ceil(box * dpr); cv.height = Math.ceil(box * dpr);
+                    const g = cv.getContext("2d"); g.scale(dpr, dpr); g.beginPath(); g.arc(box / 2, box / 2, rad, 0, Math.PI * 2);
+                    g.fillStyle = untel ? "#070b14" : (regen ? "#fde047" : f.colors[c]); g.fill();
+                    g.strokeStyle = untel ? f.colors[c] : outline; g.lineWidth = untel ? 2.0 : 1.2; g.stroke();
+                    if (cache.size > 4000) cache.clear();
+                    cache.set(key, sp = { cv, box }); return sp;
+                };
+                for (let i = 0; i < n; i++) {
+                    const x = sx[i], y = sy[i];
+                    if (x < viewport.left - 14 || x > viewport.right + 14 || y < viewport.top - 14 || y > viewport.bottom + 14) continue;
+                    const k = kind[i], regen = (k & 16) ? 1 : 0, sizeQ = three ? Math.max(0, Math.min(5, Math.round((Math.max(0.75, 1 - zn[i] * 0.22) - 0.75) / 0.1))) : 2;
+                    const sp = sprite(f.cidx[i], ref[i].category === "untelevised" ? 1 : 0, regen, sizeQ);
+                    ctx.globalAlpha = (hl[i] ? 1 : 0.18) * FADE[fl[i]];
+                    ctx.drawImage(sp.cv, x - sp.box / 2, y - sp.box / 2, sp.box, sp.box);
+                }
+                ctx.globalAlpha = 1;
+            }
+            // Highlights: selected, hovered, story and search matches (classic colours)
+            const spot = (k, fill, stroke, radius) => {
+                ctx.beginPath(); ctx.arc(sx[k], sy[k], radius * markerScale, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.globalAlpha = 1; ctx.fill();
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke(); }
+            };
+            const hoverId = state.hoveredNode && state.hoveredNode.beatId, matches = new Map();
+            if (story || state.searchIds) {
+                for (let k = 0; k < n; k++) {
+                    if (state.searchIds && state.searchIds.has(ref[k].beatId)) { spot(k, "rgba(34, 211, 238, 0.22)", "#22d3ee", 9.5); matches.set(k, 85); }
+                    else if (story && getStoryBaseName(ref[k].title) === story) { spot(k, "rgba(251, 191, 36, 0.34)", "#fbbf24", 9); matches.set(k, 80); }
+                }
+            }
+            const marked = [[state.selectedBeatId, 100], [hoverId, 90]];
+            for (const [id, pr] of marked) {
+                const k = id === undefined || id === null ? undefined : f.ids.get(id);
+                if (k === undefined) continue;
+                matches.set(k, pr); spot(k, "rgba(251, 191, 36, 0.28)", null, 10);
+                ctx.beginPath(); ctx.arc(sx[k], sy[k], 5.2 * markerScale, 0, Math.PI * 2); ctx.fillStyle = f.colors[f.cidx[k]]; ctx.fill(); ctx.strokeStyle = is15th ? "#000000" : "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke();
+            }
+            // Labels: same rules as classic (key labels only at rest, the full budget when magnified; priority, budget and overlap avoidance)
+            if (state.showLabels) {
+                const lblMode = state.labelMode === "auto" && scale <= 1 ? "key" : state.labelMode, cands = [];
+                for (let i = 0; i < n; i++) {
+                    const selected = ref[i].beatId === state.selectedBeatId;
+                    if (!selected && (sx[i] < viewport.left || sx[i] > viewport.right || sy[i] < viewport.top || sy[i] > viewport.bottom)) continue;
+                    const pr = matches.get(i) ?? ((kind[i] & 16) ? 70 : ref[i].category === "tv" ? 40 : 10);
+                    if (lblMode === "key" && pr < 70) continue;
+                    cands.push({ i, selected, priority: pr });
+                }
+                const m = cands.length, ls = Math.max(0.5, Math.min(2, (viewport.right - viewport.left) * (viewport.bottom - viewport.top) / 500000)), budget = lblMode === "all" ? m : Math.max(1, Math.round((m <= 50 ? m : m <= 150 ? 50 : m <= 500 ? 35 : 20) * ls));
+                const occupied = []; ctx.save(); ctx.globalAlpha = 1; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+                cands.sort((a, b) => b.priority - a.priority);
+                for (const item of cands) {
+                    if (occupied.length >= budget && !item.selected) break;
+                    const text = displayStoryTitle(ref[item.i].title).split("(")[0].trim();
+                    ctx.font = item.selected ? `bold ${10.5 * markerScale}px ${monoFont}` : `${9.5 * markerScale}px ${monoFont}`;
+                    const w = ctx.measureText(text).width, x = Math.max(viewport.left, Math.min(sx[item.i] + 8 * markerScale, viewport.right - w)), y = Math.max(viewport.top + 12 * markerScale, Math.min(sy[item.i] - 5 * markerScale, viewport.bottom));
+                    if (lblMode !== "all" && !item.selected && occupied.some((q) => x < q.x + q.w + 4 && x + w + 4 > q.x && Math.abs(y - q.y) < 13 * markerScale)) continue;
+                    ctx.fillStyle = item.selected ? "#ffffff" : "#cbd5e1"; ctx.fillText(text, x, y); occupied.push({ x, y, w });
+                }
+                ctx.restore();
+            }
+            ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillStyle = "rgba(226,232,240,0.85)"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+            ctx.fillText("Fast overview (prototype) · arrows, tour and portraits not yet · ⚡ returns to classic", viewport.left + 8, viewport.top + 6);
+            ctx.restore();
+            state.renderedNodes = []; state.trajectorySegments = [];
+            graphHitViewport = { width, height, markerScale: 1 };
+            f.ms = performance.now() - t0; f.frames++;
+        }
+
         function drawChart(width, height) {
             ctx.clearRect(0, 0, width, height);
             const plot = getPlotRect(width, height);
+            if (state.overviewMode === "fast") { drawOverviewFast(width, height, plot); return; }
             const activeBeats = getFilteredBeats().slice(0, state.visibleCount);
             const selectedIdx = activeBeats.findIndex((beat) => beat.beatId === state.selectedBeatId);
             const selectedCompanion = COMPANION_WORLDLINES.find((comp) => comp.id === state.companionFilter);
@@ -2576,6 +2847,15 @@
             const y = (clientY - rect.top) * height / rect.height;
             if (x < 0 || x > width || y < 0 || y > height) return null;
             let closest = null, minDist = Math.max(18, 11 * markerScale);
+            if (state.overviewMode === "fast" && fastOverview.ref) {   // nearest drawn Doctor-line beat from the flat arrays; the full beat is built only for the hit
+                const f = fastOverview; let best = -1;
+                for (let k = 0; k < f.n; k++) {
+                    const dx = f.sx[k] - x, dy = f.sy[k] - y;
+                    if (dx > minDist || dx < -minDist || dy > minDist || dy < -minDist) continue;
+                    const d = Math.hypot(dx, dy); if (d < minDist) { minDist = d; best = k; }
+                }
+                return best < 0 ? null : { ...f.ref[best], px: f.sx[best], py: f.sy[best], color: f.colors[f.cidx[best]], highlighted: true, fadeAlpha: 1, zNorm: 0 };
+            }
             for (const node of state.renderedNodes) {
                 const d = Math.hypot(node.px - x, node.py - y);
                 if (d < minDist) { minDist = d; closest = node; }
@@ -3441,6 +3721,38 @@
             window.addEventListener("resize",fitCircuit);requestAnimationFrame(fitCircuit);
             const observer=new ResizeObserver(fitBanks);strips.forEach(strip=>observer.observe(strip));
             window.addEventListener("resize",fitBanks);requestAnimationFrame(fitBanks);
+            // The other decorative parts of each strip (circuit drawings, lamps, keycaps, LED counters, decorative keys, the hex-rotor badge) also give way when the strip
+            // would otherwise wrap onto a second row, hidden in this order until it fits (The Dude, 20 Dec 2026). Readouts and gauges are never hidden.
+            const decorGroups=strip=>{
+                const up=el=>el.closest("div,span")||el, uniq=list=>[...new Set(list)];
+                return [
+                    [...strip.querySelectorAll("svg")].filter(v=>!v.classList.contains("hex-crystal-pulse")&&!v.closest("button")),
+                    [...strip.querySelectorAll(".dome-lamp,.dome-lamp-red,.dome-lamp-green")],
+                    uniq([...strip.querySelectorAll(".keycap-sq")].map(el=>el.parentElement)),
+                    uniq([...strip.querySelectorAll("[data-decor-counter]")].map(el=>el.parentElement)),
+                    [...strip.querySelectorAll(".greeblie-key")],
+                    uniq([...strip.querySelectorAll(".hex-crystal-pulse")].map(el=>el.parentElement))
+                ].filter(g=>g.length);
+            };
+            const wrapped=strip=>{
+                const kids=[...strip.children].filter(el=>el.getClientRects().length&&!el.classList.contains("greeblie-bank")).map(el=>el.getBoundingClientRect());
+                if(kids.length<2)return false;
+                const top=Math.min(...kids.map(r=>r.top)),tallest=Math.max(...kids.map(r=>r.height));
+                return kids.some(r=>r.top-top>Math.max(4,tallest*.5));
+            };
+            const fitDecor=()=>{
+                strips.forEach(strip=>{
+                    if(!strip.getClientRects().length)return;
+                    const groups=decorGroups(strip);
+                    groups.forEach(g=>g.forEach(el=>el.classList.remove("decor-off")));
+                    for(const g of groups){
+                        if(!wrapped(strip))break;
+                        g.forEach(el=>el.classList.add("decor-off"));
+                    }
+                });
+            };
+            const decorObserver=new ResizeObserver(fitDecor);strips.forEach(strip=>decorObserver.observe(strip));
+            window.addEventListener("resize",fitDecor);requestAnimationFrame(fitDecor);
             const reduced=matchMedia("(prefers-reduced-motion: reduce)");
             setInterval(()=>{
                 const visible=strips.filter(el=>el.getClientRects().length);
@@ -3885,24 +4197,6 @@
             }
         }
 
-        function handle3DDpadPress(axis, dirSign) {
-            if (!state.threeDMode) {
-                state.threeDMode = true;
-                enable3DModeUI(true);
-            }
-            if (state.threeDAutoSpin) {
-                state.threeDAutoAxis = axis;
-                state.threeDAutoDir = dirSign;
-                update3DAutoStatusText();
-                return;
-            }
-            const twoPi = Math.PI * 2;
-            const deltaRad = (Math.PI / 18) * dirSign;
-            if (axis === "x") state.threeDRotationX = (state.threeDRotationX + deltaRad + twoPi) % twoPi;
-            if (axis === "y") state.threeDRotationY = (state.threeDRotationY + deltaRad + twoPi) % twoPi;
-            if (axis === "z") state.threeDRotationZ = (state.threeDRotationZ + deltaRad + twoPi) % twoPi;
-            resizeAndRender();
-        }
 
         function toggle3DMode() {
             state.threeDMode = !state.threeDMode;
@@ -3942,6 +4236,29 @@
             state.showRainbow = !state.showRainbow;
             e.currentTarget.className = state.showRainbow ? "phys-btn state-highlight" : "phys-btn state-on";
             resizeAndRender();
+        });
+
+        document.getElementById("btnOverviewFast").addEventListener("click", (e) => {
+            state.overviewMode = state.overviewMode === "fast" ? "classic" : "fast";
+            state.hoveredNode = null; tooltip.classList.add("hidden");
+            e.currentTarget.className = state.overviewMode === "fast" ? "phys-btn state-highlight" : "phys-btn state-on";
+            e.currentTarget.setAttribute("aria-pressed", String(state.overviewMode === "fast"));
+            resizeAndRender();
+        });
+
+        document.getElementById("btnOverviewBench").addEventListener("click", (e) => {
+            const btn = e.currentTarget, saved = { three: state.threeDMode, rx: state.threeDRotationX, ry: state.threeDRotationY, rz: state.threeDRotationZ };
+            const mode = state.overviewMode; let frames = 0; const start = performance.now();
+            state.threeDMode = true; state.threeDRotationX = 0.4; btn.disabled = true; btn.textContent = "⏱ TESTING…"; const sw = document.getElementById("btnOverviewFast"); sw.disabled = true;
+            const step = (now) => {
+                const elapsed = now - start;
+                if (elapsed < 3000) { state.threeDRotationY = elapsed / 1000 * 1.2; resizeAndRender(); frames++; requestAnimationFrame(step); return; }
+                Object.assign(state, { threeDMode: saved.three, threeDRotationX: saved.rx, threeDRotationY: saved.ry, threeDRotationZ: saved.rz });
+                resizeAndRender(); btn.disabled = false; sw.disabled = false;
+                const fps = (frames / (elapsed / 1000)).toFixed(1);
+                btn.textContent = "⏱ " + fps + " FPS (RUN AGAIN)"; btn.title = "Last test: " + fps + " fps in the " + mode + " renderer (3 s 3D spin, " + getFilteredBeats().length + " beats). Click to run again.";
+            };
+            requestAnimationFrame(step);
         });
 
         document.getElementById("btnSplineCurve").addEventListener("click", (e) => {
@@ -4254,12 +4571,6 @@
             if (padDrag && e.key === "Shift") padDrag.roll = e.shiftKey;
         });
 
-        document.getElementById("btnDpadLeft").addEventListener("click", () => handle3DDpadPress("y", -1));
-        document.getElementById("btnDpadRight").addEventListener("click", () => handle3DDpadPress("y", 1));
-        document.getElementById("btnDpadUp").addEventListener("click", () => handle3DDpadPress("x", -1));
-        document.getElementById("btnDpadDown").addEventListener("click", () => handle3DDpadPress("x", 1));
-        document.getElementById("btnDpadDiagNE").addEventListener("click", () => handle3DDpadPress("z", 1));
-        document.getElementById("btnDpadDiagSW").addEventListener("click", () => handle3DDpadPress("z", -1));
         document.getElementById("btnDpadCenter").addEventListener("click", toggle3DAutoSpin);
 
         if (window.ResizeObserver && canvasWrapper) {
@@ -4511,7 +4822,22 @@
                 return true;
             }
             let session=null, raf=0, last=0;
-            const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+            const frameLog=[];   // diagnostics: [frame interval ms, render+audio ms, change in leg progress] for frames spent travelling
+            // The system "reduce motion" setting makes Zoom jump between beats (no travel, no camera swing). It is respected by default, but it is easy to miss,
+            // so Zoom says so on screen and offers a one-click override that is remembered in this browser (The Dude, 20 Dec 2026: a fast PC had it on and Zoom looked broken). Once overridden the note goes away; localStorage graphLordZoomAnimate=0 restores the system behaviour.
+            const systemReduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+            let animateAnyway=false; try{animateAnyway=localStorage.getItem("graphLordZoomAnimate")==="1";}catch(e){}
+            const reduce=()=>systemReduce()&&!animateAnyway;
+            const motionNote=document.createElement("button");
+            motionNote.type="button";motionNote.id="zoomMotionNote";motionNote.hidden=true;
+            motionNote.style.cssText="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:92%;padding:6px 12px;border-radius:8px;border:1px solid #fbbf24;background:#1c1405e6;color:#fde68a;font:600 11px system-ui,sans-serif;cursor:pointer;z-index:5";
+            panel.appendChild(motionNote);
+            function syncMotionNote(){
+                const sys=systemReduce();
+                motionNote.hidden=!sys||animateAnyway;
+                motionNote.textContent=animateAnyway?"Reduced-motion setting overridden: Zoom is animating. Click to follow your system again.":"Your system asks for reduced motion, so Zoom jumps between beats. Click to animate anyway.";
+            }
+            motionNote.addEventListener("click",()=>{animateAnyway=!animateAnyway;try{localStorage.setItem("graphLordZoomAnimate",animateAnyway?"1":"0");}catch(e){}syncMotionNote();if(session){if(animateAnyway&&!session.playing)playPause();else queue();}});
             const speed=()=>Math.max(.05,Number(state.pulseSpeed)||.22);
             // Distance changes travel time, never the camera magnification.
             const VIEW_SCALE=Object.freeze({sx:1,sy:60}); // base CSS pixels per year / spatial band
@@ -4545,7 +4871,10 @@
             }
             function travelDuration(a,b,rate=1){
                 const distance=Math.hypot((b.x-a.x)*VIEW_SCALE.sx,(b.y-a.y)*VIEW_SCALE.sy);
-                return Math.max(450,Math.min(12000,(700+550*Math.log10(1+distance/120))/Math.sqrt(Math.max(.12,Number(rate)||1))));
+                // Default pace (rate 0.22) is the one people see first, so it has to read as travel: about 1.4 s for a short hop, 2.4 s for 540 px, 3.6 s for 2,000 px
+                // (the old law gave 1.6 s and 2.0 s, a whip across a long leg). Faster rates shorten it by the square root as before; slower rates stretch it almost linearly.
+                const r=Math.max(.02,Number(rate)||.22),pace=r>=.22?Math.sqrt(.22/r):Math.pow(.22/r,.85);
+                return Math.max(700,Math.min(14000,(1400+1100*Math.log10(1+distance/150))*pace));
             }
             const duration=leg=>reduce()?1:travelDuration(session.frames[leg.lo].pos,session.frames[leg.hi].pos,speed());
             const dwell=()=>Math.max(45,Math.min(1400,700/speed()));
@@ -4932,6 +5261,7 @@
                 raf=0;if(!session)return;
                 if(now-(session.checked||0)>300){session.checked=now;if(signature(routeOf(getFilteredBeats()))!==session.sig){close();return;}}
                 if(last&&(session.playing||(session.leg&&!session.leg.frozen)))perfSample(now-last);
+                const rawDt=last?now-last:0,pBefore=session.leg?session.leg.p:null;
                 const dt=last?Math.min(80,now-last):0;last=now;
                 const leg=session.leg;
                 if(leg&&!leg.frozen){
@@ -4950,7 +5280,8 @@
                         updateReadout();
                     }
                 }else if(!leg&&session.playing&&now>=session.until){begin(1,false);}
-                render();updateAudio();
+                const rt0=performance.now();render();updateAudio();
+                if(rawDt>0&&session.leg)frameLog.push([rawDt,performance.now()-rt0,pBefore===null?0:Math.abs(session.leg.p-pBefore)]);if(frameLog.length>1200)frameLog.shift();
                 if(session&&(session.playing||(session.leg&&!session.leg.frozen)||(!session.leg&&now<session.arrivalUntil+100)||chaseSettling())&&!raf)raf=requestAnimationFrame(tick);
             }
             function playPause(){
@@ -4965,6 +5296,7 @@
                 if(!route.length){buttons.forEach(b=>{b.title="Zoom needs at least one visible mainline Doctor beat";});return;}
                 stopTour();if(state.pulseAnimId)togglePulse();
                 perf.floor=0;perf.age=0;perf.skip=true;perf.mode=null;   // a fresh Zoom session starts without an inherited floor
+                syncMotionNote();
                 savedDpadZ=dpad?.style.zIndex||"";
                 previousCurvePresentation={value:state.curveMode,className:curveButton?.className,title:curveButton?.title};
                 state.curveMode=true;
@@ -4972,7 +5304,7 @@
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
-                el("lineWidthToggle").parentElement.style.display="none";el("pulseSpeedSlider").max="15";updateSpeedLever();updateZFocusLabel();
+                el("lineWidthToggle").style.display="none";el("pulseSpeedSlider").max="15";updateSpeedLever();updateZFocusLabel();
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
             }
@@ -4981,7 +5313,7 @@
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
                 const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;magnifySlider.disabled=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
-                el("lineWidthToggle").parentElement.style.display="";el("pulseSpeedSlider").max="3";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;updateSpeedLever();
+                el("lineWidthToggle").style.display="";el("pulseSpeedSlider").max="3";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;updateSpeedLever();
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
                 plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
@@ -5006,7 +5338,10 @@
             window.addEventListener("resize",()=>{if(session)render();});
             if(window.ResizeObserver)new ResizeObserver(()=>{if(session)render();}).observe(canvasWrapper);
             // Small read-only seam for regression tests; no mutation of the datasets.
-            return {close,refresh,previewAudio,routeOf,buildFrames,perfSample,perf:()=>({...perf,scale:PERF_SCALE[perf.level],dpr:perfDpr()}),perfReset:()=>{Object.assign(perf,{level:0,floor:0,sum:0,n:0,fast:0,justUp:false,skip:false,age:0,mode:null});},sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
+            const frameStats=(reset,raw)=>{if(raw)return frameLog.map(x=>x.map(v=>Math.round(v*1000)/1000));const a=frameLog.slice(),q=(arr,k)=>arr.length?arr.slice().sort((x,y)=>x-y)[Math.min(arr.length-1,Math.floor(arr.length*k))]:null,r=x=>x===null?null:Math.round(x*100)/100,dts=a.map(x=>x[0]),rms=a.map(x=>x[1]),dps=a.map(x=>x[2]);
+                if(reset)frameLog.length=0;
+                return {frames:a.length,dpr:window.devicePixelRatio,reduceMotion:reduce(),speed:speed(),perfLevel:perf.level,intervalMs:{p50:r(q(dts,.5)),p95:r(q(dts,.95)),max:r(Math.max(...dts))},over34ms:dts.filter(x=>x>34).length,over100ms:dts.filter(x=>x>100).length,renderMs:{p50:r(q(rms,.5)),p95:r(q(rms,.95)),max:r(Math.max(...rms))},legProgressStep:{p50:q(dps,.5),max:Math.max(...dps),zeroSteps:dps.filter(x=>x===0).length}};};
+            return {close,refresh,previewAudio,routeOf,buildFrames,perfSample,frameStats,perf:()=>({...perf,scale:PERF_SCALE[perf.level],dpr:perfDpr()}),perfReset:()=>{Object.assign(perf,{level:0,floor:0,sum:0,n:0,fast:0,justUp:false,skip:false,age:0,mode:null});},sameStory,personalGap,castOf,bandOf,dash,colors,linearScale,focusScale,depthScale,projectJourney,lensPoint,clipCameraSegment,makeJourneyProject,gridGeometry,headingFor,chaseStep,angleDelta,nodeScale,trailWidth,portraitKey,portraitFileKey,mileage,yearText,curvePoint,actorTrailAlpha,travelDuration,easeTravel,inspect:()=>session?{index:session.index,count:session.frames.length,playing:session.playing,leg:session.leg?{...session.leg}:null,chase:session.chase?{pose:{...session.chase.pose},target:session.chase.target?{...session.chase.target}:null}:null}:null};
         })();
 
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootApp);
