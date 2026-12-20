@@ -41,11 +41,11 @@ COUNTER_JS = """
 """
 
 
-def expected_segments(beats, hide_variants=False):
+def expected_segments(beats, hide_variants=False, hide_ids=()):
     """Independent re-implementation of the routing rules in the app (index.html, trajectory routing)."""
     def is_variant(b):
         return "variant" in (b.get("flags") or []) or b.get("plotScope") == "variant"
-    plotted = [b for b in beats if not NONPLOT.match(b.get("plotScope") or "") and not (hide_variants and is_variant(b))]
+    plotted = [b for b in beats if not NONPLOT.match(b.get("plotScope") or "") and not (hide_variants and is_variant(b)) and b["id"] not in hide_ids]
     segs, last_main, last_branch, seen = [], None, {}, {}
     for b in plotted:
         seen[b["id"]] = b
@@ -150,12 +150,12 @@ def main():
                 page.click(btn)
             raise RuntimeError(f"could not set {key} to {mode}")
 
-        def set_variants(mode):
+        def set_class(key, btn, mode):
             for _ in range(3):
-                if page.evaluate("state.variantMode") == mode:
+                if page.evaluate(f"state.classModes['{key}']") == mode:
                     return
-                page.click("#btnVariants")
-            raise RuntimeError(f"could not set variants to {mode}")
+                page.click(btn)
+            raise RuntimeError(f"could not set class {key} to {mode}")
 
         check("1st Doctor filter keeps all plotted beats", n1 == expected_plotted, f"{n1} of {expected_plotted}")
 
@@ -217,11 +217,11 @@ def main():
 
         # 8. trajectories
         ids_nonplot = {b["id"] for b in beats if NONPLOT.match(b.get("plotScope") or "")}
-        def trajectory_checks(label, hide_variants):
+        def trajectory_checks(label, hide_variants, hide_ids=()):
             page.evaluate("resizeAndRender()")
             page.wait_for_timeout(400)
             got = [tuple(x) for x in page.evaluate("(resizeAndRender(), Array.from({ length: fastOverview.S }, (_, s) => [fastOverview.ref[fastOverview.segFrom[s]].beatId, fastOverview.ref[fastOverview.segTo[s]].beatId]))")]
-            exp = expected_segments(beats, hide_variants)
+            exp = expected_segments(beats, hide_variants, hide_ids)
             check(f"{label}: trajectory segments match independent routing", got == exp, f"{len(got)} built, {len(exp)} expected")
             check(f"{label}: no trajectory touches a non-plot row", not any(a in ids_nonplot or b in ids_nonplot for a, b in got))
             info = {b["id"]: b for b in beats}
@@ -231,13 +231,15 @@ def main():
         got_all = trajectory_checks("all beats", False)
         check("trajectory segments drawn on the canvas", d["lineTo"] + d["bezier"] >= len(got_all), f"{d['lineTo'] + d['bezier']} segments for {len(got_all)} trajectories")
 
-        variant_ids = {b["id"] for b in beats if "variant" in (b.get("flags") or []) or b.get("plotScope") == "variant"}
-        set_variants("off")
+        # the variants button is gone (The Dude, 20 Dec 2026): variants are a subset of divergent-timeline stories, so DIV off hides them too
+        div_on_page = set(page.evaluate("TIMELINE_BEATS.filter(b => b.classes && b.classes.divergentTimeline === true).map(b => b.beatId)"))
+        set_class("divergentTimeline", "#btnClassDivergentTimeline", "off")
         page.wait_for_timeout(300)
         shown = page.evaluate("getFilteredBeats().map(b => b.beatId)")
-        check("variants off hides every variant", not (set(shown) & variant_ids) and len(shown) == expected_plotted - len(variant_ids - ids_nonplot), f"{len(variant_ids)} variants, {len(shown)} beats shown")
-        got_nv = trajectory_checks("variants off", True)
-        check("variants off: no trajectory touches a variant", not any(a in variant_ids or b in variant_ids for a, b in got_nv))
+        check("the variants button no longer exists", page.locator("#btnVariants").count() == 0)
+        check("divergent-timeline off hides every divergent beat on the page", div_on_page and not (set(shown) & div_on_page), f"{len(div_on_page)} divergent beats, {len(shown)} beats shown")
+        got_nv = trajectory_checks("divergent off", False, div_on_page)
+        check("divergent off: no trajectory touches a divergent beat", not any(a in div_on_page or b in div_on_page for a, b in got_nv))
 
         # 9. nothing selected -> no trajectories; bad ?data= is visible
         for key, btn in (("tv", "#btnCatTv"), ("novel", "#btnCatNovel"), ("audio", "#btnCatAudio"), ("comic", "#btnCatComic"), ("game", "#btnCatGame"), ("short", "#btnCatShort"), ("untelevised", "#btnCatUntelevised"), ("stage", "#btnCatStage")):

@@ -24,7 +24,7 @@ with sync_playwright() as p:
     seq = []
     for _ in range(3): pg.click("#lineWidthToggle"); seq.append((pg.get_attribute("#lineWidthToggle", "data-width"), pg.evaluate("state.lineWidthScale")))
     check("line width cycles thick, thin, medium", seq == [("thick", 1.8), ("thin", 0.6), ("medium", 1.0)], str(seq))
-    pg.click("#btnVariants"); pg.wait_for_timeout(100)
+    pg.click("#btnClassDivergentTimeline"); pg.wait_for_timeout(100)
     check("readout names the control and its state", any(w in pg.text_content("#lastControl") for w in ("ON", "OFF", "HIGHLIGHT")), pg.text_content("#lastControl"))
     pg.evaluate("s=document.getElementById('spaceFocusSlider');s.value=3;s.dispatchEvent(new Event('input',{bubbles:true}))")
     check("readout follows a slider", "SPACE FOCUS" in pg.text_content("#lastControl"), pg.text_content("#lastControl"))

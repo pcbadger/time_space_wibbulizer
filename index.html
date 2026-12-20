@@ -274,6 +274,7 @@
             background:radial-gradient(ellipse 88% 78% at 50% 42%,#0b0c0e 0%,#14161a 55%,#20232a 100%); border-color:#3a3d44 #1b1d21 #0b0c0e #24272c; box-shadow:inset 1px 2px 4px rgba(0,0,0,.9); }
         /* Era tab: straddles the bottom edge of the graph; same width whatever the era. */
         #canvasWrapper { overflow: visible; }
+        .crt-housing.p-1 { padding-bottom:14px; }   /* room under the graph so the whole era tab sits inside the housing and responds (The Dude, 20 Dec 2026) */
         #hoverTooltip { max-width:240px; max-height:130px; overflow:hidden; }   /* Chas, 20 Dec 2026: capped so it can be clamped inside the graph */
         #hoverTooltip #ttComp { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; }
         #canvasWrapper > canvas, #canvasWrapper > .crt-scanlines { border-radius: inherit; }
@@ -762,7 +763,6 @@
                     <button id="btnCatShort" class="phys-btn state-on" title="Short Stories (text) — Click: Highlight / Off / On">📝</button>
                     <button id="btnCatMini" class="phys-btn state-on" title="Mini Episodes (screen, under 15 minutes) — Click: Highlight / Off / On">🎬</button>
                     <button id="btnCatUntelevised" class="phys-btn state-on" title="Untelevised Adventures — Click: Highlight / Off / On">📜</button>
-                    <button id="btnVariants" class="phys-btn state-on" title="Noted Variants & Divergent Timelines — Click: Highlight / Off / On">⑂</button>
                     <span class="mx-1 h-4 border-l border-slate-600" aria-hidden="true"></span>
                     <button id="btnClassSpinoff" data-class="spinoff" class="phys-btn state-on" aria-label="Spin-off stories, on" title="Spin-off stories — Click: Highlight / Off / On">🛸</button>
                     <button id="btnClassDivergentTimeline" data-class="divergentTimeline" class="phys-btn state-on" aria-label="Divergent-timeline stories, on" title="Divergent-timeline stories — Click: Highlight / Off / On">🔀</button>
@@ -1576,7 +1576,6 @@
             thirteenthCycle: "canon",
             fourteenthCycle: "canon",
             catModes: { tv: "on", spinoff: "on", novel: "on", audio: "on", comic: "on", stage: "on", game: "on", short: "on", mini: "on", untelevised: "on" },
-            variantMode: "on",
             classModes: { spinoff: "on", divergentTimeline: "on", companionOnly: "on", apocryphal: "on" },
             companionFilter: "none", foeFilter:"none",
             fadeEnabled: false,
@@ -1935,7 +1934,6 @@
 
         function getFilteredBeats() {
             const baseList = TIMELINE_BEATS.filter((b) => {
-                if (state.variantMode === "off" && b.isVariant) return false;
                 for (const k in state.classModes) if (state.classModes[k] === "off" && b.classes && b.classes[k] === true) return false;
                 if(state.foeFilter!=="none"&&!String(b.foes||"").split(/[,;]/).some(n=>n.trim()===state.foeFilter))return false;
                 const cat = b.category || "tv";
@@ -2012,10 +2010,10 @@
             if (state.searchIds) return state.searchIds.has(beat.beatId);
             if (state.highlightedStoryName) return getStoryBaseName(beat.title) === state.highlightedStoryName;
             const classHit = Object.keys(state.classModes).some(k => state.classModes[k] === "highlight");
-            const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight" || classHit || anyDoctorHighlight();
+            const anyCatHighlight = Object.values(state.catModes).includes("highlight") || classHit || anyDoctorHighlight();
             if (!anyCatHighlight) return true;
             const cat = beat.category || "tv";
-            return state.catModes[cat] === "highlight" || (state.variantMode === "highlight" && beat.isVariant)
+            return state.catModes[cat] === "highlight"
                 || Object.keys(state.classModes).some(k => state.classModes[k] === "highlight" && beat.classes && beat.classes[k] === true)
                 || (anyDoctorHighlight() && doctorHighlightHit(beat));
         }
@@ -3142,17 +3140,6 @@
 
         [["tv", "btnCatTv"], ["novel", "btnCatNovel"], ["audio", "btnCatAudio"], ["comic", "btnCatComic"], ["stage", "btnCatStage"], ["game", "btnCatGame"], ["short", "btnCatShort"], ["mini", "btnCatMini"], ["untelevised", "btnCatUntelevised"]].forEach(([catKey, btnId]) => {
             document.getElementById(btnId).addEventListener("click", () => cycleCategoryButton(catKey, btnId));
-        });
-
-        document.getElementById("btnVariants").addEventListener("click", () => {
-            const btn = document.getElementById("btnVariants");
-            state.variantMode = state.variantMode === "on" ? "highlight" : (state.variantMode === "highlight" ? "off" : "on");
-            btn.className = `phys-btn state-${state.variantMode}`;
-            const filtered = getFilteredBeats();
-            state.visibleCount = filtered.length;
-            populateJumpDropdown();
-            syncPlaybackUI();
-            resizeAndRender();
         });
 
         // Class filters (spin-off, divergent, companion-only, apocryphal): Highlight / Off / On like the other filter keys.

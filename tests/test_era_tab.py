@@ -23,6 +23,15 @@ with sync_playwright() as p:
     check("the era tab is on the graph, not in the header", geo["inWrapper"] and not geo["inHeader"])
     check("the tab straddles the bottom edge of the graph and is centred", geo["straddles"] and geo["centred"], str(geo))
     check("the tab can be clicked (nothing covers it)", geo["hit"])
+    for vw, vh in ((1400, 820), (1280, 600)):
+        pg.set_viewport_size({"width": vw, "height": vh}); pg.wait_for_timeout(400)
+        pg.evaluate("() => document.getElementById('btnTemporalOrbit').scrollIntoView({block:'center'})"); pg.wait_for_timeout(100)
+        hits = pg.evaluate("""() => { const t = document.getElementById('btnTemporalOrbit'), r = t.getBoundingClientRect(), h = t.closest('.crt-housing').getBoundingClientRect(), out = {};
+            for (const [k, y] of [['top', r.top + 2], ['mid', r.top + r.height / 2], ['bottom', r.bottom - 2]]) for (const [k2, x] of [['left', r.left + 12], ['centre', r.left + r.width / 2], ['right', r.right - 12]]) { const e = document.elementFromPoint(x, y); out[k + '-' + k2] = !!e && (e === t || t.contains(e)); }
+            return { out, inside: r.bottom <= h.bottom + 0.5 && r.top >= h.top }; }""")
+        check("%dx%d: the whole era tab sits inside the housing" % (vw, vh), hits["inside"], str(hits))
+        check("%dx%d: hit targets near every edge of the tab respond" % (vw, vh), all(hits["out"].values()), str([k for k, v in hits["out"].items() if not v]))
+    pg.set_viewport_size({"width": 1400, "height": 820}); pg.wait_for_timeout(300)
     check("the tab starts on the full timeline", geo["label"] == "Full timeline era", geo["label"])
     labels, widths = [], []
     for _ in range(9):
