@@ -13,8 +13,7 @@ def check(name, ok, info=""):
 src = open(os.path.join(ROOT, "tests", "test_panels.py")).read()
 STAND_IN = re.search(r'STAND_IN = (""".*?""")', src, re.S).group(1)[3:-3]
 MODES = ["1963", "1970", "1975", "1976-wood", "1983", "1996-8th", "2005-9th", "2010-11th", "2014-12th", "2018-13th", "2023-15th"]
-JS = """m => { setTheme(m); const q = (s) => document.querySelector(s), cs = (e) => getComputedStyle(e), on = q('.phys-btn.state-on'), key = q('#btnDoc2'), nav = q('#threeDPopupPanel');
-    q('#btnDoc5').click(); const hi = q('#btnDoc5');
+JS = """m => { setTheme(m); const q = (s) => document.querySelector(s), cs = (e) => getComputedStyle(e), on = q('.phys-btn.state-on'), key = q('#btnDoc2'), nav = q('#threeDPopupPanel'), hi = q('#btnDoc5');
     return { phys: cs(on).backgroundImage + cs(on).borderRadius + cs(on).borderColor, key: cs(key).backgroundImage + cs(key).borderRadius, hi: cs(hi).backgroundImage, nav: cs(nav).borderColor + cs(nav).borderRadius + cs(nav).backgroundImage,
         core: cs(q('#btnDpadCenter')).backgroundImage }; }"""
 with sync_playwright() as p:
@@ -22,10 +21,23 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000); pg.wait_for_timeout(1500)
     res = {}
+    pg.click("#btnDoc5")   # one click lights the 5th in either Doctor-button model; theme changes leave Doctor state alone
+    check("the 5th Doctor key is lit (amber class) before sampling", pg.evaluate("document.getElementById('btnDoc5').className.includes('bg-amber-400')"))
     for m in MODES:
-        pg.evaluate("document.getElementById('btnDoc5').className.includes('amber') && document.getElementById('btnDoc5').click()")   # start each theme with the 5th not yet highlighted
         res[m] = pg.evaluate(JS, m)
-        pg.evaluate("state.doctorMode = 'all'; updateDoctorButtonsUI()")
+    check("only themed consoles carry the hardware class", all(pg.evaluate("m => { setTheme(m); return document.body.classList.contains('kb-themed'); }", m) == (m != "1983") for m in MODES))
+    check("search and step buttons keep their own look (Doctor controls only)", pg.evaluate("() => { setTheme('2010-11th'); const e = document.getElementById('searchNext'); return !!e && getComputedStyle(e).backgroundImage === 'none'; }"))
+    # contrast: sample every key and highlighted face at 30, 50 and 70 per cent of its height, plus hover, against its text colour
+    cr = pg.evaluate("""() => { const out = []; const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const parse = (c) => c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+        for (const m of %s) { setTheme(m); if (m === '1983') continue; const cs = getComputedStyle(document.body);
+            for (const [t, mid, bot, tx] of [['--kb-top', '--kb-mid', '--kb-bot', '--kb-text'], ['--kh-top', '--kh-mid', '--kh-bot', '--kh-text']]) {
+                const get = (v) => { const e = document.createElement('i'); e.style.color = cs.getPropertyValue(v).trim(); document.body.appendChild(e); const c = parse(getComputedStyle(e).color); e.remove(); return c; };
+                const [a, b, c2, text] = [get(t), get(mid), get(bot), get(tx)], lt = lum(...text);
+                for (const f of [a, b, c2]) for (const k of [1, 1.1]) { const l = lum(...f.map((v) => Math.min(255, v * k))); const hi = Math.max(l, lt), lo = Math.min(l, lt); out.push({ m, ratio: (hi + 0.05) / (lo + 0.05) }); } } }
+        return out; }""" % str(MODES))
+    worst = min(cr, key=lambda x: x["ratio"])
+    check("key text keeps at least 4.5:1 on every face and highlight stop, also on hover (worst %s %.2f)" % (worst["m"], worst["ratio"]), worst["ratio"] >= 4.5)
     for field, label in (("phys", "emoji buttons"), ("key", "Doctor keys"), ("hi", "highlighted keys"), ("nav", "3D nav panel"), ("core", "3D nav centre button")):
         vals = [res[m][field] for m in MODES]
         check("every console has its own look for the %s (%d distinct of %d)" % (label, len(set(vals)), len(vals)), len(set(vals)) == len(vals))
