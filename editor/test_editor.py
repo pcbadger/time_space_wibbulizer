@@ -107,6 +107,197 @@ class EditorTest(unittest.TestCase):
         d = Desk(self.root)
         self.assertIn("build would reject", self.refused(d, {"A": {"branchId": "b1"}}))            # story override false vs a new branch
 
+    def structure_root(self):
+        (self.root / DOC / "split_beats_v1.json").write_text("[]", encoding="utf-8")
+        (self.root / DOC / "dropped_new_beats_v1.csv").write_bytes(b"\xef\xbb\xbfbeat id,title,reason\n")
+        return Desk(self.root)
+
+    def test_delete_uses_the_drop_file_and_undoes_exactly(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"; before = drop.read_bytes(); corr = self.csv.read_bytes()
+        for bad in ({"id": "B"}, {"id": "nope", "reason": "x"}, {"id": "GL-1", "reason": "x"}):
+            with self.assertRaises(ValueError):
+                d.delete_beat(bad)
+        self.assertEqual(before, drop.read_bytes())
+        d.delete_beat({"id": "B", "reason": "Not a story, with a comma"})
+        self.assertNotIn("B", d.beats)
+        got = list(rows(drop))
+        self.assertEqual((got[0]["beat id"], "Not a story, with a comma" in got[0]["reason"], "Desk" in got[0]["reason"]), ("B", True, True))
+        self.assertEqual(d.state()["structure"]["drops"][0][0], "B")
+        self.assertEqual(corr, self.csv.read_bytes())                                       # corrections untouched
+        self.assertFalse(d.preview()["ok"]); self.assertIn("build chain", d.preview()["log"])  # deploy refuses while structure is pending
+        self.assertNotIn("B", Desk(self.root).beats)                                         # still hidden after a restart
+        d.save({"undo": True})
+        self.assertEqual(before, drop.read_bytes()); self.assertIn("B", d.beats); self.assertEqual(d.state()["structure"]["drops"], [])
+
+    def test_delete_refuses_anchors(self):
+        d = self.structure_root()
+        d.beats["A"]["v2.afterBeat"] = "B"                                                    # a link to B, as a saved link would set
+        with self.assertRaises(ValueError) as caught:
+            d.delete_beat({"id": "B", "reason": "x"})
+        self.assertIn("referenced", str(caught.exception))
+        self.assertEqual(len(list(rows(self.root / DOC / "dropped_new_beats_v1.csv"))), 0)
+
+    def test_split_uses_the_split_file_and_undoes_exactly(self):
+        d = self.structure_root(); path = self.root / DOC / "split_beats_v1.json"; before = path.read_bytes()
+        for bad in ({"id": "A", "title": "Trial", "reason": "x"}, {"id": "A", "title": "New", "reason": ""}, {"id": "A", "title": "", "reason": "x"}, {"id": "A", "title": "N", "reason": "x", "year": "soon"}):
+            with self.assertRaises(ValueError):
+                d.split_beat(bad)
+        self.assertEqual(before, path.read_bytes())
+        d.split_beat({"id": "A", "title": "Trial (2. Somewhere)", "location": "Somewhere", "year": 1999, "y": 2, "reason": "Two settings"})
+        d.split_beat({"id": "A", "title": "Trial (3. Elsewhere)", "reason": "Third setting"})
+        entries = json.loads(path.read_text())
+        self.assertEqual([(e["host"], e["n"], e["title"]) for e in entries], [("A", 2, "Trial (2. Somewhere)"), ("A", 3, "Trial (3. Elsewhere)")])
+        self.assertEqual((entries[0]["year"], entries[0]["y"], entries[1]["year"], entries[1]["y"]), (1999, 2, 2007, 1))    # defaults come from the host
+        self.assertEqual([s[0] for s in d.state()["structure"]["splits"]], ["SPL-A-2", "SPL-A-3"])
+        self.assertEqual([s[0] for s in Desk(self.root).state()["structure"]["splits"]], ["SPL-A-2", "SPL-A-3"])
+        self.assertFalse(d.preview()["ok"])
+        d.save({"undo": True}); d.save({"undo": True})
+        self.assertEqual(before, path.read_bytes()); self.assertEqual(d.state()["structure"]["splits"], [])
+
+    def test_structure_rejections_change_nothing(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"; sp = self.root / DOC / "split_beats_v1.json"
+        for rel, field in (("seamless", "seamlessWith"), ("v2.x", "branchFromId")):
+            doc = json.loads(self.data.read_text()); doc["beats"].append({"id": "R", "year": 1, "y": 1, field: "B"})
+            self.data.write_text(json.dumps(doc)); d = Desk(self.root)
+            before = drop.read_bytes(); keys = set(d.beats)
+            with self.assertRaises(ValueError) as caught:
+                d.delete_beat({"id": "B", "reason": "x"})
+            self.assertIn("referenced", str(caught.exception))
+            self.assertEqual((before, keys), (drop.read_bytes(), set(d.beats)))
+            self.assertEqual(d.state()["structure"]["drops"], [])
+            doc["beats"].pop(); self.data.write_text(json.dumps(doc))
+        d = Desk(self.root)
+        d.split_beat({"id": "A", "title": "Trial (2. X)", "reason": "r"})
+        with self.assertRaises(ValueError):                           # a host with a dependent split cannot be deleted
+            d.delete_beat({"id": "A", "reason": "x"})
+        self.assertEqual(drop.read_bytes(), b"\xef\xbb\xbfbeat id,title,reason\n")
+
+    def test_split_keeps_host_uncertainty_unless_ruled(self):
+        d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        d.split_beat({"id": "A", "title": "Trial (2. Same)", "reason": "r"})
+        d.split_beat({"id": "A", "title": "Trial (3. Entered)", "reason": "r", "year": 1999, "location": "Mars"})
+        d.split_beat({"id": "A", "title": "Trial (4. Ruled)", "reason": "r", "year": 1998, "ownerRuled": True})
+        e = json.loads(sp.read_text())
+        self.assertEqual((e[0]["dateConfidence"], e[0]["dateStatus"], e[0]["provenance"], e[0]["tier"]), ("unknown", "sourced", "editor", "editor"))
+        self.assertEqual((e[1]["dateConfidence"], e[1]["locationConfidence"], e[1]["dateStatus"]), ("unverified (editor entry)",) * 2 + ("editor entry, unverified",))
+        self.assertEqual((e[2]["dateConfidence"], e[2]["locationConfidence"]), ("owner", "owner"))
+        self.assertNotIn("wiki", json.dumps(e[0]).lower())
+
+    def test_numbers_never_reuse_allocated_ids(self):
+        d = self.structure_root(); mig = self.root / "docs/migration"; mig.mkdir(parents=True)
+        (mig / "beat_ids_v1.csv").write_text("beat id,legacy beat id,story id\nBT-1,SPL-A-5,DW-1\n", encoding="utf-8")
+        (self.root / DOC / "dropped_new_beats_v1.csv").write_bytes(b"\xef\xbb\xbfbeat id,title,reason\nSPL-A-7,Gone,old\n")
+        d = Desk(self.root)
+        d.split_beat({"id": "A", "title": "T (2)", "reason": "r"})
+        self.assertEqual(json.loads((self.root / DOC / "split_beats_v1.json").read_text())[-1]["n"], 8)
+        d.save({"undo": True})                                         # an undone, unbuilt proposal is free again
+        d.split_beat({"id": "A", "title": "T (2)", "reason": "r"})
+        self.assertEqual(json.loads((self.root / DOC / "split_beats_v1.json").read_text())[-1]["n"], 8)
+
+    def test_outside_changes_block_writes_and_stale_undo(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"
+        d.delete_beat({"id": "B", "reason": "x"})
+        mine = drop.read_bytes(); drop.write_bytes(mine + b"V2-OTHER,Other,external\n")
+        with self.assertRaises(ValueError):
+            d.save({"undo": True})
+        self.assertTrue(drop.read_bytes().endswith(b"external\n"))     # the external edit was not overwritten
+        with self.assertRaises(ValueError):
+            d.split_beat({"id": "A", "title": "Z (2)", "reason": "r"})
+        with self.assertRaises(ValueError):
+            d.preview()
+
+    def test_split_date_and_place_are_judged_separately(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][0].update(yearLabel="2005-09", dateConfidence="medium", locationConfidence="high", location="Cardiff")
+        doc["beats"][0]["v2"].update(dateStatus="sourced", locationStatus="sourced", datePrecision="approximate", datePrecisionForced="range", dateRangeLow=2005, dateRangeHigh=2009, dateSource="x")
+        self.data.write_text(json.dumps(doc)); d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        y0 = d.beats["A"]["year"]
+        d.split_beat({"id": "A", "title": "T (2. blank)", "reason": "r"})
+        d.split_beat({"id": "A", "title": "T (3. band only)", "reason": "r", "y": 2})
+        d.split_beat({"id": "A", "title": "T (4. place only)", "reason": "r", "location": "Mars"})
+        d.split_beat({"id": "A", "title": "T (5. year only)", "reason": "r", "year": y0 + 1})
+        e = json.loads(sp.read_text())
+        self.assertEqual((e[0]["dateConfidence"], e[0]["locationConfidence"], e[0]["yearLabel"]), ("medium", "high", "2005-09"))
+        self.assertEqual(e[0]["v2Extra"], {"dateRangeLow": 2005, "dateRangeHigh": 2009, "datePrecision": "approximate", "datePrecisionForced": "range"})
+        self.assertEqual((e[1]["dateConfidence"], e[1]["locationConfidence"]), ("medium", "unverified (editor entry)"))
+        self.assertEqual((e[2]["dateConfidence"], e[2]["locationConfidence"]), ("medium", "unverified (editor entry)"))
+        self.assertEqual((e[3]["dateConfidence"], e[3]["locationConfidence"], "v2Extra" in e[3]), ("unverified (editor entry)", "high", False))
+
+    def test_pending_drops_cover_every_built_dataset(self):
+        (self.root / "data/spinoffs.json").write_text(json.dumps({"beats": [{"id": "X", "title": "Spin", "v2": {}}]}))
+        self.structure_root()
+        (self.root / DOC / "dropped_new_beats_v1.csv").write_bytes(b"\xef\xbb\xbfbeat id,title,reason\nX,Spin,gone\n")
+        d = Desk(self.root)
+        self.assertEqual([r[0] for r in d.state()["structure"]["drops"]], ["X"])
+        self.assertTrue(d.preview()["ok"] is False)
+
+    def test_undo_refuses_when_other_inputs_or_built_data_changed(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"
+        d.split_beat({"id": "A", "title": "S (2)", "reason": "r"})
+        drop.write_bytes(drop.read_bytes() + b"V2-OTHER,O,external\n")
+        with self.assertRaises(ValueError):
+            d.save({"undo": True})
+        self.assertEqual(len(d.pending_splits), 1)
+        self.setUp(); d = self.structure_root()
+        d.split_beat({"id": "A", "title": "S (2)", "reason": "r"})
+        self.data.write_text(self.data.read_text() + " ")             # an external build changes the JSON but neither input
+        with self.assertRaises(ValueError):
+            d.save({"undo": True})
+        with self.assertRaises(ValueError):
+            d.delete_beat({"id": "B", "reason": "x"})
+
+    def test_story_prediction_flags_ambiguity(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"].append({"id": "H1", "title": "Human Nature", "storyId": "DW-1", "v2": {"media": "TV"}})
+        doc["beats"].append({"id": "H2", "title": "Human Nature", "storyId": "DW-2", "v2": {"media": "TV"}})
+        doc["beats"][0]["v2"]["media"] = "TV"
+        self.data.write_text(json.dumps(doc)); d = self.structure_root()
+        d.split_beat({"id": "A", "title": "Human Nature", "reason": "r"})
+        self.assertIn("ambiguous", d.state()["structure"]["splits"][0][5])
+        self.assertIn("DW-1, DW-2", d.state()["structure"]["splits"][0][5])
+
+    def test_split_copies_range_bounds_and_saved_edits(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][1]["v2"] = {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range", "dateStatus": "sourced"}
+        doc["beats"][1]["yearLabel"] = "2005-09"
+        self.data.write_text(json.dumps(doc)); d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        d.split_beat({"id": "B", "title": "R (2. blank)", "reason": "r"})
+        d.save({"edits": {"A": {"v2.yearFrom": 1990, "v2.yearTo": 2000, "v2.dateStatus": "owner"}}, "reason": "range"})
+        d.split_beat({"id": "A", "title": "R (2. saved first)", "reason": "r"})
+        e = json.loads(sp.read_text())
+        self.assertEqual((e[0]["year"], e[0]["yearLabel"], e[0]["dateConfidence"]), (2007, "2005 to 2009 (midpoint)", "inferred"))
+        self.assertEqual(e[0]["v2Extra"], {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range"})
+        self.assertEqual((e[1]["year"], e[1]["yearLabel"], e[1]["dateConfidence"], e[1]["dateStatus"]), (1995, "1990 to 2000 (midpoint)", "inferred", "interpolated"))
+        self.assertEqual(e[1]["v2Extra"], {"yearFrom": 1990, "yearTo": 2000, "datePrecision": "range"})
+
+    def test_split_after_a_saved_edit_clears_a_range(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][1]["v2"] = {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range", "dateStatus": "sourced", "dateOffsetDerived": False}
+        self.data.write_text(json.dumps(doc)); d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        d.save({"edits": {"B": {"year": 2015, "yearLabel": "2015 CE", "v2.yearFrom": None, "v2.yearTo": None}}, "reason": "single year"})
+        d.split_beat({"id": "B", "title": "Single (2. blank)", "reason": "r"})
+        e = json.loads(sp.read_text())[0]
+        self.assertEqual((e["year"], e["yearLabel"]), (2015, "2015 CE"))
+        self.assertEqual(e.get("v2Extra", {}), {"dateOffsetDerived": False})           # no bounds, no range precision, unrelated evidence kept
+        doc = json.loads(self.data.read_text())          # the built child as the builder would write it, loaded back through the desk's resolve
+        doc["beats"].append({"id": "SPL-B-2", "year": e["year"], "yearLabel": e["yearLabel"], "y": e["y"], "title": e["title"], "v2": dict(e.get("v2Extra", {}))})
+        self.data.write_text(json.dumps(doc))
+        back = Desk(self.root).beats["SPL-B-2"]
+        self.assertEqual((back["year"], back["midpoint"], back.get("v2.yearFrom"), back.get("v2.yearTo")), (2015, None, None, None))
+
+    def test_story_prediction_follows_register_grouping(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][0]["v2"]["media"] = "Prose"
+        doc["beats"] += [{"id": "T1", "title": "Same Name", "storyId": "DW-TV", "v2": {"media": "TV"}}]
+        self.data.write_text(json.dumps(doc)); d = self.structure_root()
+        d.split_beat({"id": "A", "title": "Same Name", "reason": "r"})
+        self.assertEqual(d.state()["structure"]["splits"][0][5], "new story")           # Prose + TV alone is not a match
+        doc["beats"] += [{"id": "N1", "title": "Same Name", "storyId": "DW-NOV", "v2": {"media": "Novel"}}]
+        self.data.write_text(json.dumps(doc))
+        self.assertEqual(Desk(self.root).state()["structure"]["splits"][0][5], "DW-NOV")  # Prose folds into the Novel of the same title
+        doc["beats"][0]["v2"]["media"] = None; self.data.write_text(json.dumps(doc))
+        self.assertIn("uncertain", Desk(self.root).state()["structure"]["splits"][0][5])
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):
