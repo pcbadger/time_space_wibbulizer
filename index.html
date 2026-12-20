@@ -4791,7 +4791,7 @@
             let session=null, raf=0, last=0;
             const frameLog=[];   // diagnostics: [frame interval ms, render+audio ms, change in leg progress] for frames spent travelling
             // The system "reduce motion" setting makes Zoom jump between beats (no travel, no camera swing). It is respected by default, but it is easy to miss,
-            // so Zoom says so on screen and offers a one-click override that is remembered in this browser (The Dude, 20 Dec 2026: a fast PC had it on and Zoom looked broken).
+            // so Zoom says so on screen and offers a one-click override that is remembered in this browser (The Dude, 20 Dec 2026: a fast PC had it on and Zoom looked broken). Once overridden the note goes away; localStorage graphLordZoomAnimate=0 restores the system behaviour.
             const systemReduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
             let animateAnyway=false; try{animateAnyway=localStorage.getItem("graphLordZoomAnimate")==="1";}catch(e){}
             const reduce=()=>systemReduce()&&!animateAnyway;
@@ -4801,7 +4801,7 @@
             panel.appendChild(motionNote);
             function syncMotionNote(){
                 const sys=systemReduce();
-                motionNote.hidden=!sys;
+                motionNote.hidden=!sys||animateAnyway;
                 motionNote.textContent=animateAnyway?"Reduced-motion setting overridden: Zoom is animating. Click to follow your system again.":"Your system asks for reduced motion, so Zoom jumps between beats. Click to animate anyway.";
             }
             motionNote.addEventListener("click",()=>{animateAnyway=!animateAnyway;try{localStorage.setItem("graphLordZoomAnimate",animateAnyway?"1":"0");}catch(e){}syncMotionNote();if(session){if(animateAnyway&&!session.playing)playPause();else queue();}});
@@ -4841,8 +4841,7 @@
                 // Default pace (rate 0.22) is the one people see first, so it has to read as travel: about 1.4 s for a short hop, 2.4 s for 540 px, 3.6 s for 2,000 px
                 // (the old law gave 1.6 s and 2.0 s, a whip across a long leg). Faster rates shorten it by the square root as before; slower rates stretch it almost linearly.
                 const r=Math.max(.02,Number(rate)||.22),pace=r>=.22?Math.sqrt(.22/r):Math.pow(.22/r,.85);
-                const crawl=r<=.0501?100:1;   // TEST (The Dude, 20 Dec 2026): the slider's far-left position is 100x slower than before, to see whether speed is the cause of the jumpiness
-                return Math.max(700,Math.min(14000*crawl,(1400+1100*Math.log10(1+distance/150))*pace*crawl));
+                return Math.max(700,Math.min(14000,(1400+1100*Math.log10(1+distance/150))*pace));
             }
             const duration=leg=>reduce()?1:travelDuration(session.frames[leg.lo].pos,session.frames[leg.hi].pos,speed());
             const dwell=()=>Math.max(45,Math.min(1400,700/speed()));
