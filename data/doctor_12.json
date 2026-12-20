@@ -16613,8 +16613,7 @@
       "note": "Monk-occupied London (Earth), 2017 (Band -01).",
       "category": "tv",
       "flags": [
-        "tv",
-        "variant"
+        "tv"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -16635,9 +16634,12 @@
         "dateSource": "JSON beat 279b1",
         "notes": "3 JSON beats for this story; values from the first",
         "sceneLabel": "1. Monk-Occupied London — 2017",
+        "cls_divergentTimeline": "true",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "flags",
+          "v2.cls_divergentTimeline"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -16648,9 +16650,11 @@
         "orderRating": "high",
         "btId": "BT-006434",
         "classes": {
+          "divergentTimeline": true,
           "spinoff": false
         },
         "classSources": {
+          "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
