@@ -169,7 +169,7 @@
            4th cream and aluminium; 4th secondary room mahogany, brass and stained glass; 8th (1996) gothic study of wood, brass and green console glass;
            9th/10th coral organic with bright cyan highlights; 11th junk-shop copper and brass; 12th pewter with glowing blue and levers;
            13th dark steel with amber crystal glow and teal rim; 15th pristine white hexagon with round lights. 5th to 7th (default) keep the steel look. */
-        body.theme-1963 { --kb-top:#f3efe0; --kb-mid:#e2dcc6; --kb-bot:#c4bda4; --kb-edge:#8a8672; --kb-text:#181a1f; --kb-r:14px; --kb-kr:12px; --kb-sh:0 3px 0 #6f6b5a, inset 0 1px 0 #fff, 0 4px 6px rgba(0,0,0,.35);
+        body.theme-1963 { --kb-top:#3d4147; --kb-mid:#25282d; --kb-bot:#121417; --kb-edge:#ebe7d8; --kb-text:#f3efe0; --kb-r:14px; --kb-kr:11px; --kb-sh:inset 0 0 0 1px #5b5949, inset 0 2px 3px rgba(255,255,255,.14), 0 3px 0 #9a9684, 0 4px 5px rgba(0,0,0,.5);
             --kh-top:#bbf7d0; --kh-mid:#6ce497; --kh-bot:#5ea879; --kh-edge:#f0fdf4; --kh-glow:0 0 12px rgba(74,222,128,.85); --kh-text:#052e16;
             --nv-bg:linear-gradient(180deg,#f1f2f0,#d4d6d8); --nv-border:#4b5563; --nv-r:20px; --nv-title:#181a1f; --nv-sub:#4b525c; --nv-well:#0c1210; --nv-ring:#9ca3af; --nv-core:radial-gradient(circle at 32% 25%,#fff,#f3efe0 45%,#a8a28c); --nv-coreb:#4b5563; --nv-coreg:0 0 8px rgba(74,222,128,.7); }
         body.theme-1970 { --kb-top:#e3efe6; --kb-mid:#cfe0d3; --kb-bot:#a9bfae; --kb-edge:#3b6998; --kb-text:#13222b; --kb-r:3px; --kb-kr:3px; --kb-sh:0 3px 0 #2c4f73, inset 0 1px 0 #f4fbf6, 0 4px 6px rgba(0,0,0,.35);
@@ -200,6 +200,7 @@
             --kh-top:#99f6e4; --kh-mid:#5ddece; --kh-bot:#6aa9a5; --kh-edge:#f0fdfa; --kh-glow:0 0 14px rgba(45,212,191,.95); --kh-text:#042f2e;
             --nv-bg:linear-gradient(180deg,#ffffff,#cbd5e1); --nv-border:#94a3b8; --nv-r:22px; --nv-title:#0f172a; --nv-sub:#475569; --nv-well:#0f172a; --nv-ring:#2dd4bf; --nv-core:radial-gradient(circle at 32% 25%,#fff,#2dd4bf 45%,#115e59); --nv-coreb:#0f172a; --nv-coreg:0 0 10px rgba(45,212,191,.85); }
         body.kb-themed .phys-btn.state-on { background:linear-gradient(180deg,var(--kb-top),var(--kb-mid) 55%,var(--kb-bot)); border:1.5px solid var(--kb-edge); border-radius:var(--kb-r); color:var(--kb-text); box-shadow:var(--kb-sh); }
+        body.theme-1963 .phys-btn.state-on, body.theme-1963.kb-themed #doctorControlBay .console-key.bg-slate-800 { border-width:2px; }   /* old typewriter keys: dark cap, raised light rim */
         body.kb-themed .phys-btn.state-highlight { background:linear-gradient(180deg,var(--kh-top),var(--kh-mid) 52%,var(--kh-bot)); border:1.5px solid var(--kh-edge); border-radius:var(--kb-r); color:var(--kh-text); box-shadow:inset 0 1px 2px #fff, var(--kh-glow), 0 2px 0 rgba(0,0,0,.55); }
         body.kb-themed .phys-btn.state-off { border-radius:var(--kb-r); }
         body.kb-themed #doctorControlBay .console-key.bg-slate-800 { background:linear-gradient(180deg,var(--kb-top),var(--kb-mid) 55%,var(--kb-bot)); border:1px solid var(--kb-edge); border-radius:var(--kb-kr); color:var(--kb-text); box-shadow:var(--kb-sh); }
@@ -211,6 +212,11 @@
         body.kb-themed #threeDPopupPanel > div:nth-child(3), body.kb-themed #threeDAutoStatus { color:var(--nv-sub); }
         body.kb-themed #rotationPad { border-color:var(--nv-ring); background:linear-gradient(90deg,transparent 49%,var(--nv-ring) 50%,transparent 51%),linear-gradient(transparent 49%,var(--nv-ring) 50%,transparent 51%),radial-gradient(circle,var(--nv-well) 34%,var(--nv-ring) 35%,var(--nv-well) 37%,var(--nv-well) 70%); }
         body.kb-themed #btnDpadCenter { background:var(--nv-core); border-color:var(--nv-coreb); box-shadow:var(--nv-coreg); }
+
+        /* Plot bar: tighter above and below the buttons and slider (The Dude, 20 Dec 2026) */
+        #plotControlBay { padding-top:2px; padding-bottom:2px; }
+        #plotControlBay .horizontal-lever { padding:2px 8px; }
+        #plotControlBay .horizontal-lever .magnify-lever-track { height:24px; min-height:24px; }
 
         .crt-housing {
             background: linear-gradient(180deg, #2b2e33 0%, #17191c 100%);
