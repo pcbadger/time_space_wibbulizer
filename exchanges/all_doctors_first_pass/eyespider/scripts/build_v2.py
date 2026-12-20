@@ -461,6 +461,8 @@ for fname in sorted(out):
     if os.path.exists(D + 'split_beats_v1.json'):
         # Pass 5 (The Dude, 14 Dec 2026): strong split candidates become extra beats from the wiki setting segments; cast, era, flags and branch are copied from the host beat
         import copy
+        EDITOR_SPLITS = globals().setdefault('EDITOR_SPLITS', {})
+        EDITOR_V2 = ('doctorsPresent', 'mainDoctor', 'variantDoctor', 'multiDoctorBeat', 'cls_spinoff', 'cls_divergentTimeline', 'cls_companionOnly', 'cls_apocryphal')
         for sp in json.load(open(D + 'split_beats_v1.json', encoding='utf-8')):
             hi = next((i for i, x in enumerate(beats) if x['id'] == sp['host']), None)
             if hi is None: continue
@@ -475,6 +477,9 @@ for fname in sorted(out):
                 nv.update(dateStatus=sp.get('dateStatus', 'unknown'), locationStatus=sp.get('locationStatus', 'unknown'),
                           dateSource='Editor split of ' + sp['host'] + ' | ' + sp['source'], locationSource='Editor split of ' + sp['host'] + ' | ' + sp['source'])
                 nv.pop('datePrecisionForced', None)
+                nv.update({k: copy.deepcopy(v) for k, v in h0['v2'].items() if k in EDITOR_V2})
+                nv.update(copy.deepcopy(sp.get('v2Extra', {})))   # the host's date details (precision, bounds, offsets) copied with its date
+                EDITOR_SPLITS[nb['id']] = sp['host']
                 if sp.get('datePrecision'): nv['datePrecision'] = sp['datePrecision']
                 if sp.get('datePrecisionForced'): nv['datePrecisionForced'] = sp['datePrecisionForced']
             nb['v2'] = nv
@@ -580,11 +585,22 @@ initialize(doctor_docs)
 built = {b['id']:b for d in doctor_docs.values() for b in d['beats']}
 if set(built) != (original_ids - {RETIRED}) | set(SOURCES):
     raise ValueError('Unexpected migration ID changes')
+EDITOR_SPLITS = globals().get('EDITOR_SPLITS', {})
+INHERIT_V2 = ('masterRow', 'masterGroup', 'media', 'multiDoctorStory', 'eighthTimeline', 'eighthTimelineRule', 'doctorIndex',
+              'doctorsPresent', 'mainDoctor', 'variantDoctor', 'multiDoctorBeat', 'cls_spinoff', 'cls_divergentTimeline', 'cls_companionOnly', 'cls_apocryphal')   # cast and class overrides: editor splits only
+OWN = {'id', 'title', 'location', 'y', 'year', 'yearLabel', 'locationConfidence', 'dateConfidence', 'transit', 'branchFromId'}
 for k, fields in DESK.items():
-    if k == RETIRED:
+    if k == RETIRED or k in DROP_NEW:   # explicitly dropped beats keep their saved notes in history but are not replayed
         continue
     for name,value in fields.items():
         apply_field(built[k],name,value)
+    # Editor splits inherit the host's cast, flags, branch and story fields as the builder copies them; saved host edits replay after the copy, so replay them onto the split too
+    for sid, host in EDITOR_SPLITS.items():
+        if host != k or sid not in built: continue
+        for name,value in fields.items():
+            if name in DESK.get(sid, {}): continue
+            inheritable = name.startswith('flags.') or (name.startswith('v2.') and name[3:] in INHERIT_V2) or (not name.startswith('v2.') and name not in OWN)
+            if inheritable: apply_field(built[sid],name,value)
 flat = load_beats(Path(REPO),doctor_docs)
 resolve(flat)
 for fname,doc in doctor_docs.items():

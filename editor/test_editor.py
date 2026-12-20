@@ -206,6 +206,56 @@ class EditorTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             d.preview()
 
+    def test_split_date_and_place_are_judged_separately(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][0].update(yearLabel="2005-09", dateConfidence="medium", locationConfidence="high", location="Cardiff")
+        doc["beats"][0]["v2"].update(dateStatus="sourced", locationStatus="sourced", datePrecision="approximate", datePrecisionForced="range", dateRangeLow=2005, dateRangeHigh=2009, dateSource="x")
+        self.data.write_text(json.dumps(doc)); d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        y0 = d.beats["A"]["year"]
+        d.split_beat({"id": "A", "title": "T (2. blank)", "reason": "r"})
+        d.split_beat({"id": "A", "title": "T (3. band only)", "reason": "r", "y": 2})
+        d.split_beat({"id": "A", "title": "T (4. place only)", "reason": "r", "location": "Mars"})
+        d.split_beat({"id": "A", "title": "T (5. year only)", "reason": "r", "year": y0 + 1})
+        e = json.loads(sp.read_text())
+        self.assertEqual((e[0]["dateConfidence"], e[0]["locationConfidence"], e[0]["yearLabel"]), ("medium", "high", "2005-09"))
+        self.assertEqual(e[0]["v2Extra"], {"dateRangeLow": 2005, "dateRangeHigh": 2009, "datePrecision": "approximate", "datePrecisionForced": "range"})
+        self.assertEqual((e[1]["dateConfidence"], e[1]["locationConfidence"]), ("medium", "unverified (editor entry)"))
+        self.assertEqual((e[2]["dateConfidence"], e[2]["locationConfidence"]), ("medium", "unverified (editor entry)"))
+        self.assertEqual((e[3]["dateConfidence"], e[3]["locationConfidence"], "v2Extra" in e[3]), ("unverified (editor entry)", "high", False))
+
+    def test_pending_drops_cover_every_built_dataset(self):
+        (self.root / "data/spinoffs.json").write_text(json.dumps({"beats": [{"id": "X", "title": "Spin", "v2": {}}]}))
+        self.structure_root()
+        (self.root / DOC / "dropped_new_beats_v1.csv").write_bytes(b"\xef\xbb\xbfbeat id,title,reason\nX,Spin,gone\n")
+        d = Desk(self.root)
+        self.assertEqual([r[0] for r in d.state()["structure"]["drops"]], ["X"])
+        self.assertTrue(d.preview()["ok"] is False)
+
+    def test_undo_refuses_when_other_inputs_or_built_data_changed(self):
+        d = self.structure_root(); drop = self.root / DOC / "dropped_new_beats_v1.csv"
+        d.split_beat({"id": "A", "title": "S (2)", "reason": "r"})
+        drop.write_bytes(drop.read_bytes() + b"V2-OTHER,O,external\n")
+        with self.assertRaises(ValueError):
+            d.save({"undo": True})
+        self.assertEqual(len(d.pending_splits), 1)
+        self.setUp(); d = self.structure_root()
+        d.split_beat({"id": "A", "title": "S (2)", "reason": "r"})
+        self.data.write_text(self.data.read_text() + " ")             # an external build changes the JSON but neither input
+        with self.assertRaises(ValueError):
+            d.save({"undo": True})
+        with self.assertRaises(ValueError):
+            d.delete_beat({"id": "B", "reason": "x"})
+
+    def test_story_prediction_flags_ambiguity(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"].append({"id": "H1", "title": "Human Nature", "storyId": "DW-1", "v2": {"media": "TV"}})
+        doc["beats"].append({"id": "H2", "title": "Human Nature", "storyId": "DW-2", "v2": {"media": "TV"}})
+        doc["beats"][0]["v2"]["media"] = "TV"
+        self.data.write_text(json.dumps(doc)); d = self.structure_root()
+        d.split_beat({"id": "A", "title": "Human Nature", "reason": "r"})
+        self.assertIn("ambiguous", d.state()["structure"]["splits"][0][5])
+        self.assertIn("DW-1, DW-2", d.state()["structure"]["splits"][0][5])
+
     def test_invalid_batch_is_not_partially_written(self):
         original = self.csv.read_bytes()
         with self.assertRaises(ValueError):
