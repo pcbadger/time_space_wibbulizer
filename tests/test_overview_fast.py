@@ -43,6 +43,22 @@ with sync_playwright() as p:
         state.pulseAnimId = 1; state.pulsePhase = 0.4; resizeAndRender(); state.pulseAnimId = 0; telemetrySynth.stopContinuousGlide();
         window.graphPortraits = new Map([['firstdoctor', { naturalWidth: 0 }]]); resizeAndRender(); state.curveMode = false; state.selectedBeatId = null; resizeAndRender(); }""")
     check("arrows, pulse trace and portraits draw without errors", not errs)
+    # Pulse pitch: a flat route (every beat in one band) must give one constant band along the curve, interior and endpoint samples alike
+    r = pg.evaluate("""() => { const f = fastOverview, keep = f.ref.map((b) => b.y); f.ref.forEach((b) => { b.y = 8; }); state.curveMode = true; resizeAndRender();
+        let bad = 0, count = 0; for (const s of [0, 1, 2, 3, f.S - 2, f.S - 1]) for (const t of [0, 0.1, 0.5, 0.9, 1]) { count++; if (Math.abs(f.segPoint(s, t).y - 8) > 1e-6) bad++; }
+        f.ref.forEach((b, i) => { b.y = keep[i]; }); state.curveMode = false; resizeAndRender(); return { bad, count }; }""")
+    check("flat route keeps one band along the curve (%s)" % r, r["bad"] == 0 and r["count"] == 30)
+    # Arrows on a short curved segment still draw (eligibility by the whole segment, head follows the local curve)
+    r = pg.evaluate("""() => { const f = fastOverview, calls = []; const real = ctx.fill; ctx.fill = function () { calls.push(1); return real.apply(this, arguments); };
+        let s = -1; for (let k = 0; k < f.S; k++) { const a = f.segFrom[k], b = f.segTo[k]; const d = Math.hypot(f.sx[b] - f.sx[a], f.sy[b] - f.sy[a]); if (d > 12 && d < 40) { s = k; break; } }
+        if (s < 0) { ctx.fill = real; return { skipped: true }; }
+        state.curveMode = true; state.selectedBeatId = f.ref[f.segFrom[s]].beatId; calls.length = 0; resizeAndRender(); const withArrow = calls.length; state.selectedBeatId = null; calls.length = 0; resizeAndRender();
+        ctx.fill = real; state.curveMode = false; state.selectedBeatId = null; resizeAndRender(); return { withArrow, without: calls.length, skipped: false }; }""")
+    check("a short curved segment still gets its arrow (%s)" % r, r.get("skipped") or r["withArrow"] > r["without"])
+    # Growing the visible set after a first draw keeps depth and fade working for every beat
+    r = pg.evaluate("""() => { const keep = state.visibleCount; state.visibleCount = 300; resizeAndRender(); state.visibleCount = keep; state.threeDMode = true; state.fadeEnabled = true; resizeAndRender();
+        const f = fastOverview, ok = f.zn.length === f.n && f.fl.length === f.n && f.zn[f.n - 1] !== 0; state.threeDMode = false; state.fadeEnabled = false; resizeAndRender(); return { n: f.n, ok }; }""")
+    check("small-to-large visibility resizes depth and fade buffers (%s)" % r, r["ok"] and r["n"] > 5000)
     # Fade (classic rule: distance from the selected beat) and outlined node sprites
     pg.evaluate("state.fadeEnabled = true; state.selectedBeatId = fastOverview.ref[2000].beatId; state.threeDMode = true; resizeAndRender();")
     fl = pg.evaluate("Array.from(new Set(fastOverview.fl))")

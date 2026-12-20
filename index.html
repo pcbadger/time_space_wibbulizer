@@ -1838,12 +1838,13 @@
                 || Object.keys(state.classModes).some(k => state.classModes[k] === "highlight" && beat.classes && beat.classes[k] === true);
         }
 
-        function drawDirectionArrow(ctx, p1, p2, color, isIncoming) {
+        function drawDirectionArrow(ctx, p1, p2, color, isIncoming, at) {
+            // `at` ({px, py, angle}) puts the head on a curve point with a local direction; otherwise it sits on the chord p1 to p2
             const dx = p2.px - p1.px, dy = p2.py - p1.py, dist = Math.hypot(dx, dy);
-            if (dist < 10) return;
-            const angle = Math.atan2(dy, dx);
+            if (!at && dist < 10) return;
+            const angle = at ? at.angle : Math.atan2(dy, dx);
             const t = isIncoming ? Math.max(0.55, 1 - 16 / dist) : Math.min(0.45, 16 / dist);
-            const tipX = p1.px + dx * t, tipY = p1.py + dy * t, headLen = 10, headAngle = Math.PI / 6.5;
+            const tipX = at ? at.px : p1.px + dx * t, tipY = at ? at.py : p1.py + dy * t, headLen = 10, headAngle = Math.PI / 6.5;
             ctx.save();
             ctx.beginPath();
             ctx.moveTo(tipX, tipY);
@@ -2194,17 +2195,23 @@
                 const a = segFrom[sg], b = segTo[sg];
                 if (!curved) return { px: sx[a] + (sx[b] - sx[a]) * t, py: sy[a] + (sy[b] - sy[a]) * t, y: Number(ref[a].y ?? 0) + (Number(ref[b].y ?? 0) - Number(ref[a].y ?? 0)) * t };
                 const i0 = f.sp0[sg], i3 = f.sp3[sg];
-                Q[0].px = i0 >= 0 ? sx[i0] : sx[a] - (sx[b] - sx[a]); Q[0].py = i0 >= 0 ? sy[i0] : sy[a] - (sy[b] - sy[a]);
+                const ya = Number(ref[a].y ?? 0), yb = Number(ref[b].y ?? 0);
+                Q[0].px = i0 >= 0 ? sx[i0] : sx[a] - (sx[b] - sx[a]); Q[0].py = i0 >= 0 ? sy[i0] : sy[a] - (sy[b] - sy[a]); Q[0].y = i0 >= 0 ? Number(ref[i0].y ?? 0) : ya - (yb - ya);
                 Q[1].px = sx[a]; Q[1].py = sy[a]; Q[1].y = Number(ref[a].y ?? 0); Q[2].px = sx[b]; Q[2].py = sy[b]; Q[2].y = Number(ref[b].y ?? 0);
-                Q[3].px = i3 >= 0 ? sx[i3] : sx[b] + (sx[b] - sx[a]); Q[3].py = i3 >= 0 ? sy[i3] : sy[b] + (sy[b] - sy[a]);
+                Q[3].px = i3 >= 0 ? sx[i3] : sx[b] + (sx[b] - sx[a]); Q[3].py = i3 >= 0 ? sy[i3] : sy[b] + (sy[b] - sy[a]); Q[3].y = i3 >= 0 ? Number(ref[i3].y ?? 0) : yb + (yb - ya);
                 return evalCentripetalCatmullRom(Q[0], Q[1], Q[2], Q[3], t);
             };
+            f.segPoint = segPoint;   // read by tests
             // Direction arrows on the segments in and out of the selected beat
             if (selIdx !== undefined) {
                 for (let sg = 0; sg < S; sg++) {
                     const a = segFrom[sg], b = segTo[sg];
-                    if (b === selIdx) drawDirectionArrow(ctx, curved ? segPoint(sg, 0.72) : { px: sx[a], py: sy[a] }, { px: sx[b], py: sy[b] }, null, true);
-                    if (a === selIdx) drawDirectionArrow(ctx, { px: sx[a], py: sy[a] }, curved ? segPoint(sg, 0.28) : { px: sx[b], py: sy[b] }, null, false);
+                    if (a !== selIdx && b !== selIdx) continue;
+                    const A = { px: sx[a], py: sy[a] }, B = { px: sx[b], py: sy[b] };
+                    if (!curved) { drawDirectionArrow(ctx, A, B, null, b === selIdx); continue; }
+                    if (Math.hypot(B.px - A.px, B.py - A.py) < 10) continue;   // eligibility by the whole segment; the head follows the local curve
+                    const tt = b === selIdx ? 0.72 : 0.28, c0 = segPoint(sg, tt - 0.02), c1 = segPoint(sg, tt + 0.02), at = segPoint(sg, tt);
+                    drawDirectionArrow(ctx, A, B, null, b === selIdx, { px: at.px, py: at.py, angle: Math.atan2(c1.py - c0.py, c1.px - c0.px) });
                 }
             }
             // Pulse trace: glowing head and fading trail along the route, with the same sonification hooks as classic
