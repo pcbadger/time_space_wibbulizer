@@ -51,10 +51,16 @@ with sync_playwright() as p:
         const rgb = (x) => x.match(/\\d+/g).slice(0, 3).map(Number), rim = (e) => { const c = getComputedStyle(e); return rgb(c.borderTopColor).every((v) => v > 200) && parseFloat(c.borderTopWidth) >= 2 && rgb(c.backgroundImage.match(/rgb\\([^)]*\\)/)[0]).every((v) => v < 90); };
         const kids = [...bay.querySelectorAll('button, input, #speedBay')].filter((e) => e.getBoundingClientRect().width > 0), out = kids.filter((e) => { const r = e.getBoundingClientRect(); return r.left < br.left - 0.5 || r.right > br.right + 0.5 || r.top < br.top - 0.5 || r.bottom > br.bottom + 0.5; });
         return { h: br.height, clipped: out.map((e) => e.id || e.className.slice(0, 20)), spread: Math.max(...kids.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; })) - Math.min(...kids.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; })), plainKey: rim(document.getElementById('btnDoc2')), physKey: rim(document.querySelector('#plotControlBay .phys-btn.state-on')), overflow: bay.scrollWidth > bay.clientWidth + 1 }; }"""
+    real = pg.evaluate("typeof tailwind !== 'undefined'")   # the real Tailwind loaded (CI); the local stand-in stylesheet cannot lay out the default console's bar
     for vp in ((1400, 820), (1280, 349)):
-        pg.set_viewport_size({"width": vp[0], "height": vp[1]}); pg.wait_for_timeout(500)
-        r = pg.evaluate(FIT)
-        check("1st Doctor at %dx%d: bar slim, nothing clipped, one row, both key kinds have the rim (%s)" % (vp[0], vp[1], r), r["h"] <= 38 and not r["clipped"] and not r["overflow"] and r["spread"] < 14 and r["plainKey"] and r["physKey"])
+        pg.set_viewport_size({"width": vp[0], "height": vp[1]})
+        for th in ("1983", "1963", "1983"):   # the return to the default console is measured too (Chas, 20 Dec)
+            pg.evaluate("t => setTheme(t)", th); pg.wait_for_timeout(700)
+            r = pg.evaluate(FIT.replace("setTheme('1963');", ""))
+            strict = real or th == "1963"
+            ok = not r["clipped"] and not r["overflow"] and (not strict or (r["h"] <= 38 and r["spread"] < 14))
+            if th == "1963": ok = ok and r["plainKey"] and r["physKey"]
+            check("%s at %dx%d: nothing clipped%s (%s)" % (th, vp[0], vp[1], ", slim and on one row" if strict else "", {k: r[k] for k in ("h", "spread", "clipped", "overflow")}), ok)
     check("no JavaScript errors", not errs, str(errs[:2]))
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)
