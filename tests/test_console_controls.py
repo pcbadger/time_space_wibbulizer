@@ -24,7 +24,7 @@ with sync_playwright() as p:
     seq = []
     for _ in range(3): pg.click("#lineWidthToggle"); seq.append((pg.get_attribute("#lineWidthToggle", "data-width"), pg.evaluate("state.lineWidthScale")))
     check("line width cycles thick, thin, medium", seq == [("thick", 1.8), ("thin", 0.6), ("medium", 1.0)], str(seq))
-    pg.click("#btnVariants"); pg.wait_for_timeout(100)
+    pg.click("#btnClassDivergentTimeline"); pg.wait_for_timeout(100)
     check("readout names the control and its state", any(w in pg.text_content("#lastControl") for w in ("ON", "OFF", "HIGHLIGHT")), pg.text_content("#lastControl"))
     pg.evaluate("s=document.getElementById('spaceFocusSlider');s.value=3;s.dispatchEvent(new Event('input',{bubbles:true}))")
     check("readout follows a slider", "SPACE FOCUS" in pg.text_content("#lastControl"), pg.text_content("#lastControl"))
@@ -74,12 +74,12 @@ with sync_playwright() as p:
     check("reset while held stops rotation", pg.evaluate("padDrag === null") and angles() == [0,0,0])
     pg.mouse.up()
     expected = [[1950,2050],[2000,2030],[1960,1990],[-2000,4000],[-1000,1950],[2050,5000],[-1000000,8000]]
-    domains = pg.evaluate("""() => Array.from({length: 8}, () => {
+    domains = pg.evaluate("""() => Array.from({length: 9}, () => {
         document.getElementById('btnTemporalOrbit').click();
         const {minYear,maxYear} = getDomainBounds();
         return [minYear,maxYear];
     })""")
-    check("Temporal orbit cycles all seven ranges", domains == expected + expected[:1])
+    check("Temporal orbit cycles all seven ranges, then the full timeline, then the first again", domains == expected + [[-15000000000, 100000000000000]] + expected[:1])
     pg.evaluate("document.getElementById('btnResetFocus').click()")
     check("reset restores the full timeline", pg.evaluate("state.temporalOrbit === -1 && getDomainBounds().minYear === -15e9 && getDomainBounds().maxYear === 1e14"))
     check("reset clears both axes", pg.evaluate("state.baseTimeFocusT === 0 && state.baseZFocusT === 0 && document.getElementById('zFocusSlider').value === '0'"))
