@@ -36,6 +36,18 @@ with sync_playwright() as p:
     edges = pg.evaluate(js)
     worst = max(e["edgeAlpha"] for e in edges) if edges else -1
     check("no lever (ends or midpoint) touches the edge of its drawing area (alpha at the border <= 6/255)", edges and worst <= 6, [e for e in edges if e["edgeAlpha"] > 6])
+    MODES = ["1983", "1963", "1970", "1975", "1976-wood", "1996-8th", "2005-9th", "2010-11th", "2014-12th", "2018-13th", "2023-15th"]
+    sigs = {}; cut = []
+    for m in MODES:
+        pg.evaluate("m => setTheme(m)", m); pg.wait_for_timeout(250)
+        info = pg.evaluate("""() => { const c = document.querySelector('#zFocusSlider').closest('.magnify-lever').querySelector('.lever-canvas'), g = c.getContext('2d'), w = c.width, h = c.height;
+            const d = g.getImageData(0, 0, w, h).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+            const hidden = getComputedStyle(document.querySelector('#zFocusSlider').closest('.magnify-lever').querySelector('.magnify-lever-shaft')).opacity;
+            return { shown: getComputedStyle(c).display !== 'none', n, hidden, url: c.toDataURL() }; }""")
+        sigs[m] = info["url"]
+        check("%s: the perspective lever is drawn and the old shaft is hidden" % m, info["shown"] and info["n"] > 200 and info["hidden"] == "0", str({k: v for k, v in info.items() if k != "url"}))
+    check("every console's lever has its own finish (%d distinct of %d)" % (len(set(sigs.values())), len(MODES)), len(set(sigs.values())) == len(MODES))
+    pg.evaluate("setTheme('1983')")
     check("no page errors", not errs, errs[:2])
     b.close()
 print("RESULT:", "FAIL" if fails else "PASS"); raise SystemExit(1 if fails else 0)

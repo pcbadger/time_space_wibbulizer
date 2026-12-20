@@ -260,13 +260,13 @@
         body.theme-2014-12th { --lv-plate:linear-gradient(#2a323b,#12161c); --lv-s1:#5a6572; --lv-s2:#d2dce8; --lv-s3:#8b97a6; --lv-s4:#3f4955; }   /* pewter on near-black */
         body.theme-2018-13th { --lv-plate:linear-gradient(#1d5a5e,#0e3235); --lv-s1:#b9791a; --lv-s2:#ffd96e; --lv-s3:#e3a02a; --lv-s4:#8a560f; }   /* amber crystal on teal */
         body.theme-2023-15th { --lv-plate:linear-gradient(#dde1e6,#b4bac2); --lv-s1:#c4cbd3; --lv-s2:#ffffff; --lv-s3:#eef1f5; --lv-s4:#aab2bc; }   /* pearl on light grey */
-                /* Lever perspective (The Dude, 20 Dec 2026), default 5th Doctor console: a top-down view of a lever that pivots at the centre of its slot.
+                /* Lever perspective (The Dude, 20 Dec 2026), every console (finish from each console's --lv-* tokens): a top-down view of a lever that pivots at the centre of its slot.
            The lever is drawn on a canvas (drawLever) from a real perspective model; the native thumb stays as the invisible hit target. */
         .lever-canvas { display: none; position: absolute; left: -14px; top: -14px; width: calc(100% + 28px); height: calc(100% + 28px); pointer-events: none; z-index: 4; }
-        body:not(.kb-themed) .lever-canvas { display: block; }
-        body:not(.kb-themed) .magnify-lever-shaft { opacity: 0; }
-        body:not(.kb-themed) .magnify-lever input::-webkit-slider-thumb { background: transparent; border-color: transparent; box-shadow: none; }
-        body:not(.kb-themed) .magnify-lever input::-moz-range-thumb { background: transparent; border-color: transparent; box-shadow: none; }
+        .lever-canvas { display: block; }
+        .magnify-lever-shaft { opacity: 0; }
+        .magnify-lever input::-webkit-slider-thumb { background: transparent; border-color: transparent; box-shadow: none; }
+        .magnify-lever input::-moz-range-thumb { background: transparent; border-color: transparent; box-shadow: none; }
         .magnify-lever input:disabled ~ .lever-canvas { opacity: .45; }
         /* 5th Doctor console (default theme): BBC Micro keys. Sharp corners, slightly concave top (dark in the middle, lighter at the rim),
            sides that flare out so the base is wider than the top (thicker, shaded borders), and a hard base shadow. */
@@ -1680,7 +1680,6 @@
             leverDrawings.set(track, { slider, horizontal });
             let cv = track.querySelector(":scope > .lever-canvas");
             if (!cv) { cv = document.createElement("canvas"); cv.className = "lever-canvas"; cv.setAttribute("aria-hidden", "true"); track.appendChild(cv); }
-            if (document.body.classList.contains("kb-themed")) return;
             const tw = track.clientWidth, th = track.clientHeight; if (!tw || !th) return;
             const dpr = Math.min(3, window.devicePixelRatio || 1), W = tw + 2 * LEVER_PAD, Hh = th + 2 * LEVER_PAD;
             if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
