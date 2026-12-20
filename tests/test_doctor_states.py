@@ -22,6 +22,7 @@ with sync_playwright() as p:
     label = lambda: pg.inner_text("#btnIncarnationAll").strip()
     st = lambda key: pg.evaluate("k => state.doctorStates[k] || 'visible'", key)
     hl = lambda: pg.evaluate("getFilteredBeats().filter(isBeatHighlighted).length")
+    check("the closed variants menu cannot block clicks", pg.evaluate("getComputedStyle(document.getElementById('docVariantMenu')).display") == "none")
     check("the first plot button is gone, the pin plot button stays", pg.evaluate("!document.getElementById('btnPlayTour') && !document.getElementById('btnPlayTourCompact') && !!document.getElementById('btnPlayTourStatic')"))
     total = n()
     check("default is ALL, every Doctor visible, every beat plotted", mode() == "all" and label() == "ALL" and total > 5000 and pg.evaluate("[...document.querySelectorAll('#doctorControlBay [id^=btnDoc]')].filter((e) => e.id !== 'btnDocVariants').every((e) => e.getAttribute('aria-label').endsWith('visible'))"))

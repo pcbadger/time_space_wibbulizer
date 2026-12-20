@@ -2955,7 +2955,7 @@
             const btn = document.getElementById("btnDocVariants"); if (!btn) return;
             const menu = document.createElement("div");
             menu.id = "docVariantMenu"; menu.hidden = true; menu.setAttribute("role", "menu");
-            menu.style.cssText = "position:fixed;z-index:70;background:#0b1220;border:1px solid #475569;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.6)";
+            menu.style.cssText = "position:fixed;z-index:70;background:#0b1220;border:1px solid #475569;border-radius:8px;padding:6px;display:none;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.6)";
             const note = document.createElement("div"); note.textContent = "Used in ANY. ALL shows every variant."; note.style.cssText = "font:10px 'Share Tech Mono',monospace;color:#94a3b8;padding:0 2px 2px"; menu.appendChild(note);
             Object.keys(DOCTOR_VARIANTS).forEach((key) => {
                 const row = document.createElement("button"); row.type = "button"; row.dataset.key = key; row.className = "console-key bg-slate-800 text-slate-200 hover:text-white text-left px-2";
@@ -2963,12 +2963,12 @@
                 menu.appendChild(row);
             });
             document.body.appendChild(menu);
-            const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+            const close = () => { menu.hidden = true; menu.style.display = "none"; btn.setAttribute("aria-expanded", "false"); };
             btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-expanded", "false");
             btn.addEventListener("click", (e) => {
                 e.stopPropagation();
                 if (!menu.hidden) { close(); return; }
-                const r = btn.getBoundingClientRect(); menu.hidden = false; updateDoctorButtonsUI();
+                const r = btn.getBoundingClientRect(); menu.hidden = false; menu.style.display = "flex"; updateDoctorButtonsUI();
                 menu.style.left = Math.max(4, Math.min(innerWidth - menu.offsetWidth - 4, r.left)) + "px"; menu.style.top = (r.bottom + 4) + "px"; btn.setAttribute("aria-expanded", "true");
             });
             document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) close(); });
