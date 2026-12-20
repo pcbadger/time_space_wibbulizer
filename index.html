@@ -395,6 +395,7 @@
         .tog-dim .tog-glyph { opacity: .38; filter: grayscale(.7); }
         .tog-lit { box-shadow: inset 0 0 0 2px #fde047, 0 0 6px rgba(253,224,71,.65); }
         .tog-lit .tog-glyph { filter: brightness(1.3); }
+        .phys-btn.tog-lit { box-shadow: inset 0 0 0 2px #fde047, 0 0 8px rgba(253,224,71,.7), 0 3px 0 #090d14; }
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
@@ -785,9 +786,10 @@
                     <button id="btnSoniPitch" class="phys-btn state-on" title="Sonification: Spatial Pitch Scale & Temporal Theremin Glide (Plot & Pulse)">🎼</button>
                     <button id="btnSoniTimbre" class="phys-btn state-on" title="Sonification: Category & Console Era Synth Timbre (Plot & Pulse)">🎵</button>
                     <button id="btnSoniHarmony" class="phys-btn state-on" title="Sonification: Crew Chords & Regeneration/Event Swells (Plot & Pulse)">🎶</button>
-                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="console-key bg-sky-700 text-white"><span class="tog-glyph">🏷️</span></button>
+                    <button type="button" id="toggleLabels" data-mode="auto" aria-label="Labels: auto" title="Labels: auto (click to cycle auto, all, none)" class="phys-btn state-on"><span class="tog-glyph">🏷️</span></button>
+                    <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="phys-btn state-on"><span class="tog-glyph">✏️</span></button>
                     <div id="speedBay" class="magnify-lever horizontal-lever rounded-lg font-mono-tech">
-                        <label for="pulseSpeedSlider">SPEED</label>
+                        <label for="pulseSpeedSlider" title="Playback speed" aria-label="Speed">⏱️</label>
                         <div id="speedTrack" class="magnify-lever-track">
                             <span class="magnify-lever-slot" aria-hidden="true">
                                 <span class="magnify-lever-shaft"></span>
@@ -795,9 +797,6 @@
                             <input id="pulseSpeedSlider" type="range" min="0.05" max="3" step="0.01" value="0.22" title="Playback speed">
                         </div>
                         <output id="pulseSpeedVal" for="pulseSpeedSlider">0.22×</output>
-                    </div>
-                    <div class="flex items-center gap-1 bg-black/50 px-1.5 py-0.5 rounded border border-slate-700">
-                        <button type="button" id="lineWidthToggle" data-width="medium" aria-label="Line width: medium" title="Line width: medium (click to cycle thin, medium, thick)" class="console-key bg-slate-800 text-sky-300"><span class="tog-glyph">✏️</span></button>
                     </div>
                 </div>
 
@@ -5304,7 +5303,7 @@
                 session={frames:buildFrames(route,COMPANION_WORLDLINES),sig:signature(route),index:Math.max(0,route.findIndex(b=>b.beatId===state.selectedBeatId)),leg:null,playing:!reduce(),started:performance.now(),until:performance.now()+900,arrivalUntil:performance.now()+1100,previousSelected:state.selectedBeatId};
                 plotPresentation=plotButtons.map(btn=>({btn,text:btn.textContent,title:btn.title,label:btn.getAttribute?.("aria-label")}));
                 panel.hidden=false;panel.style.display="block";state.zoomActive=true;magnifySlider.disabled=true;syncGraphFadeControl();maxFocusDial.previousElementSibling.textContent="EMBIGGEN";setMaxFocusBoost(state.zoomEmbiggen||1);
-                el("lineWidthToggle").parentElement.style.display="none";el("pulseSpeedSlider").max="15";updateSpeedLever();updateZFocusLabel();
+                el("lineWidthToggle").style.display="none";el("pulseSpeedSlider").max="15";updateSpeedLever();updateZFocusLabel();
                 buttons.forEach(b=>{b.setAttribute("aria-pressed","true");b.textContent="🧐";b.title="Exit Zoom journey";b.setAttribute("aria-label",b.title);});
                 updateReadout();refresh();previewAudio();queue();
             }
@@ -5313,7 +5312,7 @@
                 if(raf)cancelAnimationFrame(raf);
                 telemetrySynth.stopContinuousGlide();
                 const prev= session.previousSelected;raf=0;last=0;session=null;panel.hidden=true;panel.style.display="none";state.zoomActive=false;magnifySlider.disabled=false;maxFocusDial.previousElementSibling.textContent="MAX FOCUS";setMaxFocusBoost(state.maxFocusBoost);
-                el("lineWidthToggle").parentElement.style.display="";el("pulseSpeedSlider").max="3";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;updateSpeedLever();
+                el("lineWidthToggle").style.display="";el("pulseSpeedSlider").max="3";state.pulseSpeed=Math.min(3,state.pulseSpeed);el("pulseSpeedSlider").value=state.pulseSpeed;updateSpeedLever();
                 if(dpad)dpad.style.zIndex=savedDpadZ||"";savedDpadZ=null;
                 if(previousCurvePresentation){state.curveMode=previousCurvePresentation.value;if(curveButton){curveButton.className=previousCurvePresentation.className;curveButton.title=previousCurvePresentation.title;}previousCurvePresentation=null;}
                 plotPresentation.forEach(({btn,text,title,label})=>{btn.textContent=text;btn.title=title;if(label==null)btn.removeAttribute?.("aria-label");else btn.setAttribute("aria-label",label);});
