@@ -140,7 +140,7 @@ def main():
         }""")
         check("canvas is not blank", colours["w"] > 100 and colours["colours"] > 20, f"{colours['w']}x{colours['h']}, {colours['colours']} distinct colours sampled")
 
-        page.click("#btnDoc1")
+        page.click("#btnIncarnationAll"); page.click("#btnIncarnationAll"); page.click("#btnDoc1")   # NONE, then the 1st Doctor alone
         page.wait_for_timeout(300)
         n1 = page.evaluate("getFilteredBeats().length")
         def set_cat(key, btn, mode):
