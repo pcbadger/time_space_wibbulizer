@@ -398,12 +398,13 @@
         .edge-tab-h { width:64px; height:13px; border-radius:0 0 8px 8px; cursor:ns-resize; }
         .edge-tab-v { position:absolute; top:50%; width:15px; height:64px; margin-top:-32px; border-radius:8px 0 0 8px; cursor:ew-resize; }
         #mainGrid { position:relative; }
-        @media (min-width:1280px) {
-            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,13.75%); }
+        /* Side-by-side graph and telemetry from 1100 px (was 1280), so a 1.5x-scaled full-HD screen is not stacked (The Dude, 20 Dec 2026). */
+        @media (min-width:1100px) {
+            #mainGrid.tele-var { grid-template-columns:minmax(0,1fr) var(--tele-w,max(13.75%,250px)); }
             #mainGrid.tele-var > section, #mainGrid.tele-var > aside { grid-column:auto; }
             #mainGrid.tele-var.tele-off { grid-template-columns:minmax(0,1fr); }
         }
-        @media (max-width:1279px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
+        @media (max-width:1099px) { .edge-tab-v { position:static; width:100%; height:20px; margin:0; border-radius:8px; cursor:pointer; right:auto !important; } }
     
         header.console-facia { position:relative; }
         #controlsTab { position:absolute; left:50%; top:100%; transform:translateX(-50%); z-index:45; }
@@ -479,6 +480,32 @@
             content:""; position:absolute; inset:calc(50% - 10px); border-radius:50%;
             background:radial-gradient(circle at 32% 25%,white,var(--seam-accent) 38%,#000 98%);
             box-shadow:0 3px 5px #0009; transform:translate(var(--dx,0px),var(--dy,0px));
+        }
+        /* Wide enough: the control rows flow as one wrapping set, so bays fill the width instead of leaving gaps (The Dude, 20 Dec 2026).
+           The body keeps its own box, so the height-based collapse still works. */
+        @media (min-width:1000px) {
+            #collapsibleControlsBody { flex-direction:row; flex-wrap:wrap; align-items:center; }
+            #collapsibleControlsBody > div, #collapsibleControlsBody > div > div.flex-wrap:not(.recess-bay) { display:contents; }
+        }
+        /* Short screens: tighter keys, bays and gaps. */
+        @media (max-height:760px) {
+            header.console-facia { padding:6px; margin-bottom:6px; gap:4px; }
+            #collapsibleControlsBody { gap:4px; }
+            header .recess-bay { padding-top:2px; padding-bottom:2px; }
+            header .console-key { padding:2px 5px; font-size:10px; }
+            header .phys-btn { min-width:24px; height:24px; font-size:13px; }
+            .horizontal-lever .magnify-lever-track { height:24px; }
+            .horizontal-lever { padding:2px 6px; }
+            #speedBay { flex-basis:160px; }
+            #btnResetFocus { flex-basis:44px; width:44px; height:44px; }
+            #lastControlBay { flex:0 0 9.5rem; }
+            #consoleIdentity > .recess-bay:first-child { max-width:15rem; }
+            #consoleIdentity > .recess-bay:first-child p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:11rem; }
+            #searchInput { min-width:0; width:5.5rem; }
+            #collapsibleControlsBody select { max-width:5.5rem; }
+            header .rotary-dial { width:32px; height:32px; }
+            #maxFocusDial ~ * { white-space:nowrap; }
+            #collapsibleControlsBody > div > .recess-bay { flex:0 1 auto; max-width:100%; }
         }
         @media (max-width:720px) {
             #consoleTop { flex-wrap:wrap; }
