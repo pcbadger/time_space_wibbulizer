@@ -1692,7 +1692,7 @@
             // (Z Focus is about five times the length of the Magnify lever). Camera distance D follows from the midpoint scale: s = D / (D - 1) for a unit lever.
             const sMid = Math.min(3, Math.max(2, 2 + (len - 120) / 360)), cam = sMid / (sMid - 1);
             const tilt = u * LEVER_MAX_TILT, height = Math.cos(tilt), scale = cam / (cam - height);
-            const cross = horizontal ? th : tw, R0 = Math.min(8, cross * 0.25, cross * 0.62 / sMid), r0 = R0 * (0.5 + 0.18 * (sMid - 2));   // longer levers get a sturdier shaft
+            const cross = horizontal ? th : tw, R0 = Math.min(8, cross * 0.25, cross * 0.62 / sMid), r0 = R0 * (0.5 + 0.55 * (sMid - 2));   // longer levers get a sturdier shaft
             const ax = horizontal ? [1, 0] : [0, -1], P = [LEVER_PAD + tw / 2, LEVER_PAD + th / 2], K = [P[0] + ax[0] * a, P[1] + ax[1] * a];
             const Rk = R0 * scale, rk = r0 * scale, light = [0.62, 0.78];
             // shadows: longer and softer the higher the knob is
