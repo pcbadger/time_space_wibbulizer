@@ -164,6 +164,54 @@
         }
         .phys-btn:active { transform: translateY(2.5px); }
 
+        /* Console hardware (The Dude, 20 Dec 2026): keys, buttons and the 3D nav panel follow each console's design.
+           Research notes (Doctor Who sources): 1st/2nd white cream hexagon, roundels, bakelite and toggles; 3rd light mint-green, sleek symmetrical monitors;
+           4th cream and aluminium; 4th secondary room mahogany, brass and stained glass; 8th (1996) gothic study of wood, brass and green console glass;
+           9th/10th coral organic with bright cyan highlights; 11th junk-shop copper and brass; 12th pewter with glowing blue and levers;
+           13th dark steel with amber crystal glow and teal rim; 15th pristine white hexagon with round lights. 5th to 7th (default) keep the steel look. */
+        body.theme-1963 { --kb-top:#f3efe0; --kb-mid:#e2dcc6; --kb-bot:#c4bda4; --kb-edge:#8a8672; --kb-text:#181a1f; --kb-r:14px; --kb-kr:12px; --kb-sh:0 3px 0 #6f6b5a, inset 0 1px 0 #fff, 0 4px 6px rgba(0,0,0,.35);
+            --kh-top:#bbf7d0; --kh-mid:#4ade80; --kh-bot:#15803d; --kh-edge:#f0fdf4; --kh-glow:0 0 12px rgba(74,222,128,.85); --kh-text:#052e16;
+            --nv-bg:linear-gradient(180deg,#f1f2f0,#d4d6d8); --nv-border:#4b5563; --nv-r:20px; --nv-title:#181a1f; --nv-sub:#4b525c; --nv-well:#0c1210; --nv-ring:#9ca3af; --nv-core:radial-gradient(circle at 32% 25%,#fff,#f3efe0 45%,#a8a28c); --nv-coreb:#4b5563; --nv-coreg:0 0 8px rgba(74,222,128,.7); }
+        body.theme-1970 { --kb-top:#e3efe6; --kb-mid:#cfe0d3; --kb-bot:#a9bfae; --kb-edge:#3b6998; --kb-text:#13222b; --kb-r:3px; --kb-kr:3px; --kb-sh:0 3px 0 #2c4f73, inset 0 1px 0 #f4fbf6, 0 4px 6px rgba(0,0,0,.35);
+            --kh-top:#bae6fd; --kh-mid:#38bdf8; --kh-bot:#0369a1; --kh-edge:#e0f2fe; --kh-glow:0 0 12px rgba(56,189,248,.85); --kh-text:#082f49;
+            --nv-bg:linear-gradient(180deg,#cfe0d3,#b9c9be); --nv-border:#3b6998; --nv-r:6px; --nv-title:#13222b; --nv-sub:#334e5e; --nv-well:#081216; --nv-ring:#3b6998; --nv-core:radial-gradient(circle at 32% 25%,#e0f2fe,#38bdf8 45%,#0c4a6e); --nv-coreb:#13222b; --nv-coreg:0 0 8px rgba(56,189,248,.7); }
+        body.theme-1975 { --kb-top:#eceee9; --kb-mid:#c6cbc0; --kb-bot:#9aa194; --kb-edge:#505851; --kb-text:#1b201e; --kb-r:2px; --kb-kr:2px; --kb-sh:0 3px 0 #3d443f, inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.25), 0 4px 6px rgba(0,0,0,.35);
+            --kh-top:#fde68a; --kh-mid:#f59e0b; --kh-bot:#92400e; --kh-edge:#fffbeb; --kh-glow:0 0 12px rgba(245,158,11,.85); --kh-text:#1c1917;
+            --nv-bg:linear-gradient(180deg,#dde1d6,#b4baa9); --nv-border:#68736b; --nv-r:3px; --nv-title:#1b201e; --nv-sub:#454f49; --nv-well:#080d0c; --nv-ring:#68736b; --nv-core:radial-gradient(circle at 32% 25%,#fff,#c6cbc0 45%,#6b7280); --nv-coreb:#454f49; --nv-coreg:0 0 8px rgba(245,158,11,.6); }
+        body.theme-1976-wood { --kb-top:#8a5a33; --kb-mid:#5c3a21; --kb-bot:#3d2413; --kb-edge:#c59b27; --kb-text:#fdf3dc; --kb-r:8px; --kb-kr:3px; --kb-sh:0 3px 0 #140a04, inset 0 1px 0 rgba(253,224,71,.35), 0 4px 6px rgba(0,0,0,.55);
+            --kh-top:#fcd34d; --kh-mid:#f59e0b; --kh-bot:#b45309; --kh-edge:#fef3c7; --kh-glow:0 0 12px rgba(245,158,11,.9); --kh-text:#2b1405;
+            --nv-bg:linear-gradient(180deg,#5c3a21,#24160e); --nv-border:#c59b27; --nv-r:10px; --nv-title:#fdf3dc; --nv-sub:#e5cfa3; --nv-well:#1e120a; --nv-ring:#c59b27; --nv-core:radial-gradient(circle at 32% 25%,#fde68a,#c59b27 45%,#5b4310); --nv-coreb:#fdf3dc; --nv-coreg:0 0 8px rgba(197,155,39,.8); }
+        body.theme-1996-8th { --kb-top:#4a3a2a; --kb-mid:#2f241a; --kb-bot:#1a130c; --kb-edge:#a8872e; --kb-text:#efe2bf; --kb-r:4px; --kb-kr:3px; --kb-sh:0 3px 0 #0a0704, inset 0 1px 0 rgba(212,175,55,.35), 0 4px 6px rgba(0,0,0,.6);
+            --kh-top:#6ee7b7; --kh-mid:#10b981; --kh-bot:#047857; --kh-edge:#d1fae5; --kh-glow:0 0 12px rgba(16,185,129,.85); --kh-text:#022c22;
+            --nv-bg:linear-gradient(180deg,#2f241a,#120d08); --nv-border:#a8872e; --nv-r:12px; --nv-title:#efe2bf; --nv-sub:#c9b57a; --nv-well:#0b0805; --nv-ring:#a8872e; --nv-core:radial-gradient(circle at 32% 25%,#a7f3d0,#10b981 45%,#064e3b); --nv-coreb:#efe2bf; --nv-coreg:0 0 8px rgba(16,185,129,.8); }
+        body.theme-2005-9th { --kb-top:#f0e6cc; --kb-mid:#d9c9a3; --kb-bot:#a89574; --kb-edge:#7a6a4a; --kb-text:#3b2f1a; --kb-r:999px; --kb-kr:999px; --kb-sh:0 3px 0 #5c4f36, inset 0 1px 0 #fff8e6, 0 4px 6px rgba(0,0,0,.35);
+            --kh-top:#a5f3fc; --kh-mid:#22d3ee; --kh-bot:#0e7490; --kh-edge:#ecfeff; --kh-glow:0 0 14px rgba(34,211,238,.95); --kh-text:#083344;
+            --nv-bg:linear-gradient(180deg,#e5d7b8,#9b8a66); --nv-border:#7a6a4a; --nv-r:28px; --nv-title:#3b2f1a; --nv-sub:#5c4f36; --nv-well:#1b1409; --nv-ring:#22d3ee; --nv-core:radial-gradient(circle at 32% 25%,#ecfeff,#22d3ee 45%,#155e75); --nv-coreb:#3b2f1a; --nv-coreg:0 0 12px rgba(34,211,238,.9); }
+        body.theme-2010-11th { --kb-top:#fb923c; --kb-mid:#c2410c; --kb-bot:#7c2d12; --kb-edge:#fdba74; --kb-text:#fff7ed; --kb-r:5px; --kb-kr:4px; --kb-sh:0 3px 0 #431407, inset 0 1px 0 rgba(255,237,213,.5), 0 0 0 1px rgba(124,45,18,.8), 0 4px 6px rgba(0,0,0,.5);
+            --kh-top:#fef08a; --kh-mid:#facc15; --kh-bot:#a16207; --kh-edge:#fffbeb; --kh-glow:0 0 12px rgba(250,204,21,.9); --kh-text:#422006;
+            --nv-bg:linear-gradient(180deg,#9a3412,#2b1206); --nv-border:#fdba74; --nv-r:8px; --nv-title:#fff7ed; --nv-sub:#fed7aa; --nv-well:#1a0a04; --nv-ring:#fdba74; --nv-core:radial-gradient(circle at 32% 25%,#fef08a,#ea580c 45%,#431407); --nv-coreb:#fff7ed; --nv-coreg:0 0 8px rgba(251,146,60,.85); }
+        body.theme-2014-12th { --kb-top:#94a3b8; --kb-mid:#64748b; --kb-bot:#334155; --kb-edge:#cbd5e1; --kb-text:#f1f5f9; --kb-r:2px; --kb-kr:2px; --kb-sh:0 3px 0 #0f172a, inset 0 1px 0 rgba(255,255,255,.45), 0 0 6px rgba(96,165,250,.35);
+            --kh-top:#bfdbfe; --kh-mid:#60a5fa; --kh-bot:#1d4ed8; --kh-edge:#eff6ff; --kh-glow:0 0 14px rgba(96,165,250,.95); --kh-text:#0f172a;
+            --nv-bg:linear-gradient(180deg,#475569,#1e293b); --nv-border:#93c5fd; --nv-r:4px; --nv-title:#e0f2fe; --nv-sub:#cbd5e1; --nv-well:#0b1220; --nv-ring:#60a5fa; --nv-core:radial-gradient(circle at 32% 25%,#dbeafe,#3b82f6 45%,#1e3a8a); --nv-coreb:#e0f2fe; --nv-coreg:0 0 10px rgba(96,165,250,.9); }
+        body.theme-2018-13th { --kb-top:#57534e; --kb-mid:#3a3633; --kb-bot:#211f1d; --kb-edge:#f59e0b; --kb-text:#fde68a; --kb-r:7px; --kb-kr:6px; --kb-sh:0 3px 0 #0c0a09, inset 0 1px 0 rgba(251,191,36,.35), 0 0 6px rgba(45,212,191,.25);
+            --kh-top:#fdba74; --kh-mid:#f97316; --kh-bot:#9a3412; --kh-edge:#fff7ed; --kh-glow:0 0 14px rgba(249,115,22,.95), 0 0 0 1px rgba(45,212,191,.6); --kh-text:#431407;
+            --nv-bg:linear-gradient(180deg,#44403c,#1c1917); --nv-border:#f59e0b; --nv-r:14px; --nv-title:#fde68a; --nv-sub:#fcd34d; --nv-well:#0c0a09; --nv-ring:#2dd4bf; --nv-core:radial-gradient(circle at 32% 25%,#fed7aa,#f97316 45%,#7c2d12); --nv-coreb:#fde68a; --nv-coreg:0 0 10px rgba(249,115,22,.9); }
+        body.theme-2023-15th { --kb-top:#ffffff; --kb-mid:#f1f5f9; --kb-bot:#cbd5e1; --kb-edge:#94a3b8; --kb-text:#0f172a; --kb-r:11px; --kb-kr:9px; --kb-sh:0 3px 0 #94a3b8, inset 0 1px 0 #fff, 0 4px 8px rgba(15,23,42,.25);
+            --kh-top:#99f6e4; --kh-mid:#2dd4bf; --kh-bot:#0f766e; --kh-edge:#f0fdfa; --kh-glow:0 0 14px rgba(45,212,191,.95); --kh-text:#042f2e;
+            --nv-bg:linear-gradient(180deg,#ffffff,#cbd5e1); --nv-border:#94a3b8; --nv-r:22px; --nv-title:#0f172a; --nv-sub:#475569; --nv-well:#0f172a; --nv-ring:#2dd4bf; --nv-core:radial-gradient(circle at 32% 25%,#fff,#2dd4bf 45%,#115e59); --nv-coreb:#0f172a; --nv-coreg:0 0 10px rgba(45,212,191,.85); }
+        body[class*="theme-"] .phys-btn.state-on { background:linear-gradient(180deg,var(--kb-top),var(--kb-mid) 55%,var(--kb-bot)); border:1.5px solid var(--kb-edge); border-radius:var(--kb-r); color:var(--kb-text); box-shadow:var(--kb-sh); }
+        body[class*="theme-"] .phys-btn.state-highlight { background:linear-gradient(180deg,var(--kh-top),var(--kh-mid) 52%,var(--kh-bot)); border:1.5px solid var(--kh-edge); border-radius:var(--kb-r); color:var(--kh-text); box-shadow:inset 0 1px 2px #fff, var(--kh-glow), 0 2px 0 rgba(0,0,0,.55); }
+        body[class*="theme-"] .phys-btn.state-off { border-radius:var(--kb-r); }
+        body[class*="theme-"] .console-key.bg-slate-800 { background:linear-gradient(180deg,var(--kb-top),var(--kb-mid) 55%,var(--kb-bot)); border:1px solid var(--kb-edge); border-radius:var(--kb-kr); color:var(--kb-text); box-shadow:var(--kb-sh); }
+        body[class*="theme-"] .console-key.bg-slate-800:hover { filter:brightness(1.1); color:var(--kb-text); }
+        body[class*="theme-"] .console-key.bg-amber-400 { background:linear-gradient(180deg,var(--kh-top),var(--kh-mid) 52%,var(--kh-bot)); border:1px solid var(--kh-edge); border-radius:var(--kb-kr); color:var(--kh-text); box-shadow:var(--kh-glow); }
+        body[class*="theme-"] .console-key.bg-slate-900 { border-radius:var(--kb-kr); }
+        body[class*="theme-"] #threeDPopupPanel { background:var(--nv-bg); border:2px solid var(--nv-border); border-radius:var(--nv-r); box-shadow:0 8px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25); }
+        body[class*="theme-"] #threeDPopupPanel > div:first-child { color:var(--nv-title); }
+        body[class*="theme-"] #threeDPopupPanel > div:nth-child(3), body[class*="theme-"] #threeDAutoStatus { color:var(--nv-sub); }
+        body[class*="theme-"] #rotationPad { border-color:var(--nv-ring); background:linear-gradient(90deg,transparent 49%,var(--nv-ring) 50%,transparent 51%),linear-gradient(transparent 49%,var(--nv-ring) 50%,transparent 51%),radial-gradient(circle,var(--nv-well) 34%,var(--nv-ring) 35%,var(--nv-well) 37%,var(--nv-well) 70%); }
+        body[class*="theme-"] #btnDpadCenter { background:var(--nv-core); border-color:var(--nv-coreb); box-shadow:var(--nv-coreg); }
+
         .crt-housing {
             background: linear-gradient(180deg, #2b2e33 0%, #17191c 100%);
             border: 3px solid #101214;
