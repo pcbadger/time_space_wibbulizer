@@ -25,7 +25,7 @@ with sync_playwright() as p:
     H0 = pg.evaluate("document.getElementById('collapsibleControlsBody').offsetHeight")
     pg.click("#controlsTab"); pg.wait_for_timeout(200)
     check("clicking the controls tab hides the controls", not pg.evaluate(vis, "searchInput") and pg.evaluate("state.controlsCollapsed"), str(pg.evaluate("(()=>{const b=document.getElementById('collapsibleControlsBody');return [b.className,b.style.cssText,state.controlsCollapsed,getComputedStyle(b).display]})()")))
-    check("plot control bar stays visible", pg.evaluate(vis, "btnPrevStep") and pg.evaluate(vis, "btnPlayTour") )
+    check("plot control bar stays visible", pg.evaluate(vis, "btnPrevStep") and pg.evaluate(vis, "btnPlayTourStatic") )
     check("tab remains visible", pg.evaluate(vis, "controlsTab"))
     pg.click("#controlsTab"); pg.wait_for_timeout(200)
     check("clicking again restores the controls", pg.evaluate(vis, "searchInput") and not pg.evaluate("state.controlsCollapsed"))

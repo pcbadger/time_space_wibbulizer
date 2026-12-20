@@ -570,13 +570,14 @@
                     <button id="btnDoc7" class="console-key bg-slate-800 text-slate-300 hover:text-white">7</button>
                     <button id="btnDoc8" class="console-key bg-slate-800 text-slate-300 hover:text-white">8</button>
                     <button id="btnDocW" class="console-key bg-slate-800 text-amber-300 hover:text-white">W</button>
-                    <button id="btnDoc9" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 9th Doctor (Canon / All / Shalka)">9</button>
-                    <button id="btnDoc10" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 10th Doctor (Canon / All / Meta-Crisis)">10</button>
+                    <button id="btnDoc9" class="console-key bg-slate-800 text-slate-300 hover:text-white">9</button>
+                    <button id="btnDoc10" class="console-key bg-slate-800 text-slate-300 hover:text-white">10</button>
                     <button id="btnDoc11" class="console-key bg-slate-800 text-slate-300 hover:text-white">11</button>
                     <button id="btnDoc12" class="console-key bg-slate-800 text-slate-300 hover:text-white">12</button>
-                    <button id="btnDoc13" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 13th Doctor (Canon / All / Fugitive)">13</button>
-                    <button id="btnDoc14" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Cycle 14th Doctor (Canon / All / Post-Bi-Gen)">14</button>
+                    <button id="btnDoc13" class="console-key bg-slate-800 text-slate-300 hover:text-white">13</button>
+                    <button id="btnDoc14" class="console-key bg-slate-800 text-slate-300 hover:text-white">14</button>
                     <button id="btnDoc15" class="console-key bg-slate-800 text-slate-300 hover:text-white">15</button>
+                    <button id="btnDocVariants" class="console-key bg-slate-800 text-slate-300 hover:text-white" title="Doctor variants: Canon, Canon + variant or variant only for the 9th, 10th, 13th and 14th">⋯</button>
                 </div>
             </div>
 
@@ -595,7 +596,6 @@
                 <div id="compactPlaybackGroup" class="hidden recess-bay px-1.5 py-1 rounded-lg items-center gap-1">
                     <button id="btnPrevStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Previous Step">◀</button>
                     <button id="btnNextStepCompact" class="console-key bg-slate-800 text-slate-200 hover:bg-slate-700" title="Next Step">▶</button>
-                    <button id="btnPlayTourCompact" class="console-key bg-emerald-600 text-white hover:bg-emerald-500">📈</button>
                     <button id="btnPlayTourStaticCompact" class="console-key bg-teal-700 text-white hover:bg-teal-600" title="Plot Without Moving Space Anchor or Temporal Orbit">📍</button>
                     <button type="button" id="btnZoomJourneyCompact" class="console-key bg-sky-700 text-white" aria-pressed="false" title="Follow the Doctor through time and space">🧐</button>
                     <button id="btnPulseTraceCompact" class="console-key bg-amber-600 text-white hover:bg-amber-500">✨</button>
@@ -774,7 +774,6 @@
                     <button id="btnPrevStep" class="console-key bg-slate-800 text-slate-200">◀</button>
                     <span id="stepCounter" class="font-mono-tech text-[10px] text-amber-300 px-1 min-w-[74px] text-center">ALL</span>
                     <button id="btnNextStep" class="console-key bg-slate-800 text-slate-200">▶</button>
-                    <button id="btnPlayTour" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Follows Space & Time Anchors)">📈</button>
                     <button id="btnPlayTourStatic" class="phys-btn state-on" title="Plot Timeline Step-by-Step (Keeps Space Anchor & Temporal Orbit Fixed)">📍</button>
                     <button type="button" id="btnZoomJourney" class="phys-btn state-on" aria-pressed="false" title="Zoom journey — follow the Doctor">🧐</button>
                     <button id="btnPulseTrace" class="phys-btn state-on" title="Pulse Trajectory Trace with Glowing Trail">✨</button>
@@ -1428,7 +1427,8 @@
         const state = {
             theme: "1983",
             drumIndex: 4,
-            doctorFilter: "all",
+            doctorMode: "all",          // ALL (every Doctor button visible), ANY (the buttons decide), NONE (every Doctor off)
+            doctorStates: {},           // per Doctor key: "visible" (default) | "highlight" | "off", used in ANY mode
             ninthCycle: "canon",
             tenthCycle: "canon",
             thirteenthCycle: "canon",
@@ -1791,14 +1791,7 @@
                 const cat = b.category || "tv";
                 if (state.catModes[cat] === "off") return false;
 
-                if (state.doctorFilter === "all") return true;
-                if (b.sharedWith && (state.doctorFilter === b.sharedWith ||
-                    (state.doctorFilter === "9th" && state.ninthCycle !== "shalka" && b.sharedWith === "9th Doctor"))) return true;
-                if (state.doctorFilter === "9th") return state.ninthCycle === "canon" ? b.doctor === "9th Doctor" : (state.ninthCycle === "shalka" ? b.doctor === "Shalka Doctor" : (b.doctor === "9th Doctor" || b.doctor === "Shalka Doctor"));
-                if (state.doctorFilter === "10th") return state.tenthCycle === "canon" ? b.doctor === "10th Doctor" : (state.tenthCycle === "metacrisis" ? b.doctor === "Meta-Crisis Doctor" : (b.doctor === "10th Doctor" || b.doctor === "Meta-Crisis Doctor"));
-                if (state.doctorFilter === "13th") return state.thirteenthCycle === "canon" ? b.doctor === "13th Doctor" : (state.thirteenthCycle === "fugitive" ? b.doctor === "Fugitive Doctor" : (b.doctor === "13th Doctor" || b.doctor === "Fugitive Doctor"));
-                if (state.doctorFilter === "14th") return state.fourteenthCycle === "canon" ? b.doctor === "14th Doctor" : (state.fourteenthCycle === "postbigen" ? b.doctor === "14th Doctor (Post-Bi-Gen)" : (b.doctor === "14th Doctor" || b.doctor === "14th Doctor (Post-Bi-Gen)"));
-                return b.doctor === state.doctorFilter || b.series === state.doctorFilter;
+                return doctorPass(b);
             });
 
             if (state.companionFilter !== "none" && state.companionFilter !== "all") {
@@ -1827,15 +1820,43 @@
         function displayStoryTitle(title) { return String(title || "").trim(); }
         function getStoryBaseName(title) { return String(title || "").split("(")[0].trim().toLowerCase(); }
 
+        // Doctor buttons: each is visible (default), highlighted or off; the ALL button is ALL, ANY or NONE.
+        const DOCTOR_BUTTONS = [
+            ["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"],
+            ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"],
+            ["btnDocW", "War Doctor"], ["btnDoc9", "9th"], ["btnDoc10", "10th"], ["btnDoc11", "11th Doctor"],
+            ["btnDoc12", "12th Doctor"], ["btnDoc13", "13th"], ["btnDoc14", "14th"], ["btnDoc15", "15th Doctor"]
+        ];
+        // Doctors with a Canon / All / variant choice: [state key, cycle property, variant Doctor name, canon Doctor name]
+        const DOCTOR_VARIANTS = { "9th": ["ninthCycle", "Shalka Doctor", "9th Doctor", "shalka"], "10th": ["tenthCycle", "Meta-Crisis Doctor", "10th Doctor", "metacrisis"],
+            "13th": ["thirteenthCycle", "Fugitive Doctor", "13th Doctor", "fugitive"], "14th": ["fourteenthCycle", "14th Doctor (Post-Bi-Gen)", "14th Doctor", "postbigen"] };
+        function doctorKeyMatches(b, key) {
+            const v = DOCTOR_VARIANTS[key];
+            if (b.sharedWith && (key === b.sharedWith || (key === "9th" && state.ninthCycle !== "shalka" && b.sharedWith === "9th Doctor"))) return true;
+            if (v) { const mode = state[v[0]]; return mode === "canon" ? b.doctor === v[2] : (mode === "all" ? (b.doctor === v[2] || b.doctor === v[1]) : b.doctor === v[1]); }
+            return b.doctor === key || b.series === key;
+        }
+        function doctorState(key) { return state.doctorMode === "all" ? "visible" : (state.doctorMode === "none" ? "off" : (state.doctorStates[key] || "visible")); }
+        function doctorPass(b) {
+            if (state.doctorMode === "all") return true;
+            if (state.doctorMode === "none") return false;
+            let anyOff = false;
+            for (const [, key] of DOCTOR_BUTTONS) { const st = state.doctorStates[key] || "visible"; if (st === "off") anyOff = true; else if (doctorKeyMatches(b, key)) return true; }
+            return !anyOff;   // with nothing switched off, beats that belong to no listed Doctor stay, as in ALL
+        }
+        function doctorHighlightHit(b) { return DOCTOR_BUTTONS.some(([, key]) => state.doctorStates[key] === "highlight" && doctorKeyMatches(b, key)); }
+        function anyDoctorHighlight() { return state.doctorMode === "any" && DOCTOR_BUTTONS.some(([, key]) => state.doctorStates[key] === "highlight"); }
+
         function isBeatHighlighted(beat) {
             if (state.searchIds) return state.searchIds.has(beat.beatId);
             if (state.highlightedStoryName) return getStoryBaseName(beat.title) === state.highlightedStoryName;
             const classHit = Object.keys(state.classModes).some(k => state.classModes[k] === "highlight");
-            const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight" || classHit;
+            const anyCatHighlight = Object.values(state.catModes).includes("highlight") || state.variantMode === "highlight" || classHit || anyDoctorHighlight();
             if (!anyCatHighlight) return true;
             const cat = beat.category || "tv";
             return state.catModes[cat] === "highlight" || (state.variantMode === "highlight" && beat.isVariant)
-                || Object.keys(state.classModes).some(k => state.classModes[k] === "highlight" && beat.classes && beat.classes[k] === true);
+                || Object.keys(state.classModes).some(k => state.classModes[k] === "highlight" && beat.classes && beat.classes[k] === true)
+                || (anyDoctorHighlight() && doctorHighlightHit(beat));
         }
 
         function drawDirectionArrow(ctx, p1, p2, color, isIncoming, at) {
@@ -2869,29 +2890,30 @@
         })();
 
         function updateDoctorButtonsUI() {
-            const docBtnMap = [
-                ["btnIncarnationAll", "all"],
-                ["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"],
-                ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"],
-                ["btnDocW", "War Doctor"], ["btnDoc9", "9th"], ["btnDoc10", "10th"], ["btnDoc11", "11th Doctor"],
-                ["btnDoc12", "12th Doctor"], ["btnDoc13", "13th"], ["btnDoc14", "14th"], ["btnDoc15", "15th Doctor"]
-            ];
-            docBtnMap.forEach(([id, key]) => {
-                const btn = document.getElementById(id);
-                if (!btn) return;
-                const isActive = state.doctorFilter === key;
-                if (isActive) {
-                    btn.className = "console-key bg-amber-400 text-slate-950 font-bold border border-white shadow-[0_0_10px_rgba(251,191,36,0.85)]";
-                } else if (key === "War Doctor") {
-                    btn.className = "console-key bg-slate-800 text-amber-300 hover:text-white";
-                } else {
-                    btn.className = "console-key bg-slate-800 text-slate-300 hover:text-white";
-                }
+            const KEY = { visible: "console-key bg-slate-800 text-slate-300 hover:text-white", highlight: "console-key bg-amber-400 text-slate-950 font-bold border border-white shadow-[0_0_10px_rgba(251,191,36,0.85)]", off: "console-key bg-slate-900 text-slate-600 line-through border border-slate-700" };
+            const mode = state.doctorMode, all = document.getElementById("btnIncarnationAll");
+            if (all) {
+                all.textContent = mode.toUpperCase();
+                all.className = "console-key text-white border " + (mode === "all" ? "bg-sky-600 border-sky-300/60" : (mode === "any" ? "bg-violet-600 border-violet-300/60" : "bg-slate-700 border-slate-400/60"));
+                all.title = "Doctors: ALL (every Doctor shown) / ANY (the Doctor buttons decide) / NONE (every Doctor off). Click to cycle.";
+                all.setAttribute("aria-label", "Doctors " + mode.toUpperCase() + ". Click to cycle ALL, ANY, NONE.");
+            }
+            DOCTOR_BUTTONS.forEach(([id, key]) => {
+                const btn = document.getElementById(id); if (!btn) return;
+                const st = doctorState(key);
+                btn.className = KEY[st] + (st === "visible" && key === "War Doctor" ? " text-amber-300" : "");
+                btn.setAttribute("aria-label", btn.textContent.trim() + " Doctor: " + st);
+                const v = DOCTOR_VARIANTS[key];
+                btn.title = (v ? "Doctor " + btn.textContent.trim() + " (variants: ⋯ menu): " : "Doctor " + btn.textContent.trim() + ": ") + st + ". Click: Visible, Highlighted, Off.";
+            });
+            const vb = document.getElementById("btnDocVariants");
+            if (vb) document.querySelectorAll("#docVariantMenu [data-key]").forEach((row) => {
+                const key = row.dataset.key, v = DOCTOR_VARIANTS[key], m = state[v[0]];
+                row.textContent = key.toUpperCase() + ": " + (m === "canon" ? "CANON" : (m === "all" ? "CANON + VARIANT" : "VARIANT ONLY (" + v[1].replace(" Doctor", "").replace(" (Post-Bi-Gen)", "") + ")"));
             });
         }
 
-        function selectDoctorFilter(val) {
-            state.doctorFilter = val;
+        function applyDoctorSelection() {
             updateDoctorButtonsUI();
             const filtered = getFilteredBeats();
             state.visibleCount = filtered.length;
@@ -2901,15 +2923,45 @@
             resizeAndRender();
         }
 
-        document.getElementById("btnIncarnationAll").addEventListener("click", () => selectDoctorFilter("all"));
-        [["btnDoc1", "1st Doctor"], ["btnDoc2", "2nd Doctor"], ["btnDoc3", "3rd Doctor"], ["btnDoc4", "4th Doctor"], ["btnDoc5", "5th Doctor"], ["btnDoc6", "6th Doctor"], ["btnDoc7", "7th Doctor"], ["btnDoc8", "8th Doctor"], ["btnDocW", "War Doctor"], ["btnDoc11", "11th Doctor"], ["btnDoc12", "12th Doctor"], ["btnDoc15", "15th Doctor"]].forEach(([id, doc]) => {
-            document.getElementById(id).addEventListener("click", () => selectDoctorFilter(doc));
-        });
+        function cycleDoctorState(key) {
+            if (state.doctorMode !== "any") {   // the first Doctor click leaves ALL (everything visible) or NONE (everything off) for ANY
+                const base = state.doctorMode === "none" ? "off" : "visible";
+                state.doctorStates = {}; DOCTOR_BUTTONS.forEach(([, k]) => { state.doctorStates[k] = base; });
+                state.doctorMode = "any";
+            }
+            const cur = state.doctorStates[key] || "visible";
+            state.doctorStates[key] = cur === "visible" ? "highlight" : (cur === "highlight" ? "off" : "visible");
+            applyDoctorSelection();
+        }
 
-        document.getElementById("btnDoc9").addEventListener("click", () => { state.ninthCycle = state.doctorFilter === "9th" ? (state.ninthCycle === "canon" ? "all" : (state.ninthCycle === "all" ? "shalka" : "canon")) : "canon"; selectDoctorFilter("9th"); });
-        document.getElementById("btnDoc10").addEventListener("click", () => { state.tenthCycle = state.doctorFilter === "10th" ? (state.tenthCycle === "canon" ? "all" : (state.tenthCycle === "all" ? "metacrisis" : "canon")) : "canon"; selectDoctorFilter("10th"); });
-        document.getElementById("btnDoc13").addEventListener("click", () => { state.thirteenthCycle = state.doctorFilter === "13th" ? (state.thirteenthCycle === "canon" ? "all" : (state.thirteenthCycle === "all" ? "fugitive" : "canon")) : "canon"; selectDoctorFilter("13th"); });
-        document.getElementById("btnDoc14").addEventListener("click", () => { state.fourteenthCycle = state.doctorFilter === "14th" ? (state.fourteenthCycle === "canon" ? "all" : (state.fourteenthCycle === "all" ? "postbigen" : "canon")) : "canon"; selectDoctorFilter("14th"); });
+        document.getElementById("btnIncarnationAll").addEventListener("click", () => {
+            state.doctorMode = state.doctorMode === "all" ? "any" : (state.doctorMode === "any" ? "none" : "all");
+            applyDoctorSelection();
+        });
+        DOCTOR_BUTTONS.forEach(([id, key]) => document.getElementById(id).addEventListener("click", () => cycleDoctorState(key)));
+
+        (function doctorVariantMenu() {
+            const btn = document.getElementById("btnDocVariants"); if (!btn) return;
+            const menu = document.createElement("div");
+            menu.id = "docVariantMenu"; menu.hidden = true; menu.setAttribute("role", "menu");
+            menu.style.cssText = "position:fixed;z-index:70;background:#0b1220;border:1px solid #475569;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.6)";
+            Object.keys(DOCTOR_VARIANTS).forEach((key) => {
+                const row = document.createElement("button"); row.type = "button"; row.dataset.key = key; row.className = "console-key bg-slate-800 text-slate-200 hover:text-white text-left px-2";
+                row.addEventListener("click", () => { const v = DOCTOR_VARIANTS[key]; state[v[0]] = state[v[0]] === "canon" ? "all" : (state[v[0]] === "all" ? v[3] : "canon"); applyDoctorSelection(); });
+                menu.appendChild(row);
+            });
+            document.body.appendChild(menu);
+            const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+            btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-expanded", "false");
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (!menu.hidden) { close(); return; }
+                const r = btn.getBoundingClientRect(); menu.hidden = false; updateDoctorButtonsUI();
+                menu.style.left = Math.max(4, Math.min(innerWidth - menu.offsetWidth - 4, r.left)) + "px"; menu.style.top = (r.bottom + 4) + "px"; btn.setAttribute("aria-expanded", "true");
+            });
+            document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) close(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
+        })();
 
         function cycleCategoryButton(catKey, btnId) {
             const btn = document.getElementById(btnId);
@@ -3714,12 +3766,8 @@
             if (state.tourTimer) {
                 clearInterval(state.tourTimer);
                 state.tourTimer = null;
-                const b1 = document.getElementById("btnPlayTour");
-                if (b1) { b1.textContent = "📈"; b1.className = "phys-btn state-on"; }
                 const b1s = document.getElementById("btnPlayTourStatic");
                 if (b1s) { b1s.textContent = "📍"; b1s.className = "phys-btn state-on"; }
-                const b2 = document.getElementById("btnPlayTourCompact");
-                if (b2) b2.textContent = "📈";
                 const b2s = document.getElementById("btnPlayTourStaticCompact");
                 if (b2s) b2s.textContent = "📍";
             }
@@ -3775,12 +3823,7 @@
             syncPlaybackUI();
             advanceBeatSelection(list[0], followAnchors);
             resizeAndRender();
-            if (followAnchors) {
-                const b1 = document.getElementById("btnPlayTour");
-                if (b1) { b1.textContent = "⏸"; b1.className = "phys-btn state-highlight"; }
-                const b2 = document.getElementById("btnPlayTourCompact");
-                if (b2) b2.textContent = "⏸";
-            } else {
+            {
                 const b1s = document.getElementById("btnPlayTourStatic");
                 if (b1s) { b1s.textContent = "⏸"; b1s.className = "phys-btn state-highlight"; }
                 const b2s = document.getElementById("btnPlayTourStaticCompact");
@@ -3894,13 +3937,11 @@
 
         document.getElementById("btnPrevStep").addEventListener("click", stepPrev);
         document.getElementById("btnNextStep").addEventListener("click", stepNext);
-        document.getElementById("btnPlayTour").addEventListener("click", () => toggleTour(true));
         document.getElementById("btnPlayTourStatic").addEventListener("click", () => toggleTour(false));
         document.getElementById("btnPulseTrace").addEventListener("click", togglePulse);
         document.getElementById("btn3D").addEventListener("click", toggle3DMode);
         document.getElementById("btnPrevStepCompact").addEventListener("click", stepPrev);
         document.getElementById("btnNextStepCompact").addEventListener("click", stepNext);
-        document.getElementById("btnPlayTourCompact").addEventListener("click", () => toggleTour(true));
         document.getElementById("btnPlayTourStaticCompact").addEventListener("click", () => toggleTour(false));
         document.getElementById("btnPulseTraceCompact").addEventListener("click", togglePulse);
 
@@ -4432,7 +4473,7 @@
             canvasWrapper.appendChild(panel);
             const el=id=>document.getElementById(id);
             const c=el("zoomJourneyCanvas"), g=c.getContext("2d");
-            const plotButtons=[el("btnPlayTour"),el("btnPlayTourCompact")].filter(Boolean);
+            const plotButtons=[el("btnPlayTourStatic"),el("btnPlayTourStaticCompact")].filter(Boolean);
             let plotPresentation=[];
             const curveButton=el("btnSplineCurve");
             const dpad=el("threeDPopupPanel");
@@ -4997,7 +5038,7 @@
             for(const [id,dir] of [["btnPrevStep",-1],["btnNextStep",1],["btnPrevStepCompact",-1],["btnNextStepCompact",1]]){
                 el(id)?.addEventListener("click",e=>{if(session){e.preventDefault();e.stopImmediatePropagation();begin(dir,true);}},true);
             }
-            for(const id of ["btnPlayTourStatic","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact"]){
+            for(const id of ["btnPulseTrace","btnPulseTraceCompact"]){
                 el(id)?.addEventListener("click",()=>{if(session)close();},true);
             }
             // A paused view must also be invalidated by filter changes and imports.

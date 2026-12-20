@@ -19,7 +19,7 @@ function runZoomChecks(html, raw) {
         if(id)nodes.set(id,n);return n;
     }
     const wrapper=make("canvasWrapper");
-    for(const id of ["pulseSpeedVal","lineWidthToggle","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTour","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal","zFocusSlider","zFocusTrack","zFocusVal","magnifySlider"])make(id);
+    for(const id of ["pulseSpeedVal","lineWidthToggle","pulseSpeedSlider","btnZoomJourney","btnZoomJourneyCompact","btnPrevStep","btnNextStep","btnPrevStepCompact","btnNextStepCompact","btnPlayTourStatic","btnPlayTourStatic","btnPlayTourCompact","btnPlayTourStaticCompact","btnPulseTrace","btnPulseTraceCompact","btn3D","stepCounter","btnSplineCurve","btnZoomPortraits","btnZoomPortraitsCompact","threeDPopupPanel","timeFocusVal","zFocusSlider","zFocusTrack","zFocusVal","magnifySlider"])make(id);
     for(const id of ["lineWidthToggle","pulseSpeedSlider"]){const n=nodes.get(id);if(n&&!n.parentElement)n.parentElement={style:{display:""}};}
     const doc={createElement:()=>make(),getElementById:id=>nodes.get(id),addEventListener:(k,fn)=>(docEvents[k]??=[]).push(fn)};
     const win={devicePixelRatio:1,matchMedia:()=>({matches:reduced}),addEventListener(){}};
@@ -181,7 +181,7 @@ function runZoomChecks(html, raw) {
     check("telemetry selection tracks arrival",st.selectedBeatId===r[selIdx].beatId&&nodes.get("stepCounter").textContent.startsWith("ZOOM"));
     st.soniPitch=true;st.soniTimbre=true;st.soniHarmony=true;z.previewAudio();check("shared sonification receives conformed crew",audio.notes===1&&audio.last.companions===R[0].friends);st.curveMode=true;advance(20);check("curve pitch uses continuous glide",audio.glides>0);st.curveMode=false;st.soniPitch=false;st.soniTimbre=false;st.soniHarmony=false;
     advance(35);check("auto advances",z.inspect().index>=1);
-    nodes.get("btnPlayTour").click();const a=z.inspect();advance(30);const b=z.inspect();check("pause freezes progress",a.index===b.index&&a.leg?.p===b.leg?.p);
+    nodes.get("btnPlayTourStatic").click();const a=z.inspect();advance(30);const b=z.inspect();check("pause freezes progress",a.index===b.index&&a.leg?.p===b.leg?.p);
     nodes.get("btnNextStep").click();advance(155);check("manual next finishes paused",!z.inspect().playing&&!z.inspect().leg&&z.inspect().index>a.index);
     advance(25);check("arrival bubble fades even when paused",nodes.get("zoomJourneyArrival").style.opacity==="0");
     const idx=z.inspect().index;nodes.get("btnPrevStepCompact").click();advance(155);check("shared previous steps back paused",z.inspect().index===idx-1&&!z.inspect().playing);
