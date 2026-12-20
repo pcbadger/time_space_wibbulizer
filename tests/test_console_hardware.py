@@ -68,5 +68,13 @@ with sync_playwright() as p:
     check("speed lever channel is wide (slot at least 14px of the 24px track)", lv["slot"] >= 14 and lv["track"] <= 26, str(lv["slot"]))
     check("speed lever rims are hairlines (0.5px)", "0.5px" in lv["rim"] and "0.5px" in lv["ring"], lv["rim"][:60])
     check("speed lever shaft is taller than the old 1px sliver at the pivot", lv["shaftH"] >= 18, str(lv["shaftH"]))
+    # pivot thickness after clipping, at minimum and maximum speed (at the exact centre the knob sits on the pivot, so zero there is expected)
+    for val, label in (("0.05", "minimum"), ("3", "maximum")):
+        th = pg.evaluate("""v => { const sl = document.getElementById('pulseSpeedSlider'); sl.value = v; sl.dispatchEvent(new Event('input', { bubbles: true }));
+            const a = getComputedStyle(document.querySelector('#speedTrack .magnify-lever-shaft'), '::after'), h = parseFloat(a.height);
+            const y = (t) => { const n = parseFloat((t.match(/-?[\\d.]+px/) || ['0'])[0]); return /calc/.test(t) ? h - n : n; };
+            const inner = (a.clipPath.match(/polygon\\((.*)\\)$/) || [, ''])[1], pts = inner.split(/,(?![^(]*\\))/).map((q) => y(q.trim().split(/\\s+(?![^(]*\\))/)[1] || '0'));
+            if (pts.length < 4) return -1; return Math.min(pts[3] - pts[0], pts[2] - pts[1]); }""", val)
+        check("speed lever shaft is at least 8px thick at the pivot after clipping, at %s speed" % label, th >= 8, str(th))
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)
