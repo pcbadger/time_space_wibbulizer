@@ -270,6 +270,21 @@ class EditorTest(unittest.TestCase):
         self.assertEqual((e[1]["year"], e[1]["yearLabel"], e[1]["dateConfidence"], e[1]["dateStatus"]), (1995, "1990 to 2000 (midpoint)", "inferred", "interpolated"))
         self.assertEqual(e[1]["v2Extra"], {"yearFrom": 1990, "yearTo": 2000, "datePrecision": "range"})
 
+    def test_split_after_a_saved_edit_clears_a_range(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][1]["v2"] = {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range", "dateStatus": "sourced", "dateOffsetDerived": False}
+        self.data.write_text(json.dumps(doc)); d = self.structure_root(); sp = self.root / DOC / "split_beats_v1.json"
+        d.save({"edits": {"B": {"year": 2015, "yearLabel": "2015 CE", "v2.yearFrom": None, "v2.yearTo": None}}, "reason": "single year"})
+        d.split_beat({"id": "B", "title": "Single (2. blank)", "reason": "r"})
+        e = json.loads(sp.read_text())[0]
+        self.assertEqual((e["year"], e["yearLabel"]), (2015, "2015 CE"))
+        self.assertEqual(e.get("v2Extra", {}), {"dateOffsetDerived": False})           # no bounds, no range precision, unrelated evidence kept
+        doc = json.loads(self.data.read_text())          # the built child as the builder would write it, loaded back through the desk's resolve
+        doc["beats"].append({"id": "SPL-B-2", "year": e["year"], "yearLabel": e["yearLabel"], "y": e["y"], "title": e["title"], "v2": dict(e.get("v2Extra", {}))})
+        self.data.write_text(json.dumps(doc))
+        back = Desk(self.root).beats["SPL-B-2"]
+        self.assertEqual((back["year"], back["midpoint"], back.get("v2.yearFrom"), back.get("v2.yearTo")), (2015, None, None, None))
+
     def test_story_prediction_follows_register_grouping(self):
         doc = json.loads(self.data.read_text())
         doc["beats"][0]["v2"]["media"] = "Prose"

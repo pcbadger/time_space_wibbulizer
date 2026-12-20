@@ -89,6 +89,7 @@ class StructUndo:
 DROP_FILE = DOC / "dropped_new_beats_v1.csv"
 SPLIT_FILE = DOC / "split_beats_v1.json"
 DATE_DETAIL = re.compile(r"^(date(?!Source|Status|Before)|year(From|To|Low|High|Min|Max|Start|End|Range|Bounds))")
+BOUND_KEY = re.compile(r"^year(From|To|Low|High|Min|Max|Start|End|Range|Bounds)")
 LINK_FIELDS = ("v2.afterBeat", "v2.beforeBeat")
 
 
@@ -389,6 +390,13 @@ class Desk:
                  "locationStatus": eff_loc_status if place_copied else "editor entry, unverified"}
         if date_copied:   # every date detail of the host travels with the date: precision, bounds (yearFrom/yearTo and others), offsets
             extra = {k: copy.deepcopy(v) for k, v in rv.items() if DATE_DETAIL.match(k)}
+            if mid is None:   # no active range: drop stale raw bounds, and the range precision they implied (a saved edit may have cleared them)
+                had_bounds = any(BOUND_KEY.match(k) for k in extra)
+                extra = {k: v for k, v in extra.items() if not BOUND_KEY.match(k)}
+                if had_bounds and extra.get("datePrecision") == "range":
+                    extra.pop("datePrecision")
+                if had_bounds and extra.get("datePrecisionForced") == "range":
+                    extra.pop("datePrecisionForced")
             if mid is not None:
                 extra.update(yearFrom=h["v2.yearFrom"] if h.get("v2.yearFrom") is not None else h["year"], yearTo=h.get("v2.yearTo"), datePrecision="range")
             if extra:
