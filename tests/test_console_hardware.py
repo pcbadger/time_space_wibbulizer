@@ -62,5 +62,11 @@ with sync_playwright() as p:
             if th == "1963": ok = ok and r["plainKey"] and r["physKey"]
             check("%s at %dx%d: nothing clipped%s (%s)" % (th, vp[0], vp[1], ", slim and on one row" if strict else "", {k: r[k] for k in ("h", "spread", "clipped", "overflow")}), ok)
     check("no JavaScript errors", not errs, str(errs[:2]))
+    # speed lever on the plot bar: hairline rims, wide centre channel, shaft thick enough to see at the pivot
+    lv = pg.evaluate("""() => { const t = document.getElementById('speedTrack'), sl = t.querySelector('.magnify-lever-slot'), sh = t.querySelector('.magnify-lever-shaft'), a = getComputedStyle(sh, '::after');
+        return { slot: sl.getBoundingClientRect().height, track: t.getBoundingClientRect().height, rim: getComputedStyle(t).boxShadow, ring: getComputedStyle(sl).boxShadow, shaftH: parseFloat(a.height), clip: a.clipPath }; }""")
+    check("speed lever channel is wide (slot at least 14px of the 24px track)", lv["slot"] >= 14 and lv["track"] <= 26, str(lv["slot"]))
+    check("speed lever rims are hairlines (0.5px)", "0.5px" in lv["rim"] and "0.5px" in lv["ring"], lv["rim"][:60])
+    check("speed lever shaft is taller than the old 1px sliver at the pivot", lv["shaftH"] >= 18, str(lv["shaftH"]))
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); raise SystemExit(1 if fails else 0)

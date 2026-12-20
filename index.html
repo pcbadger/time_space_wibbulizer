@@ -217,6 +217,12 @@
         #plotControlBay { padding-top:2px; padding-bottom:2px; }
         #plotControlBay .horizontal-lever { padding:2px 8px; }
         #plotControlBay .horizontal-lever .magnify-lever-track { height:24px; min-height:24px; }
+        /* Speed lever on the plot bar: hairline rims, a wider centre channel and a shaft that stays visibly thick at the pivot. */
+        #plotControlBay #speedTrack { box-shadow: inset 0 0 0 0.5px var(--control-rim), inset 0 1px 1px rgb(255 255 255 / 30%); }
+        #plotControlBay #speedTrack .magnify-lever-slot { inset:4px 12px; box-shadow: inset 0 2px 4px #000c, 0 0 0 0.5px var(--control-rim); }
+        #plotControlBay #speedTrack .magnify-lever-shaft::after { inset-block: -2px;
+            clip-path:polygon(0 calc(var(--lever-shaft-bottom-inset) * .6), 100% calc(var(--lever-shaft-top-inset) * .6),
+                100% calc(100% - var(--lever-shaft-top-inset) * .6), 0 calc(100% - var(--lever-shaft-bottom-inset) * .6)); }
 
         .crt-housing {
             background: linear-gradient(180deg, #2b2e33 0%, #17191c 100%);
