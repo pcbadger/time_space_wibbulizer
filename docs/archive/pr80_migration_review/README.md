@@ -14,4 +14,9 @@ Archived from draft PR 80 (branch `migration-review-clive`, rebased head 9ba334d
 Left out as already on main or empty: `divergent_adaptation_checks_v1.csv` (identical copy in `docs/migration/`) and `duplicate_ids_v1.csv` (no rows).
 
 ## scripts/ and tests/
-Reference copies of `migration_candidates_v1.py`, `probable_duplicates_v1.py`, `annual_title_check_v1.py` and `test_migration_candidates.py`.
+Reference copies of `migration_candidates_v1.py`, `probable_duplicates_v1.py`, `annual_title_check_v1.py` and `tests/test_migration_candidates.py.txt`.
+
+The test is stored as `.py.txt` (bytes unchanged) so test discovery never collects it: it imports a module that is not on main. Rename it back to run it from a full checkout of the PR 80 branch.
+
+## Decision carried over from PR 80's `docs/tech_debt.md`
+Shada: the Curator reading of Tom Baker's VHS narration is a fan theory, left out of the data and the migration. May return with the variant Doctors work. (The Dude, 18 Dec 2026; source: line 47 of `docs/tech_debt.md` at commit [9ba334d](https://github.com/pcbadger/time_space_wibbulizer/blob/9ba334dbf22ffaf0835956d3f202d5718014be6e/docs/tech_debt.md#L47) on the PR 80 branch.)

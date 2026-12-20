@@ -13,6 +13,8 @@ Archived from draft PR 72 (branch `broad-class-clive`, head f91226c). The review
 - `broad_class_spot_check_v1.md`: spot check of the results.
 
 ## scripts/ and tests/
-Reference copies of `broad_class_v1.py`, `story_class_v1.py`, `dwm_clues_v1.py`, `adaptation_links_v1.py`, `input_manifest_v1.py` and `test_broad_class.py`. They read local dumps that are not in the repository.
+Reference copies of `broad_class_v1.py`, `story_class_v1.py`, `dwm_clues_v1.py`, `adaptation_links_v1.py`, `input_manifest_v1.py` and `tests/test_broad_class.py.txt`. They read local dumps that are not in the repository.
 
 The chronology report work moved on to `docs/migration/beat_chronology_report_v1.csv` and the class work to `story_classes_v1.py` on main.
+
+The test is stored as `.py.txt` (bytes unchanged) so test discovery never collects it: it changes directory and reads files that are not in this layout. Rename it back to run it from a full checkout of the PR 72 branch.
