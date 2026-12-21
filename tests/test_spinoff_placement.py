@@ -51,8 +51,9 @@ check("SJA: Death of the Doctor is left alone", "Snowdon" in B["SPIN-SJA-403"]["
 import csv, hashlib
 coe = y("V2-TORCHW-0065")
 md = ["V2-TORCHW-%04d" % n for n in range(69, 79)]
-check("Miracle Day: 10 beats, in the USA, two years after Children of Earth, over a couple of months", len(md) == 10 and all(i in B for i in md)
-      and all(B[i]["location"] == "United States" for i in md) and abs(y(md[0]) - (coe + 2)) < 0.01 and 0.1 < y(md[-1]) - y(md[0]) < 0.25 and [y(i) for i in md] == sorted(y(i) for i in md))
+# The Dude, 21 Dec 2026 20:38: Miracle Day uses the wiki dates (The New World 18 to 21 March 2011, Rendition 22 March 2011), replacing the 16 Dec ruling of two years after Children of Earth
+check("Miracle Day: 10 beats, in the USA, on the wiki dates (starts March 2011), over a couple of months", len(md) == 10 and all(i in B for i in md)
+      and all(B[i]["location"] == "United States" for i in md) and 2011.2 <= y(md[0]) < 2011.22 and abs(y(md[1]) - 2011.219) < 0.001 and 0.1 < y(md[-1]) - y(md[0]) < 0.25 and [y(i) for i in md] == sorted(y(i) for i in md))
 check("Miracle Day episodes are the ten titles in air order", [B[i]["title"] for i in md] == ["The New World", "Rendition", "Dead of Night", "Escape to L.A.", "The Categories of Life", "The Middle Men", "Immortal Sins", "End of the Road", "The Gathering", "The Blood Line"])
 check("Children of Earth carries the note that Ianto dies", "Ianto" in B["V2-TORCHW-0065"].get("note", "") and "dies" in B["V2-TORCHW-0065"]["note"])
 check("The War Between the Land and the Sea is 2025, London", 2025 <= y("V2-UNIT-0062") < 2026 and B["V2-UNIT-0062"]["location"] == "London")
