@@ -1870,6 +1870,15 @@
             return `${yr.toFixed(1)} CE`;
         }
 
+        // Year text for a date range: whole years stay whole (1980 CE, not 1980.0 CE); a midpoint keeps one decimal.
+        function formatSpanYear(yr) {
+            if (Math.abs(yr) < 1e9) {   // exact grouped numbers, so 10,000 and 10,001 stay distinct (the abbreviated labels would both read 10K)
+                const n = Math.abs(yr), g = n >= 1e4, t = n.toLocaleString("en-GB", Number.isInteger(n) ? { useGrouping: g } : { useGrouping: g, minimumFractionDigits: 1, maximumFractionDigits: 1 });
+                return yr < 0 ? `${t} BCE` : `${t} CE`;
+            }
+            return formatAnchorYear(yr);
+        }
+
         function updateTimeFocusLabel() {
             const k = getTimeFocusK();
             const label = document.getElementById("timeFocusVal");
@@ -2686,8 +2695,10 @@
             document.getElementById("insLocation").textContent = beat.location;
             document.getElementById("insTime").textContent = compactYearLabel(beat);
             const dateDetail = document.getElementById("insDateDetail");
-            dateDetail.textContent = beat.yearLabel || "";
-            dateDetail.hidden = dateDetail.textContent === compactYearLabel(beat);
+            // A beat dated by a range is plotted at the midpoint (its year); selecting it shows the span.
+            const hasSpan = Number.isFinite(beat.yearFrom) && Number.isFinite(beat.yearTo);
+            dateDetail.textContent = hasSpan ? `Span: ${formatSpanYear(beat.yearFrom)} to ${formatSpanYear(beat.yearTo)} (plotted at the midpoint, ${formatSpanYear(beat.year)})` : (beat.yearLabel || "");
+            dateDetail.hidden = !hasSpan && dateDetail.textContent === compactYearLabel(beat);
             document.getElementById("insSpace").textContent = `${Number(beat.y ?? 0).toFixed(3)} (Band ${Math.floor(Number(beat.y ?? 0))})`;
             const catTag = CATEGORY_LABELS[beat.category || "tv"] || "📺 TV STORY";
             document.getElementById("insTransit").textContent = `${catTag} • ${(beat.transit || "unknown").toUpperCase()}`;
@@ -3239,6 +3250,8 @@
         }
 
         function normalizeImportedBeat(b, idx) {
+            // A range bound must be a real number: null, blank or whitespace strings are not (Number("") is 0).
+            const validSpanYear = (v) => (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) ? null : (Number.isFinite(Number(v)) ? Number(v) : null);
             const flags = Array.isArray(b.flags) ? b.flags : [];
             let cat = inferCategoryFromLegacy(b, flags);
             if (String(cat).toLowerCase() === "live") cat = "stage";
@@ -3257,6 +3270,8 @@
                 location: b.location || "Unknown",
                 year: Number(b.year ?? 1963.896),
                 yearLabel: b.yearLabel || String(b.year ?? ""),
+                yearFrom: validSpanYear(b.v2?.yearFrom),
+                yearTo: validSpanYear(b.v2?.yearTo),
                 y: b.conformedDataset ? Number(b.y ?? 0) : remapLegacySpaceY(b.y ?? b.yVal ?? 0),
                 transit: normalizeTransit(b.transit, b.conformedDataset),
                 companions: (b.conformedDataset && !b.companions) ? "" : (b.companions || "Solo"),

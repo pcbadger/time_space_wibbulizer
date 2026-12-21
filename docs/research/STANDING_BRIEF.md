@@ -11,7 +11,8 @@ Raise confidence in dates, places and cast at story level, for every Doctor in t
 3. A year merely mentioned in dialogue or text is not a setting. Quotations, jokes, quiz answers, birth years and plans are not settings.
 4. Two sites copying one origin are one source.
 5. A story with several settings is split into one beat per setting (all titled the story's plain title: brackets are not part of a title), when each setting has real scenes with the Doctor present and a source dates it. Settings with no date are left out and noted.
-6. Held, not guessed: anything outside these rules goes to the ledger as "held" with the reason.
+6. A range from a valid source (a decade or span the source states) raises confidence and is entered as two dates (v2.yearFrom, v2.yearTo; the app plots the midpoint and shows the span). A precise date is preferred: when both exist, the precise date wins (The Dude, 21 Dec 2026 09:30).
+7. Held, not guessed: anything outside these rules goes to the ledger as "held" with the reason.
 
 ## Sources
 **Two wikis: Tardis Wiki (tardis.fandom.com) and TARDIS.wiki (tardis.wiki). Check both every time. Full list and weights in `docs/research/SOURCES.md`.** The Dude has had to tell me twice; do not forget again.

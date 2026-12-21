@@ -141,6 +141,11 @@ def resolve(beats):
     validate(beats)
 
 
+def range_sourced(v):
+    """True when a range date comes from a source (status sourced or researched, with a source named), so it keeps its status, source and confidence."""
+    return str(v.get('dateStatus') or '').startswith(('sourced', 'researched')) and bool(str(v.get('dateSource') or '').strip())
+
+
 def project(document, beats, overlay=False):
     for raw in document['beats']:
         b = beats.get(str(raw['id']))
@@ -159,10 +164,13 @@ def project(document, beats, overlay=False):
             v['yearFrom'] = b['v2.yearFrom'] if b['v2.yearFrom'] is not None else b['year']
             raw['year'] = b['midpoint']
             raw['yearLabel'] = '%s to %s (midpoint)' % (v['yearFrom'], b['v2.yearTo'])
-            v['dateStatus'] = 'interpolated'
-            v['dateSource'] = 'Editor range midpoint'
             v['datePrecision'] = 'range'
-            raw['dateConfidence'] = 'inferred'
+            if not range_sourced(v):
+                v['dateStatus'] = 'interpolated'
+                v['dateSource'] = 'Editor range midpoint'
+                raw['dateConfidence'] = 'inferred'
+            elif raw.get('dateConfidence') not in ('low', 'medium', 'high', 'disputed', 'unknown'):
+                raw['dateConfidence'] = 'unknown'   # a sourced range keeps an explicit rating (disputed and unknown included); it is never raised here without one
         if not b['gold'] and any(b.get(f) for f in (*LINKS,'v2.seamlessAfter','v2.seamlessBefore')):
             raw['mainlineOrder'] = b['slot']
             v['orderBasis'] = 'between selected beats'
