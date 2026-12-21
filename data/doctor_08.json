@@ -17053,10 +17053,10 @@
       "doctor": "8th Doctor",
       "era": "Big Finish • S3 (#030)",
       "title": "Seasons of Fear",
-      "location": "England — Roman Britain (122 CE)",
-      "year": 122,
-      "yearLabel": "122 CE",
-      "y": 3.19,
+      "location": "Raffles Hotel and tea gardens, Singapore (31 December 1930)",
+      "year": 1930.99,
+      "yearLabel": "31 December 1930 CE (Singapore, New Year's Eve; wiki infobox setting \"Singapore, 1930\", wiki plot and audio transcript)",
+      "y": 6.348,
       "transit": "vortex",
       "companions": "Charley Pollard",
       "event": "[🎧] Sebastian Grayle",
@@ -17066,8 +17066,8 @@
         "audio",
         "eighth-timeline-B"
       ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "locationConfidence": "researched, wiki and transcript agree",
+      "dateConfidence": "high",
       "v2": {
         "masterRow": "Eighth Doctor #243",
         "masterGroup": "Eighth Doctor",
@@ -17078,17 +17078,32 @@
           "BF-MR030",
           "row661"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat BF-MR030",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat BF-MR030",
+        "locationStatus": "researched: wiki and transcript",
+        "locationSource": "Singapore: same y as the other Singapore beats in the data (the gazetteer has no Singapore); wiki plot names the Raffles Hotel",
+        "dateStatus": "researched: wiki and transcript",
+        "dateSource": "Tardis Wiki infobox setting Singapore, 1930, plot summary (New Year's Eve 1930); audio transcript (the cusp of 1930 and 1931); replaces an unsourced 122 CE",
+        "datePrecision": "day",
+        "dateBeforeCorrection": "122 122 CE (existing, unverified)",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "location",
+          "y",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.datePrecision",
+          "v2.dateBeforeCorrection",
+          "locationConfidence",
+          "v2.locationSource",
+          "v2.locationStatus"
+        ],
         "pass2Cast": "fan wiki | listing: Seasons of Fear (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093610.xml rev 3857166; match: doctor+title+media",
         "masterOrderBeforeTimelineSplit": 243,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 2: Big Finish audio default B",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Seasons of Fear (audio story); text: none",
-        "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 281,
@@ -17104,6 +17119,171 @@
       "friends": "Charley Pollard",
       "monsters": "Daleks",
       "mainlineOrder": 281,
+      "storyId": "DW-03169"
+    },
+    {
+      "id": "SPL-BF-MR030-20",
+      "doctor": "8th Doctor",
+      "era": "Big Finish • S3 (#030)",
+      "title": "Seasons of Fear",
+      "location": "Roman Britain (305 CE)",
+      "year": 305,
+      "yearLabel": "305 CE (wiki infobox setting segment \"Britain, 305\")",
+      "y": 3.19,
+      "transit": "unknown",
+      "companions": "Charley Pollard",
+      "event": "[🎧] Sebastian Grayle",
+      "note": "Big Finish Main Range #030.",
+      "category": "audio",
+      "flags": [
+        "audio",
+        "eighth-timeline-B"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "medium",
+      "friends": "Charley Pollard",
+      "v2": {
+        "masterRow": "Eighth Doctor #243",
+        "masterGroup": "Eighth Doctor",
+        "media": "Audio",
+        "eighthTimeline": "B",
+        "eighthTimelineRule": "guide rule 2: Big Finish audio default B",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "BF-MR030"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Seasons of Fear (audio story) (wiki dump) | infobox setting: \"{{il|Singapore, 1930|Britain, 305, 1055 and 1806|The Time Vortex}}\" | Tardis-20261214093610.xml rev 3857166 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Seasons of Fear (audio story) (wiki dump) | infobox setting segment | Tardis-20261214093610.xml rev 3857166",
+        "bandBasis": "copied from the host beat (England, Roman Britain)",
+        "splitFrom": "BF-MR030",
+        "notes": "Seasons of Fear is one story with several settings (wiki infobox, plot summary and the audio transcript agree): the Doctor and Charley are present in each, one beat per setting (all titled Seasons of Fear: brackets are not part of a title, The Dude 18 Dec 2026), per The Dude's rule of 20 Dec 2026 23:54. Roman Britain, 305 AD: the Doctor and Charley meet Decurian Graylisle (Grayle's earliest life) and a cult; they return here at the end (wiki plot, parts one and four). Cast copied from the host beat and not scene-checked. In the Doctor's order the settings run Singapore, Roman fort, London, caves, Roman fort again, Singapore; in fort time the return precedes the first visit (Time Lord Archives review, via Chas, PR 119 review 21 Dec 2026), so the beat sits at the first encounter. A Dalek cue is reported in part one here; scene assignment, presence and allegiance of the story-level Daleks tag are held pending a timed audio or script check.",
+        "datePrecisionForced": "year",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "timelineBase": 282,
+        "timelineIndex": 8,
+        "btId": "BT-007324",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "mainlineOrder": 282,
+      "storyId": "DW-03169"
+    },
+    {
+      "id": "SPL-BF-MR030-21",
+      "doctor": "8th Doctor",
+      "era": "Big Finish • S3 (#030)",
+      "title": "Seasons of Fear",
+      "location": "London, court of Edward the Confessor (1055)",
+      "year": 1055,
+      "yearLabel": "1055 CE (wiki infobox setting segment \"1055\")",
+      "y": 1.4,
+      "transit": "unknown",
+      "companions": "Charley Pollard",
+      "event": "[🎧] Sebastian Grayle",
+      "note": "Big Finish Main Range #030.",
+      "category": "audio",
+      "flags": [
+        "audio",
+        "eighth-timeline-B"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "high",
+      "friends": "Charley Pollard",
+      "v2": {
+        "masterRow": "Eighth Doctor #243",
+        "masterGroup": "Eighth Doctor",
+        "media": "Audio",
+        "eighthTimeline": "B",
+        "eighthTimelineRule": "guide rule 2: Big Finish audio default B",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "BF-MR030"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Seasons of Fear (audio story) (wiki dump) | infobox setting: \"{{il|Singapore, 1930|Britain, 305, 1055 and 1806|The Time Vortex}}\" | Tardis-20261214093610.xml rev 3857166 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Seasons of Fear (audio story) (wiki dump) | infobox setting segment | Tardis-20261214093610.xml rev 3857166",
+        "bandBasis": "gazetteer_v1: Greater London: central London is about 1.4 (build guide 3.2.1)",
+        "splitFrom": "BF-MR030",
+        "notes": "Seasons of Fear is one story with several settings (wiki infobox, plot summary and the audio transcript agree): the Doctor and Charley are present in each, one beat per setting (all titled Seasons of Fear: brackets are not part of a title, The Dude 18 Dec 2026), per The Dude's rule of 20 Dec 2026 23:54. London 1055, the court of Edward the Confessor (wiki plot part two; the audio transcript says London 1055). Cast copied from the host beat and not scene-checked.",
+        "datePrecisionForced": "year",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "timelineBase": 283,
+        "timelineIndex": 8,
+        "btId": "BT-007325",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "mainlineOrder": 283,
+      "storyId": "DW-03169"
+    },
+    {
+      "id": "SPL-BF-MR030-22",
+      "doctor": "8th Doctor",
+      "era": "Big Finish • S3 (#030)",
+      "title": "Seasons of Fear",
+      "location": "Wickham Caves and Hellfire Club, Buckinghamshire (1806)",
+      "year": 1806,
+      "yearLabel": "1806 CE (wiki infobox setting segment \"1806\")",
+      "y": 2.43,
+      "transit": "unknown",
+      "companions": "Charley Pollard",
+      "event": "[🎧] Sebastian Grayle",
+      "note": "Big Finish Main Range #030.",
+      "category": "audio",
+      "flags": [
+        "audio",
+        "eighth-timeline-B"
+      ],
+      "locationConfidence": "pass 5 split (fan wiki)",
+      "dateConfidence": "high",
+      "friends": "Charley Pollard",
+      "v2": {
+        "masterRow": "Eighth Doctor #243",
+        "masterGroup": "Eighth Doctor",
+        "media": "Audio",
+        "eighthTimeline": "B",
+        "eighthTimelineRule": "guide rule 2: Big Finish audio default B",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "BF-MR030"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Seasons of Fear (audio story) (wiki dump) | infobox setting: \"{{il|Singapore, 1930|Britain, 305, 1055 and 1806|The Time Vortex}}\" | Tardis-20261214093610.xml rev 3857166 | match: doctor+title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "Seasons of Fear (audio story) (wiki dump) | infobox setting segment | Tardis-20261214093610.xml rev 3857166",
+        "bandBasis": "gazetteer_v1: Home Counties: distance from London (Buckinghamshire)",
+        "splitFrom": "BF-MR030",
+        "notes": "Seasons of Fear is one story with several settings (wiki infobox, plot summary and the audio transcript agree): the Doctor and Charley are present in each, one beat per setting (all titled Seasons of Fear: brackets are not part of a title, The Dude 18 Dec 2026), per The Dude's rule of 20 Dec 2026 23:54. 19th century Buckinghamshire, the Hellfire Club and Grayle's house (wiki plot part three; the audio transcript says England 1806). Cast copied from the host beat and not scene-checked.",
+        "datePrecisionForced": "year",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placement": "deliberate",
+        "timelineBase": 284,
+        "timelineIndex": 8,
+        "btId": "BT-007326",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "mainlineOrder": 284,
       "storyId": "DW-03169"
     },
     {
@@ -17148,7 +17328,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 282,
+        "timelineBase": 285,
         "timelineIndex": 8,
         "btId": "BT-004252",
         "classes": {
@@ -17159,7 +17339,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 282,
+      "mainlineOrder": 285,
       "storyId": "DW-03170"
     },
     {
@@ -17205,7 +17385,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 283,
+        "timelineBase": 286,
         "timelineIndex": 8,
         "btId": "BT-004253",
         "classes": {
@@ -17216,7 +17396,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 283,
+      "mainlineOrder": 286,
       "storyId": "DW-03171"
     },
     {
@@ -17271,7 +17451,7 @@
         "monstersBasis": "whole story; page: Living Legend (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 284,
+        "timelineBase": 287,
         "timelineIndex": 8,
         "btId": "BT-004254",
         "classes": {
@@ -17282,7 +17462,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 284,
+      "mainlineOrder": 287,
       "storyId": "DW-03172"
     },
     {
@@ -17327,7 +17507,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 285,
+        "timelineBase": 288,
         "timelineIndex": 8,
         "btId": "BT-004255",
         "classes": {
@@ -17338,7 +17518,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 285,
+      "mainlineOrder": 288,
       "storyId": "DW-03173"
     },
     {
@@ -17384,7 +17564,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 286,
+        "timelineBase": 289,
         "timelineIndex": 8,
         "btId": "BT-003875",
         "classes": {
@@ -17394,7 +17574,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 286,
+      "mainlineOrder": 289,
       "storyId": "DW-02821"
     },
     {
@@ -17402,19 +17582,18 @@
       "era": "Short story • ST: History of Xmas",
       "title": "Be Good For Goodness's Sake",
       "location": "Alien world / space (unnamed)",
-      "year": 1994.0,
-      "yearLabel": "~1994 (inferred, not a story date)",
+      "year": 1987.98,
+      "yearLabel": "24 December 1987 CE (Tardis Wiki infobox setting: Illinois, 24 December 1987; story-level)",
       "y": 12.5,
       "transit": "vortex",
       "category": "short",
       "doctor": "8th Doctor",
       "locationConfidence": "lead only",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "medium",
       "flags": [
         "short",
         "transit-default-unverified",
         "keyword-lead",
-        "year-placeholder",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -17428,16 +17607,27 @@
         ],
         "locationStatus": "existing (lead only)",
         "locationSource": "first-pass P31-0987",
-        "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Living Legend\" and \"The End of the Beginning\" in the master order",
+        "dateStatus": "researched: one wiki page",
+        "dateSource": "Tardis Wiki infobox setting \"Illinois, 24 December 1987\" (single setting, one explicit year); replaces an interpolated date (The Dude 21 Dec 2026)",
+        "datePrecision": "day",
+        "dateBeforeCorrection": "1994.0 ~1994 (inferred, not a story date) (interpolated)",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.datePrecision",
+          "v2.dateBeforeCorrection",
+          "flags"
+        ],
         "masterOrderBeforeTimelineSplit": 249,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2005: from 2005, most likely B); fallback",
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 287,
+        "timelineBase": 290,
         "timelineIndex": 8,
         "btId": "BT-004256",
         "classes": {
@@ -17447,7 +17637,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 287,
+      "mainlineOrder": 290,
       "storyId": "DW-03174"
     },
     {
@@ -17491,7 +17681,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 288,
+        "timelineBase": 291,
         "timelineIndex": 8,
         "btId": "BT-004257",
         "classes": {
@@ -17501,7 +17691,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 288,
+      "mainlineOrder": 291,
       "storyId": "DW-03175"
     },
     {
@@ -17550,7 +17740,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 289,
+        "timelineBase": 292,
         "timelineIndex": 8,
         "btId": "BT-004258",
         "classes": {
@@ -17561,7 +17751,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 289,
+      "mainlineOrder": 292,
       "storyId": "DW-03176"
     },
     {
@@ -17606,7 +17796,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 290,
+        "timelineBase": 293,
         "timelineIndex": 8,
         "btId": "BT-004259",
         "classes": {
@@ -17617,7 +17807,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 290,
+      "mainlineOrder": 293,
       "storyId": "DW-03177"
     },
     {
@@ -17662,7 +17852,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 291,
+        "timelineBase": 294,
         "timelineIndex": 8,
         "btId": "BT-004260",
         "classes": {
@@ -17672,7 +17862,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 291,
+      "mainlineOrder": 294,
       "storyId": "DW-03178"
     },
     {
@@ -17716,7 +17906,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 292,
+        "timelineBase": 295,
         "timelineIndex": 8,
         "btId": "BT-004261",
         "classes": {
@@ -17726,7 +17916,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 292,
+      "mainlineOrder": 295,
       "storyId": "DW-03179"
     },
     {
@@ -17770,7 +17960,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 293,
+        "timelineBase": 296,
         "timelineIndex": 8,
         "btId": "BT-004262",
         "classes": {
@@ -17780,7 +17970,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 293,
+      "mainlineOrder": 296,
       "storyId": "DW-03180"
     },
     {
@@ -17827,7 +18017,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 294,
+        "timelineBase": 297,
         "timelineIndex": 8,
         "btId": "BT-002956",
         "classes": {
@@ -17838,7 +18028,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 294,
+      "mainlineOrder": 297,
       "storyId": "DW-02019"
     },
     {
@@ -17882,7 +18072,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 295,
+        "timelineBase": 298,
         "timelineIndex": 8,
         "btId": "BT-004263",
         "classes": {
@@ -17892,7 +18082,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 295,
+      "mainlineOrder": 298,
       "storyId": "DW-03181"
     },
     {
@@ -17937,7 +18127,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 296,
+        "timelineBase": 299,
         "timelineIndex": 8,
         "btId": "BT-004264",
         "classes": {
@@ -17948,7 +18138,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 296,
+      "mainlineOrder": 299,
       "storyId": "DW-03182"
     },
     {
@@ -17987,7 +18177,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 297,
+        "timelineBase": 300,
         "timelineIndex": 8,
         "btId": "BT-001738",
         "classes": {
@@ -17997,7 +18187,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 297,
+      "mainlineOrder": 300,
       "storyId": "DW-01022"
     },
     {
@@ -18043,7 +18233,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 298,
+        "timelineBase": 301,
         "timelineIndex": 8,
         "btId": "BT-004265",
         "classes": {
@@ -18055,7 +18245,7 @@
       },
       "friends": "Charley Pollard",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 298,
+      "mainlineOrder": 301,
       "storyId": "DW-03183"
     },
     {
@@ -18101,7 +18291,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 299,
+        "timelineBase": 302,
         "timelineIndex": 8,
         "btId": "BT-004266",
         "classes": {
@@ -18112,7 +18302,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 299,
+      "mainlineOrder": 302,
       "storyId": "DW-03184"
     },
     {
@@ -18153,7 +18343,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 300,
+        "timelineBase": 303,
         "timelineIndex": 8,
         "btId": "BT-000585",
         "classes": {
@@ -18164,7 +18354,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 300,
+      "mainlineOrder": 303,
       "storyId": "DW-00251"
     },
     {
@@ -18210,7 +18400,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 301,
+        "timelineBase": 304,
         "timelineIndex": 8,
         "btId": "BT-004267",
         "classes": {
@@ -18222,7 +18412,7 @@
       },
       "friends": "Charley Pollard; Romana I; Romana II",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 301,
+      "mainlineOrder": 304,
       "storyId": "DW-03185"
     },
     {
@@ -18268,7 +18458,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 302,
+        "timelineBase": 305,
         "timelineIndex": 8,
         "btId": "BT-004268",
         "classes": {
@@ -18280,7 +18470,7 @@
       },
       "monsters": "Time Lords; Vampires",
       "friends": "Brigadier Lethbridge-Stewart; K9 Mark II; Leela; Romana II",
-      "mainlineOrder": 302,
+      "mainlineOrder": 305,
       "storyId": "DW-03186"
     },
     {
@@ -18325,7 +18515,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 303,
+        "timelineBase": 306,
         "timelineIndex": 8,
         "btId": "BT-004269",
         "classes": {
@@ -18336,7 +18526,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 303,
+      "mainlineOrder": 306,
       "storyId": "DW-03187"
     },
     {
@@ -18381,7 +18571,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 304,
+        "timelineBase": 307,
         "timelineIndex": 8,
         "btId": "BT-004270",
         "classes": {
@@ -18392,7 +18582,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 304,
+      "mainlineOrder": 307,
       "storyId": "DW-03188"
     },
     {
@@ -18436,7 +18626,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 305,
+        "timelineBase": 308,
         "timelineIndex": 8,
         "btId": "BT-004271",
         "classes": {
@@ -18446,7 +18636,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 305,
+      "mainlineOrder": 308,
       "storyId": "DW-03189"
     },
     {
@@ -18496,7 +18686,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 306,
+        "timelineBase": 309,
         "timelineIndex": 8,
         "btId": "BT-004272",
         "classes": {
@@ -18507,7 +18697,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 306,
+      "mainlineOrder": 309,
       "storyId": "DW-03190"
     },
     {
@@ -18557,7 +18747,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 307,
+        "timelineBase": 310,
         "timelineIndex": 8,
         "btId": "BT-004273",
         "classes": {
@@ -18568,7 +18758,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 307,
+      "mainlineOrder": 310,
       "storyId": "DW-03191"
     },
     {
@@ -18616,7 +18806,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 308,
+        "timelineBase": 311,
         "timelineIndex": 8,
         "btId": "BT-004274",
         "classes": {
@@ -18626,7 +18816,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 308,
+      "mainlineOrder": 311,
       "storyId": "DW-03192"
     },
     {
@@ -18673,7 +18863,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 309,
+        "timelineBase": 312,
         "timelineIndex": 8,
         "btId": "BT-004275",
         "classes": {
@@ -18683,7 +18873,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 309,
+      "mainlineOrder": 312,
       "storyId": "DW-03193"
     },
     {
@@ -18728,7 +18918,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 310,
+        "timelineBase": 313,
         "timelineIndex": 8,
         "btId": "BT-004276",
         "classes": {
@@ -18739,7 +18929,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 310,
+      "mainlineOrder": 313,
       "storyId": "DW-03194"
     },
     {
@@ -18784,7 +18974,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 311,
+        "timelineBase": 314,
         "timelineIndex": 8,
         "btId": "BT-004277",
         "classes": {
@@ -18795,7 +18985,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 311,
+      "mainlineOrder": 314,
       "storyId": "DW-03195"
     },
     {
@@ -18841,7 +19031,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 312,
+        "timelineBase": 315,
         "timelineIndex": 8,
         "btId": "BT-004278",
         "classes": {
@@ -18854,7 +19044,7 @@
       "friends": "C'rizz; Charley Pollard",
       "foes": "Davros",
       "monsters": "Daleks",
-      "mainlineOrder": 312,
+      "mainlineOrder": 315,
       "storyId": "DW-03196"
     },
     {
@@ -18899,7 +19089,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 313,
+        "timelineBase": 316,
         "timelineIndex": 8,
         "btId": "BT-004279",
         "classes": {
@@ -18910,7 +19100,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 313,
+      "mainlineOrder": 316,
       "storyId": "DW-03197"
     },
     {
@@ -18952,7 +19142,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 314,
+        "timelineBase": 317,
         "timelineIndex": 8,
         "btId": "BT-004280",
         "classes": {
@@ -18962,7 +19152,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 314,
+      "mainlineOrder": 317,
       "storyId": "DW-03198"
     },
     {
@@ -19006,7 +19196,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 315,
+        "timelineBase": 318,
         "timelineIndex": 8,
         "btId": "BT-004281",
         "classes": {
@@ -19017,7 +19207,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 315,
+      "mainlineOrder": 318,
       "storyId": "DW-03199"
     },
     {
@@ -19067,7 +19257,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 316,
+        "timelineBase": 319,
         "timelineIndex": 8,
         "btId": "BT-004282",
         "classes": {
@@ -19078,7 +19268,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 316,
+      "mainlineOrder": 319,
       "storyId": "DW-03200"
     },
     {
@@ -19121,7 +19311,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 317,
+        "timelineBase": 320,
         "timelineIndex": 8,
         "btId": "BT-004283",
         "classes": {
@@ -19131,7 +19321,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 317,
+      "mainlineOrder": 320,
       "storyId": "DW-03201"
     },
     {
@@ -19178,7 +19368,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 318,
+        "timelineBase": 321,
         "timelineIndex": 8,
         "btId": "BT-004284",
         "classes": {
@@ -19188,7 +19378,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 318,
+      "mainlineOrder": 321,
       "storyId": "DW-03202"
     },
     {
@@ -19235,7 +19425,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 319,
+        "timelineBase": 322,
         "timelineIndex": 8,
         "btId": "BT-004285",
         "classes": {
@@ -19245,7 +19435,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 319,
+      "mainlineOrder": 322,
       "storyId": "DW-03203"
     },
     {
@@ -19293,7 +19483,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 320,
+        "timelineBase": 323,
         "timelineIndex": 8,
         "btId": "BT-003008",
         "classes": {
@@ -19303,7 +19493,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 320,
+      "mainlineOrder": 323,
       "storyId": "DW-02061"
     },
     {
@@ -19348,7 +19538,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 321,
+        "timelineBase": 324,
         "timelineIndex": 8,
         "btId": "BT-003003",
         "classes": {
@@ -19358,7 +19548,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 321,
+      "mainlineOrder": 324,
       "storyId": "DW-02060"
     },
     {
@@ -19402,7 +19592,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 322,
+        "timelineBase": 325,
         "timelineIndex": 8,
         "btId": "BT-004286",
         "classes": {
@@ -19413,7 +19603,7 @@
         }
       },
       "monsters": "Sontarans; Rutans",
-      "mainlineOrder": 322,
+      "mainlineOrder": 325,
       "storyId": "DW-03204"
     },
     {
@@ -19462,7 +19652,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 323,
+        "timelineBase": 326,
         "timelineIndex": 8,
         "btId": "BT-001196",
         "classes": {
@@ -19473,7 +19663,7 @@
         }
       },
       "monsters": "Sontarans; Rutans",
-      "mainlineOrder": 323,
+      "mainlineOrder": 326,
       "storyId": "DW-00589"
     },
     {
@@ -19518,7 +19708,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 324,
+        "timelineBase": 327,
         "timelineIndex": 8,
         "btId": "BT-004287",
         "classes": {
@@ -19530,7 +19720,7 @@
       },
       "friends": "C'rizz; Charley Pollard",
       "monsters": "Sontarans; Rutans",
-      "mainlineOrder": 324,
+      "mainlineOrder": 327,
       "storyId": "DW-03205"
     },
     {
@@ -19576,7 +19766,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 325,
+        "timelineBase": 328,
         "timelineIndex": 8,
         "btId": "BT-004288",
         "classes": {
@@ -19587,7 +19777,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 325,
+      "mainlineOrder": 328,
       "storyId": "DW-03206"
     },
     {
@@ -19632,7 +19822,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 326,
+        "timelineBase": 329,
         "timelineIndex": 8,
         "btId": "BT-004289",
         "classes": {
@@ -19643,7 +19833,7 @@
         }
       },
       "friends": "C'rizz; Charley Pollard",
-      "mainlineOrder": 326,
+      "mainlineOrder": 329,
       "storyId": "DW-03207"
     },
     {
@@ -19694,7 +19884,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 327,
+        "timelineBase": 330,
         "timelineIndex": 8,
         "btId": "BT-003353",
         "classes": {
@@ -19706,7 +19896,7 @@
       },
       "friends": "Charley Pollard",
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 327,
+      "mainlineOrder": 330,
       "storyId": "DW-02357"
     },
     {
@@ -19757,7 +19947,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 328,
+        "timelineBase": 331,
         "timelineIndex": 8,
         "btId": "BT-003803",
         "classes": {
@@ -19767,7 +19957,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 328,
+      "mainlineOrder": 331,
       "storyId": "DW-02764"
     },
     {
@@ -19813,7 +20003,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 329,
+        "timelineBase": 332,
         "timelineIndex": 8,
         "btId": "BT-003165",
         "classes": {
@@ -19823,7 +20013,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 329,
+      "mainlineOrder": 332,
       "storyId": "DW-02196"
     },
     {
@@ -19872,7 +20062,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 330,
+        "timelineBase": 333,
         "timelineIndex": 8,
         "btId": "BT-000902",
         "classes": {
@@ -19882,7 +20072,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 330,
+      "mainlineOrder": 333,
       "storyId": "DW-00386"
     },
     {
@@ -19929,7 +20119,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 331,
+        "timelineBase": 334,
         "timelineIndex": 8,
         "btId": "BT-000903",
         "classes": {
@@ -19939,7 +20129,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 331,
+      "mainlineOrder": 334,
       "storyId": "DW-00386"
     },
     {
@@ -19983,7 +20173,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 332,
+        "timelineBase": 335,
         "timelineIndex": 8,
         "btId": "BT-004290",
         "classes": {
@@ -19993,7 +20183,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 332,
+      "mainlineOrder": 335,
       "storyId": "DW-03208"
     },
     {
@@ -20035,7 +20225,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 333,
+        "timelineBase": 336,
         "timelineIndex": 8,
         "btId": "BT-001856",
         "classes": {
@@ -20046,7 +20236,7 @@
         }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 333,
+      "mainlineOrder": 336,
       "storyId": "DW-01110"
     },
     {
@@ -20094,7 +20284,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 334,
+        "timelineBase": 337,
         "timelineIndex": 8,
         "btId": "BT-004291",
         "classes": {
@@ -20104,7 +20294,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 334,
+      "mainlineOrder": 337,
       "storyId": "DW-03209"
     },
     {
@@ -20149,7 +20339,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 335,
+        "timelineBase": 338,
         "timelineIndex": 8,
         "btId": "BT-004292",
         "classes": {
@@ -20159,7 +20349,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 335,
+      "mainlineOrder": 338,
       "storyId": "DW-03210"
     },
     {
@@ -20204,7 +20394,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 336,
+        "timelineBase": 339,
         "timelineIndex": 8,
         "btId": "BT-004293",
         "classes": {
@@ -20215,7 +20405,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 336,
+      "mainlineOrder": 339,
       "storyId": "DW-03211"
     },
     {
@@ -20260,7 +20450,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 337,
+        "timelineBase": 340,
         "timelineIndex": 8,
         "btId": "BT-004294",
         "classes": {
@@ -20270,7 +20460,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 337,
+      "mainlineOrder": 340,
       "storyId": "DW-03212"
     },
     {
@@ -20313,7 +20503,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 338,
+        "timelineBase": 341,
         "timelineIndex": 8,
         "btId": "BT-004295",
         "classes": {
@@ -20323,7 +20513,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 338,
+      "mainlineOrder": 341,
       "storyId": "DW-03213"
     },
     {
@@ -20366,7 +20556,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 339,
+        "timelineBase": 342,
         "timelineIndex": 8,
         "btId": "BT-004296",
         "classes": {
@@ -20376,7 +20566,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 339,
+      "mainlineOrder": 342,
       "storyId": "DW-03214"
     },
     {
@@ -20420,7 +20610,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 340,
+        "timelineBase": 343,
         "timelineIndex": 8,
         "btId": "BT-004297",
         "classes": {
@@ -20430,7 +20620,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 340,
+      "mainlineOrder": 343,
       "storyId": "DW-03215"
     },
     {
@@ -20481,7 +20671,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 341,
+        "timelineBase": 344,
         "timelineIndex": 8,
         "btId": "BT-004298",
         "classes": {
@@ -20492,7 +20682,7 @@
         }
       },
       "monsters": "Cybermen; Cyberleader; Time Lords",
-      "mainlineOrder": 341,
+      "mainlineOrder": 344,
       "storyId": "DW-03216"
     },
     {
@@ -20536,7 +20726,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 342,
+        "timelineBase": 345,
         "timelineIndex": 8,
         "btId": "BT-004299",
         "classes": {
@@ -20547,7 +20737,7 @@
         }
       },
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 342,
+      "mainlineOrder": 345,
       "storyId": "DW-03217"
     },
     {
@@ -20592,7 +20782,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 343,
+        "timelineBase": 346,
         "timelineIndex": 8,
         "btId": "BT-004300",
         "classes": {
@@ -20602,7 +20792,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 343,
+      "mainlineOrder": 346,
       "storyId": "DW-03218"
     },
     {
@@ -20646,7 +20836,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 344,
+        "timelineBase": 347,
         "timelineIndex": 8,
         "btId": "BT-004301",
         "classes": {
@@ -20656,7 +20846,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 344,
+      "mainlineOrder": 347,
       "storyId": "DW-03219"
     },
     {
@@ -20704,7 +20894,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 345,
+        "timelineBase": 348,
         "timelineIndex": 8,
         "btId": "BT-001995",
         "classes": {
@@ -20715,7 +20905,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 345,
+      "mainlineOrder": 348,
       "storyId": "DW-01226"
     },
     {
@@ -20763,7 +20953,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 346,
+        "timelineBase": 349,
         "timelineIndex": 8,
         "btId": "BT-004302",
         "classes": {
@@ -20773,7 +20963,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 346,
+      "mainlineOrder": 349,
       "storyId": "DW-03220"
     },
     {
@@ -20818,7 +21008,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 347,
+        "timelineBase": 350,
         "timelineIndex": 8,
         "btId": "BT-003004",
         "classes": {
@@ -20828,7 +21018,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 347,
+      "mainlineOrder": 350,
       "storyId": "DW-02060"
     },
     {
@@ -20872,7 +21062,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 348,
+        "timelineBase": 351,
         "timelineIndex": 8,
         "btId": "BT-004303",
         "classes": {
@@ -20882,7 +21072,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 348,
+      "mainlineOrder": 351,
       "storyId": "DW-03221"
     },
     {
@@ -20922,7 +21112,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 349,
+        "timelineBase": 352,
         "timelineIndex": 8,
         "btId": "BT-004304",
         "classes": {
@@ -20933,7 +21123,7 @@
         }
       },
       "friends": "Charley Pollard",
-      "mainlineOrder": 349,
+      "mainlineOrder": 352,
       "storyId": "DW-03222"
     },
     {
@@ -20979,7 +21169,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 350,
+        "timelineBase": 353,
         "timelineIndex": 8,
         "btId": "BT-004305",
         "classes": {
@@ -20989,7 +21179,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 350,
+      "mainlineOrder": 353,
       "storyId": "DW-03223"
     },
     {
@@ -21037,7 +21227,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 351,
+        "timelineBase": 354,
         "timelineIndex": 8,
         "btId": "BT-004306",
         "classes": {
@@ -21047,7 +21237,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 351,
+      "mainlineOrder": 354,
       "storyId": "DW-03224"
     },
     {
@@ -21095,7 +21285,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 352,
+        "timelineBase": 355,
         "timelineIndex": 8,
         "btId": "BT-004307",
         "classes": {
@@ -21106,7 +21296,7 @@
         }
       },
       "monsters": "Nestene",
-      "mainlineOrder": 352,
+      "mainlineOrder": 355,
       "storyId": "DW-03225"
     },
     {
@@ -21151,7 +21341,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 353,
+        "timelineBase": 356,
         "timelineIndex": 8,
         "btId": "BT-004308",
         "classes": {
@@ -21161,7 +21351,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 353,
+      "mainlineOrder": 356,
       "storyId": "DW-03226"
     },
     {
@@ -21205,7 +21395,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 354,
+        "timelineBase": 357,
         "timelineIndex": 8,
         "btId": "BT-004309",
         "classes": {
@@ -21215,7 +21405,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 354,
+      "mainlineOrder": 357,
       "storyId": "DW-03227"
     },
     {
@@ -21260,7 +21450,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 355,
+        "timelineBase": 358,
         "timelineIndex": 8,
         "btId": "BT-004310",
         "classes": {
@@ -21270,7 +21460,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 355,
+      "mainlineOrder": 358,
       "storyId": "DW-03228"
     },
     {
@@ -21315,7 +21505,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 356,
+        "timelineBase": 359,
         "timelineIndex": 8,
         "btId": "BT-004311",
         "classes": {
@@ -21325,7 +21515,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 356,
+      "mainlineOrder": 359,
       "storyId": "DW-03229"
     },
     {
@@ -21364,7 +21554,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 357,
+        "timelineBase": 360,
         "timelineIndex": 8,
         "btId": "BT-004312",
         "classes": {
@@ -21374,7 +21564,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 357,
+      "mainlineOrder": 360,
       "storyId": "DW-03230"
     },
     {
@@ -21421,7 +21611,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 358,
+        "timelineBase": 361,
         "timelineIndex": 8,
         "btId": "BT-004313",
         "classes": {
@@ -21431,7 +21621,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 358,
+      "mainlineOrder": 361,
       "storyId": "DW-03231"
     },
     {
@@ -21475,7 +21665,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 359,
+        "timelineBase": 362,
         "timelineIndex": 8,
         "btId": "BT-004314",
         "classes": {
@@ -21486,7 +21676,7 @@
         }
       },
       "monsters": "Zygons",
-      "mainlineOrder": 359,
+      "mainlineOrder": 362,
       "storyId": "DW-03232"
     },
     {
@@ -21535,7 +21725,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 360,
+        "timelineBase": 363,
         "timelineIndex": 8,
         "btId": "BT-004315",
         "classes": {
@@ -21545,7 +21735,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 360,
+      "mainlineOrder": 363,
       "storyId": "DW-03233"
     },
     {
@@ -21589,7 +21779,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 361,
+        "timelineBase": 364,
         "timelineIndex": 8,
         "btId": "BT-004316",
         "classes": {
@@ -21599,7 +21789,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 361,
+      "mainlineOrder": 364,
       "storyId": "DW-03234"
     },
     {
@@ -21648,7 +21838,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 362,
+        "timelineBase": 365,
         "timelineIndex": 8,
         "btId": "BT-004317",
         "classes": {
@@ -21658,7 +21848,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 362,
+      "mainlineOrder": 365,
       "storyId": "DW-03235"
     },
     {
@@ -21707,7 +21897,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 363,
+        "timelineBase": 366,
         "timelineIndex": 8,
         "btId": "BT-004318",
         "classes": {
@@ -21717,7 +21907,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 363,
+      "mainlineOrder": 366,
       "storyId": "DW-03236"
     },
     {
@@ -21762,7 +21952,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 364,
+        "timelineBase": 367,
         "timelineIndex": 8,
         "btId": "BT-004319",
         "classes": {
@@ -21772,7 +21962,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 364,
+      "mainlineOrder": 367,
       "storyId": "DW-03237"
     },
     {
@@ -21819,7 +22009,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 365,
+        "timelineBase": 368,
         "timelineIndex": 8,
         "btId": "BT-004320",
         "classes": {
@@ -21829,7 +22019,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 365,
+      "mainlineOrder": 368,
       "storyId": "DW-03238"
     },
     {
@@ -21873,7 +22063,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 366,
+        "timelineBase": 369,
         "timelineIndex": 8,
         "btId": "BT-004321",
         "classes": {
@@ -21883,7 +22073,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 366,
+      "mainlineOrder": 369,
       "storyId": "DW-03239"
     },
     {
@@ -21927,7 +22117,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 367,
+        "timelineBase": 370,
         "timelineIndex": 8,
         "btId": "BT-004322",
         "classes": {
@@ -21937,7 +22127,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 367,
+      "mainlineOrder": 370,
       "storyId": "DW-03240"
     },
     {
@@ -21980,7 +22170,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 368,
+        "timelineBase": 371,
         "timelineIndex": 8,
         "btId": "BT-004323",
         "classes": {
@@ -21990,7 +22180,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 368,
+      "mainlineOrder": 371,
       "storyId": "DW-03241"
     },
     {
@@ -22035,7 +22225,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 369,
+        "timelineBase": 372,
         "timelineIndex": 8,
         "btId": "BT-004324",
         "classes": {
@@ -22045,7 +22235,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 369,
+      "mainlineOrder": 372,
       "storyId": "DW-03242"
     },
     {
@@ -22089,7 +22279,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 370,
+        "timelineBase": 373,
         "timelineIndex": 8,
         "btId": "BT-004325",
         "classes": {
@@ -22100,7 +22290,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 370,
+      "mainlineOrder": 373,
       "storyId": "DW-03243"
     },
     {
@@ -22144,7 +22334,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 371,
+        "timelineBase": 374,
         "timelineIndex": 8,
         "btId": "BT-004326",
         "classes": {
@@ -22154,7 +22344,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 371,
+      "mainlineOrder": 374,
       "storyId": "DW-03244"
     },
     {
@@ -22202,7 +22392,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 372,
+        "timelineBase": 375,
         "timelineIndex": 8,
         "btId": "BT-004327",
         "classes": {
@@ -22212,7 +22402,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 372,
+      "mainlineOrder": 375,
       "storyId": "DW-03245"
     },
     {
@@ -22255,7 +22445,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 373,
+        "timelineBase": 376,
         "timelineIndex": 8,
         "btId": "BT-004328",
         "classes": {
@@ -22265,7 +22455,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 373,
+      "mainlineOrder": 376,
       "storyId": "DW-03246"
     },
     {
@@ -22312,7 +22502,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 374,
+        "timelineBase": 377,
         "timelineIndex": 8,
         "btId": "BT-004329",
         "classes": {
@@ -22322,7 +22512,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 374,
+      "mainlineOrder": 377,
       "storyId": "DW-03247"
     },
     {
@@ -22373,7 +22563,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 375,
+        "timelineBase": 378,
         "timelineIndex": 8,
         "btId": "BT-004330",
         "classes": {
@@ -22386,7 +22576,7 @@
       "monsters": "Daleks",
       "friends": "Susan Foreman",
       "companions": "Susan Foreman",
-      "mainlineOrder": 375,
+      "mainlineOrder": 378,
       "storyId": "DW-03248"
     },
     {
@@ -22431,7 +22621,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 376,
+        "timelineBase": 379,
         "timelineIndex": 8,
         "btId": "BT-004331",
         "classes": {
@@ -22441,7 +22631,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 376,
+      "mainlineOrder": 379,
       "storyId": "DW-03249"
     },
     {
@@ -22489,7 +22679,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 377,
+        "timelineBase": 380,
         "timelineIndex": 8,
         "btId": "BT-004332",
         "classes": {
@@ -22499,7 +22689,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 377,
+      "mainlineOrder": 380,
       "storyId": "DW-03250"
     },
     {
@@ -22546,7 +22736,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 378,
+        "timelineBase": 381,
         "timelineIndex": 8,
         "btId": "BT-004333",
         "classes": {
@@ -22556,7 +22746,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 378,
+      "mainlineOrder": 381,
       "storyId": "DW-03251"
     },
     {
@@ -22599,7 +22789,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 379,
+        "timelineBase": 382,
         "timelineIndex": 8,
         "btId": "BT-004334",
         "classes": {
@@ -22609,7 +22799,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 379,
+      "mainlineOrder": 382,
       "storyId": "DW-03252"
     },
     {
@@ -22657,7 +22847,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 380,
+        "timelineBase": 383,
         "timelineIndex": 8,
         "btId": "BT-004335",
         "classes": {
@@ -22667,7 +22857,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 380,
+      "mainlineOrder": 383,
       "storyId": "DW-03253"
     },
     {
@@ -22711,7 +22901,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 381,
+        "timelineBase": 384,
         "timelineIndex": 8,
         "btId": "BT-004336",
         "classes": {
@@ -22721,7 +22911,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 381,
+      "mainlineOrder": 384,
       "storyId": "DW-03254"
     },
     {
@@ -22765,7 +22955,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 382,
+        "timelineBase": 385,
         "timelineIndex": 8,
         "btId": "BT-004337",
         "classes": {
@@ -22775,7 +22965,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 382,
+      "mainlineOrder": 385,
       "storyId": "DW-03255"
     },
     {
@@ -22813,7 +23003,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 383,
+        "timelineBase": 386,
         "timelineIndex": 8,
         "btId": "BT-004338",
         "classes": {
@@ -22823,7 +23013,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 383,
+      "mainlineOrder": 386,
       "storyId": "DW-03256"
     },
     {
@@ -22863,7 +23053,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 384,
+        "timelineBase": 387,
         "timelineIndex": 8,
         "btId": "BT-000619",
         "classes": {
@@ -22873,7 +23063,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 384,
+      "mainlineOrder": 387,
       "storyId": "DW-00265"
     },
     {
@@ -22923,7 +23113,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 385,
+        "timelineBase": 388,
         "timelineIndex": 8,
         "btId": "BT-002876",
         "classes": {
@@ -22934,7 +23124,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 385,
+      "mainlineOrder": 388,
       "storyId": "DW-01954"
     },
     {
@@ -22977,7 +23167,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 386,
+        "timelineBase": 389,
         "timelineIndex": 8,
         "btId": "BT-004339",
         "classes": {
@@ -22987,7 +23177,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 386,
+      "mainlineOrder": 389,
       "storyId": "DW-03257"
     },
     {
@@ -23034,7 +23224,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 387,
+        "timelineBase": 390,
         "timelineIndex": 8,
         "btId": "BT-004340",
         "classes": {
@@ -23044,7 +23234,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 387,
+      "mainlineOrder": 390,
       "storyId": "DW-03258"
     },
     {
@@ -23087,7 +23277,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 388,
+        "timelineBase": 391,
         "timelineIndex": 8,
         "btId": "BT-004341",
         "classes": {
@@ -23097,7 +23287,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 388,
+      "mainlineOrder": 391,
       "storyId": "DW-03259"
     },
     {
@@ -23149,7 +23339,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 389,
+        "timelineBase": 392,
         "timelineIndex": 8,
         "btId": "BT-004342",
         "classes": {
@@ -23162,7 +23352,7 @@
       "monsters": "Daleks; Time Lords",
       "friends": "Molly O'Sullivan",
       "companions": "Molly O'Sullivan",
-      "mainlineOrder": 389,
+      "mainlineOrder": 392,
       "storyId": "DW-03260"
     },
     {
@@ -23205,7 +23395,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 390,
+        "timelineBase": 393,
         "timelineIndex": 8,
         "btId": "BT-007320",
         "classes": {
@@ -23215,7 +23405,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 390,
+      "mainlineOrder": 393,
       "storyId": "DW-03261"
     },
     {
@@ -23258,7 +23448,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 391,
+        "timelineBase": 394,
         "timelineIndex": 8,
         "btId": "BT-004343",
         "classes": {
@@ -23268,7 +23458,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 391,
+      "mainlineOrder": 394,
       "storyId": "DW-03261"
     },
     {
@@ -23311,7 +23501,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 392,
+        "timelineBase": 395,
         "timelineIndex": 8,
         "btId": "BT-007321",
         "classes": {
@@ -23321,7 +23511,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 392,
+      "mainlineOrder": 395,
       "storyId": "DW-03261"
     },
     {
@@ -23364,7 +23554,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 393,
+        "timelineBase": 396,
         "timelineIndex": 8,
         "btId": "BT-007322",
         "classes": {
@@ -23374,7 +23564,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 393,
+      "mainlineOrder": 396,
       "storyId": "DW-03261"
     },
     {
@@ -23417,7 +23607,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 394,
+        "timelineBase": 397,
         "timelineIndex": 8,
         "btId": "BT-007323",
         "classes": {
@@ -23427,7 +23617,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 394,
+      "mainlineOrder": 397,
       "storyId": "DW-03261"
     },
     {
@@ -23481,7 +23671,7 @@
           "v2.dateBeforeCorrection"
         ],
         "placement": "deliberate",
-        "timelineBase": 395,
+        "timelineBase": 398,
         "timelineIndex": 8,
         "btId": "BT-004344",
         "classes": {
@@ -23494,7 +23684,7 @@
       "monsters": "Daleks; Time Lords",
       "friends": "Molly O'Sullivan",
       "companions": "Molly O'Sullivan",
-      "mainlineOrder": 395,
+      "mainlineOrder": 398,
       "storyId": "DW-03262"
     },
     {
@@ -23538,7 +23728,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 396,
+        "timelineBase": 399,
         "timelineIndex": 8,
         "btId": "BT-004345",
         "classes": {
@@ -23551,7 +23741,7 @@
       "monsters": "Daleks",
       "friends": "Molly O'Sullivan",
       "companions": "Molly O'Sullivan",
-      "mainlineOrder": 396,
+      "mainlineOrder": 399,
       "storyId": "DW-03263"
     },
     {
@@ -23597,7 +23787,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 397,
+        "timelineBase": 400,
         "timelineIndex": 8,
         "btId": "BT-004346",
         "classes": {
@@ -23608,7 +23798,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 397,
+      "mainlineOrder": 400,
       "storyId": "DW-03264"
     },
     {
@@ -23667,7 +23857,7 @@
           "v2.dateBeforeCorrection"
         ],
         "placement": "default",
-        "timelineBase": 398,
+        "timelineBase": 401,
         "timelineIndex": 8,
         "btId": "BT-004347",
         "classes": {
@@ -23678,7 +23868,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 398,
+      "mainlineOrder": 401,
       "storyId": "DW-03264"
     },
     {
@@ -23728,7 +23918,7 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 399,
+        "timelineBase": 402,
         "timelineIndex": 8,
         "btId": "BT-004348",
         "classes": {
@@ -23738,7 +23928,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 399,
+      "mainlineOrder": 402,
       "storyId": "DW-03264"
     },
     {
@@ -23793,7 +23983,7 @@
           "v2.datePrecision"
         ],
         "placement": "default",
-        "timelineBase": 400,
+        "timelineBase": 403,
         "timelineIndex": 8,
         "btId": "BT-004349",
         "classes": {
@@ -23804,7 +23994,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 400,
+      "mainlineOrder": 403,
       "storyId": "DW-03264"
     },
     {
@@ -23860,7 +24050,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 401,
+        "timelineBase": 404,
         "timelineIndex": 8,
         "btId": "BT-001990",
         "classes": {
@@ -23870,7 +24060,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 401,
+      "mainlineOrder": 404,
       "storyId": "DW-01222"
     },
     {
@@ -23930,7 +24120,7 @@
         ],
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 402,
+        "timelineBase": 405,
         "timelineIndex": 8,
         "btId": "BT-004350",
         "classes": {
@@ -23942,7 +24132,7 @@
       },
       "friends": "Molly O'Sullivan",
       "companions": "Molly O'Sullivan",
-      "mainlineOrder": 402,
+      "mainlineOrder": 405,
       "storyId": "DW-03265"
     },
     {
@@ -23992,7 +24182,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 403,
+        "timelineBase": 406,
         "timelineIndex": 8,
         "btId": "BT-004351",
         "classes": {
@@ -24004,7 +24194,7 @@
       },
       "friends": "Liv Chenka; Molly O'Sullivan",
       "companions": "Liv Chenka; Molly O'Sullivan",
-      "mainlineOrder": 403,
+      "mainlineOrder": 406,
       "storyId": "DW-03266"
     },
     {
@@ -24054,7 +24244,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 404,
+        "timelineBase": 407,
         "timelineIndex": 8,
         "btId": "BT-004352",
         "classes": {
@@ -24067,7 +24257,7 @@
       "monsters": "Daleks",
       "friends": "Liv Chenka; Molly O'Sullivan",
       "companions": "Liv Chenka; Molly O'Sullivan",
-      "mainlineOrder": 404,
+      "mainlineOrder": 407,
       "storyId": "DW-03267"
     },
     {
@@ -24113,7 +24303,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 405,
+        "timelineBase": 408,
         "timelineIndex": 8,
         "btId": "BT-004353",
         "classes": {
@@ -24124,7 +24314,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 405,
+      "mainlineOrder": 408,
       "storyId": "DW-03268"
     },
     {
@@ -24175,7 +24365,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 406,
+        "timelineBase": 409,
         "timelineIndex": 8,
         "btId": "BT-004354",
         "classes": {
@@ -24185,7 +24375,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 406,
+      "mainlineOrder": 409,
       "storyId": "DW-03269"
     },
     {
@@ -24230,7 +24420,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 407,
+        "timelineBase": 410,
         "timelineIndex": 8,
         "btId": "BT-004355",
         "classes": {
@@ -24240,7 +24430,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 407,
+      "mainlineOrder": 410,
       "storyId": "DW-03270"
     },
     {
@@ -24285,7 +24475,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 408,
+        "timelineBase": 411,
         "timelineIndex": 8,
         "btId": "BT-004356",
         "classes": {
@@ -24295,7 +24485,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 408,
+      "mainlineOrder": 411,
       "storyId": "DW-03271"
     },
     {
@@ -24340,7 +24530,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 409,
+        "timelineBase": 412,
         "timelineIndex": 8,
         "btId": "BT-004357",
         "classes": {
@@ -24350,7 +24540,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 409,
+      "mainlineOrder": 412,
       "storyId": "DW-03272"
     },
     {
@@ -24394,7 +24584,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 410,
+        "timelineBase": 413,
         "timelineIndex": 8,
         "btId": "BT-004358",
         "classes": {
@@ -24405,7 +24595,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 410,
+      "mainlineOrder": 413,
       "storyId": "DW-03273"
     },
     {
@@ -24455,7 +24645,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 411,
+        "timelineBase": 414,
         "timelineIndex": 8,
         "btId": "BT-004359",
         "classes": {
@@ -24468,7 +24658,7 @@
       "friends": "Liv Chenka",
       "foes": "The Master / Missy",
       "monsters": "Daleks",
-      "mainlineOrder": 411,
+      "mainlineOrder": 414,
       "storyId": "DW-03274"
     },
     {
@@ -24513,7 +24703,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 412,
+        "timelineBase": 415,
         "timelineIndex": 8,
         "btId": "BT-004360",
         "classes": {
@@ -24526,7 +24716,7 @@
       "friends": "Liv Chenka",
       "foes": "The Master / Missy",
       "monsters": "Daleks; Sontarans",
-      "mainlineOrder": 412,
+      "mainlineOrder": 415,
       "storyId": "DW-03275"
     },
     {
@@ -24575,7 +24765,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 413,
+        "timelineBase": 416,
         "timelineIndex": 8,
         "btId": "BT-004361",
         "classes": {
@@ -24587,7 +24777,7 @@
       },
       "friends": "Liv Chenka; Molly O'Sullivan",
       "monsters": "Daleks",
-      "mainlineOrder": 413,
+      "mainlineOrder": 416,
       "storyId": "DW-03276"
     },
     {
@@ -24638,7 +24828,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 414,
+        "timelineBase": 417,
         "timelineIndex": 8,
         "btId": "BT-004013",
         "classes": {
@@ -24649,7 +24839,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 414,
+      "mainlineOrder": 417,
       "storyId": "DW-02952"
     },
     {
@@ -24698,7 +24888,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 415,
+        "timelineBase": 418,
         "timelineIndex": 8,
         "btId": "BT-004362",
         "classes": {
@@ -24709,7 +24899,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 415,
+      "mainlineOrder": 418,
       "storyId": "DW-03277"
     },
     {
@@ -24758,7 +24948,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 416,
+        "timelineBase": 419,
         "timelineIndex": 8,
         "btId": "BT-004363",
         "classes": {
@@ -24770,7 +24960,7 @@
       },
       "friends": "Liv Chenka; Helen Sinclair",
       "companions": "Helen Sinclair",
-      "mainlineOrder": 416,
+      "mainlineOrder": 419,
       "storyId": "DW-03278"
     },
     {
@@ -24815,7 +25005,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 417,
+        "timelineBase": 420,
         "timelineIndex": 8,
         "btId": "BT-004364",
         "classes": {
@@ -24827,7 +25017,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Time Lords",
-      "mainlineOrder": 417,
+      "mainlineOrder": 420,
       "storyId": "DW-03279"
     },
     {
@@ -24873,7 +25063,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 418,
+        "timelineBase": 421,
         "timelineIndex": 8,
         "btId": "BT-004365",
         "classes": {
@@ -24883,7 +25073,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 418,
+      "mainlineOrder": 421,
       "storyId": "DW-03280"
     },
     {
@@ -24929,7 +25119,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 419,
+        "timelineBase": 422,
         "timelineIndex": 8,
         "btId": "BT-004366",
         "classes": {
@@ -24940,7 +25130,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 419,
+      "mainlineOrder": 422,
       "storyId": "DW-03281"
     },
     {
@@ -24987,7 +25177,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 420,
+        "timelineBase": 423,
         "timelineIndex": 8,
         "btId": "BT-004367",
         "classes": {
@@ -24997,7 +25187,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 420,
+      "mainlineOrder": 423,
       "storyId": "DW-03282"
     },
     {
@@ -25046,7 +25236,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 421,
+        "timelineBase": 424,
         "timelineIndex": 8,
         "btId": "BT-004368",
         "classes": {
@@ -25057,7 +25247,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 421,
+      "mainlineOrder": 424,
       "storyId": "DW-03283"
     },
     {
@@ -25100,7 +25290,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 422,
+        "timelineBase": 425,
         "timelineIndex": 8,
         "btId": "BT-004369",
         "classes": {
@@ -25110,7 +25300,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 422,
+      "mainlineOrder": 425,
       "storyId": "DW-03284"
     },
     {
@@ -25161,7 +25351,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 423,
+        "timelineBase": 426,
         "timelineIndex": 8,
         "btId": "BT-004370",
         "classes": {
@@ -25171,7 +25361,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 423,
+      "mainlineOrder": 426,
       "storyId": "DW-03285"
     },
     {
@@ -25216,7 +25406,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 424,
+        "timelineBase": 427,
         "timelineIndex": 8,
         "btId": "BT-004371",
         "classes": {
@@ -25226,7 +25416,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 424,
+      "mainlineOrder": 427,
       "storyId": "DW-03286"
     },
     {
@@ -25271,7 +25461,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 425,
+        "timelineBase": 428,
         "timelineIndex": 8,
         "btId": "BT-004372",
         "classes": {
@@ -25281,7 +25471,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 425,
+      "mainlineOrder": 428,
       "storyId": "DW-03287"
     },
     {
@@ -25327,7 +25517,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 426,
+        "timelineBase": 429,
         "timelineIndex": 8,
         "btId": "BT-004373",
         "classes": {
@@ -25338,7 +25528,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 426,
+      "mainlineOrder": 429,
       "storyId": "DW-03288"
     },
     {
@@ -25393,7 +25583,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 427,
+        "timelineBase": 430,
         "timelineIndex": 8,
         "btId": "BT-004374",
         "classes": {
@@ -25405,7 +25595,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Time Lords",
-      "mainlineOrder": 427,
+      "mainlineOrder": 430,
       "storyId": "DW-03289"
     },
     {
@@ -25453,7 +25643,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 428,
+        "timelineBase": 431,
         "timelineIndex": 8,
         "btId": "BT-004375",
         "classes": {
@@ -25466,7 +25656,7 @@
       "friends": "Liv Chenka",
       "foes": "The Monk",
       "monsters": "Weeping Angels; Time Lords",
-      "mainlineOrder": 428,
+      "mainlineOrder": 431,
       "storyId": "DW-03290"
     },
     {
@@ -25512,7 +25702,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 429,
+        "timelineBase": 432,
         "timelineIndex": 8,
         "btId": "BT-004376",
         "classes": {
@@ -25524,7 +25714,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Time Lords",
-      "mainlineOrder": 429,
+      "mainlineOrder": 432,
       "storyId": "DW-03291"
     },
     {
@@ -25569,7 +25759,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 430,
+        "timelineBase": 433,
         "timelineIndex": 8,
         "btId": "BT-004377",
         "classes": {
@@ -25579,7 +25769,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 430,
+      "mainlineOrder": 433,
       "storyId": "DW-03292"
     },
     {
@@ -25624,7 +25814,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 431,
+        "timelineBase": 434,
         "timelineIndex": 8,
         "btId": "BT-004378",
         "classes": {
@@ -25634,7 +25824,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 431,
+      "mainlineOrder": 434,
       "storyId": "DW-03293"
     },
     {
@@ -25679,7 +25869,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 432,
+        "timelineBase": 435,
         "timelineIndex": 8,
         "btId": "BT-004379",
         "classes": {
@@ -25689,7 +25879,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 432,
+      "mainlineOrder": 435,
       "storyId": "DW-03294"
     },
     {
@@ -25733,7 +25923,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 433,
+        "timelineBase": 436,
         "timelineIndex": 8,
         "btId": "BT-004380",
         "classes": {
@@ -25743,7 +25933,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 433,
+      "mainlineOrder": 436,
       "storyId": "DW-03295"
     },
     {
@@ -25787,7 +25977,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 434,
+        "timelineBase": 437,
         "timelineIndex": 8,
         "btId": "BT-004381",
         "classes": {
@@ -25797,7 +25987,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 434,
+      "mainlineOrder": 437,
       "storyId": "DW-03296"
     },
     {
@@ -25836,7 +26026,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 435,
+        "timelineBase": 438,
         "timelineIndex": 8,
         "btId": "BT-004382",
         "classes": {
@@ -25846,7 +26036,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 435,
+      "mainlineOrder": 438,
       "storyId": "DW-03297"
     },
     {
@@ -25895,7 +26085,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 436,
+        "timelineBase": 439,
         "timelineIndex": 8,
         "btId": "BT-004383",
         "classes": {
@@ -25905,7 +26095,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 436,
+      "mainlineOrder": 439,
       "storyId": "DW-03298"
     },
     {
@@ -25950,7 +26140,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 437,
+        "timelineBase": 440,
         "timelineIndex": 8,
         "btId": "BT-004384",
         "classes": {
@@ -25960,7 +26150,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 437,
+      "mainlineOrder": 440,
       "storyId": "DW-03299"
     },
     {
@@ -26004,7 +26194,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 438,
+        "timelineBase": 441,
         "timelineIndex": 8,
         "btId": "BT-004385",
         "classes": {
@@ -26014,7 +26204,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 438,
+      "mainlineOrder": 441,
       "storyId": "DW-03300"
     },
     {
@@ -26053,7 +26243,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 439,
+        "timelineBase": 442,
         "timelineIndex": 8,
         "btId": "BT-004386",
         "classes": {
@@ -26063,7 +26253,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 439,
+      "mainlineOrder": 442,
       "storyId": "DW-03301"
     },
     {
@@ -26112,7 +26302,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 440,
+        "timelineBase": 443,
         "timelineIndex": 8,
         "btId": "BT-004387",
         "classes": {
@@ -26122,7 +26312,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 440,
+      "mainlineOrder": 443,
       "storyId": "DW-03302"
     },
     {
@@ -26167,7 +26357,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 441,
+        "timelineBase": 444,
         "timelineIndex": 8,
         "btId": "BT-004388",
         "classes": {
@@ -26177,7 +26367,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 441,
+      "mainlineOrder": 444,
       "storyId": "DW-03303"
     },
     {
@@ -26221,7 +26411,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 442,
+        "timelineBase": 445,
         "timelineIndex": 8,
         "btId": "BT-004389",
         "classes": {
@@ -26231,7 +26421,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 442,
+      "mainlineOrder": 445,
       "storyId": "DW-03304"
     },
     {
@@ -26277,7 +26467,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 443,
+        "timelineBase": 446,
         "timelineIndex": 8,
         "btId": "BT-004390",
         "classes": {
@@ -26289,7 +26479,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Time Lords",
-      "mainlineOrder": 443,
+      "mainlineOrder": 446,
       "storyId": "DW-03305"
     },
     {
@@ -26336,7 +26526,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 444,
+        "timelineBase": 447,
         "timelineIndex": 8,
         "btId": "BT-004391",
         "classes": {
@@ -26347,7 +26537,7 @@
         }
       },
       "friends": "Charley Pollard; Liv Chenka",
-      "mainlineOrder": 444,
+      "mainlineOrder": 447,
       "storyId": "DW-03306"
     },
     {
@@ -26396,7 +26586,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 445,
+        "timelineBase": 448,
         "timelineIndex": 8,
         "btId": "BT-004392",
         "classes": {
@@ -26407,7 +26597,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 445,
+      "mainlineOrder": 448,
       "storyId": "DW-03307"
     },
     {
@@ -26451,7 +26641,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 446,
+        "timelineBase": 449,
         "timelineIndex": 8,
         "btId": "BT-004393",
         "classes": {
@@ -26461,7 +26651,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 446,
+      "mainlineOrder": 449,
       "storyId": "DW-03308"
     },
     {
@@ -26505,7 +26695,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 447,
+        "timelineBase": 450,
         "timelineIndex": 8,
         "btId": "BT-004394",
         "classes": {
@@ -26515,7 +26705,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 447,
+      "mainlineOrder": 450,
       "storyId": "DW-03309"
     },
     {
@@ -26564,7 +26754,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 448,
+        "timelineBase": 451,
         "timelineIndex": 8,
         "btId": "BT-004395",
         "classes": {
@@ -26575,7 +26765,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 448,
+      "mainlineOrder": 451,
       "storyId": "DW-03310"
     },
     {
@@ -26624,7 +26814,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 449,
+        "timelineBase": 452,
         "timelineIndex": 8,
         "btId": "BT-004396",
         "classes": {
@@ -26635,7 +26825,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 449,
+      "mainlineOrder": 452,
       "storyId": "DW-03311"
     },
     {
@@ -26684,7 +26874,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 450,
+        "timelineBase": 453,
         "timelineIndex": 8,
         "btId": "BT-004397",
         "classes": {
@@ -26694,7 +26884,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 450,
+      "mainlineOrder": 453,
       "storyId": "DW-03312"
     },
     {
@@ -26739,7 +26929,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 451,
+        "timelineBase": 454,
         "timelineIndex": 8,
         "btId": "BT-004399",
         "classes": {
@@ -26749,7 +26939,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 451,
+      "mainlineOrder": 454,
       "storyId": "DW-03313"
     },
     {
@@ -26794,7 +26984,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 452,
+        "timelineBase": 455,
         "timelineIndex": 8,
         "btId": "BT-004400",
         "classes": {
@@ -26804,7 +26994,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 452,
+      "mainlineOrder": 455,
       "storyId": "DW-03314"
     },
     {
@@ -26850,7 +27040,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 453,
+        "timelineBase": 456,
         "timelineIndex": 8,
         "btId": "BT-004401",
         "classes": {
@@ -26861,7 +27051,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 453,
+      "mainlineOrder": 456,
       "storyId": "DW-03315"
     },
     {
@@ -26903,7 +27093,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 454,
+        "timelineBase": 457,
         "timelineIndex": 8,
         "btId": "BT-004402",
         "classes": {
@@ -26915,7 +27105,7 @@
       },
       "monsters": "Daleks; Time Lords; Vampires",
       "foes": "Sutekh",
-      "mainlineOrder": 454,
+      "mainlineOrder": 457,
       "storyId": "DW-03316"
     },
     {
@@ -26960,7 +27150,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 455,
+        "timelineBase": 458,
         "timelineIndex": 8,
         "btId": "BT-004406",
         "classes": {
@@ -26971,7 +27161,7 @@
         }
       },
       "friends": "Brigadier Lethbridge-Stewart",
-      "mainlineOrder": 455,
+      "mainlineOrder": 458,
       "storyId": "DW-03317"
     },
     {
@@ -27016,7 +27206,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 456,
+        "timelineBase": 459,
         "timelineIndex": 8,
         "btId": "BT-004407",
         "classes": {
@@ -27027,7 +27217,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 456,
+      "mainlineOrder": 459,
       "storyId": "DW-03318"
     },
     {
@@ -27073,7 +27263,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 457,
+        "timelineBase": 460,
         "timelineIndex": 8,
         "btId": "BT-004408",
         "classes": {
@@ -27084,7 +27274,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 457,
+      "mainlineOrder": 460,
       "storyId": "DW-03319"
     },
     {
@@ -27134,7 +27324,7 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 458,
+        "timelineBase": 461,
         "timelineIndex": 8,
         "btId": "BT-004409",
         "classes": {
@@ -27144,7 +27334,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 458,
+      "mainlineOrder": 461,
       "storyId": "DW-03319"
     },
     {
@@ -27191,7 +27381,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 459,
+        "timelineBase": 462,
         "timelineIndex": 8,
         "btId": "BT-004410",
         "classes": {
@@ -27203,7 +27393,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Judoon",
-      "mainlineOrder": 459,
+      "mainlineOrder": 462,
       "storyId": "DW-03320"
     },
     {
@@ -27248,7 +27438,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 460,
+        "timelineBase": 463,
         "timelineIndex": 8,
         "btId": "BT-004411",
         "classes": {
@@ -27259,7 +27449,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 460,
+      "mainlineOrder": 463,
       "storyId": "DW-03321"
     },
     {
@@ -27305,7 +27495,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 461,
+        "timelineBase": 464,
         "timelineIndex": 8,
         "btId": "BT-004412",
         "classes": {
@@ -27316,7 +27506,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 461,
+      "mainlineOrder": 464,
       "storyId": "DW-03322"
     },
     {
@@ -27362,7 +27552,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 462,
+        "timelineBase": 465,
         "timelineIndex": 8,
         "btId": "BT-004413",
         "classes": {
@@ -27373,7 +27563,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 462,
+      "mainlineOrder": 465,
       "storyId": "DW-03323"
     },
     {
@@ -27424,7 +27614,7 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 463,
+        "timelineBase": 466,
         "timelineIndex": 8,
         "btId": "BT-004414",
         "classes": {
@@ -27435,7 +27625,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 463,
+      "mainlineOrder": 466,
       "storyId": "DW-03324"
     },
     {
@@ -27482,7 +27672,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 464,
+        "timelineBase": 467,
         "timelineIndex": 8,
         "btId": "BT-004416",
         "classes": {
@@ -27493,7 +27683,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 464,
+      "mainlineOrder": 467,
       "storyId": "DW-03325"
     },
     {
@@ -27539,7 +27729,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 465,
+        "timelineBase": 468,
         "timelineIndex": 8,
         "btId": "BT-004417",
         "classes": {
@@ -27549,7 +27739,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 465,
+      "mainlineOrder": 468,
       "storyId": "DW-03326"
     },
     {
@@ -27592,7 +27782,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 466,
+        "timelineBase": 469,
         "timelineIndex": 8,
         "btId": "BT-004418",
         "classes": {
@@ -27602,7 +27792,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 466,
+      "mainlineOrder": 469,
       "storyId": "DW-03327"
     },
     {
@@ -27648,7 +27838,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 467,
+        "timelineBase": 470,
         "timelineIndex": 8,
         "btId": "BT-004419",
         "classes": {
@@ -27659,7 +27849,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 467,
+      "mainlineOrder": 470,
       "storyId": "DW-03328"
     },
     {
@@ -27703,7 +27893,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 468,
+        "timelineBase": 471,
         "timelineIndex": 8,
         "btId": "BT-004420",
         "classes": {
@@ -27714,7 +27904,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 468,
+      "mainlineOrder": 471,
       "storyId": "DW-03329"
     },
     {
@@ -27757,7 +27947,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 469,
+        "timelineBase": 472,
         "timelineIndex": 8,
         "btId": "BT-004421",
         "classes": {
@@ -27767,7 +27957,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 469,
+      "mainlineOrder": 472,
       "storyId": "DW-03330"
     },
     {
@@ -27811,7 +28001,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 470,
+        "timelineBase": 473,
         "timelineIndex": 8,
         "btId": "BT-004422",
         "classes": {
@@ -27822,7 +28012,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 470,
+      "mainlineOrder": 473,
       "storyId": "DW-03331"
     },
     {
@@ -27873,7 +28063,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 471,
+        "timelineBase": 474,
         "timelineIndex": 8,
         "btId": "BT-004423",
         "classes": {
@@ -27884,7 +28074,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 471,
+      "mainlineOrder": 474,
       "storyId": "DW-03332"
     },
     {
@@ -27927,7 +28117,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 472,
+        "timelineBase": 475,
         "timelineIndex": 8,
         "btId": "BT-004425",
         "classes": {
@@ -27937,7 +28127,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 472,
+      "mainlineOrder": 475,
       "storyId": "DW-03333"
     },
     {
@@ -27980,7 +28170,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 473,
+        "timelineBase": 476,
         "timelineIndex": 8,
         "btId": "BT-004426",
         "classes": {
@@ -27990,7 +28180,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 473,
+      "mainlineOrder": 476,
       "storyId": "DW-03334"
     },
     {
@@ -28033,7 +28223,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 474,
+        "timelineBase": 477,
         "timelineIndex": 8,
         "btId": "BT-004427",
         "classes": {
@@ -28043,7 +28233,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 474,
+      "mainlineOrder": 477,
       "storyId": "DW-03335"
     },
     {
@@ -28089,7 +28279,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 475,
+        "timelineBase": 478,
         "timelineIndex": 8,
         "btId": "BT-004428",
         "classes": {
@@ -28100,7 +28290,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 475,
+      "mainlineOrder": 478,
       "storyId": "DW-03336"
     },
     {
@@ -28143,7 +28333,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 476,
+        "timelineBase": 479,
         "timelineIndex": 8,
         "btId": "BT-004429",
         "classes": {
@@ -28153,7 +28343,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 476,
+      "mainlineOrder": 479,
       "storyId": "DW-03337"
     },
     {
@@ -28197,7 +28387,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 477,
+        "timelineBase": 480,
         "timelineIndex": 8,
         "btId": "BT-004430",
         "classes": {
@@ -28207,7 +28397,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 477,
+      "mainlineOrder": 480,
       "storyId": "DW-03338"
     },
     {
@@ -28252,7 +28442,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 478,
+        "timelineBase": 481,
         "timelineIndex": 8,
         "btId": "BT-004431",
         "classes": {
@@ -28262,7 +28452,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 478,
+      "mainlineOrder": 481,
       "storyId": "DW-03339"
     },
     {
@@ -28305,7 +28495,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 479,
+        "timelineBase": 482,
         "timelineIndex": 8,
         "btId": "BT-004432",
         "classes": {
@@ -28315,7 +28505,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 479,
+      "mainlineOrder": 482,
       "storyId": "DW-03340"
     },
     {
@@ -28358,7 +28548,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 480,
+        "timelineBase": 483,
         "timelineIndex": 8,
         "btId": "BT-004433",
         "classes": {
@@ -28368,7 +28558,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 480,
+      "mainlineOrder": 483,
       "storyId": "DW-03341"
     },
     {
@@ -28411,7 +28601,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 481,
+        "timelineBase": 484,
         "timelineIndex": 8,
         "btId": "BT-004434",
         "classes": {
@@ -28421,7 +28611,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 481,
+      "mainlineOrder": 484,
       "storyId": "DW-03342"
     },
     {
@@ -28466,7 +28656,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 482,
+        "timelineBase": 485,
         "timelineIndex": 8,
         "btId": "BT-004435",
         "classes": {
@@ -28478,7 +28668,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 482,
+      "mainlineOrder": 485,
       "storyId": "DW-03343"
     },
     {
@@ -28529,7 +28719,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 483,
+        "timelineBase": 486,
         "timelineIndex": 8,
         "btId": "BT-004436",
         "classes": {
@@ -28540,7 +28730,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 483,
+      "mainlineOrder": 486,
       "storyId": "DW-03344"
     },
     {
@@ -28586,7 +28776,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 484,
+        "timelineBase": 487,
         "timelineIndex": 8,
         "btId": "BT-004437",
         "classes": {
@@ -28596,7 +28786,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 484,
+      "mainlineOrder": 487,
       "storyId": "DW-03344"
     },
     {
@@ -28640,7 +28830,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 485,
+        "timelineBase": 488,
         "timelineIndex": 8,
         "btId": "BT-004438",
         "classes": {
@@ -28651,7 +28841,7 @@
         }
       },
       "monsters": "Daleks; Sontarans",
-      "mainlineOrder": 485,
+      "mainlineOrder": 488,
       "storyId": "DW-03345"
     },
     {
@@ -28698,7 +28888,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 486,
+        "timelineBase": 489,
         "timelineIndex": 8,
         "btId": "BT-004439",
         "classes": {
@@ -28709,7 +28899,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 486,
+      "mainlineOrder": 489,
       "storyId": "DW-03346"
     },
     {
@@ -28756,7 +28946,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 487,
+        "timelineBase": 490,
         "timelineIndex": 8,
         "btId": "BT-004440",
         "classes": {
@@ -28768,7 +28958,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Daleks",
-      "mainlineOrder": 487,
+      "mainlineOrder": 490,
       "storyId": "DW-03347"
     },
     {
@@ -28814,7 +29004,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 488,
+        "timelineBase": 491,
         "timelineIndex": 8,
         "btId": "BT-004441",
         "classes": {
@@ -28826,7 +29016,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Time Lords",
-      "mainlineOrder": 488,
+      "mainlineOrder": 491,
       "storyId": "DW-03348"
     },
     {
@@ -28872,7 +29062,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 489,
+        "timelineBase": 492,
         "timelineIndex": 8,
         "btId": "BT-004442",
         "classes": {
@@ -28884,7 +29074,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Vampires",
-      "mainlineOrder": 489,
+      "mainlineOrder": 492,
       "storyId": "DW-03349"
     },
     {
@@ -28930,7 +29120,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 490,
+        "timelineBase": 493,
         "timelineIndex": 8,
         "btId": "BT-004443",
         "classes": {
@@ -28942,7 +29132,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 490,
+      "mainlineOrder": 493,
       "storyId": "DW-03350"
     },
     {
@@ -28987,7 +29177,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 491,
+        "timelineBase": 494,
         "timelineIndex": 8,
         "btId": "BT-004444",
         "classes": {
@@ -28998,7 +29188,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 491,
+      "mainlineOrder": 494,
       "storyId": "DW-03351"
     },
     {
@@ -29047,7 +29237,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 492,
+        "timelineBase": 495,
         "timelineIndex": 8,
         "btId": "BT-004445",
         "classes": {
@@ -29058,7 +29248,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 492,
+      "mainlineOrder": 495,
       "storyId": "DW-03352"
     },
     {
@@ -29103,7 +29293,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 493,
+        "timelineBase": 496,
         "timelineIndex": 8,
         "btId": "BT-004446",
         "classes": {
@@ -29114,7 +29304,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 493,
+      "mainlineOrder": 496,
       "storyId": "DW-03353"
     },
     {
@@ -29159,7 +29349,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 494,
+        "timelineBase": 497,
         "timelineIndex": 8,
         "btId": "BT-004447",
         "classes": {
@@ -29170,7 +29360,7 @@
         }
       },
       "friends": "Liv Chenka",
-      "mainlineOrder": 494,
+      "mainlineOrder": 497,
       "storyId": "DW-03354"
     },
     {
@@ -29215,7 +29405,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 495,
+        "timelineBase": 498,
         "timelineIndex": 8,
         "btId": "BT-004448",
         "classes": {
@@ -29227,7 +29417,7 @@
       },
       "friends": "Liv Chenka",
       "monsters": "Zygons",
-      "mainlineOrder": 495,
+      "mainlineOrder": 498,
       "storyId": "DW-03355"
     },
     {
@@ -29271,7 +29461,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 496,
+        "timelineBase": 499,
         "timelineIndex": 8,
         "btId": "BT-004449",
         "classes": {
@@ -29281,7 +29471,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 496,
+      "mainlineOrder": 499,
       "storyId": "DW-03356"
     },
     {
@@ -29327,7 +29517,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 497,
+        "timelineBase": 500,
         "timelineIndex": 8,
         "btId": "BT-004450",
         "classes": {
@@ -29338,7 +29528,7 @@
         }
       },
       "monsters": "Ice Warriors",
-      "mainlineOrder": 497,
+      "mainlineOrder": 500,
       "storyId": "DW-03357"
     },
     {
@@ -29346,19 +29536,18 @@
       "era": "Audio • Paternoster Gang: Trespassers 1.3",
       "title": "Till Death Us Do Part",
       "location": "London",
-      "year": 1895.25,
-      "yearLabel": "~1895.25 (PLACED: Paternoster Gang order from Talons +2 years (1892.5); wiki 1889/1890/1890s are within ten years so the bearing wins; plotting proxy, not a story date)",
+      "year": 1890,
+      "yearLabel": "1890 CE (Tardis Wiki infobox setting: London, 1890; story-level)",
       "y": 1.44,
       "transit": "vortex",
       "category": "audio",
       "doctor": "8th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "ruling",
+      "dateConfidence": "medium",
       "flags": [
         "audio",
         "transit-default-unverified",
         "placeholder-location",
-        "year-placeholder",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -29372,27 +29561,35 @@
         ],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Till Death Us Do Part (audio story) (wiki dump) | level 4 | infobox setting: \"London, 1890\"; Tardis-20261214093610.xml rev 3859833; match: title+media",
-        "dateStatus": "interpolated",
-        "dateSource": "The Dude ruling 16 Dec 2026 (Paternoster bearing)",
+        "dateStatus": "researched: one wiki page",
+        "dateSource": "Tardis Wiki infobox setting \"London, 1890\" (single setting, one explicit year); replaces an interpolated date (The Dude 21 Dec 2026)",
         "bandBasis": "same place as 183 sourced beat(s) already placed (median y of the main band; 168 of 183 in that band)",
         "notes": "wiki page \"Till Death Us Do Part (audio story)\" (Tardis-20261214093610.xml rev 3859833); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); wiki page \"Till Death Us Do Part (audio story)\" (Tardis-20261214093610.xml rev 3859833); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
-        "dateBeforeCorrection": "1890.5 1890 CE (Tardis Wiki dump infobox setting: \"London, 1890\"; story-level, scene not checked)",
+        "dateBeforeCorrection": "1895.25 ~1895.25 (PLACED: Paternoster Gang order from Talons +2 years (1892.5); wiki 1889/1890/1890s are within ten years so the bearing wins; plotting proxy, not a story date) (interpolated)",
+        "datePrecision": "year",
         "corrected": [
           "year",
           "yearLabel",
           "dateConfidence",
           "v2.dateStatus",
           "v2.dateSource",
-          "v2.dateBeforeCorrection"
+          "v2.dateBeforeCorrection",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.datePrecision",
+          "v2.dateBeforeCorrection",
+          "flags"
         ],
         "masterOrderBeforeTimelineSplit": 458,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 2: Big Finish audio default B",
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
+        "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 498,
+        "timelineBase": 501,
         "timelineIndex": 8,
         "btId": "BT-004451",
         "classes": {
@@ -29402,7 +29599,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 498,
+      "mainlineOrder": 501,
       "storyId": "DW-03358"
     },
     {
@@ -29446,7 +29643,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 499,
+        "timelineBase": 502,
         "timelineIndex": 8,
         "btId": "BT-004452",
         "classes": {
@@ -29456,7 +29653,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 499,
+      "mainlineOrder": 502,
       "storyId": "DW-03359"
     },
     {
@@ -29508,7 +29705,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 500,
+        "timelineBase": 503,
         "timelineIndex": 8,
         "btId": "BT-003931",
         "classes": {
@@ -29519,7 +29716,7 @@
         }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 500,
+      "mainlineOrder": 503,
       "storyId": "DW-02875"
     },
     {
@@ -29563,7 +29760,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 501,
+        "timelineBase": 504,
         "timelineIndex": 8,
         "btId": "BT-004453",
         "classes": {
@@ -29573,7 +29770,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 501,
+      "mainlineOrder": 504,
       "storyId": "DW-03360"
     },
     {
@@ -29617,7 +29814,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 502,
+        "timelineBase": 505,
         "timelineIndex": 8,
         "btId": "BT-004454",
         "classes": {
@@ -29627,7 +29824,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 502,
+      "mainlineOrder": 505,
       "storyId": "DW-03361"
     },
     {
@@ -29671,7 +29868,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 503,
+        "timelineBase": 506,
         "timelineIndex": 8,
         "btId": "BT-004455",
         "classes": {
@@ -29681,7 +29878,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 503,
+      "mainlineOrder": 506,
       "storyId": "DW-03362"
     },
     {
@@ -29726,7 +29923,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 504,
+        "timelineBase": 507,
         "timelineIndex": 8,
         "btId": "BT-004456",
         "classes": {
@@ -29737,7 +29934,7 @@
         }
       },
       "friends": "Romana I",
-      "mainlineOrder": 504,
+      "mainlineOrder": 507,
       "storyId": "DW-03363"
     },
     {
@@ -29782,7 +29979,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 505,
+        "timelineBase": 508,
         "timelineIndex": 8,
         "btId": "BT-004457",
         "classes": {
@@ -29792,7 +29989,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 505,
+      "mainlineOrder": 508,
       "storyId": "DW-03364"
     },
     {
@@ -29841,7 +30038,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 506,
+        "timelineBase": 509,
         "timelineIndex": 8,
         "btId": "BT-004458",
         "classes": {
@@ -29851,7 +30048,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 506,
+      "mainlineOrder": 509,
       "storyId": "DW-03365"
     },
     {
@@ -29895,7 +30092,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 507,
+        "timelineBase": 510,
         "timelineIndex": 8,
         "btId": "BT-004459",
         "classes": {
@@ -29905,7 +30102,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 507,
+      "mainlineOrder": 510,
       "storyId": "DW-03366"
     },
     {
@@ -29951,7 +30148,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 508,
+        "timelineBase": 511,
         "timelineIndex": 8,
         "btId": "BT-004460",
         "classes": {
@@ -29961,7 +30158,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 508,
+      "mainlineOrder": 511,
       "storyId": "DW-03367"
     },
     {
@@ -30004,7 +30201,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 509,
+        "timelineBase": 512,
         "timelineIndex": 8,
         "btId": "BT-004464",
         "classes": {
@@ -30014,7 +30211,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 509,
+      "mainlineOrder": 512,
       "storyId": "DW-03368"
     },
     {
@@ -30060,7 +30257,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 510,
+        "timelineBase": 513,
         "timelineIndex": 8,
         "btId": "BT-001301",
         "classes": {
@@ -30071,7 +30268,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 510,
+      "mainlineOrder": 513,
       "storyId": "DW-00661"
     },
     {
@@ -30120,7 +30317,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 511,
+        "timelineBase": 514,
         "timelineIndex": 8,
         "btId": "BT-000742",
         "classes": {
@@ -30130,7 +30327,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 511,
+      "mainlineOrder": 514,
       "storyId": "DW-00335"
     },
     {
@@ -30178,7 +30375,7 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 512,
+        "timelineBase": 515,
         "timelineIndex": 8,
         "btId": "BT-000743",
         "classes": {
@@ -30189,7 +30386,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 512,
+      "mainlineOrder": 515,
       "storyId": "DW-00335"
     },
     {
@@ -30234,7 +30431,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 513,
+        "timelineBase": 516,
         "timelineIndex": 8,
         "btId": "BT-004465",
         "classes": {
@@ -30244,7 +30441,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 513,
+      "mainlineOrder": 516,
       "storyId": "DW-03369"
     },
     {
@@ -30289,7 +30486,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 514,
+        "timelineBase": 517,
         "timelineIndex": 8,
         "btId": "BT-004466",
         "classes": {
@@ -30299,7 +30496,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 514,
+      "mainlineOrder": 517,
       "storyId": "DW-03370"
     },
     {
@@ -30345,7 +30542,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 515,
+        "timelineBase": 518,
         "timelineIndex": 8,
         "btId": "BT-004467",
         "classes": {
@@ -30355,7 +30552,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 515,
+      "mainlineOrder": 518,
       "storyId": "DW-03371"
     },
     {
@@ -30410,7 +30607,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 516,
+        "timelineBase": 519,
         "timelineIndex": 8,
         "btId": "BT-004471",
         "classes": {
@@ -30420,7 +30617,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 516,
+      "mainlineOrder": 519,
       "storyId": "DW-03372"
     },
     {
@@ -30471,7 +30668,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 517,
+        "timelineBase": 520,
         "timelineIndex": 8,
         "btId": "BT-004472",
         "classes": {
@@ -30482,7 +30679,7 @@
         }
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 517,
+      "mainlineOrder": 520,
       "storyId": "DW-03372"
     },
     {
@@ -30536,7 +30733,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 518,
+        "timelineBase": 521,
         "timelineIndex": 8,
         "btId": "BT-004475",
         "classes": {
@@ -30546,7 +30743,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 518,
+      "mainlineOrder": 521,
       "storyId": "DW-03373"
     },
     {
@@ -30595,7 +30792,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 519,
+        "timelineBase": 522,
         "timelineIndex": 8,
         "btId": "BT-004476",
         "classes": {
@@ -30605,7 +30802,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 519,
+      "mainlineOrder": 522,
       "storyId": "DW-03374"
     },
     {
@@ -30650,7 +30847,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 520,
+        "timelineBase": 523,
         "timelineIndex": 8,
         "btId": "BT-004477",
         "classes": {
@@ -30660,7 +30857,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 520,
+      "mainlineOrder": 523,
       "storyId": "DW-03374"
     },
     {
@@ -30706,7 +30903,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 521,
+        "timelineBase": 524,
         "timelineIndex": 8,
         "btId": "BT-004479",
         "classes": {
@@ -30717,7 +30914,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 521,
+      "mainlineOrder": 524,
       "storyId": "DW-03375"
     },
     {
@@ -30766,7 +30963,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 522,
+        "timelineBase": 525,
         "timelineIndex": 8,
         "btId": "BT-004480",
         "classes": {
@@ -30777,7 +30974,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 522,
+      "mainlineOrder": 525,
       "storyId": "DW-03376"
     },
     {
@@ -30825,7 +31022,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 523,
+        "timelineBase": 526,
         "timelineIndex": 8,
         "btId": "BT-004481",
         "classes": {
@@ -30836,7 +31033,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 523,
+      "mainlineOrder": 526,
       "storyId": "DW-03377"
     },
     {
@@ -30885,7 +31082,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 524,
+        "timelineBase": 527,
         "timelineIndex": 8,
         "btId": "BT-004484",
         "classes": {
@@ -30895,7 +31092,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 524,
+      "mainlineOrder": 527,
       "storyId": "DW-03378"
     },
     {
@@ -30944,7 +31141,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 525,
+        "timelineBase": 528,
         "timelineIndex": 8,
         "btId": "BT-004485",
         "classes": {
@@ -30955,7 +31152,7 @@
         }
       },
       "monsters": "Daleks; Vampires",
-      "mainlineOrder": 525,
+      "mainlineOrder": 528,
       "storyId": "DW-03378"
     },
     {
@@ -31000,7 +31197,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 526,
+        "timelineBase": 529,
         "timelineIndex": 8,
         "btId": "BT-004489",
         "classes": {
@@ -31011,7 +31208,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 526,
+      "mainlineOrder": 529,
       "storyId": "DW-03379"
     },
     {
@@ -31057,7 +31254,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 527,
+        "timelineBase": 530,
         "timelineIndex": 8,
         "btId": "BT-004490",
         "classes": {
@@ -31067,7 +31264,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 527,
+      "mainlineOrder": 530,
       "storyId": "DW-03380"
     },
     {
@@ -31126,7 +31323,7 @@
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
         "multiDoctorStory": true,
-        "timelineBase": 528,
+        "timelineBase": 531,
         "timelineIndex": 8,
         "orderRating": "high",
         "btId": "BT-000775",
@@ -31138,7 +31335,7 @@
         }
       },
       "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 528,
+      "mainlineOrder": 531,
       "storyId": "DW-00339"
     },
     {
@@ -31196,7 +31393,7 @@
         "placement": "deliberate",
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 529,
+        "timelineBase": 532,
         "timelineIndex": 8,
         "orderRating": "high",
         "btId": "BT-000776",
@@ -31208,7 +31405,7 @@
         }
       },
       "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 529,
+      "mainlineOrder": 532,
       "storyId": "DW-00339"
     },
     {
@@ -31256,7 +31453,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 530,
+        "timelineBase": 533,
         "timelineIndex": 8,
         "btId": "BT-004491",
         "classes": {
@@ -31266,7 +31463,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 530,
+      "mainlineOrder": 533,
       "storyId": "DW-03381"
     },
     {
@@ -31316,7 +31513,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 531,
+        "timelineBase": 534,
         "timelineIndex": 8,
         "btId": "BT-004492",
         "classes": {
@@ -31326,7 +31523,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 531,
+      "mainlineOrder": 534,
       "storyId": "DW-03382"
     },
     {
@@ -31371,7 +31568,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 532,
+        "timelineBase": 535,
         "timelineIndex": 8,
         "btId": "BT-004493",
         "classes": {
@@ -31382,7 +31579,7 @@
         }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 532,
+      "mainlineOrder": 535,
       "storyId": "DW-03383"
     },
     {
@@ -31427,7 +31624,7 @@
         "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 534,
+        "timelineBase": 537,
         "timelineIndex": 8,
         "btId": "BT-004494",
         "classes": {
@@ -31437,7 +31634,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 534,
+      "mainlineOrder": 537,
       "storyId": "DW-03384"
     },
     {
@@ -31486,7 +31683,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 535,
+        "timelineBase": 538,
         "timelineIndex": 8,
         "btId": "BT-004495",
         "classes": {
@@ -31497,7 +31694,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 535,
+      "mainlineOrder": 538,
       "storyId": "DW-03385"
     },
     {
@@ -31539,7 +31736,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 536,
+        "timelineBase": 539,
         "timelineIndex": 8,
         "btId": "BT-000941",
         "classes": {
@@ -31549,7 +31746,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 536,
+      "mainlineOrder": 539,
       "storyId": "DW-00394"
     },
     {
@@ -31598,7 +31795,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 537,
+        "timelineBase": 540,
         "timelineIndex": 8,
         "btId": "BT-000235",
         "classes": {
@@ -31608,7 +31805,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 537,
+      "mainlineOrder": 540,
       "storyId": "DW-00076"
     },
     {
@@ -31658,7 +31855,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 538,
+        "timelineBase": 541,
         "timelineIndex": 8,
         "btId": "BT-004209",
         "classes": {
@@ -31669,7 +31866,7 @@
         }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 538,
+      "mainlineOrder": 541,
       "storyId": "DW-03127"
     },
     {
@@ -31719,7 +31916,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 539,
+        "timelineBase": 542,
         "timelineIndex": 8,
         "btId": "BT-004496",
         "classes": {
@@ -31729,7 +31926,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 539,
+      "mainlineOrder": 542,
       "storyId": "DW-03386"
     },
     {
@@ -31772,7 +31969,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 540,
+        "timelineBase": 543,
         "timelineIndex": 8,
         "btId": "BT-004497",
         "classes": {
@@ -31782,7 +31979,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 540,
+      "mainlineOrder": 543,
       "storyId": "DW-03387"
     },
     {
@@ -31825,7 +32022,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 541,
+        "timelineBase": 544,
         "timelineIndex": 8,
         "btId": "BT-004498",
         "classes": {
@@ -31835,7 +32032,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 541,
+      "mainlineOrder": 544,
       "storyId": "DW-03388"
     },
     {
@@ -31878,7 +32075,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 542,
+        "timelineBase": 545,
         "timelineIndex": 8,
         "btId": "BT-004499",
         "classes": {
@@ -31888,7 +32085,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 542,
+      "mainlineOrder": 545,
       "storyId": "DW-03389"
     },
     {
@@ -31932,7 +32129,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 543,
+        "timelineBase": 546,
         "timelineIndex": 8,
         "btId": "BT-004500",
         "classes": {
@@ -31942,7 +32139,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 543,
+      "mainlineOrder": 546,
       "storyId": "DW-03390"
     },
     {
@@ -31995,7 +32192,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 544,
+        "timelineBase": 547,
         "timelineIndex": 8,
         "btId": "BT-004501",
         "classes": {
@@ -32006,7 +32203,7 @@
         }
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 544,
+      "mainlineOrder": 547,
       "storyId": "DW-03391"
     },
     {
@@ -32052,7 +32249,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 545,
+        "timelineBase": 548,
         "timelineIndex": 8,
         "btId": "BT-004502",
         "classes": {
@@ -32063,7 +32260,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 545,
+      "mainlineOrder": 548,
       "storyId": "DW-03392"
     },
     {
@@ -32113,7 +32310,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 546,
+        "timelineBase": 549,
         "timelineIndex": 8,
         "btId": "BT-004503",
         "classes": {
@@ -32123,7 +32320,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 546,
+      "mainlineOrder": 549,
       "storyId": "DW-03393"
     },
     {
@@ -32168,7 +32365,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 547,
+        "timelineBase": 550,
         "timelineIndex": 8,
         "btId": "BT-004504",
         "classes": {
@@ -32178,7 +32375,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 547,
+      "mainlineOrder": 550,
       "storyId": "DW-03394"
     },
     {
@@ -32224,7 +32421,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 548,
+        "timelineBase": 551,
         "timelineIndex": 8,
         "btId": "BT-004505",
         "classes": {
@@ -32235,7 +32432,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 548,
+      "mainlineOrder": 551,
       "storyId": "DW-03395"
     },
     {
@@ -32285,7 +32482,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 549,
+        "timelineBase": 552,
         "timelineIndex": 8,
         "btId": "BT-004506",
         "classes": {
@@ -32296,7 +32493,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 549,
+      "mainlineOrder": 552,
       "storyId": "DW-03396"
     },
     {
@@ -32353,7 +32550,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 550,
+        "timelineBase": 553,
         "timelineIndex": 8,
         "btId": "BT-004507",
         "classes": {
@@ -32364,7 +32561,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 550,
+      "mainlineOrder": 553,
       "storyId": "DW-03397"
     },
     {
@@ -32415,7 +32612,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 551,
+        "timelineBase": 554,
         "timelineIndex": 8,
         "btId": "BT-004510",
         "classes": {
@@ -32425,7 +32622,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 551,
+      "mainlineOrder": 554,
       "storyId": "DW-03398"
     },
     {
@@ -32469,7 +32666,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 552,
+        "timelineBase": 555,
         "timelineIndex": 8,
         "btId": "BT-004511",
         "classes": {
@@ -32480,7 +32677,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 552,
+      "mainlineOrder": 555,
       "storyId": "DW-03399"
     },
     {
@@ -32526,7 +32723,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 553,
+        "timelineBase": 556,
         "timelineIndex": 8,
         "btId": "BT-004512",
         "classes": {
@@ -32537,7 +32734,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 553,
+      "mainlineOrder": 556,
       "storyId": "DW-03400"
     },
     {
@@ -32582,7 +32779,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 554,
+        "timelineBase": 557,
         "timelineIndex": 8,
         "btId": "BT-004513",
         "classes": {
@@ -32593,7 +32790,7 @@
         }
       },
       "monsters": "Daleks; Sontarans; Time Lords",
-      "mainlineOrder": 554,
+      "mainlineOrder": 557,
       "storyId": "DW-03401"
     },
     {
@@ -32642,7 +32839,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 555,
+        "timelineBase": 558,
         "timelineIndex": 8,
         "btId": "BT-004514",
         "classes": {
@@ -32653,7 +32850,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 555,
+      "mainlineOrder": 558,
       "storyId": "DW-03402"
     },
     {
@@ -32699,7 +32896,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 556,
+        "timelineBase": 559,
         "timelineIndex": 8,
         "btId": "BT-004515",
         "classes": {
@@ -32710,7 +32907,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 556,
+      "mainlineOrder": 559,
       "storyId": "DW-03403"
     },
     {
@@ -32754,7 +32951,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 557,
+        "timelineBase": 560,
         "timelineIndex": 8,
         "btId": "BT-004516",
         "classes": {
@@ -32764,7 +32961,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 557,
+      "mainlineOrder": 560,
       "storyId": "DW-03404"
     },
     {
@@ -32808,7 +33005,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 558,
+        "timelineBase": 561,
         "timelineIndex": 8,
         "btId": "BT-004517",
         "classes": {
@@ -32819,7 +33016,7 @@
         }
       },
       "monsters": "Daleks; Draconians; Time Lords; Ogrons",
-      "mainlineOrder": 558,
+      "mainlineOrder": 561,
       "storyId": "DW-03405"
     },
     {
@@ -32868,7 +33065,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 559,
+        "timelineBase": 562,
         "timelineIndex": 8,
         "btId": "BT-004518",
         "classes": {
@@ -32879,7 +33076,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 559,
+      "mainlineOrder": 562,
       "storyId": "DW-03406"
     },
     {
@@ -32929,7 +33126,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 560,
+        "timelineBase": 563,
         "timelineIndex": 8,
         "btId": "BT-004519",
         "classes": {
@@ -32940,7 +33137,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 560,
+      "mainlineOrder": 563,
       "storyId": "DW-03407"
     },
     {
@@ -32985,7 +33182,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 561,
+        "timelineBase": 564,
         "timelineIndex": 8,
         "btId": "BT-004520",
         "classes": {
@@ -32996,7 +33193,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 561,
+      "mainlineOrder": 564,
       "storyId": "DW-03408"
     },
     {
@@ -33041,7 +33238,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 562,
+        "timelineBase": 565,
         "timelineIndex": 8,
         "btId": "BT-004521",
         "classes": {
@@ -33052,7 +33249,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 562,
+      "mainlineOrder": 565,
       "storyId": "DW-03409"
     },
     {
@@ -33102,7 +33299,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 563,
+        "timelineBase": 566,
         "timelineIndex": 8,
         "btId": "BT-004522",
         "classes": {
@@ -33112,7 +33309,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 563,
+      "mainlineOrder": 566,
       "storyId": "DW-03410"
     },
     {
@@ -33163,7 +33360,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 564,
+        "timelineBase": 567,
         "timelineIndex": 8,
         "btId": "BT-004524",
         "classes": {
@@ -33175,7 +33372,7 @@
       },
       "foes": "The Valeyard",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 564,
+      "mainlineOrder": 567,
       "storyId": "DW-03411"
     },
     {
@@ -33227,7 +33424,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 565,
+        "timelineBase": 568,
         "timelineIndex": 8,
         "btId": "BT-004526",
         "classes": {
@@ -33239,7 +33436,7 @@
       },
       "foes": "The Valeyard",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 565,
+      "mainlineOrder": 568,
       "storyId": "DW-03412"
     },
     {
@@ -33286,7 +33483,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 566,
+        "timelineBase": 569,
         "timelineIndex": 8,
         "btId": "BT-004528",
         "classes": {
@@ -33297,7 +33494,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 566,
+      "mainlineOrder": 569,
       "storyId": "DW-03413"
     },
     {
@@ -33343,7 +33540,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 567,
+        "timelineBase": 570,
         "timelineIndex": 8,
         "btId": "BT-004529",
         "classes": {
@@ -33354,7 +33551,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 567,
+      "mainlineOrder": 570,
       "storyId": "DW-03414"
     },
     {
@@ -33399,7 +33596,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 568,
+        "timelineBase": 571,
         "timelineIndex": 8,
         "btId": "BT-004530",
         "classes": {
@@ -33411,7 +33608,7 @@
       },
       "foes": "Davros",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 568,
+      "mainlineOrder": 571,
       "storyId": "DW-03415"
     },
     {
@@ -33458,7 +33655,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 569,
+        "timelineBase": 572,
         "timelineIndex": 8,
         "btId": "BT-004531",
         "classes": {
@@ -33469,7 +33666,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 569,
+      "mainlineOrder": 572,
       "storyId": "DW-03416"
     },
     {
@@ -33514,7 +33711,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 570,
+        "timelineBase": 573,
         "timelineIndex": 8,
         "btId": "BT-004534",
         "classes": {
@@ -33525,7 +33722,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 570,
+      "mainlineOrder": 573,
       "storyId": "DW-03417"
     },
     {
@@ -33571,7 +33768,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 571,
+        "timelineBase": 574,
         "timelineIndex": 8,
         "btId": "BT-002615",
         "classes": {
@@ -33581,7 +33778,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 571,
+      "mainlineOrder": 574,
       "storyId": "DW-01742"
     },
     {
@@ -33626,7 +33823,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 572,
+        "timelineBase": 575,
         "timelineIndex": 8,
         "btId": "BT-002616",
         "classes": {
@@ -33636,7 +33833,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 572,
+      "mainlineOrder": 575,
       "storyId": "DW-01742"
     },
     {
@@ -33680,7 +33877,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 573,
+        "timelineBase": 576,
         "timelineIndex": 8,
         "btId": "BT-004535",
         "classes": {
@@ -33690,7 +33887,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 573,
+      "mainlineOrder": 576,
       "storyId": "DW-03418"
     },
     {
@@ -33734,7 +33931,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 574,
+        "timelineBase": 577,
         "timelineIndex": 8,
         "btId": "BT-004536",
         "classes": {
@@ -33744,7 +33941,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 574,
+      "mainlineOrder": 577,
       "storyId": "DW-03419"
     },
     {
@@ -33789,7 +33986,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 575,
+        "timelineBase": 578,
         "timelineIndex": 8,
         "btId": "BT-004537",
         "classes": {
@@ -33800,7 +33997,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 575,
+      "mainlineOrder": 578,
       "storyId": "DW-03420"
     },
     {
@@ -33846,7 +34043,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 576,
+        "timelineBase": 579,
         "timelineIndex": 8,
         "btId": "BT-001610",
         "classes": {
@@ -33856,7 +34053,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 576,
+      "mainlineOrder": 579,
       "storyId": "DW-00916"
     },
     {
@@ -33907,7 +34104,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 577,
+        "timelineBase": 580,
         "timelineIndex": 8,
         "btId": "BT-000916",
         "classes": {
@@ -33917,7 +34114,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 577,
+      "mainlineOrder": 580,
       "storyId": "DW-00389"
     },
     {
@@ -33961,7 +34158,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 578,
+        "timelineBase": 581,
         "timelineIndex": 8,
         "btId": "BT-004538",
         "classes": {
@@ -33971,7 +34168,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 578,
+      "mainlineOrder": 581,
       "storyId": "DW-03421"
     },
     {
@@ -34015,7 +34212,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 579,
+        "timelineBase": 582,
         "timelineIndex": 8,
         "btId": "BT-004539",
         "classes": {
@@ -34025,7 +34222,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 579,
+      "mainlineOrder": 582,
       "storyId": "DW-03422"
     },
     {
@@ -34069,7 +34266,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 580,
+        "timelineBase": 583,
         "timelineIndex": 8,
         "btId": "BT-004540",
         "classes": {
@@ -34079,7 +34276,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 580,
+      "mainlineOrder": 583,
       "storyId": "DW-03423"
     },
     {
@@ -34124,7 +34321,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 581,
+        "timelineBase": 584,
         "timelineIndex": 8,
         "btId": "BT-004541",
         "classes": {
@@ -34135,7 +34332,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 581,
+      "mainlineOrder": 584,
       "storyId": "DW-03424"
     },
     {
@@ -34179,7 +34376,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 582,
+        "timelineBase": 585,
         "timelineIndex": 8,
         "btId": "BT-004542",
         "classes": {
@@ -34189,7 +34386,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 582,
+      "mainlineOrder": 585,
       "storyId": "DW-03425"
     },
     {
@@ -34233,7 +34430,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 583,
+        "timelineBase": 586,
         "timelineIndex": 8,
         "btId": "BT-004543",
         "classes": {
@@ -34243,7 +34440,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 583,
+      "mainlineOrder": 586,
       "storyId": "DW-03426"
     },
     {
@@ -34288,7 +34485,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 584,
+        "timelineBase": 587,
         "timelineIndex": 8,
         "btId": "BT-004544",
         "classes": {
@@ -34298,7 +34495,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 584,
+      "mainlineOrder": 587,
       "storyId": "DW-03427"
     },
     {
@@ -34343,7 +34540,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 585,
+        "timelineBase": 588,
         "timelineIndex": 8,
         "btId": "BT-004545",
         "classes": {
@@ -34354,7 +34551,7 @@
         }
       },
       "monsters": "Sontarans; Time Lords",
-      "mainlineOrder": 585,
+      "mainlineOrder": 588,
       "storyId": "DW-03428"
     },
     {
@@ -34398,7 +34595,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 586,
+        "timelineBase": 589,
         "timelineIndex": 8,
         "btId": "BT-004546",
         "classes": {
@@ -34408,7 +34605,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 586,
+      "mainlineOrder": 589,
       "storyId": "DW-03429"
     },
     {
@@ -34453,7 +34650,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 587,
+        "timelineBase": 590,
         "timelineIndex": 8,
         "btId": "BT-004547",
         "classes": {
@@ -34464,7 +34661,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 587,
+      "mainlineOrder": 590,
       "storyId": "DW-03430"
     },
     {
@@ -34508,7 +34705,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 588,
+        "timelineBase": 591,
         "timelineIndex": 8,
         "btId": "BT-004548",
         "classes": {
@@ -34518,7 +34715,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 588,
+      "mainlineOrder": 591,
       "storyId": "DW-03431"
     },
     {
@@ -34563,7 +34760,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 589,
+        "timelineBase": 592,
         "timelineIndex": 8,
         "btId": "BT-004549",
         "classes": {
@@ -34574,7 +34771,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 589,
+      "mainlineOrder": 592,
       "storyId": "DW-03432"
     },
     {
@@ -34620,7 +34817,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 590,
+        "timelineBase": 593,
         "timelineIndex": 8,
         "btId": "BT-004550",
         "classes": {
@@ -34630,7 +34827,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 590,
+      "mainlineOrder": 593,
       "storyId": "DW-03433"
     },
     {
@@ -34668,7 +34865,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 591,
+        "timelineBase": 594,
         "timelineIndex": 8,
         "btId": "BT-004554",
         "classes": {
@@ -34678,7 +34875,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 591,
+      "mainlineOrder": 594,
       "storyId": "DW-03434"
     },
     {
@@ -34722,7 +34919,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 592,
+        "timelineBase": 595,
         "timelineIndex": 8,
         "btId": "BT-004555",
         "classes": {
@@ -34732,7 +34929,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 592,
+      "mainlineOrder": 595,
       "storyId": "DW-03435"
     },
     {
@@ -34780,7 +34977,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 593,
+        "timelineBase": 596,
         "timelineIndex": 8,
         "btId": "BT-000166",
         "classes": {
@@ -34790,7 +34987,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 593,
+      "mainlineOrder": 596,
       "storyId": "DW-00046"
     },
     {
@@ -34835,7 +35032,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 594,
+        "timelineBase": 597,
         "timelineIndex": 8,
         "btId": "BT-004556",
         "classes": {
@@ -34846,7 +35043,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 594,
+      "mainlineOrder": 597,
       "storyId": "DW-03436"
     },
     {
@@ -34895,7 +35092,7 @@
         "placement": "deliberate",
         "mainDoctor": "8",
         "timelineStory": "screen/The Night of the Doctor",
-        "timelineBase": 597,
+        "timelineBase": 600,
         "timelineIndex": 8,
         "btId": "BT-004557",
         "classes": {
@@ -34905,7 +35102,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 597,
+      "mainlineOrder": 600,
       "storyId": "DW-03437"
     },
     {
@@ -34965,7 +35162,7 @@
         "timelineStory": "screen/The Night of the Doctor",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 598,
+        "timelineBase": 601,
         "timelineIndex": 8,
         "btId": "BT-004558",
         "classes": {
@@ -34975,7 +35172,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 598,
+      "mainlineOrder": 601,
       "storyId": "DW-03438"
     },
     {
@@ -35030,7 +35227,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 533,
+        "timelineBase": 536,
         "btId": "BT-004560",
         "classes": {
           "spinoff": false
@@ -35088,7 +35285,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 595,
+        "timelineBase": 598,
         "btId": "BT-004561",
         "classes": {
           "spinoff": false
@@ -35147,7 +35344,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 596,
+        "timelineBase": 599,
         "btId": "BT-004562",
         "classes": {
           "spinoff": false

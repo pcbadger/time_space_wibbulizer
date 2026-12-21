@@ -406,3 +406,6 @@ The Dude gave bearings for the spin-off series on 16 Dec 2026 (20:07, refined 20
 **Open points for The Dude** (listed in the PR): Hounded is "autumn 1941" on the wiki, within ten years of the bearing, so it moved before Victory of the Daleks; Chartwell is in Kent, set to London per the bearing; In the Shadows (2009) and The House of the Dead (2010) mention Tosh and Owen but carry specific wiki dates, so they were not moved.
 
 **Autons and Nestene added to the monsters list (The Dude, 21 Dec 2026).** `docs/cast_list.csv` has two new Monster rows, Autons (`\bAutons?\b`) and Nestene (`\bNestenes?\b`, the Nestene Consciousness and its creatures), and `p6_scene_analysis.py` counts them with the same thresholds as the other monsters. The full pass 6 rerun was NOT applied: it also moved about 300 existing monster tags (stale caches and feedback from cast fields), so only the Autons and Nestene tags from that run were merged into `pass6_monsters_v1.csv` (existing tags unchanged). Data diff: monsters field only, additions of Autons and Nestene. These are story-level leads, not scene-verified.
+
+## Research sources
+Two wikis are checked every time: Tardis Wiki (tardis.fandom.com) and TARDIS.wiki (tardis.wiki). See `docs/research/SOURCES.md` and `docs/research/STANDING_BRIEF.md`.

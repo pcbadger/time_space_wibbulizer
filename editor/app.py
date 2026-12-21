@@ -25,7 +25,7 @@ from copy import deepcopy
 from editor.chronology import (CLASSFIELDS, EXTRA, CHECKS, TAGS, KEY, RANK, LABELS, SOURCES, LOOM,
                         read_docs, expand, validate)
 from editor.deployment import snapshot, changes, publish
-from editor.timeline import classify, is_anchor, resolve, project, RATINGS, LIMITS, LINKS, LEVELS
+from editor.timeline import classify, is_anchor, resolve, project, range_sourced, RATINGS, LIMITS, LINKS, LEVELS
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -541,6 +541,11 @@ class Desk:
                 if new != b[f]:
                     reverse.setdefault(key, {})[f] = b[f]
                     changes.append([key, f, b[f], new])
+            # Changing the bounds of a sourced range leaves the old source describing other years: the same save must also state the new basis.
+            if not undoing and any(f in ("v2.yearFrom", "v2.yearTo") and new != b[f] for f, new in fields.items()) \
+                    and range_sourced({"dateStatus": b["v2.dateStatus"], "dateSource": b["v2.dateSource"]}) \
+                    and not any(f in ("v2.dateSource", "v2.dateStatus") and new != b[f] for f, new in fields.items()):
+                raise ValueError(key + ": the range bounds changed on a sourced date. Also enter the new date source (or change the status) so the old source is not left describing other years.")
         if not changes:
             raise ValueError("No changes to save.")
         candidate = {k: dict(b, **edits.get(k, {})) for k, b in self.beats.items()}
@@ -652,9 +657,10 @@ class Desk:
                     checks[k, "v2.yearFrom"] = start
                     checks[k, "year"] = b["midpoint"]
                     checks[k, "yearLabel"] = "%s to %s (midpoint)" % (start, b["v2.yearTo"])
-                    checks[k, "v2.dateStatus"] = "interpolated"
-                    checks[k, "v2.dateSource"] = "Editor range midpoint"
-                    checks[k, "dateConfidence"] = "inferred"
+                    if not range_sourced({"dateStatus": b["v2.dateStatus"], "dateSource": b["v2.dateSource"]}):
+                        checks[k, "v2.dateStatus"] = "interpolated"
+                        checks[k, "v2.dateSource"] = "Editor range midpoint"
+                        checks[k, "dateConfidence"] = "inferred"
                 if not b["gold"] and any(b.get(f) for f in (*LINKS, "v2.seamlessAfter", "v2.seamlessBefore")):
                     checks[k, "mainlineOrder"] = b["slot"]
             conflicts = [[k, f, val, built.get(k, {}).get(f)] for (k, f), val in checks.items()
