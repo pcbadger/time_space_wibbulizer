@@ -20,3 +20,12 @@ Also noted (pre-existing, not changed here): about 120 rows in `pass6_monsters_v
 
 ## Not yet tested
 The synthetic cases in Chas's note (negation then reveal, recollection, question, copied sibling, missing scene row, source revision change) need scene-level evidence and a cache; this pilot used evidence counts only.
+
+## Primary-evidence handoff for the 35 queued tags (my side of Chas's split, 21 Dec 2026 12:02)
+Companion file: `monster_filter_primary_117.csv` (by story ID, beat ID and btId; one row per tag, 36 rows because the ten-match accept is included). Nothing private is quoted or stored: only counts of name sentences by a cue class (plain, negation, question, recollection), which are heuristic and prioritise reading; they do not establish presence.
+- Private primary source held for 14 rows: 12 prose texts (seven stories), the held comic text of The Forgotten (six issues, no name match; extraction may be incomplete) and the Pandorica Opens subtitles and shooting script (the name is never spoken, so any appearance is visual only).
+- No private primary source for 22 rows (comics, audio and short stories without text or transcript here): left for Chas's public-source review.
+- For the seven prose stories the name occurs in plain statements in every case (two to seven sentences), alongside some negations or questions; none is verified for scene, involvement or allegiance. Confidence stays low to low-medium until the scenes are read and mapped to beats.
+- Claims already in the build are queued claims, not verified appearances.
+- Time spent on this step: about 25 minutes of tool work, mostly locating sources (private holdings are keyed by hashed file names and a title match, which fails for most comics and audio).
+- Accepts were not sampled in this step apart from the ten-match case.
