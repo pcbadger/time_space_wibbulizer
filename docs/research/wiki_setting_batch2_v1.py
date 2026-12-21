@@ -40,7 +40,7 @@ def main():
         vals = []
         if yr is not None and abs(float(b['year']) - yr) >= 1: vals.append(('year', yr))
         elif yr is not None and prec in ('month', 'day'): vals.append(('year', yr))
-        vals += [('yearLabel', '%s (Tardis Wiki infobox setting: %s; story-level)' % (label, setting)), ('dateConfidence', 'researched, one wiki page'), ('v2.dateStatus', 'researched: one wiki page'),
+        vals += [('yearLabel', '%s (Tardis Wiki infobox setting: %s; story-level)' % (label, setting)), ('dateConfidence', 'medium'), ('v2.dateStatus', 'researched: one wiki page'),
                  ('v2.dateSource', 'Tardis Wiki infobox setting "%s" (single setting, one explicit year); replaces an interpolated date (The Dude 21 Dec 2026)' % setting), ('v2.datePrecision', prec), ('v2.dateBeforeCorrection', before)]
         for fld, val in vals:
             assert (bid, fld) not in have, (bid, fld)

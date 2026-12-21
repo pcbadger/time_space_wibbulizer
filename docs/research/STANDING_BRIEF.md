@@ -6,7 +6,7 @@ Read this and `story_evidence_ledger_v1.csv` before starting any research batch.
 Raise confidence in dates, places and cast at story level, for every Doctor in turn, mostly unattended, with Chas reviewing each batch.
 
 ## Decision rules (The Dude)
-1. Our date is interpolated, placeholder or an unchecked estimate: one good source overrides it.
+1. Our date is interpolated, placeholder or an unchecked estimate: one good source overrides it. Our interpolated values are lower credibility than the story text, the wikis, AHistory or Big Finish pages (The Dude, 21 Dec 2026 07:55), including values set by his 16 Dec present-day and spin-off bearing interpolation rulings.
 2. Our date is already sourced: change it only when two independent sources agree, or one authoritative source states the setting outright. Otherwise hold it.
 3. A year merely mentioned in dialogue or text is not a setting. Quotations, jokes, quiz answers, birth years and plans are not settings.
 4. Two sites copying one origin are one source.
