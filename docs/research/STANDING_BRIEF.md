@@ -6,7 +6,7 @@ Read this and `story_evidence_ledger_v1.csv` before starting any research batch.
 Raise confidence in dates, places and cast at story level, for every Doctor in turn, mostly unattended, with Chas reviewing each batch.
 
 ## Decision rules (The Dude)
-1. Our date is interpolated, placeholder or an unchecked estimate: one good source overrides it.
+1. Our date is interpolated, placeholder or an unchecked estimate: one good source overrides it. Our interpolated values are lower credibility than the story text, the wikis, AHistory or Big Finish pages (The Dude, 21 Dec 2026 07:55), including values set by his 16 Dec present-day and spin-off bearing interpolation rulings.
 2. Our date is already sourced: change it only when two independent sources agree, or one authoritative source states the setting outright. Otherwise hold it.
 3. A year merely mentioned in dialogue or text is not a setting. Quotations, jokes, quiz answers, birth years and plans are not settings.
 4. Two sites copying one origin are one source.
@@ -15,6 +15,8 @@ Raise confidence in dates, places and cast at story level, for every Doctor in t
 7. Held, not guessed: anything outside these rules goes to the ledger as "held" with the reason.
 
 ## Sources
+**Two wikis: Tardis Wiki (tardis.fandom.com) and TARDIS.wiki (tardis.wiki). Check both every time. Full list and weights in `docs/research/SOURCES.md`.** The Dude has had to tell me twice; do not forget again.
+
 Private, never committed: audio transcripts, subtitles, story text, comics, wiki dumps (`/home/claude/private_text_sources/`). Public lookups through WebSearch and WebFetch to locate a page, then read the page itself. Search snippets are not evidence. Identify honestly, modest request rates, respect crawler restrictions. Only titles, classifications, short evidence notes, file names and hashes go in the repo.
 
 ## Data routes (the only ways data changes)
