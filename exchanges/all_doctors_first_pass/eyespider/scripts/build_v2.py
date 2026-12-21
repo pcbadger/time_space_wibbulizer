@@ -361,11 +361,17 @@ for fn in out:
             applied_corr.add(b['id'])
         if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
 # (the assert moved to the write loop: split beats are created later and get their corrections there)
+added_slot = Counter()   # (host id, side) -> beats already placed there, so several added beats on one host keep the order of the file
 for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):
     # optional keys (removed before the beat is written): hostBeat = id of the beat it is placed beside (default PDA-37), after = true to sit after the host (default before)
     host_id = ab.pop('hostBeat', 'PDA-37'); after = ab.pop('after', False)
-    host = next((fn, key) for fn in out for key, b in out[fn] if b['v2'].get('masterRow') == ab['v2']['masterRow'] and b['id'] == host_id)
-    out[host[0]].append(((0, host[1][1], 1 if after else -1), ab)); stats['beats added from PR 12' if host_id == 'PDA-37' else 'beats added beside a host beat'] += 1
+    hosts = [(fn, key) for fn in out for key, b in out[fn] if b['id'] == host_id]
+    assert len(hosts) == 1, 'added beat %s: host beat %s not found (or found %d times)' % (ab['id'], host_id, len(hosts))
+    host = hosts[0]
+    hb = next(b for key, b in out[host[0]] if b['id'] == host_id)
+    assert hb['v2'].get('masterRow') == ab['v2']['masterRow'], 'added beat %s: masterRow %r does not match host %s (%r)' % (ab['id'], ab['v2']['masterRow'], host_id, hb['v2'].get('masterRow'))
+    n = added_slot[(host_id, bool(after))]; added_slot[(host_id, bool(after))] += 1
+    out[host[0]].append(((0, host[1][1], (1 if after else -1) + 0.001 * n), ab)); stats['beats added from PR 12' if host_id == 'PDA-37' else 'beats added beside a host beat'] += 1
 # pass 2 cast (build guide 7.54, "Cast in pass 2"): fills friends/foes only where a beat has neither; legacy companions untouched
 P2C = D + 'pass2_cast_v1.csv'
 if os.path.exists(P2C):

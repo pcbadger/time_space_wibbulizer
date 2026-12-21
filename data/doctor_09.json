@@ -10910,12 +10910,12 @@
       "title": "Revenge of the Nestenes",
       "location": "Greater London — central London (2005)",
       "year": 2005.22,
-      "yearLabel": "March 2005 CE (the same day as Rose, immediately after it; The Dude, 21 Dec 2026)",
+      "yearLabel": "March 2005 CE (the same date as Rose; ordered immediately after it; The Dude, 21 Dec 2026)",
       "y": 1.4,
       "transit": null,
       "companions": "",
-      "event": "No Doctor and no companions in the story: only Autons (The Dude, 21 Dec 2026)",
-      "note": "Short story \"Revenge of the Nestenes\", added on The Dude's word (21 Dec 2026 19:01): it follows Rose on the same day in central London; no Doctor or companions appear, only Autons. Filed under the Ninth Doctor group beside Rose because the group label is needed for placement; the Doctor is absent from the story. Not scene-checked and not yet found on either wiki.",
+      "event": "No Doctor appears and no companions: only Autons (The Dude, 21 Dec 2026)",
+      "note": "Short story \"Revenge of the Nestenes\", added on The Dude's word (21 Dec 2026 19:01): it follows Rose on the same day in central London; no Doctor or companions appear, only Autons. Filed under the Ninth Doctor group beside Rose because the group label is needed for placement; no Doctor appears in the story (v2.doctorsPresent is empty: confirmed absence, not unknown). Not scene-checked and not yet found on either wiki.",
       "category": "short",
       "flags": [
         "short"
@@ -10935,17 +10935,20 @@
         "locationStatus": "sourced",
         "locationSource": "The Dude, 21 Dec 2026 19:01 (stated: central London); y 1.4 is the gazetteer value for central London",
         "dateStatus": "ruling",
-        "dateSource": "The Dude, 21 Dec 2026 19:01 (stated: immediately follows Rose, the same day); Rose is March 2005 (year 2005.22), this beat sits a hair after it",
+        "dateSource": "The Dude, 21 Dec 2026 19:01 (stated: immediately follows Rose, the same day); entered at the same numeric date as Rose (2005.22) and ordered immediately after it by the beat order",
         "datePrecision": "month",
+        "doctorsPresent": [],
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 72,
         "timelineIndex": 10,
         "btId": "BT-007327",
         "classes": {
+          "companionOnly": true,
           "spinoff": false
         },
         "classSources": {
+          "companionOnly": "derived: doctorsPresent",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
