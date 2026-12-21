@@ -24,13 +24,14 @@ for b in base.values():
             if n.strip(): voc[k][n.strip()] += 1
 def has(b, side, nm): return nm in [x.strip() for x in re.split(r'[;,]', (b or {}).get(side) or '')]
 keep, held, log, seen = [], [], [], set()
-HDR = ['beat_id', 'story_id', 'bt_id', 'name', 'decision', 'side(s)', 'page', 'revision', 'section_or_field', 'alias_or_miss', 'mentions', 'hold_reason', 'previous_value', 'built_value', 'presence_confidence', 'role_confidence', 'what_would_resolve']
+HDR = ['beat_id', 'story_id', 'bt_id', 'name', 'decision', 'side(s)', 'page', 'revision', 'section_or_field', 'alias_or_miss', 'mentions', 'hold_reason', 'previous_value', 'built_value', 'presence_confidence', 'friends_role_confidence', 'companions_role_confidence', 'what_would_resolve', 'input_rows', 'occurrences']
 def row(i, nm, cnt, level, title, rev, sec, alias, decision, sides, reason, pres, role, resolve):
+    role = role if isinstance(role, tuple) else (role, role)
     b = now.get(i, {}); o = base.get(i, {})
     fld = sides[0] if sides else ('monsters' if has(o, 'monsters', nm) else 'friends' if has(o, 'friends', nm) else '')
     log.append([i, b.get('storyId', ''), b.get('v2', {}).get('btId', ''), nm, decision, '+'.join(sides), title, rev, sec, alias or 'miss', cnt, reason,
-                '; '.join('%s=%s' % (s, o.get(s, '')) for s in (sides or ([fld] if fld else []))), '; '.join('%s=%s' % (s, b.get(s, '')) for s in (sides or ([fld] if fld else []))), pres, role, resolve])
-for i, nm, cnt, story, level, iside, title, rev, alias in res:
+                '; '.join('%s=%s' % (s, o.get(s, '')) for s in (sides or ([fld] if fld else []))), '; '.join('%s=%s' % (s, b.get(s, '')) for s in (sides or ([fld] if fld else []))), pres, role[0], role[1], resolve, SRC, 1])
+for i, nm, cnt, story, level, iside, title, rev, alias, SRC in res:
     sec = {'infobox': 'infobox:' + iside, 'plot': 'Plot'}.get(level, level)
     legacy = any(has(base.get(i), s, nm) for s in SIDES)
     hold = REVIEW_HOLDS.get((i, nm)) or REVIEW_HOLDS.get((i, None))
@@ -42,8 +43,8 @@ for i, nm, cnt, story, level, iside, title, rev, alias in res:
         why = ('below the 5 mention threshold; wiki: %s' % level) if cnt < 5 else ('wiki page does not name them in the infobox or Plot section' if level in ('none', 'plot') else 'no wiki page found to confirm')
         held.append([i, nm, 'heard %d times; %s' % (cnt, why)]); row(i, nm, cnt, level, title, rev, sec, alias, 'held', [], why, 'unknown', 'unknown', 'qualifying mentions plus an infobox or Plot match'); continue
     vs = [k for k in ('foes', 'monsters', 'friends') if voc[k][nm]]
-    if level == 'infobox' and iside == 'companions': sides, rrole = ['friends', 'companions'], 'medium (wiki infobox companion field; story-level)'
-    elif len(vs) == 1: sides, rrole = [vs[0]], 'low (name already used on one side in built data)'
+    if level == 'infobox' and iside == 'companions': sides, rrole = ['friends', 'companions'], ('low (friendship inferred from the companion credit; not separately audited)', 'medium (wiki infobox companion credit; story-level)')
+    elif len(vs) == 1: sides, rrole = [vs[0]], ('provisional low (inherited from built data, not from the wiki)',) * 2
     else:
         why = 'role pending: wiki gives no role and built data %s' % ('has no use of the name' if not vs else 'uses it on several sides (%s)' % '/'.join(vs))
         held.append([i, nm, 'heard %d times; %s' % (cnt, why)]); row(i, nm, cnt, level, title, rev, sec, alias, 'held (role pending)', [], why, 'high' if level == 'infobox' else 'medium', 'unknown', 'a role statement on the wiki or a direct scene'); continue
@@ -58,7 +59,25 @@ have = {(r['beat id'], r['name'], r['side']) for r in csv.DictReader(io.StringIO
 keep = [k for k in keep if (k['beat id'], k['name'], k['side']) not in have]
 buf = io.StringIO(); csv.DictWriter(buf, ['beat id', 'name', 'side', 'basis', 'evidence'], lineterminator='\n').writerows(keep)
 open(D + 'pass6_cast_additions_v1.csv', 'w', encoding='utf-8', newline='').write(basecsv + buf.getvalue())
+def dedupe(rows, keycols, srccol=None):
+    out, idx = [], {}
+    for r in rows:
+        k = tuple(r[:srccol] + r[srccol + 1:]) if srccol is not None else tuple(r)
+        if k in idx:
+            o = out[idx[k]]; o[-2] = '%s;%s' % (o[-2], r[-2]) if str(r[-2]) not in str(o[-2]).split(';') else o[-2]; o[-1] += 1
+        else:
+            idx[k] = len(out); out.append(list(r))
+    return out
+log = dedupe(log, None)
+conf = collections.defaultdict(set)
+for r in log: conf[(r[0], r[3])].add((r[4].split(' ')[0], r[5]))
+CONFLICTS = sorted(k for k, v in conf.items() if len(v) > 1)
+seenh, held2 = set(), []
+for h in held:
+    if tuple(h) not in seenh: seenh.add(tuple(h)); held2.append(h)
+held = held2
 for fn, hdr, rows in (('docs/research/cast_candidates_held_v1.csv', ['beat id', 'name', 'reason held'], held), ('docs/research/cast_decisions_114_v1.csv', HDR, log)):
     with open(fn, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(hdr); w.writerows(rows)
+print('conflicting decisions (same beat and name, different outcome):', CONFLICTS)
 print(len(keep), collections.Counter(k['side'] for k in keep), len(held), len(log))

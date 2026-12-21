@@ -109,7 +109,7 @@ def main():
         for b in json.load(open(f))['beats']:
             ids[b['id']] = b
     cand = []
-    for x in csv.DictReader(open('/home/claude/Transcript cast list matches by story.csv')):
+    for srcn, x in enumerate(csv.DictReader(open('/home/claude/Transcript cast list matches by story.csv')), 2):
         docs = [d.strip() for d in x['doctors'].split('/')]
         for i in x['beat_ids'].split():
             b = ids.get(i)
@@ -128,10 +128,10 @@ def main():
                 if nm == 'The Master / Missy':
                     nm = 'The Master'
                 if nm:
-                    cand.append((i, nm, cnt, x['story']))
+                    cand.append((i, nm, cnt, x['story'], srcn))
     def pg_of(i, story):
         return cv[i]['wiki page'] if i in cv and cv[i]['wiki page'] else story + ' (audio story)'
-    pages = {pg_of(i, st) for i, _, _, st in cand}
+    pages = {pg_of(i, st) for i, _, _, st, _ in cand}
     text = {}
     for f in sorted(glob.glob('/home/claude/private_text_sources/wiki_dumps/Tardis*.xml')):
         t = open(f, errors='ignore').read()
@@ -139,18 +139,18 @@ def main():
             if m.group(1) in pages and m.group(1) not in text:
                 text[m.group(1)] = t[m.start():t.find('</page>', m.start())]
     res = []
-    for i, nm, cnt, story in cand:
+    for i, nm, cnt, story, srcn in cand:
         title = pg_of(i, story)
         pg = text.get(title)
         if pg is None:
-            res.append((i, nm, cnt, story, 'no wiki page', '', title, '', '')); continue
+            res.append((i, nm, cnt, story, 'no wiki page', '', title, '', '', srcn)); continue
         side, alias = infobox_match(nm, pg)
         if side:
             level, sec = 'infobox', 'infobox:' + side
         else:
             alias = plot_match(nm, pg)
             level, sec = ('plot', 'Plot') if alias else ('none', '')
-        res.append((i, nm, cnt, story, level, side, title, revision_id(pg), alias if sec else ''))
+        res.append((i, nm, cnt, story, level, side, title, revision_id(pg), alias if sec else '', srcn))
     json.dump(res, open('/tmp/cast_check.json', 'w'))
     print(collections.Counter((r[4], r[2] >= 5) for r in res), file=sys.stderr)
 
