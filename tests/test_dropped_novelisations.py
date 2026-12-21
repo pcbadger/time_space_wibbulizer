@@ -4,7 +4,7 @@ Historical rows that still name them (scene analysis, monsters, cast additions, 
 The Fifth Doctor namesake PDA-63 (DW-01759) stays separate from the Fifteenth Doctor Empire of Death novelisation."""
 import csv, glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DROPPED = ["V2-FIRSTD-0188", "V2-FOURTH-0578", "V2-FIFTEE-0071"]
+DROPPED = ["V2-FIRSTD-0188", "V2-FOURTH-0578", "V2-FIFTEE-0071", "V2-FIRSTD-0461", "V2-FOURTH-0765"]
 fails = []
 def check(name, ok, info=""):
     print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % info if info else "")); ok or fails.append(name)
