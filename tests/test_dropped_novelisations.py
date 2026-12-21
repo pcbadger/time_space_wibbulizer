@@ -32,4 +32,11 @@ check("every dropped beat is retired in the beat registry, its ID kept", all(i i
 live = {b["story id"] for k, b in bt.items() if b["status"] == "active"}
 check("a story is active exactly when one of its beats is active (no empty active stories)", all((s["status"] == "active") == (sid in live) for sid, s in st.items()))
 check("War/Ninth Time War story stays active (NOV-WD-TTW, P31-0440 survive)", st[bt["NOV-8-TTW"]["story id"]]["status"] == "active")
+# Reviewer, PR 132 (round 444 follow-up): retired IDs are never reused, and every removed novelisation has an explicit old-to-survivor link.
+sv = list(csv.DictReader(open(os.path.join(MIGD, "novelisation_survivors_v1.csv"), encoding="utf-8-sig")))
+check("the survivor file covers every removed novelisation (18 rows)", {r["retired legacy beat id"] for r in sv} == {i for i in DROPPED if i in bt and bt[i]["status"].startswith("retired")} and len(sv) == 18)
+check("every retired beat and story in it is retired in the registry", all(bt[r["retired legacy beat id"]]["status"].startswith("retired") and bt[r["retired legacy beat id"]]["beat id"] == r["retired beat id"] for r in sv))
+check("every survivor is an active beat whose story is active", all(bt[r["surviving legacy beat id"]]["status"] == "active" and st[r["surviving story id"]]["status"] == "active" for r in sv))
+check("a retired story ID is not used by any active beat", not [b for b in bt.values() if b["status"] == "active" and st[b["story id"]]["status"].startswith("retired")])
+check("story IDs are unique, so a retired ID cannot also be allocated to a new story", len(st) == len({r["story id"] for r in csv.DictReader(open(os.path.join(MIGD, "story_ids_v1.csv"), encoding="utf-8-sig"))}))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
