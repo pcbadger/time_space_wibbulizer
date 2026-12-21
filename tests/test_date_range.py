@@ -16,12 +16,16 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1600, "height": 1000}); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.add_init_script(STAND_IN)
     pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function('typeof TIMELINE_BEATS!=="undefined" && TIMELINE_BEATS.length>5000', timeout=120000); pg.wait_for_timeout(1500)
-    r = pg.evaluate("""() => { const b = TIMELINE_BEATS.find(x => x.beatId === 'S23-PLAN-4'); updateInspector(b);
+    r = pg.evaluate("""() => { const b = TIMELINE_BEATS.find(x => x.beatId === 'row1374'); updateInspector(b);
         const d = document.getElementById('insDateDetail'); return {year: b.year, from: b.yearFrom, to: b.yearTo, text: d.textContent, hidden: d.hidden}; }""")
-    check("range beat is plotted at the midpoint", r["year"] == 1984.5 and (r["from"], r["to"]) == (1980, 1989), str(r))
-    check("selecting the beat shows the span", (not r["hidden"]) and r["text"].startswith("Span: 1980 CE to 1989 CE") and "1984.5 CE" in r["text"], r["text"])
-    r = pg.evaluate("""() => { const b = TIMELINE_BEATS.find(x => x.beatId !== 'S23-PLAN-4' && x.yearFrom == null); updateInspector(b); return document.getElementById('insDateDetail').textContent.startsWith('Span:'); }""")
+    check("range beat is plotted at the midpoint", r["year"] == 2014.5 and (r["from"], r["to"]) == (2010, 2019), str(r))
+    check("selecting the beat shows the span", (not r["hidden"]) and r["text"] == "Span: 2010 CE to 2019 CE (plotted at the midpoint, 2014.5 CE)", r["text"])
+    r = pg.evaluate("""() => { const b = TIMELINE_BEATS.find(x => x.beatId !== 'row1374' && x.yearFrom == null); updateInspector(b); return document.getElementById('insDateDetail').textContent.startsWith('Span:'); }""")
     check("an ordinary beat shows no span", r is False)
+    f = pg.evaluate("""() => [formatSpanYear(-45), formatSpanYear(-40), formatSpanYear(-42.5), formatSpanYear(10000), formatSpanYear(10001), formatSpanYear(1984.5), formatSpanYear(2010)]""")
+    check("span years keep exact numbers (10,000 and 10,001 stay distinct)", f == ["45 BCE", "40 BCE", "42.5 BCE", "10,000 CE", "10,001 CE", "1984.5 CE", "2010 CE"], str(f))
+    f = pg.evaluate("""() => [validSpanYear(""), validSpanYear("  "), validSpanYear(null), validSpanYear(undefined), validSpanYear("x"), validSpanYear(0), validSpanYear("1990")]""")
+    check("blank, null and non-numeric bounds are not years", f == [None, None, None, None, None, 0, 1990], str(f))
     check("no script errors", not errs, str(errs[:2]))
     b.close()
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)

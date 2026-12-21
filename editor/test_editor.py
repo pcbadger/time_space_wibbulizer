@@ -272,8 +272,24 @@ class EditorTest(unittest.TestCase):
 
     def test_a_sourced_range_keeps_its_status_and_an_owner_range_is_interpolated(self):
         from editor.timeline import range_sourced
-        self.assertTrue(range_sourced({"dateStatus": "sourced"}) and range_sourced({"dateStatus": "researched: two wikis"}))
+        self.assertTrue(range_sourced({"dateStatus": "sourced", "dateSource": "a page"}) and range_sourced({"dateStatus": "researched: two wikis", "dateSource": "wiki"}))
+        self.assertFalse(range_sourced({"dateStatus": "researched: two wikis", "dateSource": "  "}) or range_sourced({"dateStatus": "sourced"}))
         self.assertFalse(range_sourced({"dateStatus": "owner"}) or range_sourced({"dateStatus": "interpolated"}) or range_sourced({}))
+
+    def test_projection_keeps_a_sourced_range_rating_and_rejects_an_unsourced_one(self):
+        from editor.timeline import project
+        def run(v2, conf):
+            doc = {"beats": [{"id": "A", "year": 2000, "yearLabel": "x", "dateConfidence": conf, "v2": dict(v2)}]}
+            beat = {"base": None, "fullTV": False, "gold": False, "midpoint": 2014.5, "v2.yearFrom": 2010, "v2.yearTo": 2019}
+            return json.loads(project(doc, {"A": beat}))["beats"][0]
+        src = {"dateStatus": "researched: two wikis", "dateSource": "wiki page"}
+        for conf in ("disputed", "unknown", "low", "high", "medium"):
+            self.assertEqual(run(src, conf)["dateConfidence"], conf)
+        self.assertEqual(run(src, "inferred")["dateConfidence"], "unknown")
+        r = run({"dateStatus": "researched: two wikis", "dateSource": ""}, "medium")
+        self.assertEqual((r["v2"]["dateStatus"], r["dateConfidence"]), ("interpolated", "inferred"))
+        r = run(src, "medium")
+        self.assertEqual((r["year"], r["yearLabel"], r["v2"]["dateStatus"], r["v2"]["datePrecision"]), (2014.5, "2010 to 2019 (midpoint)", "researched: two wikis", "range"))
 
     def test_split_after_a_saved_edit_clears_a_range(self):
         doc = json.loads(self.data.read_text())

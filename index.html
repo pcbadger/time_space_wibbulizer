@@ -1872,8 +1872,10 @@
 
         // Year text for a date range: whole years stay whole (1980 CE, not 1980.0 CE); a midpoint keeps one decimal.
         function formatSpanYear(yr) {
-            if (yr > 0 && yr < 1e4) return Number.isInteger(yr) ? `${yr} CE` : `${yr.toFixed(1)} CE`;
-            if (yr < 0 && yr > -1e4) return `${Math.abs(yr)} BCE`;
+            if (Math.abs(yr) < 1e9) {   // exact grouped numbers, so 10,000 and 10,001 stay distinct (the abbreviated labels would both read 10K)
+                const n = Math.abs(yr), g = n >= 1e4, t = n.toLocaleString("en-GB", Number.isInteger(n) ? { useGrouping: g } : { useGrouping: g, minimumFractionDigits: 1, maximumFractionDigits: 1 });
+                return yr < 0 ? `${t} BCE` : `${t} CE`;
+            }
             return formatAnchorYear(yr);
         }
 
@@ -3247,6 +3249,13 @@
             return Number(/^(\d+)(st|nd|rd|th) Doctor$/i.exec(label)?.[1] || 0);
         }
 
+        // A range bound must be a real number: null, blank or whitespace strings are not (Number("") is 0).
+        function validSpanYear(v) {
+            if (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) return null;
+            const n = Number(v);
+            return Number.isFinite(n) ? n : null;
+        }
+
         function normalizeImportedBeat(b, idx) {
             const flags = Array.isArray(b.flags) ? b.flags : [];
             let cat = inferCategoryFromLegacy(b, flags);
@@ -3266,8 +3275,8 @@
                 location: b.location || "Unknown",
                 year: Number(b.year ?? 1963.896),
                 yearLabel: b.yearLabel || String(b.year ?? ""),
-                yearFrom: Number.isFinite(Number(b.v2?.yearFrom)) && b.v2?.yearFrom !== null ? Number(b.v2.yearFrom) : null,
-                yearTo: Number.isFinite(Number(b.v2?.yearTo)) && b.v2?.yearTo !== null ? Number(b.v2.yearTo) : null,
+                yearFrom: validSpanYear(b.v2?.yearFrom),
+                yearTo: validSpanYear(b.v2?.yearTo),
                 y: b.conformedDataset ? Number(b.y ?? 0) : remapLegacySpaceY(b.y ?? b.yVal ?? 0),
                 transit: normalizeTransit(b.transit, b.conformedDataset),
                 companions: (b.conformedDataset && !b.companions) ? "" : (b.companions || "Solo"),

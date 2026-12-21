@@ -142,8 +142,8 @@ def resolve(beats):
 
 
 def range_sourced(v):
-    """True when a range date comes from a source (status sourced or researched), so it keeps its status, source and confidence."""
-    return str(v.get('dateStatus') or '').startswith(('sourced', 'researched'))
+    """True when a range date comes from a source (status sourced or researched, with a source named), so it keeps its status, source and confidence."""
+    return str(v.get('dateStatus') or '').startswith(('sourced', 'researched')) and bool(str(v.get('dateSource') or '').strip())
 
 
 def project(document, beats, overlay=False):
@@ -169,8 +169,8 @@ def project(document, beats, overlay=False):
                 v['dateStatus'] = 'interpolated'
                 v['dateSource'] = 'Editor range midpoint'
                 raw['dateConfidence'] = 'inferred'
-            elif raw.get('dateConfidence') not in ('low', 'medium', 'high'):
-                raw['dateConfidence'] = 'medium'   # a range from a valid source raises confidence (The Dude, 21 Dec 2026); a precise date is still preferred
+            elif raw.get('dateConfidence') not in ('low', 'medium', 'high', 'disputed', 'unknown'):
+                raw['dateConfidence'] = 'unknown'   # a sourced range keeps an explicit rating (disputed and unknown included); it is never raised here without one
         if not b['gold'] and any(b.get(f) for f in (*LINKS,'v2.seamlessAfter','v2.seamlessBefore')):
             raw['mainlineOrder'] = b['slot']
             v['orderBasis'] = 'between selected beats'

@@ -652,7 +652,7 @@ class Desk:
                     checks[k, "v2.yearFrom"] = start
                     checks[k, "year"] = b["midpoint"]
                     checks[k, "yearLabel"] = "%s to %s (midpoint)" % (start, b["v2.yearTo"])
-                    if not range_sourced({"dateStatus": b["v2.dateStatus"]}):
+                    if not range_sourced({"dateStatus": b["v2.dateStatus"], "dateSource": b["v2.dateSource"]}):
                         checks[k, "v2.dateStatus"] = "interpolated"
                         checks[k, "v2.dateSource"] = "Editor range midpoint"
                         checks[k, "dateConfidence"] = "inferred"
