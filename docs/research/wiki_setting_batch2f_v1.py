@@ -1,7 +1,7 @@
 """Research batch 2f (21 Dec 2026): three more interpolated dates replaced by the wiki setting date, after a Doctor check (the wiki page's Doctor must include the beat's Doctor).
 Both wikis checked: Tardis Wiki (local dump) and TARDIS.wiki (WebFetch) give the same setting for each; they share ancestry, so this is one source family (status "researched: one wiki page").
 On the Cards (comic, Eleventh Doctor): 24 December 2012, Britain. Regeneration Impossible (audio, Eleventh and Twelfth Doctors): London, 26 November 1892. Observation (short story, Fifth Doctor): Africa, circa 40,000 BC.
-Held, Doctor on the wiki page differs from the beat's Doctor (see docs/research/doctor_mismatch_2f.csv). Run from a repo worktree."""
+Held: the beat is a footnote or second-Doctor appearance inside a story whose wiki setting belongs to another Doctor (see docs/research/doctor_mismatch_2f.csv). Run from a repo worktree."""
 import importlib.util as u
 s = u.spec_from_file_location('m', 'docs/research/wiki_setting_batch2b_v1.py'); m = u.module_from_spec(s); s.loader.exec_module(m)
 m.B = {
