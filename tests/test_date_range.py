@@ -24,7 +24,7 @@ with sync_playwright() as p:
     check("an ordinary beat shows no span", r is False)
     f = pg.evaluate("""() => [formatSpanYear(-45), formatSpanYear(-40), formatSpanYear(-42.5), formatSpanYear(10000), formatSpanYear(10001), formatSpanYear(1984.5), formatSpanYear(2010)]""")
     check("span years keep exact numbers (10,000 and 10,001 stay distinct)", f == ["45 BCE", "40 BCE", "42.5 BCE", "10,000 CE", "10,001 CE", "1984.5 CE", "2010 CE"], str(f))
-    f = pg.evaluate("""() => [validSpanYear(""), validSpanYear("  "), validSpanYear(null), validSpanYear(undefined), validSpanYear("x"), validSpanYear(0), validSpanYear("1990")]""")
+    f = pg.evaluate("""() => [["", "  ", null, undefined, "x", 0, "1990"].map(v => { const o = normalizeImportedBeat({ id: "t", title: "t", year: 2000, v2: { yearFrom: v, yearTo: 2010 } }, 0); return o.yearFrom; })]""")[0]
     check("blank, null and non-numeric bounds are not years", f == [None, None, None, None, None, 0, 1990], str(f))
     check("no script errors", not errs, str(errs[:2]))
     b.close()

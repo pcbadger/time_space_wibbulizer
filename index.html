@@ -3249,14 +3249,9 @@
             return Number(/^(\d+)(st|nd|rd|th) Doctor$/i.exec(label)?.[1] || 0);
         }
 
-        // A range bound must be a real number: null, blank or whitespace strings are not (Number("") is 0).
-        function validSpanYear(v) {
-            if (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) return null;
-            const n = Number(v);
-            return Number.isFinite(n) ? n : null;
-        }
-
         function normalizeImportedBeat(b, idx) {
+            // A range bound must be a real number: null, blank or whitespace strings are not (Number("") is 0).
+            const validSpanYear = (v) => (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) ? null : (Number.isFinite(Number(v)) ? Number(v) : null);
             const flags = Array.isArray(b.flags) ? b.flags : [];
             let cat = inferCategoryFromLegacy(b, flags);
             if (String(cat).toLowerCase() === "live") cat = "stage";
