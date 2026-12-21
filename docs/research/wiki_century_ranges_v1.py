@@ -1,7 +1,7 @@
 """Whole-century wiki settings entered as ranges (The Dude, 21 Dec 2026 20:38: "enter ranges"). 15 single-setting beats whose Tardis Wiki infobox gives only a century.
 Convention: the Nth century = (N-1)*100+1 to N*100; "early" = first half, "late" = second half, "mid" = middle half (1926 to 1975 for the 20th); "1st century BC" = -100 to -1. Plotted at the midpoint.
 Medium and Doctor match the wiki page. Only the Tardis Wiki dump was checked here (status "researched: one wiki page"; TARDIS.wiki not fetched for these).
-HELD (not entered): every 21st-century setting (a midpoint of 2050 would plot a present-day story in the future: Salt of the Earth, The Wizard of Time, The Glarn Strategy, Organism 96, The Deadstone Memorial,
+HELD (not entered): The Caves of Androzani (V2-FIFTHD-0022: the wiki says 51st century but the story's beat 137 carries the AHistory date 2884; a conflict, not a gap), every 21st-century setting (a midpoint of 2050 would plot a present-day story in the future: Salt of the Earth, The Wizard of Time, The Glarn Strategy, Organism 96, The Deadstone Memorial,
 The Continuity Cap, Blood Will Out, Frosty the Snowdemon, The Romanov Project) and multi-setting pages (The Time Snatch, Poison of the Daleks, Prelude The Dimension Riders, Last of the Cybermen, The Road To... x3, Body Snatched, The Quintessence).
 Run from a repo worktree after a build."""
 import csv, json, glob
@@ -21,7 +21,6 @@ R = {  # id: (from, to, label, wiki setting)
  'P31-0946': (2101, 2200, '2101 to 2200 (22nd century; midpoint)', 'Fraternity, 22nd century'),
  'V2-THIRDD-0290': (2301, 2400, '2301 to 2400 (24th century; midpoint)', 'Prague, 24th century'),
  'CM10-0047': (2801, 2900, '2801 to 2900 (29th century; midpoint)', 'Sanctum Shopping & Dining, Earth, 29th century'),
- 'V2-FIFTHD-0022': (5001, 5100, '5001 to 5100 (51st century; midpoint)', 'Androzani Minor and Major, 51st century'),
  'row942': (5801, 5900, '5801 to 5900 (59th century; midpoint)', 'Naxios, 59th century'),
 }
 beats = {}
