@@ -291,6 +291,16 @@ class EditorTest(unittest.TestCase):
         r = run(src, "medium")
         self.assertEqual((r["year"], r["yearLabel"], r["v2"]["dateStatus"], r["v2"]["datePrecision"]), (2014.5, "2010 to 2019 (midpoint)", "researched: two wikis", "range"))
 
+    def test_changing_the_bounds_of_a_sourced_range_requires_a_new_basis(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][1]["v2"] = {"yearFrom": 1980, "yearTo": 1989, "datePrecision": "range", "dateStatus": "researched: wiki", "dateSource": "wiki 1980s only"}
+        self.data.write_text(json.dumps(doc)); d = self.structure_root()
+        key = doc["beats"][1]["id"]
+        with self.assertRaisesRegex(ValueError, "range bounds changed on a sourced date"):
+            d.save({"edits": {key: {"v2.yearFrom": 1990, "v2.yearTo": 1999}}, "reason": "bounds only"})
+        d.save({"edits": {key: {"v2.yearFrom": 1990, "v2.yearTo": 1999, "v2.dateSource": "wiki 1990s"}}, "reason": "bounds with a new basis"})
+        d.save({"edits": {key: {"v2.yearFrom": 1990, "v2.yearTo": 1999, "note": "same bounds"}}, "reason": "control"})
+
     def test_split_after_a_saved_edit_clears_a_range(self):
         doc = json.loads(self.data.read_text())
         doc["beats"][1]["v2"] = {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range", "dateStatus": "sourced", "dateOffsetDerived": False}

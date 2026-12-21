@@ -541,6 +541,11 @@ class Desk:
                 if new != b[f]:
                     reverse.setdefault(key, {})[f] = b[f]
                     changes.append([key, f, b[f], new])
+            # Changing the bounds of a sourced range leaves the old source describing other years: the same save must also state the new basis.
+            if not undoing and any(f in ("v2.yearFrom", "v2.yearTo") and new != b[f] for f, new in fields.items()) \
+                    and range_sourced({"dateStatus": b["v2.dateStatus"], "dateSource": b["v2.dateSource"]}) \
+                    and not any(f in ("v2.dateSource", "v2.dateStatus") and new != b[f] for f, new in fields.items()):
+                raise ValueError(key + ": the range bounds changed on a sourced date. Also enter the new date source (or change the status) so the old source is not left describing other years.")
         if not changes:
             raise ValueError("No changes to save.")
         candidate = {k: dict(b, **edits.get(k, {})) for k, b in self.beats.items()}
