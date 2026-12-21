@@ -12,7 +12,8 @@ MON=collections.OrderedDict([
  ('Silurians',r'\bSilurians?\b'),('Sea Devils',r'\bSea[- ]Devils?\b'),('Zarbi',r'\bZarbi\b'),('Zygons',r'\bZygons?\b'),
  ('The Silence',r'\b[Tt]he Silence\b|\bSilents\b'),('Weeping Angels',r'\bWeeping Angels?\b'),('Mechanoids',r'\bMechanoids?\b'),
  ('Time Lords',r'\bTime Lords\b|\bTime Ladies\b|\bTime Lady\b|\bHigh Council\b|\bLord President\b|\bPanopticon\b|\bGallifreyans?\b'),
- ('Judoon',r'\bJudoon\b'),('Vampires',r'\b[Vv]ampir(?:e|es)\b'),('Ogrons',r'\bOgrons?\b'),('Faction Paradox',r'\bFaction Paradox\b')])
+ ('Judoon',r'\bJudoon\b'),('Vampires',r'\b[Vv]ampir(?:e|es)\b'),('Ogrons',r'\bOgrons?\b'),('Faction Paradox',r'\bFaction Paradox\b'),
+ ('Autons',r'\bAutons?\b'),('Nestene',r'\bNestenes?\b')])   # Autons and Nestene added 21 Dec 2026 (The Dude)
 CASTNEW=collections.OrderedDict([('The Mara',r'\b[Tt]he Mara\b'),('The Black Guardian',r'\bBlack Guardian\b'),('The White Guardian',r'\bWhite Guardian\b'),('Sutekh',r'\bSutekh\b')])
 CASTSIDE={'The Mara':'foes','The Black Guardian':'foes','The White Guardian':'friends','Sutekh':'foes'}
 ALL=collections.OrderedDict(list(MON.items())+list(CASTNEW.items()))
