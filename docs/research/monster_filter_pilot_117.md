@@ -1,0 +1,22 @@
+# PR 117 pilot of Chas's monster appearance filter (report-only), 21 Dec 2026
+
+Owner ruling applied: Nestene involvement and Auton appearances are one family; a beat counts once. Names, IDs and evidence are kept as stored. Private texts are not quoted: only counts and decisions are recorded in `monster_filter_pilot_117.csv`.
+
+## Result for the 93 tags added by this PR (74 beats)
+| Decision | Tags | Rule used |
+|---|---|---|
+| Accept (medium, story level) | 57 | infobox listing or two or more plot references |
+| Accept (low, provisional) | 1 | ten or more story-text name matches; involvement versus mention unchecked |
+| Queue | 35 | 20 single plot reference; 11 few story-text matches only; 4 record field only |
+
+Only accepted claims are meant to proceed. Because these tags are already in the PR build, the 35 queued tags are listed in the CSV for Chas's grouped review; none has been removed except Under the Lake below. Scope is story level for all of them: scene location is not established.
+
+## Exclusion applied
+Under the Lake (266a): the Doctor rules out Autons in the cited scene and the only evidence was one plot reference. The tag is removed from `pass6_monsters_v1.csv` and held unless a positive scene is found.
+
+## The seven skipped input tags (build omission, not an evidence decision)
+SPL-V2-UNIT-0025-20, -21, -22 (Autons and Nestene each) and SPL-V2-UNIT-0034-21 (Autons) had rows in `pass6_monsters_v1.csv` but no row in `scene_analysis_v1.csv`, and the build applied monsters only to beats with a scene row. Fixed in `build_v2.py`: monsters no longer need a scene row (as the cast additions already did). The four beats now carry their tags. Raw tag totals: 7 skipped tags on 4 beats. Unique family appearances: 4 beats, 3 of them with both families counted once.
+Also noted (pre-existing, not changed here): about 120 rows in `pass6_monsters_v1.csv` name beat IDs that are not in the current build.
+
+## Not yet tested
+The synthetic cases in Chas's note (negation then reveal, recollection, question, copied sibling, missing scene row, source revision change) need scene-level evidence and a cache; this pilot used evidence counts only.
