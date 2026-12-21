@@ -27,10 +27,11 @@ def build_with(extra):
         shutil.rmtree(tmp); shutil.copytree(ROOT, tmp, ignore=shutil.ignore_patterns(".git", "node_modules", "*.pkl", "__pycache__"))
         with open(os.path.join(tmp, "docs", "eyespider_combined_list", "beat_moves_v1.csv"), "a", encoding="utf-8") as fh: fh.write(extra)
         env = dict(os.environ, GL_REPO=tmp)
-        r = subprocess.run([sys.executable, "-I", os.path.join(tmp, "exchanges", "all_doctors_first_pass", "eyespider", "scripts", "build_v2.py")], capture_output=True, text=True, env=env, cwd=tmp)
+        r = subprocess.run([sys.executable, "-I", os.path.join(tmp, "exchanges", "all_doctors_first_pass", "eyespider", "scripts", "build_v2.py")], capture_output=True, text=True, env=env, cwd=tmp, timeout=240)
         return r.returncode, (r.stderr or "")[-300:]
     finally: shutil.rmtree(tmp, ignore_errors=True)
-if True:   # two extra builds on a temporary copy
+if True:   # three extra builds on a temporary copy (each with a 240 s timeout so CI cannot hang)
     rc, err = build_with("V2-FUGITI-0016,V2-FUGITI-0016,before,self host\n"); check("the build rejects a beat hosted by itself", rc != 0 and "own host" in err, err[-80:])
+    rc, err = build_with("V2-FUGITI-0016,NOV-13-LD02a,after,duplicate row\n"); check("the build rejects a beat listed in two rows", rc != 0 and "more than one row" in err, err[-80:])
     rc, err = build_with("NO-SUCH-BEAT,NOV-13-LD02a,before,unknown beat\n"); check("the build rejects a row whose beat matches nothing", rc != 0 and "exactly once" in err, err[-80:])
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
