@@ -38,5 +38,35 @@ check("the survivor file covers every removed novelisation (18 rows)", {r["retir
 check("every retired beat and story in it is retired in the registry", all(bt[r["retired legacy beat id"]]["status"].startswith("retired") and bt[r["retired legacy beat id"]]["beat id"] == r["retired beat id"] for r in sv))
 check("every survivor is an active beat whose story is active", all(bt[r["surviving legacy beat id"]]["status"] == "active" and st[r["surviving story id"]]["status"] == "active" for r in sv))
 check("a retired story ID is not used by any active beat", not [b for b in bt.values() if b["status"] == "active" and st[b["story id"]]["status"].startswith("retired")])
-check("story IDs are unique, so a retired ID cannot also be allocated to a new story", len(st) == len({r["story id"] for r in csv.DictReader(open(os.path.join(MIGD, "story_ids_v1.csv"), encoding="utf-8-sig"))}))
+raw_st = list(csv.DictReader(open(os.path.join(MIGD, "story_ids_v1.csv"), encoding="utf-8-sig")))
+check("story IDs are unique in the registry file itself", len(raw_st) == len({r["story id"] for r in raw_st}) and len(raw_st) == len({r["match key"] for r in raw_st}))
+check("the survivor file's BT and DW columns agree with the registries", all(bt[r["retired legacy beat id"]]["beat id"] == r["retired beat id"] and bt[r["retired legacy beat id"]]["story id"] == r["retired story id"] and bt[r["surviving legacy beat id"]]["beat id"] == r["surviving beat id"] and bt[r["surviving legacy beat id"]]["story id"] == r["surviving story id"] for r in sv))
+check("the pinned survivors include NOV-WD-TTW (Time War) and GAME-6-RG (Rebel's Gamble)", {r["retired legacy beat id"]: r["surviving legacy beat id"] for r in sv}["NOV-8-TTW"] == "NOV-WD-TTW" and {r["retired legacy beat id"]: r["surviving legacy beat id"] for r in sv}["GL01-0072"] == "GAME-6-RG")
+# Fresh allocation against a retired match key: on a temporary copy of the registries, retire a single-beat story and forget its beat; the beat must get a NEW story ID, not the retired one.
+import shutil, subprocess, tempfile
+tmp = tempfile.mkdtemp()
+try:
+    bycount = {}
+    for b in bt.values():
+        if b["status"] == "active": bycount[b["story id"]] = bycount.get(b["story id"], 0) + 1
+    victim = next(b for b in bt.values() if b["status"] == "active" and bycount[b["story id"]] == 1 and b["story id"].startswith("DW-"))
+    old_sid = victim["story id"]
+    for n in os.listdir(MIGD): shutil.copy(os.path.join(MIGD, n), tmp)
+    rows_ = list(csv.DictReader(open(os.path.join(tmp, "story_ids_v1.csv"), encoding="utf-8-sig")))
+    for r in rows_:
+        if r["story id"] == old_sid: r["status"] = "retired (no beats left; ID never reused)"
+    with open(os.path.join(tmp, "story_ids_v1.csv"), "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows_[0].keys()), lineterminator="\n"); w.writeheader(); w.writerows(rows_)
+    brows = [r for r in csv.DictReader(open(os.path.join(tmp, "beat_ids_v1.csv"), encoding="utf-8-sig")) if r["legacy beat id"] != victim["legacy beat id"]]
+    with open(os.path.join(tmp, "beat_ids_v1.csv"), "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(brows[0].keys()), lineterminator="\n"); w.writeheader(); w.writerows(brows)
+    r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "story_register_v1.py")], capture_output=True, text=True, env=dict(os.environ, GL_REPO=ROOT, GL_MIG_DIR=tmp), cwd=ROOT, timeout=300)
+    after = {x["legacy beat id"]: x for x in csv.DictReader(open(os.path.join(tmp, "beat_ids_v1.csv"), encoding="utf-8-sig"))}
+    st2 = {x["story id"]: x for x in csv.DictReader(open(os.path.join(tmp, "story_ids_v1.csv"), encoding="utf-8-sig"))}
+    new_sid = after[victim["legacy beat id"]]["story id"]
+    check("fresh allocation against a retired match key gives a new story ID", r.returncode == 0 and new_sid != old_sid, r.stderr[-120:])
+    check("the retired story keeps its ID and stays retired", st2[old_sid]["status"].startswith("retired") and st2[new_sid]["status"] == "active")
+    check("the new ID is above every old one", int(new_sid.split("-")[1]) > max(int(k.split("-")[1]) for k in st if k.startswith("DW-")))
+finally: shutil.rmtree(tmp, ignore_errors=True)
+
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
