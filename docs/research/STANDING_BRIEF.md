@@ -1,4 +1,4 @@
-# Graph Lord research: standing brief (v1, 21 Dec 2026)
+# Graph Lord research: standing brief (v2, 21 Dec 2026)
 
 Read this and `story_evidence_ledger_v1.csv` before starting any research batch. It is the memory that survives a lost context.
 
@@ -39,3 +39,23 @@ Build chain from a worktree (`export GL_REPO=$PWD`): `build_v2.py`, `id_maps.py`
 
 ## Reporting
 A short stamped message to The Dude at each natural stopping point: what changed, what is held, the audit error rate, the open questions batched into one list.
+
+## Evidence and confidence standard
+
+Apply this to every field, including old records and previous clean-ups. First establish which work and scene the claim describes. Check title variants, creator, release, medium, Doctor, original credits, stable IDs, other Doctors, adaptations and duplicate story families. Trace inherited values back to their origin. Search for contrary evidence and read independent sources. Record access limits and hold unresolved contradictions. A repository field proves what was stored, not what happened.
+
+Separate scene order from personal order. Distinguish a visit from a cutaway or intended destination. Separate presence, role and allegiance for each character or species. Frequency, era fit and references alone cannot establish any of these. Audit the final built fields against inputs by ID, including skipped rows and unintended additions. Check every split and identity collision. Never sample the sealed evaluation or use private text in reports. Preserve original values, stable IDs and owner rulings.
+
+### Rating every beat
+
+Run `python docs/research/confidence.py > confidence.csv` from the repo root, then `python docs/research/test_confidence.py`. The dated CSV here is a historical baseline from a557c62, not a live replacement for the catalogue. Regenerate a working copy for each new head. The report is separate from production. Each row covers identity, date, location, personal order and four cast fields. Never average these into one score. A disputed identity blocks reliance on downstream claims until resolved.
+
+- **high** — direct, unambiguous evidence for this precise claim.
+- **medium** — convergent indirect evidence with a remaining limitation.
+- **low** — interpolation, placeholder, estimate, inherited proxy or weak match.
+- **unknown** — missing or unassessed evidence. This includes an empty cast field, which does not establish absence.
+- **disputed** — unresolved conflicting evidence. Preserve alternatives.
+
+The initial pass carries explicit legacy ratings forward provisionally. Weak source or flag markers cap legacy confidence at low. Unmapped labels including source names and rulings remain unknown unless reviewed. Owner decisions control placement independently of evidence quality. Only rows in `confidence_reviews_v1.csv` are manual assessments. Reference its basis and source alongside the generated report. It supplements the existing story ledger.
+
+For every new claim record beat ID, story ID, field, original and proposed values, rating, evidence locator, source family, contrary evidence, uncertainty, disposition and what would change it. Use separate story ledger rows for individual names and roles. In the review CSV keep one current assessment per beat and field, with the weakest supported rating for a mixed field and disputed for unresolved contradictions. Keep the history in Git. Recheck assessments whenever underlying claims change. Update the corresponding regression fixture when resolving a dispute with evidence. Distinguish proposed, built, verified and merged. Add a failing regression case for each confirmed error before correction. Keep all work on authorised research branches and never change main, transit, master catalogues or production JSON as part of this audit.
