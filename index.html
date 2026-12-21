@@ -1870,6 +1870,13 @@
             return `${yr.toFixed(1)} CE`;
         }
 
+        // Year text for a date range: whole years stay whole (1980 CE, not 1980.0 CE); a midpoint keeps one decimal.
+        function formatSpanYear(yr) {
+            if (yr > 0 && yr < 1e4) return Number.isInteger(yr) ? `${yr} CE` : `${yr.toFixed(1)} CE`;
+            if (yr < 0 && yr > -1e4) return `${Math.abs(yr)} BCE`;
+            return formatAnchorYear(yr);
+        }
+
         function updateTimeFocusLabel() {
             const k = getTimeFocusK();
             const label = document.getElementById("timeFocusVal");
@@ -2686,8 +2693,10 @@
             document.getElementById("insLocation").textContent = beat.location;
             document.getElementById("insTime").textContent = compactYearLabel(beat);
             const dateDetail = document.getElementById("insDateDetail");
-            dateDetail.textContent = beat.yearLabel || "";
-            dateDetail.hidden = dateDetail.textContent === compactYearLabel(beat);
+            // A beat dated by a range is plotted at the midpoint (its year); selecting it shows the span.
+            const hasSpan = Number.isFinite(beat.yearFrom) && Number.isFinite(beat.yearTo);
+            dateDetail.textContent = hasSpan ? `Span: ${formatSpanYear(beat.yearFrom)} to ${formatSpanYear(beat.yearTo)} (plotted at the midpoint, ${formatSpanYear(beat.year)})` : (beat.yearLabel || "");
+            dateDetail.hidden = !hasSpan && dateDetail.textContent === compactYearLabel(beat);
             document.getElementById("insSpace").textContent = `${Number(beat.y ?? 0).toFixed(3)} (Band ${Math.floor(Number(beat.y ?? 0))})`;
             const catTag = CATEGORY_LABELS[beat.category || "tv"] || "📺 TV STORY";
             document.getElementById("insTransit").textContent = `${catTag} • ${(beat.transit || "unknown").toUpperCase()}`;
@@ -3257,6 +3266,8 @@
                 location: b.location || "Unknown",
                 year: Number(b.year ?? 1963.896),
                 yearLabel: b.yearLabel || String(b.year ?? ""),
+                yearFrom: Number.isFinite(Number(b.v2?.yearFrom)) && b.v2?.yearFrom !== null ? Number(b.v2.yearFrom) : null,
+                yearTo: Number.isFinite(Number(b.v2?.yearTo)) && b.v2?.yearTo !== null ? Number(b.v2.yearTo) : null,
                 y: b.conformedDataset ? Number(b.y ?? 0) : remapLegacySpaceY(b.y ?? b.yVal ?? 0),
                 transit: normalizeTransit(b.transit, b.conformedDataset),
                 companions: (b.conformedDataset && !b.companions) ? "" : (b.companions || "Solo"),

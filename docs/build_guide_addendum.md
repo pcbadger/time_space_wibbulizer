@@ -686,3 +686,6 @@ Apply the first matching row. “Outside” means crossing the ordinary start or
 Full-length TV holds high order confidence. Preserve the sequence while allowing new stories between episodes. A seamless link closes its gap to new placements. Retain existing records in such gaps for review. Never infer a seamless link from adjacent placement alone.
 
 Run `python editor/test_chronology.py` from the repository root to test movement, cleared flags and repeated builds in a temporary copy.
+
+## Date ranges (21 Dec 2026)
+A beat whose date is a span (a decade, "1892 to 1895") stores `v2.yearFrom`, `v2.yearTo` and `v2.datePrecision: "range"`, and its plotted `year` is the midpoint. The editor's "Date range end" field and the corrections route (`v2.yearFrom`, `v2.yearTo` rows) both produce this. The graph draws the midpoint as for any beat; selecting the node shows "Span: A to B (plotted at the midpoint, M)" in the inspector's date detail. The build marks a range date as interpolated (the editor's range midpoint rule). First use: The Hollows of Time (1980 to 1989). Test: `tests/test_date_range.py`.
