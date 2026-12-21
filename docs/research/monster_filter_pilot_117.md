@@ -31,3 +31,7 @@ Companion file: `monster_filter_primary_117.csv` (by story ID, beat ID and btId;
 - Accepts were not sampled in this step apart from the ten-match case.
 
 - Update 21 Dec 2026 12:19: The Dude confirmed that the Romans in The Pandorica Opens turn out to be Autons. 225a (Autons) moves from queue to accept (high, owner confirmation); the queue is now 34 tags.
+
+## Held out of the build (21 Dec 2026, after Chas's review of round 401)
+
+The 34 queued Autons/Nestene tags are no longer applied. They are listed in `monster_held_117.csv` with the reason each is held, and the Autons/Nestene entries were removed from `pass6_monsters_v1.csv` for those beats (other monsters on the same beats are unchanged; rows left with no monsters were dropped). Only the 59 accepted tags appear in the built data. A held tag moves into the build when a scene is located (the plot, text or panel that shows the encounter). DEC-1-3TH-B: the only cue was a chronology reference, which is discarded; the beat keeps its other monster (Time Lords).
