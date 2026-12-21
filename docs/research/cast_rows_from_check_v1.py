@@ -24,13 +24,14 @@ for b in base.values():
             if n.strip(): voc[k][n.strip()] += 1
 def has(b, side, nm): return nm in [x.strip() for x in re.split(r'[;,]', (b or {}).get(side) or '')]
 keep, held, log, seen = [], [], [], set()
-HDR = ['beat_id', 'story_id', 'bt_id', 'name', 'decision', 'side(s)', 'page', 'revision', 'section_or_field', 'alias_or_miss', 'mentions', 'hold_reason', 'previous_value', 'built_value', 'presence_confidence', 'friends_role_confidence', 'companions_role_confidence', 'what_would_resolve', 'input_rows', 'occurrences']
+HDR = ['beat_id', 'story_id', 'bt_id', 'name', 'decision', 'side(s)', 'page', 'revision', 'section_or_field', 'alias_or_miss', 'mentions', 'hold_reason', 'previous_value', 'built_value', 'presence_confidence', 'friends_role_confidence', 'companions_role_confidence', 'monsters_role_confidence', 'foes_role_confidence', 'what_would_resolve', 'input_rows', 'occurrences']
 def row(i, nm, cnt, level, title, rev, sec, alias, decision, sides, reason, pres, role, resolve):
-    role = role if isinstance(role, tuple) else (role, role)
+    rc = role if isinstance(role, dict) else {}
+    if not isinstance(role, dict): rc = {x: role for x in ('friends', 'companions', 'monsters', 'foes')} if not sides else {}
     b = now.get(i, {}); o = base.get(i, {})
     fld = sides[0] if sides else ('monsters' if has(o, 'monsters', nm) else 'friends' if has(o, 'friends', nm) else '')
     log.append([i, b.get('storyId', ''), b.get('v2', {}).get('btId', ''), nm, decision, '+'.join(sides), title, rev, sec, alias or 'miss', cnt, reason,
-                '; '.join('%s=%s' % (s, o.get(s, '')) for s in (sides or ([fld] if fld else []))), '; '.join('%s=%s' % (s, b.get(s, '')) for s in (sides or ([fld] if fld else []))), pres, role[0], role[1], resolve, SRC, 1])
+                '; '.join('%s=%s' % (s, o.get(s, '')) for s in (sides or ([fld] if fld else []))), '; '.join('%s=%s' % (s, b.get(s, '')) for s in (sides or ([fld] if fld else []))), pres, rc.get('friends', ''), rc.get('companions', ''), rc.get('monsters', ''), rc.get('foes', ''), resolve, SRC, 1])
 for i, nm, cnt, story, level, iside, title, rev, alias, SRC in res:
     sec = {'infobox': 'infobox:' + iside, 'plot': 'Plot'}.get(level, level)
     legacy = any(has(base.get(i), s, nm) for s in SIDES)
@@ -43,8 +44,8 @@ for i, nm, cnt, story, level, iside, title, rev, alias, SRC in res:
         why = ('below the 5 mention threshold; wiki: %s' % level) if cnt < 5 else ('wiki page does not name them in the infobox or Plot section' if level in ('none', 'plot') else 'no wiki page found to confirm')
         held.append([i, nm, 'heard %d times; %s' % (cnt, why)]); row(i, nm, cnt, level, title, rev, sec, alias, 'held', [], why, 'unknown', 'unknown', 'qualifying mentions plus an infobox or Plot match'); continue
     vs = [k for k in ('foes', 'monsters', 'friends') if voc[k][nm]]
-    if level == 'infobox' and iside == 'companions': sides, rrole = ['friends', 'companions'], ('low (friendship inferred from the companion credit; not separately audited)', 'medium (wiki infobox companion credit; story-level)')
-    elif len(vs) == 1: sides, rrole = [vs[0]], ('provisional low (inherited from built data, not from the wiki)',) * 2
+    if level == 'infobox' and iside == 'companions': sides, rrole = ['friends', 'companions'], {'friends': 'low (friendship inferred from the companion credit; not separately audited)', 'companions': 'medium (wiki infobox companion credit; story-level)'}
+    elif len(vs) == 1: sides, rrole = [vs[0]], {vs[0]: 'provisional low (inherited from built data, not from the wiki)'}
     else:
         why = 'role pending: wiki gives no role and built data %s' % ('has no use of the name' if not vs else 'uses it on several sides (%s)' % '/'.join(vs))
         held.append([i, nm, 'heard %d times; %s' % (cnt, why)]); row(i, nm, cnt, level, title, rev, sec, alias, 'held (role pending)', [], why, 'high' if level == 'infobox' else 'medium', 'unknown', 'a role statement on the wiki or a direct scene'); continue
