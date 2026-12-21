@@ -58,3 +58,18 @@ BBC Audio credits Terrance Dicks's 1974 Target novelisation of the Third Doctor 
 | 53 / DW-00732 / BT-001396 | TV, Third Doctor, 1970.05, Home Counties — Oxley Woods, whole story. | Work identity high. Existing year and place retained pending episode-level verification. Exact personal order and individual roles unassessed in this pass. |
 
 [Second Doctor build](https://github.com/pcbadger/time_space_wibbulizer/blob/35ba0a5dd383feb72e20c377167ccafd81c95d78/data/doctor_02.json) · [Third Doctor build](https://github.com/pcbadger/time_space_wibbulizer/blob/35ba0a5dd383feb72e20c377167ccafd81c95d78/data/doctor_03.json). Checked recent PR discussions and reviews for this pair. Preserve the three stable beat IDs. The Third Doctor prose row is a candidate for the novelisation rule. Hold the Second Doctor row until the prologue can be compared with the corresponding War Games beat. Check any later retirement with a regression case keeping the TV beat active and both prose IDs traceable. Source-text comparison is still pending. Before and after this checkpoint the built values and source records are identical. Next batch can screen other prose titles for adaptations with opening scenes inherited from a different serial.
+
+## Cave-Monsters / Silurians · 21 December 2026
+
+[Third Doctor build at 35ba0a5](https://github.com/pcbadger/time_space_wibbulizer/blob/35ba0a5dd383feb72e20c377167ccafd81c95d78/data/doctor_03.json). Both records cover the whole story. BBC Audio and the 1974 edition’s catalogue record identify Malcolm Hulke’s Target prose as an adaptation of his Third Doctor TV serial. The Caroline John recording is a reading of that edition. Count one work family for placement. [BBC Audio](https://www.penguin.co.uk/books/426083/doctor-who-and-the-cave-monsters-by-malcolm-hulke/9781405608480), [1974 edition](https://catalog.library.tamu.edu/Record/in00000780005/Description).
+
+| Record | Before and after this audit | Assessment |
+|---|---|---|
+| TV 54 / DW-00742 / BT-001407 | 1970.14, England — Wenley Moor Caves, inherited from JSON beat 54 | Identity high. Exact date unknown. Specific cave placement needs an episode locator. |
+| Prose V2-THIRDD-0396 / DW-01037 / BT-001756 | 1970.14, England — Wenley Moor Caves, adaptation relationship from wiki revision 3866769 | Identity high. Exact date unknown. Wenley Moor medium at story scope from publisher synopsis, exact cave placement unknown. |
+
+Both rows have unassessed personal order and individual cast and role claims in this audit. Provisional candidate for the [TV novelisation rule](https://github.com/pcbadger/time_space_wibbulizer/pull/123). A chapter identifying an additional event would change the beat assessment. Preserve both IDs and prior values. If retirement is later approved, test that BT-001407 stays active and BT-001756 stays traceable. No production edits. Next batch can compare The Space War with Frontier in Space.
+
+## Daily summary · 2026-12-21
+
+Research checkpoint records the Hell Planet, Free-Fall Warriors, Taint, Moonbase, Auton Invasion and Cave-Monsters identity checks. Open questions include the Hell Planet alias mapping, precise comic and novel scene locators, the Moonbase prose Dalek tag and the Auton Invasion prologue. The live review threads cover separate work on [#125](https://github.com/pcbadger/time_space_wibbulizer/pull/125#issuecomment-7922036406) and [#127](https://github.com/pcbadger/time_space_wibbulizer/pull/127#issuecomment-7922044953).
