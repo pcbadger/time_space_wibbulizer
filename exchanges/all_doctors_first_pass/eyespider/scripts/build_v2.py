@@ -496,12 +496,12 @@ for fname in sorted(out):
     chasrow = not (fname.startswith('doctor_0') and fname[7:9] in ('01','02','03','04','05','06','07','08')) 
     for b in beats:
         a = P6['a'].get(b['id'])
-        if a is None: continue
-        b['v2']['sceneAnalysis'] = a['scope'] if a['analysed'].startswith('yes') else 'not analysed: no wiki plot, biography paragraph or story text for this beat'
-        m = P6['m'].get(b['id'])
-        if m:
-            b['monsters'] = m['monsters']; b['v2']['monstersBasis'] = m['basis'] + (' | Chas row, filled by Clive; Chas to double-check' if chasrow else '')
-            p6_stats['beats with monsters'] += 1
+        if a is not None:   # scene analysis and monsters need a scene_analysis row; the cast additions below do not (Chas, 21 Dec 2026: split beats were skipped)
+            b['v2']['sceneAnalysis'] = a['scope'] if a['analysed'].startswith('yes') else 'not analysed: no wiki plot, biography paragraph or story text for this beat'
+            m = P6['m'].get(b['id'])
+            if m:
+                b['monsters'] = m['monsters']; b['v2']['monstersBasis'] = m['basis'] + (' | Chas row, filled by Clive; Chas to double-check' if chasrow else '')
+                p6_stats['beats with monsters'] += 1
         for r in P6['c'].get(b['id'], []):
             cur = b.get(r['side']) or ''
             if r['name'] in cur: continue
