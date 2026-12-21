@@ -24,14 +24,14 @@ for b in base.values():
             if n.strip(): voc[k][n.strip()] += 1
 def has(b, side, nm): return nm in [x.strip() for x in re.split(r'[;,]', (b or {}).get(side) or '')]
 keep, held, log, seen = [], [], [], set()
-HDR = ['beat_id', 'story_id', 'bt_id', 'name', 'decision', 'side(s)', 'page', 'revision', 'section_or_field', 'alias_or_miss', 'mentions', 'hold_reason', 'previous_value', 'built_value', 'presence_confidence', 'friends_role_confidence', 'companions_role_confidence', 'monsters_role_confidence', 'foes_role_confidence', 'what_would_resolve', 'input_rows', 'occurrences']
+HDR = ['beat_id', 'story_id', 'bt_id', 'name', 'decision', 'side(s)', 'page', 'revision', 'section_or_field', 'alias_or_miss', 'mentions', 'hold_reason', 'previous_value', 'built_value', 'presence_confidence', 'friends_role_confidence', 'companions_role_confidence', 'monsters_role_confidence', 'foes_role_confidence', 'what_would_resolve', 'input_rows', 'occurrences', 'built_value_changed']
 def row(i, nm, cnt, level, title, rev, sec, alias, decision, sides, reason, pres, role, resolve):
     rc = role if isinstance(role, dict) else {}
     if not isinstance(role, dict): rc = {x: role for x in ('friends', 'companions', 'monsters', 'foes')} if not sides else {}
     b = now.get(i, {}); o = base.get(i, {})
     fld = sides[0] if sides else ('monsters' if has(o, 'monsters', nm) else 'friends' if has(o, 'friends', nm) else '')
     log.append([i, b.get('storyId', ''), b.get('v2', {}).get('btId', ''), nm, decision, '+'.join(sides), title, rev, sec, alias or 'miss', cnt, reason,
-                '; '.join('%s=%s' % (s, o.get(s, '')) for s in (sides or ([fld] if fld else []))), '; '.join('%s=%s' % (s, b.get(s, '')) for s in (sides or ([fld] if fld else []))), pres, rc.get('friends', ''), rc.get('companions', ''), rc.get('monsters', ''), rc.get('foes', ''), resolve, SRC, 1])
+                '; '.join('%s=%s' % (s, o.get(s, '')) for s in (sides or ([fld] if fld else []))), '; '.join('%s=%s' % (s, b.get(s, '')) for s in (sides or ([fld] if fld else []))), pres, rc.get('friends', ''), rc.get('companions', ''), rc.get('monsters', ''), rc.get('foes', ''), resolve, SRC, 1, ('yes' if sides and any(o.get(s_, '') != b.get(s_, '') for s_ in sides) else 'no' if sides else '')])
 for i, nm, cnt, story, level, iside, title, rev, alias, SRC in res:
     sec = {'infobox': 'infobox:' + iside, 'plot': 'Plot'}.get(level, level)
     legacy = any(has(base.get(i), s, nm) for s in SIDES)
@@ -63,13 +63,19 @@ open(D + 'pass6_cast_additions_v1.csv', 'w', encoding='utf-8', newline='').write
 def dedupe(rows, keycols, srccol=None):
     out, idx = [], {}
     for r in rows:
-        k = tuple(r[:srccol] + r[srccol + 1:]) if srccol is not None else tuple(r)
+        k = tuple(r[:-3]) + (r[-1],)
         if k in idx:
-            o = out[idx[k]]; o[-2] = '%s;%s' % (o[-2], r[-2]) if str(r[-2]) not in str(o[-2]).split(';') else o[-2]; o[-1] += 1
+            o = out[idx[k]]; o[-3] = '%s;%s' % (o[-3], r[-3]) if str(r[-3]) not in str(o[-3]).split(';') else o[-3]; o[-2] += 1
         else:
             idx[k] = len(out); out.append(list(r))
     return out
 log = dedupe(log, None)
+IH = {c: HDR.index(c) for c in ('presence_confidence', 'friends_role_confidence', 'companions_role_confidence', 'monsters_role_confidence', 'foes_role_confidence')}
+for r in log:   # Chas, round 384: an already-built value matched only by a name check keeps its value but its individual presence and role are unknown until the target and scene are inspected
+    if r[0] == 'row646' and r[3] == 'The Dalek Emperor':
+        r[IH['presence_confidence']] = 'unknown (matcher found the full alias; wiki target and scene not inspected)'
+        for c in ('friends', 'companions', 'monsters', 'foes'):
+            if r[IH[c + '_role_confidence']]: r[IH[c + '_role_confidence']] = 'unknown'
 conf = collections.defaultdict(set)
 for r in log: conf[(r[0], r[3])].add((r[4].split(' ')[0], r[5]))
 CONFLICTS = sorted(k for k, v in conf.items() if len(v) > 1)

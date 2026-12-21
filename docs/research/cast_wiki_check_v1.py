@@ -13,12 +13,19 @@ ALIAS = {'The Master': [r'\bMaster\b', r'\bMissy\b'], 'Daleks': [r'\bDaleks?\b']
          'The White Guardian': [r'\bWhite Guardian\b'], 'Brigadier Lethbridge-Stewart': [r'\bBrigadier\b', r'\bLethbridge-Stewart\b'], "Molly O'Sullivan": [r'\bMolly\b'],
          'Susan Foreman': [r'\bSusan\b'], 'Evelyn Smythe': [r'\bEvelyn\b'], 'Liv Chenka': [r'\bLiv\b'], 'Ace': [r'\bAce\b']}
 
+GENERIC = {'dalek', 'cyber', 'time', 'black', 'white', 'sea', 'ice', 'sontaran', 'silurian', 'zygon', 'ood', 'new', 'old', 'great', 'the', 'doctor', 'war', 'master', 'lady', 'lord', 'king', 'queen', 'captain', 'colonel', 'general', 'professor', 'dr', 'sir'}
+
 def toks(nm):
-    """Bounded regexes for a name (full name, or its first word of 4 or more letters)."""
+    """Bounded regexes for a name. Explicit aliases win. Otherwise the full name without a leading 'The' (so 'The Dalek Emperor' needs 'Dalek Emperor', never bare 'Dalek');
+    only a plain two-word personal name ('Ian Chesterton') may also match on its first word, and never when that word is a generic species, rank or title word."""
     if nm in ALIAS:
         return ALIAS[nm]
-    first = [t for t in re.split(r'\s+', nm) if len(t) > 3]
-    return [r'\b' + re.escape(first[0]) + r'\b'] if first else [r'\b' + re.escape(nm) + r'\b']
+    core = re.sub(r'^The\s+', '', nm.strip())
+    out = [r'\b' + re.escape(core) + r'\b']
+    w = core.split()
+    if nm == core and len(w) == 2 and len(w[0]) > 3 and w[0].lower() not in GENERIC and all(x[:1].isupper() for x in w):
+        out.append(r'\b' + re.escape(w[0]) + r'\b')
+    return out
 
 def plot_candidate(name, page):
     """True when a bounded alias of the name appears in the Plot section (not the title, continuity, trivia or the rest of the page).
