@@ -431,6 +431,17 @@ for fname in sorted(out):
         for x in beats:
             if x['v2'].get('masterOrder') is not None: k += 1; x['v2']['masterOrder'] = k
         stats['moved to the Massacre interlude'] = len(moved)
+    if os.path.exists(D + 'beat_moves_v1.csv'):
+        # Owner-directed placement inside a Doctor's file: beat_moves_v1.csv (beat id, host beat id, side before or after, reason). Moves apply in file order; the beat and its host must be in the same file.
+        for r in csv.DictReader(open(D + 'beat_moves_v1.csv', encoding='utf-8-sig')):
+            ids_ = [x['id'] for x in beats]
+            if r['beat id'] not in ids_: continue
+            assert r['host beat id'] in ids_, 'beat move %s: host %s is not in %s' % (r['beat id'], r['host beat id'], fname)
+            assert r['side'] in ('before', 'after'), 'beat move %s: side must be before or after' % r['beat id']
+            mv_b = beats.pop(ids_.index(r['beat id']))
+            hi_ = [x['id'] for x in beats].index(r['host beat id']) + (1 if r['side'] == 'after' else 0)
+            mv_b['v2']['masterOrderBeforeMove'] = mv_b['v2'].get('masterOrder'); mv_b['v2']['placedBeside'] = '%s %s (%s)' % (r['side'], r['host beat id'], r['reason'])
+            beats.insert(hi_, mv_b); stats['beats moved beside a host (beat_moves_v1.csv)'] += 1
     if fname == 'doctor_08.json' and os.path.exists(D + 'eighth_timeline_v1.csv'):
         # The Dude, 14 Dec 2026: Eighth Doctor chronology follows build guide 7.8 (two timelines): shared opening, then Timeline A, then Timeline B (the trunk).
         tlr = {r['beat id']: r for r in csv.DictReader(open(D + 'eighth_timeline_v1.csv', encoding='utf-8-sig'))}
