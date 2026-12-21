@@ -17,11 +17,13 @@ check("K9: 26 episodes, all London 2050", len(k9) == 26 and all(b["location"] ==
 check("K9: settled as an owner ruling", all(b["v2"]["dateStatus"] == "sourced" and "The Dude ruling" in b["v2"]["dateSource"] for b in k9))
 jl = ["row1591", "row1592", "row1680", "row1681", "row1682", "row1683", "row1684", "row1679", "row1686"]
 check("Jago & Litefoot: first is 6 months after Talons, last is 3.5 years after", abs(y("row1591") - (TALONS + 0.5)) < 0.01 and abs(y("row1686") - (TALONS + 3.5)) < 0.01)
-check("Jago & Litefoot: in series order", [y(i) for i in jl] == sorted(y(i) for i in jl))
+# series order is checked only among beats whose date is still our bearing: a sourced wiki year replaces the bearing (The Dude, 21 Dec 2026 08:48)
+bearing = lambda ids: [y(i) for i in ids if B[i]["v2"]["dateStatus"] == "interpolated"]
+check("Jago & Litefoot: in series order (beats still on the bearing)", bearing(jl) == sorted(bearing(jl)))
 check("Jago & Litefoot: all London", all(B[i]["location"].startswith(("London", "Greater London")) for i in jl))
 check("Jago & Litefoot: Venus and Roanoke keep their specific places", B["row1250"]["y"] == 9.2 and B["row1251"]["year"] == 1590 and "Roanoak" in B["row1251"]["location"])
 pg = ["row1747", "row1749", "row1750", "row1748"]
-check("Paternoster: starts 2 years after Talons, in order, London", abs(y("row1747") - (TALONS + 2)) < 0.01 and [y(i) for i in pg] == sorted(y(i) for i in pg)
+check("Paternoster: starts 2 years after Talons, in order, London", abs(y("row1747") - (TALONS + 2)) < 0.01 and bearing(pg) == sorted(bearing(pg))
       and all(("London" in B[i]["location"] or "Paternoster Row" in B[i]["location"]) for i in pg))
 ch = lambda i: y(i)
 check("Churchill: first half before Victory of the Daleks, within two years", all(VICTORY - 2 <= ch(i) < VICTORY for i in ("row1714", "row1715", "row1717")), "%.2f" % VICTORY)

@@ -404,3 +404,6 @@ The Dude gave bearings for the spin-off series on 16 Dec 2026 (20:07, refined 20
 | The End of Time footnotes | (Clive correction) | the Torchwood and Sarah Jane footnote beats had been matched by title to the Darksmith Legacy novel (3850); they now take the TV scene beats (Zocci Alien Bar with Jack 2010.14; Bannerman Road 2010.12) and are marked matched, not verified |
 
 **Open points for The Dude** (listed in the PR): Hounded is "autumn 1941" on the wiki, within ten years of the bearing, so it moved before Victory of the Daleks; Chartwell is in Kent, set to London per the bearing; In the Shadows (2009) and The House of the Dead (2010) mention Tosh and Owen but carry specific wiki dates, so they were not moved.
+
+## Research sources
+Two wikis are checked every time: Tardis Wiki (tardis.fandom.com) and TARDIS.wiki (tardis.wiki). See `docs/research/SOURCES.md` and `docs/research/STANDING_BRIEF.md`.

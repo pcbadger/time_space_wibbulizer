@@ -270,6 +270,37 @@ class EditorTest(unittest.TestCase):
         self.assertEqual((e[1]["year"], e[1]["yearLabel"], e[1]["dateConfidence"], e[1]["dateStatus"]), (1995, "1990 to 2000 (midpoint)", "inferred", "interpolated"))
         self.assertEqual(e[1]["v2Extra"], {"yearFrom": 1990, "yearTo": 2000, "datePrecision": "range"})
 
+    def test_a_sourced_range_keeps_its_status_and_an_owner_range_is_interpolated(self):
+        from editor.timeline import range_sourced
+        self.assertTrue(range_sourced({"dateStatus": "sourced", "dateSource": "a page"}) and range_sourced({"dateStatus": "researched: two wikis", "dateSource": "wiki"}))
+        self.assertFalse(range_sourced({"dateStatus": "researched: two wikis", "dateSource": "  "}) or range_sourced({"dateStatus": "sourced"}))
+        self.assertFalse(range_sourced({"dateStatus": "owner"}) or range_sourced({"dateStatus": "interpolated"}) or range_sourced({}))
+
+    def test_projection_keeps_a_sourced_range_rating_and_rejects_an_unsourced_one(self):
+        from editor.timeline import project
+        def run(v2, conf):
+            doc = {"beats": [{"id": "A", "year": 2000, "yearLabel": "x", "dateConfidence": conf, "v2": dict(v2)}]}
+            beat = {"base": None, "fullTV": False, "gold": False, "midpoint": 2014.5, "v2.yearFrom": 2010, "v2.yearTo": 2019}
+            return json.loads(project(doc, {"A": beat}))["beats"][0]
+        src = {"dateStatus": "researched: two wikis", "dateSource": "wiki page"}
+        for conf in ("disputed", "unknown", "low", "high", "medium"):
+            self.assertEqual(run(src, conf)["dateConfidence"], conf)
+        self.assertEqual(run(src, "inferred")["dateConfidence"], "unknown")
+        r = run({"dateStatus": "researched: two wikis", "dateSource": ""}, "medium")
+        self.assertEqual((r["v2"]["dateStatus"], r["dateConfidence"]), ("interpolated", "inferred"))
+        r = run(src, "medium")
+        self.assertEqual((r["year"], r["yearLabel"], r["v2"]["dateStatus"], r["v2"]["datePrecision"]), (2014.5, "2010 to 2019 (midpoint)", "researched: two wikis", "range"))
+
+    def test_changing_the_bounds_of_a_sourced_range_requires_a_new_basis(self):
+        doc = json.loads(self.data.read_text())
+        doc["beats"][1]["v2"] = {"yearFrom": 1980, "yearTo": 1989, "datePrecision": "range", "dateStatus": "researched: wiki", "dateSource": "wiki 1980s only"}
+        self.data.write_text(json.dumps(doc)); d = self.structure_root()
+        key = doc["beats"][1]["id"]
+        with self.assertRaisesRegex(ValueError, "range bounds changed on a sourced date"):
+            d.save({"edits": {key: {"v2.yearFrom": 1990, "v2.yearTo": 1999}}, "reason": "bounds only"})
+        d.save({"edits": {key: {"v2.yearFrom": 1990, "v2.yearTo": 1999, "v2.dateSource": "wiki 1990s"}}, "reason": "bounds with a new basis"})
+        d.save({"edits": {key: {"v2.yearFrom": 1990, "v2.yearTo": 1999, "note": "same bounds"}}, "reason": "control"})
+
     def test_split_after_a_saved_edit_clears_a_range(self):
         doc = json.loads(self.data.read_text())
         doc["beats"][1]["v2"] = {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range", "dateStatus": "sourced", "dateOffsetDerived": False}
