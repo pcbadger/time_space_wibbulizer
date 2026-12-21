@@ -21,7 +21,7 @@ sp.append({
  "host": H, "n": 20, "title": "The Devil's Hoofprints", "location": "Exley St Michael's, Devon, England (9 February 1855)", "y": 3.21, "year": 1855.11,
  "yearLabel": "9 February 1855 CE (wiki infobox setting segment \"9 February 1855\")", "band basis": "Devon (gazetteer devon, y 3.21); Big Finish release page names Devon",
  "setting": "Exley St Michael's, 1970s and 9 February 1855", "source": "Tardis-20261214093326.xml rev 3832947", "page": "The Devil's Hoofprints (audio story)", "tier": "doctor+title+media",
- "dateConfidence": "medium", "locationConfidence": "pass 5 split (fan wiki)", "datePrecisionForced": "day",
+ "locationNote": "county: Big Finish release page (The Third Doctor Adventures volume 8, story 8.2) names Devon; the wiki infobox names no county", "dateConfidence": "medium", "locationConfidence": "pass 5 split (fan wiki)", "datePrecisionForced": "day",
  "note": "The Devil's Hoofprints is one story with two settings (Tardis Wiki and TARDIS.wiki infobox and plot summary agree), one beat per setting under The Dude's multi-setting rule. 9 February 1855: the Doctor and Sarah spend most of the story here (the Great Devon snowfall, Dewer Tor, Hexworthy Hall, the Wild Hunt), parts one to four. The Brigadier stays in the 1970s laboratory. Cast copied from the host beat and not scene-checked; the Brigadier is not in this setting. Rated medium: one audio and one wiki family, no audio part or timestamp yet anchors the travellers' arrival on 9 February (the historical snowfall dates the event). Devon is named on the Big Finish release page."})
 json.dump(sp, open(p, 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
 open(p, 'a').write('\n') if False else None
