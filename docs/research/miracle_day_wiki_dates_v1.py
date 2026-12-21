@@ -33,6 +33,7 @@ for bid, (y, label, conf, st, prec, src) in E_.items():
         vals.append(('yearLabel', '~%.2f (PLACED: Miracle Day episode 7 of 10; plotting proxy: the story has 1927, 1928 and 2011 settings, so no single year is entered)' % y))
     else:
         vals += [('yearLabel', label), ('dateConfidence', conf), ('v2.dateStatus', st), ('v2.dateSource', src + '; replaces the 16 Dec placement (The Dude 21 Dec 2026)'), ('v2.datePrecision', prec), ('v2.dateBeforeCorrection', before)]
+    if label is None: vals.append(('v2.dateSource', 'Plotting position only (series order after Rendition, inside March to May 2011): the Tardis Wiki setting lists New York 1927 and 1928 and Swansea Bay and Los Angeles 2011, so no single story date is entered; the earlier 16 Dec ruling (two years after Children of Earth) is superseded by The Dude, 21 Dec 2026 20:38'))
     for f, val in vals: rows.append([bid, f, json.dumps(val) if isinstance(val, str) else val, why])
     led.append([b['title'], bid, 'date', before, src or 'Tardis Wiki setting has 1927, 1928 and 2011 (multi-year); position respaced only', 'Tardis Wiki dump; TARDIS.wiki checked for episodes 1, 3 and the earlier 2l batch', 'applied: Miracle Day on the wiki dates (The Dude, 21 Dec 2026)'])
 with open(D + 'beat_corrections_v1.csv', 'a', newline='', encoding='utf-8') as f: csv.writer(f, lineterminator='\n').writerows(rows)
