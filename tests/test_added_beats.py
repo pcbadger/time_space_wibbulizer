@@ -25,5 +25,8 @@ check("NEW-9-RON is not displaced from its host by another Ninth Doctor beat", f
 nb = beats["NEW-9-RON"][1]
 check("NEW-9-RON: no Doctor present (doctorsPresent = []) and no companions", nb["v2"].get("doctorsPresent") == [] and not nb.get("companions") and not nb.get("friends"))
 check("NEW-9-RON: Autons only, central London, same date as Rose", nb.get("monsters") == "Autons" and beats["170a"][1]["year"] == nb["year"] and "London" in nb["location"])
+cl = nb["v2"].get("classes", {})
+check("NEW-9-RON: empty doctorsPresent is confirmed absence, but it is NOT companion-only (no companions appear): explicit false by a beat override", cl.get("companionOnly") is False and "override" in nb["v2"].get("classSources", {}).get("companionOnly", ""))
+check("NEW-9-RON keeps its own beat ID, distinct from the Hoofprints split (no reuse of an accepted allocation)", nb["v2"]["btId"] != beats["SPL-V2-THIRDD-0410-20"][1]["v2"]["btId"] and nb["v2"]["btId"].startswith("BT-"))
 check("the placement keys do not leak into the written beats", all("hostBeat" not in b and "after" not in b for _, b in beats.values()))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)

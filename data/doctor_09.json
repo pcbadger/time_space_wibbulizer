@@ -10939,16 +10939,20 @@
         "datePrecision": "month",
         "doctorsPresent": [],
         "dateOffsetDerived": false,
+        "cls_companionOnly": "false",
+        "corrected": [
+          "v2.cls_companionOnly"
+        ],
         "placement": "deliberate",
         "timelineBase": 72,
         "timelineIndex": 10,
-        "btId": "BT-007327",
+        "btId": "BT-007328",
         "classes": {
-          "companionOnly": true,
+          "companionOnly": false,
           "spinoff": false
         },
         "classSources": {
-          "companionOnly": "derived: doctorsPresent",
+          "companionOnly": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
