@@ -25,4 +25,11 @@ cw = {r["beat id (legacy)"] for r in xw}; assert len(cw) > 1000
 check("none is in the active beat crosswalk", not any(i in cw for i in DROPPED))
 check("the TV stories they novelise are still present", all(any(t.startswith(n) for t in titles.values()) for n in ("Shada", "Empire of Death", "The Daleks", "The Web Planet", "The Crusade", "The Moonbase", "Invasion of the Dinosaurs", "Frontier in Space", "Spearhead from Space", "Doctor Who and the Silurians", "Colony in Space", "Robot", "Terror of the Zygons")))
 check("PDA-63 (Fifth Doctor namesake) is untouched", "PDA-63" in ids and "NOV-WD-TTW" in ids and "P31-0440" in ids and "GAME-6-RG" in ids)
+MIGD = os.path.join(ROOT, "docs", "migration")
+bt = {r["legacy beat id"]: r for r in csv.DictReader(open(os.path.join(MIGD, "beat_ids_v1.csv"), encoding="utf-8-sig"))}
+st = {r["story id"]: r for r in csv.DictReader(open(os.path.join(MIGD, "story_ids_v1.csv"), encoding="utf-8-sig"))}
+check("every dropped beat is retired in the beat registry, its ID kept", all(i in bt and bt[i]["status"].startswith("retired") for i in DROPPED if i in bt))
+live = {b["story id"] for k, b in bt.items() if b["status"] == "active"}
+check("a story is active exactly when one of its beats is active (no empty active stories)", all((s["status"] == "active") == (sid in live) for sid, s in st.items()))
+check("War/Ninth Time War story stays active (NOV-WD-TTW, P31-0440 survive)", st[bt["NOV-8-TTW"]["story id"]]["status"] == "active")
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)

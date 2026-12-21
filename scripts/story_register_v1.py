@@ -85,6 +85,8 @@ for (s, k, sub, fam), bl in groups.items():
             next_beat += 1; btid = 'BT-%06d' % next_beat; sid_use = sid
             beat_reg[b['id']] = {'beat id': btid, 'legacy beat id': b['id'], 'story id': sid, 'file': b['_f'], 'title at allocation': b['title'], 'allocated': '19 Dec 2026'}; new_beat.append(btid)
         cross.append([b['id'], b['_f'], b['title'], sid_use, btid])
+live_sids = {c[3] for c in cross}   # a story whose beats were all dropped is retired; its ID is never reused (reviewer, PR 132)
+for r in story_reg.values(): r['status'] = 'active' if r['story id'] in live_sids else 'retired (no beats left; ID never reused)'
 with open(MIG + '/story_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.DictWriter(fh, fieldnames=['story id', 'series', 'display title', 'match key', 'status', 'allocated'], lineterminator='\n'); w.writeheader(); w.writerows(story_reg.values())
 with open(MIG + '/beat_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
