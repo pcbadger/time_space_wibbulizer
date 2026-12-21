@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A beat titled "Series: Title" whose stripped title matches an owner-list beat (id OL-...) of the same Doctor is a likely alias of that beat
-(same work, same Doctor, same series part). The fifteen pairs known on 21 Dec 2026 (Hornet's Nest, Demon Quest, Shadow Chronicles audios) are
+(same work, same Doctor, same series part). The fifteen pairs known on 21 Dec 2026 (Hornet's Nest, Demon Quest and Serpent Crest arcs; the titles are arc parts, often wrongly quoted by the anthology title (The Dude)) are
 pinned below. They are an open identity question (Chas, PR 125), so none of them may be given a researched date of its own until the
 identity is settled. A NEW pair fails this test until someone reviews it and adds it to PINNED."""
 import glob, json, os, re, sys
