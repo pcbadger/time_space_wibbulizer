@@ -1,0 +1,40 @@
+name: Data check
+# Added 21 Dec 2026 (The Dude): green CI must mean the JSON is current. Rebuilds the data from its source files and fails if the committed JSON or
+# registries differ, if the audit reports problems, or if the data-only tests fail.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GL_REPO: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild twice (the second pass settles generated IDs)
+        run: |
+          set -eo pipefail
+          for i in 1 2; do
+            python3 -I exchanges/all_doctors_first_pass/eyespider/scripts/build_v2.py > build.log
+            cat build.log
+            python3 -I scripts/story_register_v1.py
+          done
+          grep -q "audit problems: 0" build.log
+          rm build.log
+      - name: Committed data must equal the rebuild
+        run: |
+          git status --short
+          git diff --exit-code -- data docs
+          test -z "$(git status --porcelain -- data docs)"
+      - name: Data-only tests
+        run: |
+          set -eo pipefail
+          for t in tests/test_dropped_novelisations.py tests/test_id_registry.py tests/test_multi_doctor_story.py tests/test_p2_period.py tests/test_spinoff_placement.py tests/test_story_classes.py; do
+            python3 -I "$t"
+          done
