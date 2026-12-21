@@ -15,3 +15,7 @@ Two wikis, not one. **Tardis Wiki** (tardis.fandom.com, the Fandom wiki, also ca
 Rules that go with the table: STANDING_BRIEF.md decision rules; a snippet from a search result is not evidence, read the page; modest request rates; only titles, classifications, short notes, file names and hashes go in the repo, never wiki dumps or transcript text.
 
 Every research batch must say in its ledger row and PR note which of the two wikis it checked. If TARDIS.wiki was not checked, say so.
+
+## What Clive holds that Chas does not (The Dude, 21 Dec 2026 12:24)
+
+Clive can read the Tardis Wiki dumps, AHistory, story text, subtitles and comic OCR privately. Chas can only use public pages. So a claim Clive makes from those sources cannot be re-read by Chas: the ledger row states the source type, the page title, and counts or a neutral finding, never quoted text. Chas checks such rows against public pages where one exists and says so when he cannot. Where a decision rests only on a private source, say that in the ledger.
