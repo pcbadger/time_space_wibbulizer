@@ -31,18 +31,75 @@ def plot_candidate(name, page):
     body = clean(rest[:n.start()] if n else rest)
     return any(re.search(t, body) for t in toks(name))
 
-def info(pg):
+def clean_both(s):
+    """Keeps link target and display text, so [[Ace|McShane]] still matches Ace."""
+    return re.sub(r"\[\[([^\]|]*)(?:\|([^\]]*))?\]\]", lambda m: m.group(1) + ' ' + (m.group(2) or ''), s)
+
+def story_infobox(page):
+    """The page's own story infobox: a '{{Infobox' template before the first heading, closed by brace balance. Templates elsewhere (Trivia, Continuity) are ignored."""
+    head = re.split(r'^==', page, maxsplit=1, flags=re.M)[0]
+    m = re.search(r'\{\{\s*Infobox', head, re.I)
+    if not m:
+        return ''
+    depth, i = 0, m.start()
+    while i < len(page):
+        if page.startswith('{{', i): depth += 1; i += 2
+        elif page.startswith('}}', i):
+            depth -= 1; i += 2
+            if depth == 0:
+                return page[m.start():i]
+        else: i += 1
+    return page[m.start():]
+
+def top_level_fields(box):
+    """Splits an infobox on top-level pipes only (not those inside [[links]] or {{templates}}) and returns {field: value}."""
+    inner = box[2:-2] if box.endswith('}}') else box[2:]
+    parts, cur, depth = [], '', 0
+    i = 0
+    while i < len(inner):
+        two = inner[i:i + 2]
+        if two in ('[[', '{{'): depth += 1; cur += two; i += 2
+        elif two in (']]', '}}'): depth -= 1; cur += two; i += 2
+        elif inner[i] == '|' and depth == 0: parts.append(cur); cur = ''; i += 1
+        else: cur += inner[i]; i += 1
+    parts.append(cur)
     out = {}
-    for k in ('companions', 'featuring', 'enemy', 'doctor'):
-        out[k] = ' '.join(clean(m.group(1)) for m in re.finditer(r'\|\s*' + k + r'\d*\s*=\s*([^\n|]*(?:\{\{[^}]*\}\}[^\n|]*)*)', pg))
+    for p in parts[1:]:
+        if '=' in p:
+            k, v = p.split('=', 1)
+            out[re.sub(r'\d+$', '', k.strip())] = (out.get(re.sub(r'\d+$', '', k.strip()), '') + ' ' + v).strip()
     return out
 
-def infobox_hit(name, pg):
-    inf = info(pg)
+def infobox_match(name, page):
+    """Returns (field, alias) when an alias of the name is in the story infobox's companions, featuring or enemy field; else ('', '')."""
+    f = top_level_fields(story_infobox(page))
     for k in ('companions', 'featuring', 'enemy'):
-        if any(re.search(t, inf[k]) for t in toks(name)):
-            return k
+        v = clean_both(f.get(k, ''))
+        for t in toks(name):
+            m = re.search(t, v)
+            if m:
+                return k, m.group(0)
+    return '', ''
+
+def infobox_hit(name, page):
+    return infobox_match(name, page)[0]
+
+def plot_match(name, page):
+    m = re.search(r'^==\s*Plot\s*==[ \t]*$', page, re.M)
+    if not m:
+        return ''
+    rest = page[m.end():]
+    n = re.search(r'^==[^=]', rest, re.M)
+    body = clean(rest[:n.start()] if n else rest)
+    for t in toks(name):
+        mm = re.search(t, body)
+        if mm:
+            return mm.group(0)
     return ''
+
+def revision_id(page):
+    m = re.search(r'<revision>\s*<id>(\d+)</id>', page)
+    return m.group(1) if m else ''
 
 def main():
     D = 'docs/eyespider_combined_list/'
@@ -86,10 +143,14 @@ def main():
         title = pg_of(i, story)
         pg = text.get(title)
         if pg is None:
-            res.append((i, nm, cnt, story, 'no wiki page', '', title)); continue
-        side = infobox_hit(nm, pg)
-        level = 'infobox' if side else ('plot' if plot_candidate(nm, pg) else 'none')
-        res.append((i, nm, cnt, story, level, side, title))
+            res.append((i, nm, cnt, story, 'no wiki page', '', title, '', '')); continue
+        side, alias = infobox_match(nm, pg)
+        if side:
+            level, sec = 'infobox', 'infobox:' + side
+        else:
+            alias = plot_match(nm, pg)
+            level, sec = ('plot', 'Plot') if alias else ('none', '')
+        res.append((i, nm, cnt, story, level, side, title, revision_id(pg), alias if sec else ''))
     json.dump(res, open('/tmp/cast_check.json', 'w'))
     print(collections.Counter((r[4], r[2] >= 5) for r in res), file=sys.stderr)
 
