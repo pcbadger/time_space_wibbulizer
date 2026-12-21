@@ -29,3 +29,5 @@ Companion file: `monster_filter_primary_117.csv` (by story ID, beat ID and btId;
 - Claims already in the build are queued claims, not verified appearances.
 - Time spent on this step: about 25 minutes of tool work, mostly locating sources (private holdings are keyed by hashed file names and a title match, which fails for most comics and audio).
 - Accepts were not sampled in this step apart from the ten-match case.
+
+- Update 21 Dec 2026 12:19: The Dude confirmed that the Romans in The Pandorica Opens turn out to be Autons. 225a (Autons) moves from queue to accept (high, owner confirmation); the queue is now 34 tags.
