@@ -483,7 +483,7 @@ for fname in sorted(out):
             nb.pop('branchFromId', None)
             nv = {k: copy.deepcopy(v) for k, v in h0['v2'].items() if k in ('masterRow', 'masterGroup', 'media', 'multiDoctorStory', 'eighthTimeline', 'eighthTimelineRule', 'doctorIndex')}
             nv.update(beatSource='split beat', sourceIds=[sp['host']], dateStatus='pass 5 split: fan wiki', dateSource=sp['page'] + ' (wiki dump) | infobox setting: "' + sp['setting'] + '" | ' + sp['source'] + ' | match: ' + sp['tier'],
-                      locationStatus='pass 5 split: fan wiki', locationSource=sp['page'] + ' (wiki dump) | infobox setting segment | ' + sp['source'], bandBasis=sp['band basis'], splitFrom=sp['host'], notes=sp['note'], **({'datePrecisionForced': sp['datePrecisionForced']} if sp.get('datePrecisionForced') else {}))
+                      locationStatus='pass 5 split: fan wiki', locationSource=sp['page'] + ' (wiki dump) | infobox setting segment | ' + sp['source'] + ((' | ' + sp['locationNote']) if sp.get('locationNote') else ''), bandBasis=sp['band basis'], splitFrom=sp['host'], notes=sp['note'], **({'datePrecisionForced': sp['datePrecisionForced']} if sp.get('datePrecisionForced') else {}))
             if sp.get('provenance') == 'editor':   # Editor splits (Dec 2026): not wiki-sourced; keep the host's uncertainty unless the entry says otherwise
                 nv.update(dateStatus=sp.get('dateStatus', 'unknown'), locationStatus=sp.get('locationStatus', 'unknown'),
                           dateSource='Editor split of ' + sp['host'] + ' | ' + sp['source'], locationSource='Editor split of ' + sp['host'] + ' | ' + sp['source'])
