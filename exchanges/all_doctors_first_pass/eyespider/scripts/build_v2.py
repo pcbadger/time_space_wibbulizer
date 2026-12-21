@@ -362,8 +362,10 @@ for fn in out:
         if b['id'] in CORR: b.setdefault('v2', {})['corrected'] = [f for f, _ in CORR[b['id']]]
 # (the assert moved to the write loop: split beats are created later and get their corrections there)
 for ab in json.load(open(D + 'added_beats_v1.json', encoding='utf-8')):
-    host = next((fn, key) for fn in out for key, b in out[fn] if b['v2'].get('masterRow') == ab['v2']['masterRow'] and b['id'] == 'PDA-37')
-    out[host[0]].append(((0, host[1][1], -1), ab)); stats['beats added from PR 12'] += 1
+    # optional keys (removed before the beat is written): hostBeat = id of the beat it is placed beside (default PDA-37), after = true to sit after the host (default before)
+    host_id = ab.pop('hostBeat', 'PDA-37'); after = ab.pop('after', False)
+    host = next((fn, key) for fn in out for key, b in out[fn] if b['v2'].get('masterRow') == ab['v2']['masterRow'] and b['id'] == host_id)
+    out[host[0]].append(((0, host[1][1], 1 if after else -1), ab)); stats['beats added from PR 12' if host_id == 'PDA-37' else 'beats added beside a host beat'] += 1
 # pass 2 cast (build guide 7.54, "Cast in pass 2"): fills friends/foes only where a beat has neither; legacy companions untouched
 P2C = D + 'pass2_cast_v1.csv'
 if os.path.exists(P2C):
