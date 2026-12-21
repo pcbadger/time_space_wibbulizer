@@ -45,7 +45,7 @@ def main():
     p = 'docs/research/story_evidence_ledger_v1.csv'
     with open(p, newline='', encoding='utf-8') as f: old = list(csv.reader(f))
     ids = set(B)
-    old = [r for r in old if not (len(r) > 6 and r[1] in ids and r[6].startswith('held: date set by an owner ruling'))]
+    old = [r for r in old if not (len(r) > 6 and r[1] in ids and 'owner ruling' in r[6] and r[6].startswith('held:'))]
     with open(p, 'w', newline='', encoding='utf-8') as f: csv.writer(f, lineterminator='\r\n').writerows(old + led)
     print(len(B), 'beats,', len(rows), 'correction rows')
 if __name__ == '__main__': main()
