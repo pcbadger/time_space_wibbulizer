@@ -270,6 +270,11 @@ class EditorTest(unittest.TestCase):
         self.assertEqual((e[1]["year"], e[1]["yearLabel"], e[1]["dateConfidence"], e[1]["dateStatus"]), (1995, "1990 to 2000 (midpoint)", "inferred", "interpolated"))
         self.assertEqual(e[1]["v2Extra"], {"yearFrom": 1990, "yearTo": 2000, "datePrecision": "range"})
 
+    def test_a_sourced_range_keeps_its_status_and_an_owner_range_is_interpolated(self):
+        from editor.timeline import range_sourced
+        self.assertTrue(range_sourced({"dateStatus": "sourced"}) and range_sourced({"dateStatus": "researched: two wikis"}))
+        self.assertFalse(range_sourced({"dateStatus": "owner"}) or range_sourced({"dateStatus": "interpolated"}) or range_sourced({}))
+
     def test_split_after_a_saved_edit_clears_a_range(self):
         doc = json.loads(self.data.read_text())
         doc["beats"][1]["v2"] = {"yearFrom": 2005, "yearTo": 2009, "datePrecision": "range", "dateStatus": "sourced", "dateOffsetDerived": False}

@@ -25,7 +25,7 @@ from copy import deepcopy
 from editor.chronology import (CLASSFIELDS, EXTRA, CHECKS, TAGS, KEY, RANK, LABELS, SOURCES, LOOM,
                         read_docs, expand, validate)
 from editor.deployment import snapshot, changes, publish
-from editor.timeline import classify, is_anchor, resolve, project, RATINGS, LIMITS, LINKS, LEVELS
+from editor.timeline import classify, is_anchor, resolve, project, range_sourced, RATINGS, LIMITS, LINKS, LEVELS
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -652,9 +652,10 @@ class Desk:
                     checks[k, "v2.yearFrom"] = start
                     checks[k, "year"] = b["midpoint"]
                     checks[k, "yearLabel"] = "%s to %s (midpoint)" % (start, b["v2.yearTo"])
-                    checks[k, "v2.dateStatus"] = "interpolated"
-                    checks[k, "v2.dateSource"] = "Editor range midpoint"
-                    checks[k, "dateConfidence"] = "inferred"
+                    if not range_sourced({"dateStatus": b["v2.dateStatus"]}):
+                        checks[k, "v2.dateStatus"] = "interpolated"
+                        checks[k, "v2.dateSource"] = "Editor range midpoint"
+                        checks[k, "dateConfidence"] = "inferred"
                 if not b["gold"] and any(b.get(f) for f in (*LINKS, "v2.seamlessAfter", "v2.seamlessBefore")):
                     checks[k, "mainlineOrder"] = b["slot"]
             conflicts = [[k, f, val, built.get(k, {}).get(f)] for (k, f), val in checks.items()
