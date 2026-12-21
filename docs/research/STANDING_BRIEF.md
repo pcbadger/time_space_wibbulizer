@@ -14,6 +14,8 @@ Raise confidence in dates, places and cast at story level, for every Doctor in t
 6. Held, not guessed: anything outside these rules goes to the ledger as "held" with the reason.
 
 ## Sources
+**Two wikis: Tardis Wiki (tardis.fandom.com) and TARDIS.wiki (tardis.wiki). Check both every time. Full list and weights in `docs/research/SOURCES.md`.** The Dude has had to tell me twice; do not forget again.
+
 Private, never committed: audio transcripts, subtitles, story text, comics, wiki dumps (`/home/claude/private_text_sources/`). Public lookups through WebSearch and WebFetch to locate a page, then read the page itself. Search snippets are not evidence. Identify honestly, modest request rates, respect crawler restrictions. Only titles, classifications, short evidence notes, file names and hashes go in the repo.
 
 ## Data routes (the only ways data changes)
