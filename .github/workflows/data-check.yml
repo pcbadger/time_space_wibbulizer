@@ -19,8 +19,10 @@ jobs:
           python-version: '3.12'
       - name: Rebuild twice (the second pass settles generated IDs)
         run: |
+          set -eo pipefail
           for i in 1 2; do
-            python3 -I exchanges/all_doctors_first_pass/eyespider/scripts/build_v2.py | tee build.log
+            python3 -I exchanges/all_doctors_first_pass/eyespider/scripts/build_v2.py > build.log
+            cat build.log
             python3 -I scripts/story_register_v1.py
           done
           grep -q "audit problems: 0" build.log
@@ -32,6 +34,7 @@ jobs:
           test -z "$(git status --porcelain -- data docs)"
       - name: Data-only tests
         run: |
-          for t in tests/test_id_registry.py tests/test_multi_doctor_story.py tests/test_p2_period.py tests/test_spinoff_placement.py tests/test_story_classes.py; do
+          set -eo pipefail
+          for t in tests/test_dropped_novelisations.py tests/test_id_registry.py tests/test_multi_doctor_story.py tests/test_p2_period.py tests/test_spinoff_placement.py tests/test_story_classes.py; do
             python3 -I "$t"
           done
