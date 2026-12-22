@@ -17,6 +17,7 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('166','place'): ('medium', 'TARDIS.wiki page The Night of the Doctor (TV story), read 22 Dec 2026, lists Karn as the main setting and has the Sisterhood of Karn there (our wording says sanctuary, which the page does not use); The Dude (22 Dec 2026) says there is no prose version, so the beat is read as the TV story and its Prose medium tag is a catalogue error listed for a separate decision'),
  ('SS-3-TWM','place'): ('none', 'page setting is Gates of Elysium in the First Year of the Last Great Time War; our wording is Ancient Judea', 'wiki names a different place'),
  ('BF-WDR-01','place'): ('none', 'page setting is the forest planet Lull; our wording is Gallifrey and Karn', 'wiki names a different place'),
  ('BF-WDR-02','place'): ('low', 'page names the planet Umay San Barras; our wording is only a planet on a battlefield of the Time War, so consistent but less specific'),
