@@ -4,7 +4,7 @@ A beat keeps any v2.dateRating / v2.placeRating already set (editor or correctio
 with v2.dateRatingBasis / v2.placeRatingBasis recording that it was migrated (a migrated 'none' is not a claim that a fresh lookup took place).
 A label with no row in the table is reported, never guessed."""
 import csv, os
-MAP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs', 'eyespider_combined_list', 'confidence_map_v1.csv')
+MAP = os.path.join(os.environ.get('GL_REPO') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 4)), 'docs', 'eyespider_combined_list', 'confidence_map_v1.csv')
 LEVELS = ('high', 'medium', 'low', 'unknown', 'none')
 FIELDS = {'date': ('dateConfidence', 'dateStatus', 'dateRating', 'dateRatingBasis'), 'place': ('locationConfidence', 'locationStatus', 'placeRating', 'placeRatingBasis')}
 
@@ -31,7 +31,7 @@ def migrate(beats, table=None):
     for b in beats:
         v = b.setdefault('v2', {})
         for f, (lab, st, rk, bk) in FIELDS.items():
-            if v.get(rk): kept[f] += 1; counts[f][v[rk]] = counts[f].get(v[rk], 0) + 1; continue
+            if v.get(rk): v.pop(bk, None); kept[f] += 1; counts[f][v[rk]] = counts[f].get(v[rk], 0) + 1; continue
             r = derive(table, f, b.get(lab), v.get(st))
             if r is None: unmapped.append((b['id'], f, b.get(lab), v.get(st))); continue
             v[rk] = r; v[bk] = "migrated from legacy %s %r (confidence_map_v1.csv); not a fresh lookup" % (lab, b.get(lab) if b.get(lab) not in (None, '') else '(blank)')
