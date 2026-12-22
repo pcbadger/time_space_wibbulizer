@@ -26,8 +26,8 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
- ('309.5','date'): ('none', 'The Dude (22 Dec 2026): every Tales of the TARDIS story is told in the Remembered TARDIS, outside time and space, with no indication of date or place; date none'),
- ('309.5','place'): ('medium', 'The Dude (22 Dec 2026): the Remembered TARDIS, outside time and space; place medium'),
+ ('309.5','date'): ('medium', 'The Dude (22 Dec 2026): unlike the other Tales of the TARDIS stories this one has the real Fifteenth Doctor, who goes to the Remembered TARDIS to hide for a while during Empire of Death, so it is dated by that story (2024); the stored label "Unspecified Time" and plotted year are not changed'),
+ ('309.5','place'): ('medium', 'The Dude (22 Dec 2026): the Remembered TARDIS, where the Fifteenth Doctor hides during Empire of Death'),
  ('ST-BF-04-8TH','date'): ('none', 'the wiki page (Tardis Wiki dump) sets the story in Keelmouth in 1933 and 1999, not 1842; the 1933 setting is the sibling beat NEW-1-026', 'wiki disagrees'),
  ('ST-BF-04-8TH','place'): ('none', 'the wiki page sets the story in Keelmouth, not the Scottish Highlands', 'wiki names a different place'),
  ('COM-14-LOTD-1','date'): ('none', 'TARDIS.wiki gives the Dalek Dome in 2323 AD as the main setting (the 1966 Wembley opening is the sibling beat COM-14-LOTD-2, rated medium); our beat has a relative label and a plotted 2022', 'wiki disagrees'),
