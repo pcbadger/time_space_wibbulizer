@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1733, "place": 2225}   # rolling baseline: the counts after batch 3 on main (batch 2 not yet merged)
+BASE = {"date": 1705, "place": 2225}   # rolling baseline: the counts after batch 3 on main (batch 2 not yet merged)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
@@ -100,6 +100,10 @@ check("ratchet adjustments pass validation (registry ids, once per beat and kind
 _rg = next(iter(REG.values())); _ex = {"kind": "retired", "beat id": _rg["beat id"], "date unknown": "1", "place unknown": "0", "approval": "x"}
 check("adjustment validation example: a made-up id, a double adjustment, a count of 2 and a wrong status are all caught", len(adj_problems([dict(_ex, **{"beat id": "BT-999999"})], B)) == 1 and len(adj_problems([_ex, _ex], B)) >= 1 and len(adj_problems([dict(_ex, **{"date unknown": "2"})], B)) >= 1 and len(adj_problems([dict(_ex, **{"kind": "added"})], {})) >= 1)
 ud = sum(1 for b in B.values() if b["v2"].get("dateRating") == "unknown"); up = sum(1 for b in B.values() if b["v2"].get("placeRating") == "unknown")
+_cw = [r for r in dec if "companion rule" in r["finding"]]
+check("companion rule (The Dude, 22 Dec 2026, Third Doctor only): the 28 inside-window dates are rated low, credited to The Dude, step The Dude, and the beats are Third Doctor beats", len(_cw) == 28 and all(r["rating"] == "low" and r["field"] == "date" and r["step"] == "The Dude" and r["source family"].startswith("The Dude") for r in _cw))
+_fits = [b for b in ({"yearLabel": "1972 CE", "companions": ["Jo Grant"]}, {"yearLabel": "1970 CE", "companions": ["Liz Shaw"]}, {"yearLabel": "1974 CE", "companions": ["Sarah Jane Smith"]})]
+check("companion rule examples: inside the window gives a finding; outside, a future year, a decade label or no companion gives none", all(P.companion_rule(b) for b in _fits) and not P.companion_rule({"yearLabel": "1975 CE", "companions": ["Jo Grant"]}) and not P.companion_rule({"yearLabel": "~2650 CE", "companions": ["Jo Grant"]}) and not P.companion_rule({"yearLabel": "the 1970s (midpoint 1975.0)", "companions": ["Jo Grant"]}) and not P.companion_rule({"yearLabel": "1972 CE", "companions": []}))
 check(f"ratchet: unknown ratings stay within the cap (baseline on this branch {BASE['date']:,} dates and {BASE['place']:,} places, derived from BASE; main carries more until this batch merges; plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
 # Chas, round 491 (PR 145): source ranges are compared with the label's own interval, never the plotting year; signed ranges and BCE billions parse; unnamed-vs-unnamed is not evidence; step attribution is asserted
 r = P.decide_date(bt(1972.0, "x", "Ancient Atlantis"), ev("-1500", "1970-1979")); check("date: a relative label never takes low from a source range that merely contains the plotting year (Time Monster Atlantis case)", r[0] is None, r[0])

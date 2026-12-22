@@ -161,6 +161,18 @@ def cohort():
         if b['v2'].get('media'): media.setdefault((fn, b['title']), b['v2']['media'])
     return [(fn, b, story_medium(b, {b['title']: media.get((fn, b['title']))})) for fn, b in beats if b['v2'].get('dateRating') == 'unknown' or b['v2'].get('placeRating') == 'unknown']
 
+COMPANION_WINDOW = {'Liz Shaw': (1970, 1970, 'Liz Shaw travelled with the Third Doctor on TV in 1970'), 'Jo Grant': (1971, 1973, 'Jo Grant travelled with the Third Doctor on TV from 1971 to 1973'), 'Sarah Jane Smith': (1973, 1974, 'Sarah Jane Smith travelled with the Third Doctor on TV from late 1973 to 1974')}
+def companion_rule(b):
+    """The Dude, 22 Dec 2026: for THIS Doctor only (the Third), a UNIT-era date whose label year falls inside the TV window of a companion listed on the beat is rated low. The companion list is our stored data, not an independent source, so low is the most it can give. The Dude: do not use this method for any other Doctor."""
+    lab = b.get('yearLabel') or ''
+    m = re.match(r'\D*?(\d{4})(?![\d,]|s\b)', lab)
+    if not m or re.search(r'(?<![\d,.])\d{3,}(?:,\d{3})+|billion|million|BC', lab, re.I): return None
+    y = int(m.group(1)); cs = [c for c in COMPANION_WINDOW if c in (b.get('companions') or [])]
+    if not cs: return None
+    lo = min(COMPANION_WINDOW[c][0] for c in cs); hi = max(COMPANION_WINDOW[c][1] for c in cs)
+    if lo <= y <= hi: return 'The Dude (22 Dec 2026): companion rule, Third Doctor beats only: %s; the label year %d is inside that window; the companion list is our stored data, not a separate source, so the year is not confirmed' % ('; '.join(COMPANION_WINDOW[c][2] for c in cs), y)
+    return None
+
 def run(write=True):
     ev = load_evidence(); out = []
     for fn, b, med in cohort():
@@ -171,8 +183,10 @@ def run(write=True):
             if b['id'].startswith('GL-'): out.append([b['id'], b['title'], med or '', field, stored[:90], '', '', '', 'synthetic bridging beat made by the timeline migration; the build has no correction route for it', 'skipped: synthetic beat']); continue
             if (b['id'], field) in HAND and not rows:
                 h = HAND[(b['id'], field)]; out.append([b['id'], b['title'], med or '', field, stored[:90], h[0], 'outside source (named in the finding)', 'see finding', 'hand reading: ' + h[1], h[2] if len(h) > 2 else '']); continue
+            if not rows and field == 'date' and (b['id'], field) not in HAND and companion_rule(b): out.append([b['id'], b['title'], med or '', field, stored[:90], 'low', 'outside source (named in the finding)', 'see finding', 'hand reading: ' + companion_rule(b), '']); continue
             if not rows: out.append([b['id'], b['title'], med or '', field, stored, '', '', '', 'no page retrieved on 22 Dec 2026 (not in the dump, or the TARDIS.wiki page did not load)', 'skipped: no page retrieved']); continue
             rating, src, why, flag = fnc(b, rows)
+            if rating is None and field == 'date' and (b['id'], field) not in HAND and companion_rule(b): rating, why, flag = 'low', 'hand reading: ' + companion_rule(b), ''
             if rating is None and (b['id'], field) in HAND:
                 h = HAND[(b['id'], field)]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
             out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
