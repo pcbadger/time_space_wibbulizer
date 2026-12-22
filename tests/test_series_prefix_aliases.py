@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""A beat titled "Series: Title" whose stripped title matches an owner-list beat (id OL-...) of the same Doctor is a likely alias of that beat
+"""CONSOLIDATED 22 Dec 2026 (The Dude, 09:02: "Consolidate all of those and keep the titles without the :"): the fifteen pairs below were merged into the owner-list beats and PINNED is now only the record of what was merged.
+A beat titled "Series: Title" whose stripped title matches an owner-list beat (id OL-...) of the same Doctor is a likely alias of that beat
 (same work, same Doctor, same series part). The fifteen pairs known on 21 Dec 2026 (Hornet's Nest, Demon Quest and Serpent Crest arcs; the titles are arc parts, often wrongly quoted by the anthology title (The Dude)) are
 pinned below. They are an open identity question (Chas, PR 125), so none of them may be given a researched date of its own until the
 identity is settled. A NEW pair fails this test until someone reviews it and adds it to PINNED."""
@@ -20,8 +21,16 @@ for b in beats:
     if ": " in b["title"] and not b["id"].startswith("OL-"):
         o = ol.get(key(b, b["title"].split(": ", 1)[1]))
         if o: pairs[(b["id"], o["id"])] = (b, o)
-check("no new series-prefixed alias pair beyond the pinned fifteen", set(pairs) <= PINNED, sorted(set(pairs) - PINNED))
-check("the pinned pairs are still found (update PINNED if one is merged or split)", set(pairs) == PINNED, sorted(PINNED ^ set(pairs)))
-bad = [p for p, (b, o) in pairs.items() if str(b["v2"].get("dateStatus", "")).startswith("researched") and not str(o["v2"].get("dateStatus", "")).startswith("researched")]
-check("no pinned alias carries a researched date its owner-list counterpart lacks", not bad, bad)
+check("no series-prefixed alias pair remains in the data", not pairs, sorted(pairs))
+import csv
+MIG = os.path.join(ROOT, "docs", "migration")
+bt = {r["legacy beat id"]: r for r in csv.DictReader(open(os.path.join(MIG, "beat_ids_v1.csv"), encoding="utf-8-sig"))}
+st = {r["story id"]: r for r in csv.DictReader(open(os.path.join(MIG, "story_ids_v1.csv"), encoding="utf-8-sig"))}
+ids = {b["id"] for b in beats}
+check("the fifteen row beats are gone and retired in the registry", all(a not in ids and bt[a]["status"].startswith("retired") for a, o in PINNED))
+check("the fifteen owner-list survivors are in the data, active, with the plain title (no colon)", all(o in ids and bt[o]["status"] == "active" and ": " not in next(b["title"] for b in beats if b["id"] == o) for a, o in PINNED))
+sv = list(csv.DictReader(open(os.path.join(MIG, "alias_survivors_v1.csv"), encoding="utf-8-sig")))
+check("alias_survivors_v1.csv maps all fifteen, and its BT and DW columns agree with the registries", {(r["retired legacy beat id"], r["surviving legacy beat id"]) for r in sv} == PINNED and all(bt[r["retired legacy beat id"]]["beat id"] == r["retired beat id"] and bt[r["retired legacy beat id"]]["story id"] == r["retired story id"] and bt[r["surviving legacy beat id"]]["beat id"] == r["surviving beat id"] and bt[r["surviving legacy beat id"]]["story id"] == r["surviving story id"] for r in sv))
+check("every retired story is retired and every surviving story is active", all(st[r["retired story id"]]["status"].startswith("retired") and st[r["surviving story id"]]["status"] == "active" for r in sv))
+check("the survivors keep their own dates (The Hexford Invasion stays August 2012, Hive of Horror 24 Dec 2010)", next(b for b in beats if b["id"] == "OL-AG-SC3")["year"] == 2012.62 and next(b for b in beats if b["id"] == "OL-AG-HN5")["year"] == 2010.98)
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
