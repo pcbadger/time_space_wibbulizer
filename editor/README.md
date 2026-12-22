@@ -29,7 +29,7 @@ Run the small isolated tests with `python editor/test_editor.py`. They exercise 
 
 Doctor’s timeline is the default. Catalogue order is the position in the master list. Where the group has no recorded personal TV slots, ≈ marks a catalogue-based fallback. Extra TV scenes without positions can share their numbered story's slot. Unplaced rows sort last. An exact TV search filters media even with All media selected.
 
-Date, place, shared cast and relative order ratings live separately in v2.dateRating, v2.placeRating, v2.castRating and v2.orderRating. Unknown means unrated. Legacy confidence descriptions remain intact. The fixed high order rule uses TV category plus a numbered episode ID, excluding minis, footnotes and decimal extras. This is a heuristic, not a runtime audit. Unclear prose and video stay unclassified.
+Date, place, shared cast and relative order ratings live separately in v2.dateRating, v2.placeRating, v2.castRating and v2.orderRating. Unknown means unrated. None means looked at once with no supporting evidence found (it does not mean the stored value is wrong). Legacy confidence descriptions remain intact. The fixed high order rule uses TV category plus a numbered episode ID, excluding minis, footnotes and decimal extras. This is a heuristic, not a runtime audit. Unclear prose and video stay unclassified.
 
 Year is the single date or the start of a range when Date range end is populated. Export resolves ranges to midpoints. Story bounds use the midpoint of the largest available gap after excluding seamless intervals. Existing personal positions remain independent of calendar dates. The editor and standalone builder share the timeline rules. The CSV stores the bounds and IDs.
 
