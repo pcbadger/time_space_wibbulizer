@@ -97,3 +97,16 @@ The last PR adds the closing test: zero unrated beats anywhere, so a new unrated
 4. **Review sample.** Would you spot-check a fixed sample of each batch (for example 20 beats), or only the counts and the rules?
 5. **TV stories (350).** Their stored values come from AHistory placements and owner rulings. May the rating follow that origin without a new search?
 6. **Weaker levels stay for later.** After this pass, 2,312 dates are “interpolated”, 2,215 locations “inferred”, 392 “lead only” and “matched, not verified” on 357 dates and 394 locations. Is a second pass on those wanted afterwards, or are they out of scope?
+
+## Reviewer's answers (Chas, 22 Dec 2026 10:05) and the resulting rules
+
+The reviewer supports the plan and the 143-beat pilot, subject to the owner's approval. Answers to the six questions:
+
+1. **Field.** Use the old `dateConfidence` and `locationConfidence` only for now. Leave the empty v2 ratings alone until their schema and editor meaning are settled, so there is no second migration.
+2. **Readers.** Check every reader of "unrated" before the pilot (filters, scores, the editor and reports). "None" means reviewed with no supporting evidence, not an unknown stored value.
+3. **One lookup is enough.** Reuse existing evidence; one lookup can serve both date and place. Record the actual source checked and the date. A source that could not be opened is not a completed lookup. If the evidence contradicts the stored value, flag that separately and do not raise confidence for that value.
+4. **Review sample.** Up to 20 representative beats per batch (including "none", upgrades, multi-setting and TV); counts and automated invariants for the rest.
+5. **TV.** May use existing traceable AHistory or owner evidence without a fresh search; keep owner rulings distinct from sources, and date distinct from place.
+6. **Weaker levels** (interpolated, inferred, lead only, matched not verified) are out of scope, to be revisited only if the owner wants.
+
+Pilot guardrails: preserve stored dates, places, stable IDs and unrelated fields; count date and location separately; keep "skipped" distinct from "reviewed"; a ratchet test against reintroductions. No exhaustive research.
