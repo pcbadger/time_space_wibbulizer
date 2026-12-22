@@ -20,6 +20,12 @@ for i, (lo, hi) in EXPECT.items():
     check("%s: one wiki page, medium, qualifier kept in the label" % i, v["dateStatus"] == "researched: one wiki page" and B[i]["dateConfidence"] == "medium" and "midpoint" in B[i]["yearLabel"] and "%d to %d" % (lo, hi) in B[i]["yearLabel"])
 check("1st century BC is -100 to -1 (no year zero), midpoint -50.5", B["row161"]["year"] == -50.5)
 check("early (first half) and mid (middle half) 20th century qualifiers give 1901-1950 and 1926-1975", EXPECT["P31-0602"] == (1901, 1950) and EXPECT["CM10-0042"] == (1926, 1975) and B["P31-0602"]["year"] == 1925.5 and B["CM10-0042"]["year"] == 1950.5)
-check("no 21st-century range plots past the present unless it is a late-21st-century setting", all(EXPECT[i][1] == 2026 for i in EXPECT if EXPECT[i][0] == 2001))
+SRC = {"row143": "c. 21st century", "CM02-0037": "Christmas, 21st century", "CM02-0023": "Early 21st century", "P31-0505": "late Autumn, 21st century", "P31-0503": "late October, 21st century", "P31-1093": "early 21st century", "P31-1506": "Earth, 21st century", "V2-THIRDD-0238": "late 21st century", "row1391": "late 21st century"}
+for i, q in SRC.items():
+    ds = B[i]["v2"]["dateSource"]
+    check("%s: dateSource quotes the wiki setting (%s) and says the range is the owner's rule, not source" % (i, q), q in ds and "Owner rule, not source" in ds and ds.startswith("Source evidence:"))
+check("a season ('late Autumn', 'late October') is not read as 'late 21st century': those two end at 2026", all(B[i]["v2"]["yearTo"] == 2026 for i in ("P31-0505", "P31-0503")))
+check("only the two 'late 21st century' settings are 2051 to 2100", {i for i in SRC if B[i]["v2"]["yearFrom"] == 2051} == {"V2-THIRDD-0238", "row1391"})
+check("the Fifth Doctor Deadstone Memorial beat is untouched (2004, sourced)", B["V2-FIFTHD-0031"]["year"] == 2004 and B["V2-FIFTHD-0031"]["v2"]["dateStatus"] == "sourced" and "yearFrom" not in B["V2-FIFTHD-0031"]["v2"])
 check("The Caves of Androzani V2-FIFTHD-0022 is held (still interpolated)", B["V2-FIFTHD-0022"]["v2"]["dateStatus"] == "interpolated" and B["137"]["v2"]["dateStatus"] == "sourced")
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)

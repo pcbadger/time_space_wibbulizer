@@ -18,6 +18,10 @@ R = {  # id: (from, to, label, wiki setting)
  'V2-THIRDD-0238': (2051, 2100, '2051 to 2100 (late 21st century; midpoint)', 'Australia, late 21st century'),
  'row1391': (2051, 2100, '2051 to 2100 (late 21st century; midpoint)', 'North Pole, late 21st century'),
 }
+def dsrc(st, lo, hi):
+    """Source evidence and owner rule kept apart (reviewer, PR 135): the wiki says only the setting text; the range ends come from the owner's conventions."""
+    if hi == 2026: return 'Source evidence: Tardis Wiki infobox setting "%s" (century only; one wiki checked). Owner rule, not source: 21st-century stories are entered as 2001 to 2026, ending at the present (The Dude, 22 Dec 2026)' % st
+    return 'Source evidence: Tardis Wiki infobox setting "%s" (one wiki checked). Owner rule, not source: late 21st century is entered as the second half, 2051 to 2100, not capped at 2026 (The Dude, 22 Dec 2026)' % st
 beats = {}
 for f in glob.glob('data/doctor_*.json'):
     for b in json.load(open(f))['beats']: beats[b['id']] = b
@@ -25,10 +29,10 @@ rows, led = [], []
 for bid, (lo, hi, label, st) in R.items():
     b = beats[bid]; v = b['v2']; mid = lo / 2 + hi / 2
     assert v.get('dateStatus') == 'interpolated', bid
-    why = 'Century ranges (The Dude, 22 Dec 2026 08:55): Tardis Wiki infobox setting "%s"; entered as the range %d to %d, plotted at the midpoint; one wiki checked' % (st, lo, hi)
+    why = '21st-century ranges (The Dude, 22 Dec 2026 08:55): Tardis Wiki infobox setting "%s"; entered as the range %d to %d, plotted at the midpoint; one wiki checked' % (st, lo, hi)
     before = '%s %s (interpolated)' % (b['year'], b['yearLabel'])
     vals = [('year', mid), ('yearLabel', label), ('dateConfidence', 'medium'), ('v2.dateStatus', 'researched: one wiki page'),
-            ('v2.dateSource', 'Tardis Wiki infobox setting "%s" (century only; one wiki checked); entered as a range (The Dude 22 Dec 2026)' % st), ('v2.yearFrom', lo), ('v2.yearTo', hi), ('v2.datePrecision', 'range'), ('v2.dateBeforeCorrection', before)]
+            ('v2.dateSource', dsrc(st, lo, hi)), ('v2.yearFrom', lo), ('v2.yearTo', hi), ('v2.datePrecision', 'range'), ('v2.dateBeforeCorrection', before)]
     fl = b.get('flags') or []
     if WEAK & set(fl): vals.append(('flags', [x for x in fl if x not in WEAK]))
     for f, val in vals: rows.append([bid, f, json.dumps(val) if isinstance(val, (str, list)) else val, why])
