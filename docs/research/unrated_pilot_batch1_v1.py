@@ -26,6 +26,25 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('ST-BF-04-8TH','date'): ('none', 'the wiki page (Tardis Wiki dump) sets the story in Keelmouth in 1933 and 1999, not 1842; the 1933 setting is the sibling beat NEW-1-026', 'wiki disagrees'),
+ ('ST-BF-04-8TH','place'): ('none', 'the wiki page sets the story in Keelmouth, not the Scottish Highlands', 'wiki names a different place'),
+ ('COM-14-LOTD-1','date'): ('none', 'TARDIS.wiki gives the Dalek Dome in 2323 AD as the main setting (the 1966 Wembley opening is the sibling beat COM-14-LOTD-2, rated medium); our beat has a relative label and a plotted 2022', 'wiki disagrees'),
+ ('315','date'): ('low', 'TARDIS.wiki: London 2007 and London/Colson 2024 for the dated scenes, present-day London undated; our 2025 is the present-day placement, which the page does not state'),
+ ('COFD-9-8TH','date'): ('none', 'Wikipedia (fetched 22 Dec 2026) gives no calendar year for the story (only a century back and spans of centuries); our 1999 is the broadcast year, which is not in-universe evidence'),
+ ('COFD-10-8TH','date'): ('none', 'Wikipedia (fetched 22 Dec 2026) gives no calendar year for the story (only a century back and spans of centuries); our 1999 is the broadcast year, which is not in-universe evidence'),
+ ('COFD-11-8TH','date'): ('none', 'Wikipedia (fetched 22 Dec 2026) gives no calendar year for the story (only a century back and spans of centuries); our 1999 is the broadcast year, which is not in-universe evidence'),
+ ('COFD-12-8TH','date'): ('none', 'Wikipedia (fetched 22 Dec 2026) gives no calendar year for the story (only a century back and spans of centuries); our 1999 is the broadcast year, which is not in-universe evidence'),
+ ('COFD-13-8TH','date'): ('none', 'Wikipedia (fetched 22 Dec 2026) gives no calendar year for the story (only a century back and spans of centuries); our 1999 is the broadcast year, which is not in-universe evidence'),
+ ('COFD-9-8TH','place'): ('medium', 'Wikipedia (fetched 22 Dec 2026) and Chas: the Master\'s castle on the planet Tersurus'),
+ ('COFD-10-8TH','place'): ('low', 'Wikipedia (fetched 22 Dec 2026) and Chas: the sewers of Tersurus beneath the castle; "Zygon" in our wording is not supported there'),
+ ('311b3','date'): ('medium', 'TARDIS.wiki lists the Manchester Blitz (1940); Clive Banks\' episode guide puts the 1940 scene in Manchester (fetched 22 Dec 2026); Chas also confirmed 1940'),
+ ('311b3','place'): ('none', 'TARDIS.wiki (Manchester Blitz) and Clive Banks\' episode guide (Queens Hotel, Manchester; no Normandy) both say Manchester, not Normandy', 'wiki names a different place'),
+ ('311d','place'): ('medium', 'Clive Banks\' episode guide (fetched 22 Dec 2026): the star leads three wise men to Bethlehem; no year is given there, so the date stays unknown'),
+ ('312a','place'): ('medium', 'doctorwho.tv story page (fetched 22 Dec 2026): the Belinda scenes are present-day London, a nurse at a London hospital; Chas found the same (round of 22 Dec)'),
+ ('312b','place'): ('medium', 'doctorwho.tv story page and Wikipedia (fetched 22 Dec 2026): the planet Missbelindachandra One, its city Missbelindachandraville'),
+ ('312b','date'): ('low', 'doctorwho.tv story page and Wikipedia (fetched 22 Dec 2026) give only relative time for the planet (17 and 10 years before the present, no absolute year), so nothing contradicts "Far Future" and nothing dates it; the stored plotting value is an interpolation and is not changed'),
+ ('SHALKA-8TH','date'): ('medium', 'Wikipedia (fetched 22 Dec 2026): set in 2003 in the village of Lannet, Lancashire; the month (our "Nov 2003") is not stated there; the prose adaptation has the same setting'),
+ ('SHALKA-8TH','place'): ('medium', 'Wikipedia (fetched 22 Dec 2026): the village of Lannet, Lancashire; the prose adaptation has the same setting'),
  ('303b','date'): ('medium', 'The Dude (22 Dec 2026): the story is set at the edge of space and time, outside normal time, which is our label; the 1666 on the page is the Isaac Newton scene, which is the separate beat 303a (1666, Woolsthorpe, rated medium)'),
  ('SS-5-ROT','place'): ('low', 'page setting is Torcaldi, a planet; our wording is planet-level only'),
  ('DEC-2-6TH','place'): ('low', 'page setting is Tarron, a planet; our wording is planet-level only'),
@@ -122,6 +141,8 @@ def run(write=True):
             if b['v2'].get(key) != 'unknown': continue
             stored = '%s' % (b['yearLabel'] if field == 'date' else b['location'])
             if b['id'].startswith('GL-'): out.append([b['id'], b['title'], med or '', field, stored[:90], '', '', '', 'synthetic bridging beat made by the timeline migration; the build has no correction route for it', 'skipped: synthetic beat']); continue
+            if (b['id'], field) in HAND and not rows:
+                h = HAND[(b['id'], field)]; out.append([b['id'], b['title'], med or '', field, stored[:90], h[0], 'outside source (named in the finding)', 'see finding', 'hand reading: ' + h[1], h[2] if len(h) > 2 else '']); continue
             if not rows: out.append([b['id'], b['title'], med or '', field, stored, '', '', '', 'no page retrieved on 22 Dec 2026 (not in the dump, or the TARDIS.wiki page did not load)', 'skipped: no page retrieved']); continue
             rating, src, why, flag = fnc(b, rows)
             if rating is None and (b['id'], field) in HAND:

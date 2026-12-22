@@ -177,11 +177,15 @@
         "dateSource": "JSON beat COM-14-LOTD-1",
         "notes": "2 JSON beats for this story; values from the first",
         "sceneLabel": "1. Skaro & Dalek Empire",
+        "dateRating": "none",
+        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (rated none); hand reading: TARDIS.wiki gives the Dalek Dome in 2323 AD as the main setting (the 1966 Wembley opening is the sibling beat COM-14-LOTD-2, rated medium); our beat has a relative label and a plotted 2022; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision.",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); Liberation of the Daleks (comic story) setting names dalek, skaro; the stored value was not changed.",
         "corrected": [
           "title",
           "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -198,9 +202,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks; Time Lords",
       "mainlineOrder": 3,
