@@ -15,28 +15,40 @@ for f in glob.glob(os.path.join(ROOT, "data", "*.json")):
 dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "unrated_pilot_batch1_decisions_v1.csv"), encoding="utf-8")))
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) > 250, len(dec))
 KEY = {"date": "dateRating", "place": "placeRating"}
-# Supersession (Chas, round 476): a later, non-pilot correction row on a rating field is a legitimate improvement, so the historical decision is no longer asserted against the live data for that field.
-SUPERSEDED = {(r[0], r[1]) for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[1] in ("v2.dateRating", "v2.placeRating") and not r[3].startswith("Unrated review pilot batch 1")}
+# Supersession (Chas, rounds 476 and 481): a decision is superseded for a field only by a genuinely later row: a non-pilot correction row on that rating field that stands after the pilot's own row for it in the append-only corrections file. Earlier non-pilot rows never supersede.
+def superseded_set(rows):
+    """rows: correction rows in file order; returns {(beat id, rating field)} that a later non-pilot row changed after the pilot row."""
+    pilot_at = {}
+    for i, r in enumerate(rows):
+        if len(r) > 3 and r[1] in ("v2.dateRating", "v2.placeRating") and r[3].startswith("Unrated review pilot batch 1"): pilot_at[(r[0], r[1])] = i
+    return {(r[0], r[1]) for i, r in enumerate(rows) if len(r) > 3 and (r[0], r[1]) in pilot_at and i > pilot_at[(r[0], r[1])] and not r[3].startswith("Unrated review pilot batch 1")}
+CORR = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig"))]
+SUPERSEDED = superseded_set(CORR)
 def later(r): return (r["beat id"], "v2." + KEY[r["field"]]) in SUPERSEDED
+# Retired beats (Chas): a decision for a beat that was later retired keeps its historical assertions; only the live-data comparison is skipped, and only if the registry says the beat is retired (never a silent disappearance).
+RETIRED = {r["legacy beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig")) if r["status"].startswith("retired")}
+def gone(r): return r["beat id"] not in B
+check("every decision for a beat no longer in the data is for a beat the registry shows as retired", all(r["beat id"] in RETIRED for r in dec if gone(r)), [r["beat id"] for r in dec if gone(r) and r["beat id"] not in RETIRED][:5])
+def live(r): return not later(r) and not gone(r)
 rated = [r for r in dec if r["rating"]]; skipped = [r for r in dec if not r["rating"]]
-bad = [(r["beat id"], r["field"]) for r in rated if not later(r) and (B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"] or B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Basis"))]
+bad = [(r["beat id"], r["field"]) for r in rated if live(r) and (B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"] or B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Basis"))]
 check("each rated decision is in the data as an explicit rating (no migration note), unless a later correction superseded it", not bad, bad[:5])
-bad = [(r["beat id"], r["field"]) for r in rated if not later(r) and not (P.LOOKED in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
+bad = [(r["beat id"], r["field"]) for r in rated if live(r) and not (P.LOOKED in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
 check("each rated decision carries a review note naming the source and the date looked at", not bad, bad[:5])
-bad = [(r["beat id"], r["field"]) for r in skipped if not later(r) and B[r["beat id"]]["v2"].get(KEY[r["field"]]) != "unknown" or not r["flag"] or not r["finding"]]
+bad = [(r["beat id"], r["field"]) for r in skipped if live(r) and B[r["beat id"]]["v2"].get(KEY[r["field"]]) != "unknown" or not r["flag"] or not r["finding"]]
 check("each skipped field is still unknown and says why", not bad, bad[:5])
 check("nothing is rated above medium from one source family; a high needs The Dude's own information", all(r["rating"] in ("medium", "low", "none") or (r["rating"] == "high" and "The Dude" in r["finding"]) for r in rated))
 fl = [r for r in dec if r["flag"] == "wiki disagrees"]
 check("flagged disagreements are rated none and are date findings", fl and all(r["rating"] == "none" and r["field"] == "date" for r in fl), len(fl))
 # only rating fields and their notes were corrected for these beats
 reasons = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[3].startswith("Unrated review pilot batch 1")]
-check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all(("The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) or later(r)) for r in rated if r["finding"].startswith("hand reading: The Dude")))
+check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all((live(r) and "The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))) or not live(r) for r in rated if r["finding"].startswith("hand reading: The Dude")))
 check("the pilot's correction rows touch only the four rating and review fields", {r[1] for r in reasons} == {"v2.dateRating", "v2.dateRatingReview", "v2.placeRating", "v2.placeRatingReview"}, sorted({r[1] for r in reasons}))
 check("one rating row and one note row per rated decision", len(reasons) == 2 * len(rated), (len(reasons), len(rated)))
 # rerun: nothing new to apply
 again = P.run()
 check("rerunning the method on the data finds nothing more to rate", all(not r[5] for r in again), [r[0] for r in again if r[5]][:5])
-check("every skipped decision still open in the data is still open in the rerun (later batches may rate others)", {(r["beat id"], r["field"]) for r in skipped if not later(r)} <= {(r[0], r[3]) for r in again})
+check("every skipped decision still open in the data is still open in the rerun (later batches may rate others)", {(r["beat id"], r["field"]) for r in skipped if live(r)} <= {(r[0], r[3]) for r in again})
 check("second pass: every hand reading is a rated decision, and says so", all(any(r['beat id'] == k[0] and r['field'] == k[1] and r['rating'] == v[0] and r['finding'].startswith('hand reading') for r in dec) for k, v in P.HAND.items()))
 check("second pass: hand readings never exceed medium and only the listed words are used", all(v[0] in ('medium', 'low', 'none') or (v[0] == 'high' and 'The Dude' in v[1]) for v in P.HAND.values()))
 # the rules
@@ -51,7 +63,17 @@ r = P.decide_date(bt(2025.35, "x"), ev("1966;2323")); check("date: a page with s
 r = P.decide_date(bt(3850, "x"), ev()); check("date: a page with no year is none and not flagged", r[0] == "none" and r[3] == "")
 check("place: a specific word is medium, a region word only is low", P.decide_place(bt(1, "England — Bath (1813)"), ev(note="Pemberton manor; Bath", places="Bath"))[0] == "medium" and P.decide_place(bt(1, "Greater London — UNIT Headquarters"), ev(note="UNIT HQ, City of London", places="London"))[0] == "low")
 check("place: a page with no place is none; a place we cannot match is skipped, never none", P.decide_place(bt(1, "Earth — x"), ev(note="", places=""))[0] == "none" and P.decide_place(bt(1, "Earth — Ruby Road"), ev(note="Torcaldi", places="Torcaldi"))[0] is None)
-# ratchet: the unknown ratings may never rise (pilot result: 1,842 date, 2,334 place)
+# regression examples for supersession
+P1 = "Unrated review pilot batch 1 (The Dude, 22 Dec 2026): x"
+ex = [["a", "v2.placeRating", '"high"', "earlier non-pilot row"], ["a", "v2.placeRating", '"medium"', P1], ["a", "v2.dateRating", '"low"', P1], ["b", "v2.placeRating", '"low"', P1], ["b", "v2.placeRating", '"high"', "later batch"], ["a", "v2.dateRatingReview", '"n"', "later batch"]]
+check("supersession example: only a non-pilot row after the pilot row supersedes; earlier rows and review-note rows do not", superseded_set(ex) == {("b", "v2.placeRating")}, superseded_set(ex))
+# ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
+BASE = {"date": 1842, "place": 2334}
+ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
+adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
+def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
+check("ratchet example: a retirement lowers the cap and an approved addition raises it", cap([{"kind": "retired", "date unknown": "1", "place unknown": "0"}, {"kind": "added", "date unknown": "2", "place unknown": "1"}], "date") == 1843 and cap([{"kind": "retired", "date unknown": "1", "place unknown": "0"}, {"kind": "added", "date unknown": "2", "place unknown": "1"}], "place") == 2335)
+check("each ratchet adjustment says who approved it", all(a["kind"] in ("added", "retired") and a["approval"].strip() for a in adj), len(adj))
 ud = sum(1 for b in B.values() if b["v2"].get("dateRating") == "unknown"); up = sum(1 for b in B.values() if b["v2"].get("placeRating") == "unknown")
-check("ratchet: unknown date ratings are at most 1,842 and unknown place ratings at most 2,334", ud <= 1842 and up <= 2334, (ud, up))
+check("ratchet: unknown ratings stay within the cap (baseline 1,842 dates and 2,334 places after the pilot, plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
