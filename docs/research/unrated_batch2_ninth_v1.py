@@ -1,0 +1,151 @@
+"""Sonic Sweep batch 2: the Ninth Doctor (The Dude, 22 Dec 2026; plan docs/plan_sonic_sweep_v1.md, cleared by Chas on PR 142).
+Scope: the beats of the Ninth Doctor's file whose v2.dateRating or v2.placeRating is "unknown" (126 beats on main after PR 142).
+One lookup per story, shared by date and place: the Tardis Wiki local dump page and/or the TARDIS.wiki page of the SAME medium, recorded in unrated_batch2_ninth_evidence_v1.csv (short facts only: page title, setting note, years). The two wikis count as one source family.
+Rules as in the pilot, tightened per Chas (round 481): the stored LABEL is compared (a label year, not the plotting midpoint); within-1% counts only when the source gives the date as approximate; a meaningful named place, not a generic word; none only after a page was read; an unreadable source stays unknown.
+Writes unrated_batch2_ninth_decisions_v1.csv, correction rows (v2.dateRating, v2.placeRating and their review notes) and ledger rows. Only fields now "unknown" are touched.
+Run from a clean worktree on main: python3 -I docs/research/unrated_batch2_ninth_v1.py"""
+import csv, glob, json, math, os, re, sys
+ROOT = os.environ.get('GL_REPO') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+R = os.path.join(ROOT, 'docs', 'research') + os.sep
+D = os.path.join(ROOT, 'docs', 'eyespider_combined_list') + os.sep
+FILES = ['doctor_09']
+LOOKED = '22 Dec 2026'
+GEN = set('the and greater earth planet united kingdom deep space parallel vortex dimensions station base unit headquarters hq far future century near alternate timeline divergent orbit inner solar system world colony city centre center site house road street park school hospital research remote island ancient village manor estate country lost alien sky'.split())
+REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
+
+
+# Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
+# Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
+HAND = {
+ ('SS-3-TWM','place'): ('none', 'page setting is Gates of Elysium in the First Year of the Last Great Time War; our wording is Ancient Judea', 'wiki names a different place'),
+ ('BF-WDR-01','place'): ('none', 'page setting is the forest planet Lull; our wording is Gallifrey and Karn', 'wiki names a different place'),
+ ('BF-WDR-02','place'): ('low', 'page names the planet Umay San Barras; our wording is only a planet on a battlefield of the Time War, so consistent but less specific'),
+ ('BF-WDR-03','place'): ('none', 'page setting is Oakview on the planet Falk; our wording is deep space', 'wiki names a different place'),
+ ('SS-WD-DEC','place'): ('low', 'page setting is Gallifrey, Althos system; our wording is only a planet on the Time War frontline, so consistent but less specific'),
+ ('NOV-WD-TTW','place'): ('none', 'page setting is Backwater, Time War; our wording is Gallifrey (Capitol and Drylands)', 'wiki names a different place'),
+ ('row1150','place'): ('medium', 'page setting is Neverwhen; our wording is the planet named The Neverwhen'),
+ ('row987','place'): ('low', 'page setting is Edinburgh; our wording is South Queensferry, Scotland, which is in the Edinburgh area, so region only'),
+ ('row991','place'): ('low', 'the page summary names Foulds House; the page has no setting field naming it, so a summary reading, low'),
+ ('NOV-9-03','place'): ('none', 'page setting is the Powell Estate, 2006; our wording is Cardiff and Quevvils Arcade', 'wiki names a different place'),
+ ('SS-9-TRB','place'): ('low', 'page settings are the Powell Estate and a bar on Zog; our wording is a suburban street in England, so region only'),
+ ('NOV-9-04','place'): ('medium', 'page setting is the Novrosk Peninsula, Russia, an abandoned Soviet naval base, matching our Soviet sub base'),
+ ('NOV-9-06','place'): ('low', 'page setting is Arkannis Major (a world where fiction is outlawed); our wording names the planet Nada, so consistent in kind but not in name'),
+ ('NOV-9-05a','place'): ('low', 'page gives only Earth in 29,185 BC for the prehistoric scene, no named place; consistent with our Neanderthal encampment'),
+ ('NOV-9-05a','date'): ('none', 'page states 24 May 29,185 BC for the prehistoric scene; our label is about 28,000 BCE', 'wiki disagrees'),
+ ('row1024','place'): ('low', 'the page summary has the Doctor on the moors of England (Emily Bronte territory) in a strange civil war; no named place, so a summary reading, low'),
+ ('NOV-9-05b','date'): ('none', 'page states 2005 for the present-day scene; our label is 2006', 'wiki disagrees'),
+}
+SETTING_NOTES = {}
+CANT_FIND = set()
+
+def norm(s): return re.sub(r'\s+', ' ', (s or '').lower().replace('’', "'").replace('&', 'and')).strip()
+def toks(s): return {t for t in re.findall(r"[a-z]{3,}", (s or '').lower().replace('’', "'")) if t not in GEN}
+def spans(s): return [tuple(int(x) for x in p.split('-')) for p in s.split(';') if p]
+
+def load_evidence(path=R + 'unrated_batch2_ninth_evidence_v1.csv'):
+    ev = {}
+    for r in csv.DictReader(open(path, encoding='utf-8')):
+        ev.setdefault((norm(r['story']), r['medium']), []).append(r)
+    return ev
+
+def story_medium(b, sibling_media):
+    return b['v2'].get('media') or sibling_media.get((b['title']))
+
+
+def decide_date(b, rows):
+    """-> (rating or None for skip, source text, finding, flag)"""
+    if b['id'] in SETTING_NOTES: return (None, rows[0]['source'], SETTING_NOTES[b['id']] + '; left unknown for a reading', 'skipped: multi-setting page')
+    if not any((r['setting note'] or '').strip() for r in rows): return (None, rows[0]['source'], '%s has an empty setting field, so nothing was really looked up' % rows[0]['page'], 'skipped: empty setting field')
+    S = int(math.floor(b['year'])); best = None
+    # the stored LABEL decides (Chas, round 481): years written in the label; the plotting year is only a fallback and can give low at most
+    LY = {int(m) for m in re.findall(r'(?<![\d,.])(\d{3,4})(?![\d,])', b.get('yearLabel') or '') if 100 <= int(m) <= 9999} if 'BCE' not in (b.get('yearLabel') or '') else set()
+    for r in rows:
+        Y = {int(y) for y in r['years stated'].split(';') if y}; RG = spans(r['year ranges stated']); CE = spans(r['century ranges stated'])
+        if LY and Y & LY: lvl, why = 'medium', '%s states %s, as in our stored label' % (r['page'], '/'.join(str(y) for y in sorted(Y & LY)))
+        elif S in Y: lvl, why = 'low', '%s states %d, which matches only our plotting year, not a year written in the stored label' % (r['page'], S)
+        elif any(a <= S <= c for a, c in RG + CE): lvl, why = 'low', '%s gives a range or decade that contains %d' % (r['page'], S)
+        elif r.get('years approximate') == '1' and any(y >= 10000 and abs(S - y) / y < 0.01 for y in Y): lvl, why = 'low', '%s gives c. %s (approximate in the source); stored %d is within 1%%' % (r['page'], '/'.join(str(y) for y in sorted(Y)), S)
+        elif len(Y) > 1: lvl, why = 'multi', '%s states several years (%s), none of them %d: probably another setting of a multi-setting story' % (r['page'], ' and '.join(str(y) for y in sorted(Y)), S)
+        elif Y: lvl, why = 'conflict', '%s states %s, not %d' % (r['page'], ' and '.join(str(y) for y in sorted(Y)), S)
+        else: lvl, why = 'noyear', '%s gives no in-universe year' % r['page']
+        if 'page summary' in r['source']:   # a summary is plot text, not a setting field: medium is capped to low, and 'no year' is not a finding
+            if lvl == 'medium': lvl = 'low'
+            if lvl == 'noyear': lvl, why = 'summary', why + ' (only a page summary was read)'
+        rank = {'medium': 3, 'low': 2, 'conflict': 1, 'multi': 0.5, 'noyear': 0, 'summary': -1}[lvl]
+        if best is None or rank > best[0]: best = (rank, lvl, r['source'], why)
+    rank, lvl, src, why = best
+    return {'medium': ('medium', src, why, ''), 'low': ('low', src, why, ''), 'noyear': ('none', src, why, ''), 'summary': (None, src, why + '; left unknown for a reading', 'skipped: summary only'), 'conflict': ('none', src, why + '; stored year not supported', 'wiki disagrees'), 'multi': (None, src, why + '; left unknown for a reading', 'skipped: multi-setting page')}[lvl]
+
+def decide_place(b, rows):
+    if not any((r['setting note'] or '').strip() or (r['places stated'] or '').strip() for r in rows): return (None, rows[0]['source'], '%s has an empty setting field, so nothing was really looked up' % rows[0]['page'], 'skipped: empty setting field')
+    stored = toks(re.sub(r'\(.*?\)', '', b.get('location') or '')); best = None
+    for r in rows:
+        txt = r['places stated'] or r['setting note']
+        pt = toks(txt); ov = stored & pt
+        if not pt: lvl, why = 'noplace', '%s gives no place' % r['page']
+        elif ov - REG: lvl, why = 'medium', '%s setting names %s' % (r['page'], ', '.join(sorted(ov - REG)))
+        elif ov: lvl, why = 'low', '%s setting matches only the region (%s)' % (r['page'], ', '.join(sorted(ov)))
+        else: lvl, why = 'nomatch', '%s names a place our wording does not match' % r['page']
+        if 'page summary' in r['source'] and lvl == 'medium': lvl = 'low'
+        rank = {'medium': 3, 'low': 2, 'nomatch': 1.5, 'noplace': 1}[lvl]
+        if best is None or rank > best[0]: best = (rank, lvl, r['source'], why)
+    rank, lvl, src, why = best
+    return {'medium': ('medium', src, why, ''), 'low': ('low', src, why, ''), 'noplace': ('none', src, why, ''), 'nomatch': (None, src, why + '; left unknown for a reading', 'skipped: place not matched')}[lvl]
+
+def cohort():
+    beats = []
+    for fn in FILES:
+        for b in json.load(open(os.path.join(ROOT, 'data', fn + '.json'), encoding='utf-8'))['beats']:
+            beats.append((fn, b))
+    media = {}
+    for fn, b in beats:
+        if b['v2'].get('media'): media.setdefault((fn, b['title']), b['v2']['media'])
+    return [(fn, b, story_medium(b, {b['title']: media.get((fn, b['title']))})) for fn, b in beats if b['v2'].get('dateRating') == 'unknown' or b['v2'].get('placeRating') == 'unknown']
+
+def run(write=True):
+    ev = load_evidence(); out = []
+    for fn, b, med in cohort():
+        rows = [r for r in ev.get((norm(re.sub(r'\s*\[.*', '', b['title'])), med or ''), []) if r['source'] != 'none']
+        for field, key, fnc in (('date', 'dateRating', decide_date), ('place', 'placeRating', decide_place)):
+            if b['v2'].get(key) != 'unknown': continue
+            stored = '%s' % (b['yearLabel'] if field == 'date' else b['location'])
+            if b['id'].startswith('GL-'): out.append([b['id'], b['title'], med or '', field, stored[:90], '', '', '', 'synthetic bridging beat made by the timeline migration; the build has no correction route for it', 'skipped: synthetic beat']); continue
+            if (b['id'], field) in HAND and not rows:
+                h = HAND[(b['id'], field)]; out.append([b['id'], b['title'], med or '', field, stored[:90], h[0], 'outside source (named in the finding)', 'see finding', 'hand reading: ' + h[1], h[2] if len(h) > 2 else '']); continue
+            if not rows: out.append([b['id'], b['title'], med or '', field, stored, '', '', '', 'no page retrieved on 22 Dec 2026 (not in the dump, or the TARDIS.wiki page did not load)', 'skipped: no page retrieved']); continue
+            rating, src, why, flag = fnc(b, rows)
+            if rating is None and (b['id'], field) in HAND:
+                h = HAND[(b['id'], field)]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
+            out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
+    for r in out:   # attribution (Chas, round 476): a hand reading is credited to its real source, never to the wiki metadata that happened to be on file
+        if r[5] and str(r[8]).startswith('hand reading: '):
+            r[6] = 'The Dude (owner ruling, 22 Dec 2026)' if str(r[8]).startswith('hand reading: The Dude') else 'outside source named in the finding'
+    for r in out:
+        if not r[5] and r[0] in CANT_FIND and r[3] == 'date': r[8] = 'The Dude (22 Dec 2026) could not find this story anywhere: suspected not real; left unknown, no rating, pending a decision on whether it stays'
+    return out
+
+def apply(out):
+    corr = []; led = []
+    for bid, title, med, field, stored, rating, src, page, why, flag in out:
+        if not rating:
+            led.append([title, bid, field, stored, why, 'unrated batch 2 (%s): %s' % (LOOKED, src or 'no source'), 'held: unrated batch 2, left unknown (%s)' % flag.replace('skipped: ', '')]); continue
+        k = 'v2.' + ('dateRating' if field == 'date' else 'placeRating')
+        if src.startswith('The Dude'): note = '%s: rated on %s, not a wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        elif src.startswith('outside source'): note = '%s: rated on an %s, not the wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        else: note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (LOOKED, src, 'one source family, so medium is the most it can give' if rating == 'medium' else 'rated ' + rating, why, ' Flagged: the source disagrees with the stored value, listed for a separate decision.' if flag else '')
+        reason = 'Unrated review batch 2, Ninth Doctor (Sonic Sweep, The Dude, 22 Dec 2026; plan cleared on PR 142): %s' % why
+        corr += [[bid, k, json.dumps(rating), reason], [bid, k + 'Review', json.dumps(note), reason]]
+        led.append([title, bid, field, stored, why, src, ('held: wiki disagrees with the stored value (rating none, flagged)' if flag else 'applied in unrated batch 2 (rating %s)' % rating)])
+    return corr, led
+
+if __name__ == '__main__':
+    out = run()
+    with open(R + 'unrated_batch2_ninth_decisions_v1.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['beat id', 'story', 'medium', 'field', 'stored value (unchanged)', 'rating', 'source family', 'page', 'finding', 'flag']); w.writerows(out)
+    corr, led = apply(out)
+    with open(D + 'beat_corrections_v1.csv', 'a', newline='', encoding='utf-8') as f: csv.writer(f, lineterminator='\n').writerows(corr)
+    p = R + 'story_evidence_ledger_v1.csv'
+    with open(p, 'a', newline='', encoding='utf-8') as f: csv.writer(f, lineterminator='\r\n').writerows(led)
+    import collections
+    c = collections.Counter((r[3], r[5] or 'skipped') for r in out)
+    print(len(out), 'decisions;', len(corr), 'correction rows;', dict(sorted(c.items())), '; flags', sum(1 for r in out if r[9] == 'wiki disagrees'))
