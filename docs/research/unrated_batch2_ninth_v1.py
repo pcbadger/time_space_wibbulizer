@@ -17,6 +17,10 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('GAME-WD-LEG','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Doctor Who: Legacy game date, as stored'),
+ ('GAME-WD-LEG','place'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Doctor Who: Legacy game place, as stored'),
+ ('GAME-9-IEBG','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the board game date as stored; do not split for now (stable ID kept, no relabel)'),
+ ('TLV-9TH-02','place'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low for the All Flesh is Grass place'),
  ('170b','place'): ('medium', 'The Dude (22 Dec 2026): owner ruling that the Blue Peter Garden story is set in central London; consistent with our Greater London BBC garden wording'),
  ('170b','date'): ('medium', 'The Dude (22 Dec 2026): owner ruling that April 2005 is right for the Blue Peter Garden story, as stored'),
  ('OWNER-0001','place'): ('medium', 'Chas (sourced): round 501 source pass, BBC story text https://downloads.bbc.co.uk/tv/isite-downloads/doctorwho/masks_and_makes/stories/What-I-Did-In-My-Christmas-Holidays-By-Sally-Sparrow.pdf and the authorised reprint https://fromtheheartofeurope.eu/what-i-did-on-my-christmas-holidays-by-sally-sparrow/ place the story at the aunt cottage in Devon three days before Christmas; medium for now, and high would need the owner (Chas notes the guide could allow it for direct text)'),
