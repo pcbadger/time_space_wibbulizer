@@ -4,7 +4,7 @@ One lookup per story, shared by date and place: the Tardis Wiki local dump page 
 Rules as in the pilot, tightened per Chas (round 481): the stored LABEL is compared (a label year, not the plotting midpoint); within-1% counts only when the source gives the date as approximate; a meaningful named place, not a generic word; none only after a page was read; an unreadable source stays unknown.
 Writes unrated_batch2_ninth_decisions_v1.csv, correction rows (v2.dateRating, v2.placeRating and their review notes) and ledger rows. Only fields now "unknown" are touched.
 Run from a clean worktree on main: python3 -I docs/research/unrated_batch2_ninth_v1.py"""
-import csv, glob, json, math, os, re, sys
+import os, csv, glob, json, math, os, re, sys
 ROOT = os.environ.get('GL_REPO') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 R = os.path.join(ROOT, 'docs', 'research') + os.sep
 D = os.path.join(ROOT, 'docs', 'eyespider_combined_list') + os.sep
@@ -186,6 +186,15 @@ def run(write=True):
 
 def apply(out):
     corr = []; led = []
+    corr.append(['166', 'v2.media', json.dumps('TV'), 'The Night of the Doctor has no prose version, so the Prose medium tag was wrong; it is the TV story (The Dude, 22 Dec 2026)'])
+    mig = os.path.join(os.environ.get('GL_REPO', '.'), 'docs', 'migration')   # medium Prose -> TV moves BT-004559 into the TV story: a recorded move in the beat registry (The Dude, 22 Dec 2026)
+    br = list(csv.reader(open(os.path.join(mig, 'beat_ids_v1.csv'), encoding='utf-8-sig')))
+    for r in br:
+        if r[0] == 'BT-004559' and r[2] == 'DW-03438': r[2] = 'DW-03442'
+    with open(os.path.join(mig, 'beat_ids_v1.csv'), 'w', newline='', encoding='utf-8-sig') as fh: csv.writer(fh, lineterminator='\n').writerows(br)
+    ic = os.path.join(mig, 'identity_changes_v1.csv')
+    if 'BT-004559' not in open(ic, encoding='utf-8-sig').read():
+        with open(ic, 'a', newline='', encoding='utf-8') as fh: csv.writer(fh, lineterminator='\n').writerow(['22 Dec 2026', 'move', 'DW-03438', 'DW-03442', 'BT-004559 The Night of the Doctor (War Doctor beat) had medium Prose; there is no prose version, so it is the TV story and joins DW-03442 (The Dude, 22 Dec 2026). BT-004558, the Eighth Doctor half, still has the Prose tag and is not in this batch', 'The Dude'])
     for bid, title, med, field, stored, rating, src, page, why, flag in out:
         if not rating:
             led.append([title, bid, field, stored, why, 'unrated batch 2 (%s): %s' % (LOOKED, src or 'no source'), 'held: unrated batch 2, left unknown (%s)' % flag.replace('skipped: ', '')]); continue
