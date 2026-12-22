@@ -24,7 +24,12 @@ def superseded_set(rows):
     return {(r[0], r[1]) for i, r in enumerate(rows) if len(r) > 3 and (r[0], r[1]) in pilot_at and i > pilot_at[(r[0], r[1])] and not r[3].startswith("Unrated review batch 2, Ninth Doctor")}
 CORR = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig"))]
 SUPERSEDED = superseded_set(CORR)
-def later(r): return (r["beat id"], "v2." + KEY[r["field"]]) in SUPERSEDED
+# Skipped fields have no row of their own (Chas, round 487): they are superseded by any later non-batch row on that rating field after the batch's last row.
+def superseded_skipped(rows):
+    last = max((i for i, r in enumerate(rows) if len(r) > 3 and r[3].startswith("Unrated review batch 2, Ninth Doctor")), default=-1)
+    return {(r[0], r[1]) for i, r in enumerate(rows) if len(r) > 3 and i > last and r[1] in ("v2.dateRating", "v2.placeRating") and not r[3].startswith("Unrated review batch 2, Ninth Doctor")}
+SUPERSEDED_SKIPPED = superseded_skipped(CORR)
+def later(r): return (r["beat id"], "v2." + KEY[r["field"]]) in (SUPERSEDED if r["rating"] else SUPERSEDED_SKIPPED)
 # Retired beats (Chas): a decision for a beat that was later retired keeps its historical assertions; only the live-data comparison is skipped, and only if the registry says the beat is retired (never a silent disappearance).
 RETIRED = {r["legacy beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig")) if r["status"].startswith("retired")}
 def gone(r): return r["beat id"] not in B
@@ -58,6 +63,7 @@ def bt(year, loc, label=""): return {"id": "X", "year": year, "location": loc, "
 check("date: a stated year written in the stored label is medium, a match to the plotting year only is low", P.decide_date(bt(1813.45, "x", "1813 CE"), ev("1813"))[0] == "medium" and P.decide_date(bt(1813.45, "x", "early 19th century"), ev("1813"))[0] == "low")
 check("date: inside a stated range or decade is low", P.decide_date(bt(2007.7, "x"), ev(ranges="2000-2009"))[0] == "low" and P.decide_date(bt(2035.0, "x"), ev("2024", "2024-2080"))[0] == "low")
 check("date: within 1% counts only when the source gives the date as approximate", P.decide_date(bt(501950.0, "x"), ev("500000"))[0] != "low" and P.decide_date(bt(501950.0, "x"), dict(ev("500000")[0], **{"years approximate": "1"}) and [dict(ev("500000")[0], **{"years approximate": "1"})])[0] == "low")
+check("date: a BCE label is compared as a negative year; a relative label gives no false conflict; a century label gives a range; 'about 5 Billion' is a written year", P.decide_date(bt(-2500.0, "x", "2500 BCE"), ev("-2500"))[0] == "medium" and P.decide_date(bt(-2500.0, "x", "2500 BCE"), ev("2009"))[0] == "none" and P.decide_date(bt(-1e10, "x", "Dark Times (relative)"), ev("2009"))[0] is None and P.decide_date(bt(5250.0, "x", "53rd century"), ev("5250"))[0] == "low" and P.decide_date(bt(5e9, "x", "~5 Billion CE"), ev("5000000000"))[0] == "medium")
 r = P.decide_date(bt(2025.35, "x"), ev("2019")); check("date: a different stated year is none and flagged", r[0] == "none" and r[3] == "wiki disagrees")
 r = P.decide_date(bt(2025.35, "x"), ev("1966;2323")); check("date: a page with several other years is left unknown (multi-setting), never none", r[0] is None and r[3] == "skipped: multi-setting page")
 r = P.decide_date(bt(3850, "x"), ev()); check("date: a page with no year is none and not flagged", r[0] == "none" and r[3] == "")
@@ -67,6 +73,8 @@ check("place: a page with an empty setting field is skipped (nothing was really 
 P1 = "Unrated review batch 2, Ninth Doctor (The Dude, 22 Dec 2026): x"
 ex = [["a", "v2.placeRating", '"high"', "earlier non-pilot row"], ["a", "v2.placeRating", '"medium"', P1], ["a", "v2.dateRating", '"low"', P1], ["b", "v2.placeRating", '"low"', P1], ["b", "v2.placeRating", '"high"', "later batch"], ["a", "v2.dateRatingReview", '"n"', "later batch"]]
 check("supersession example: only a non-pilot row after the pilot row supersedes; earlier rows and review-note rows do not", superseded_set(ex) == {("b", "v2.placeRating")}, superseded_set(ex))
+ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
+check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
 BASE = {"date": 1781, "place": 2237}   # rolling baseline: the counts after batch 2 (Chas, round 482)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
@@ -74,6 +82,23 @@ adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(AD
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
 check("ratchet example: a retirement lowers the cap and an approved addition raises it", cap([{"kind": "retired", "date unknown": "1", "place unknown": "0"}, {"kind": "added", "date unknown": "2", "place unknown": "1"}], "date") == BASE["date"] + 1 and cap([{"kind": "retired", "date unknown": "1", "place unknown": "0"}, {"kind": "added", "date unknown": "2", "place unknown": "1"}], "place") == BASE["place"] + 1)
 check("each ratchet adjustment says who approved it", all(a["kind"] in ("added", "retired") and a["approval"].strip() for a in adj), len(adj))
+REG = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig"))}
+LEG = {r["legacy beat id"]: r for r in REG.values()}
+def adj_problems(adjustments, beats):
+    """Adjustment validation (Chas, round 487): one adjustment per beat and kind, canonical registry ids, unknown counts 0 or 1 (a beat has one date and one place), a retired beat must be retired in the registry, an added beat must exist in the data."""
+    bad, seen = [], set()
+    for a in adjustments:
+        rid = a["beat id"].strip(); row = REG.get(rid) or LEG.get(rid)
+        if not row: bad.append((rid, "not a registry id")); continue
+        if (row["beat id"], a["kind"]) in seen: bad.append((rid, "adjusted twice")); continue
+        seen.add((row["beat id"], a["kind"]))
+        if a["date unknown"] not in ("0", "1") or a["place unknown"] not in ("0", "1"): bad.append((rid, "unknown counts must be 0 or 1")); continue
+        if a["kind"] == "retired" and not row["status"].startswith("retired"): bad.append((rid, "not retired in the registry"))
+        if a["kind"] == "added" and row["legacy beat id"] not in beats: bad.append((rid, "not in the data"))
+    return bad
+check("ratchet adjustments pass validation (registry ids, once per beat and kind, counts 0 or 1, status matches)", not adj_problems(adj, B), adj_problems(adj, B)[:5])
+_rg = next(iter(REG.values())); _ex = {"kind": "retired", "beat id": _rg["beat id"], "date unknown": "1", "place unknown": "0", "approval": "x"}
+check("adjustment validation example: a made-up id, a double adjustment, a count of 2 and a wrong status are all caught", len(adj_problems([dict(_ex, **{"beat id": "BT-999999"})], B)) == 1 and len(adj_problems([_ex, _ex], B)) >= 1 and len(adj_problems([dict(_ex, **{"date unknown": "2"})], B)) >= 1 and len(adj_problems([dict(_ex, **{"kind": "added"})], {})) >= 1)
 ud = sum(1 for b in B.values() if b["v2"].get("dateRating") == "unknown"); up = sum(1 for b in B.values() if b["v2"].get("placeRating") == "unknown")
 check("ratchet: unknown ratings stay within the cap (baseline 1,781 dates and 2,237 places after batch 2, plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)

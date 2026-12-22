@@ -94,16 +94,25 @@ def decide_date(b, rows):
     if not any((r['setting note'] or '').strip() for r in rows): return (None, rows[0]['source'], '%s has an empty setting field, so nothing was really looked up' % rows[0]['page'], 'skipped: empty setting field')
     S = int(math.floor(b['year'])); best = None
     # the stored LABEL decides (Chas, round 481): years written in the label; the plotting year is only a fallback and can give low at most
-    LY = {int(m) for m in re.findall(r'(?<![\d,.])(\d{3,4})(?![\d,])', b.get('yearLabel') or '') if 100 <= int(m) <= 9999} if 'BCE' not in (b.get('yearLabel') or '') else set()
+    lab = b.get('yearLabel') or ''
+    # Chas, rounds 483-487: BCE labels are parsed (negative years), 'Nth century' labels give a range, and a relative or non-numeric label has no written year, so the plotting year is not a stated year
+    bce = re.search(r'\b(BCE|BC|B\.C\.)', lab) is not None
+    LY = {(-1 if bce else 1) * int(m.replace(',', '')) for m in re.findall(r'(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d{3,4})(?![\d,])', lab) if 100 <= int(m.replace(',', '')) <= 9999 or ',' in m}
+    LC = []
+    for n in re.findall(r'(\d+)(?:st|nd|rd|th)\s+century', lab, re.I):
+        n = int(n); LC.append((-(n * 100), -((n - 1) * 100 + 1)) if bce else ((n - 1) * 100 + 1, n * 100))
+    relative = bool(lab) and ((not LY and not LC and not re.search(r'(?<![\d,.])\d{3,}', lab)) or 'relative' in lab.lower())
     for m in re.finditer(r'(\d+(?:\.\d+)?)\s*(billion|million)', b.get('yearLabel') or '', re.I):   # Chas, round 487: 'about 5 Billion' is a written label year
         LY.add(int(float(m.group(1)) * {'billion': 10 ** 9, 'million': 10 ** 6}[m.group(2).lower()]))
     for r in rows:
         Y = {int(y) for y in r['years stated'].split(';') if y}; RG = spans(r['year ranges stated']); CE = spans(r['century ranges stated'])
         if LY and Y & LY: lvl, why = 'medium', '%s states %s, as in our stored label' % (r['page'], '/'.join(str(y) for y in sorted(Y & LY)))
-        elif S in Y: lvl, why = 'low', '%s states %d, which matches only our plotting year, not a year written in the stored label' % (r['page'], S)
+        elif LC and any(a <= y <= c for y in Y for a, c in LC): lvl, why = 'low', '%s states %s, inside the century written in our label' % (r['page'], '/'.join(str(y) for y in sorted(Y)))
+        elif S in Y and not relative: lvl, why = 'low', '%s states %d, which matches only our plotting year, not a year written in the stored label' % (r['page'], S)
         elif any(a <= S <= c for a, c in RG + CE): lvl, why = 'low', '%s gives a range or decade that contains %d' % (r['page'], S)
         elif r.get('years approximate') == '1' and any(y >= 10000 and abs(S - y) / y < 0.01 for y in Y): lvl, why = 'low', '%s gives c. %s (approximate in the source); stored %d is within 1%%' % (r['page'], '/'.join(str(y) for y in sorted(Y)), S)
         elif len(Y) > 1: lvl, why = 'multi', '%s states several years (%s), none of them %d: probably another setting of a multi-setting story' % (r['page'], ' and '.join(str(y) for y in sorted(Y)), S)
+        elif Y and relative: lvl, why = 'multi', '%s states %s but our label is relative or non-numeric, so there is no written year to compare' % (r['page'], ' and '.join(str(y) for y in sorted(Y)))
         elif Y: lvl, why = 'conflict', '%s states %s, not %d' % (r['page'], ' and '.join(str(y) for y in sorted(Y)), S)
         else: lvl, why = 'noyear', '%s gives no in-universe year' % r['page']
         if 'page summary' in r['source']:   # a summary is plot text, not a setting field: medium is capped to low, and 'no year' is not a finding
