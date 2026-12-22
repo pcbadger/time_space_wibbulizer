@@ -2,6 +2,43 @@
 
 Written by Clive for The Dude, 22 Dec 2026. A plan for review; no data changes in this PR.
 
+## Operative plan (22 Dec 2026, after the reviewer's follow-up on PR 137 and the migration in PR 139)
+
+This section is the plan. Where an earlier section below disagrees with it, this section wins.
+
+1. **Superseded: the legacy-only instruction.** The reviewer's first answer (use the legacy labels only, leave v2 alone) is withdrawn. The owner asked for the migration first and the reviewer agreed (PR 137, round 460 reply). The unrated review works on the **v2 ratings**, not on the legacy labels. The legacy labels stay as history and are never edited by the review.
+2. **Superseded: the old counts.** The 143-beat pilot and the 2,554 beats are legacy-label counts. The work list is the beats whose `v2.dateRating` or `v2.placeRating` is **unknown** after the migration PR (PR 139) has merged: 1,990 date and 2,483 place, 2,577 beats with either. Counts below are from the PR 139 branch and must be re-run on main once it merges, and again before each batch.
+3. **Migrated none is not a fresh lookup.** The migration gives none to our own interpolated, inferred and placeholder values, which were already assessed as unsupported. Each migrated value carries `v2.dateRatingBasis` / `v2.placeRatingBasis` ("migrated from legacy label X; not a fresh lookup"). A rating set by the review is explicit and has no such note; its source and the date checked go in the existing source fields. The review never overwrites a migrated none, low, medium or high without evidence; it only works on unknown.
+4. **Owner rulings are never none.** Medium at the lowest (The Dude, 22 Dec 2026).
+5. **Before the pilot:** PR 139 merged; a quick browser filter-and-save smoke check of the editor (reviewer's request, PR 138); the batch counts re-run from main; the ratchet test counts v2 unknown, not the old "unrated".
+6. **Rules from the reviewer's answers of 10:05 still apply** (one lookup shared by date and place, actual source and date recorded, an unavailable source is not a completed lookup, contradicting evidence flagged and not rated up, up to 20 representative beats per batch, TV may use existing traceable AHistory or owner evidence with the ruling kept apart from the source, weaker levels out of scope, preserve stored values and IDs, skipped is not reviewed). The PR shape is unchanged.
+
+Work list from the migration (unknown ratings, PR 139 branch):
+
+| Doctor or group | Beats | Date unknown | Place unknown | Either |
+| --- | --- | --- | --- | --- |
+| First | 497 | 7 | 7 | 7 |
+| Second | 411 | 6 | 4 | 6 |
+| Third | 456 | 166 | 168 | 170 |
+| Fourth | 725 | 226 | 296 | 306 |
+| Fifth | 476 | 177 | 260 | 267 |
+| Sixth | 535 | 172 | 228 | 244 |
+| Seventh | 595 | 206 | 282 | 290 |
+| Eighth | 600 | 169 | 244 | 249 |
+| Ninth | 318 | 72 | 116 | 126 |
+| Tenth | 673 | 193 | 198 | 213 |
+| Eleventh | 705 | 199 | 248 | 259 |
+| Twelfth | 362 | 139 | 169 | 173 |
+| Thirteenth | 246 | 126 | 128 | 132 |
+| Fourteenth | 29 | 12 | 12 | 12 |
+| Fifteenth | 114 | 58 | 61 | 61 |
+| Sixteenth | 2 | 2 | 2 | 2 |
+| Spin-offs | 427 | 48 | 48 | 48 |
+| Variants and apocrypha | 116 | 12 | 12 | 12 |
+| **Total** | **7,287** | **1,990** | **2,483** | **2,577** |
+
+Batches (same order, pilot first), by beats with either rating unknown: 1 (pilot) First, Second, Fourteenth, Fifteenth, Sixteenth, Variants, Spin-offs: 148. 2 Ninth 126. 3 Third 170. 4 Thirteenth 132. 5 Twelfth 173. 6 Sixth 244. 7 Fifth 267. 8 Fourth 306. 9 Seventh 290. 10 Eighth 249. 11 Tenth 213. 12 Eleventh 259. Total 2,577.
+
 ## Goal
 
 No beat should be left “unrated” for date or location confidence. Every one gets looked at once: if quick evidence turns up, the confidence reading is raised to match it; if none does, the reading is set to “none”, so “none” means “looked at, nothing found” and no beat is left unlooked-at.
@@ -111,7 +148,7 @@ The reviewer supports the plan and the 143-beat pilot, subject to the owner's ap
 
 Pilot guardrails: preserve stored dates, places, stable IDs and unrelated fields; count date and location separately; keep "skipped" distinct from "reviewed"; a ratchet test against reintroductions. No exhaustive research.
 
-## Revised sequence: migrate to the v2 ratings first (The Dude, 22 Dec 2026 10:19)
+## Revised sequence: migrate to the v2 ratings first (The Dude, 22 Dec 2026 10:19; as built in PR 139, the mapping table there is authoritative and these counts are its result)
 
 The owner wants the old confidence labels migrated to the v2 ratings before the unrated review: "Let's migrate to v2, before we review the ratings." This reverses the reviewer's earlier advice (10:05) to leave v2 alone, so it needs the reviewer's agreement before anything is built. The v2 scale now includes "none" (PR 138).
 
@@ -119,11 +156,11 @@ The owner wants the old confidence labels migrated to the v2 ratings before the 
 
 | v2 rating | Date: old labels | Date beats | Place: old labels | Place beats |
 | --- | --- | --- | --- | --- |
-| high | high, AHistory, confident | 259 | high, sourced, "researched, wiki and transcript agree", "researched, wiki, plot summary and Big Finish release page", ruling where the place is sourced | 106 |
-| medium | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 timeline, outside source, story text, the two story-level labels, ruling (an owner ruling on a position) | 1,750 | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 planets list, outside source, ruling where the place is only inferred | 1,443 |
+| high | high, AHistory, confident where sourced | 254 | high, sourced, "researched, wiki and transcript agree", "researched, wiki, plot summary and Big Finish release page", ruling where the place is sourced | 106 |
+| medium | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 timeline, outside source, story text, the two story-level labels, ruling (an owner ruling on a position) | 1,750 | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 planets list, outside source, ruling | 1,445 |
 | low | low, low-medium, "matched, not verified", "copied from host beat; not checked", pass 2 fuzzy, unverified plotting proxy | 816 | low, low-medium, "matched, not verified", "lead only", "copied from host beat; not checked" | 1,038 |
-| none | interpolated, inferred, placeholder | 2,477 | inferred | 2,217 |
-| unknown | unrated, unknown, blank, existing | 1,985 | unrated, unknown, blank, existing | 2,483 |
+| none | interpolated, inferred, placeholder | 2,477 | inferred | 2,215 |
+| unknown | unrated, unknown, blank, existing, confident where interpolated | 1,990 | unrated, unknown, blank, existing | 2,483 |
 
 **Judgement calls for the reviewer:**
 
@@ -132,6 +169,6 @@ The owner wants the old confidence labels migrated to the v2 ratings before the 
 3. AHistory maps to "high" (131 dates). The alternative is "medium", since it is a reference work and not a primary source.
 4. Low-medium maps to "low", the cautious side.
 
-**Step 1 onward, the unrated review** then works on the v2 "unknown" beats (1,985 for date, 2,483 for place): quick lookup, then high, medium or low if evidence is found, otherwise "none". The batches, sample sizes and guardrails stay as agreed. The ratchet test counts v2 "unknown" instead of the old "unrated". The readers of "unrated" and of the v2 ratings are checked before the migration PR.
+**Step 1 onward, the unrated review** then works on the v2 "unknown" beats (1,990 for date, 2,483 for place): quick lookup, then high, medium or low if evidence is found, otherwise "none". The batches, sample sizes and guardrails stay as agreed. The ratchet test counts v2 "unknown" instead of the old "unrated". The readers of "unrated" and of the v2 ratings are checked before the migration PR.
 
 **What this changes:** the old fields stay as the evidence description; the v2 ratings become the single clean scale the editor filters on. The migration is one mechanical PR (mapping table, build step, tests that every beat has a rating and that the counts match the table), so it can be reviewed on the mapping alone.
