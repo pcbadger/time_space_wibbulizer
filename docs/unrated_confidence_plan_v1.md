@@ -115,7 +115,7 @@ Pilot guardrails: preserve stored dates, places, stable IDs and unrelated fields
 
 The owner wants the old confidence labels migrated to the v2 ratings before the unrated review: "Let's migrate to v2, before we review the ratings." This reverses the reviewer's earlier advice (10:05) to leave v2 alone, so it needs the reviewer's agreement before anything is built. The v2 scale now includes "none" (PR 138).
 
-**Step 0, the migration.** Every beat gets `v2.dateRating` and `v2.placeRating` from its old label, through one mapping table (`docs/eyespider_combined_list/confidence_map_v1.csv`, proposed) applied at build time. A rating set by hand in the editor or by a correction row overrides the mapping, as the order rating does today. The old fields are kept unchanged. The table below is a proposal; the counts are what it would produce on main today.
+**Step 0, the migration.** Every beat gets `v2.dateRating` and `v2.placeRating` from its old label, through one mapping table (`docs/eyespider_combined_list/confidence_map_v1.csv`, proposed) applied at build time. A rating set by hand in the editor or by a correction row overrides the mapping. The old fields are kept unchanged. The table below is a proposal; the counts are what it would produce on main today.
 
 | v2 rating | Date: old labels | Date beats | Place: old labels | Place beats |
 | --- | --- | --- | --- | --- |
