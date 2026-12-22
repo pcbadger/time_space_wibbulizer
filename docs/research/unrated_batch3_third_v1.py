@@ -17,6 +17,15 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('COM-3-CD06','place'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low for the place; no further reading given'),
+ ('COM-3-TVA08','place'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low for the place; no further reading given'),
+ ('62.5a','date'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low for the date'),
+ ('62.5b','date'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low for the date'),
+ ('66b','date'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low for the date (he pointed to the novelisation, which we have). Private text: the Target novelisation of The Time Monster (counts only, nothing quoted) states 1972 twice and 1944 once and names Jo Grant 157 times and the Brigadier 126 times, so it fits the UNIT era only loosely; the stored label is Ancient Atlantis, not a year'),
+ ('SS-3-FREE','place'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low: England, and there should be only one place beat for this story (see the duplicate question for BT-001494 and BT-001495)'),
+ ('ST-BBC-8TH-01','place'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low: England; the stored San Francisco location belongs to the Eighth Doctor TV movie, so this beat looks like a duplicate of BT-001494 and is listed for a catalogue decision', 'exact label not supported'),
+ ('COM-3-TITAN','date'): ('low', 'The Dude (22 Dec 2026, answer form): owner rating low for the date after his correction to 1973; the stored value was corrected in this PR on his instruction'),
+ ('PDA-01b','place'): ('none', 'Private text: the Past Doctor Adventure The Devil Goblins from Neptune (counts only, nothing quoted): Cuba appears 0 times and Havana 0, the Cuban Missile Crisis is not named (one stray "missile" line), Neptune 22; our label (Cuba, October 1962) is not supported by the text', 'source disagrees'),
  ('57','place'): ('low', 'Private text: the Target novelisation of Terror of the Autons (counts only, nothing quoted): UNIT is named 48 times and 43 of those lines are within 25 lines of a Doctor line, a radio telescope 13 times, and no Home Counties name appears (one county name, England six times); so a UNIT base in England is supported but the Home Counties wording is not stated', 'exact label not supported'),
  ('62','place'): ('low', 'Private text: the Target novelisation of Day of the Daleks (counts only, nothing quoted): Sir Reginald Styles appears 55 times and a house 21 times, 20 of them within 25 lines of a Doctor line, and UNIT 42 times; so a country house of Styles\'s with the Doctor is supported, but the name Auderly House and the Home Counties wording are not stated', 'exact label not supported'),
  ('VMA-17a','place'): ('medium', 'Private text: the Missing Adventures novel The Eye of the Giant (counts only, nothing quoted): island appears 86 times (70 within 25 lines of a Doctor or Jo line), Pacific 12 times (9 near), sea or ocean 43 (33 near) and no year is written; so a remote Pacific island is supported by the story text and scenes with the Doctor'),
@@ -227,6 +236,9 @@ def apply(out):
         note += ' Step: %s.' % step_of(rating, src, why)
         corr += [[bid, k, json.dumps(rating), reason], [bid, k + 'Review', json.dumps(note), reason]]
         led.append([title, bid, field, stored, why, src, ('held: wiki disagrees with the stored value (rating none, flagged)' if flag else 'applied in unrated batch 3 (rating %s)' % rating)])
+    for bid, yr, lab, was, nice in [('COM-3-TITAN', '1973.5', '1973 CE (Titan Comics \u2014 Paul Cornell & Christopher Jones; owner ruling: 1973)', '1974.04 1974 CE (Titan Comics \u2014 Paul Cornell & Christopher Jones)', 'The Heralds of Destruction'), ('AUD-3-GG', '1974.55', '1974 CE (Goodwood; owner ruling: 1974)', '1973.55 1973 CE (Goodwood)', 'Glorious Goodwood')]:
+        why = 'Unrated review batch 3, owner ruling on the answer form (The Dude, 22 Dec 2026): %s is 1974 or 1973 asked; he answered %s, put in this PR by his answer' % (nice, yr[:4])
+        corr += [[bid, 'v2.dateBeforeCorrection', json.dumps(was), why], [bid, 'year', yr, why], [bid, 'yearLabel', json.dumps(lab), why], [bid, 'dateConfidence', json.dumps('ruling'), why], [bid, 'v2.dateStatus', json.dumps('owner ruling'), why], [bid, 'v2.dateSource', json.dumps('The Dude ruling 22 Dec 2026 (answer form, batch 3)'), why]]
     return corr, led
 
 if __name__ == '__main__':
