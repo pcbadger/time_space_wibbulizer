@@ -19,13 +19,14 @@ check("every beat has a date rating and a place rating on the scale", not bad, b
 for f, (lab, st, rk, bk) in cm.FIELDS.items():
     wrong = []; stale = []; unmapped = []; explicit = 0
     for b in beats:
-        v = b["v2"]; exp = cm.derive(T, f, b.get(lab), v.get(st))
-        if exp is None: unmapped.append((b["id"], b.get(lab))); continue
+        v = b["v2"]
         if v.get(bk):   # a migrated value: the table gives it, and its note names the label it came from and says it is not a fresh lookup
+            exp = cm.derive(T, f, b.get(lab), v.get(st))
+            if exp is None: unmapped.append((b["id"], b.get(lab))); continue
             if v[rk] != exp: wrong.append((b["id"], b.get(lab), v[rk], exp))
             if "not a fresh lookup" not in v[bk] or lab not in v[bk]: stale.append(b["id"])
-        else: explicit += 1   # an explicit rating (editor or correction row): any level on the scale, and no migration note
-    check("%s: every legacy label has a row in the table" % f, not unmapped, unmapped[:5])
+        else: explicit += 1   # an explicit rating (editor or correction row): any level on the scale, no migration note, and no mapping is applied (its legacy label or status may have been updated since)
+    check("%s: every migrated beat's legacy label has a row in the table" % f, not unmapped, unmapped[:5])
     check("%s: each migrated rating equals the table applied to the beat's legacy label and status" % f, not wrong, wrong[:5])
     check("%s: each migration note names its label and says it is not a fresh lookup" % f, not stale, stale[:5])
     print("      %s: %d explicit (not migrated) ratings" % (f, explicit))
@@ -70,7 +71,7 @@ try:
         for i, fld, val in rows: w.writerow([i, fld, json.dumps(val), "test: explicit rating through the build"])
     r = subprocess.run([sys.executable, "-I", os.path.join(tmp, "exchanges", "all_doctors_first_pass", "eyespider", "scripts", "build_v2.py")], capture_output=True, text=True, env=dict(os.environ, GL_REPO=tmp), cwd=tmp, timeout=240)
     check("the build with explicit rating rows succeeds", r.returncode == 0, (r.stderr or "")[-200:])
-    nb = {}
+    nb = {}; old = {b["id"]: b for b in beats}
     for f in glob.glob(os.path.join(tmp, "data", "*.json")):
         if not f.endswith("manifest.json"):
             for b in json.load(open(f, encoding="utf-8"))["beats"]: nb[b["id"]] = b
@@ -79,6 +80,7 @@ try:
         check("%s %s = %s is kept by the build, with no migration note" % (i, k, val), v.get(k) == val and (k + "Basis") not in v, str((v.get(k), v.get(k + "Basis"))))
     check("the other field of an overridden beat is still migrated, with its note", nb[C]["v2"]["placeRating"] == "high" and "placeRatingBasis" in nb[C]["v2"] and nb[B]["v2"]["placeRating"] == "medium")
     check("explicit overrides leave the legacy labels untouched", all((nb[i].get("dateConfidence"), nb[i].get("locationConfidence")) == next((b.get("dateConfidence"), b.get("locationConfidence")) for b in beats if b["id"] == i) for i in (A, B, C)))
-    check("the build still migrates every other beat", all(b["v2"].get("dateRatingBasis") for i, b in nb.items() if i not in (A, B, C)))
+    changed = [i for i, b in nb.items() if i not in (A, B, C) and any(b["v2"].get(k) != old[i]["v2"].get(k) for k in ("dateRating", "dateRatingBasis", "placeRating", "placeRatingBasis"))]
+    check("every other beat keeps its rating and note from before (migrated stays migrated, an existing explicit rating stays explicit)", not changed, changed[:5])
 finally: shutil.rmtree(tmp, ignore_errors=True)
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
