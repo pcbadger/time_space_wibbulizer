@@ -120,15 +120,15 @@ The owner wants the old confidence labels migrated to the v2 ratings before the 
 | v2 rating | Date: old labels | Date beats | Place: old labels | Place beats |
 | --- | --- | --- | --- | --- |
 | high | high, AHistory, confident | 259 | high, sourced, "researched, wiki and transcript agree", "researched, wiki, plot summary and Big Finish release page", ruling where the place is sourced | 106 |
-| medium | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 timeline, outside source, story text, the two story-level labels | 1,616 | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 planets list, outside source | 1,385 |
+| medium | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 timeline, outside source, story text, the two story-level labels, ruling (an owner ruling on a position) | 1,750 | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 planets list, outside source, ruling where the place is only inferred | 1,443 |
 | low | low, low-medium, "matched, not verified", "copied from host beat; not checked", pass 2 fuzzy, unverified plotting proxy | 816 | low, low-medium, "matched, not verified", "lead only", "copied from host beat; not checked" | 1,038 |
-| none | interpolated, inferred, placeholder, ruling (an owner ruling on a position) | 2,611 | inferred, ruling where the place is only inferred | 2,275 |
+| none | interpolated, inferred, placeholder | 2,477 | inferred | 2,217 |
 | unknown | unrated, unknown, blank, existing | 1,985 | unrated, unknown, blank, existing | 2,483 |
 
 **Judgement calls for the reviewer:**
 
 1. Our own interpolated, inferred and placeholder values map to "none": they were made without a source, so "no supporting evidence" is accurate. The alternative is "unknown", which would send 2,000 more beats into the review.
-2. A date "ruling" (134 beats, all interpolated underneath) is an owner decision on a plotting position, not evidence, so it maps to "none"; the ruling stays in the source note.
+2. A "ruling" (134 dates, 58 places that are only inferred) maps to "medium", never to "none". The owner's rulings may not rest on in-story evidence, but they come from decades of experience in the field, so medium is the lowest they can be (The Dude, 22 Dec 10:27). The ruling stays in the source note; a ruling on a sourced place stays "high". This point is decided by the owner, not open.
 3. AHistory maps to "high" (131 dates). The alternative is "medium", since it is a reference work and not a primary source.
 4. Low-medium maps to "low", the cautious side.
 
