@@ -1,6 +1,7 @@
 """21st-century wiki settings entered as ranges (The Dude, 22 Dec 2026 08:55: "21st century stories should be 2001 to 2026"). Nine single-setting beats whose Tardis Wiki infobox gives only the 21st century.
 Plain, "c." and "early" 21st century (and seasons such as "late Autumn", which are not a part of the century) = 2001 to 2026, capped at the present so a present-day story is not plotted in the future; plotted at the midpoint, 2013.5.
-"Late 21st century" (Salt of the Earth, The Romanov Project) is a future setting, so by the earlier convention (late = second half) it is 2051 to 2100, midpoint 2075.5; flagged for The Dude.
+"Late 21st century" (Salt of the Earth, The Romanov Project) means the late 21st century (The Dude, 22 Dec 2026 09:02: "Late 21st century means late 21st. Don't cap those"): by the earlier convention (late = second half) it is 2051 to 2100, midpoint 2075.5, not capped.
+EXCLUDED by the owner (22 Dec 2026 09:02: "exclude mid 21st and near future stories"): any story whose wiki setting says mid 21st century or near future stays out of this batch (none of the nine below says either; checked against the infobox settings).
 Medium and Doctor match the wiki page. Only the Tardis Wiki dump was checked (status "researched: one wiki page"). Not entered: The Deadstone Memorial's Fifth Doctor Prose beat (V2-FIFTHD-0031, already sourced to 2004; a different Doctor from the wiki page) and multi-setting pages.
 Run from a repo worktree after a build."""
 import csv, json, glob
