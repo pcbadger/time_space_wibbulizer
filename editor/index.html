@@ -91,7 +91,7 @@ const params=new URLSearchParams(location.search), filters=['flag','q','doctor',
 let state, all, byId, current, results, page=0, queued=params.has('weak'), timer, busy=false;
 const selected=new Set(), skipped=new Set(), drafts=new Map(), places=new Map(), size=120;
 const status=[['doctor','doctor','All Doctors'],['media','media','All media'],['date','v2.dateRating','Date'],['place','v2.placeRating','Place'],['order','v2.orderRating','Timeline']];
-const levels=['high','medium','low','unknown'];
+const levels=['high','medium','low','unknown','none'];
 const plotBands=new Map();
 let labels=false, ticket=null, moveHook=null, dragId=null;
 const confidence=v=>levels.includes(v)?v:'unknown';

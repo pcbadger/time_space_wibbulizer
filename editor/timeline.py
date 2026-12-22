@@ -7,7 +7,7 @@ from collections import defaultdict
 RATINGS = ('v2.dateRating', 'v2.placeRating', 'v2.orderRating', 'v2.castRating')
 LIMITS = ('v2.yearFrom', 'v2.yearTo')
 LINKS = ('v2.afterBeat', 'v2.beforeBeat')
-LEVELS = ('high', 'medium', 'low', 'unknown')
+LEVELS = ('high', 'medium', 'low', 'unknown', 'none')
 
 
 def classify(beat):

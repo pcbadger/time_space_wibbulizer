@@ -358,6 +358,11 @@ class EditorTest(unittest.TestCase):
             desk.save({"edits":{"A":{"v2.beforeBeat":"A"}}})
         desk.save({"undo":True})
         self.assertEqual(json.loads(desk.export(self.data.name))["beats"][0]["year"], 2007)
+        desk.save({"edits":{"A":{"v2.dateRating":"none","v2.placeRating":"none"}}})   # "none" = looked at, no supporting evidence found (The Dude, 22 Dec 2026)
+        out2 = json.loads(Desk(self.root).export(self.data.name))["beats"][0]
+        self.assertEqual((out2["v2"]["dateRating"], out2["v2"]["placeRating"]), ("none", "none"))
+        with self.assertRaises(ValueError):
+            desk.save({"edits":{"A":{"v2.dateRating":"nothing"}}})
 
     def test_publish(self):
         import zipfile
