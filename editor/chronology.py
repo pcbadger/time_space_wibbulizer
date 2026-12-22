@@ -323,5 +323,7 @@ def apply_field(raw, field, value):
             raw['v2'].pop(field[3:],None)
         else:
             raw['v2'][field[3:]] = value
+        if field in ('v2.dateRating', 'v2.placeRating'):
+            raw['v2'].pop(field[3:] + 'Basis', None)   # a rating set by hand is no longer a migrated value
     else:
         raw[field] = value

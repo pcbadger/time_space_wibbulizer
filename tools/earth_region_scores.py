@@ -33,13 +33,13 @@ def lexpred(n):
 hit=[(lexpred(n),c) for n,c in G if lexpred(n)]
 print('lexicon fires on %d of %d names, correct %d'%(len(hit),len(G),sum(a==b for a,b in hit)))
 clf.fit(X,y)
-# apply: distinct Earth place strings in beats with imprecise bands
+# apply: distinct Earth place strings in beats with imprecise bands (v2.placeRating unknown, none or low; the legacy locationConfidence label is not read)
 seen={}
 for f in glob.glob(REPO+'/data/doctor_*.json')+[REPO+'/data/spinoffs.json',REPO+'/data/variants_apocrypha.json']:
     for b in json.load(open(f))['beats']:
         loc=b['location']
         m=re.match(r'^(Earth|England|Greater London|Europe)\s+[—-]\s+(.+)$',loc)
-        if not m or b['locationConfidence'] not in('unrated','inferred','lead only','matched, not verified'): continue
+        if not m or (b.get('v2') or {}).get('placeRating') not in('unknown','none','low'): continue
         nm=re.sub(r'\s*\(.*?\)','',m.group(2)).strip()
         seen.setdefault(nm,[]).append((b['id'],m.group(1),b['y']))
 rows=[]

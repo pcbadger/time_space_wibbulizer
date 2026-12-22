@@ -664,6 +664,11 @@ for _fn in sorted(manifest):
 import importlib.util as _iu
 _spec = _iu.spec_from_file_location('story_classes_v1', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'story_classes_v1.py')); _sc = _iu.module_from_spec(_spec); _spec.loader.exec_module(_sc)
 _sc.project([_b for _d in _docs.values() for _b in _d['beats']], _sc.load_overrides(REPO + 'docs/migration/story_classifications_v1.csv'))
+# Legacy confidence labels -> v2 date and place ratings (The Dude, 22 Dec 2026; confidence_map_v1.py beside this script, docs/eyespider_combined_list/confidence_map_v1.csv). Explicit v2 ratings are kept; an unmapped label stops the build.
+_spec = _iu.spec_from_file_location('confidence_map_v1', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'confidence_map_v1.py')); _cm = _iu.module_from_spec(_spec); _spec.loader.exec_module(_cm)
+_cc, _um, _kept = _cm.migrate([_b for _d in _docs.values() for _b in _d['beats']])
+print('v2 ratings migrated from legacy labels:', {_f: dict(sorted(_c.items())) for _f, _c in _cc.items()}, 'explicit kept', _kept)
+assert not _um, 'legacy confidence labels with no row in confidence_map_v1.csv: %r' % (sorted(set((_f, _l, _s) for _i, _f, _l, _s in _um)),)
 for _fn, _doc in _docs.items():
     Path(OUT, _fn).write_text(json.dumps(_doc, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
 print('persistent IDs written to', _idn, 'beats')

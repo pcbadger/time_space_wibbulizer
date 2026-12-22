@@ -37,7 +37,8 @@ class RoundTrip(unittest.TestCase):
             key = "V2-FIRSTD-0004"
             desk.save({"edits": {key: {"year": 1980, "v2.yearTo": 1990,
                                       "v2.afterBeat": "3", "v2.beforeBeat": "5",
-                                      "v2.castRating": "medium"}}, "reason": "round trip test"})
+                                      "v2.castRating": "medium",
+                                      "v2.dateRating": "none", "v2.placeRating": "unknown"}}, "reason": "round trip test"})
             result = desk.preview()
             self.assertTrue(result["ok"], str(result)[:500])
             self.assertEqual(result["changed"], ["doctor_01.json"])
@@ -49,6 +50,8 @@ class RoundTrip(unittest.TestCase):
             self.assertEqual(beat["year"], 1985)
             self.assertEqual(beat["mainlineOrder"], desk.beats[key]["slot"])
             self.assertEqual(beat["v2"]["castRating"], "medium")
+            self.assertEqual((beat["v2"]["dateRating"], beat["v2"]["placeRating"]), ("none", "unknown"))
+            self.assertNotIn("dateRatingBasis", beat["v2"]); self.assertNotIn("placeRatingBasis", beat["v2"])
             subprocess.run([sys.executable, "-I", str(root/SCRIPTS/"build_v2.py")], cwd=root,
                            env=dict(os.environ, GL_REPO=tmp), check=True, stdout=subprocess.DEVNULL)
             rebuilt = files()
