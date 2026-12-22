@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1743, "place": 2248}   # rolling baseline: the counts after batch 3 on main (batch 2 not yet merged)
+BASE = {"date": 1741, "place": 2248}   # rolling baseline: the counts after batch 3 on main (batch 2 not yet merged)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
@@ -100,5 +100,5 @@ check("ratchet adjustments pass validation (registry ids, once per beat and kind
 _rg = next(iter(REG.values())); _ex = {"kind": "retired", "beat id": _rg["beat id"], "date unknown": "1", "place unknown": "0", "approval": "x"}
 check("adjustment validation example: a made-up id, a double adjustment, a count of 2 and a wrong status are all caught", len(adj_problems([dict(_ex, **{"beat id": "BT-999999"})], B)) == 1 and len(adj_problems([_ex, _ex], B)) >= 1 and len(adj_problems([dict(_ex, **{"date unknown": "2"})], B)) >= 1 and len(adj_problems([dict(_ex, **{"kind": "added"})], {})) >= 1)
 ud = sum(1 for b in B.values() if b["v2"].get("dateRating") == "unknown"); up = sum(1 for b in B.values() if b["v2"].get("placeRating") == "unknown")
-check("ratchet: unknown ratings stay within the cap (baseline 1,743 dates and 2,248 places after batch 3, plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
+check("ratchet: unknown ratings stay within the cap (baseline 1741 dates and 2248 places after batch 3, plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
