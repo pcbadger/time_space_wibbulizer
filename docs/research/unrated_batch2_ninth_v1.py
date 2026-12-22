@@ -29,7 +29,6 @@ HAND = {
  ('NOV-9-03','place'): ('none', 'page setting is the Powell Estate, 2006; our wording is Cardiff and Quevvils Arcade', 'wiki names a different place'),
  ('SS-9-TRB','place'): ('low', 'page settings are the Powell Estate and a bar on Zog; our wording is a suburban street in England, so region only'),
  ('NOV-9-04','place'): ('medium', 'page setting is the Novrosk Peninsula, Russia, an abandoned Soviet naval base, matching our Soviet sub base'),
- ('NOV-9-06','place'): ('low', 'page setting is Arkannis Major (a world where fiction is outlawed); our wording names the planet Nada, so consistent in kind but not in name'),
  ('NOV-9-05a','place'): ('low', 'page gives only Earth in 29,185 BC for the prehistoric scene, no named place; consistent with our Neanderthal encampment'),
  ('NOV-9-05a','date'): ('none', 'page states 24 May 29,185 BC for the prehistoric scene; our label is about 28,000 BCE', 'wiki disagrees'),
  ('row1024','place'): ('low', 'the page summary has the Doctor on the moors of England (Emily Bronte territory) in a strange civil war; no named place, so a summary reading, low'),
@@ -59,6 +58,18 @@ HAND = {
  ('BF-WD-03a','place'): ('medium', 'TARDIS.wiki Agents of Chaos part 1 (The Shadow Vortex) is East Berlin; our wording divided Berlin'),
  ('BF-WD-03b','place'): ('none', 'TARDIS.wiki Agents of Chaos part 3 (Eye of Harmony) is a damaged Battle-TARDIS in the Time Vortex; our wording is Gallifrey', 'wiki names a different place'),
  ('BF-WD-02','place'): ('medium', 'TARDIS.wiki Infernal Devices settings include the Neverwhen; our wording names the Neverwhen battlefield'),
+ # Chas, round 487 follow-ups (22 Dec 2026): his sourced findings, locators named in each reading
+ ('169c','date'): ('medium', 'Chas (sourced): the Rose transcript (artzstranscripts.blogspot.com, Season 1 Episode 1) shows the Ninth Doctor photograph dated 22 Nov 1963; our label Nov 22, 1963'),
+ ('169c','place'): ('low', 'Chas (sourced): the Rose transcript image is Dallas; the exact plaza is not spoken, so region only'),
+ ('169b','date'): ('medium', 'Chas (sourced): the Rose transcript image gives 1883; the day (our Aug 26) is not established, so medium for the year'),
+ ('169b','place'): ('low', 'Chas (sourced): the Rose transcript image is the Sumatra coast, not necessarily the volcano, so region only'),
+ ('169a','date'): ('low', 'Chas (sourced): the Rose transcript image shows April 1912 but the day before sailing, not our April 10; exact date listed for a separate correction', 'exact date differs'),
+ ('169a','place'): ('none', 'Chas (sourced): the Rose transcript names Southampton; our wording is Liverpool Docks', 'wiki names a different place'),
+ ('TLV-9TH-02','date'): ('low', 'Chas (sourced): doctorwho.tv announcement and the Penguin page for All Flesh is Grass place it in the Dark Times, the era only; no number, so our 10B BCE is not supported'),
+ ('168d','place'): ('medium', 'Chas (sourced): the Chakoteya transcript (DoctorWho/34-1) has the War Doctor enter his own TARDIS, dematerialise and regenerate; our wording War TARDIS in the vortex, vortex inferred'),
+ ('179b2','place'): ('medium', 'Chas (sourced): the tardis.guide transcript of The Parting of the Ways ending confirms the regeneration inside the TARDIS; the vortex travel is inferred'),
+ ('BF-WDB-04','place'): ('low', 'Chas (sourced): the Big Finish release page for He Who Fights With Monsters puts the final part in a Barber-Surgeon fortress in a lost dimension; Gallifrey is only threatened', 'Gallifrey in our wording is not supported'),
+ ('GAME-9-IEBG','place'): ('low', 'Chas (sourced): the tardis.guide entry for the board game says the players travel through time and space to repair the TARDIS with Daleks in pursuit; broad multi-era travel only, no Auton zones'),
 }
 SETTING_NOTES = {}
 CANT_FIND = set()
@@ -148,9 +159,10 @@ def run(write=True):
         if r[5] and str(r[8]).startswith('hand reading: '):
             t = str(r[8])
             if t.startswith('hand reading: The Dude'): r[6] = 'The Dude (owner ruling, 22 Dec 2026)'
+            elif t.startswith('hand reading: Chas (sourced)'): r[6] = 'Chas (sourced, 22 Dec 2026; locator in the finding)'
             elif t.startswith('hand reading: TARDIS.wiki'): r[6] = 'TARDIS.wiki (setting page read 22 Dec 2026)'   # Chas, round 487: a hand reading of a wiki page keeps its wiki family; outside is only for a real outside source
             else: r[6] = 'wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family)'
-            if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else 'page named in the finding'
+            if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else 'locator named in the finding'
     for r in out:
         if not r[5] and r[0] in CANT_FIND and r[3] == 'date': r[8] = 'The Dude (22 Dec 2026) could not find this story anywhere: suspected not real; left unknown, no rating, pending a decision on whether it stays'
     return out
@@ -162,6 +174,7 @@ def apply(out):
             led.append([title, bid, field, stored, why, 'unrated batch 2 (%s): %s' % (LOOKED, src or 'no source'), 'held: unrated batch 2, left unknown (%s)' % flag.replace('skipped: ', '')]); continue
         k = 'v2.' + ('dateRating' if field == 'date' else 'placeRating')
         if src.startswith('The Dude'): note = '%s: rated on %s, not a wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        elif src.startswith('Chas'): note = '%s: rated on a sourced finding by %s; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
         elif src.startswith('outside source'): note = '%s: rated on an %s, not the wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
         else: note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (LOOKED, src, 'one source family, so medium is the most it can give' if rating == 'medium' else 'rated ' + rating, why, ' Flagged: the source disagrees with the stored value, listed for a separate decision.' if flag else '')
         reason = 'Unrated review batch 2, Ninth Doctor (Sonic Sweep, The Dude, 22 Dec 2026; plan cleared on PR 142): %s' % why
