@@ -62,8 +62,10 @@ for (s, k, sub, fam), bl in groups.items():
     mkey = '|'.join([s, k, str(sub), fam])
     known = collections.Counter(beat_reg[b['id']]['story id'] for b in bl if b['id'] in beat_reg)
     if known: sid = known.most_common(1)[0][0]     # the story its beats already belong to (a story keeps its ID when other beats are dropped or its grouping key changes)
-    elif mkey in story_reg: sid = story_reg[mkey]['story id']
+    elif mkey in story_reg and not story_reg[mkey]['status'].startswith('retired'): sid = story_reg[mkey]['story id']
     else:
+        if mkey in story_reg:   # a retired story's match key never resolves to its old ID: the retired row is kept under a different key and a fresh ID is allocated (reviewer, PR 132)
+            old_row = story_reg.pop(mkey); old_row['match key'] = mkey + '|retired ' + old_row['story id']; story_reg[old_row['match key']] = old_row   # the persisted key changes too, so the CSV never holds two rows with one key
         next_story[s] += 1; sid = '%s-%05d' % (s, next_story[s])
         title0 = collections.Counter(b['title'] for b in bl).most_common(1)[0][0]
         story_reg[mkey] = {'story id': sid, 'series': s, 'display title': title0, 'match key': mkey, 'status': 'active', 'allocated': '19 Dec 2026'}; new_story.append(sid)
@@ -85,6 +87,8 @@ for (s, k, sub, fam), bl in groups.items():
             next_beat += 1; btid = 'BT-%06d' % next_beat; sid_use = sid
             beat_reg[b['id']] = {'beat id': btid, 'legacy beat id': b['id'], 'story id': sid, 'file': b['_f'], 'title at allocation': b['title'], 'allocated': '19 Dec 2026'}; new_beat.append(btid)
         cross.append([b['id'], b['_f'], b['title'], sid_use, btid])
+live_sids = {c[3] for c in cross}   # a story whose beats were all dropped is retired; its ID is never reused (reviewer, PR 132)
+for r in story_reg.values(): r['status'] = 'active' if r['story id'] in live_sids else 'retired (no beats left; ID never reused)'
 with open(MIG + '/story_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
     w = csv.DictWriter(fh, fieldnames=['story id', 'series', 'display title', 'match key', 'status', 'allocated'], lineterminator='\n'); w.writeheader(); w.writerows(story_reg.values())
 with open(MIG + '/beat_ids_v1.csv', 'w', newline='', encoding='utf-8-sig') as fh:
