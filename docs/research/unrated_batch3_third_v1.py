@@ -17,6 +17,16 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('55b','place'): ('medium', 'Chas (sourced): round 491, transcript https://www.transcripts.foreverdreaming.org/viewtopic.php?p=270 (part 6) supports a capsule/space scene for Recovery 7; orbit precision is not explicit, so medium for the capsule place only'),
+ ('66a','place'): ('medium', 'Chas (sourced): round 491, transcript https://transcripts.foreverdreaming.org/viewtopic.php?t=324 names the Newton Institute at Wootton outside Cambridge explicitly; consistent with our Cambridge wording'),
+ ('67b','place'): ('medium', 'Chas (sourced): round 491, transcript https://tardis.guide/story/the-three-doctors/transcript/ supports Omega antimatter universe; exact Jan 1973 not established, so the date stays unknown'),
+ ('67a','place'): ('medium', 'Chas (sourced): round 491, same transcript supports UNIT HQ; London is not explicit there, so medium for UNIT HQ only'),
+ ('MD-3-S20','place'): ('low', 'Chas (sourced): round 491, transcript https://chakoteya.net/DoctorWho/20-7.htm supports the Death Zone only if both Third Doctor scenes are in the zone; that is not yet checked, so low'),
+ ('MD-3-S20/r460Thir','place'): ('low', 'Chas (sourced): round 491, transcript https://chakoteya.net/DoctorWho/20-7.htm supports the Death Zone only if both Third Doctor scenes are in the zone; that is not yet checked, so low'),
+ ('COM-3-TITAN','place'): ('none', 'Chas (sourced): round 491, publisher page https://titan-comics.com/comics/868-doctor-who-the-third-doctor-softcover/ confirms a Bedfordshire crash and UNIT, not London or deep space; date stays unknown pending issue text', 'source disagrees'),
+ ('AUD-3-POD','place'): ('none', 'Chas (sourced): round 491, https://merchandise.thedoctorwhosite.co.uk/the-paradise-of-death/ confirms Space World on Hampstead Heath and Parakon Corporation; the stored 1990s media realm is not supported', 'source disagrees'),
+ ('62.5a','place'): ('low', 'Chas (sourced): round 491, stage synopsis https://tardis.guide/story/the-ultimate-adventure-play/ confirms Earth/London but not Barnet; 1989 is the performance, not the setting, so the date stays unknown', 'exact label not supported'),
+ ('62.5b','place'): ('none', 'Chas (sourced): round 491, same synopsis names Altair Three, Bar Galactica and a Dalek ship, not Terrallia', 'source disagrees'),
  ('MD-3-COM-FORG','date'): ('none', 'the page lists several settings for the whole comic (England 1972 and the 1990s, France 1914 and 2000, Giza in the 26th century BC); our stored 2008 CE is the publication year, not a setting', 'wiki disagrees'),
  ('MD-3-COM-FORG/r113Thir','date'): ('none', 'the page lists several settings for the whole comic (England 1972 and the 1990s, France 1914 and 2000, Giza in the 26th century BC); our stored 2008 CE is the publication year, not a setting', 'wiki disagrees'),
  ('COM-3-TVC03','place'): ('low', 'page setting is Cragwell in the West Country; our wording is a rural village in England, so consistent but less specific'),
@@ -33,14 +43,10 @@ HAND = {
  ('59','place'): ('low', 'page setting is England and Axos; our wording is the Nuton Complex in the Home Counties, so region only'),
  ('NOV-3-HOT','place'): ('low', 'page settings are England in the 1970s and Praxilion in the far future; our wording is a North Sea rig and Sontaran orbit, so region only'),
  ('69','place'): ('low', 'page setting names Draconia among others; our wording is the Draconian frontier in deep space, so consistent but less specific'),
- ('NOV-3-ND','place'): ('low', 'page setting is the planet Verd; our wording is an unnamed dream-weaving colony world, so consistent but less specific'),
  ('ANN-75-02','place'): ('none', 'page setting is an unnamed planet; our wording is a haunted abbey in England', 'wiki names a different place'),
- ('ANN-75-04','place'): ('low', 'page setting is an unnamed planet; our wording is an unnamed probability-shifting world, so consistent'),
  ('ANN-75-05','place'): ('none', 'page setting is the TARDIS; our wording is the UNIT medical wing in Greater London', 'wiki names a different place'),
  ('VMA-08','place'): ('low', 'page setting is London and Kebiria, 1970s; our wording is the fictional state of Kebir in North Africa, so the name differs slightly: consistent but not exact'),
- ('VMA-22','place'): ('low', 'page setting is Nooma; our wording is an unnamed terraforming-experiment world, so consistent but less specific'),
  ('PDA-16','place'): ('low', 'page settings are Culverton, East Anglia and Xanthos; our wording is a quiet English village, so region only'),
- ('COM-3-TVA07','place'): ('low', 'page setting is Ercos; our wording is an unnamed Dalek assault outpost planet, so consistent but less specific'),
  ('COM-3-CD01','place'): ('none', 'page setting is Antarctica and Australia, 1970s; our wording is the Arctic ice cap', 'wiki names a different place'),
  ('COM-3-TVA18','place'): ('none', 'page setting is Tadcaster, England; our wording is a fog in Greater London', 'wiki names a different place'),
  ('MD-3-COM-MLDW','place'): ('low', 'page setting is the Doctor TARDIS; our wording is a multi-incarnation anthology in the Time Vortex, so consistent but less specific'),
@@ -51,7 +57,13 @@ CANT_FIND = set()
 
 def norm(s): return re.sub(r'\s+', ' ', (s or '').lower().replace('’', "'").replace('&', 'and')).strip()
 def toks(s): return {t for t in re.findall(r"[a-z]{3,}", (s or '').lower().replace('’', "'")) if t not in GEN}
-def spans(s): return [tuple(int(x) for x in p.split('-')) for p in s.split(';') if p]
+def spans(s):   # signed endpoints allowed (BCE ranges are negative): -2600--2500, -1500-100, 1970-1979
+    out = []
+    for p in s.split(';'):
+        if not p: continue
+        m = re.fullmatch(r'\s*(-?\d+)\s*-\s*(-?\d+)\s*', p)
+        out.append((int(m.group(1)), int(m.group(2))) if m else (None, None))
+    return [t for t in out if t[0] is not None]
 
 def load_evidence(path=R + 'unrated_batch3_third_evidence_v1.csv'):
     ev = {}
@@ -79,13 +91,13 @@ def decide_date(b, rows):
     for dcd in re.findall(r'(?<!\d)(\d{3})0s', lab): LC.append((int(dcd) * 10, int(dcd) * 10 + 9))   # a decade written in the label (the 1970s) is a range
     relative = bool(lab) and ((not LY and not LC and not re.search(r'(?<![\d,.])\d{3,}', lab)) or 'relative' in lab.lower())
     for m in re.finditer(r'(\d+(?:\.\d+)?)\s*(billion|million)', b.get('yearLabel') or '', re.I):   # Chas, round 487: 'about 5 Billion' is a written label year
-        LY.add(int(float(m.group(1)) * {'billion': 10 ** 9, 'million': 10 ** 6}[m.group(2).lower()]))
+        LY.add((-1 if bce else 1) * int(float(m.group(1)) * {'billion': 10 ** 9, 'million': 10 ** 6}[m.group(2).lower()]))
     for r in rows:
         Y = {int(y) for y in r['years stated'].split(';') if y}; RG = spans(r['year ranges stated']); CE = spans(r['century ranges stated'])
         if LY and Y & LY: lvl, why = 'medium', '%s states %s, as in our stored label' % (r['page'], '/'.join(str(y) for y in sorted(Y & LY)))
         elif LC and any(a <= y <= c for y in Y for a, c in LC): lvl, why = 'low', '%s states %s, inside the century written in our label' % (r['page'], '/'.join(str(y) for y in sorted(Y)))
         elif S in Y and not relative: lvl, why = 'low', '%s states %d, which matches only our plotting year, not a year written in the stored label' % (r['page'], S)
-        elif any(a <= S <= c for a, c in RG + CE): lvl, why = 'low', '%s gives a range or decade that contains %d' % (r['page'], S)
+        elif (LY or LC) and (any(a <= y <= c for y in LY for a, c in RG + CE) or any(a <= lc[1] and lc[0] <= c for lc in LC for a, c in RG + CE)): lvl, why = 'low', '%s gives a range or decade that overlaps the years written in our label' % r['page']   # Chas, round 491: compare source ranges with the label's own interval, never with the plotting year
         elif r.get('years approximate') == '1' and any(y >= 10000 and abs(S - y) / y < 0.01 for y in Y): lvl, why = 'low', '%s gives c. %s (approximate in the source); stored %d is within 1%%' % (r['page'], '/'.join(str(y) for y in sorted(Y)), S)
         elif len(Y) > 1: lvl, why = 'multi', '%s states several years (%s), none of them %d: probably another setting of a multi-setting story' % (r['page'], ' and '.join(str(y) for y in sorted(Y)), S)
         elif Y and relative: lvl, why = 'multi', '%s states %s but our label is relative or non-numeric, so there is no written year to compare' % (r['page'], ' and '.join(str(y) for y in sorted(Y)))

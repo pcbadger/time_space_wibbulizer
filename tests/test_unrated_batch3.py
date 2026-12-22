@@ -61,7 +61,7 @@ def ev(years="", ranges="", cen="", places="", note="Somewhere", page="Page (TV 
     return [{"story": "S", "medium": "TV", "source": src, "page": page, "setting note": note, "years stated": years, "year ranges stated": ranges, "century ranges stated": cen, "places stated": places}]
 def bt(year, loc, label=""): return {"id": "X", "year": year, "location": loc, "title": "S", "yearLabel": label, "v2": {}}
 check("date: a stated year written in the stored label is medium, a match to the plotting year only is low", P.decide_date(bt(1813.45, "x", "1813 CE"), ev("1813"))[0] == "medium" and P.decide_date(bt(1813.45, "x", "early 19th century"), ev("1813"))[0] == "low")
-check("date: inside a stated range or decade is low", P.decide_date(bt(2007.7, "x"), ev(ranges="2000-2009"))[0] == "low" and P.decide_date(bt(2035.0, "x"), ev("2024", "2024-2080"))[0] == "low")
+check("date: inside a stated range or decade is low", P.decide_date(bt(2007.7, "x", "2007 CE"), ev(ranges="2000-2009"))[0] == "low" and P.decide_date(bt(2035.0, "x", "2035 CE"), ev("2024", "2024-2080"))[0] == "low")
 check("date: within 1% counts only when the source gives the date as approximate", P.decide_date(bt(501950.0, "x"), ev("500000"))[0] != "low" and P.decide_date(bt(501950.0, "x"), dict(ev("500000")[0], **{"years approximate": "1"}) and [dict(ev("500000")[0], **{"years approximate": "1"})])[0] == "low")
 check("date: a BCE label is compared as a negative year; a relative label gives no false conflict; a century label gives a range; 'about 5 Billion' is a written year", P.decide_date(bt(-2500.0, "x", "2500 BCE"), ev("-2500"))[0] == "medium" and P.decide_date(bt(-2500.0, "x", "2500 BCE"), ev("2009"))[0] == "none" and P.decide_date(bt(-1e10, "x", "Dark Times (relative)"), ev("2009"))[0] is None and P.decide_date(bt(5250.0, "x", "53rd century"), ev("5250"))[0] == "low" and P.decide_date(bt(5e9, "x", "~5 Billion CE"), ev("5000000000"))[0] == "medium")
 r = P.decide_date(bt(2025.35, "x"), ev("2019")); check("date: a different stated year is none and flagged", r[0] == "none" and r[3] == "wiki disagrees")
@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1741, "place": 2248}   # rolling baseline: the counts after batch 3 on main (batch 2 not yet merged)
+BASE = {"date": 1742, "place": 2242}   # rolling baseline: the counts after batch 3 on main (batch 2 not yet merged)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
@@ -101,4 +101,15 @@ _rg = next(iter(REG.values())); _ex = {"kind": "retired", "beat id": _rg["beat i
 check("adjustment validation example: a made-up id, a double adjustment, a count of 2 and a wrong status are all caught", len(adj_problems([dict(_ex, **{"beat id": "BT-999999"})], B)) == 1 and len(adj_problems([_ex, _ex], B)) >= 1 and len(adj_problems([dict(_ex, **{"date unknown": "2"})], B)) >= 1 and len(adj_problems([dict(_ex, **{"kind": "added"})], {})) >= 1)
 ud = sum(1 for b in B.values() if b["v2"].get("dateRating") == "unknown"); up = sum(1 for b in B.values() if b["v2"].get("placeRating") == "unknown")
 check("ratchet: unknown ratings stay within the cap (baseline 1741 dates and 2248 places after batch 3, plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
+# Chas, round 491 (PR 145): source ranges are compared with the label's own interval, never the plotting year; signed ranges and BCE billions parse; unnamed-vs-unnamed is not evidence; step attribution is asserted
+r = P.decide_date(bt(1972.0, "x", "Ancient Atlantis"), ev("-1500", "1970-1979")); check("date: a relative label never takes low from a source range that merely contains the plotting year (Time Monster Atlantis case)", r[0] is None, r[0])
+check("date: a decade range that overlaps a written label decade is low", P.decide_date(bt(1975.0, "x", "the 1970s"), ev(ranges="1970-1979"))[0] == "low")
+check("spans: signed endpoints parse", P.spans("-2600--2500;1970-1979;-1500-100") == [(-2600, -2500), (1970, 1979), (-1500, 100)], P.spans("-2600--2500;1970-1979;-1500-100"))
+check("date: a BCE billion label is a negative year", P.decide_date(bt(-5e9, "x", "5 Billion BCE"), ev("-5000000000"))[0] == "medium")
+bad = [k for k in P.HAND if "unnamed" in str(P.HAND[k][1]).split("our wording is")[0] and "unnamed" in str(P.HAND[k][1]).split("our wording is")[-1]] if True else []
+check("hand readings: no 'unnamed planet vs unnamed world' reading counts as evidence (Fugitives from Chance, Speed of Flight)", not bad, bad)
+ALLOWED = {"sweep", "triage 1 (wikis)", "triage 2 (wider sources)", "Chas (sourced)", "The Dude"}
+rated = [r for r in dec if r["rating"]]
+check("step: every rated decision records a known step", all(r.get("step") in ALLOWED for r in rated) and len(rated) > 150, [r["beat id"] for r in rated if r.get("step") not in ALLOWED][:5])
+check("step: Chas-sourced and hand-reading rows carry the matching step and source", all((r["step"] == "Chas (sourced)") == r["source family"].startswith("Chas") for r in rated) and all(r["step"] != "sweep" for r in rated if r["finding"].startswith("hand reading")), "")
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
