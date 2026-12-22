@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("confidence_map_v1", os.path.join(ROOT, "exchanges", "all_doctors_first_pass", "eyespider", "scripts", "confidence_map_v1.py")); cm = importlib.util.module_from_spec(spec); spec.loader.exec_module(cm)
 fails = []
 def check(name, ok, info=""):
-    print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % info if info else "")); ok or fails.append(name)
+    print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % (info,) if info else "")); ok or fails.append(name)
 T = cm.load_map()
 beats = []
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
