@@ -35,6 +35,8 @@ The rule comes from The Dude (22 Dec 2026, 09:57): “we really should not be ha
 
 The unrated beats are not unknown in value: every one already holds a stored date and place (status “existing”), taken from the original JSON beat (1,335), a first-pass row (822) or a carried JSON beat (397). They were never graded. By medium they are mostly audio (671), comics (357), TV (350), novels (337) and short stories (194); 397 have no medium set.
 
+**Two confidence fields.** Every beat has an old one and a new one. The old fields, `dateConfidence` and `locationConfidence`, hold a free-text evidence label ("interpolated", "pass 2 (fan wiki)", "medium", "unrated"); the counts above are for these. The new fields, `v2.dateRating` and `v2.placeRating`, use a plain scale (high, medium, low or unknown) and are blank on all 7,287 beats, so every beat is unrated there; only `v2.orderRating` is filled (715 high, from the catalogue rule). The editor's Date and Place filters read the new fields.
+
 The Fourth Doctor total here is 302 beats in the Doctor’s own file; the 307 quoted earlier counted every beat tagged Fourth Doctor across all files.
 
 ## Steps
@@ -89,7 +91,7 @@ The last PR adds the closing test: zero unrated beats anywhere, so a new unrated
 
 ## Questions for Chas
 
-1. **Which field carries “none”?** Today “unrated” is a value of the legacy `dateConfidence` and `locationConfidence` strings. The editor also has separate `v2.dateRating` and `v2.placeRating` fields, empty on all 7,287 beats, where the editor README says unknown means unrated. Should “none” go in the legacy strings only, or should the new rating fields be filled too?
+1. **Which field carries "none"?** This plan counts the 2,554 beats whose old fields say "unrated". The new fields are blank on all 7,287, and their scale has no value that means "looked at, nothing found" (the editor README says unknown means unrated). Should "none" be added to the old strings only, or should the new fields be filled for every beat, with "none" added to their scale? The second is a much larger job: a mapping from each old label to high, medium or low for all 7,287 beats, then this pass for the rest.
 2. **Does anything break on a new value?** `tools/earth_region_scores.py` and `scripts/beat_chronology_report_v1.py` read “unrated” by name. I would check every reader before the pilot batch and list what needs changing.
 3. **Is one lookup per item the right bar?** The aim is speed: one pass through sources already in hand, then “none”. Is that enough, or should an item be allowed a second source before it is called “none”?
 4. **Review sample.** Would you spot-check a fixed sample of each batch (for example 20 beats), or only the counts and the rules?
