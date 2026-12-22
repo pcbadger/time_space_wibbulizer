@@ -10,7 +10,7 @@ R = os.path.join(ROOT, 'docs', 'research') + os.sep
 D = os.path.join(ROOT, 'docs', 'eyespider_combined_list') + os.sep
 FILES = ['doctor_09']
 LOOKED = '22 Dec 2026'
-GEN = set('the and greater earth planet united kingdom deep space parallel vortex dimensions station base unit headquarters hq far future century near alternate timeline divergent orbit inner solar system world colony city centre center site house road street park school hospital research remote island ancient village manor estate country lost alien sky'.split())
+GEN = set('time war the and greater earth planet united kingdom deep space parallel vortex dimensions station base unit headquarters hq far future century near alternate timeline divergent orbit inner solar system world colony city centre center site house road street park school hospital research remote island ancient village manor estate country lost alien sky'.split())
 REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 
 
@@ -35,6 +35,7 @@ HAND = {
  ('row1024','place'): ('low', 'the page summary has the Doctor on the moors of England (Emily Bronte territory) in a strange civil war; no named place, so a summary reading, low'),
  ('NOV-9-05b','date'): ('none', 'page states 2005 for the present-day scene; our label is 2006', 'wiki disagrees'),
  # triage step 2 (22 Dec 2026): TARDIS.wiki setting fields read page by page; one wiki source family, so medium is the most any of these give
+ ('NOV-WD-TSB','place'): ('none', 'page setting is Gates of Elysium in the First Year of the Last Great Time War, the same page as SS-3-TWM; our wording is Ancient Judea (possible duplicate of that beat, raised for Chas and The Dude)', 'wiki names a different place'),
  ('row989','date'): ('medium', 'TARDIS.wiki Station to Station main setting is 2003; our label 2003'),
  ('row1002','date'): ('medium', 'TARDIS.wiki Northern Lights setting is the Arctic in 1896; our label 1896'),
  ('row1003','date'): ('medium', 'TARDIS.wiki The Beautiful Game setting is Manchester in 1888; our label 1888'),
@@ -83,6 +84,8 @@ def decide_date(b, rows):
     S = int(math.floor(b['year'])); best = None
     # the stored LABEL decides (Chas, round 481): years written in the label; the plotting year is only a fallback and can give low at most
     LY = {int(m) for m in re.findall(r'(?<![\d,.])(\d{3,4})(?![\d,])', b.get('yearLabel') or '') if 100 <= int(m) <= 9999} if 'BCE' not in (b.get('yearLabel') or '') else set()
+    for m in re.finditer(r'(\d+(?:\.\d+)?)\s*(billion|million)', b.get('yearLabel') or '', re.I):   # Chas, round 487: 'about 5 Billion' is a written label year
+        LY.add(int(float(m.group(1)) * {'billion': 10 ** 9, 'million': 10 ** 6}[m.group(2).lower()]))
     for r in rows:
         Y = {int(y) for y in r['years stated'].split(';') if y}; RG = spans(r['year ranges stated']); CE = spans(r['century ranges stated'])
         if LY and Y & LY: lvl, why = 'medium', '%s states %s, as in our stored label' % (r['page'], '/'.join(str(y) for y in sorted(Y & LY)))
@@ -143,7 +146,11 @@ def run(write=True):
             out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
     for r in out:   # attribution (Chas, round 476): a hand reading is credited to its real source, never to the wiki metadata that happened to be on file
         if r[5] and str(r[8]).startswith('hand reading: '):
-            r[6] = 'The Dude (owner ruling, 22 Dec 2026)' if str(r[8]).startswith('hand reading: The Dude') else 'outside source named in the finding'
+            t = str(r[8])
+            if t.startswith('hand reading: The Dude'): r[6] = 'The Dude (owner ruling, 22 Dec 2026)'
+            elif t.startswith('hand reading: TARDIS.wiki'): r[6] = 'TARDIS.wiki (setting page read 22 Dec 2026)'   # Chas, round 487: a hand reading of a wiki page keeps its wiki family; outside is only for a real outside source
+            else: r[6] = 'wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family)'
+            if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else 'page named in the finding'
     for r in out:
         if not r[5] and r[0] in CANT_FIND and r[3] == 'date': r[8] = 'The Dude (22 Dec 2026) could not find this story anywhere: suspected not real; left unknown, no rating, pending a decision on whether it stays'
     return out

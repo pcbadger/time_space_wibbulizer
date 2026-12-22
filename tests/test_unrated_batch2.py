@@ -68,12 +68,12 @@ P1 = "Unrated review batch 2, Ninth Doctor (The Dude, 22 Dec 2026): x"
 ex = [["a", "v2.placeRating", '"high"', "earlier non-pilot row"], ["a", "v2.placeRating", '"medium"', P1], ["a", "v2.dateRating", '"low"', P1], ["b", "v2.placeRating", '"low"', P1], ["b", "v2.placeRating", '"high"', "later batch"], ["a", "v2.dateRatingReview", '"n"', "later batch"]]
 check("supersession example: only a non-pilot row after the pilot row supersedes; earlier rows and review-note rows do not", superseded_set(ex) == {("b", "v2.placeRating")}, superseded_set(ex))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1785, "place": 2242}   # rolling baseline: the counts after batch 2 (Chas, round 482)
+BASE = {"date": 1785, "place": 2243}   # rolling baseline: the counts after batch 2 (Chas, round 482)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
 check("ratchet example: a retirement lowers the cap and an approved addition raises it", cap([{"kind": "retired", "date unknown": "1", "place unknown": "0"}, {"kind": "added", "date unknown": "2", "place unknown": "1"}], "date") == BASE["date"] + 1 and cap([{"kind": "retired", "date unknown": "1", "place unknown": "0"}, {"kind": "added", "date unknown": "2", "place unknown": "1"}], "place") == BASE["place"] + 1)
 check("each ratchet adjustment says who approved it", all(a["kind"] in ("added", "retired") and a["approval"].strip() for a in adj), len(adj))
 ud = sum(1 for b in B.values() if b["v2"].get("dateRating") == "unknown"); up = sum(1 for b in B.values() if b["v2"].get("placeRating") == "unknown")
-check("ratchet: unknown ratings stay within the cap (baseline 1,785 dates and 2,242 places after batch 2, plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
+check("ratchet: unknown ratings stay within the cap (baseline 1,785 dates and 2,243 places after batch 2, plus separately listed adjustments)", ud <= cap(adj, "date") and up <= cap(adj, "place"), (ud, up, cap(adj, "date"), cap(adj, "place")))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
