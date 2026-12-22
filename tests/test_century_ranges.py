@@ -20,6 +20,6 @@ for i, (lo, hi) in EXPECT.items():
     check("%s: one wiki page, medium, qualifier kept in the label" % i, v["dateStatus"] == "researched: one wiki page" and B[i]["dateConfidence"] == "medium" and "midpoint" in B[i]["yearLabel"] and "%d to %d" % (lo, hi) in B[i]["yearLabel"])
 check("1st century BC is -100 to -1 (no year zero), midpoint -50.5", B["row161"]["year"] == -50.5)
 check("early (first half) and mid (middle half) 20th century qualifiers give 1901-1950 and 1926-1975", EXPECT["P31-0602"] == (1901, 1950) and EXPECT["CM10-0042"] == (1926, 1975) and B["P31-0602"]["year"] == 1925.5 and B["CM10-0042"]["year"] == 1950.5)
-check("no 21st-century range plots past the present unless it is a late-21st-century setting", all(EXPECT[i][1] <= 2026 or i in ("V2-THIRDD-0238", "row1391") for i in EXPECT if EXPECT[i][0] >= 2001))
+check("no 21st-century range plots past the present unless it is a late-21st-century setting", all(EXPECT[i][1] == 2026 for i in EXPECT if EXPECT[i][0] == 2001))
 check("The Caves of Androzani V2-FIFTHD-0022 is held (still interpolated)", B["V2-FIFTHD-0022"]["v2"]["dateStatus"] == "interpolated" and B["137"]["v2"]["dateStatus"] == "sourced")
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
