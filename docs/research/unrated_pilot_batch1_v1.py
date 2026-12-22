@@ -176,6 +176,9 @@ def run(write=True):
             if rating is None and (b['id'], field) in HAND:
                 h = HAND[(b['id'], field)]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
             out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
+    for r in out:   # attribution (Chas, round 476): a hand reading is credited to its real source, never to the wiki metadata that happened to be on file
+        if r[5] and str(r[8]).startswith('hand reading: '):
+            r[6] = 'The Dude (owner ruling, 22 Dec 2026)' if str(r[8]).startswith('hand reading: The Dude') else 'outside source named in the finding'
     for r in out:
         if not r[5] and r[0] in CANT_FIND and r[3] == 'date': r[8] = 'The Dude (22 Dec 2026) could not find this story anywhere: suspected not real; left unknown, no rating, pending a decision on whether it stays'
     return out
@@ -186,7 +189,9 @@ def apply(out):
         if not rating:
             led.append([title, bid, field, stored, why, 'unrated pilot batch 1 (%s): %s' % (LOOKED, src or 'no source'), 'held: unrated pilot, left unknown (%s)' % flag.replace('skipped: ', '')]); continue
         k = 'v2.' + ('dateRating' if field == 'date' else 'placeRating')
-        note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (LOOKED, src, 'one source family, so medium is the most it can give' if rating == 'medium' else 'rated ' + rating, why, ' Flagged: the source disagrees with the stored value, listed for a separate decision.' if flag else '')
+        if src.startswith('The Dude'): note = '%s: rated on %s, not a wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        elif src.startswith('outside source'): note = '%s: rated on an %s, not the wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        else: note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (LOOKED, src, 'one source family, so medium is the most it can give' if rating == 'medium' else 'rated ' + rating, why, ' Flagged: the source disagrees with the stored value, listed for a separate decision.' if flag else '')
         reason = 'Unrated review pilot batch 1 (The Dude, 22 Dec 2026; plan cleared on PR 137): %s' % why
         corr += [[bid, k, json.dumps(rating), reason], [bid, k + 'Review', json.dumps(note), reason]]
         led.append([title, bid, field, stored, why, src, ('held: wiki disagrees with the stored value (rating none, flagged)' if flag else 'applied in unrated pilot batch 1 (rating %s)' % rating)])

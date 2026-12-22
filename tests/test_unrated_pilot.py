@@ -15,24 +15,28 @@ for f in glob.glob(os.path.join(ROOT, "data", "*.json")):
 dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "unrated_pilot_batch1_decisions_v1.csv"), encoding="utf-8")))
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) > 250, len(dec))
 KEY = {"date": "dateRating", "place": "placeRating"}
+# Supersession (Chas, round 476): a later, non-pilot correction row on a rating field is a legitimate improvement, so the historical decision is no longer asserted against the live data for that field.
+SUPERSEDED = {(r[0], r[1]) for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[1] in ("v2.dateRating", "v2.placeRating") and not r[3].startswith("Unrated review pilot batch 1")}
+def later(r): return (r["beat id"], "v2." + KEY[r["field"]]) in SUPERSEDED
 rated = [r for r in dec if r["rating"]]; skipped = [r for r in dec if not r["rating"]]
-bad = [(r["beat id"], r["field"]) for r in rated if B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"] or B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Basis")]
-check("each rated decision is in the data as an explicit rating (no migration note)", not bad, bad[:5])
-bad = [(r["beat id"], r["field"]) for r in rated if not (P.LOOKED in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
+bad = [(r["beat id"], r["field"]) for r in rated if not later(r) and (B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"] or B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Basis"))]
+check("each rated decision is in the data as an explicit rating (no migration note), unless a later correction superseded it", not bad, bad[:5])
+bad = [(r["beat id"], r["field"]) for r in rated if not later(r) and not (P.LOOKED in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
 check("each rated decision carries a review note naming the source and the date looked at", not bad, bad[:5])
-bad = [(r["beat id"], r["field"]) for r in skipped if B[r["beat id"]]["v2"].get(KEY[r["field"]]) != "unknown" or not r["flag"] or not r["finding"]]
+bad = [(r["beat id"], r["field"]) for r in skipped if not later(r) and B[r["beat id"]]["v2"].get(KEY[r["field"]]) != "unknown" or not r["flag"] or not r["finding"]]
 check("each skipped field is still unknown and says why", not bad, bad[:5])
 check("nothing is rated above medium from one source family; a high needs The Dude's own information", all(r["rating"] in ("medium", "low", "none") or (r["rating"] == "high" and "The Dude" in r["finding"]) for r in rated))
 fl = [r for r in dec if r["flag"] == "wiki disagrees"]
 check("flagged disagreements are rated none and are date findings", fl and all(r["rating"] == "none" and r["field"] == "date" for r in fl), len(fl))
 # only rating fields and their notes were corrected for these beats
 reasons = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[3].startswith("Unrated review pilot batch 1")]
+check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all(("The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) or later(r)) for r in rated if r["finding"].startswith("hand reading: The Dude")))
 check("the pilot's correction rows touch only the four rating and review fields", {r[1] for r in reasons} == {"v2.dateRating", "v2.dateRatingReview", "v2.placeRating", "v2.placeRatingReview"}, sorted({r[1] for r in reasons}))
 check("one rating row and one note row per rated decision", len(reasons) == 2 * len(rated), (len(reasons), len(rated)))
 # rerun: nothing new to apply
 again = P.run()
 check("rerunning the method on the data finds nothing more to rate", all(not r[5] for r in again), [r[0] for r in again if r[5]][:5])
-check("the rerun's open fields are exactly the skipped decisions", sorted((r[0], r[3]) for r in again) == sorted((r["beat id"], r["field"]) for r in skipped))
+check("every skipped decision still open in the data is still open in the rerun (later batches may rate others)", {(r["beat id"], r["field"]) for r in skipped if not later(r)} <= {(r[0], r[3]) for r in again})
 check("second pass: every hand reading is a rated decision, and says so", all(any(r['beat id'] == k[0] and r['field'] == k[1] and r['rating'] == v[0] and r['finding'].startswith('hand reading') for r in dec) for k, v in P.HAND.items()))
 check("second pass: hand readings never exceed medium and only the listed words are used", all(v[0] in ('medium', 'low', 'none') or (v[0] == 'high' and 'The Dude' in v[1]) for v in P.HAND.values()))
 # the rules
