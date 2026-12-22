@@ -17,6 +17,7 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('COM-3-TVA01','place'): ('none', 'page setting is the Northern Territory (Australia), 1970s; our wording is a twin-star orbital station in deep space', 'wiki names a different place'),
  ('ANN-75-07','place'): ('none', 'Doctor Who Companion article (secondary, read 22 Dec 2026) says the story is set on Varium III; our wording is an arid desert on Earth; the article gives no year', 'source disagrees'),
  ('ANN-75-03','place'): ('none', 'TARDIS.wiki page The Time Thief (DWAN short story) (read 22 Dec 2026) sets the story on Lunargov III, home of the rogue Time Lord Madrigor; our wording is a temporal theft anomaly in the Time Vortex; no year is given', 'source disagrees'),
  ('55b','place'): ('medium', 'Chas (sourced): round 491, transcript https://www.transcripts.foreverdreaming.org/viewtopic.php?p=270 (part 6) supports a capsule/space scene for Recovery 7; orbit precision is not explicit, so medium for the capsule place only'),
