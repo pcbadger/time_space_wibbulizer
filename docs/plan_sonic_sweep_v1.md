@@ -6,13 +6,27 @@ Written by Clive for The Dude and Chas, 22 Dec 2026, from what the first pilot (
 
 Every beat's v2 date rating and place rating (`v2.dateRating`, `v2.placeRating`) should be a real reading, never "unknown" (not yet looked at). The sweep looks at each unknown once and sets high, medium, low or none (none = looked at, nothing supporting found). It changes ratings and their review notes only: stored dates, places, years, IDs and everything else stay as they are.
 
-## The shape of a batch: sweep, triage, ask
+## The shape of a batch: sweep, triage in two steps, Chas, then ask
+
+Amended 22 Dec 2026 at The Dude's direction: Chas is asked to clarify what is still unknown **before** The Dude is asked. The Dude is the last stop, not the first.
 
 1. **Sweep (automatic).** One script per batch reads every beat whose date or place is unknown and applies the written rules to evidence already on file: the Tardis Wiki dump and TARDIS.wiki (always both; they share ancestry, so together they are one source family and cap at medium), plus AHistory, Big Finish and publisher pages where they apply. One lookup serves date and place. A page that could not be opened is not a completed lookup.
-2. **Triage (second pass, by Clive).** Everything the sweep skipped gets a second look by hand: multi-setting pages, places the rules could not match, pages with no year, beats with no page. Each hand reading is named for what it really rests on (a specific outside source, or the owner), never for whatever wiki metadata happened to be on file. Stuck beats go to the next step; nothing is guessed.
-3. **Ask (only when really stuck).** What is left goes to The Dude as one compact form, one row per beat and field: a dropdown for the rating (medium, low, none, high, leave unknown) and a text field for the note. Built for a phone. The pilot showed the form's send button may not reach me, so every form also carries a plain-text fallback: the same list as typed lines, such as `317c place medium`. Questions are only for things the sources cannot settle (a place or year only the owner knows, a story nobody can find). Quality of the question: the stored value, what the sources said, what is missing.
-4. **Check.** Before the PR goes up, the checks below run. Then Chas reviews; he may run his own independent pass on a sample and Clive reconciles the differences in the PR.
-5. **Merge and stop.** Merge only when Chas has cleared the head, both CI jobs are green and The Dude's merge rule is met. **No batch starts until The Dude says go.**
+2. **Triage step 1 (Clive, the two wikis and hand readings).** Everything the sweep skipped gets a second look by hand against the two wikis: multi-setting pages, places the rules could not match, pages with no year, beats with no page. Each hand reading is named for what it really rests on, never for whatever wiki metadata happened to be on file. Nothing is guessed.
+3. **Triage step 2 (Clive, wider sources).** Any beat still unknown is researched as far as Clive can take it beyond the two wikis: Big Finish and other publisher release pages, Wikipedia, AHistory, reviews and similar (reviews and other secondary pages are supporting evidence only and cannot raise a rating above low on their own). The wiki ceiling still applies to anything resting only on the two wikis; a source that states the setting outright is authoritative and may support more where the build guide allows.
+4. **Chas (check, look further, opine).** Clive posts the list of what is still unknown after step 2 on the batch PR, with what was tried for each. Chas checks Clive's work, looks for further information of his own and gives his opinion on the unknowns. What he finds with a source is applied as a rating and credited to that source. An opinion with no source is recorded as an opinion, is **not** counted as sourced, and is passed to The Dude as a suggestion. Chas may only be checking intermittently, so the batch waits for his reply; it is not skipped.
+5. **Ask The Dude (only when still stuck).** What is left after Chas goes to The Dude as one compact form, one row per beat and field: a dropdown for the rating (medium, low, none, high, leave unknown) and a text field for the note. Built for a phone. The pilot showed the form's send button may not reach us, so every form also carries a plain-text fallback: the same list as typed lines, such as `317c place medium`. Beats are named by their new BT ID and title, with a legacy ID only in brackets where it is needed to match a file row. Questions are only for things the sources cannot settle. Quality of the question: the stored value, what the sources said, what Chas said, what is missing.
+6. **Check.** Before the PR goes up, the checks below run. Then Chas reviews the whole batch, including his independent sample, and Clive reconciles the differences in the PR.
+7. **Merge and stop.** Merge only when Chas has cleared the head, both CI jobs are green and The Dude's merge rule is met. **No batch starts until The Dude says go.**
+
+### Recording which step gave each rating
+
+Every rating records the step that produced it, so Chas and The Dude can see where it came from. Values: `sweep`, `triage 1 (wikis)`, `triage 2 (wider sources)`, `Chas (sourced)`, `Chas (opinion, not sourced)`, `The Dude`.
+
+- **Decisions file** of the batch (for example `docs/research/unrated_batch2_ninth_decisions_v1.csv`): a `step` column, one row per beat field. This is the main record.
+- **Review note** on the beat (`v2.dateRatingReview`, `v2.placeRatingReview`): the step is named in words beside the real basis, through the normal build.
+- **Evidence file** of the batch: each source row carries the same step.
+
+No new field is added to the beat's data structure.
 
 ## The rules (kept from the pilot)
 
@@ -60,7 +74,7 @@ PR 140 (the pilot, 148 first-pass beats from First, Second, Fourteenth, Fifteent
 | 12 | Eleventh | 259 |
 | | **Total** | **2,426** |
 
-The first sweep after the pilot is a decision for The Dude (smallest first is the default). Each batch is its own PR and its own "go".
+Batch 2 (Ninth Doctor and War Doctor, PR 143) is the first batch run on this ladder. The first sweep after the pilot is a decision for The Dude (smallest first is the default). Each batch is its own PR and its own "go".
 
 ## Reviewer's answers (Chas, round 481) and how they are reflected
 
@@ -71,6 +85,10 @@ The first sweep after the pilot is a decision for The Dude (smallest first is th
 5. Test fixes before batch 2: genuinely-later supersession and retired-beat history, with regression examples, and a ratchet with separate accounting (item 5, in this PR).
 
 Still provisional: the removal of the eight possible 2027 annual stories; the legacy-ID migration is a separate job. No batch starts until The Dude says go.
+
+## Amendment (The Dude, 22 Dec 2026)
+
+Ordering changed: sweep, triage step 1 (two wikis and hand readings), triage step 2 (wider sources), Chas checks and looks further, then The Dude for what is still unknown. Each rating records its step (decisions file, review note, evidence file). Opinions from Chas without a source are suggestions, not evidence.
 
 ## Out of scope
 
