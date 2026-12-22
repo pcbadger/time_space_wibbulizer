@@ -2,6 +2,8 @@
 
 Written by Clive for The Dude, 22 Dec 2026. A plan for review; no data changes in this PR.
 
+> **Update (22 Dec 2026):** how the remaining batches run is now `docs/plan_sonic_sweep_v1.md` (Sonic Sweep). This file stays as history.
+
 ## Operative plan (22 Dec 2026, after the reviewer's follow-up on PR 137 and the migration in PR 139)
 
 This section is the plan. Where an earlier section below disagrees with it, this section wins.
