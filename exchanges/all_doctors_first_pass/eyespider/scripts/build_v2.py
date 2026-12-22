@@ -422,6 +422,12 @@ def normalize_multi_doctor_stories(beats):
 
 
 doctor_docs = {}
+_moves_path = D + 'beat_moves_v1.csv'
+_moves_rows = list(csv.DictReader(open(_moves_path, encoding='utf-8-sig'))) if os.path.exists(_moves_path) else []
+# Hardening (reviewer, PR 128): reject self-hosted rows and duplicate moved beats; every row must be consumed exactly once (checked after the Doctor files are built)
+assert all(r['beat id'] != r['host beat id'] for r in _moves_rows), 'beat_moves_v1.csv: a beat cannot be its own host'
+assert len({r['beat id'] for r in _moves_rows}) == len(_moves_rows), 'beat_moves_v1.csv: a beat appears in more than one row'
+_moves_done = Counter()
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
     if fname == 'doctor_01.json' and os.path.exists(D + 'first_doctor_interlude_moves_v1.csv'):
@@ -441,9 +447,10 @@ for fname in sorted(out):
         stats['moved to the Massacre interlude'] = len(moved)
     if os.path.exists(D + 'beat_moves_v1.csv'):
         # Owner-directed placement inside a Doctor's file: beat_moves_v1.csv (beat id, host beat id, side before or after, reason). Moves apply in file order; the beat and its host must be in the same file.
-        for r in csv.DictReader(open(D + 'beat_moves_v1.csv', encoding='utf-8-sig')):
+        for r in _moves_rows:
             ids_ = [x['id'] for x in beats]
             if r['beat id'] not in ids_: continue
+            _moves_done[r['beat id']] += 1
             assert r['host beat id'] in ids_, 'beat move %s: host %s is not in %s' % (r['beat id'], r['host beat id'], fname)
             assert r['side'] in ('before', 'after'), 'beat move %s: side must be before or after' % r['beat id']
             mv_b = beats.pop(ids_.index(r['beat id']))
@@ -620,6 +627,7 @@ for k, fields in DESK.items():
             if name in DESK.get(sid, {}): continue
             inheritable = name.startswith('flags.') or (name.startswith('v2.') and name[3:] in INHERIT_V2) or (not name.startswith('v2.') and name not in OWN)
             if inheritable: apply_field(built[sid],name,value)
+assert all(_moves_done[r['beat id']] == 1 for r in _moves_rows), 'beat_moves_v1.csv: rows not applied exactly once: %s' % [r['beat id'] for r in _moves_rows if _moves_done[r['beat id']] != 1]
 flat = load_beats(Path(REPO),doctor_docs)
 resolve(flat)
 for fname,doc in doctor_docs.items():
