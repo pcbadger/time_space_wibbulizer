@@ -22,6 +22,41 @@ LOOKED = '22 Dec 2026'
 GEN = set('the and greater earth planet united kingdom deep space parallel vortex dimensions station base unit headquarters hq far future century near alternate timeline divergent orbit inner solar system world colony city centre center site house road street park school hospital research remote island ancient village manor estate country lost alien sky'.split())
 REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 
+
+# Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for PLACE fields the word matcher could not judge.
+# Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
+HAND = {
+ ('SS-5-ROT','place'): ('low', 'page setting is Torcaldi, a planet; our wording is planet-level only'),
+ ('DEC-2-6TH','place'): ('low', 'page setting is Tarron, a planet; our wording is planet-level only'),
+ ('ANN-84-04','place'): ('medium', 'page setting is the Marie Celeste, our wording a ghost ship in the Atlantic'),
+ ('ST-BF-16-8TH','place'): ('low', 'page setting is England; our wording is London'),
+ ('305a/r13Fift','place'): ('medium', 'page main setting is Baby Station Beta, our wording a space station'),
+ ('COM-15-DWM02','place'): ('medium', 'page setting is Mancopolis, our wording Neo-Manchester'),
+ ('NOV-15-01','place'): ('none', 'page setting is Lake Peipus (Russia/Estonia), not an English estate', 'wiki names a different place'),
+ ('NOV-15-02','place'): ('low', 'page setting is Cavia, a planet; our wording is planet-level only'),
+ ('310b1','place'): ('medium', 'page main setting is UNIT HQ, 2024'),
+ ('310b4b','place'): ('medium', 'page main setting is UNIT HQ, 2024'),
+ ('NOV-15-07','place'): ('none', 'page setting is Northumberland, 1838 (a sinking steamship; the publisher summary says the same), not an ocean colony', 'wiki names a different place'),
+ ('SPIN-BFSJ-102','place'): ('none', 'page setting is the Huang Ti Clinic, West Yorkshire, not London', 'wiki names a different place'),
+ ('SPIN-BFSJ-103','place'): ('medium', 'page setting is the Tube (London Underground) and Cloots Coombe'),
+ ('SPIN-BFSJ-104','place'): ('low', 'page setting is Romania; our wording is Eastern Europe'),
+ ('SPIN-BFSJ-204','place'): ('medium', 'page setting is England and Earth orbit'),
+ ('SPIN-SJA-00','place'): ('low', 'page setting is Ealing (London); our wording Bannerman Road, Greater London'),
+ ('SPIN-SJA-103','place'): ('low', 'page setting is Ealing (London); our wording Greater London'),
+ ('SPIN-SJA-104','place'): ('low', 'page setting is an alternative Ealing; our wording a parallel Earth'),
+ ('SPIN-SJA-204','place'): ('low', 'page settings include Ealing; our wording Bannerman Road, Greater London'),
+ ('SPIN-SJA-206','place'): ('low', 'page setting is Ealing (London); our wording Bannerman Road, Greater London'),
+ ('SPIN-SJA-CR09','place'): ('low', 'page setting is Ealing (London); our wording Bannerman Road, Greater London'),
+ ('SPIN-SJAAUD-05','place'): ('low', 'page settings are Ealing and Wolfenden, England; our wording England'),
+ ('SPIN-SJAAUD-06','place'): ('none', 'page setting is Snowdonia, not Ealing', 'wiki names a different place'),
+ ('SPIN-SJA-401','place'): ('low', 'page setting is Ealing (London); our wording Bannerman Road, Greater London'),
+ ('SPIN-SJA-402','place'): ('low', 'page settings are Ealing and St Jude\'s Hospital; our wording Bannerman Road, Greater London'),
+ ('SPIN-SJA-404','place'): ('low', 'page setting is Ealing (London); our wording Greater London'),
+ ('SPIN-SJA-406','place'): ('low', 'page setting is Ealing (London); our wording Bannerman Road, Greater London'),
+ ('SPIN-SJA-503','place'): ('low', 'page setting is Ealing (London); our wording Bannerman Road, Greater London'),
+ ('SPIN-SJAAUD-09','place'): ('none', 'page settings are Holcote House and an Eden factory, not Ealing', 'wiki names a different place'),
+}
+
 def norm(s): return re.sub(r'\s+', ' ', (s or '').lower().replace('’', "'").replace('&', 'and')).strip()
 def toks(s): return {t for t in re.findall(r"[a-z]{3,}", (s or '').lower().replace('’', "'")) if t not in GEN}
 def spans(s): return [tuple(int(x) for x in p.split('-')) for p in s.split(';') if p]
@@ -35,8 +70,11 @@ def load_evidence(path=R + 'unrated_pilot_batch1_evidence_v1.csv'):
 def story_medium(b, sibling_media):
     return b['v2'].get('media') or sibling_media.get((b['title']))
 
+SETTING_NOTES = {'303b': 'The Dude (22 Dec 2026): the 1666 on the page is the Isaac Newton scene only; the rest of the story is at the edge of space and time, so a year cannot confirm or contradict the stored date'}
+
 def decide_date(b, rows):
     """-> (rating or None for skip, source text, finding, flag)"""
+    if b['id'] in SETTING_NOTES: return (None, rows[0]['source'], SETTING_NOTES[b['id']] + '; left unknown for a reading', 'skipped: multi-setting page')
     S = int(math.floor(b['year'])); best = None
     for r in rows:
         Y = {int(y) for y in r['years stated'].split(';') if y}; RG = spans(r['year ranges stated']); CE = spans(r['century ranges stated'])
@@ -85,6 +123,8 @@ def run(write=True):
             if b['id'].startswith('GL-'): out.append([b['id'], b['title'], med or '', field, stored[:90], '', '', '', 'synthetic bridging beat made by the timeline migration; the build has no correction route for it', 'skipped: synthetic beat']); continue
             if not rows: out.append([b['id'], b['title'], med or '', field, stored, '', '', '', 'no page retrieved on 22 Dec 2026 (not in the dump, or the TARDIS.wiki page did not load)', 'skipped: no page retrieved']); continue
             rating, src, why, flag = fnc(b, rows)
+            if rating is None and field == 'place' and (b['id'], 'place') in HAND:
+                h = HAND[(b['id'], 'place')]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
             out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
     return out
 

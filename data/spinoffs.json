@@ -36,9 +36,17 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat SPIN-K9CO-01",
         "newBeat": true,
+        "dateRating": "medium",
+        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); A Girl's Best Friend (TV story) states 1981; the stored value was not changed.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); A Girl's Best Friend (TV story) setting names harwood, moreton; the stored value was not changed.",
         "corrected": [
           "y",
-          "title"
+          "title",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "month",
@@ -50,11 +58,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "SJ-00001"
     },
@@ -1220,12 +1224,16 @@
         "sceneLabel": "Sarah Jane Smith Audio S1.2",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Tao Connection (audio story) states 2002; the stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); hand reading: page setting is the Huang Ti Clinic, West Yorkshire, not London; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision.",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Tao Connection (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214120200.xml rev 3836673; match: title+media",
         "sceneAnalysis": "whole story",
@@ -1238,9 +1246,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "storyId": "SJ-00025"
@@ -1281,11 +1287,15 @@
         "sceneLabel": "Sarah Jane Smith Audio S1.3",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Test of Nerve (audio story) states 2002; the stored value was not changed.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); hand reading: page setting is the Tube (London Underground) and Cloots Coombe; the stored value was not changed.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Test of Nerve (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214120200.xml rev 3836278; match: title+media",
         "sceneAnalysis": "whole story",
@@ -1298,9 +1308,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "storyId": "SJ-00026"
@@ -1341,11 +1349,15 @@
         "sceneLabel": "Sarah Jane Smith Audio S1.4",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Ghost Town (audio story) states 2002; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Romania; our wording is Eastern Europe; the stored value was not changed.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Ghost Town (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214120200.xml rev 3836657; match: title+media",
         "sceneAnalysis": "whole story",
@@ -1358,9 +1370,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "storyId": "SJ-00027"
@@ -1645,11 +1655,15 @@
         "sceneLabel": "Sarah Jane Smith Audio S2.4 Finale",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Dreamland (audio story) states 2006; the stored value was not changed.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); hand reading: page setting is England and Earth orbit; the stored value was not changed.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Dreamland (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214120200.xml rev 3836674; match: title+media",
         "sceneAnalysis": "whole story",
@@ -1662,9 +1676,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "storyId": "SJ-00032"
@@ -1756,10 +1768,14 @@
         "newBeat": true,
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Invasion of the Bane (TV story) gives a range or decade that contains 2007; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Invasion of the Bane (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3805418; match: title+media",
         "sceneAnalysis": "whole story",
@@ -1772,9 +1788,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "storyId": "SJ-00034"
@@ -1935,9 +1949,13 @@
         "newBeat": true,
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Warriors of Kudlak (TV story) gives a range or decade that contains 2007; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Greater London; the stored value was not changed.",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Warriors of Kudlak (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3850182; match: title+media",
         "sceneAnalysis": "whole story",
@@ -1950,9 +1968,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "storyId": "SJ-00037"
@@ -2118,11 +2134,15 @@
         "cls_divergentTimeline": "true",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Whatever Happened to Sarah Jane? (TV story) gives a range or decade that contains 2007; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is an alternative Ealing; our wording a parallel Earth; the stored value was not changed.",
         "corrected": [
           "flags",
           "v2.cls_divergentTimeline",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Whatever Happened to Sarah Jane? (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3844022; match: title+media",
         "sceneAnalysis": "whole story",
@@ -2137,9 +2157,7 @@
         "classSources": {
           "divergentTimeline": "override: editor correction on this beat",
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "storyId": "SJ-00040"
@@ -2594,10 +2612,14 @@
         "newBeat": true,
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Mark of the Berserker (TV story) states 2009, not 2008; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page settings include Ealing; our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Mark of the Berserker (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3802629; match: title+media",
         "sceneAnalysis": "whole story",
@@ -2610,9 +2632,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -2713,10 +2733,14 @@
         "newBeat": true,
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Enemy of the Bane (TV story) states 2009, not 2008; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Enemy of the Bane (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3803495; match: title+media",
         "sceneAnalysis": "whole story",
@@ -2730,9 +2754,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Brigadier Lethbridge-Stewart; Sarah Jane Smith",
       "foes": "The Rani",
@@ -2826,10 +2848,14 @@
         "newBeat": true,
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); From Raxacoricofallapatorius with Love (TV story) states 2009; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: From Raxacoricofallapatorius with Love (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3824065; match: title+media",
         "sceneAnalysis": "whole story",
@@ -2842,9 +2868,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "K9 Mark I; Sarah Jane Smith",
       "foes": "The Rani",
@@ -3069,11 +3093,15 @@
         "sceneLabel": "SJA Audiobook",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The White Wolf (audio story) states 2009; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page settings are Ealing and Wolfenden, England; our wording England; the stored value was not changed.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The White Wolf (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3835170; match: title+media",
         "sceneAnalysis": "whole story",
@@ -3086,9 +3114,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -3130,12 +3156,16 @@
         "sceneLabel": "SJA Audiobook",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Shadow People (audio story) states 2009; the stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); hand reading: page setting is Snowdonia, not Ealing; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision.",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Shadow People (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3816003; match: title+media",
         "sceneAnalysis": "whole story",
@@ -3148,9 +3178,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -3729,10 +3757,14 @@
         "newBeat": true,
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Nightmare Man (TV story) states 2010; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Nightmare Man (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3754387; match: title+media",
         "sceneAnalysis": "whole story",
@@ -3745,9 +3777,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "K9 Mark I; Sarah Jane Smith",
       "foes": "The Rani",
@@ -3788,9 +3818,13 @@
         "newBeat": true,
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Vault of Secrets (TV story) states 2010; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page settings are Ealing and St Jude's Hospital; our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Vault of Secrets (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3755630; match: title+media",
         "sceneAnalysis": "whole story",
@@ -3804,9 +3838,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -3911,10 +3943,14 @@
         "newBeat": true,
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Empty Planet (TV story) states 2010; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Empty Planet (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3804867; match: title+media",
         "sceneAnalysis": "whole story",
@@ -3928,9 +3964,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -4207,10 +4241,14 @@
         "newBeat": true,
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Goodbye, Sarah Jane Smith (TV story) states 2010; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Goodbye, Sarah Jane Smith (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3821336; match: title+media",
         "sceneAnalysis": "whole story",
@@ -4224,9 +4262,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -4389,10 +4425,14 @@
         "newBeat": true,
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Man Who Never Was (TV story) states 2011; the stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); hand reading: page setting is Ealing (London); our wording Bannerman Road, Greater London; the stored value was not changed.",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Man Who Never Was (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3859108; match: title+media",
         "sceneAnalysis": "whole story",
@@ -4405,9 +4445,7 @@
         },
         "classSources": {
           "spinoff": "derived: spinoff flag on a beat of the story"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -4449,12 +4487,16 @@
         "sceneLabel": "SJA Audiobook",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Children of Steel (audio story) states 2011; the stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); hand reading: page settings are Holcote House and an Eden factory, not Ealing; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision.",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Children of Steel (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214103234.xml rev 3820722; match: title+media",
         "sceneAnalysis": "whole story",
@@ -4467,9 +4509,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix SJ"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "foes": "The Rani",
@@ -18996,8 +19036,16 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat SPIN-HSW-01",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (rated none); Harry Sullivan's War (novel) states 1983, not 1986; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (rated low); Harry Sullivan's War (novel) setting matches only the region (england); the stored value was not changed.",
         "corrected": [
-          "y"
+          "y",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -19009,11 +19057,7 @@
         },
         "classSources": {
           "spinoff": "derived: series prefix CA"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "CA-00019"
     },
