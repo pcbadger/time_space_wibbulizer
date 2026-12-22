@@ -26,6 +26,22 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('317b1b','place'): ('medium', 'The Dude (22 Dec 2026): the Rani\'s Bone Palace and UNIT Tower HQ on the divergent Earth; medium'),
+ ('317b2','place'): ('low', 'The Dude (22 Dec 2026): Underverse / Time Vortex; low'),
+ ('317c','place'): ('medium', 'The Dude (22 Dec 2026): Poppy\'s House, London, in the divergent reality; medium'),
+ ('317d','place'): ('medium', 'The Dude (22 Dec 2026): the TARDIS in Earth orbit; medium (our stored label says deep space, listed for a decision)'),
+ ('310b2','place'): ('medium', 'The Dude (22 Dec 2026): London, in the divergent timeline; medium'),
+ ('310b4a','place'): ('low', 'The Dude (22 Dec 2026): New Mexico desert; low'),
+ ('311d','date'): ('high', 'The Dude (22 Dec 2026): Bethlehem, 1 AD (c. 4-6 BC); high on his information'),
+ ('NOV-15-ANN25','date'): ('low', 'The Dude (22 Dec 2026): low'),
+ ('NOV-15-ANN25','place'): ('low', 'The Dude (22 Dec 2026): low'),
+ ('NOV-15-03','place'): ('medium', 'The Dude (22 Dec 2026): an alien planet whose proper name is Yewa (Chas\'s source: the Gardens of Kubuntu, Yewa); medium; our stored label says Planet Eden, listed for a decision'),
+ ('NOV-12-12DOC','place'): ('medium', 'The Dude (22 Dec 2026): the story is entirely inside the TARDIS (the wiki setting says the Doctor\'s TARDIS); medium; our stored label says London, listed for a decision'),
+ ('300e-14','place'): ('medium', 'The Dude (22 Dec 2026): Durdle Door, Dorset; medium'),
+ ('NOV-14-UC','place'): ('low', 'The Dude (22 Dec 2026): low; part two of this story is titled Into Control'),
+ ('SPIN-BFSJ-105','place'): ('low', 'The Dude (22 Dec 2026): low'),
+ ('76.5-ALT','date'): ('low', 'The Dude (22 Dec 2026): low'),
+ ('76.5-ALT','place'): ('medium', 'The Dude (22 Dec 2026): Planet Pellon; medium'),
  ('256c','date'): ('medium', 'Chas (round 470), Clive Banks\' episode guide (fetched 22 Dec 2026) and The Dude (22 Dec 2026): the barn scene is the Doctor\'s childhood with no year given; he looks about ten, but as a Time Lord that could be anywhere from about 2 to 75 years old, so it stays "Unspecified Time (Past)"'),
  ('256c','place'): ('medium', 'The Dude (22 Dec 2026): Drylands is on Gallifrey, outside the capital; Chas (round 470) and Clive Banks\' episode guide agree on a barn in the Doctor\'s Gallifreyan childhood'),
  ('211-MC','date'): ('medium', 'The Dude (22 Dec 2026): the Meta-Crisis Tenth Doctor scene is on the parallel Earth of Pete\'s World and is present day relative to the story\'s release and Rose Tyler\'s timeline; the Chakoteya transcript page (fetched 22 Dec 2026) states no year, only the 2008 airdate, so our 2009 is not independently confirmed and is not changed'),
@@ -82,6 +98,9 @@ HAND = {
  ('SPIN-SJA-503','place'): ('low', 'page setting is Ealing (London); our wording Bannerman Road, Greater London'),
  ('SPIN-SJAAUD-09','place'): ('none', 'page settings are Holcote House and an Eden factory, not Ealing', 'wiki names a different place'),
 }
+
+# Stories The Dude could not find anywhere (22 Dec 2026): left unknown, noted as suspected not real; no rating given
+CANT_FIND = {'NOV-14-15D', 'NOV-15-08', 'NOV-15-05', 'COM-15-DWM03', 'COM-15-DWM01', 'COM-15-DWM04', 'COM-15-TITAN01', 'COM-15-TITAN02'}
 
 def norm(s): return re.sub(r'\s+', ' ', (s or '').lower().replace('’', "'").replace('&', 'and')).strip()
 def toks(s): return {t for t in re.findall(r"[a-z]{3,}", (s or '').lower().replace('’', "'")) if t not in GEN}
@@ -154,6 +173,8 @@ def run(write=True):
             if rating is None and (b['id'], field) in HAND:
                 h = HAND[(b['id'], field)]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
             out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
+    for r in out:
+        if not r[5] and r[0] in CANT_FIND and r[3] == 'date': r[8] = 'The Dude (22 Dec 2026) could not find this story anywhere: suspected not real; left unknown, no rating, pending a decision on whether it stays'
     return out
 
 def apply(out):
