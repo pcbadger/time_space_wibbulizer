@@ -110,3 +110,28 @@ The reviewer supports the plan and the 143-beat pilot, subject to the owner's ap
 6. **Weaker levels** (interpolated, inferred, lead only, matched not verified) are out of scope, to be revisited only if the owner wants.
 
 Pilot guardrails: preserve stored dates, places, stable IDs and unrelated fields; count date and location separately; keep "skipped" distinct from "reviewed"; a ratchet test against reintroductions. No exhaustive research.
+
+## Revised sequence: migrate to the v2 ratings first (The Dude, 22 Dec 2026 10:19)
+
+The owner wants the old confidence labels migrated to the v2 ratings before the unrated review: "Let's migrate to v2, before we review the ratings." This reverses the reviewer's earlier advice (10:05) to leave v2 alone, so it needs the reviewer's agreement before anything is built. The v2 scale now includes "none" (PR 138).
+
+**Step 0, the migration.** Every beat gets `v2.dateRating` and `v2.placeRating` from its old label, through one mapping table (`docs/eyespider_combined_list/confidence_map_v1.csv`, proposed) applied at build time. A rating set by hand in the editor or by a correction row overrides the mapping, as the order rating does today. The old fields are kept unchanged. The table below is a proposal; the counts are what it would produce on main today.
+
+| v2 rating | Date: old labels | Date beats | Place: old labels | Place beats |
+| --- | --- | --- | --- | --- |
+| high | high, AHistory, confident | 259 | high, sourced, "researched, wiki and transcript agree", "researched, wiki, plot summary and Big Finish release page", ruling where the place is sourced | 106 |
+| medium | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 timeline, outside source, story text, the two story-level labels | 1,616 | medium, pass 2 and pass 5 fan wiki, "researched, one wiki page", pass 2 planets list, outside source | 1,385 |
+| low | low, low-medium, "matched, not verified", "copied from host beat; not checked", pass 2 fuzzy, unverified plotting proxy | 816 | low, low-medium, "matched, not verified", "lead only", "copied from host beat; not checked" | 1,038 |
+| none | interpolated, inferred, placeholder, ruling (an owner ruling on a position) | 2,611 | inferred, ruling where the place is only inferred | 2,275 |
+| unknown | unrated, unknown, blank, existing | 1,985 | unrated, unknown, blank, existing | 2,483 |
+
+**Judgement calls for the reviewer:**
+
+1. Our own interpolated, inferred and placeholder values map to "none": they were made without a source, so "no supporting evidence" is accurate. The alternative is "unknown", which would send 2,000 more beats into the review.
+2. A date "ruling" (134 beats, all interpolated underneath) is an owner decision on a plotting position, not evidence, so it maps to "none"; the ruling stays in the source note.
+3. AHistory maps to "high" (131 dates). The alternative is "medium", since it is a reference work and not a primary source.
+4. Low-medium maps to "low", the cautious side.
+
+**Step 1 onward, the unrated review** then works on the v2 "unknown" beats (1,985 for date, 2,483 for place): quick lookup, then high, medium or low if evidence is found, otherwise "none". The batches, sample sizes and guardrails stay as agreed. The ratchet test counts v2 "unknown" instead of the old "unrated". The readers of "unrated" and of the v2 ratings are checked before the migration PR.
+
+**What this changes:** the old fields stay as the evidence description; the v2 ratings become the single clean scale the editor filters on. The migration is one mechanical PR (mapping table, build step, tests that every beat has a rating and that the counts match the table), so it can be reviewed on the mapping alone.
