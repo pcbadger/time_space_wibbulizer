@@ -16,11 +16,13 @@ Every beat's v2 date rating and place rating (`v2.dateRating`, `v2.placeRating`)
 
 ## The rules (kept from the pilot)
 
-- **Date.** The stated year equals the stored year: medium. Inside a stated range, decade or century, or within 1% of a c. value of 10,000 or more: low. A single different stated year: none, and flagged "wiki disagrees" for a separate decision (the stored value is not changed). Several other years on a page: skipped as multi-setting (never none). A page with no year: none.
-- **Place.** A specific place token that matches: medium. A region only: low. No place on the page: none. A place that cannot be matched: skipped (never none).
+- **Date.** Compare the beat's **actual stored label, range or relative setting**, not its plotting midpoint. The stated year equals the stored year: medium. Inside a stated range, decade or century: low. Within 1% of a stated value counts only where the source itself gives that date as approximate ("c.") and it is 10,000 or more. A single different stated year: none, and flagged "wiki disagrees" for a separate decision (the stored value is not changed). Several other years on a page: skipped as multi-setting (never none). A page with no year: none, but only after a real lookup (see below).
+- **Place.** A **meaningful named place** that matches (a specific town, planet, building, ship; never a generic word such as "Earth" or "space"): medium. A region only: low. No place on the page: none after a real lookup. A place that cannot be matched: skipped (never none).
+- **None needs a real lookup.** A page that was read and has no year or place gives none. A source that could not be opened gives nothing: the field stays unknown until the triage or The Dude settles it.
 - **Evidence ranking.** Our interpolated values rank below story text, wikis, AHistory and Big Finish. Already-sourced dates change only with two independent sources or one authoritative source. A year mentioned in dialogue is not a setting. Match the medium (a wiki page for another medium or Doctor is not evidence).
-- **Multi-setting stories** are split one beat per setting (plain title) when each setting has real scenes with the Doctor and a source dates it; otherwise held.
-- **Owner rulings are never none, medium at the lowest** (The Dude, 22 Dec 2026). The Dude's own explicit ratings for a beat may be any level, high included; a high is allowed only where the finding names him. Nothing from one source family exceeds medium.
+- **Separate owner-approved jobs, not part of a rating batch:** splitting a multi-setting story into one beat per setting, and correcting a stored date or place. A rating batch only rates what is stored and lists the rest for The Dude.
+- **Two different owner cases.** A migrated *ruling* (an owner ruling carried over from the old labels) is never none and is medium at the lowest (The Dude, 22 Dec 2026). An **explicit rating the owner chooses for a beat** can be any level, low and none included (for example the Tales of the TARDIS dates are none by his choice). A test exempts explicit ratings from the medium-at-lowest rule.
+- **The source ceiling.** One wiki source family (Tardis Wiki dump plus TARDIS.wiki) tops out at **medium**. An **authoritative source** (the story text for a story the owner has, a publisher or Big Finish page that states the setting outright, an AHistory placement the build guide accepts) can support high where the build guide allows it; the owner is not the only route to a high. A high from the owner names him in the finding.
 - **Disagreement is flagged, not fixed.** Where a source disagrees with the stored value, the beat is rated none and listed; changing the value is a separate decision.
 - **Suspected non-stories.** A beat nobody can find anywhere (possibly from an unreleased book) is not rated or invented around: The Dude decides. In the pilot he had eight dropped provisionally (retired IDs, never reused), to be re-added if valid.
 - **Catalogue identity questions** (a title that looks mis-numbered, an invented series) are raised as their own decision, never fixed inside a rating batch.
@@ -31,11 +33,13 @@ Every beat's v2 date rating and place rating (`v2.dateRating`, `v2.placeRating`)
 
 1. **Clean regeneration.** A batch is always rebuilt from a clean state (main's corrections, ledger, data and migration files, then the script), never run over its own output; the script overwrites its decisions file with only what it finds, so a rerun on processed state loses decisions. Corrections are appended to the corrections CSV, never rewritten, so older rows keep their quoting.
 2. **Audit of the method itself.** Before the first batch result goes up, the rules are run against a sample whose answer is known and any rule bug is fixed and noted. The pilot found three (a page without a year hiding a conflicting year, multi-year pages giving false disagreements, a rerun overwriting decisions).
-3. **Independent second pass.** Chas runs his own pass on a sample (at least 20 representative beats, including none, upgrades, multi-setting and TV) and Clive reconciles every difference in the PR, accepting his reading or giving the reason not to.
+3. **Independent second pass.** Chas runs his own pass on a sample of **20 beats or 10% of the batch rounded up, whichever is larger** (306 beats means 31), stratified by risk: across media, none ratings, conflicts and flags, multi-setting stories, weak matches, and owner or outside-source attributions. If he finds a systematic error the targeted sample is widened (not exhaustive research). Clive reconciles every difference in the PR, accepting his reading or giving the reason not to.
 4. **Honest attribution.** Each rating and its review note name the real basis: the wiki lookup, a named outside source, or "The Dude (owner ruling)". A test enforces that owner rulings are credited to the owner.
-5. **Tests that survive later work.** Historical assertions are checked only for fields no later correction has touched (supersession-aware); the live ratchet always applies: the number of unknown dates and places may never rise. Follow-up from Chas: count only genuinely later rows, and keep historical assertions when a beat is retired.
-6. **Both CI jobs and the data tests** on the exact head, rebuilt twice (audit problems 0, drift 0), and the combined result with any other open PR checked before the second merges.
-7. **Registry safety.** Dropped or moved beats keep stable IDs (retired, never reused); drift is 0.
+5. **Tests that survive later work (done in this PR, with small regression examples).** A pilot decision is superseded for a field only by a genuinely later row: a non-pilot correction row on that rating field standing after the pilot's own row for it (earlier non-pilot rows and review-note rows do not count). A decision for a beat later retired keeps its historical assertions; only the live-data comparison is skipped, and only if the registry shows the beat as retired. The ratchet has **separate accounting** (`docs/research/ratchet_adjustments_v1.csv`): cap = baseline (1,842 dates, 2,334 places after the pilot) minus the unknowns of beats retired since, plus the unknowns of explicitly approved new or restored beats, each adjustment with its approval. Dropping an unknown beat therefore never frees room to leave another unrated.
+6. **Exact recount and accounting.** Before each batch: the unknown counts re-run from main, and in the PR a per-field before and after (date and place separately: rated high, medium, low, none, skipped, still unknown), with beats retired, added or restored accounted separately from the rating changes.
+7. **Browser smoke and stable-ID checks.** The editor filter-and-save smoke check and the stable-ID and reference checks (drift 0, registry, crosswalk) are kept for every batch.
+8. **Both CI jobs and the data tests** on the exact head, rebuilt twice (audit problems 0, drift 0), and the combined result with any other open PR checked before the second merges.
+9. **Registry safety.** Dropped or moved beats keep stable IDs (retired, never reused); drift is 0.
 
 ## Where it stands
 
@@ -58,13 +62,15 @@ PR 140 (the pilot, 148 first-pass beats from First, Second, Fourteenth, Fifteent
 
 The first sweep after the pilot is a decision for The Dude (smallest first is the default). Each batch is its own PR and its own "go".
 
-## Questions for Chas to verify
+## Reviewer's answers (Chas, round 481) and how they are reflected
 
-1. Is the sweep, triage, ask shape acceptable, in particular asking The Dude only for what is left after the hand pass?
-2. Are the extra checks enough, or is anything missing before the next batch?
-3. Is the second-pass sample (20 beats per batch) the right size when batches reach 300 beats?
-4. Are the rules above a faithful statement of what the pilot actually did?
-5. Should any follow-up from the pilot (supersession set limited to later rows; historical assertions kept for retired beats) be done before batch 2 rather than within it?
+1. Sweep, triage, ask: yes.
+2. Checks: exact recount and per-field before and after added (item 6), browser smoke and stable-ID checks kept (item 7).
+3. Sample: 20 or 10% rounded up, risk-stratified, widened on a systematic error (item 3).
+4. Rules tightened as above: stored label or range not the midpoint, 1% only for approximate source dates, meaningful named place, none only after a real lookup, splits and stored-value corrections are separate owner jobs, owner minimum medium for a ruling versus explicit owner rating, and the one-wiki-family ceiling versus authoritative sources.
+5. Test fixes before batch 2: genuinely-later supersession and retired-beat history, with regression examples, and a ratchet with separate accounting (item 5, in this PR).
+
+Still provisional: the removal of the eight possible 2027 annual stories; the legacy-ID migration is a separate job. No batch starts until The Dude says go.
 
 ## Out of scope
 
