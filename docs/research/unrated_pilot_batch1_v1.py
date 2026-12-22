@@ -23,9 +23,10 @@ GEN = set('the and greater earth planet united kingdom deep space parallel vorte
 REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 
 
-# Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for PLACE fields the word matcher could not judge.
+# Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('303b','date'): ('medium', 'The Dude (22 Dec 2026): the story is set at the edge of space and time, outside normal time, which is our label; the 1666 on the page is the Isaac Newton scene, which is the separate beat 303a (1666, Woolsthorpe, rated medium)'),
  ('SS-5-ROT','place'): ('low', 'page setting is Torcaldi, a planet; our wording is planet-level only'),
  ('DEC-2-6TH','place'): ('low', 'page setting is Tarron, a planet; our wording is planet-level only'),
  ('ANN-84-04','place'): ('medium', 'page setting is the Marie Celeste, our wording a ghost ship in the Atlantic'),
@@ -123,8 +124,8 @@ def run(write=True):
             if b['id'].startswith('GL-'): out.append([b['id'], b['title'], med or '', field, stored[:90], '', '', '', 'synthetic bridging beat made by the timeline migration; the build has no correction route for it', 'skipped: synthetic beat']); continue
             if not rows: out.append([b['id'], b['title'], med or '', field, stored, '', '', '', 'no page retrieved on 22 Dec 2026 (not in the dump, or the TARDIS.wiki page did not load)', 'skipped: no page retrieved']); continue
             rating, src, why, flag = fnc(b, rows)
-            if rating is None and field == 'place' and (b['id'], 'place') in HAND:
-                h = HAND[(b['id'], 'place')]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
+            if rating is None and (b['id'], field) in HAND:
+                h = HAND[(b['id'], field)]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
             out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
     return out
 

@@ -33,7 +33,7 @@ check("one rating row and one note row per rated decision", len(reasons) == 2 * 
 again = P.run()
 check("rerunning the method on the data finds nothing more to rate", all(not r[5] for r in again), [r[0] for r in again if r[5]][:5])
 check("the rerun's open fields are exactly the skipped decisions", sorted((r[0], r[3]) for r in again) == sorted((r["beat id"], r["field"]) for r in skipped))
-check("second pass: every hand reading is a rated place decision, and says so", all(any(r['beat id'] == k[0] and r['field'] == 'place' and r['rating'] == v[0] and r['finding'].startswith('hand reading') for r in dec) for k, v in P.HAND.items()))
+check("second pass: every hand reading is a rated decision, and says so", all(any(r['beat id'] == k[0] and r['field'] == k[1] and r['rating'] == v[0] and r['finding'].startswith('hand reading') for r in dec) for k, v in P.HAND.items()))
 check("second pass: hand readings never exceed medium and only the listed words are used", all(v[0] in ('medium', 'low', 'none') for v in P.HAND.values()))
 # the rules
 def ev(years="", ranges="", cen="", places="", note="Somewhere", page="Page (TV story)", src="Tardis Wiki (local dump)"):
@@ -47,7 +47,7 @@ r = P.decide_date(bt(2025.35, "x"), ev("1966;2323")); check("date: a page with s
 r = P.decide_date(bt(3850, "x"), ev()); check("date: a page with no year is none and not flagged", r[0] == "none" and r[3] == "")
 check("place: a specific word is medium, a region word only is low", P.decide_place(bt(1, "England — Bath (1813)"), ev(note="Pemberton manor; Bath", places="Bath"))[0] == "medium" and P.decide_place(bt(1, "Greater London — UNIT Headquarters"), ev(note="UNIT HQ, City of London", places="London"))[0] == "low")
 check("place: a page with no place is none; a place we cannot match is skipped, never none", P.decide_place(bt(1, "Earth — x"), ev(note="", places=""))[0] == "none" and P.decide_place(bt(1, "Earth — Ruby Road"), ev(note="Torcaldi", places="Torcaldi"))[0] is None)
-# ratchet: the unknown ratings may never rise (pilot result: 1,878 date, 2,379 place)
+# ratchet: the unknown ratings may never rise (pilot result: 1,877 date, 2,379 place)
 ud = sum(1 for b in B.values() if b["v2"].get("dateRating") == "unknown"); up = sum(1 for b in B.values() if b["v2"].get("placeRating") == "unknown")
-check("ratchet: unknown date ratings are at most 1,878 and unknown place ratings at most 2,379", ud <= 1878 and up <= 2379, (ud, up))
+check("ratchet: unknown date ratings are at most 1,877 and unknown place ratings at most 2,379", ud <= 1877 and up <= 2379, (ud, up))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
