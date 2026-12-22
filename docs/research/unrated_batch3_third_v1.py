@@ -17,7 +17,6 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
- ('AUD-3-GONS','date'): ('none', 'the page places the audio between two Third Doctor TV stories (per the novelisation), not in 2680; our stored ~2680 looks wrong; a stored-value correction is a separate job', 'wiki disagrees'),
  ('MD-3-COM-FORG','date'): ('none', 'the page lists several settings for the whole comic (England 1972 and the 1990s, France 1914 and 2000, Giza in the 26th century BC); our stored 2008 CE is the publication year, not a setting', 'wiki disagrees'),
  ('MD-3-COM-FORG/r113Thir','date'): ('none', 'the page lists several settings for the whole comic (England 1972 and the 1990s, France 1914 and 2000, Giza in the 26th century BC); our stored 2008 CE is the publication year, not a setting', 'wiki disagrees'),
  ('COM-3-TVC03','place'): ('low', 'page setting is Cragwell in the West Country; our wording is a rural village in England, so consistent but less specific'),
