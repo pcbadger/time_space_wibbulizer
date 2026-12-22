@@ -12458,9 +12458,17 @@
         "locationSource": "JSON beat COM-3-TVC07",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-3-TVC07",
+        "dateRating": "low",
+        "dateRatingReview": "22 Dec 2026: rated on a sourced finding by Chas (sourced, 22 Dec 2026; locator in the finding); hand reading: Chas (sourced): 22 Dec follow-up, TV Comic 970-976 per https://eyespider.org.uk/drwho/jp/list.html and a 1970s lead in https://tardis.guide/story/doctor-who-and-the-rocks-from-venus/ (secondary); the 1970s overlaps our 1970 label; publication year is not used as the setting; the stored value was not changed. Step: Chas (sourced).",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: rated on a sourced finding by Chas (sourced, 22 Dec 2026; locator in the finding); hand reading: Chas (sourced): 22 Dec follow-up, https://tardis.guide/story/doctor-who-and-the-rocks-from-venus/ and https://thedoctorwhocompanion.com/2019/04/22/13-extended-universe-doctor-who-stories-we-want-to-see-animated/ put the story in the Scottish Highlands at Logan castle; our wording is England, a meteorite crater (note: our issue range #984-988 also differs from 970-976, identity question for Chas); the stored value was not changed. Flagged: listed for a separate decision. Step: Chas (sourced).",
         "corrected": [
           "y",
-          "title"
+          "title",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -12474,11 +12482,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 217,
       "storyId": "DW-00909"
@@ -14597,13 +14601,17 @@
         "dateSource": "JSON beat VMA-22",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Speed of Flight (novel) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: rated on a sourced finding by Chas (sourced, 22 Dec 2026; locator in the finding); hand reading: Chas (sourced): 22 Dec follow-up, the reproduced Virgin back-cover synopsis https://www.mentalis.co.uk/jon-pertwee/virgin-missing-adventures names Nooma and https://doctorwhoworlduk.com/nooma describes an artificial planet; our wording is an unnamed terraforming-experiment world, which fits an artificial planet but the name Nooma is not in our label; the stored value was not changed. Flagged: listed for a separate decision. Step: Chas (sourced).",
         "corrected": [
           "location",
           "yearLabel",
           "note",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "story text | listing: Speed of Flight | level 3 | name counts (>=8): Jo Grant (Jones) 421, Captain Mike Yates 20",
         "sceneAnalysis": "whole story",
@@ -14619,9 +14627,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Jo Grant (Jones); Captain Mike Yates",
       "monsters": "Daleks",
