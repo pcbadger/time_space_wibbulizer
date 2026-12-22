@@ -17,6 +17,13 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('BF-MR016','place'): ('medium', 'Storm Warning (audio story) setting names the R101 over France, 4-5 October 1930; our label names the R101 airship, October 1930'),
+ ('BF-MR029','place'): ('medium', 'The Chimes of Midnight (audio story) setting names Edward Grove, London, 24 December 1906; our label names an Edwardian mansion in England, 1906'),
+ ('BF-DE1-1','place'): ('medium', 'The Great War (audio story) setting names France in the First World War; our label names the Western Front trenches, 1916'),
+ ('BF-DE2-2','place'): ('low', 'The White Room (audio story) setting names London, 10-11 November 1918; our label says England 1918, and its Viyran quarantine is not on the page'),
+ ('BF-MR177a','place'): ('low', 'The Light at the End (audio story) setting names Totton, Hampshire, 23 November 1963; our label names a 1963 temporal fracture in the vortex, which the page does'),
+ ('row330','place'): ('low', 'The Red Lady (audio story) setting names the National Museum in 1963; our label says only London'),
+ ('162a-8','place'): ('low', 'Private text: the private subtitles of the 1996 TV movie (not committed; counts only, nothing quoted): Skaro is spoken twice and the Master 22 times, so the opening on Skaro is supported at dialogue level only; the wiki setting names San Francisco, 30 December 1999 to 1 January 2000', 'exact label not supported'),
  ('EDA-07','place'): ('medium', 'Private text: the private novel text of Option Lock (not committed; counts only, nothing quoted): the Pentagon (16 mentions) and a manor house (12 mentions) both carry the story; the wiki says London 1998'),
  ('EDA-10','place'): ('low', 'Private text: the private novel text of Alien Bodies (not committed; counts only, nothing quoted): the Relic and its auction are named 90 and 51 times, but they are an event, not a named place; the wiki gives the East Indies ReVit Zone, 2069', 'exact label not supported'),
  ('EDA-11','place'): ('low', 'Private text: the private novel text of Seeing I (not committed; counts only, nothing quoted): prison named 36 times and corporate 18 times; the wiki names the Oliver Bainbridge Functional Stabilisation Centre (23rd century); our wording says orbital and the text never uses it'),
@@ -103,7 +110,10 @@ def decide_date(b, rows):
 
 def decide_place(b, rows):
     if not any((r['setting note'] or '').strip() or (r['places stated'] or '').strip() for r in rows): return (None, rows[0]['source'], '%s has an empty setting field, so nothing was really looked up' % rows[0]['page'], 'skipped: empty setting field')
-    stored = toks(re.sub(r'\(.*?\)', '', b.get('location') or '')); best = None
+    loc = b.get('location') or ''
+    stored = toks(re.sub(r'\(.*?\)', '', loc)); best = None
+    for par in re.findall(r'\(([^)]*)\)', loc):   # method change in batch 10: a place named inside brackets in our wording counts too, unless the note is about sourcing (wiki, owner, DiscCon)
+        if not re.search(r'wiki|owner|disccon|placeholder|theory', par, re.I): stored |= toks(par)
     for r in rows:
         txt = r['places stated'] or r['setting note']
         pt = toks(txt); ov = stored & pt
@@ -151,7 +161,7 @@ def run(write=True):
             t = str(r[8])
             if t.startswith('hand reading: The Dude'): r[6] = 'The Dude (owner ruling, 22 Dec 2026)'
             elif t.startswith('hand reading: Chas (sourced)'): r[6] = 'Chas (sourced, 22 Dec 2026; locator in the finding)'
-            elif t.startswith('hand reading: Private text'): r[6] = 'Private story text (novel; not committed; counts only; locator in the finding)'
+            elif t.startswith('hand reading: Private text'): r[6] = 'Private story text (novel or subtitles; not committed; counts only; locator in the finding)'
             elif t.startswith('hand reading: Annual OCR'): r[6] = 'Doctor Who Annual OCR text (private source, not committed; pages in the finding)'
             elif t.startswith('hand reading: Doctor Who Companion'): r[6] = 'Doctor Who Companion article (secondary; read 22 Dec 2026)'
             elif t.startswith('hand reading: TARDIS.wiki'): r[6] = 'TARDIS.wiki (setting page read 22 Dec 2026)'   # Chas, round 487: a hand reading of a wiki page keeps its wiki family; outside is only for a real outside source
