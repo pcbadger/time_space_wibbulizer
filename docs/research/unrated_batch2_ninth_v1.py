@@ -17,6 +17,8 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('GL-WAR-09','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Day of the Doctor footnote beat date; The Dude notes it feels like a duplicate of the main Day of the Doctor beat, so a possible duplicate is recorded for a separate catalogue decision (nothing retired or merged here)'),
+ ('GL-WAR-09','place'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Day of the Doctor footnote beat place; The Dude notes it feels like a duplicate of the main Day of the Doctor beat (possible duplicate recorded, nothing retired or merged here)'),
  ('OWNER-0001','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the date after his correction to December 1985, where the Doctor is; the stored value was corrected in this PR on his instruction'),
  ('GAME-WD-LEG','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Doctor Who: Legacy game date, as stored'),
  ('GAME-WD-LEG','place'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Doctor Who: Legacy game place, as stored'),
@@ -172,7 +174,7 @@ def run(write=True):
         for field, key, fnc in (('date', 'dateRating', decide_date), ('place', 'placeRating', decide_place)):
             if b['v2'].get(key) != 'unknown': continue
             stored = '%s' % (b['yearLabel'] if field == 'date' else b['location'])
-            if b['id'].startswith('GL-'): out.append([b['id'], b['title'], med or '', field, stored[:90], '', '', '', 'synthetic bridging beat made by the timeline migration; the build has no correction route for it', 'skipped: synthetic beat']); continue
+            if b['id'].startswith('GL-') and (b['id'], field) not in HAND: out.append([b['id'], b['title'], med or '', field, stored[:90], '', '', '', 'synthetic bridging beat made by the timeline migration; the build has no correction route for it', 'skipped: synthetic beat']); continue
             if (b['id'], field) in HAND and not rows:
                 h = HAND[(b['id'], field)]; out.append([b['id'], b['title'], med or '', field, stored[:90], h[0], 'outside source (named in the finding)', 'see finding', 'hand reading: ' + h[1], h[2] if len(h) > 2 else '']); continue
             if not rows: out.append([b['id'], b['title'], med or '', field, stored, '', '', '', 'no page retrieved on 22 Dec 2026 (not in the dump, or the TARDIS.wiki page did not load)', 'skipped: no page retrieved']); continue
@@ -219,7 +221,8 @@ def apply(out):
         elif src.startswith('outside source'): note = '%s: rated on an %s, not the wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
         else: note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (LOOKED, src, 'one source family, so medium is the most it can give' if rating == 'medium' else 'rated ' + rating, why, ' Flagged: the source disagrees with the stored value, listed for a separate decision.' if flag else '')
         reason = 'Unrated review batch 2, Ninth Doctor (Sonic Sweep, The Dude, 22 Dec 2026; plan cleared on PR 142): %s' % why
-        corr += [[bid, k, json.dumps(rating), reason], [bid, k + 'Review', json.dumps(note), reason]]
+        if bid.startswith('GL-'): reason = '[Desk Clive, 22 Dec 2026] ' + reason   # a bridging beat has no normal correction route; the editor-override (Desk) route reaches it
+        corr += [[bid, k, json.dumps(rating), reason]] + ([] if bid.startswith('GL-') else [[bid, k + 'Review', json.dumps(note), reason]])   # the editor-override route has no review-note field; the reason column carries the finding
         led.append([title, bid, field, stored, why, src, ('held: wiki disagrees with the stored value (rating none, flagged)' if flag else 'applied in unrated batch 2 (rating %s)' % rating)])
     return corr, led
 

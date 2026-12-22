@@ -38,7 +38,8 @@ def live(r): return not later(r) and not gone(r)
 rated = [r for r in dec if r["rating"]]; skipped = [r for r in dec if not r["rating"]]
 bad = [(r["beat id"], r["field"]) for r in rated if live(r) and (B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"] or B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Basis"))]
 check("each rated decision is in the data as an explicit rating (no migration note), unless a later correction superseded it", not bad, bad[:5])
-bad = [(r["beat id"], r["field"]) for r in rated if live(r) and not (P.LOOKED in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
+desk = lambda r: r["beat id"].startswith("GL-")   # bridging beats are rated through the editor-override (Desk) route, which has no review-note field; the reason column and the decisions file carry the finding
+bad = [(r["beat id"], r["field"]) for r in rated if live(r) and not desk(r) and not (P.LOOKED in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
 check("each rated decision carries a review note naming the source and the date looked at", not bad, bad[:5])
 bad = [(r["beat id"], r["field"]) for r in skipped if live(r) and B[r["beat id"]]["v2"].get(KEY[r["field"]]) != "unknown" or not r["flag"] or not r["finding"]]
 check("each skipped field is still unknown and says why", not bad, bad[:5])
@@ -47,9 +48,11 @@ fl = [r for r in dec if r["flag"] == "wiki disagrees"]
 check("flagged disagreements are rated none and are date findings", fl and all(r["rating"] == "none" and r["field"] == "date" for r in fl), len(fl))
 # only rating fields and their notes were corrected for these beats
 reasons = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[3].startswith("Unrated review batch 2, Ninth Doctor")]
-check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all((live(r) and "The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))) or not live(r) for r in rated if r["finding"].startswith("hand reading: The Dude")))
+check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all((live(r) and "The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))) or not live(r) or desk(r) for r in rated if r["finding"].startswith("hand reading: The Dude")))
 check("the pilot's correction rows touch only the four rating and review fields", {r[1] for r in reasons} == {"v2.dateRating", "v2.dateRatingReview", "v2.placeRating", "v2.placeRatingReview"}, sorted({r[1] for r in reasons}))
-check("one rating row and one note row per rated decision", len(reasons) == 2 * len(rated), (len(reasons), len(rated)))
+check("one rating row and one note row per rated decision", len(reasons) == 2 * len([r for r in rated if not desk(r)]), (len(reasons), len(rated)))
+_dk = [r for r in CORR if len(r) > 3 and r[0] == "GL-WAR-09" and r[1] in ("v2.dateRating", "v2.placeRating")]
+check("the Day of the Doctor footnote beat (BT-004688) is rated medium on The Dude's answer through the Desk route: two rating rows, each with a [Desk] reason that carries his finding", len(_dk) == 2 and all(r[3].startswith("[Desk Clive, 22 Dec 2026]") and "The Dude" in r[3] for r in _dk) and B["GL-WAR-09"]["v2"]["dateRating"] == "medium" and B["GL-WAR-09"]["v2"]["placeRating"] == "medium")
 # rerun: nothing new to apply
 again = P.run()
 check("rerunning the method on the data finds nothing more to rate", all(not r[5] for r in again), [r[0] for r in again if r[5]][:5])
@@ -76,7 +79,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1777, "place": 2232}   # rolling baseline: the counts after batch 2 (Chas, round 482)
+BASE = {"date": 1776, "place": 2231}   # rolling baseline: the counts after batch 2 (Chas, round 482)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
