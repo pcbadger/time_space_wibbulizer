@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("confidence_map_v1", os.path.join(ROOT, "exchanges", "all_doctors_first_pass", "eyespider", "scripts", "confidence_map_v1.py")); cm = importlib.util.module_from_spec(spec); spec.loader.exec_module(cm)
 fails = []
 def check(name, ok, info=""):
-    print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % info if info else "")); ok or fails.append(name)
+    print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % (info,) if info else "")); ok or fails.append(name)
 T = cm.load_map()
 beats = []
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
@@ -30,10 +30,10 @@ for f, (lab, st, rk, bk) in cm.FIELDS.items():
     check("%s: each migrated rating equals the table applied to the beat's legacy label and status" % f, not wrong, wrong[:5])
     check("%s: each migration note names its label and says it is not a fresh lookup" % f, not stale, stale[:5])
     print("      %s: %d explicit (not migrated) ratings" % (f, explicit))
-# owner rulings are never none (The Dude, 22 Dec 2026 10:27)
+# owner rulings are never none when migrated (The Dude, 22 Dec 2026 10:27); an explicit rating set later by The Dude himself is not a migration and may be any level (Tales of the TARDIS date none, 22 Dec 2026 14:08)
 for f, (lab, st, rk, bk) in cm.FIELDS.items():
     rul = [b for b in beats if b.get(lab) == "ruling"]
-    check("%s: %d owner rulings, none rated below medium" % (f, len(rul)), rul and all(b["v2"][rk] in ("medium", "high") for b in rul))
+    check("%s: %d owner rulings, none rated below medium" % (f, len(rul)), rul and all(b["v2"][rk] in ("medium", "high") or not b["v2"].get(bk) for b in rul))
     for status in ("", "interpolated", "inferred", "sourced", "pass 2: fan wiki"):
         check("%s: derive(ruling, %r) is medium or high" % (f, status), cm.derive(T, f, "ruling", status) in ("medium", "high"))
 # AHistory: only the beat-level placement is high; the story-level label is medium

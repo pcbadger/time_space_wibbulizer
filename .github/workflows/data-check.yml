@@ -35,6 +35,6 @@ jobs:
       - name: Data-only tests
         run: |
           set -eo pipefail
-          for t in tests/test_added_beats.py tests/test_century_ranges.py tests/test_coal_hill.py tests/test_confidence_map.py tests/test_beat_moves.py tests/test_series_prefix_aliases.py tests/test_dropped_novelisations.py tests/test_id_registry.py tests/test_multi_doctor_story.py tests/test_p2_period.py tests/test_spinoff_placement.py tests/test_story_classes.py; do
+          for t in tests/test_added_beats.py tests/test_century_ranges.py tests/test_coal_hill.py tests/test_confidence_map.py tests/test_unrated_pilot.py tests/test_beat_moves.py tests/test_series_prefix_aliases.py tests/test_dropped_novelisations.py tests/test_id_registry.py tests/test_multi_doctor_story.py tests/test_p2_period.py tests/test_spinoff_placement.py tests/test_story_classes.py; do
             python3 -I "$t"
           done
