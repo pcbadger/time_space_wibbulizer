@@ -20,4 +20,13 @@ for i in ("V2-THIRDD-0465", "P31-0448", "P31-0392"):
     check("%s is gone from the data and retired in the registry" % i, i not in B and bt[i]["status"].startswith("retired"))
 for i in ("NEW-1-020", "V2-THIRDD-0466", "P31-0448/r386Elev", "P31-0392/r179Twel"):
     check("%s is active in the registry" % i, bt[i]["status"] == "active")
+MIG = os.path.join(ROOT, "docs", "migration")
+st = {r["story id"]: r for r in csv.DictReader(open(os.path.join(MIG, "story_ids_v1.csv"), encoding="utf-8-sig"))}
+sv = list(csv.DictReader(open(os.path.join(MIG, "duplicate_beat_survivors_v1.csv"), encoding="utf-8-sig")))
+PIN = {"V2-THIRDD-0465": ("BT-000063", "V2-THIRDD-0466", "BT-000064"), "P31-0448": ("BT-000065", "P31-0448/r386Elev", "BT-000066"), "P31-0392": ("BT-000067", "P31-0392/r179Twel", "BT-000068")}
+check("the survivor file pins the retired and surviving BT IDs", {r["retired legacy beat id"]: (r["retired beat id"], r["surviving legacy beat id"], r["surviving beat id"]) for r in sv} == PIN)
+check("all seven beats stay in the one story DW-00021, which stays active", all(r["retired story id"] == "DW-00021" == r["surviving story id"] for r in sv) and st["DW-00021"]["status"] == "active")
+check("no exact reference to a removed ID in the data, the crosswalk or the story registers", not [i for i in PIN if i in B or any(i in (c for c in row) for row in csv.reader(open(os.path.join(MIG, "beat_story_crosswalk_v1.csv"), encoding="utf-8-sig")))])
+led = list(csv.reader(open(os.path.join(ROOT, "docs", "research", "story_evidence_ledger_v1.csv"), encoding="utf-8")))
+check("the ledger flags the three later scenes' 1963.5 as an unresolved scene date, not verified chronology", all(any(r[1] == o and r[2] == "date" and "scene date unresolved" in r[6] for r in led if len(r) > 6) for o in ("V2-THIRDD-0466", "P31-0448/r386Elev", "P31-0392/r179Twel")))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
