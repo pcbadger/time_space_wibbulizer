@@ -6934,9 +6934,13 @@
         "locationSource": "JSON beat 63",
         "dateStatus": "existing",
         "dateSource": "JSON beat 63",
+        "dateRating": "none",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: the Tardis Wiki page setting field gives Peladon, 3935; our stored label is 3885 CE (50 years earlier); the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); The Curse of Peladon (TV story) setting names peladon; the stored value was not changed. Step: sweep.",
         "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -6954,9 +6958,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Ice Warriors; Time Lords",
       "mainlineOrder": 121,
