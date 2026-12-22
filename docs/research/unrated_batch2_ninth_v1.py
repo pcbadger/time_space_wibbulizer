@@ -17,6 +17,7 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('OWNER-0001','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the date after his correction to December 1985, where the Doctor is; the stored value was corrected in this PR on his instruction'),
  ('GAME-WD-LEG','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Doctor Who: Legacy game date, as stored'),
  ('GAME-WD-LEG','place'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the Doctor Who: Legacy game place, as stored'),
  ('GAME-9-IEBG','date'): ('medium', 'The Dude (22 Dec 2026, answer form): owner rating medium for the board game date as stored; do not split for now (stable ID kept, no relabel)'),
@@ -194,6 +195,13 @@ def run(write=True):
 def apply(out):
     corr = []; led = []
     corr.append(['166', 'v2.media', json.dumps('TV'), 'The Night of the Doctor has no prose version, so the Prose medium tag was wrong; it is the TV story (The Dude, 22 Dec 2026)'])
+    why = 'What I Did on My Holidays: the Doctor\'s scenes are set in 1985, so the date moves from December 2006 to December 1985 (The Dude, 22 Dec 2026, answer form: "Change to 1985 as that\'s where the doctor is"; the Sally Sparrow frame is 20 years later and is not the Doctor\'s setting)'
+    corr.append(['OWNER-0001', 'v2.dateBeforeCorrection', json.dumps('2006.97 December 2006 CE (owner ruling: story set in 2006)'), why])
+    corr.append(['OWNER-0001', 'year', '1985.97', why])
+    corr.append(['OWNER-0001', 'yearLabel', json.dumps('December 1985 CE (owner ruling: the Doctor\'s scenes are set in 1985)'), why])
+    corr.append(['OWNER-0001', 'dateConfidence', json.dumps('ruling'), why])
+    corr.append(['OWNER-0001', 'v2.dateStatus', json.dumps('owner ruling'), why])
+    corr.append(['OWNER-0001', 'v2.dateSource', json.dumps('The Dude ruling 22 Dec 2026 (the Doctor\'s scenes are in 1985)'), why])
     mig = os.path.join(ROOT, 'docs', 'migration')   # medium Prose -> TV moves BT-004559 into the TV story: a recorded move in the beat registry (The Dude, 22 Dec 2026)
     br = list(csv.reader(open(os.path.join(mig, 'beat_ids_v1.csv'), encoding='utf-8-sig')))
     for r in br:
