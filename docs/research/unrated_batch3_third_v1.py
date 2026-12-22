@@ -17,6 +17,8 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('ANN-74-03','place'): ('low', 'Annual OCR: Doctor Who Annual 1974 OCR text, story pages 43-57 (page-marker bounded); the story text names the sea, the seabed and a submarine, so an undersea setting is supported; the North Sea and a diving bell are not established'),
+ ('ANN-74-05','place'): ('low', 'Annual OCR: Doctor Who Annual 1974 OCR text, story pages 66-72 (page-marker bounded); Saturn is named repeatedly, so Saturn is supported as the subject; whether the scenes are in orbit is not established'),
  ('PDA-34','place'): ('medium', 'Chas (sourced): round 493, publisher page https://www.penguin.co.uk/books/433677/doctor-who-scales-of-injustice-by-gary-russell/9781785293269 names the Glasshouse explicitly; Home Counties is not confirmed there'),
  ('VMA-14','place'): ('low', 'Chas (sourced): round 493, publisher page https://www.penguin.co.uk/books/476307/doctor-who-the-ghosts-of-n-space-by-letts-barry/9781529975239 gives an island castle in Italy; Italy supports our Sicily wording, the N-Space rift part is not confirmed'),
  ('AUD-3-GONS','place'): ('low', 'Chas (sourced): round 493, official https://www.doctorwho.tv/news-and-features/two-third-doctor-adventures-coming-to-vinyl gives Sicily and another dimension; this supports a broad N-Space dimension only, deep space is not supported'),
@@ -165,10 +167,11 @@ def run(write=True):
             t = str(r[8])
             if t.startswith('hand reading: The Dude'): r[6] = 'The Dude (owner ruling, 22 Dec 2026)'
             elif t.startswith('hand reading: Chas (sourced)'): r[6] = 'Chas (sourced, 22 Dec 2026; locator in the finding)'
+            elif t.startswith('hand reading: Annual OCR'): r[6] = 'Doctor Who Annual OCR text (private source, not committed; pages in the finding)'
             elif t.startswith('hand reading: Doctor Who Companion'): r[6] = 'Doctor Who Companion article (secondary; read 22 Dec 2026)'
             elif t.startswith('hand reading: TARDIS.wiki'): r[6] = 'TARDIS.wiki (setting page read 22 Dec 2026)'   # Chas, round 487: a hand reading of a wiki page keeps its wiki family; outside is only for a real outside source
             else: r[6] = 'wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family)'
-            if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else ('Doctor Who Companion article on Scorched Earth') if t.startswith('hand reading: Doctor Who Companion') else 'locator named in the finding'
+            if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else ('Doctor Who Companion article on Scorched Earth') if t.startswith('hand reading: Doctor Who Companion') else ('locator named in the finding') if t.startswith('hand reading: Annual OCR') else 'locator named in the finding'
     for r in out:
         if not r[5] and r[0] in CANT_FIND and r[3] == 'date': r[8] = 'The Dude (22 Dec 2026) could not find this story anywhere: suspected not real; left unknown, no rating, pending a decision on whether it stays'
     return out
