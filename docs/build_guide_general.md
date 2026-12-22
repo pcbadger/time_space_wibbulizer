@@ -94,7 +94,7 @@ A story is the work. A beat is a stop in one personal timeline. A character may 
 | Personal sequence | `mainlineOrder`, `v2.timelineBase`, `v2.timelineIndex` | Relative order within the Doctor’s sequence and the incarnation’s rank. New insertions may change display positions. |
 | Source catalogue | `v2.masterRow` and `v2.masterOrder` | Provenance and fallback ordering. Keep independent of screen coordinates and personal moves. |
 | Identity | `id`, `storyId` when known, `v2.sourceIds` | Use durable IDs for corrections, links and audits. Preserve the source of a split or proxy. |
-| Confidence | `v2.dateRating`, `v2.placeRating`, `v2.orderRating`, `v2.castRating` | Independent high, medium, low or unknown values. Cast covers friends, foes and monsters. Legacy evidence descriptions remain available. |
+| Confidence | `v2.dateRating`, `v2.placeRating`, `v2.orderRating`, `v2.castRating` | Independent high, medium, low, unknown or none values. Unknown (or blank) means not yet rated; none (The Dude, 22 Dec 2026) means rated: looked at once, no supporting evidence found. It does not mean the stored value is wrong. Cast covers friends, foes and monsters. Legacy evidence descriptions remain available. |
 
 Keep source labels, precision and status separate. A story-text anchor, Tardis Wiki, AHistory, an owner ruling and inference have different evidential weight. A date does not establish a place or a personal slot. Do not manufacture precision from the numeric value used to draw the graph.
 
