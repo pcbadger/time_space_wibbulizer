@@ -65,7 +65,7 @@ for (s, k, sub, fam), bl in groups.items():
     elif mkey in story_reg and not story_reg[mkey]['status'].startswith('retired'): sid = story_reg[mkey]['story id']
     else:
         if mkey in story_reg:   # a retired story's match key never resolves to its old ID: the retired row is kept under a different key and a fresh ID is allocated (reviewer, PR 132)
-            old_row = story_reg.pop(mkey); story_reg[mkey + '|retired ' + old_row['story id']] = old_row
+            old_row = story_reg.pop(mkey); old_row['match key'] = mkey + '|retired ' + old_row['story id']; story_reg[old_row['match key']] = old_row   # the persisted key changes too, so the CSV never holds two rows with one key
         next_story[s] += 1; sid = '%s-%05d' % (s, next_story[s])
         title0 = collections.Counter(b['title'] for b in bl).most_common(1)[0][0]
         story_reg[mkey] = {'story id': sid, 'series': s, 'display title': title0, 'match key': mkey, 'status': 'active', 'allocated': '19 Dec 2026'}; new_story.append(sid)

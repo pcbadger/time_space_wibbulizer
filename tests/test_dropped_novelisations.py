@@ -24,6 +24,7 @@ xw = csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_story_cro
 cw = {r["beat id (legacy)"] for r in xw}; assert len(cw) > 1000
 check("none is in the active beat crosswalk", not any(i in cw for i in DROPPED))
 check("the TV stories they novelise are still present", all(any(t.startswith(n) for t in titles.values()) for n in ("Shada", "Empire of Death", "The Daleks", "The Web Planet", "The Crusade", "The Moonbase", "Invasion of the Dinosaurs", "Frontier in Space", "Spearhead from Space", "Doctor Who and the Silurians", "Colony in Space", "Robot", "Terror of the Zygons")))
+check("both Time War survivors are in the built data and the final crosswalk", all(i in ids and i in cw for i in ("NOV-WD-TTW", "P31-0440", "GAME-6-RG")))
 check("PDA-63 (Fifth Doctor namesake) is untouched", "PDA-63" in ids and "NOV-WD-TTW" in ids and "P31-0440" in ids and "GAME-6-RG" in ids)
 MIGD = os.path.join(ROOT, "docs", "migration")
 bt = {r["legacy beat id"]: r for r in csv.DictReader(open(os.path.join(MIGD, "beat_ids_v1.csv"), encoding="utf-8-sig"))}
@@ -67,6 +68,12 @@ try:
     check("fresh allocation against a retired match key gives a new story ID", r.returncode == 0 and new_sid != old_sid, r.stderr[-120:])
     check("the retired story keeps its ID and stays retired", st2[old_sid]["status"].startswith("retired") and st2[new_sid]["status"] == "active")
     check("the new ID is above every old one", int(new_sid.split("-")[1]) > max(int(k.split("-")[1]) for k in st if k.startswith("DW-")))
+    raw2 = list(csv.DictReader(open(os.path.join(tmp, "story_ids_v1.csv"), encoding="utf-8-sig")))
+    check("persisted story CSV has unique IDs and unique match keys after allocation", len({x["story id"] for x in raw2}) == len(raw2) == len({x["match key"] for x in raw2}))
+    r2 = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "story_register_v1.py")], capture_output=True, text=True, env=dict(os.environ, GL_REPO=ROOT, GL_MIG_DIR=tmp), cwd=ROOT, timeout=300)
+    after2 = {x["legacy beat id"]: x for x in csv.DictReader(open(os.path.join(tmp, "beat_ids_v1.csv"), encoding="utf-8-sig"))}
+    st3 = {x["story id"]: x for x in csv.DictReader(open(os.path.join(tmp, "story_ids_v1.csv"), encoding="utf-8-sig"))}
+    check("a second allocator run keeps both IDs: new story active, old story still retired, none dropped", r2.returncode == 0 and after2[victim["legacy beat id"]]["story id"] == new_sid and st3[old_sid]["status"].startswith("retired") and st3[new_sid]["status"] == "active" and len(st3) == len(st2), r2.stderr[-120:])
 finally: shutil.rmtree(tmp, ignore_errors=True)
 
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
