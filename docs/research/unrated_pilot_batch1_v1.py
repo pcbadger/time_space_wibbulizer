@@ -26,6 +26,9 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('COFD-11-8TH','place'): ('high', 'The Dude (22 Dec 2026): high on his information'),
+ ('COFD-12-8TH','place'): ('medium', 'The Dude (22 Dec 2026): no indication of time travel; on the Dalek ship in orbit of Tersurus; medium'),
+ ('COFD-13-8TH','place'): ('medium', 'The Dude (22 Dec 2026): same as the previous scene; medium'),
  ('317b1b','place'): ('medium', 'The Dude (22 Dec 2026): the Rani\'s Bone Palace and UNIT Tower HQ on the divergent Earth; medium'),
  ('317b2','place'): ('low', 'The Dude (22 Dec 2026): Underverse / Time Vortex; low'),
  ('317c','place'): ('medium', 'The Dude (22 Dec 2026): Poppy\'s House, London, in the divergent reality; medium'),
