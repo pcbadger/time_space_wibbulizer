@@ -17,6 +17,8 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('ANN-75-07','place'): ('none', 'Doctor Who Companion article (secondary, read 22 Dec 2026) says the story is set on Varium III; our wording is an arid desert on Earth; the article gives no year', 'source disagrees'),
+ ('ANN-75-03','place'): ('none', 'TARDIS.wiki page The Time Thief (DWAN short story) (read 22 Dec 2026) sets the story on Lunargov III, home of the rogue Time Lord Madrigor; our wording is a temporal theft anomaly in the Time Vortex; no year is given', 'wiki disagrees'),
  ('55b','place'): ('medium', 'Chas (sourced): round 491, transcript https://www.transcripts.foreverdreaming.org/viewtopic.php?p=270 (part 6) supports a capsule/space scene for Recovery 7; orbit precision is not explicit, so medium for the capsule place only'),
  ('66a','place'): ('medium', 'Chas (sourced): round 491, transcript https://transcripts.foreverdreaming.org/viewtopic.php?t=324 names the Newton Institute at Wootton outside Cambridge explicitly; consistent with our Cambridge wording'),
  ('67b','place'): ('medium', 'Chas (sourced): round 491, transcript https://tardis.guide/story/the-three-doctors/transcript/ supports Omega antimatter universe; exact Jan 1973 not established, so the date stays unknown'),
@@ -157,9 +159,10 @@ def run(write=True):
             t = str(r[8])
             if t.startswith('hand reading: The Dude'): r[6] = 'The Dude (owner ruling, 22 Dec 2026)'
             elif t.startswith('hand reading: Chas (sourced)'): r[6] = 'Chas (sourced, 22 Dec 2026; locator in the finding)'
+            elif t.startswith('hand reading: Doctor Who Companion'): r[6] = 'Doctor Who Companion article (secondary; read 22 Dec 2026)'
             elif t.startswith('hand reading: TARDIS.wiki'): r[6] = 'TARDIS.wiki (setting page read 22 Dec 2026)'   # Chas, round 487: a hand reading of a wiki page keeps its wiki family; outside is only for a real outside source
             else: r[6] = 'wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family)'
-            if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else 'locator named in the finding'
+            if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else ('Doctor Who Companion article on Scorched Earth') if t.startswith('hand reading: Doctor Who Companion') else 'locator named in the finding'
     for r in out:
         if not r[5] and r[0] in CANT_FIND and r[3] == 'date': r[8] = 'The Dude (22 Dec 2026) could not find this story anywhere: suspected not real; left unknown, no rating, pending a decision on whether it stays'
     return out
