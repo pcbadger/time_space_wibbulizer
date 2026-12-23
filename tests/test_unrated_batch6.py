@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1505, "place": 1954}   # rolling baseline: the counts after batch 6 on the tree merged with main (1,505 dates, 1,947 places after the pass-3 two-wiki audit, once the seven PR 157 retirements are taken off the place cap), batches 2 and 3 as merged
+BASE = {"date": 1505, "place": 1940}   # spatial band pass (23 Dec 2026, The Dude): 14 places rated, so the place baseline falls from 1954 to 1940; rolling baseline: the counts after batch 6 on the tree merged with main (1,505 dates, 1,947 places after the pass-3 two-wiki audit, once the seven PR 157 retirements are taken off the place cap), batches 2 and 3 as merged
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
@@ -115,4 +115,9 @@ check("step: Chas-sourced and hand-reading rows carry the matching step and sour
 # Chas, round 492 (PR 145): the approximate branch compares label years, never the plotting year or a relative label; a summary-only conflict stays unknown
 check("date: the approximate-year branch never uses the plotting year for a relative label", P.decide_date(bt(501950.0, "x", "Ancient era"), dict(ev("500000")[0], **{"years approximate": "1"}) and [dict(ev("500000")[0], **{"years approximate": "1"})])[0] is None)
 check("date: a page-summary-only conflict is left unknown, not none", P.decide_date(bt(2025.35, "x", "2025 CE"), [dict(ev("2019")[0], **{"source": "Tardis Wiki (local dump), page summary"})])[0] is None)
+# spatial band pass (The Dude, 23 Dec 2026 16:13)
+_bp = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "unrated_batch6_band_pass_v1.csv"), encoding="utf-8")))
+_rated = [r for r in _bp if r["rating"]]
+check("band pass: 14 places rated low (4 vortex band, 1 human, 9 alien), nothing above low, every call agrees with the stored band", len(_rated) == 14 and all(r["rating"] == "low" for r in _rated) and sorted(r["band call"] for r in _rated).count("vortex") == 4 and [r["band call"] for r in _rated].count("human") == 1 and [r["band call"] for r in _rated].count("alien") == 9)
+check("band pass: beats where the wiki and the stored band disagree stay unknown with a reason", all(not r["rating"] and r["finding"] for r in _bp if r["beat id"] in ("COM-6-DWM01", "COM-6-DWM09", "COM-6-DWM10", "GAME-6-RG")))
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
