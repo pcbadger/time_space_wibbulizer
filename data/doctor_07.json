@@ -287,8 +287,16 @@
         "locationSource": "first-pass row703",
         "dateStatus": "existing",
         "dateSource": "first-pass row703",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Unregenerate! (audio story): TARDIS.wiki gives London on 15 October 1957 and in 2007; stored 1957 is one of the two settings; the stored value was not changed. Step: second wiki (triage 1).",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Unregenerate! (audio story): TARDIS.wiki gives London in 1957 and 2007; matches stored England (probably London) 1957, 2007; the stored value was not changed. Step: second wiki (triage 1).",
         "corrected": [
-          "y"
+          "y",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -302,11 +310,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 5,
       "storyId": "DW-02507"
@@ -1539,8 +1543,8 @@
         "locationSource": "first-pass row643",
         "dateStatus": "existing",
         "dateSource": "first-pass row643",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Fires of Vulcan (audio story) states 1980, not 79; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; The Fires of Vulcan (audio story): TARDIS.wiki gives Pompeii in AD 79 (23 to 24 August) and also 1980; stored 79 CE is supported. The Tardis Fandom dump lists 1980 only, so the first-pass disagreement is withdrawn; the stored value was not changed. Step: second wiki (triage 1).",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Fires of Vulcan (audio story) setting names pompeii; the stored value was not changed. Step: sweep.",
         "corrected": [
@@ -1548,7 +1552,9 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Fires of Vulcan (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3854410; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -8764,8 +8770,8 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-7-DWM16",
         "sceneLabel": "DWM",
-        "dateRating": "medium",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Doctor Conkerer! (comic story) states 162, as in our stored label; the stored value was not changed. Step: sweep.",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Doctor Conkerer! (comic story): both wikis set it in Britain in the 5th or 8th century; the first-pass medium matched only the magazine issue number 162, not a year; stored 1990 CE not supported; the stored value was not changed. Flagged: the wikis disagree with the stored value, listed for a separate decision. Step: second wiki (triage 1).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is Britain in the 5th or 8th century; our label says England, so only the region matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
@@ -8774,7 +8780,9 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -11860,10 +11868,14 @@
         "dateSource": "first-pass row601",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); Animal (audio story) setting names margrave, university; the stored value was not changed. Step: sweep.",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Animal (audio story): TARDIS.wiki gives Margrave University in 2001; matches stored year; the stored value was not changed. Step: second wiki (triage 1).",
         "corrected": [
           "y",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -11877,9 +11889,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 202,
       "storyId": "DW-02648"
@@ -16360,9 +16370,13 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-7-DWM29",
         "sceneLabel": "DWM",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Cat Litter (comic story): TARDIS.wiki sets it entirely inside the TARDIS; supports the TARDIS but not the stray feline or Time Vortex wording; the stored value was not changed. Step: second wiki (triage 1).",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -16378,9 +16392,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 278,
       "storyId": "DW-02709"
@@ -18727,11 +18739,15 @@
         "sceneLabel": "2. Planet Antimar — Far Future",
         "placeRating": "none",
         "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Birthright (private source, not committed; counts only, nothing quoted): Antykhon appears 37 times and London 50; Antimar, the name in our label, appears 0 times; the book names a different planet; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Birthright (novel): both wikis give 1909 and the far-future Antykhon (22,000); neither gives about 4950, so the stored far-future year is not supported; the stored value was not changed. Flagged: the wikis disagree with the stored value, listed for a separate decision. Step: second wiki (triage 1).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "sibling beat | listing: same story, beat(s) VNA-17a | level 3 | cast copied from another beat of the same story (no contradicting information)",
         "sceneAnalysis": "story level (scene not located)",
@@ -18746,9 +18762,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "foes": "The Master / Missy",
@@ -19717,15 +19731,17 @@
         "locationSource": "JSON beat VNA-25",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-25",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Legacy (novel) states 3984, not 3985; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Legacy (novel): TARDIS.wiki gives the Seventh Doctor on Peladon in 3985 (conflicting estimates, 3984 or 3985); the Tardis Fandom dump says 3984; the wikis differ by one year around stored about 3985; the stored value was not changed. Step: second wiki (triage 1).",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Legacy (novel) setting names peladon; the stored value was not changed. Step: sweep.",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Legacy (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841892; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -24463,11 +24479,15 @@
         "locationSource": "JSON beat VNA-58",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-58",
-        "dateRating": "low",
-        "dateRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Eternity Weeps (private source, not committed; counts only, nothing quoted): 2003 appears twice and 1996 three times; our 2003 is stated, but only twice, so it is not a firm reading; the stored value was not changed. Step: triage 2 (wider sources).",
-        "placeRating": "low",
-        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Eternity Weeps (private source, not committed; counts only, nothing quoted): moon appears 41 times and lunar 12 times; the phrase lunar base is not in the book; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Eternity Weeps (novel): TARDIS.wiki gives Turkey and Tranquility Base in 2003; matches stored year (earlier private-text count stays in the evidence); the stored value was not changed. Step: second wiki (triage 1).",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; Eternity Weeps (novel): TARDIS.wiki lists Tranquility Base on the Moon; the exact words lunar base are not stated; the stored value was not changed. Step: second wiki (triage 1).",
         "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
@@ -24718,8 +24738,12 @@
         "lowConfidence": true,
         "multiDoctorStory": true,
         "bandBasis": "gazetteer_v1: UK/Ireland: nearest to England lowest",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; The Eye of the Storm (audio story): TARDIS.wiki gives London in 1703 during the Great Storm; the day 26 November is not stated; the stored value was not changed. Step: second wiki (triage 1).",
         "corrected": [
-          "y"
+          "y",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "day",
@@ -24735,8 +24759,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -25898,6 +25920,16 @@
         "locationSource": "first-pass row717",
         "dateStatus": "existing",
         "dateSource": "first-pass row717",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; The Settling (audio story): TARDIS.wiki sets it at Drogheda, Ireland, in 1649 (siege); matches stored year; the stored value was not changed. Step: second wiki (triage 1).",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; The Settling (audio story): TARDIS.wiki gives Drogheda, Dundalk and a coastal town in Ireland, 1649; Wexford is not named; the stored value was not changed. Step: second wiki (triage 1).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": false,
@@ -25910,11 +25942,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 436,
       "storyId": "DW-02828"
@@ -25952,10 +25980,14 @@
         "dateSource": "first-pass row724",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); No Man's Land (audio story) setting names france; the stored value was not changed. Step: sweep.",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; No Man's Land (audio story): TARDIS.wiki gives 1917 at Charnage Hospital, northern France; matches stored year; the stored value was not changed. Step: second wiki (triage 1).",
         "corrected": [
           "y",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -25969,9 +26001,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 437,
       "storyId": "DW-02829"
@@ -29035,6 +29065,16 @@
         "locationSource": "first-pass row268",
         "dateStatus": "existing",
         "dateSource": "first-pass row268",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; The House (audio story): TARDIS.wiki gives London and Sussex in the 1910s; matches stored decade; the stored value was not changed. Step: second wiki (triage 1).",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: second-wiki audit (pass 3): looked at TARDIS.wiki (setting page read 23 Dec 2026) and the Tardis Wiki dump; The House (audio story): TARDIS.wiki gives London and Sussex in the 1910s; the stored value was not changed. Step: second wiki (triage 1).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -29047,11 +29087,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 489,
       "storyId": "DW-02877"
