@@ -88,6 +88,18 @@ HAND = {
  ('BF-DE3-1','place'): ('none', "The Death of Hope (audio story) names Heron's World; our wording names Planet Hope, which the page does not give", 'wiki disagrees'),
  ('BF-DE4-3','place'): ('none', 'Master of the Daleks (audio story) names Moscow, alternate 1961; our wording names Planet Ramosa, which the page does not give', 'wiki disagrees'),
  ('NOV-7-FG','place'): ('none', 'Fallen Gods (novel) names Akrotiri in Thera, c. 1000 BC; our wording names a forgotten pantheon planet around 3026 CE, which the page does not give', 'wiki disagrees'),
+# Pass 3 (The Dude, 23 Dec 2026: 'there is more than one wiki'): TARDIS.wiki setting pages read as a second look, plus Chas's sourced place readings (PR 154, 07:18 and 08:26). Both wikis are still one source family, so medium is the ceiling.
+ ('EDA-14','date'): ('medium', 'The Scarlet Empress (novel) on TARDIS.wiki gives 9968 for the visit to Hyspero, as in our stored label (the Tardis Wiki dump page had no year field)'),
+ ('EDA-05','date'): ('none', 'War of the Daleks (novel) on TARDIS.wiki gives circa 4000, not our ~4550; stored year not supported', 'wiki disagrees'),
+ ('EDA-32','date'): ('none', 'Father Time (novel) on TARDIS.wiki gives the 1980s (1986 and 1989), not 1995; stored year not supported', 'wiki disagrees'),
+ ('BF-DE1-1','date'): ('low', 'The Great War (audio story) on TARDIS.wiki gives the First World War without one year; our label 1916 sits inside that war'),
+ ('row312','date'): ('low', 'The Great War (audio story) on TARDIS.wiki gives the First World War without one year; our label is the war itself (1914-1918)'),
+ ('EDA-12','place'): ('medium', 'Chas (sourced) PR 154, 23 Dec 07:23-08:26: Placebo Effect is set on Micawber\'s World, an artificial planetoid; our wording names a deep-space microworld and nanotech colony, which fits'),
+ ('EDA-13','place'): ('medium', 'Chas (sourced) PR 154, 23 Dec 08:26: Vanderdeken\'s Children is set in deep space on a derelict alien ship; our wording names a deep-space ghost ship, which fits'),
+ ('PDA-62-8TH','place'): ('medium', 'Chas (sourced) PR 154, 23 Dec 08:26: The Eye of the Tyger is set on a colony spaceship orbiting a black hole; our wording names a deep-space galactic colony, which fits'),
+ ('EDA-70','date'): ('none', 'The Glass Prison on TARDIS.wiki is a Bernice Summerfield novel set in October 2600, not 1888, and the page does not list the Eighth Doctor; stored year not supported (identity of this beat flagged for The Dude)', 'wiki disagrees'),
+ ('EDA-70','place'): ('none', 'The Glass Prison on TARDIS.wiki names the Glass Prison on the planet Deirbhile, not a 19th-century European asylum', 'wiki disagrees'),
+ ('ST-BF-06-8TH','date'): ('none', 'The Price of Everything on TARDIS.wiki is a Bernice Summerfield story (Life During Wartime) set in 2602, not ~2620, and the Eighth Doctor is not on the page (flagged for The Dude)', 'wiki disagrees'),
 }
 SETTING_NOTES = {}
 CANT_FIND = set()
@@ -206,7 +218,7 @@ def run(write=True):
             elif t.startswith('hand reading: Private text'): r[6] = 'Private story text (novel or subtitles; not committed; counts only; locator in the finding)'
             elif t.startswith('hand reading: Annual OCR'): r[6] = 'Doctor Who Annual OCR text (private source, not committed; pages in the finding)'
             elif t.startswith('hand reading: Doctor Who Companion'): r[6] = 'Doctor Who Companion article (secondary; read 22 Dec 2026)'
-            elif t.startswith('hand reading: TARDIS.wiki'): r[6] = 'TARDIS.wiki (setting page read 22 Dec 2026)'   # Chas, round 487: a hand reading of a wiki page keeps its wiki family; outside is only for a real outside source
+            elif t.startswith('hand reading: TARDIS.wiki'): r[6] = 'TARDIS.wiki (setting page read 22-23 Dec 2026)'   # Chas, round 487: a hand reading of a wiki page keeps its wiki family; outside is only for a real outside source
             else: r[6] = 'wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family)'
             if r[7] == 'see finding': r[7] = ('TARDIS.wiki page for ' + r[1]) if t.startswith('hand reading: TARDIS.wiki') else ('Doctor Who Companion article on Scorched Earth') if t.startswith('hand reading: Doctor Who Companion') else ('locator named in the finding') if t.startswith('hand reading: Annual OCR') else 'locator named in the finding'
     for r in out:

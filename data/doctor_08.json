@@ -993,9 +993,13 @@
         "dateSource": "JSON beat ST-BF-06-8TH",
         "multiDoctorStory": true,
         "sceneLabel": "Short Trips: Repercussions",
+        "dateRating": "none",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: The Price of Everything on TARDIS.wiki is a Bernice Summerfield story (Life During Wartime) set in 2602, not ~2620, and the Eighth Doctor is not on the page (flagged for The Dude); the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "masterOrderBeforeTimelineSplit": 9,
         "eighthTimeline": "A",
@@ -1017,8 +1021,6 @@
           "divergentTimeline": "derived: this beat is on branch eighth-A",
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -2003,6 +2005,16 @@
         "locationSource": "JSON beat EDA-70",
         "dateStatus": "existing",
         "dateSource": "JSON beat EDA-70",
+        "dateRating": "none",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: The Glass Prison on TARDIS.wiki is a Bernice Summerfield novel set in October 2600, not 1888, and the page does not list the Eighth Doctor; stored year not supported (identity of this beat flagged for The Dude); the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: The Glass Prison on TARDIS.wiki names the Glass Prison on the planet Deirbhile, not a 19th-century European asylum; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeTimelineSplit": 39,
         "eighthTimeline": "A",
         "eighthTimelineRule": "guide rule 3: novel-line companion",
@@ -2021,11 +2033,7 @@
         "classSources": {
           "divergentTimeline": "derived: this beat is on branch eighth-A",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 30,
       "storyId": "DW-02975"
@@ -2416,7 +2424,7 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat EDA-05",
         "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); War of the Daleks (novel) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: War of the Daleks (novel) on TARDIS.wiki gives circa 4000, not our ~4550; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); War of the Daleks (novel) setting names dalek, skaro; the stored value was not changed. Step: sweep.",
         "corrected": [
@@ -3202,9 +3210,13 @@
         "dateSource": "JSON beat EDA-12",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Placebo Effect (novel) states 3999, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: rated on a sourced finding by Chas (sourced, 22 Dec 2026; locator in the finding); hand reading: Chas (sourced) PR 154, 23 Dec 07:23-08:26: Placebo Effect is set on Micawber's World, an artificial planetoid; our wording names a deep-space microworld and nanotech colony, which fits; the stored value was not changed. Step: Chas (sourced).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Placebo Effect (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3835918; match: doctor+title+media",
         "masterOrderBeforeTimelineSplit": 57,
@@ -3226,9 +3238,7 @@
         "classSources": {
           "divergentTimeline": "derived: this beat is on branch eighth-A",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sam Jones",
       "monsters": "Daleks",
@@ -3271,6 +3281,12 @@
         "locationSource": "JSON beat EDA-13",
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), date stated in the story or on the cover; century only; basis: the wiki setting gives this year or its century and not ours; footnote story code matches (The Dude 15 Dec 2026: check text and wiki for each conflict); The Dude 15 Dec 2026",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: rated on a sourced finding by Chas (sourced, 22 Dec 2026; locator in the finding); hand reading: Chas (sourced) PR 154, 23 Dec 08:26: Vanderdeken's Children is set in deep space on a derelict alien ship; our wording names a deep-space ghost ship, which fits; the stored value was not changed. Step: Chas (sourced).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Vanderdeken's Children (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3804186; match: doctor+title+media",
         "dateBeforeAHistory": 3040,
         "masterOrderBeforeTimelineSplit": 58,
@@ -3293,9 +3309,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Sam Jones",
       "mainlineOrder": 48,
@@ -3337,8 +3351,8 @@
         "locationSource": "JSON beat EDA-14",
         "dateStatus": "existing",
         "dateSource": "JSON beat EDA-14",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Scarlet Empress (novel) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "dateRating": "medium",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: The Scarlet Empress (novel) on TARDIS.wiki gives 9968 for the visit to Hyspero, as in our stored label (the Tardis Wiki dump page had no year field); the stored value was not changed. Step: triage 1 (wikis).",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Scarlet Empress (novel) setting names hyspero; the stored value was not changed. Step: sweep.",
         "corrected": [
@@ -4591,9 +4605,13 @@
         "dateSource": "JSON beat PDA-62-8TH",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Eye of the Tyger (novel) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: rated on a sourced finding by Chas (sourced, 22 Dec 2026; locator in the finding); hand reading: Chas (sourced) PR 154, 23 Dec 08:26: The Eye of the Tyger is set on a colony spaceship orbiting a black hole; our wording names a deep-space galactic colony, which fits; the stored value was not changed. Step: Chas (sourced).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeTimelineSplit": 81,
         "eighthTimeline": "A",
@@ -4613,9 +4631,7 @@
         "classSources": {
           "divergentTimeline": "derived: this beat is on branch eighth-A",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 67,
       "storyId": "DW-03005"
@@ -6424,7 +6440,7 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat EDA-32",
         "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Father Time (novel) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Father Time (novel) on TARDIS.wiki gives the 1980s (1986 and 1989), not 1995; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Private story text (novel or subtitles; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the private novel text of Father Time (not committed; counts only, nothing quoted): Miranda is named 651 times, Greyfrith 24, India 11 and the Atlantis shuttle 20; the wiki lists those 1980s places, so our Earth setting is consistent but less specific; the stored value was not changed. Step: triage 2 (wider sources).",
         "corrected": [
@@ -25557,8 +25573,8 @@
         "locationSource": "first-pass row312",
         "dateStatus": "existing",
         "dateSource": "first-pass row312",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Great War (audio story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "dateRating": "low",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: The Great War (audio story) on TARDIS.wiki gives the First World War without one year; our label is the war itself (1914-1918); the stored value was not changed. Step: triage 1 (wikis).",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Great War (audio story) setting names france; the stored value was not changed. Step: sweep.",
         "corrected": [
@@ -30390,8 +30406,8 @@
         "locationSource": "JSON beat BF-DE1-1",
         "dateStatus": "existing",
         "dateSource": "JSON beat BF-DE1-1",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Great War (audio story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "dateRating": "low",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: The Great War (audio story) on TARDIS.wiki gives the First World War without one year; our label 1916 sits inside that war; the stored value was not changed. Step: triage 1 (wikis).",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: The Great War (audio story) setting names France in the First World War; our label names the Western Front trenches, 1916; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
