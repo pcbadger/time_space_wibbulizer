@@ -52,6 +52,7 @@ def one_place(q):
     """One name -> (band, y, basis, kind) or None.  The class of a planet comes from the planets list through the gazetteer; a name in neither list is not classed."""
     k = re.sub(r'^the ', '', q.lower())
     if k in ("doctor's tardis", 'tardis'): return (-3, -3.0, 'the TARDIS (Vortex and dimensions band, as the other inside-the-TARDIS beats)', 'tardis')
+    if k == 'anglica': return (11, round(11 + frac_hash('anglica'), 2), 'owner ruling (The Dude, 23 Dec 2026 20:50): Anglica sounds human (close to Anglican); class human, band 11', 'owner')
     if k in GAZ: b, y, basis = GAZ[k]; return (b, y, 'gazetteer: ' + basis, 'gazetteer')
     if k in EXTRA_EARTH:
         la, lo, reg = EXTRA_EARTH[k]; b, y, basis = place_earth(q, la, lo, reg); return (b, y, basis, 'earth')
