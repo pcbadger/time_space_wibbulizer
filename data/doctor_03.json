@@ -6029,7 +6029,7 @@
       "era": "TV",
       "title": "Devious",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
       "y": -3.95,
       "year": 1973.0,
@@ -6037,7 +6037,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #110",
@@ -6050,6 +6050,10 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Harvest of Time\" and \"The Switching\" in the master order",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -6902,7 +6906,7 @@
       "era": "TV",
       "title": "The Appliance of Science",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
       "y": -3.95,
       "year": 2147.0,
@@ -6910,7 +6914,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #136",
@@ -6923,6 +6927,10 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Curse of Peladon\" and \"Honest Living\" in the master order",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -7414,7 +7422,7 @@
       "era": "TV",
       "title": "U.N.I.T. On Call",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
       "y": -3.95,
       "year": 2117.0,
@@ -7422,7 +7430,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #147",
@@ -7435,6 +7443,10 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Eight Doctors\" and \"The Silurians' Revenge (Scientific \" in the master order",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -12916,7 +12928,7 @@
       "era": "TV",
       "title": "50 Years",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
       "y": -3.95,
       "year": 1482.0,
@@ -12924,7 +12936,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #244",
@@ -12937,6 +12949,10 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Spear of Destiny\" and \"The House That Jack Built\" in the master order",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -22010,9 +22026,9 @@
       "companions": "Jo Grant, Brigadier",
       "event": "[📖] The Dead Men Diaries Anthology Story (Barry Letts)",
       "note": "Written by Barry Letts for BBC Books' The Dead Men Diaries.",
-      "category": "novel",
+      "category": "spinoff",
       "flags": [
-        "novel"
+        "spinoff"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -22029,6 +22045,10 @@
         "locationSource": "JSON beat SS-3-DMD",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-3-DMD",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -22037,10 +22057,10 @@
         "timelineIndex": 3,
         "btId": "BT-001772",
         "classes": {
-          "spinoff": false
+          "spinoff": true
         },
         "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
+          "spinoff": "derived: spinoff flag on a beat of the story"
         },
         "dateRating": "unknown",
         "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
@@ -23815,7 +23835,7 @@
       "era": "TV",
       "title": "The Future Is At Your Fingertips",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "New Zealand",
       "y": 6.566,
       "year": 1984.0,
@@ -23823,7 +23843,7 @@
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #448",
@@ -23839,7 +23859,9 @@
         "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
         "notes": "wiki page \"The Future Is At Your Fingertips (TV story)\" (Tardis-20261214095252.xml rev 3631910); infobox doctor: Third Doctor",
         "corrected": [
-          "y"
+          "y",
+          "category",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -23867,7 +23889,7 @@
       "era": "TV",
       "title": "The Shrink",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
       "y": -3.95,
       "year": 1989.0,
@@ -23875,7 +23897,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #449",
@@ -23888,6 +23910,10 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Monster of Loch Ness (Comic — T\" and \"Dimensions in Time\" in the master order",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Shrink (TV story); text: none",
         "datePrecision": "approximate",
@@ -24047,7 +24073,7 @@
       "era": "TV",
       "title": "Happy Families",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
       "y": -3.95,
       "year": 2141.0,
@@ -24055,7 +24081,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #451",
@@ -24068,6 +24094,10 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Dimensions in Time\" and \"The World of the Giant Ants (1971 A\" in the master order",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -24616,7 +24646,7 @@
       "era": "TV",
       "title": "Doctors Assemble!",
       "doctor": "3rd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "TARDIS (time vortex)",
       "y": -2.11,
       "transit": "vortex",
@@ -24625,7 +24655,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Third Doctor #462",
@@ -24641,6 +24671,10 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
