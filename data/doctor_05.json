@@ -1451,9 +1451,9 @@
       "companions": "Adric, Nyssa, Tegan Jovanka",
       "event": "[📖] The Dead Men Diaries Anthology Story (Barry Letts)",
       "note": "Written by former producer Barry Letts for BBC Books' The Dead Men Diaries.",
-      "category": "novel",
+      "category": "spinoff",
       "flags": [
-        "novel"
+        "spinoff"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -1471,7 +1471,9 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-5-DMD",
         "corrected": [
-          "y"
+          "y",
+          "category",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -1481,10 +1483,10 @@
         "timelineIndex": 5,
         "btId": "BT-002595",
         "classes": {
-          "spinoff": false
+          "spinoff": true
         },
         "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
+          "spinoff": "derived: spinoff flag on a beat of the story"
         },
         "dateRating": "unknown",
         "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
@@ -3220,7 +3222,7 @@
       "era": "TV",
       "title": "Doctors Assemble!",
       "doctor": "5th Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "TARDIS (time vortex)",
       "y": -2.11,
       "transit": "vortex",
@@ -3229,7 +3231,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Fifth Doctor #56",
@@ -3245,6 +3247,10 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,

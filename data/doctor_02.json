@@ -6616,9 +6616,9 @@
       "companions": "Jamie McCrimmon, Victoria Waterfield",
       "event": "[📖] The Dead Men Diaries Anthology Story (Barry Letts)",
       "note": "Written by Barry Letts for BBC Books' The Dead Men Diaries.",
-      "category": "novel",
+      "category": "spinoff",
       "flags": [
-        "novel"
+        "spinoff"
       ],
       "dateConfidence": "medium",
       "locationConfidence": "medium",
@@ -6635,6 +6635,10 @@
         "locationSource": "JSON beat SS-2-DMD",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-2-DMD",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -6643,10 +6647,10 @@
         "timelineIndex": 2,
         "btId": "BT-001079",
         "classes": {
-          "spinoff": false
+          "spinoff": true
         },
         "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
+          "spinoff": "derived: spinoff flag on a beat of the story"
         },
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup",
@@ -15977,7 +15981,7 @@
       "era": "TV",
       "title": "Doctors Assemble!",
       "doctor": "2nd Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "TARDIS (time vortex)",
       "y": -2.11,
       "transit": "vortex",
@@ -15986,7 +15990,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "tv"
+        "mini"
       ],
       "v2": {
         "masterRow": "Second Doctor #289",
@@ -16002,6 +16006,10 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
