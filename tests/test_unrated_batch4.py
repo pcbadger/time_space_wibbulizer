@@ -44,7 +44,9 @@ bad = [(r["beat id"], r["field"]) for r in skipped if live(r) and B[r["beat id"]
 check("each skipped field is still unknown and says why", not bad, bad[:5])
 check("nothing is rated above medium from one source family; a high needs The Dude's own information", all(r["rating"] in ("medium", "low", "none") or (r["rating"] == "high" and "The Dude" in r["finding"]) for r in rated))
 fl = [r for r in dec if r["flag"] == "wiki disagrees"]
-check("flagged disagreements are rated none and are date findings", all(r["rating"] == "none" and r["field"] == "date" for r in fl), len(fl))
+# The rules only ever flag date disagreements. Second pass (23 Dec 2026): four place readings are flagged by hand where a wiki page positively names a different place (not merely a place we cannot match): The Shadow Passes (Calapia, not Sheffield), Combat Magicks (Gaul 451, not Korea 1592), Molten Heart (Adamantine, not Torrok), The Maze of Doom (London 2018, not a labyrinth world)
+HAND_PLACE_NONE = {"NOV-13-AIL1", "NOV-13-NSA03", "NOV-13-NSA02", "NOV-13-NSA06"}
+check("flagged disagreements are rated none; they are date findings, except four hand-read place findings where a page names a different place", all(r["rating"] == "none" and (r["field"] == "date" or (r["field"] == "place" and r["beat id"] in HAND_PLACE_NONE)) for r in fl) and sum(1 for r in fl if r["field"] == "place") == len(HAND_PLACE_NONE), len(fl))
 # only rating fields and their notes were corrected for these beats
 reasons = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[3].startswith("Unrated review batch 4, Thirteenth Doctor")]
 check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all((live(r) and "The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))) or not live(r) for r in rated if r["finding"].startswith("hand reading: The Dude")))
@@ -76,7 +78,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1783, "place": 2266}   # rolling baseline: the counts after batch 4 on this branch (batches 2 and 3 not yet merged)
+BASE = {"date": 1568, "place": 2040}   # rolling baseline: the counts after batch 4 on the integration base of 23 Dec 2026 (main with PRs 143, 145 and the catalogue PRs merged): 1,568 unknown dates and 2,033 unknown places, the place figure plus the 7 unknowns PR 157 already retired (its seven place adjustments are listed separately, so the cap is 2,033)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
