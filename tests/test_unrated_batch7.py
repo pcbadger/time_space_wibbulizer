@@ -115,4 +115,12 @@ check("step: Chas-sourced and hand-reading rows carry the matching step and sour
 # Chas, round 492 (PR 145): the approximate branch compares label years, never the plotting year or a relative label; a summary-only conflict stays unknown
 check("date: the approximate-year branch never uses the plotting year for a relative label", P.decide_date(bt(501950.0, "x", "Ancient era"), dict(ev("500000")[0], **{"years approximate": "1"}) and [dict(ev("500000")[0], **{"years approximate": "1"})])[0] is None)
 check("date: a page-summary-only conflict is left unknown, not none", P.decide_date(bt(2025.35, "x", "2025 CE"), [dict(ev("2019")[0], **{"source": "Tardis Wiki (local dump), page summary"})])[0] is None)
-print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
+print("RESULT: " + ("FAIL" if fails else "PASS")); # Chas, 23 Dec 2026 09:38: Cobwebs and The Waters of Amsterdam research recorded; neither gives an absolute year, so both dates stay unknown and both places stay as rated
+import csv as _csv, glob as _glob, json as _json
+_ch = list(_csv.DictReader(open(os.path.join(ROOT, "docs", "research", "unrated_batch7_chas_research_v1.csv"), encoding="utf-8")))
+_B = {}
+for _f in _glob.glob(os.path.join(ROOT, "data", "doctor_*.json")):
+    _d = _json.load(open(_f, encoding="utf-8")); _d = _d if isinstance(_d, list) else _d["beats"]
+    for _b in _d: _B[_b["v2"]["btId"]] = _b
+check("Chas's Cobwebs and Waters of Amsterdam research is recorded (4 rows, each with a URL) and changes no rating: dates still unknown, places still rated", len(_ch) == 4 and all(r["URL"].startswith("https://") for r in _ch) and all(_B[i]["v2"].get("dateRating") in (None, "unknown") for i in ("BT-002810", "BT-002732")) and all(_B[i]["v2"].get("placeRating") == "medium" for i in ("BT-002810", "BT-002732")))
+sys.exit(1 if fails else 0)
