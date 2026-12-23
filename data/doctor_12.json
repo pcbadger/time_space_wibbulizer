@@ -11,8 +11,8 @@
       "era": "Specials • 12th Debut",
       "title": "The Time of the Doctor",
       "location": "Planet Trenzalore — TARDIS in Trenzalore Orbit (Far Future)",
-      "year": 5800.01,
-      "yearLabel": "Far Future (Trenzalore Orbit)",
+      "year": 5499.5,
+      "yearLabel": "5000 to 5999 (midpoint)",
       "y": 12.97,
       "transit": "vortex",
       "companions": "Clara Oswald",
@@ -24,7 +24,7 @@
         "regen"
       ],
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "inferred",
       "v2": {
         "masterRow": "Twelfth Doctor #5",
         "masterGroup": "Twelfth Doctor",
@@ -36,21 +36,32 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat 252c-12",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 252c-12",
+        "dateStatus": "interpolated",
+        "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "sceneLabel": "TARDIS in Trenzalore Orbit",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Time of the Doctor (TV story) setting names trenzalore; the stored value was not changed. Step: sweep.",
+        "yearFrom": 5000,
+        "yearTo": 5999,
+        "datePrecision": "range",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: rated on The Dude (owner ruling, 17:14): Cybermen and Trenzalore count as close enough to human, so the vague phrase puts The Time of the Doctor (Trenzalore Orbit) in the distant-future range 5000 to 5999; low because the range comes from the label phrase, not a source naming a year; the plotting year is unchanged.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "yearLabel",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Time of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3859997; match: title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": "11",
@@ -64,9 +75,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 1,
