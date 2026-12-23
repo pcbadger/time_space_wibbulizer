@@ -25,8 +25,16 @@ check("every live decision matches the rating in the data", all(B[r["beat id"]][
 check("every live decision left a review note that says it was looked at", all(str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review") or "").startswith("23 Dec 2026: looked at") or str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review") or "") for r in live) and all(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review") for r in live))
 def stored_now(r):
     b = B[r["beat id"]]; return (b.get("yearLabel") if r["field"] == "date" else b.get("location")) or ""
-check("stored dates and places are untouched (a later non-batch correction is allowed)", all(stored_now(r)[:90] == r["stored value (unchanged)"] for r in live if ("year" if r["field"] == "date" else "location") not in {k[1] for k in SUP if k[0] == r["beat id"]} and ("yearLabel" if r["field"] == "date" else "location") not in {k[1] for k in SUP if k[0] == r["beat id"]}), [r["beat id"] for r in live if stored_now(r)[:90] != r["stored value (unchanged)"]][:5])
-check("flagged rows are rated none and nothing is above low", all(r["rating"] == "none" for r in dec if r["flag"]) and all(r["rating"] in ("none", "low") for r in dec))
+check("stored dates and places are untouched (a later non-batch correction is allowed)", all(stored_now(r)[:90] == r["stored value (unchanged)"] for r in live if r["flag"] != "applied" and ("year" if r["field"] == "date" else "location") not in {k[1] for k in SUP if k[0] == r["beat id"]} and ("yearLabel" if r["field"] == "date" else "location") not in {k[1] for k in SUP if k[0] == r["beat id"]}), [r["beat id"] for r in live if r["flag"] != "applied" and stored_now(r)[:90] != r["stored value (unchanged)"]][:5])
+check("flagged rows are rated none, applied rows are low, and nothing is above low", all(r["rating"] == "none" for r in dec if r["flag"] and r["flag"] != "applied") and all(r["rating"] == "low" for r in dec if r["flag"] == "applied") and all(r["rating"] in ("none", "low") for r in dec))
+import re
+PH = re.compile(r'Unknown location|Alien world|Outer solar system|inferred', re.I)
+APPLIED = [r for r in live if r["flag"] == "applied"]
+check("owner ruling 'wiki is better than placeholder': applied fields keep the old value in a before-correction field and are rated low", len(APPLIED) > 20 and all((B[r["beat id"]]["v2"].get("yearBeforeCorrection") if r["field"] == "date" else B[r["beat id"]]["v2"].get("locationBeforeCorrection")) not in (None, "") for r in APPLIED), len(APPLIED))
+check("applied dates: the old value was an inferred placeholder and the new label names the page", all("inferred" in str(B[r["beat id"]]["v2"].get("yearBeforeCorrection")) or "interpolated" in str(B[r["beat id"]]["v2"].get("yearBeforeCorrection")) for r in APPLIED if r["field"] == "date") and all(("TARDIS.wiki" in (B[r["beat id"]].get("yearLabel") or "") or "(midpoint)" in (B[r["beat id"]].get("yearLabel") or "")) for r in APPLIED if r["field"] == "date"))
+check("applied places: the old value was a placeholder and the band coordinate y was set from beats already placed there", all(PH.search(str(B[r["beat id"]]["v2"].get("locationBeforeCorrection"))) for r in APPLIED if r["field"] == "place") and all(isinstance(B[r["beat id"]].get("y"), (int, float)) and B[r["beat id"]]["y"] > -3 for r in APPLIED if r["field"] == "place"))
+check("applied ranges: plotting year is the midpoint of the stored range", all(abs(B[r["beat id"]]["year"] - (B[r["beat id"]]["v2"]["yearFrom"] + B[r["beat id"]]["v2"]["yearTo"]) / 2) < 1 for r in APPLIED if r["field"] == "date" and B[r["beat id"]]["v2"].get("datePrecision") == "range"))
+
 FILES = ["doctor_01", "doctor_02", "doctor_14", "doctor_15", "doctor_16"]
 empty = 0
 for fn in FILES:

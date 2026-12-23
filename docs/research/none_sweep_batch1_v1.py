@@ -77,6 +77,50 @@ def decide0(b, field, rows, mismatch, doc):
     if ov: return ('low', '%s setting names %s, consistent with our stored place; one source family, so low' % (pages, ', '.join(sorted(ov))), '', '')
     return ('none', '%s names %s; our wording (%s) does not match' % (pages, pl[:120], lab[:50]), 'wiki differs', pl[:140])
 
+
+# OWNER RULING (The Dude, 23 Dec 2026 19:47): "Wiki is better than placeholder". Where a page gives an unambiguous date or place and the stored value is an inferred placeholder, the page value is applied as a correction (before-correction fields keep the old value) and the field is rated low (one source family).
+# Unambiguous = one clear setting, not a multi-setting page, not a cameo/flashback page that lists another Doctor, no band call needed. Everything else stays a question.
+# date: (year, from, to, label basis);  range = a century or decade written on the page (plotting year = midpoint, as in the century-range convention)
+DATE_APPLY = {
+ 'BT-000597': (1450.5, 1401, 1500, 'the 15th century', 'category "Stories set in the 15th century"'),
+ 'BT-000799': (2114.5, None, None, '2114 CE', 'infobox setting "Tiestus, July 2114"'),
+ 'BT-000800': (2114.5, None, None, '2114 CE', 'infobox setting "Tiestus, July 2114"'),
+ 'BT-001186': (2009.0, None, None, '2009 CE', 'infobox setting "London, 2009"'),
+ 'BT-001203': (2150.5, 2101, 2200, 'early 22nd century', 'infobox setting "Space Station Artemis, early 22nd century"'),
+ 'BT-001238': (1963.0, None, None, '1963 CE', 'infobox setting "Simulated Earth, 1963"'),
+ 'BT-001239': (1963.45, None, None, '1963 CE', 'infobox setting "Simulated Earth, 1963" (June)'),
+ 'BT-001240': (1963.0, None, None, '1963 CE', 'infobox setting "England, 1963"'),
+ 'BT-001097': (1974.5, 1970, 1979, 'the 1970s', 'infobox setting "England, 1970s"'),
+ 'BT-006700': (2023.0, None, None, '2023 CE', 'infobox setting "London, 2023"'),
+ 'BT-006729': (1937.0, None, None, '1937 CE', 'infobox setting "Syracuse University, New York, USA, 1937"'),
+ 'BT-006732': (2050.5, 2001, 2100, 'the 21st century', 'infobox setting "Olympic National Park, Washington state, 21st century"'),
+ 'BT-006750': (1963.0, None, None, '1963 CE', 'infobox setting "London, 1963, Abbey Road Studios"'),
+ 'BT-006792': (1977.0, None, None, '1977 CE', 'infobox setting "New York, 1977"'),
+ 'BT-006798': (1928.33, None, None, '30 April 1928 CE', 'infobox setting "Montmartre, Paris, France, 30 April 1928"'),
+ 'BT-006799': (2025.39, None, None, '24 May 2025 CE', 'infobox setting "London, 24 May 2025"'),
+ 'BT-006760': (1850.5, 1801, 1900, 'the 19th century', 'infobox setting "Copenhagen and the Faroe Islands, June 19th century"'),
+}
+# place: (location text, token used to find the band coordinate y of beats already placed in the same place, basis)
+PLACE_APPLY = {
+ 'BT-000624': ('Gallifrey', 'Gallifrey', 'infobox setting "Gallifrey"'),
+ 'BT-001014': ('England \u2014 an English village', 'England', 'infobox setting "English village"'),
+ 'BT-001081': ('USA \u2014 Summer Park Mall (1986)', 'USA', 'infobox setting "Summer Park Mall, USA, 1986"'),
+ 'BT-001224': ('England', 'England', 'infobox setting "England, 1877 and 1951"'),
+ 'BT-001377': ('Cornwall, England \u2014 an unnamed island', 'England', 'infobox setting "An unnamed island in Cornwall, 1957"'),
+ 'BT-006729': ('New York, USA \u2014 Syracuse University', 'USA', 'infobox setting "Syracuse University, New York, USA, 1937"'),
+ 'BT-006750': ('London, England \u2014 Abbey Road Studios', 'London', 'infobox setting "London, 1963, Abbey Road Studios"'),
+ 'BT-006751': ('Brighton, England', 'Brighton', 'infobox setting "Brighton"'),
+ 'BT-006792': ('New York, USA', 'USA', 'infobox setting "New York, 1977"'),
+ 'BT-006797': ('London, England \u2014 BBC Television Centre', 'London', 'infobox setting "BBC Television Centre, 1979"'),
+ 'BT-000822': ('Truro, Cornwall, England \u2014 Research Base Truro', 'England', 'infobox setting "Research Base Truro"'),
+}
+RULING = 'Owner ruling (The Dude, 23 Dec 2026 19:47): wiki is better than placeholder'
+
+def band_y(token, beats):
+    """median y of the beats already placed at the same place (Earth bands, 0 <= y < 3; Gallifrey 13 to 14), as the build's own bandBasis does"""
+    ys = sorted(b['y'] for b in beats if token.lower() in (b.get('location') or '').lower() and isinstance(b.get('y'), (int, float)) and ((token == 'Gallifrey' and 13 <= b['y'] < 14) or (token != 'Gallifrey' and 0 <= b['y'] < 3)))
+    return (round(ys[len(ys) // 2], 3), len(ys)) if ys else (None, 0)
+
 HAND = {}   # (beat id, field) -> (rating, finding, flag)
 
 def run():
@@ -93,13 +137,37 @@ def run():
                 rating, finding, flag = HAND[(b['id'], field)]; prop = ''
             else:
                 rating, finding, flag, prop = decide(b, field, rows, mm, doc)
+            btid = (b.get('v2') or {}).get('btId') or b.get('btId') or ''
+            if rating == 'none' and 'wiki gives a value' in flag and 'doctor mismatch' not in flag and ((field == 'date' and btid in DATE_APPLY) or (field == 'place' and btid in PLACE_APPLY)):
+                rating, flag = 'low', 'applied'; finding = 'page value applied over an inferred placeholder (owner ruling 23 Dec 2026 19:47): ' + finding.split('; our stored')[0]
             out.append([b['id'], (b.get('v2') or {}).get('btId') or b.get('btId') or '', b['title'], (b.get('v2') or {}).get('media') or '', field, (stored or '')[:90], rating, 'TARDIS.wiki and Tardis Wiki dump (one source family)', ' | '.join(dict.fromkeys(r['page'] for r in rows)), finding, flag, prop, fn])
     return out
 
+def all_beats():
+    bs = []
+    for fn in sorted(os.listdir(os.path.join(ROOT, 'data'))):
+        if fn.endswith('.json') and fn != 'manifest.json': bs += json.load(open(os.path.join(ROOT, 'data', fn), encoding='utf-8'))['beats']
+    return bs
+
 def apply(out):
-    corr = []; led = []
+    corr = []; led = []; ALL = all_beats(); BY = {b['id']: b for b in ALL}
     for bid, bt, title, med, field, stored, rating, src, page, why, flag, prop, fn in out:
         k = 'v2.' + ('dateRating' if field == 'date' else 'placeRating')
+        if flag == 'applied':
+            b = BY[bid]; v = b['v2']; R = RULING + '; ' + why; add = []
+            if field == 'date':
+                yr, a, z, lab, basis = DATE_APPLY[bt]
+                newlab = '%s (TARDIS.wiki %s%s)' % (lab, basis, '; range %d to %d, midpoint %s' % (a, z, yr) if a else '')
+                add += [[bid, 'year', json.dumps(yr), R], [bid, 'yearLabel', json.dumps(newlab), R], [bid, 'v2.yearBeforeCorrection', json.dumps(b.get('yearLabel')), R], [bid, 'v2.dateStatus', json.dumps('wiki: owner ruling "wiki is better than placeholder" (The Dude 23 Dec 2026)'), R]]
+                if a: add += [[bid, 'v2.yearFrom', json.dumps(a), R], [bid, 'v2.yearTo', json.dumps(z), R], [bid, 'v2.datePrecision', json.dumps('range'), R]]
+                what = 'the stored inferred date (%s) is replaced by %s' % ((b.get('yearLabel') or '')[:40], newlab)
+            else:
+                loc, tok, basis = PLACE_APPLY[bt]; y, n = band_y(tok, ALL)
+                add += [[bid, 'location', json.dumps(loc), R], [bid, 'v2.locationBeforeCorrection', json.dumps(b.get('location')), R], [bid, 'y', json.dumps(y), R], [bid, 'v2.locationStatus', json.dumps('wiki: owner ruling "wiki is better than placeholder" (The Dude 23 Dec 2026)'), R]]
+                what = 'the stored inferred place (%s) is replaced by %s, band coordinate y %s (median of %d beats already placed at %s)' % ((b.get('location') or '')[:40], loc, y, n, tok)
+            note = '%s: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); %s; applied under the owner ruling "wiki is better than placeholder" (The Dude, 19:47). The earlier value is kept in the before-correction field. Step: none sweep (wikis).' % (LOOKED, what)
+            add += [[bid, k, json.dumps('low'), R], [bid, k + 'Review', json.dumps(note), R]]
+            corr += add; led.append([title, bid, field, stored, why, src, 'none sweep batch 1 (applied, rating low)']); continue
         note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (LOOKED, 'TARDIS.wiki and the Tardis Wiki local dump', 'one source family, so low is the most it can give' if rating == 'low' else 'rated none', why, ' Flagged: listed as a question for The Dude (separate PR).' if flag else '')
         note += ' Step: none sweep (wikis).'
         reason = 'None sweep batch 1, First/Second/Fourteenth/Fifteenth Doctors (The Dude, 23 Dec 2026, "run through the sources"): %s' % why
