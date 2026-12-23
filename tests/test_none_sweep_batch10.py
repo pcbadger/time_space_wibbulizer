@@ -32,4 +32,13 @@ check("nothing above medium; replacements (d, e, p) are low", all(r["rating"] in
 check("flagged disagreements are none and flagged", all(r["rating"] == "none" and r["flag"] == "wiki disagrees" for r in dec if r[OUT] == "b"))
 left = [(b["id"], k) for b in B.values() for k in ("dateRating", "placeRating") if b["v2"].get(k) == "none" and not b["v2"].get(k + "Review") and not b["id"].startswith("GL-")]
 check("ratchet: no none with an empty review note is left in the Eleventh Doctor file", not left, left[:5])
+# follow-up (The Dude, 23 Dec 2026, 20:28 and 20:29): century and decade ranges are valid ranges; an unrecognised place is never assumed alien (classed only by the planets list or as a plainly real Earth place); parallel universe is a valid band
+fu = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_sweep_batch10_followup_decisions_v1.csv"), encoding="utf-8")))
+check("follow-up: each held beat and field is listed once", len({(r["beat id"], r["field"]) for r in fu}) == len(fu) and len(fu) > 0, len(fu))
+fp = [r for r in fu if r["outcome (p place replaced, e range replaced, c still open)"] == "p"]
+fe = [r for r in fu if r["outcome (p place replaced, e range replaced, c still open)"] == "e"]
+check("follow-up: replaced places are low, keep the placeholder in v2.locationBeforeCorrection and carry a review note that says the wiki replaced it", all(B[r["beat id"]]["v2"].get("placeRating") == "low" and "nknown location" in str(B[r["beat id"]]["v2"].get("locationBeforeCorrection", "")) and "follow-up" in str(B[r["beat id"]]["v2"].get("placeRatingReview", "")).lower() for r in fp), [r["beat id"] for r in fp if B[r["beat id"]]["v2"].get("placeRating") != "low"][:5])
+check("follow-up: no replaced place is band 12 (alien) unless the planets list gives that class", all(int(B[r["beat id"]]["y"] // 1) != 12 or r["beat id"] == "V2-ELEVEN-0633" for r in fp), [r["beat id"] for r in fp if int(B[r["beat id"]]["y"] // 1) == 12])
+check("follow-up: replaced ranges are decade or century ranges, low, plotted at the midpoint", all(B[r["beat id"]]["v2"].get("datePrecision") == "range" and B[r["beat id"]]["v2"].get("dateRating") == "low" and B[r["beat id"]]["v2"]["yearTo"] - B[r["beat id"]]["v2"]["yearFrom"] in (9, 99) and abs(B[r["beat id"]]["year"] - (B[r["beat id"]]["v2"]["yearFrom"] + B[r["beat id"]]["v2"]["yearTo"]) / 2) < 1e-9 for r in fe), len(fe))
+check("follow-up: a parallel setting is in band -1 (parallel Earths)", all(-2 < B[r["beat id"]]["y"] < -1 for r in fp if str(B[r["beat id"]].get("location", "")).startswith("Parallel Earth")), [r["beat id"] for r in fp if str(B[r["beat id"]].get("location", "")).startswith("Parallel Earth")])
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)
