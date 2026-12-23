@@ -1,8 +1,8 @@
 """None sweep batch 10: the Eleventh Doctor (The Dude, 23 Dec 2026, 19:33: "I like the sound of 2. Batch them up, run through the sources, gather up the questions into one mr").
 Scope: the beats of data/doctor_11.json whose v2.dateRating or v2.placeRating is "none" with an EMPTY review note. Those "none" ratings were migrated from the legacy "inferred" confidence and were never looked at (the value is a placeholder or interpolation). This pass does the lookup and records it.
 Sources: the Tardis Wiki local dump (infobox setting field) and TARDIS.wiki (infobox setting read through its MediaWiki API on 23 Dec 2026), both recorded as short facts in none_sweep_batch10_evidence_v1.csv. The two wikis are one source family (ceiling medium).
-Outcomes per field: (a) a page supports the stored value: rated low or medium, review note says so; (b) a page disagrees with a stored value that was a real value: stays none, the contradiction is in the review note (and goes to the owner questions file, not this PR); (c) looked and nothing usable: stays none, the review note now says it was looked at (none = looked, found nothing); (d) the stored date is an interpolation and a page gives one plain year for the story: the date is replaced under decision rule 1 (before-value kept in v2.yearBeforeCorrection) and rated medium.
-Places: a placeholder place ("Unknown location (inferred ...)") is never replaced here, because a new place also needs a band coordinate; the wiki place is recorded in the review note and listed in the decisions file for a separate ruling.
+Outcomes per field: (a) a page supports the stored value: rated low or medium, review note says so; (b) a page disagrees with a stored value that was a real value: stays none, the contradiction is in the review note (and goes to the owner questions file, not this PR); (c) looked and nothing usable: stays none, the review note now says it was looked at (none = looked, found nothing); (d) the stored date is an interpolation and a page gives one plain year for the story: the date is replaced (before-value kept in v2.yearBeforeCorrection) and rated low (owner ruling 23 Dec 19:47: the wiki is better than a placeholder); (p) the same for a placeholder place when the page gives one clear Earth or TARDIS place (location and band coordinate set, before-value kept in v2.locationBeforeCorrection, rated low).
+Places that are placeholders and not one clear Earth or TARDIS place (planets, ships, stations, several places) stay as they are; the wiki place is in the review note and the decisions file for a separate ruling.
 Run from a clean worktree on main: GL_REPO=$PWD python3 -I docs/research/none_sweep_batch10_v1.py"""
 import csv, importlib.util, json, os, re, sys
 ROOT = os.environ.get('GL_REPO') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -15,6 +15,32 @@ spec = importlib.util.spec_from_file_location('b12', R + 'unrated_batch12_eleven
 norm, toks = B12.norm, B12.toks
 INFER = re.compile(r'inferred|interpolat|placeholder|unspecified|typical placement|not a story date|\bTBC\b', re.I)
 PLACEHOLDER = re.compile(r'^Unknown location|\(inferred|typical placement', re.I)
+
+LON = ('london', 'hackney', 'whitechapel', 'scotland yard', 'parliament hill', 'albert square')
+ENG = ('england', 'leeds', 'birmingham', 'leadworth', 'hampshire', 'sutton mallet', 'skelsdale')
+UKO = ('scotland', 'wales', 'edinburgh', 'britain', 'united kingdom', 'barry island', 'uk hospital')
+EUR = ('france', 'denmark', 'italy', 'alps', 'mediterranean')
+ERT = ('new york', 'texas', 'egypt', 'australia', 'casablanca', 'detroit', 'los angeles', 'memphis', 'dubai', 'japan', 'peru', 'arctic', 'antarctica', 'sahara', 'deadwood', 'california', 'united states', 'babylon', 'amazon', 'north pole')
+
+def classify(rows):
+    """One clear Earth or TARDIS place from the wiki setting, else None: (location text, y). Anything with several places, a planet, ship or station, or an unknown place is not classified (owner ruling 19:47: only when unambiguous)."""
+    items = set()
+    for r in rows:
+        for it in re.split(r';\s*', r['places stated'] or ''):
+            it = re.sub(r'^(the|a)\s+', '', it.strip(), flags=re.I)
+            it = re.sub(r'\b(january|february|march|april|may|june|july|august|september|october|november|december)\b', '', it, flags=re.I).strip()
+            if it and it.lower() not in ('earth', 'tardis', 'the tardis', 'christmas', 'halloween', 'july', 'september', 'epcount = 1', 'november', 'january', 'february', 'march', 'april', 'may', 'june'): items.add(it)
+    if len({norm(i) for i in items}) > 1: return None
+    txt = ' '.join(r['setting note'] for r in rows).lower()
+    if not items:
+        return ('The TARDIS (Vortex)', None) if re.search(r"doctor's tardis|^the tardis|\btardis\b", txt) and len(rows) and not re.search(r'earth|london|planet', txt) else None
+    it = next(iter(items)); lo = it.lower()
+    if any(k in lo for k in LON): return (it + ', London, England' if 'london' not in lo else it, 1.5)
+    if any(k in lo for k in ENG): return (it + (', England' if 'england' not in lo else ''), 3.5)
+    if any(k in lo for k in UKO): return (it, 4.5)
+    if any(k in lo for k in EUR): return (it, 5.5)
+    if any(k in lo for k in ERT): return (it + (', Earth' if lo not in ('earth',) else ''), 6.5)
+    return None
 
 def evidence():
     ev = {}
@@ -52,7 +78,7 @@ def decide(b, field, rows):
             ys = {int(y) for r in rows for y in r['years stated'].split(';') if y}
             rg = [r for r in rows if r['year ranges stated'] or r['century ranges stated']]
             if len(ys) == 1 and not rg and not any('page summary' in r['source'] for r in rows):
-                y = ys.pop(); return ('d', 'medium', src, '%s gives %d for the story; our stored date was an interpolation (%s), so the page replaces it (decision rule 1)' % (pages, y, lab[:40]), y)
+                y = ys.pop(); return ('d', 'low', src, '%s gives %d for the story; our stored date was an interpolation (%s), and the wiki is better than a placeholder (The Dude, 19:47), so the page replaces it' % (pages, y, lab[:40]), y)
             if not ys and len(rg) == 1 and len(set(r['year ranges stated'] + '|' + r['century ranges stated'] for r in rows)) == 1:
                 a, c = [int(x) for x in (rg[0]['year ranges stated'] or rg[0]['century ranges stated']).split(';')[0].split('-')]
                 if (a, c) != (2001, 2100) and c - a in (9, 99): return ('e', 'low', src, '%s gives the range %d to %d for the story; our stored date was an interpolation, so the page replaces it as a range, plotted at the midpoint (decision rule 1; ranges from a valid source raise confidence, The Dude 21 Dec)' % (pages, a, c), (a, c))
@@ -69,7 +95,11 @@ def decide(b, field, rows):
     if rating in ('medium', 'low'): return ('a', rating, src, why, None)
     if rating == 'none': return ('c', 'none', src, why, None)
     places = '; '.join(dict.fromkeys(r['places stated'] or r['setting note'] for r in rows))[:160]
-    if PLACEHOLDER.search(loc): return ('c', 'none', src, '%s gives %s; our stored place is a placeholder, so it is left unchanged (a new place also needs a band coordinate); listed for a separate ruling' % (pages, places), None)
+    if PLACEHOLDER.search(loc):
+        cl = classify(rows)
+        if cl and cl[0] != 'The TARDIS (Vortex)': return ('p', 'low', src, '%s gives %s as the single clear setting; our stored place is a placeholder, and the wiki is better than a placeholder (The Dude, 19:47), so the page replaces it' % (pages, cl[0]), cl)
+        if cl: return ('p', 'low', src, '%s gives the TARDIS as the only setting; our stored place is a placeholder in the Vortex band, replaced by the wiki wording (The Dude, 19:47), band unchanged' % pages, (cl[0], None))
+        return ('c', 'none', src, '%s gives %s; our stored place is a placeholder, so it is left unchanged: the page gives several places, or a planet, ship or place we cannot place in a band without a human or alien call; listed for a separate ruling' % (pages, places), None)
     return ('b', 'none', src, '%s gives %s, which our stored place wording does not match' % (pages, places), None)
 
 def run():
@@ -86,13 +116,13 @@ def run():
             out.append([b['id'], b['title'], med, field, (stored or '')[:90], o, rt, src, why, '' if o != 'b' else 'wiki disagrees', ov])
     return out
 
-def step_of(o): return 'sweep' if o in ('a', 'd', 'e') else 'sweep (looked)'
+def step_of(o): return 'sweep' if o in ('a', 'd', 'e', 'p') else 'sweep (looked)'
 
 def note(row):
     bid, title, med, field, stored, o, rt, src, why, flag, ov = row
     k = 'dateRating' if field == 'date' else 'placeRating'
     srcs = src or 'the Tardis Wiki local dump and TARDIS.wiki'
-    if o in ('a', 'd', 'e'): t = '%s: looked at %s (%s); %s; %s' % (LOOKED, srcs, 'one source family, so medium is the most it can give' if rt == 'medium' else 'rated ' + rt, why, 'the stored value was replaced and the earlier value kept in v2.yearBeforeCorrection.' if o in ('d', 'e') else 'the stored value was not changed.')
+    if o in ('a', 'd', 'e', 'p'): t = '%s: looked at %s (%s); %s; %s' % (LOOKED, srcs, 'one source family, so medium is the most it can give' if rt == 'medium' else 'rated ' + rt, why, 'the stored value was replaced and the earlier value kept in v2.%sBeforeCorrection.' % ('location' if o == 'p' else 'year') if o in ('d', 'e', 'p') else 'the stored value was not changed.')
     elif o == 'b': t = '%s: looked at %s (rated none); %s; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for the owner.' % (LOOKED, srcs, why)
     else: t = '%s: looked at %s (rated none); %s; the stored value was not changed.' % (LOOKED, srcs, why)
     return t + ' Step: %s.' % step_of(o)
@@ -103,7 +133,12 @@ def apply(out):
         bid, title, med, field, stored, o, rt, src, why, flag, ov = row
         if bid.startswith('GL-'): continue
         k = 'v2.' + ('dateRating' if field == 'date' else 'placeRating')
-        reason = 'None sweep batch 10, Eleventh Doctor (The Dude, 23 Dec 2026, 19:33; ladder amended on PR 144): %s' % why
+        reason = 'None sweep batch 10, Eleventh Doctor (The Dude, 23 Dec 2026, 19:33; ladder amended on PR 144)%s: %s' % ('; owner ruling (The Dude, 23 Dec 2026 19:47): wiki is better than placeholder' if o in ('d', 'p') else '', why)
+        if o == 'p':
+            b = BEATS[bid]; loc, yy = ov
+            corr += [[bid, 'v2.locationBeforeCorrection', json.dumps(b.get('location')), reason], [bid, 'location', json.dumps(loc), reason]]
+            if yy is not None: corr += [[bid, 'y', json.dumps(float(yy)), reason]]
+            corr += [[bid, 'v2.locationSource', json.dumps('%s infobox setting, read 23 Dec 2026 (none sweep batch 10)' % src), reason]]
         if o == 'e':
             b = BEATS[bid]; a, c = ov; mid = (a + c) / 2
             lab = '%d to %d (%s setting: "%s"; midpoint)' % (a, c, 'TARDIS.wiki / Tardis Wiki' if 'and' in src else src, ROWSET.get(bid, ''))
@@ -129,8 +164,8 @@ def prep():
 if __name__ == '__main__':
     prep(); out = run()
     with open(R + TAG + '_decisions_v1.csv', 'w', newline='', encoding='utf-8') as f:
-        w = csv.writer(f, lineterminator='\n'); w.writerow(['beat id', 'story', 'medium', 'field', 'stored value (unchanged unless outcome d)', 'outcome (a supported, b disagrees, c looked nothing usable, d interpolation replaced)', 'rating', 'source family', 'finding', 'flag', 'new year (outcome d)', 'step'])
-        w.writerows([r[:10] + ['' if r[10] is None else r[10], step_of(r[5])] for r in out])
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['beat id', 'story', 'medium', 'field', 'stored value (unchanged unless outcome d)', 'outcome (a supported, b disagrees, c looked nothing usable, d interpolation replaced)', 'rating', 'source family', 'finding', 'flag', 'new value (outcome d year, e range, p place and y)', 'step'])
+        w.writerows([r[:10] + ['' if r[10] is None else (r[10] if not isinstance(r[10], tuple) else '%s | %s' % r[10]), step_of(r[5])] for r in out])
     corr = apply(out)
     with open(D + 'beat_corrections_v1.csv', 'a', newline='', encoding='utf-8') as f: csv.writer(f, lineterminator='\n').writerows(corr)
     import collections
