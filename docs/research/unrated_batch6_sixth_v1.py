@@ -16,7 +16,15 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
+# Pass 3 (The Dude, 23 Dec 2026: "do some checks with Chas, and do not forget there is more than one wiki"): second-wiki audit. The TARDIS.wiki pages were read on 23 Dec 2026 and recorded in the evidence CSV next to the Tardis Wiki dump rows; the two wikis are one source family (medium ceiling).
+# AUDIT: results the audit overturned. A field listed here is left unknown (not none) with the reason, because the second wiki shows the first reading was not a clean conflict.
+AUDIT = {
+ ('MD-6-COM-SOTC', 'date'): 'Supremacy of the Cybermen is a multi-setting story (Cyber-Earth 2006, Sontar in the 24th century, the end of the universe, a prehistoric Silurian Ark) on both wikis, so the 2006 on the page is one setting among several and does not contradict our 2016; left unknown, not none',
+ ('NOV-6-GB03', 'place'): 'the two wikis differ: Tardis Wiki gives the planet Mandara, TARDIS.wiki gives Prydos on Gallifrey (the refugee camp Riff City), which is consistent with our Gallifrey; not a clean conflict, so left unknown, not none',
+ ('YB-92-7TH', 'place'): 'the two wikis differ: only the Tardis Wiki dump names a place (the United States, mid-22nd century); TARDIS.wiki gives no location and says only that the narrator is a young American soldier of the 22nd century, who never meets the Doctor, so the soldier may not be where the Doctor is; not a clean conflict, left unknown, not none',
+}
 HAND = {
+ ('NOV-6-SB', 'place'): ('medium', 'Chas (sourced): Something Borrowed is set on the planet Koturia, the wedding venue; the official BBC news item (Richelle Mead named as Sixth Doctor ebook author) and the Penguin publisher page both name the planet; TARDIS.wiki (read 23 Dec 2026) also gives Koturia, a Las Vegas-style wedding world; our wording (a planet with a wedding palace) is consistent and less specific'),
  ('row654', 'place'): ('low', 'Private text: the Big Finish sample transcript of Project: Twilight (6 sample tracks only, counts only, nothing quoted): Bermondsey appears once and London once, both within 25 lines of a Doctor line; 2001 and Norway never appear in the sample; so Bermondsey in London is lightly supported, the year is not checked', 'exact label not supported'),
  ('row592', 'date'): ('low', 'Private text: the Big Finish sample transcript of Point of Entry (5 sample tracks only, counts only, nothing quoted): 1590 appears once, Marlowe twice and Faustus 4 times, all within 25 lines of a Doctor line; the year 1590 and the Marlowe period are supported, the summer is not checked'),
  ('row592', 'place'): ('low', 'Private text: the Big Finish sample transcript of Point of Entry (5 sample tracks only, counts only, nothing quoted): London appears 3 times and Marlowe twice, all within 25 lines of a Doctor line; London in 1590 is supported'),
@@ -178,6 +186,7 @@ def run(write=True):
             rating, src, why, flag = fnc(b, rows)
             if rating is None and (b['id'], field) in HAND:
                 h = HAND[(b['id'], field)]; rating, why, flag = h[0], 'hand reading: ' + h[1], (h[2] if len(h) > 2 else '')
+            if (b['id'], field) in AUDIT: rating, flag, why = None, 'skipped: wikis differ' if 'differ' in AUDIT[(b['id'], field)] else 'skipped: multi-setting page', AUDIT[(b['id'], field)]
             if field == 'date' and rating == 'none' and ' not ' in str(why):   # a conflict is not claimed for one beat of a multi-beat story when a sibling beat of the same story carries the year the page gives
                 py = {int(y) for y in re.findall(r'(?<!\d)(\d{4})(?!\d)', str(why).split(' not ')[0])}
                 if any(o is not b and norm(o['title']) == norm(b['title']) and py & {int(y) for y in re.findall(r'(?<!\d)(\d{4})(?!\d)', o.get('yearLabel') or '')} for o in SIBS): rating, flag, why = None, 'skipped: multi-setting page', str(why).replace('; stored year not supported', '') + '; another beat of this story is set in that year, so no conflict is claimed for this beat'
