@@ -44,6 +44,7 @@ HAND = {
  ('NOV-10-NSA24', 'place'): ('medium', "TARDIS.wiki: The Story of Martha (short story) page names Earth, with England, France, Turkey (Izmir) and Japan, which fits our label (Martha Jones's global journey)"),
  ('GAME-10-RTE', 'place'): ('medium', "TARDIS.wiki: the Return to Earth (video game) page names the SS Lucy Gray, a colony ship in the asteroid belt near Jupiter; our label's ship is the same. The page gives the Eleventh Doctor with Amy Pond, not the Tenth Doctor, and the beat is in the Tenth Doctor's file"),
  ('row1054', 'place'): ('medium', "Chas (sourced): The Taste of Death, Big Finish synopsis (Chas, round 22 Dec 2026; locator in his comment): the story is set on MXQ1, a resort planet; our wording names MXQ1 (resort planet)."),
+ ('NOV-10-NSA17', 'place'): ('medium', "Chas (sourced): Snowglobe 7, Penguin publisher page (Chas, 23 Dec 2026 09:38; locator in his comment): set on Earth in 2099, with Snowglobe 7 in the Middle East; our wording names a glass dome on a frozen future Earth, which is the same setting; no country is inferred. TARDIS.wiki gives the same (second-wiki audit CSV, row Snowglobe 7); the stored 2099 date already agrees and is unchanged."),
  ('NOV-10-QR01', 'place'): ('medium', "Chas (sourced): I Am a Dalek, Penguin publisher page (Chas, round 22 Dec 2026; locator in his comment): a village on the south coast of England; our wording names a coastal town in England."),
 }
 SETTING_NOTES = {}
