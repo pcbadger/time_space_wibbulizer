@@ -23642,12 +23642,20 @@
         "dateSource": "JSON beat COM-3-SKYRAY",
         "sceneLabel": "Sky Ray Wrapper Strip",
         "masterOrderBeforeCorrection": 294,
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: rated low on provenance (The Dude, 17:58): the stored place (Planet Skaro — Dalek Outpost) comes from the original dataset (JSON beat COM-3-SKYRAY); no source found contradicts it; unknown meant unchecked, not wrong; stored value not changed.",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: rated low on provenance (The Dude, 17:58): the stored date (~2650 CE (Wall's Sky Ray Space Lollies)) comes from the original dataset (JSON beat COM-3-SKYRAY); no source found contradicts it; unknown meant unchecked, not wrong; stored value not changed.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "doctor",
           "v2.masterOrderBeforeCorrection",
-          "v2.masterOrder"
+          "v2.masterOrder",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "story text | listing: The Daleks (Sky Ray Wrapper Strip) | level 3 | name counts (>=8) in the story text",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -23663,11 +23671,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Master / Missy",
       "monsters": "Daleks",
