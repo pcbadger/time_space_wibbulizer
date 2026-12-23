@@ -2,7 +2,7 @@
 """Sonic Sweep batch 10 (The Dude, 22 Dec 2026). Method and rules: docs/research/unrated_batch10_eighth_v1.py; plan: docs/unrated_confidence_plan_v1.md.
 Checks: every decision is on file and matches the data; only rating and review-note fields were corrected (stored dates, places, IDs untouched); skipped fields stay unknown with a reason;
 flagged disagreements are none; nothing is above medium; the rules behave as written; the number of unknown ratings may never rise (ratchet)."""
-import csv, glob, importlib.util, json, os, sys
+import csv, glob, importlib.util, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("pilot", os.path.join(ROOT, "docs", "research", "unrated_batch10_eighth_v1.py")); P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
 fails = []
@@ -38,7 +38,8 @@ def live(r): return not later(r) and not gone(r)
 rated = [r for r in dec if r["rating"]]; skipped = [r for r in dec if not r["rating"]]
 bad = [(r["beat id"], r["field"]) for r in rated if live(r) and (B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"] or B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Basis"))]
 check("each rated decision is in the data as an explicit rating (no migration note), unless a later correction superseded it", not bad, bad[:5])
-bad = [(r["beat id"], r["field"]) for r in rated if live(r) and not (P.LOOKED in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")) and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
+bad = [(r["beat id"], r["field"]) for r in rated if live(r) and not (re.search(r"\b2[23] Dec 2026\b", str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review")))  and r["source family"] in B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))]
+# looked-at date: 22 Dec (sweep) or 23 Dec (band pass, TARDIS.wiki second look)
 check("each rated decision carries a review note naming the source and the date looked at", not bad, bad[:5])
 bad = [(r["beat id"], r["field"]) for r in skipped if live(r) and B[r["beat id"]]["v2"].get(KEY[r["field"]]) != "unknown" or not r["flag"] or not r["finding"]]
 check("each skipped field is still unknown and says why", not bad, bad[:5])
@@ -76,7 +77,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1506, "place": 1925}   # rolling baseline: the counts after batch 10 on this branch merged with main of 23 Dec 2026 (batches 2 and 3 and the catalogue PRs 155-160 in); the place baseline is the actual 1,922 plus the seven place unknowns PR 157 retired, so the adjustment file brings the cap to the actual count; third pass 23 Dec added 41 place ratings; the TARDIS.wiki and Chas pass (23 Dec) rated 2 more dates and 4 more places
+BASE = {"date": 1506, "place": 1921}   # rolling baseline: the counts after batch 10 on this branch merged with main of 23 Dec 2026 (batches 2 and 3 and the catalogue PRs 155-160 in); the place baseline is the actual 1,922 plus the seven place unknowns PR 157 retired, so the adjustment file brings the cap to the actual count; third pass 23 Dec added 41 place ratings; the TARDIS.wiki and Chas pass (23 Dec) rated 2 more dates and 4 more places; the spatial band pass (23 Dec, The Dude) rated 4 more places (two vortex-band, one human, one alien), so the place baseline is 1,921 (cap 1,914 after the seven retirements)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
