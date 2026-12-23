@@ -176,9 +176,13 @@
         "dateSource": "JSON beat TLV-7TH-01",
         "multiDoctorStory": true,
         "sceneLabel": "7th Doctor",
+        "dateRating": "low",
+        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki (setting page read 23 Dec 2026): the page gives no year but places the story in the Dark Times (Ancient Days); our label says Dark Times, so the era matches and the number of years is not supported; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -196,8 +200,6 @@
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -1116,9 +1118,13 @@
         "dateSource": "first-pass row257",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Bad Day in Tinseltown (audio story) gives a range or decade that overlaps the years written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the mining colony Brightedge; our label names a different, generic planet, so only the kind of place matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Bad Day in Tinseltown (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3859596; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -1134,9 +1140,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Melanie Bush",
       "monsters": "Cybermen; Cyberleader",
@@ -1362,11 +1366,15 @@
         "sceneLabel": "More Short Trips",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Special Weapons (short story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the story text puts the Doctor and Mel in wartime England (Pax Lucis, German planes and soldiers); our label says a Dalek weapons proving ground on a planet; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Special Weapons (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3837172; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -1381,9 +1389,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Melanie Bush",
       "mainlineOrder": 23,
@@ -4594,6 +4600,16 @@
         "locationSource": "first-pass row1207",
         "dateStatus": "existing",
         "dateSource": "first-pass row1207",
+        "dateRating": "medium",
+        "dateRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting list gives Tarsus Six, 49th century and the Obscura, 49th century; our label says the 49th century; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting list gives Tarsus Six; our label names Tarsus Six; the stored value was not changed. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Shockwave (DotD audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3833410; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Shockwave (DotD audio story); text: none",
@@ -4608,11 +4624,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "monsters": "Daleks",
@@ -5519,11 +5531,15 @@
         "sceneLabel": "DWM",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Keepsake (comic story) states 8162, not 1989; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the planet Ryos; our label says the Time Vortex; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
@@ -5537,9 +5553,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 93,
       "storyId": "DW-02570"
@@ -5745,11 +5759,15 @@
         "sceneLabel": "DWM",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Echoes of the Mogor! (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the planet Mekrom; our label names a Mogor industrial world; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -5763,9 +5781,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 97,
       "storyId": "DW-02574"
@@ -5806,12 +5822,16 @@
         "sceneLabel": "DWM",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Time and Tide (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the planet Tojana; our label says Earth, a coastal lighthouse; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
@@ -5825,9 +5845,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 98,
       "storyId": "DW-02575"
@@ -6101,13 +6119,17 @@
         "sceneLabel": "DWM",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Nemesis of the Daleks (comic story) gives a range or decade that overlaps the years written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the planet Hell, which the Daleks have conquered; our label says a planet at the Dalek warfront, so only the kind of place matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "year",
           "yearLabel",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Nemesis of the Daleks (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3805737; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -6123,9 +6145,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Dalek Emperor",
       "monsters": "Daleks; Ogrons",
@@ -6640,11 +6660,15 @@
         "sceneLabel": "DWM",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Hunger from the Ends of Time! (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the library world of Catalog; our label says a cosmic void and a star-eater; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -6658,9 +6682,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 112,
       "storyId": "DW-02584"
@@ -6926,10 +6948,18 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-7-TITAN",
         "sceneLabel": "Titan Comics",
+        "dateRating": "medium",
+        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki (setting page read 23 Dec 2026): the Operation Volcano page lists Maralinga, Australia, 14 to 21 May 1967 and French Guiana, 16 April 2029; our label says 1967 for the main setting; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki (setting page read 23 Dec 2026): the Operation Volcano page lists Maralinga, Australia and French Guiana; our label says Earth, so only the region matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -6943,11 +6973,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 117,
       "storyId": "DW-02589"
@@ -7320,6 +7346,12 @@
         "locationSource": "first-pass P31-1783",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Stairway to Heaven\" and \"A Religious Experience\" in the master order",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki (setting page read 23 Dec 2026): the Davros (short story) page, printed in DWPM 1 (1994), gives no story location and no year (its summary is marked to be added); the generic planet and Skaro in our label are not supported by it; the stored value was not changed. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -7334,9 +7366,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 124,
       "storyId": "DW-02596"
@@ -8736,11 +8766,15 @@
         "sceneLabel": "DWM",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Doctor Conkerer! (comic story) states 162, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is Britain in the 5th or 8th century; our label says England, so only the region matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -8754,9 +8788,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 148,
       "storyId": "DW-02610"
@@ -9186,9 +9218,13 @@
         "locationSource": "JSON beat 155",
         "dateStatus": "existing",
         "dateSource": "JSON beat 155",
+        "dateRating": "low",
+        "dateRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the broadcast subtitles of Battlefield (private source, not committed; counts only, nothing quoted): the year 1997 appears 0 times and the future 4 times; the Tardis Wiki dump setting for the novelisation reads late 1990s, which is consistent with our approximate year but not a firm reading; the stored value was not changed. Step: triage 2 (wider sources).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); Battlefield (TV story) setting names carbury, lake, vortigern; the stored value was not changed. Step: sweep.",
         "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -9206,9 +9242,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "mainlineOrder": 156,
@@ -12540,11 +12574,15 @@
         "dateSource": "JSON beat PDA-38",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Storm Harvest (novel) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Storm Harvest (private source, not committed; counts only, nothing quoted): Coralee appears 77 times and planet 41 times; Delphon, the name in our label, appears 0 times; the book sets it on a different named colony planet; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "year",
           "yearLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Storm Harvest (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3796245; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -12560,9 +12598,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Roz Forrester",
       "monsters": "Cybermen",
@@ -12993,9 +13029,13 @@
         "dateSource": "JSON beat PDA-46",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Prime Time (novel) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Prime Time (private source, not committed; counts only, nothing quoted): Blinni-Gaar appears 31 times, studio 73 and broadcast 4; satellite and intergalactic appear 0 times; the broadcast setting is supported, the satellite is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Prime Time (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835548; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -13011,9 +13051,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "foes": "The Master / Missy",
@@ -13057,9 +13095,13 @@
         "dateSource": "JSON beat PDA-45",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Heritage (novel) states 6048, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Heritage (private source, not committed; counts only, nothing quoted): Heritage appears 135 times, planet 39 and Earth 37; excavation and archaeology appear 0 times; a planet named Heritage is supported, the excavation wording is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Heritage (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3804938; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -13074,9 +13116,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Melanie Bush",
       "mainlineOrder": 223,
@@ -13826,11 +13866,15 @@
         "sceneLabel": "DWM",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Chameleon Factor (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the inside of the Doctor's TARDIS; our label says a shape-shifter colony planet; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Chameleon Factor (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3790676; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -13845,9 +13889,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "mainlineOrder": 236,
@@ -13947,13 +13989,17 @@
         "sceneLabel": "Multi-Doctor — DWM",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Under Pressure (comic story) gives a range or decade that overlaps the years written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is England in the 1970s (the Doctor retells a Sea Devils crisis); our label says an orbital station in deep space; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "year",
           "yearLabel",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Under Pressure (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3835296; match: doctor+title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -13970,9 +14016,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "monsters": "Sea Devils",
@@ -14013,10 +14057,14 @@
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: footnote states the year; The Dude 15 Dec 2026",
         "sceneLabel": "DWM",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is 1950s Nevada, United States; our label says Earth, a wartime frontline, so only the region matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Good Soldier (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3857545; match: doctor+title+media",
         "dateBeforeAHistory": 1944.5,
@@ -14035,9 +14083,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Ace",
       "monsters": "Cybermen",
@@ -14421,9 +14467,13 @@
         "locationSource": "JSON beat PDA-61",
         "dateStatus": "existing",
         "dateSource": "JSON beat PDA-61",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of The Algebra of Ice (private source, not committed; counts only, nothing quoted): ice appears 177 times, Earth 33 and Cambridge 2; Arctic and Antarctic appear 0 times; an Earth setting is supported, the Arctic is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "year",
-          "yearLabel"
+          "yearLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Algebra of Ice (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3855666; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -14441,9 +14491,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Ace; Brigadier Lethbridge-Stewart",
       "monsters": "Daleks",
@@ -15599,11 +15647,15 @@
         "sceneLabel": "DWM",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Grief (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the planet Sorsha; our label says a planet, a mourning citadel, so only the kind of place matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Grief (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3790297; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -15618,9 +15670,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "mainlineOrder": 266,
@@ -15951,9 +16001,13 @@
         "dateSource": "JSON beat VNA-06",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Cat's Cradle: Warhead (novel) gives a range or decade that overlaps the years written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Cat's Cradle: Warhead (private source, not committed; counts only, nothing quoted): London appears 15 times and Earth 15; an Earth setting is supported; the label gives no more than the region; the stored value was not changed. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Cat's Cradle: Warhead (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3706636; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -15968,9 +16022,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "mainlineOrder": 272,
@@ -16009,9 +16061,13 @@
         "locationSource": "JSON beat VNA-07",
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: our date looks inferred (multiple of 50); footnote story code matches; The Dude 15 Dec 2026",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (one source family, so medium is the most it can give); hand reading: Private text: the novel of Cat's Cradle: Witch Mark (private source, not committed; counts only, nothing quoted): Tír na appears 70 times, Llanfer 37 and Wales 13; the other-world setting named in our label is supported; the stored value was not changed. Step: triage 2 (wider sources).",
         "corrected": [
           "year",
-          "yearLabel"
+          "yearLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Cat's Cradle: Witch Mark (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3844799; match: doctor+title+media",
         "dateBeforeAHistory": 1950.0,
@@ -16029,9 +16085,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Ace",
       "mainlineOrder": 273,
@@ -16242,9 +16296,13 @@
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: our date looks inferred (multiple of 50 or near the release year); footnote story code matches (The Dude 15 Dec 2026: check text and wiki for each conflict); The Dude 15 Dec 2026",
         "sceneLabel": "DWM",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is Westmouth, with the war memorial central to the summary; our label names a war memorial on Earth; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Memorial (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3810016; match: doctor+title+media",
         "dateBeforeAHistory": 1992.5,
@@ -16262,9 +16320,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Ace",
       "mainlineOrder": 277,
@@ -16365,11 +16421,15 @@
         "sceneLabel": "1995 Yearbook Comic",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Metamorphosis (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the planet Jaxus; our label says a planet with an evolving biosphere, so only the kind of place matches; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Metamorphosis (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3711514; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -16385,9 +16445,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace",
       "monsters": "Daleks",
@@ -17363,11 +17421,15 @@
         "dateSource": "JSON beat VNA-10",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Transit (novel) states 2109, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Transit (private source, not committed; counts only, nothing quoted): Transit appears 45 times, station 131, Pluto 23 and solar system 4; KTE appears 0 times; an outer solar system station is supported, the name KTE is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "year",
           "yearLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Transit (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3823805; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -17383,9 +17445,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bernice Summerfield; Brigadier Lethbridge-Stewart",
       "monsters": "Daleks; Cybermen; Ice Warriors",
@@ -17604,6 +17664,12 @@
         "locationSource": "JSON beat VNA-12",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-12",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of The Pit (private source, not committed; counts only, nothing quoted): the Pit appears 14 times, Althosian 20 and planet 153; the title place is named, nothing more is confirmed about it; the stored value was not changed. Step: triage 2 (wider sources).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: The Pit (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3838689; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Pit (novel); text: same Doctor and medium",
@@ -17620,9 +17686,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bernice Summerfield",
       "monsters": "Daleks; Time Lords; Vampires",
@@ -18274,11 +18338,15 @@
         "dateSource": "JSON beat VNA-16",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Shadowmind (novel) states 2673, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Shadowmind (private source, not committed; counts only, nothing quoted): Tairngire appears 37 times and Arden 101; Magla, the name in our label, appears 0 times; the book names different worlds; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "year",
           "yearLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Shadowmind (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3836609; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -18294,9 +18362,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "monsters": "Daleks",
@@ -18659,9 +18725,13 @@
         "masterRow": "Seventh Doctor #311",
         "masterGroup": "Seventh Doctor",
         "sceneLabel": "2. Planet Antimar — Far Future",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Birthright (private source, not committed; counts only, nothing quoted): Antykhon appears 37 times and London 50; Antimar, the name in our label, appears 0 times; the book names a different planet; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "sibling beat | listing: same story, beat(s) VNA-17a | level 3 | cast copied from another beat of the same story (no contradicting information)",
         "sceneAnalysis": "story level (scene not located)",
@@ -18678,9 +18748,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Ace; Bernice Summerfield",
       "foes": "The Master / Missy",
@@ -18912,11 +18980,15 @@
         "sceneLabel": "2. Planet Draconia",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); The Dimension Riders (novel) states 1993/2381, inside the century written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (one source family, so medium is the most it can give); hand reading: Private text: the novel of The Dimension Riders (private source, not committed; counts only, nothing quoted): Q4 appears 40 times, space station 8 and survey 30; the station is named repeatedly; the stored value was not changed. Step: triage 2 (wider sources).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Dimension Riders (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3821755; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -18931,9 +19003,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "mainlineOrder": 321,
@@ -19040,11 +19110,15 @@
         "masterRow": "Seventh Doctor #315",
         "masterGroup": "Seventh Doctor",
         "sceneLabel": "2. Aztec Mexico — 1519 CE",
+        "dateRating": "low",
+        "dateRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of The Left-Handed Hummingbird (private source, not committed; counts only, nothing quoted): 1519 appears twice, 1487 six times, Tenochtitlan 32 times and Aztec 52; our 1519 is stated but is not the only year used; the stored value was not changed. Step: triage 2 (wider sources).",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Left-Handed Hummingbird (novel) setting names mexico, tenochtitlan; the stored value was not changed. Step: sweep.",
         "corrected": [
           "title",
           "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -19061,9 +19135,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "mainlineOrder": 323,
@@ -19416,13 +19488,17 @@
         "sceneLabel": "DWM",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Cuckoo (comic story) states 1855, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is Lifton, England, 1855; our label says the English countryside; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "year",
           "yearLabel",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Cuckoo (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3791504; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -19437,9 +19513,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "mainlineOrder": 329,
@@ -20729,11 +20803,15 @@
         "dateSource": "JSON beat VNA-30",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); First Frontier (novel) states 1957, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of First Frontier (private source, not committed; counts only, nothing quoted): New Mexico appears 9 times, Nevada 6 and Earth 89; Roswell appears 0 times; an American Earth setting is supported, Roswell by name is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "year",
           "yearLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: First Frontier (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3812365; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -20749,9 +20827,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "foes": "The Master / Missy",
@@ -20792,6 +20868,12 @@
         "locationSource": "JSON beat VNA-31",
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: wiki infobox: 2148 (wiki page fetched 15 Dec 2026; The Dude: check the wiki for each unresolved conflict); The Dude 15 Dec 2026",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of St Anthony's Fire (private source, not committed; counts only, nothing quoted): Betrushia appears 73 times and Massatoris 30; Pharos, the name in our label, appears 0 times; the book names a different planet; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: St Anthony's Fire (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3817106; match: doctor+title+media",
         "dateBeforeAHistory": 3050,
         "sceneAnalysis": "whole story",
@@ -20808,9 +20890,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Ace; Bernice Summerfield",
       "mainlineOrder": 352,
@@ -20913,9 +20993,13 @@
         "dateSource": "JSON beat VNA-33",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Parasite (novel) states 2515, not 3350; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Parasite (private source, not committed; counts only, nothing quoted): the Artifact appears 152 times and sphere 9; Dyson appears 0 times; a vast space construct is supported, the phrase Dyson sphere is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Parasite (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3823421; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -20930,9 +21014,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "mainlineOrder": 354,
@@ -21392,9 +21474,13 @@
         "dateSource": "JSON beat VNA-36",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Infinite Requiem (novel) states 2387, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Infinite Requiem (private source, not committed; counts only, nothing quoted): Gadrell appears 47 times and Taprid 3; Lethe, the name in our label, appears 0 times; the book names a different planet; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Infinite Requiem (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3838345; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -21410,9 +21496,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield",
       "monsters": "Daleks; Time Lords",
@@ -21982,6 +22066,12 @@
         "locationSource": "JSON beat VNA-39",
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: wiki: 2975 (wiki page fetched 15 Dec 2026); The Dude 15 Dec 2026",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (one source family, so medium is the most it can give); hand reading: Private text: the novel of Original Sin (private source, not committed; counts only, nothing quoted): Earth Empire appears 12 times, Empire 80 and Earth 173; the Earth Empire setting is supported; the stored value was not changed. Step: triage 2 (wider sources).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Original Sin (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3851731; match: doctor+title+media",
         "dateBeforeAHistory": 2990,
         "sceneAnalysis": "story level (scene not located)",
@@ -21999,9 +22089,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Cybermen; Draconians; Zygons; Time Lords; Ogrons",
@@ -22232,10 +22320,14 @@
         "masterRow": "Seventh Doctor #363",
         "masterGroup": "Seventh Doctor",
         "sceneLabel": "2. 1995 Earth — Toymaker Fallout",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Toy Soldiers (private source, not committed; counts only, nothing quoted): England appears 7 times, London 11 and 1995 4 times; Septangy appears 16 times for the other setting; an English setting is only lightly supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "y",
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Toy Soldiers (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3813467; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
@@ -22253,9 +22345,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Ogrons",
@@ -22297,9 +22387,13 @@
         "dateSource": "JSON beat VNA-43",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Head Games (novel) states 2001, not 2998; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Head Games (private source, not committed; counts only, nothing quoted): Detrios appears 54 times and Avalone 14; Draconia, the name in our label, appears 0 times; the book names different planets; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Head Games (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3861697; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -22315,9 +22409,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield; Brigadier Lethbridge-Stewart; Chris Cwej; Melanie Bush; Roz Forrester",
       "monsters": "Daleks; Silurians; Time Lords",
@@ -22477,9 +22569,13 @@
         "dateSource": "JSON beat VNA-45",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Shakedown (novelisation) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Shakedown (private source, not committed; counts only, nothing quoted): Rutan appears 140 times, Sontaran 188, Sentarion 76 and Megerra 16; outer solar appears 0 times; the Sontaran-Rutan war is supported, an outer solar system location is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Shakedown (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841338; match: doctor+title",
         "sceneAnalysis": "whole story",
@@ -22495,9 +22591,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Sontarans; Rutans; Time Lords; Ogrons",
@@ -22600,6 +22694,12 @@
         "locationSource": "JSON beat VNA-47",
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: wiki infobox: London, circa 2030 (wiki page fetched 15 Dec 2026; The Dude: check the wiki for each unresolved conflict); The Dude 15 Dec 2026",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Warchild (private source, not committed; counts only, nothing quoted): London appears 29 times; Tarsis, the name in our label, appears 0 times; the book is set in London, not on a planet of that name; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Warchild (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3835166; match: doctor+title+media",
         "dateBeforeAHistory": 3010,
         "sceneAnalysis": "whole story",
@@ -22616,9 +22716,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "foes": "The Master / Missy",
@@ -22658,6 +22756,12 @@
         "locationSource": "JSON beat VNA-48",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-48",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Sleepy (private source, not committed; counts only, nothing quoted): Dione appears 30 times and Yemaya 26; Tersurus, the name in our label, appears 0 times; the book names different places; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: SLEEPY (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3853805; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: SLEEPY (novel); text: same Doctor and medium",
@@ -22674,9 +22778,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks",
@@ -22718,11 +22820,15 @@
         "dateSource": "JSON beat VNA-49",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Death and Diplomacy (novel) states 2011, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated none); hand reading: Private text: the novel of Death and Diplomacy (private source, not committed; counts only, nothing quoted): Moriel appears 31 times and Dagellan 9; Dellah, the name in our label, appears 0 times; the book names different places; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "year",
           "yearLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Death and Diplomacy (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3841532; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -22738,9 +22844,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Time Lords",
@@ -23330,9 +23434,13 @@
         "dateSource": "JSON beat VNA-53",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Return of the Living Dad (novel) states 1983, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (one source family, so medium is the most it can give); hand reading: Private text: the novel of Return of the Living Dad (private source, not committed; counts only, nothing quoted): Caldwell appears 38 times, village 10 and 1983 3 times; England appears once; the village setting is supported; the stored value was not changed. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Return of the Living Dad (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3825520; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -23348,9 +23456,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Time Lords; Ogrons",
@@ -23944,9 +24050,13 @@
         "dateSource": "JSON beat VNA-56",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); So Vile a Sin (novel) states 2982, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of So Vile a Sin (private source, not committed; counts only, nothing quoted): Empire appears 49 times, Cassandra 19 and homeworld 3; Earth Empire appears 0 times; Roz's homeworld is only partly supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: So Vile a Sin (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3822656; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -23962,9 +24072,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "monsters": "Daleks; Ice Warriors; Time Lords; Vampires; Ogrons",
@@ -24355,9 +24463,13 @@
         "locationSource": "JSON beat VNA-58",
         "dateStatus": "existing",
         "dateSource": "JSON beat VNA-58",
+        "dateRating": "low",
+        "dateRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Eternity Weeps (private source, not committed; counts only, nothing quoted): 2003 appears twice and 1996 three times; our 2003 is stated, but only twice, so it is not a firm reading; the stored value was not changed. Step: triage 2 (wider sources).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (rated low); hand reading: Private text: the novel of Eternity Weeps (private source, not committed; counts only, nothing quoted): moon appears 41 times and lunar 12 times; the phrase lunar base is not in the book; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 2 (wider sources).",
         "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -24374,9 +24486,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bernice Summerfield; Chris Cwej; Roz Forrester",
       "mainlineOrder": 411,
@@ -26547,10 +26657,14 @@
         "dateSource": "first-pass row770",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Word Lord (audio story) states 2045, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is Ranulph Fiennes Base, 2045, in Antarctica; our owner list says Antarctica; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Word Lord (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093211.xml rev 3857915; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -26566,9 +26680,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ace; Hex",
       "companions": "Hex",
@@ -29086,9 +29198,13 @@
         "dateSource": "first-pass row739",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Frozen Time (audio story) states 2012, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is Antarctica, 2012; our label says the Antarctic; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -29102,9 +29218,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 492,
       "storyId": "DW-02880"
@@ -30035,9 +30149,13 @@
         "dateSource": "first-pass row791",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Architects of History (audio story) states 2044, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is a moonbase, 2044, in an alternate timeline; our label says the Reich's moon base; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -30051,9 +30169,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 508,
       "storyId": "DW-02894"
@@ -34158,11 +34274,15 @@
         "notes": "2 JSON beats for this story; values from the first",
         "sceneLabel": "1. Planet Santiny & Temple of the Fourth",
         "cls_divergentTimeline": "true",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki (setting page read 23 Dec 2026): the Death Comes to Time page lists Santiny among its main settings; our label names the planet Santiny; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "flags",
-          "v2.cls_divergentTimeline"
+          "v2.cls_divergentTimeline",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "dateBeforeAHistory": 3950,
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -34181,9 +34301,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 580,
       "storyId": "DW-02950"
@@ -34220,11 +34338,15 @@
         "masterGroup": "Seventh Doctor",
         "sceneLabel": "2. Alpha Canis One — General Tannis",
         "cls_divergentTimeline": "true",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki (setting page read 23 Dec 2026): the Death Comes to Time page lists Alpha Canis One among its main settings; our label names the planet Alpha Canis One; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "flags",
-          "v2.cls_divergentTimeline"
+          "v2.cls_divergentTimeline",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "dateBeforeAHistory": 3950.02,
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -34244,9 +34366,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
       "mainlineOrder": 581,
@@ -34341,6 +34461,12 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Death Comes to Time\" and \"The Eight Doctors\" in the master order",
         "multiDoctorStory": true,
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (setting and summary read 23 Dec 2026): the setting is the Capitol; our label says Gallifrey, the Capitol and the Academy; the stored value was not changed. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "monstersBasis": "scene (located in the wiki plot or the text); page: The Eleven (audio story); text: none",
         "datePrecision": "approximate",
@@ -34357,9 +34483,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
       "mainlineOrder": 583,
@@ -34867,11 +34991,19 @@
         "dateSource": "JSON beat 162",
         "multiDoctorStory": true,
         "sceneLabel": "Regeneration",
+        "dateRating": "medium",
+        "dateRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (one source family, so medium is the most it can give); hand reading: Private text: the broadcast subtitles of the TV Movie (private source, not committed; counts only, nothing quoted): December appears 3 times, 1999 3 times and 30th once; the stated day and year are supported; the stored value was not changed. Step: triage 2 (wider sources).",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at Private story text (shooting script, novel or novelisation; not committed; counts only; locator in the finding) (one source family, so medium is the most it can give); hand reading: Private text: the broadcast subtitles of the TV Movie (private source, not committed; counts only, nothing quoted): San Francisco appears twice; the city is named; the stored value was not changed. Step: triage 2 (wider sources).",
         "corrected": [
           "y",
           "title",
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "day",
@@ -34890,11 +35022,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 592,
       "storyId": "DW-02957"
