@@ -106,12 +106,14 @@ def place_labels():
 EXTRA_PLACES = [('Northeast Scotland', 57.3, -2.5, 'uk'), ('Whitby', 54.49, -0.61, 'england'), ('Sussex', 50.95, -0.45, 'home'), ('Lancashire', 53.8, -2.6, 'england'), ('West Yorkshire', 53.75, -1.7, 'england'), ('Stonehenge', 51.18, -1.83, 'england'),
     ('Cambridge', 52.2, 0.12, 'england'), ('Saigon', 10.8, 106.7, 'world'), ('Naples', 40.85, 14.27, 'europe'), ('Bermuda Triangle', 25.0, -71.0, 'world'), ('Pacific Ocean', 0.0, -160.0, 'world'),
     ('Sakhalin Island', 50.7, 142.9, 'world'), ('Paris, New Mexico', 34.7, -95.5, 'world'), ('Covent Garden, London', 51.51, -0.12, 'london'), ('Asia', 34.0, 100.0, 'world')]
+OWNER_HUMAN = ('mercator',)  # owner ruling (The Dude, 23 Dec 2026 20:49): Mercator is a human name; class human
 def planet_classes():
     """planet name (lower) -> set of classes from the planets list (planets_visited_high_confidence_v5.csv) and planet_clues_v1.csv ('planets list type')"""
     pl = {}
     for r in csv.DictReader(open(os.path.join(ROOT, 'docs', 'planets_visited_high_confidence_v5.csv'), encoding='utf-8-sig')): pl.setdefault(r['Planet'].strip().lower(), set()).add(r['Type'].strip().lower())
     for r in csv.DictReader(open(D + 'planet_clues_v1.csv', encoding='utf-8-sig')):
         if r['planets list type'].strip(): pl.setdefault(r['planet'].strip().lower(), set()).add(r['planets list type'].strip().lower())
+    for n in OWNER_HUMAN: pl.setdefault(n, set()).add('human')
     return pl
 def planet_y(name, cls):
     import hashlib
@@ -170,7 +172,7 @@ def decide(ev, beats, cohort_rows):
                 PC = planet_classes().get(re.sub(r'^the ', '', nm))
                 if nm not in LAB and PC and len(PC) == 1 and next(iter(PC)) in ('human', 'alien', 'gallifrey', 'pocket universe'):
                     cls = next(iter(PC)); lab = next(s[0] for _, s in pls if s)
-                    out.append(base + ['low', names, pages, 'setting field names the planet %s, class %s in the planets list (a planet has one class); placed by class, not guessed' % (lab, cls), 'override', json.dumps([lab, round(planet_y(nm, cls), 3)])]); continue
+                    out.append(base + ['low', names, pages, ('setting field names the planet %s, class %s in the planets list (a planet has one class); placed by class, not guessed' % (lab, cls)) if nm not in OWNER_HUMAN else ('setting field names the planet %s; owner ruling (The Dude, 23 Dec 2026 20:49): Mercator is a human name, class human; placed by class' % lab), 'override', json.dumps([lab, round(planet_y(nm, cls), 3)])]); continue
                 if nm in LAB:
                     lab, y = LAB[nm]
                     out.append(base + ['low', names, pages, 'setting field names %s; the stored place was the typical-placement Vortex placeholder' % lab, 'override', json.dumps([lab, round(y, 3)])])
