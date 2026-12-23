@@ -35,6 +35,6 @@ jobs:
       - name: Data-only tests
         run: |
           set -eo pipefail
-          for t in tests/test_added_beats.py tests/test_century_ranges.py tests/test_coal_hill.py tests/test_confidence_map.py tests/test_unrated_pilot.py tests/test_unrated_batch6.py tests/test_beat_moves.py tests/test_series_prefix_aliases.py tests/test_dropped_novelisations.py tests/test_id_registry.py tests/test_multi_doctor_story.py tests/test_p2_period.py tests/test_spinoff_placement.py tests/test_story_classes.py tests/test_unrated_batch3.py tests/test_unrated_batch2.py tests/test_catalogue_nonstory.py tests/test_catalogue_doctor.py tests/test_untitled_rename.py tests/test_unrated_batch5.py tests/test_unrated_batch4.py; do
+          for t in tests/test_added_beats.py tests/test_century_ranges.py tests/test_coal_hill.py tests/test_confidence_map.py tests/test_unrated_pilot.py tests/test_unrated_batch7.py tests/test_beat_moves.py tests/test_series_prefix_aliases.py tests/test_dropped_novelisations.py tests/test_id_registry.py tests/test_multi_doctor_story.py tests/test_p2_period.py tests/test_spinoff_placement.py tests/test_story_classes.py tests/test_unrated_batch3.py tests/test_unrated_batch2.py tests/test_catalogue_nonstory.py tests/test_catalogue_doctor.py tests/test_untitled_rename.py tests/test_unrated_batch6.py tests/test_unrated_batch5.py tests/test_unrated_batch4.py; do
             python3 -I "$t"
           done
