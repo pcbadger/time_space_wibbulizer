@@ -19,6 +19,7 @@ RET = {r["legacy beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs
 live = [r for r in dec if r["beat id"] in B]
 check("every decision for a beat no longer in the data is for a beat the registry shows as retired", all(r["beat id"] in RET for r in dec if r["beat id"] not in B))
 CORR = list(csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")))
+CORR = [r for r in CORR if r and r[0] in {d['beat id'] for d in dec}]   # only this batch's beats: other batches use the same owner-ruling reason wording
 later = {(r[0], r[1]) for i, r in enumerate(CORR) if len(r) > 3 and not r[3].startswith("None sweep batch 4") and r[1] in ("v2.dateRating", "v2.placeRating", "v2.dateRatingReview", "v2.placeRatingReview") and any(len(q) > 3 and q[3].startswith("None sweep batch 4") and q[0] == r[0] and q[1] == r[1] for q in CORR[:i])}
 def current(r): return (r["beat id"], "v2." + KEY[r["field"]]) not in later and r["beat id"] in B
 bad = [(r["beat id"], r["field"]) for r in dec if current(r) and B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"]]
