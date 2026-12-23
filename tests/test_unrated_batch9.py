@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1472, "place": 1913}   # pass 3 (23 Dec, second wiki TARDIS.wiki) rated 7 dates and 4 places that were unknown; was 1479 and 1917; rolling baseline on main + PRs 155-160, 143, 145 merged, after the 23 Dec research (place 1917 = 1910 actual + 7 for the box-set beats PR 157 retired, which the adjustments subtract)
+BASE = {"date": 1472, "place": 1906}   # spatial band pass (23 Dec, The Dude 16:13) rated 7 places that were unknown (3 vortex band, 3 alien, 1 human); was 1913; pass 3 (23 Dec, second wiki TARDIS.wiki) rated 7 dates and 4 places that were unknown; was 1479 and 1917; rolling baseline on main + PRs 155-160, 143, 145 merged, after the 23 Dec research (place 1917 = 1910 actual + 7 for the box-set beats PR 157 retired, which the adjustments subtract)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
