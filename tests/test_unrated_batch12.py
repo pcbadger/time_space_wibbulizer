@@ -44,7 +44,7 @@ bad = [(r["beat id"], r["field"]) for r in skipped if live(r) and B[r["beat id"]
 check("each skipped field is still unknown and says why", not bad, bad[:5])
 check("nothing is rated above medium from one source family; a high needs The Dude's own information", all(r["rating"] in ("medium", "low", "none") or (r["rating"] == "high" and "The Dude" in r["finding"]) for r in rated))
 fl = [r for r in dec if r["flag"] == "wiki disagrees"]
-check("flagged disagreements are rated none and are date findings", all(r["rating"] == "none" and r["field"] == "date" for r in fl), len(fl))
+check("flagged disagreements are rated none and are date or place findings (third pass added place flags)", all(r["rating"] == "none" and r["field"] in ("date", "place") for r in fl), len(fl))
 # only rating fields and their notes were corrected for these beats
 reasons = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[3].startswith("Unrated review batch 12, Eleventh Doctor")]
 check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all((live(r) and "The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))) or not live(r) for r in rated if r["finding"].startswith("hand reading: The Dude")))
@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1716, "place": 2169}   # rolling baseline: the counts on this branch (batches 2, 3 and 4 not yet merged)
+BASE = {"date": 1492, "place": 1936}   # rolling baseline recomputed on the integration base (origin/main fc9cb2d plus this batch's third-pass ratings: 39 fields newly rated); place figure includes the 7 retired-beat adjustment rows from PR 157
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)

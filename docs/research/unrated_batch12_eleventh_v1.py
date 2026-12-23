@@ -20,6 +20,54 @@ HAND = {
  ('216a2','date'): ('medium', 'Private text: the shooting script of The Eleventh Hour (private source, not committed; counts only, nothing quoted): 47 scene headings are dated 2008 (the hospital and Leadworth scenes), 14 are dated 1996 and 5 are dated 2010; our label year 2008 is the year the script gives for these scenes'),
  ('216a3','date'): ('medium', 'Private text: the shooting script of The Eleventh Hour (private source, not committed; counts only, nothing quoted): 5 scene headings are dated 2010 (47 are dated 2008, 14 are dated 1996); our label year 2010 is the year the script gives for these scenes; the month in our label is not checked'),
 }
+
+# Third pass (The Dude, 23 Dec 2026, "do additional research on the batches"): more hand readings for the fields still unknown after the second pass. Same ceiling (medium, one wiki source family); counts only for private texts, nothing quoted or committed.
+# none on a date = a completed lookup of a real page (and, where a script was read, its headings and captions) that gives no in-universe year while our label says the time is unspecified; none on a place with a flag = the page (and text) name a different place, listed for a separate decision.
+def _T(t): return 'TARDIS.wiki ' + t
+def _D(t): return 'Tardis Wiki dump page: ' + t
+_NOYEAR = ' (a completed lookup of a real page, not a failed retrieval; our label says the time is unspecified, so the date is genuinely not given)'
+HAND3 = {
+ ('234a','date'): ('none', _T('setting page gives Dalek Asylum and Parliament of the Daleks and Earth in the 2010s with no year stated; Private text: the post-production script (62 scene headings) carries no year in any heading or caption (counts only)') + _NOYEAR),
+ ('234b','date'): ('none', _T('setting page gives Dalek Asylum and Parliament of the Daleks with no year stated; Private text: the post-production script (62 scene headings) carries no year in any heading or caption (counts only)') + _NOYEAR),
+ ('234c','date'): ('none', _T('setting page gives the Dalek Asylum with no year stated; Private text: the post-production script (62 scene headings) carries no year in any heading or caption (counts only)') + _NOYEAR),
+ ('229a','date'): ('medium', 'Private text: the draft script of The Doctor\'s Wife (private source, not committed; counts only): 64 scene headings, one of them the bubble universe and 9 the void space, none carries a year; the Tardis Wiki dump page gives the setting as the bubble universe, which is our label (outside normal time)'),
+ ('229b','date'): ('none', _D('setting is the bubble universe and the TARDIS with no year; Private text: the draft script (64 scene headings) carries no year in any heading (counts only)') + _NOYEAR),
+ ('231.7','date'): ('none', _T('setting page gives the Two Streams Facility and the TARDIS with no year stated') + _NOYEAR),
+ ('231.8a','date'): ('none', _T('setting page gives a prison ship disguised as a 1980s hotel (the disguise, not a story date) and Amy and Rory\'s London house in the 21st century, with no year for the hotel ship') + _NOYEAR),
+ ('241','date'): ('none', _T('setting page gives Tiaanamat and the Sun-singers of Akhet with no year (the 2013 on the page is Clara\'s home, a different beat); Private text: the draft script (55 scene headings) puts no year on the Akhaten scenes (counts only)') + _NOYEAR),
+ ('244','date'): ('none', _T('setting page gives the Doctor\'s TARDIS and the Van Baalen salvage ship with no year stated') + _NOYEAR),
+ ('246','date'): ('none', _T('setting page gives Hedgewick\'s World of Wonders with no year stated; Private text: the draft script (58 scene headings) carries no year in any heading (counts only)') + _NOYEAR),
+ ('247a','date'): ('none', _D('setting is the Doctor\'s tomb on Trenzalore with no year') + _NOYEAR),
+ ('247b','date'): ('none', _D('setting is the Doctor\'s tomb on Trenzalore with no year; our label places the beat across all time and space') + _NOYEAR),
+ ('252a1','date'): ('none', _D('setting gives Clara\'s flat on 25 December in the 21st century and Christmas on Trenzalore with no year for the Trenzalore scenes') + _NOYEAR),
+ ('252a2','date'): ('none', _D('setting gives Christmas on Trenzalore, spanning centuries, with no year') + _NOYEAR),
+ ('216b1','date'): ('medium', _D('Meanwhile in the TARDIS (home video) gives Leadworth, 25 June 2010; our label is June 2010')),
+ ('226c1','date'): ('none', _D('Bad Night (home video) gives the Doctor\'s TARDIS with no year') + _NOYEAR),
+ ('235a','date'): ('medium', 'Private text: the post-production script of Dinosaurs on a Spaceship (private source, not committed; counts only): the opening scene heading is a pyramid and its caption gives Egypt 1334 BC, which is our label'),
+ ('235a','place'): ('medium', 'Private text: the post-production script of Dinosaurs on a Spaceship (private source, not committed; counts only): 1 scene heading is the pyramid and 1 caption names Egypt, which is our place'),
+ ('235c','place'): ('medium', 'Private text: the post-production script of Dinosaurs on a Spaceship (private source, not committed; counts only): 2 scene headings are the African plains, which is our place; the TARDIS.wiki setting page gives Africa in the early 20th century'),
+ ('215d-11','place'): ('low', _D('setting page gives Earth and Gallifrey in 2009 and 2010; our place, the crashing TARDIS console in Earth orbit, is a more specific wording of the Earth setting that the page does not itself name')),
+ ('225c','place'): ('low', 'Private text: the shooting script of The Big Bang (private source, not committed; counts only): 2 scene headings are dated 1996 (Amelia\'s garden and house), none names Leadworth; the TARDIS.wiki setting page gives London in the post-Pandorica timeline for 1996, so our Leadworth is consistent with the house scenes but not named in either source'),
+ ('225d','place'): ('medium', 'Private text: the shooting script of The Big Bang (private source, not committed; counts only): 4 scene headings are Leadworth (3 the village hall, 1 the church); the TARDIS.wiki setting page gives the Pond house wedding on 26 June 2010, which is our label'),
+ ('232b','place'): ('medium', _T('setting page gives an aborted timeline on 22 April 2011, which is our alternate Earth on that date')),
+ ('231a2','place'): ('medium', _T('setting page names the Battle of Zaruthstra in 4037, which is our place and year')),
+ ('233a','place'): ('low', _T('setting page gives the Christmas Eve 1938 opening with no named place; our Earth orbit for the exploding spaceship is consistent but not named')),
+ ('231.5a','place'): ('none', _T('setting page gives the Rowbarton Estate in 2011; our place names the Sandringham Estate, a different estate'), 'wiki disagrees'),
+ ('231.5b','place'): ('low', _T('setting page gives the Rowbarton Estate in 2011 and does not mention the doll\'s house; our pocket universe is the doll\'s house, consistent but not named')),
+ ('238b','place'): ('low', 'Private text: the post-production script of The Angels Take Manhattan (private source, not committed; counts only): 2 scene headings are the New York street in 1938 and the Winter Quay scenes are the 1938 setting; no heading or line names the Empire State Building (0 mentions); the TARDIS.wiki setting page gives New York City in 1938, so our wording is more specific than either source'),
+ ('NOV-11-NSA03','place'): ('none', 'Private text: the novel The Forgotten Army (private source, not committed; counts only): 145 mentions of New York, 25 of Manhattan, 8 of Central Park, 0 of London and 0 of the British Museum; the Tardis Wiki dump page gives New York City in 2010, so our London place is a different place', 'wiki disagrees'),
+ ('NOV-11-NSA05','place'): ('none', 'Private text: the novel The King\'s Dragon (private source, not committed; counts only): 121 mentions of Geath, 0 of England, 0 of castle, 0 of siege; the Tardis Wiki dump page gives Geath, so our England is a different place', 'wiki disagrees'),
+ ('NOV-11-NSA06','place'): ('medium', 'Private text: the novel The Glamour Chase (private source, not committed; counts only): 18 mentions of Shalford Heights and 20 of house, 30 of 1936; the Tardis Wiki dump page gives Shalford Heights in 1936, a country house, which is our place; the stored 2010 in our wording is not checked'),
+ ('NOV-11-2IN1-02B','place'): ('low', _D('setting page gives Nevada in 1861; our American Old West frontier is the wider region, consistent; the decade in our wording is not checked')),
+ ('NOV-11-2IN1-02A','place'): ('none', _D('setting page gives Chicago in 2222 and Parallife; our place is London, a different place'), 'wiki disagrees'),
+ ('NOV-11-2IN1-03A','place'): ('none', _D('setting page gives the planet Hydron; our place is the deep ocean of Earth, a different place'), 'wiki disagrees'),
+ ('NOV-11-2IN1-03B','place'): ('none', _D('setting page gives Xirrinda; our place is a flooded English village, a different place'), 'wiki disagrees'),
+ ('NOV-11-2IN1-04A','place'): ('low', _D('setting page gives the Black Horizon and the Gloriana Scattering with no year stated; our orbital web in deep space is consistent but not named')),
+ ('NOV-11-NSA08','place'): ('low', _D('setting page gives Italy in 1783; our Riviera sanatorium in Europe is the wider region, consistent; the year in our wording is not checked')),
+ ('NOV-11-NSA17','place'): ('low', _D('setting page gives Klimtenburg in the 19th century; our Eastern European village is the wider region, consistent')),
+ ('NOV-11-NSA16','place'): ('none', _D('setting page gives Dallas on 23 November 1963 and Semtis; our place is England, a different place'), 'wiki disagrees'),
+}
+HAND.update(HAND3)
 SETTING_NOTES = {
  '237a': 'TARDIS.wiki gives the main setting as London in the Year of the Slow Invasion with no calendar year; the 1890 it states is the Savoy Hotel side scene, not this beat',
  '237b': 'TARDIS.wiki gives the main setting as London in the Year of the Slow Invasion with no calendar year; the 1890 it states is the Savoy Hotel side scene, not this beat',
