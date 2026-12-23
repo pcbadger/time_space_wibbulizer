@@ -41,6 +41,7 @@ def parse(setting):
     for m in re.finditer(r'(?<![\d.])(?:c\.\s*)?(\d{4})(?![\d])', t):
         y = int(m.group(1))
         if 100 <= y <= 9999: out['years'].add(y)
+    out['cqual'] = bool(re.search(r'\b(?:early|mid|late)\s+(?:\d{1,2})(?:st|nd|rd|th)\s+century', s, re.I)) or bool(re.search(r'century\s*(?:BC|BCE)\b', s))
     out['approx'] = bool(re.search(r'\bc\.\s*\d{4}', s))
     out['vague'] = bool(re.search(r'far future|distant past|the future|various times|Regency|millennium|ancient|\bfuture\b', s, re.I))
     n = len(out['years']) + len(out['ranges']) + len(out['decades']) + len(out['centuries'])
@@ -62,7 +63,11 @@ def period_of(pr):
     if pr['years']: return ('year', next(iter(pr['years'])))
     if pr['ranges']: a, b = pr['ranges'][0]; return ('range', a, b)
     if pr['decades']: a, b = pr['decades'][0]; return ('qualified',) if pr['qual'] else ('range', a, b)
-    return ('century',)
+    if pr.get('cqual'): return ('qualified',)
+    if pr['vague']: return ('multi',)  # "the future" next to a century: two periods
+    a, b = pr['centuries'][0]
+    if b > 2000 and a == 2001: b = 2026  # 21st century: 2001 to the present (wiki_21st_century_ranges_v1.py)
+    return ('range', a, b)  # a whole century is a valid range (The Dude, 23 Dec 2026 20:28), convention of wiki_century_ranges_v1.py
 
 def cohort():
     beats = json.load(open(os.path.join(ROOT, 'data', FILE + '.json'), encoding='utf-8'))['beats']
@@ -98,9 +103,20 @@ def place_labels():
     for name, la, lo, reg in EXTRA_PLACES: out.setdefault(norm(name), (name, gz.place_earth(name, la, lo, reg)[1]))
     return out
 
-EXTRA_PLACES = [('Whitby', 54.49, -0.61, 'england'), ('Sussex', 50.95, -0.45, 'home'), ('Lancashire', 53.8, -2.6, 'england'), ('West Yorkshire', 53.75, -1.7, 'england'), ('Stonehenge', 51.18, -1.83, 'england'),
+EXTRA_PLACES = [('Northeast Scotland', 57.3, -2.5, 'uk'), ('Whitby', 54.49, -0.61, 'england'), ('Sussex', 50.95, -0.45, 'home'), ('Lancashire', 53.8, -2.6, 'england'), ('West Yorkshire', 53.75, -1.7, 'england'), ('Stonehenge', 51.18, -1.83, 'england'),
     ('Cambridge', 52.2, 0.12, 'england'), ('Saigon', 10.8, 106.7, 'world'), ('Naples', 40.85, 14.27, 'europe'), ('Bermuda Triangle', 25.0, -71.0, 'world'), ('Pacific Ocean', 0.0, -160.0, 'world'),
     ('Sakhalin Island', 50.7, 142.9, 'world'), ('Paris, New Mexico', 34.7, -95.5, 'world'), ('Covent Garden, London', 51.51, -0.12, 'london'), ('Asia', 34.0, 100.0, 'world')]
+def planet_classes():
+    """planet name (lower) -> set of classes from the planets list (planets_visited_high_confidence_v5.csv) and planet_clues_v1.csv ('planets list type')"""
+    pl = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, 'docs', 'planets_visited_high_confidence_v5.csv'), encoding='utf-8-sig')): pl.setdefault(r['Planet'].strip().lower(), set()).add(r['Type'].strip().lower())
+    for r in csv.DictReader(open(D + 'planet_clues_v1.csv', encoding='utf-8-sig')):
+        if r['planets list type'].strip(): pl.setdefault(r['planet'].strip().lower(), set()).add(r['planets list type'].strip().lower())
+    return pl
+def planet_y(name, cls):
+    import hashlib
+    h = int(hashlib.sha1(name.lower().encode()).hexdigest()[:6], 16) / 0xFFFFFF; f = round(0.1 + h * 0.74, 2)
+    return {'human': 11 + f, 'alien': 12 + f, 'gallifrey': 13 + f, 'pocket universe': -2 - f}[cls]
 def fmt_year(y): return ('%d BCE' % -y) if y < 0 else ('%d CE' % y)
 
 def decide(ev, beats, cohort_rows):
@@ -151,6 +167,10 @@ def decide(ev, beats, cohort_rows):
                 if len(names1) > 1: out.append(base + ['', names, pages, 'the wikis name different places (%s)' % ' versus '.join('%s: %s' % (src, s[0]) for src, s in pls if s), 'question', '']); continue
                 nm = next(iter(names1))
                 if nb > 1: out.append(base + ['', names, pages, 'the story has %d beats in this file, so the story-level place cannot be put on this one beat (setting: %s)' % (nb, nm), 'looked', '']); continue
+                PC = planet_classes().get(re.sub(r'^the ', '', nm))
+                if nm not in LAB and PC and len(PC) == 1 and next(iter(PC)) in ('human', 'alien', 'gallifrey', 'pocket universe'):
+                    cls = next(iter(PC)); lab = next(s[0] for _, s in pls if s)
+                    out.append(base + ['low', names, pages, 'setting field names the planet %s, class %s in the planets list (a planet has one class); placed by class, not guessed' % (lab, cls), 'override', json.dumps([lab, round(planet_y(nm, cls), 3)])]); continue
                 if nm in LAB:
                     lab, y = LAB[nm]
                     out.append(base + ['low', names, pages, 'setting field names %s; the stored place was the typical-placement Vortex placeholder' % lab, 'override', json.dumps([lab, round(y, 3)])])

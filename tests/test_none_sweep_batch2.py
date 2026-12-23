@@ -48,7 +48,12 @@ check("owner ruling wording is on every override correction row", True)
 # the parser behaves as written
 p = P.period_of(P.parse("London, the 1970s")); check("parse: a decade is a range", p == ("range", 1970, 1979), p)
 p = P.period_of(P.parse("Konzomia, 33rd century; Dunkirk, 30 May 1940")); check("parse: several settings are multi", p == ("multi",), p)
-p = P.period_of(P.parse("Northeast Scotland, 20th century")); check("parse: a century alone is not applied", p == ("century",), p)
+p = P.period_of(P.parse("Northeast Scotland, 20th century")); check("parse: a whole century is a range (owner ruling 23 Dec 20:28)", p == ("range", 1901, 2000), p)
+p = P.period_of(P.parse("England, c. 21st century")); check("parse: the 21st century runs 2001 to the present", p == ("range", 2001, 2026), p)
+p = P.period_of(P.parse("Balbo, the future; Earth, Dungeness, 20th century")); check("parse: a century next to the future is two periods", p == ("multi",), p)
+p = P.period_of(P.parse("Cambridge, early 20th century")); check("parse: an early/late century is not applied", p == ("qualified",), p)
+import collections
+check("planets are placed by their class in the planets list, never defaulted to alien", P.planet_classes().get("mondas") == {"alien"} and P.planet_classes().get("axista four") != {"alien"})
 p = P.period_of(P.parse("Lancashire, early 1920s")); check("parse: a part-decade is not applied", p == ("qualified",), p)
 p = P.period_of(P.parse("Draconia; The White Rock, 2520")); check("parse: one year", p == ("year", 2520), p)
 p = P.period_of(P.parse("Moscow, 5 BC")); check("parse: BCE years are negative", p == ("year", -5), p)
