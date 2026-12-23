@@ -27134,15 +27134,11 @@
         "masterRow": "Fourth Doctor #495",
         "masterGroup": "Fourth Doctor",
         "sceneLabel": "2. Planet Calufrax",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki (read 23 Dec 2026) page for The Pirate Planet gives no date or year for the setting (only Zanak and Calufrax as places); the subtitles (private, counts only) never say 3300; nothing supports the stored ~3300 CE (not a contradiction); the stored value was not changed. Step: triage 1 (wikis).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (page read 22 Dec 2026), page summary (rated low); The Pirate Planet (TV story) setting names calufrax; the stored value was not changed. Step: sweep.",
         "corrected": [
           "title",
           "v2.sceneLabel",
-          "v2.dateRating",
-          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -27161,7 +27157,9 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        }
+        },
+        "dateRating": "unknown",
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; The White Guardian",
       "mainlineOrder": 465,
@@ -27196,15 +27194,11 @@
         "masterRow": "Fourth Doctor #495",
         "masterGroup": "Fourth Doctor",
         "sceneLabel": "3. Return to Zanak",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki (read 23 Dec 2026) page for The Pirate Planet gives no date or year for the setting (only Zanak and Calufrax as places); the subtitles (private, counts only) never say 3300; nothing supports the stored ~3300 CE (not a contradiction); the stored value was not changed. Step: triage 1 (wikis).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (page read 22 Dec 2026), page summary (rated low); The Pirate Planet (TV story) setting names zanak; the stored value was not changed. Step: sweep.",
         "corrected": [
           "title",
           "v2.sceneLabel",
-          "v2.dateRating",
-          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -27223,7 +27217,9 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        }
+        },
+        "dateRating": "unknown",
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; The White Guardian",
       "mainlineOrder": 466,
@@ -41597,11 +41593,15 @@
         "dateSource": "JSON beat GAME-4-FASA5",
         "multiDoctorStory": true,
         "sceneLabel": "FASA RPG Adventure",
+        "dateRating": "none",
+        "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki (read 23 Dec 2026, pass 3) page for City of Gold (game) gives the setting as Manoa, Venezuela, in 1543; our stored 1532 differs; the Tardis Fandom dump has no page for the module; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki (read 23 Dec 2026) page for City of Gold (game) gives the main setting as Manoa, Venezuela, in 1543; \"Earth, South American El Dorado\" is consistent but less specific. Flagged separately: our year 1532 differs from the 1543 on the page, so the date stays unknown; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -41618,9 +41618,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 713,
       "storyId": "DW-01697"
