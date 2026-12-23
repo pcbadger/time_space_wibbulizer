@@ -1247,14 +1247,15 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-11-NSA02",
         "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Night of the Humans (novel) states 2503, not 3480; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "dateRatingReview": "22 Dec 2026: looked at the Tardis Wiki (local dump) page; corrected 23 Dec 2026 after the two-wiki audit, which looked at the TARDIS.wiki setting page and the Tardis Fandom page (one source family); the setting gives the Gyre on 14 March 250339 (the earlier note read this as 2503); the stored year 3480 is not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Night of the Humans (novel) setting names gyre; the stored value was not changed. Step: sweep.",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Night of the Humans (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3784472; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -32490,15 +32491,17 @@
         "locationSource": "JSON beat NOV-11-NSA15",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-11-NSA15",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Dalek Generation (novel) states 349, not 3890; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "dateRating": "unknown",
+        "dateRatingReview": "23 Dec 2026: two-wiki audit (TARDIS.wiki setting page and the Tardis Fandom page) corrected a misread: the earlier none rested on 349, which is the planet Sunlight 349, not a year. No in-story year is given, so the date goes back to unknown; the stored value was not changed. Step: sweep.",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Dalek Generation (novel) setting names sunlight; the stored value was not changed. Step: sweep.",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Dalek Generation (novel); text: none | Chas row, filled by Clive; Chas to double-check",

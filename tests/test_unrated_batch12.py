@@ -49,13 +49,15 @@ check("flagged disagreements are rated none and are date or place findings (thir
 reasons = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[3].startswith("Unrated review batch 12, Eleventh Doctor")]
 check("a hand reading of The Dude's is credited to The Dude, not to wiki metadata", all(r["source family"].startswith("The Dude") for r in rated if r["finding"].startswith("hand reading: The Dude")) and all((live(r) and "The Dude" in str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review"))) or not live(r) for r in rated if r["finding"].startswith("hand reading: The Dude")))
 check("the pilot's correction rows touch only the four rating and review fields", {r[1] for r in reasons} == {"v2.dateRating", "v2.dateRatingReview", "v2.placeRating", "v2.placeRatingReview"}, sorted({r[1] for r in reasons}))
-check("one rating row and one note row per rated decision", len(reasons) == 2 * len(rated), (len(reasons), len(rated)))
+# decisions withdrawn by the pass 3 two-wiki audit keep their original two rows; the audit rows follow under a different reason prefix
+WITHDRAWN = [r for r in skipped if r["finding"].startswith("two-wiki audit")]
+check("one rating row and one note row per rated decision", len(reasons) == 2 * (len(rated) + len(WITHDRAWN)), (len(reasons), len(rated), len(WITHDRAWN)))
 # rerun: nothing new to apply
 again = P.run()
 check("rerunning the method on the data finds nothing more to rate", all(not r[5] for r in again), [r[0] for r in again if r[5]][:5])
 check("every skipped decision still open in the data is still open in the rerun (later batches may rate others)", {(r["beat id"], r["field"]) for r in skipped if live(r)} <= {(r[0], r[3]) for r in again})
-check("second pass: every hand reading is a rated decision, and says so", all(any(r['beat id'] == k[0] and r['field'] == k[1] and r['rating'] == v[0] and r['finding'].startswith('hand reading') for r in dec) for k, v in P.HAND.items()))
-check("second pass: hand readings never exceed medium and only the listed words are used", all(v[0] in ('medium', 'low', 'none') or (v[0] == 'high' and 'The Dude' in v[1]) for v in P.HAND.values()))
+check("second pass: every hand reading is a rated decision, and says so", all(any(r['beat id'] == k[0] and r['field'] == k[1] and r['rating'] == v[0] and r['finding'].startswith('hand reading') for r in dec) for k, v in P.HAND.items() if v[0]))
+check("second pass: hand readings never exceed medium and only the listed words are used", all(v[0] in ('medium', 'low', 'none') or (v[0] == 'high' and 'The Dude' in v[1]) for v in P.HAND.values() if v[0]))
 # the rules
 def ev(years="", ranges="", cen="", places="", note="Somewhere", page="Page (TV story)", src="Tardis Wiki (local dump)"):
     return [{"story": "S", "medium": "TV", "source": src, "page": page, "setting note": note, "years stated": years, "year ranges stated": ranges, "century ranges stated": cen, "places stated": places}]
@@ -76,7 +78,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1492, "place": 1936}   # rolling baseline recomputed on the integration base (origin/main fc9cb2d plus this batch's third-pass ratings: 39 fields newly rated); place figure includes the 7 retired-beat adjustment rows from PR 157
+BASE = {"date": 1493, "place": 1936}   # +1 date: The Dalek Generation date went rated to unknown in the pass 3 two-wiki audit (349 is a planet name). Rolling baseline recomputed on the integration base (origin/main fc9cb2d plus this batch's third-pass ratings: 39 fields newly rated); place figure includes the 7 retired-beat adjustment rows from PR 157
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)

@@ -68,6 +68,7 @@ HAND3 = {
  ('NOV-11-NSA16','place'): ('none', _D('setting page gives Dallas on 23 November 1963 and Semtis; our place is England, a different place'), 'wiki disagrees'),
 }
 HAND.update(HAND3)
+HAND[('NOV-11-NSA15','date')] = (None, 'two-wiki audit (23 Dec 2026): 349 is the planet Sunlight 349, not a year; neither wiki gives an in-story year, so the date is unknown again', 'skipped: no year on the page')   # corrects the earlier misread
 SETTING_NOTES = {
  '237a': 'TARDIS.wiki gives the main setting as London in the Year of the Slow Invasion with no calendar year; the 1890 it states is the Savoy Hotel side scene, not this beat',
  '237b': 'TARDIS.wiki gives the main setting as London in the Year of the Slow Invasion with no calendar year; the 1890 it states is the Savoy Hotel side scene, not this beat',
