@@ -25,7 +25,6 @@ AUDIT = {
 }
 HAND = {
  ('NOV-6-SB', 'place'): ('medium', 'Chas (sourced): Something Borrowed is set on the planet Koturia, the wedding venue; the official BBC news item (Richelle Mead named as Sixth Doctor ebook author) and the Penguin publisher page both name the planet; TARDIS.wiki (read 23 Dec 2026) also gives Koturia, a Las Vegas-style wedding world; our wording (a planet with a wedding palace) is consistent and less specific'),
- ('row654', 'place'): ('low', 'Private text: the Big Finish sample transcript of Project: Twilight (6 sample tracks only, counts only, nothing quoted): Bermondsey appears once and London once, both within 25 lines of a Doctor line; 2001 and Norway never appear in the sample; so Bermondsey in London is lightly supported, the year is not checked', 'exact label not supported'),
  ('row592', 'date'): ('low', 'Private text: the Big Finish sample transcript of Point of Entry (5 sample tracks only, counts only, nothing quoted): 1590 appears once, Marlowe twice and Faustus 4 times, all within 25 lines of a Doctor line; the year 1590 and the Marlowe period are supported, the summer is not checked'),
  ('row592', 'place'): ('low', 'Private text: the Big Finish sample transcript of Point of Entry (5 sample tracks only, counts only, nothing quoted): London appears 3 times and Marlowe twice, all within 25 lines of a Doctor line; London in 1590 is supported'),
  ('row741', 'place'): ('low', 'Private text: the Big Finish sample transcript of 100BC (6 sample tracks only, counts only, nothing quoted): Rome appears twice and Roman twice, all within 25 lines of a Doctor line, Republic once and 101 once; Rome is lightly supported, the year is not checked'),
@@ -79,7 +78,6 @@ HAND = {
  ('SS-8-TSB', 'place'): ('none', 'Wiki page already on file: Wessex in the 9th century; the stored place is a besieged colony planet.', 'wiki disagrees'),
  ('GAME-6-WAR', 'date'): ('none', 'Wiki page already on file: Quantain 2743 and Paris 1814; the stored date is about 3655 CE.', 'wiki disagrees'),
  ('GAME-6-WAR', 'place'): ('none', 'Wiki page already on file: Quantain and Paris; the stored place is deep space.', 'wiki disagrees'),
- ('NOV-6-GB01b', 'date'): ('low', 'Wiki page already on file gives the year 2056, matching our 2056 CE.'),
 }
 SETTING_NOTES = {
  'DEC-1-6TH': 'namesake: the wiki page Time of Your Life (novel) is a Virgin MA novel, not the Decalog short story',
