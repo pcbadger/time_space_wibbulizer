@@ -156,6 +156,12 @@
         "dateSource": "inferred: same year as the nearest later dated beat \"Lungbarrow\"",
         "bandBasis": "gazetteer_v1: Gallifrey: band 13 (build guide 3.2); median of the existing Gallifrey beats",
         "notes": "The Dude authorised these corrections 14 Dec 2026 (least-confidence 100 check)",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Celestial Intervention - A Gallifreyan Noir (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none",
         "datePrecision": "approximate",
@@ -170,8 +176,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (outside source (web))' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -559,10 +563,18 @@
         "dateSource": "interpolated between \"The Longest Story in the World\" and \"The Exiles\" in the master order",
         "newBeat": true,
         "mergedFootnoteFrom": "Fleeing Gallifrey (flashback in The Name of the Doctor)",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Eleventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Name of the Doctor (TV story) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Eleventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Name of the Doctor (TV story) names The Doctor's tomb, Trenzalore; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -577,11 +589,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 10,
       "storyId": "DW-00009"
@@ -614,10 +622,18 @@
         "dateSource": "interpolated between \"The Longest Story in the World\" and \"The Exiles\" in the master order",
         "newBeat": true,
         "mergedFootnoteFrom": "Fleeing Gallifrey (flashback in Time & Time Again)",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Seventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Time & Time Again (comic story) gives year(s) 1925, 1963, 1993 and century 197; our stored date is an inferred placeholder, not a story date, so it is not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Seventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Time & Time Again (comic story) names London, 1993; Gallifrey; Land of Fiction; Eden; Cranleigh Hall, 11 June 1925; Auderly House, 1970s; London, 1963; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -632,11 +648,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 11,
       "storyId": "DW-00010"
@@ -2488,10 +2500,18 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Quinnis\" and \"The Test of Time\" in the master order",
         "mergedFootnoteFrom": "The Little Things",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fourth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Little Things (short story) gives year(s) 1996, 1997; our stored date is an inferred placeholder, not a story date, so it is not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fourth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Little Things (short story) names St Albans, England, 16 December 1996 and 17 December 1997; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -2506,11 +2526,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 41,
       "storyId": "DW-00032"
@@ -2544,8 +2560,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Quinnis\" and \"The Test of Time\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fourth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Little Things (short story) gives year(s) 1996, 1997; our stored date is an inferred placeholder, not a story date, so it is not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fourth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Little Things (short story) names St Albans, England, 16 December 1996 and 17 December 1997; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
-          "v2.media"
+          "v2.media",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
@@ -2561,11 +2585,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 42,
       "storyId": "DW-00032"
@@ -6426,6 +6446,12 @@
         "newBeat": true,
         "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
         "notes": "wiki page \"Return to Marinus (audio story)\" (Tardis-20261214093326.xml rev 3855067); infobox doctor: First Doctor (Knights of the Round TARDIS){{!}}First Doctor",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Return to Marinus (audio story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Return to Marinus (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093326.xml rev 3855067; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Return to Marinus (audio story); text: none",
@@ -6441,8 +6467,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -8128,8 +8152,12 @@
         "notes": "removed beat NEW-1-152 (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion; location matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Twelfth Doctor / Third Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] A Stitch in Time (CC comic story) | A Stitch in Time (TVA comic story) gives year(s) 1872, 1938, 2006, 5000 and century 22, 51; our stored date is an inferred placeholder, not a story date, so it is not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
-          "y"
+          "y",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: A Stitch in Time (CC comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3842748; match: title+media",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -8146,8 +8174,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -10384,10 +10410,18 @@
         "dateSource": "interpolated between \"The Fifth Traveller\" and \"All I Want for Christmas\" in the master order",
         "newBeat": true,
         "mergedFootnoteFrom": "White Man's Burden",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fifth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] White Man's Burden (short story) gives year(s) 1877; our stored date is an inferred placeholder, not a story date, so it is not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fifth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] White Man's Burden (short story) names Pretoria, Transvaal, 10-12 April 1877; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -10402,11 +10436,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 168,
       "storyId": "DW-00138"
@@ -10439,8 +10469,12 @@
         "dateSource": "fan wiki | listing: White Man's Burden (short story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214101510.xml rev 3860443; match: title+media",
         "multiDoctorStory": true,
         "notes": "wiki page \"White Man's Burden (short story)\" (Tardis-categories-20261214101510.xml rev 3860443); infobox doctor: Fifth Doctor; provisional: page is for a different Doctor than this row (same title and media)",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fifth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] White Man's Burden (short story) names Pretoria, Transvaal, 10-12 April 1877; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
-          "v2.media"
+          "v2.media",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: White Man's Burden (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3860443; match: title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -10459,9 +10493,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Barbara Wright",
       "mainlineOrder": 169,
@@ -11629,8 +11661,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Pick of the Jokes (TVC 696; untitle\" and \"The Plotters\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
         "corrected": [
-          "title"
+          "title",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "monstersBasis": "scene (located in the wiki plot or the text); page: Untitled (TVC 696 comic story); text: none",
@@ -11647,11 +11687,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "mainlineOrder": 188,
@@ -17221,6 +17257,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Glass Princess\" and \"Day of the Tune / The Meddling of C\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Twelfth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Day of the Tune (comic story) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Twelfth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Day of the Tune (comic story) gives no setting place; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Day of the Tune (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3642982; match: title+media",
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
@@ -17236,11 +17282,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 278,
@@ -19045,11 +19087,19 @@
         "newBeat": true,
         "mergedFootnoteFrom": "Flashback",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Seventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Flashback (comic story) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Seventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Flashback (comic story) names Gallifrey, Rassilon Era; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
           "v2.mergedFootnoteFrom",
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeMove": 15,
         "interludeMove": "blank cast",
@@ -19068,11 +19118,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Time Lords",
       "mainlineOrder": 307,
@@ -19106,6 +19152,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Dr Who and the Daleks — Cards 26–50\" and \"Nightshade\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Seventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Flashback (comic story) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Seventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Flashback (comic story) names Gallifrey, Rassilon Era; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 16,
         "interludeMove": "blank cast",
         "sceneAnalysis": "story level (scene not located)",
@@ -19123,11 +19179,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Time Lords",
       "mainlineOrder": 308,
@@ -19219,6 +19271,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Longest Story in the World\" and \"The Exiles\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); One Virtue, and a Thousand Crimes (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); One Virtue, and a Thousand Crimes (short story) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 22,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -19234,11 +19296,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 310,
       "storyId": "DW-00241"
@@ -19249,8 +19307,8 @@
       "title": "The Five O'Clock Shadow",
       "doctor": "1st Doctor",
       "category": "short",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
+      "location": "Inside the TARDIS",
+      "y": -3.12,
       "year": 2413.0,
       "yearLabel": "~2413 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -19266,18 +19324,34 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026); class by the build guide, not assumed",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Frayed\" and \"The Sons of the Crab\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Five O'Clock Shadow (poem) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred place (Unknown location (inferred: 1st Doctor's) is replaced by Inside the TARDIS, y -3.12 (the TARDIS: band -3 (vortex and dimensions), median of the 33 beats already placed in the TARDIS); applied under the owner rulings \"wiki is better than placeholder\" (19:47), \"a century is a valid range; don't assume a planet is alien\" (20:28) and \"parallel universe is a valid band\" (20:29). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "locationBeforeCorrection": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 28,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 311,
         "timelineIndex": 1,
         "btId": "BT-000542",
@@ -19286,11 +19360,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 311,
       "storyId": "DW-00242"
@@ -19323,8 +19393,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Frayed\" and \"The Sons of the Crab\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
         "corrected": [
-          "v2.media"
+          "v2.media",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeMove": 29,
         "interludeMove": "blank cast",
@@ -19341,11 +19419,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 312,
       "storyId": "DW-00243"
@@ -19584,6 +19658,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Childhood Living\" and \"Seven to One\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 35,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -19599,11 +19683,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 316,
       "storyId": "DW-00247"
@@ -19637,6 +19717,12 @@
         "dateSource": "fan wiki | listing: The Doctor Who History Tour Number Nine (comic story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214100958.xml rev 3647552; match: title+media",
         "multiDoctorStory": true,
         "notes": "wiki page \"The Doctor Who History Tour Number Nine (comic story)\" (Tardis-categories-20261214100958.xml rev 3647552); infobox doctor: Sixth Doctor; provisional: page is for a different Doctor than this row (same title and media)",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Sixth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Doctor Who History Tour Number Nine (comic story) names Earth, various times; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 61,
         "interludeMove": "blank cast",
         "sceneAnalysis": "story level (scene not located)",
@@ -19655,9 +19741,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 317,
       "storyId": "DW-00248"
@@ -19691,10 +19775,18 @@
         "dateSource": "interpolated between \"The Test of Time\" and \"Time and Relative\" in the master order",
         "newBeat": true,
         "mergedFootnoteFrom": "Origins",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fugitive Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Origins (comic story) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Fugitive Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Origins (comic story) gives no setting place; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeMove": 62,
         "interludeMove": "blank cast",
@@ -19711,11 +19803,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 318,
       "storyId": "DW-00249"
@@ -19748,6 +19836,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Verge of Death\" and \"In-Between Times\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 87,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -19763,11 +19861,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 319,
       "storyId": "DW-00250"
@@ -19800,6 +19894,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Sensorites\" and \"The Transit of Venus\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Twelfth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Time Lord Letters (novel) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Twelfth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Time Lord Letters (novel) gives no setting place; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 103,
         "interludeMove": "blank cast",
         "sceneAnalysis": "story level (scene not located)",
@@ -19817,11 +19921,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Time Lords",
       "mainlineOrder": 320,
@@ -19855,6 +19955,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Sensorites\" and \"The Transit of Venus\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Eleventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Then and the Now (comic story) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Eleventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Then and the Now (comic story) gives no setting place; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 104,
         "interludeMove": "blank cast",
         "sceneAnalysis": "story level (scene not located)",
@@ -19871,11 +19981,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 321,
       "storyId": "DW-00252"
@@ -19908,6 +20014,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Hollow Crown\" and \"Farewell, Great Macedon\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Campaign (unreleased novel) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Campaign (unreleased novel) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 124,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -19923,11 +20039,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 322,
       "storyId": "DW-00253"
@@ -19959,6 +20071,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Home Again, Home Again\" and \"Out of Time\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Hour One (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Hour One (short story) names New Venice, Lesser Order of Oberon office, grey planet; New Venice,Lesser Order of Oberon office, grey planet; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 146,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -19975,11 +20097,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Judoon",
       "mainlineOrder": 323,
@@ -20116,10 +20234,10 @@
       "category": "novel",
       "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
       "y": -3.99,
-      "year": 2587.0,
-      "yearLabel": "~2587 (inferred, not a story date)",
+      "year": 1450.5,
+      "yearLabel": "1401 to 1500 (midpoint)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "inferred",
       "flags": [
         "novel",
         "massacre-interlude"
@@ -20134,12 +20252,32 @@
         "locationStatus": "inferred",
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Doctors Assemble!\" and \"Dr Who in the Spider's Web / Dr Who\" in the master order",
+        "dateSource": "Editor range midpoint",
+        "yearBeforeCorrection": "~2587 (inferred, not a story date)",
+        "yearFrom": 1401,
+        "yearTo": 1500,
+        "datePrecision": "range",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred date (~2587 (inferred, not a story date)) is replaced by the 15th century (TARDIS.wiki category \"Stories set in the 15th century\"; range 1401 to 1500, midpoint 1450.5); applied under the owner ruling \"wiki is better than placeholder\" (The Dude, 19:47). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Tlotoxl (short story) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 168,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 326,
@@ -20150,11 +20288,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 326,
       "storyId": "DW-00256"
@@ -20186,8 +20320,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Crusade\" and \"The Space Museum\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
         "corrected": [
-          "title"
+          "title",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeMove": 204,
         "interludeMove": "blank cast",
@@ -20204,11 +20346,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 327,
       "storyId": "DW-00257"
@@ -20382,6 +20520,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Upstairs\" and \"The Dalek Occupation of Winter\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Report on Term's Work (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Report on Term's Work (short story) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 248,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -20397,11 +20545,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 330,
       "storyId": "DW-00260"
@@ -20412,8 +20556,8 @@
       "title": "Gallifrey: A Rough Guide",
       "doctor": "1st Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
+      "location": "Gallifrey",
+      "y": 13.18,
       "year": 84.0,
       "yearLabel": "~84 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -20429,18 +20573,34 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026); class by the build guide, not assumed",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Planet of the Bunnoids\" and \"The Myth Makers\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Gallifrey: A Rough Guide (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred place (Unknown location (inferred: 1st Doctor's) is replaced by Gallifrey, y 13.18 (Gallifrey: band 13 (gazetteer)); applied under the owner rulings \"wiki is better than placeholder\" (19:47), \"a century is a valid range; don't assume a planet is alien\" (20:28) and \"parallel universe is a valid band\" (20:29). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "locationBeforeCorrection": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 260,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 331,
         "timelineIndex": 1,
@@ -20452,11 +20612,7 @@
         "classSources": {
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 331,
       "storyId": "DW-00261"
@@ -20489,6 +20645,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Daleks' Master Plan\" and \"The Daleks' Master Plan\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 267,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -20504,11 +20670,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 332,
       "storyId": "DW-00262"
@@ -20599,6 +20761,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Five Doctors\" and \"Something Borrowed, Something Blue\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); A Simple Truth (poem) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); A Simple Truth (poem) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 289,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -20614,11 +20786,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 334,
       "storyId": "DW-00264"
@@ -20651,6 +20819,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Five Doctors\" and \"Something Borrowed, Something Blue\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Twelfth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Full Stop (poem) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Twelfth Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] Full Stop (poem) gives no setting place; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 291,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -20667,11 +20845,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 335,
       "storyId": "DW-00265"
@@ -20682,8 +20856,8 @@
       "title": "The Cyber Files",
       "doctor": "1st Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
+      "location": "Gallifrey",
+      "y": 13.15,
       "year": 2023.0,
       "yearLabel": "~2023 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -20699,18 +20873,32 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026)",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Five Doctors\" and \"Something Borrowed, Something Blue\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Cyber Files (novel) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "locationBeforeCorrection": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred place (Unknown location (inferred: 1st Doctor's) is replaced by Gallifrey, band coordinate y 13.15 (median of 181 beats already placed at Gallifrey); applied under the owner ruling \"wiki is better than placeholder\" (The Dude, 19:47). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 292,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 336,
         "timelineIndex": 1,
@@ -20720,11 +20908,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 336,
       "storyId": "DW-00266"
@@ -20826,6 +21010,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Stormcage\" and \"The Lair of Zarbi Supremo\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Vardon Horse (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Vardon Horse (short story) names 34th Alpus-6th Belagaw, Xeriphas; Xeriphas; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 295,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -20841,11 +21035,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 338,
       "storyId": "DW-00267"
@@ -21054,8 +21244,8 @@
       "title": "The Equations of Dr Who",
       "doctor": "1st Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
+      "location": "Earth — place not named in the wiki setting field",
+      "y": 6.35,
       "year": 2204.0,
       "yearLabel": "~2204 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -21071,17 +21261,33 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026); class by the build guide, not assumed",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Fishmen of Kandalinga\" and \"The Glass Princess\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Equations of Dr Who (feature) | The Equations of Dr Who (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred place (Unknown location (inferred: 1st Doctor's) is replaced by Earth — place not named in the wiki setting field, y 6.35 (generic Earth: band 6, median of the 299 beats already placed on Earth in that band); applied under the owner rulings \"wiki is better than placeholder\" (19:47), \"a century is a valid range; don't assume a planet is alien\" (20:28) and \"parallel universe is a valid band\" (20:29). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "locationBeforeCorrection": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 299,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 342,
         "timelineIndex": 1,
         "btId": "BT-000633",
@@ -21090,11 +21296,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 342,
       "storyId": "DW-00271"
@@ -21126,6 +21328,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Fishmen of Kandalinga\" and \"The Glass Princess\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Who is Dr Who? (feature) | Who is Dr Who? (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Who is Dr Who? (feature) | Who is Dr Who? (short story) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 300,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -21141,11 +21353,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 343,
       "storyId": "DW-00272"
@@ -21179,10 +21387,18 @@
         "dateSource": "interpolated between \"The Fishmen of Kandalinga\" and \"The Glass Princess\" in the master order",
         "newBeat": true,
         "mergedFootnoteFrom": "The Thousand Years of Christmas",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Third Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Thousand Years of Christmas (short story) gives no in-universe date; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Third Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Thousand Years of Christmas (short story) names Estringokl; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeMove": 302,
         "interludeMove": "blank cast",
@@ -21199,11 +21415,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 344,
       "storyId": "DW-00273"
@@ -22094,6 +22306,12 @@
         "dateSource": "interpolated between \"On the Web Planet\" and \"The Gyros\" in the master order",
         "bandBasis": "same place as 2 sourced beat(s) already placed (median y of the main band; 2 of 2 in that band)",
         "notes": "wiki page \"The Gyros Injustice (comic story)\" (Tardis-categories-20261214100958.xml rev 3789207); infobox doctor: First Doctor",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Gyros Injustice (comic story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "masterOrderBeforeMove": 316,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -22109,8 +22327,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -22145,6 +22361,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"On the Web Planet\" and \"The Gyros\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 317,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -22160,11 +22386,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 359,
       "storyId": "DW-00282"
@@ -22614,8 +22836,8 @@
       "title": "Time in Reverse",
       "doctor": "1st Doctor",
       "category": "comic",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
+      "location": "Earth — an unnamed nation",
+      "y": 6.35,
       "year": 1950.5,
       "yearLabel": "1901 to 2000 (midpoint)",
       "locationConfidence": "inferred",
@@ -22631,14 +22853,17 @@
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026); class by the build guide, not assumed",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "researched: one wiki page",
         "dateSource": "Tardis Wiki infobox setting \"An unnamed nation, Earth, the 20th century\" (century only; one wiki checked); entered as a range (The Dude 21 Dec 2026)",
         "yearFrom": 1901,
         "yearTo": 2000,
         "datePrecision": "range",
         "dateBeforeCorrection": "1970.0 ~1970 (inferred, not a story date) (interpolated)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred place (Unknown location (inferred: 1st Doctor's) is replaced by Earth — an unnamed nation, y 6.35 (generic Earth: band 6, median of the 299 beats already placed on Earth in that band); applied under the owner rulings \"wiki is better than placeholder\" (19:47), \"a century is a valid range; don't assume a planet is alien\" (20:28) and \"parallel universe is a valid band\" (20:29). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "locationBeforeCorrection": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -22648,14 +22873,21 @@
           "v2.yearFrom",
           "v2.yearTo",
           "v2.datePrecision",
-          "v2.dateBeforeCorrection"
+          "v2.dateBeforeCorrection",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeMove": 323,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 367,
         "timelineIndex": 1,
         "btId": "BT-000660",
@@ -22666,9 +22898,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 367,
       "storyId": "DW-00289"
@@ -23077,6 +23307,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Enter: The Go-Ray\" and \"Dr. Who Meets the Frog People\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Shark Bait (TVC comic story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Shark Bait (TVC comic story) names Unnamed planet; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 330,
         "interludeMove": "blank cast",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -23093,11 +23333,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 374,
       "storyId": "DW-00295"
@@ -23321,6 +23557,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"A Christmas Story\" and \"In Search of the Didus\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Didus Expedition (comic story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Didus Expedition (comic story) names An unnamed planet; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 333,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -23336,11 +23582,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 378,
       "storyId": "DW-00298"
@@ -23433,8 +23675,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"In Search of the Didus\" and \"Space-Station Z-7\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
         "corrected": [
-          "title"
+          "title",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "masterOrderBeforeMove": 337,
         "interludeMove": "blank cast",
@@ -23451,11 +23701,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 380,
       "storyId": "DW-00300"
@@ -24039,6 +24285,12 @@
         "dateSource": "interpolated between \"The Underwater Robot\" and \"Deadly Cargo\" in the master order",
         "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
         "notes": "wiki page \"Deadly Vessel (comic story)\" (Tardis-categories-20261214100958.xml rev 3847511); infobox doctor: First Doctor",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Deadly Vessel (comic story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "masterOrderBeforeMove": 347,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -24054,8 +24306,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -24089,6 +24339,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Underwater Robot\" and \"Deadly Cargo\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Kingdom of the Animals (comic story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Kingdom of the Animals (comic story) names Unnamed planet; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 348,
         "interludeMove": "blank cast",
         "sceneAnalysis": "whole story",
@@ -24104,11 +24364,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 391,
       "storyId": "DW-00311"
@@ -25653,6 +25909,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"iNtRUsioNs\" and \"The Lost Dimension\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); no page found under this title (TARDIS.wiki API reported the title missing for the suffixes tried; no Tardis Wiki dump page); the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 375,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -25671,11 +25937,7 @@
         "classSources": {
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 414,
       "storyId": "DW-00333"
@@ -25707,6 +25969,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"iNtRUsioNs\" and \"The Lost Dimension\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); From Eternity (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); From Eternity (short story) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 377,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
@@ -25722,11 +25994,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 415,
       "storyId": "DW-00334"
@@ -26215,6 +26483,8 @@
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: end of the Time War, 4063 (The Moment, Day of the Doctor)",
         "mergedFootnoteFrom": "The Day of the Doctor (1st Doctor)",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Eleventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Day of the Doctor (TV story) | The Day of the Doctor (novelisation) gives year(s) 1562, 2013; our stored label 4063 CE (the last day of the Time War: The Moment, Gallifrey is not a year the page states; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "year",
           "yearLabel",
@@ -26223,7 +26493,9 @@
           "v2.dateSource",
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "masterOrderBeforeMove": 309,
         "interludeMove": "blank cast",
@@ -26245,8 +26517,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -26297,6 +26567,8 @@
         "dateSource": "The Dude ruling 16 Dec 2026: end of the Time War, 4063 (The Moment, Day of the Doctor)",
         "multiDoctorStory": true,
         "sceneLabel": "1st Doctor",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); [the page lists Eleventh Doctor, while this beat sits in the First Doctor file: a cameo or flashback portion, or misfiled?] The Day of the Doctor (TV story) | The Day of the Doctor (novelisation) gives year(s) 1562, 2013; our stored label 4063 CE (the last day of the Time War: The Moment, Gallifrey is not a year the page states; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "year",
           "yearLabel",
@@ -26304,7 +26576,9 @@
           "v2.dateStatus",
           "v2.dateSource",
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Day of the Doctor (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3859996; match: title+media",
         "masterOrderBeforeMove": 310,
@@ -26326,8 +26600,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -26404,10 +26676,10 @@
       "title": "Cybermen: Status Update",
       "doctor": "1st Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
-      "year": 2455.0,
-      "yearLabel": "~2455 (inferred, not a story date)",
+      "location": "Tiestus — a 22nd-century human colony",
+      "y": 11.58,
+      "year": 2114.5,
+      "yearLabel": "2114 CE (TARDIS.wiki infobox setting \"Tiestus, July 2114\")",
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
@@ -26421,19 +26693,40 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
+        "locationStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026); class by the build guide, not assumed",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026)",
         "dateSource": "interpolated between \"The Dream\" and \"The War to End All Wars\" in the master order",
         "multiDoctorStory": true,
+        "yearBeforeCorrection": "~2455 (inferred, not a story date)",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred date (~2455 (inferred, not a story date)) is replaced by 2114 CE (TARDIS.wiki infobox setting \"Tiestus, July 2114\"); applied under the owner ruling \"wiki is better than placeholder\" (The Dude, 19:47). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred place (Unknown location (inferred: 1st Doctor's) is replaced by Tiestus — a 22nd-century human colony, y 11.58 (human colony (TARDIS.wiki page for Tiestus: a 22nd-century human colony): human, band 11, name-hash fraction); applied under the owner rulings \"wiki is better than placeholder\" (19:47), \"a century is a valid range; don't assume a planet is alien\" (20:28) and \"parallel universe is a valid band\" (20:29). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "locationBeforeCorrection": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "masterOrderBeforeMove": 429,
         "interludeMove": "blank cast",
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none",
-        "datePrecision": "approximate",
+        "datePrecision": "month",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 427,
         "timelineIndex": 1,
@@ -26443,11 +26736,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Cybermen",
       "mainlineOrder": 427,
@@ -27727,12 +28016,12 @@
       "title": "Death to the Doctor!",
       "doctor": "1st Doctor",
       "category": "comic",
-      "location": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
-      "y": -3.99,
-      "year": 1890.0,
-      "yearLabel": "~1890 (inferred, not a story date)",
+      "location": "Truro, Cornwall, England — Research Base Truro",
+      "y": 2.0,
+      "year": 2000.5,
+      "yearLabel": "1901 to 2100 (midpoint)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "inferred",
       "flags": [
         "comic"
       ],
@@ -27743,22 +28032,46 @@
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "wiki: owner ruling \"wiki is better than placeholder\" (The Dude 23 Dec 2026)",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Mother Russia\" and \"This Sporting Life\" in the master order",
+        "dateSource": "Editor range midpoint",
         "newBeat": true,
         "mergedFootnoteFrom": "Death to the Doctor!",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred date (~1890 (inferred, not a story date)) is replaced by the 20th and 21st centuries (TARDIS.wiki centuries 20 and 21 stated on the page; range 1901 to 2100, midpoint 2000.5); applied under the owner rulings \"wiki is better than placeholder\" (19:47), \"a century is a valid range; don't assume a planet is alien\" (20:28) and \"parallel universe is a valid band\" (20:29). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "locationBeforeCorrection": "Unknown location (inferred: 1st Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (one source family, so low is the most it can give); the stored inferred place (Unknown location (inferred: 1st Doctor's) is replaced by Truro, Cornwall, England — Research Base Truro, band coordinate y 2.0 (median of 30 beats already placed at England); applied under the owner ruling \"wiki is better than placeholder\" (The Dude, 19:47). The earlier value is kept in the before-correction field. Step: none sweep (wikis).",
+        "yearBeforeCorrection": "~1890 (inferred, not a story date)",
+        "yearFrom": 1901,
+        "yearTo": 2100,
+        "datePrecision": "range",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
         "timelineBase": 448,
         "timelineIndex": 1,
         "btId": "BT-000822",
@@ -27767,11 +28080,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 448,
       "storyId": "DW-00359"
@@ -28053,10 +28362,18 @@
         "dateSource": "interpolated between \"The Golden Door\" and \"64 Carlysle Street\" in the master order",
         "notes": "removed beat AUD-1-091 (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion",
         "mergedFootnoteFrom": "Tales from the Vault",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Tales from the Vault (audio story) gives year(s) 1900, 2002, 2011 and century 196, 197; our stored date is an inferred placeholder, not a story date, so it is not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Tales from the Vault (audio story) names The Vault, Gateshead, England, 2011; England, the 1960s; England, the 1970s; Kensington, 2002; South Africa, 1900; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -28071,11 +28388,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 453,
       "storyId": "DW-00363"
@@ -28108,6 +28421,16 @@
         "dateSource": "interpolated between \"The Golden Door\" and \"64 Carlysle Street\" in the master order",
         "notes": "removed beat AUD-1-091 (ruled: split) not carried as a source; this is a new staged beat, research record only; disposition reconciliation and scene evidence needed before promotion",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Tales from the Vault (audio story) gives year(s) 1900, 2002, 2011 and century 196, 197; our stored date is an inferred placeholder, not a story date, so it is not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); Tales from the Vault (audio story) names The Vault, Gateshead, England, 2011; England, the 1960s; England, the 1970s; Kensington, 2002; South Africa, 1900; our stored place is an inferred placeholder, not supported; the stored value was not changed. Flagged: listed as a question for The Dude (separate PR). Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -28122,11 +28445,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 454,
       "storyId": "DW-00363"
@@ -29370,6 +29689,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Fugitive of the Daleks\" and \"The Living Darkness\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Answer's at the End (short story) gives no in-universe date; the stored value was not changed. Step: none sweep (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and the Tardis Wiki local dump (rated none); The Answer's at the End (short story) gives no setting place; the stored value was not changed. Step: none sweep (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -29383,11 +29712,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 475,
       "storyId": "DW-00377"
