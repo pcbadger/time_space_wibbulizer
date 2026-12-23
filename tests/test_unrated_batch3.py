@@ -53,7 +53,9 @@ check("one rating row and one note row per rated decision", len(reasons) == 2 * 
 # rerun: nothing new to apply
 again = P.run()
 check("rerunning the method on the data finds nothing more to rate", all(not r[5] for r in again), [r[0] for r in again if r[5]][:5])
-check("every skipped decision still open in the data is still open in the rerun (later batches may rate others)", {(r["beat id"], r["field"]) for r in skipped if live(r)} <= {(r[0], r[3]) for r in again})
+# PR 160 (The Dude, 23 Dec 2026) moved two beats this batch had skipped out of the Third Doctor's file (the Sky Ray Daleks strip to the Second Doctor, The Dalek Revenge to the Fourth); the rerun covers only this Doctor's file, so they are excluded here and belong to those Doctors' batches
+MOVED_AWAY = {"COM-3-SKYRAY", "COM-3-TVA07"}
+check("every skipped decision still open in the data is still open in the rerun (later batches may rate others; beats moved to another Doctor by PR 160 are left to that Doctor's batch)", {(r["beat id"], r["field"]) for r in skipped if live(r) and r["beat id"] not in MOVED_AWAY} <= {(r[0], r[3]) for r in again} and all(B[i]["doctor"] != "3rd Doctor" for i in MOVED_AWAY if i in B))
 check("second pass: every hand reading is a rated decision, and says so", all(any(r['beat id'] == k[0] and r['field'] == k[1] and r['rating'] == v[0] and r['finding'].startswith('hand reading') for r in dec) for k, v in P.HAND.items()))
 check("second pass: hand readings never exceed medium and only the listed words are used", all(v[0] in ('medium', 'low', 'none') or (v[0] == 'high' and 'The Dude' in v[1]) for v in P.HAND.values()))
 # the rules
