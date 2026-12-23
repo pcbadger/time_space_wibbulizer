@@ -107,20 +107,31 @@ import hashlib
 sys.path.insert(0, os.path.join(ROOT, 'exchanges', 'all_doctors_first_pass', 'eyespider', 'scripts'))
 EXTRA_EARTH = {'iceland': (64.9, -18.6, 'europe'), 'switzerland': (46.8, 8.2, 'europe'), 'australia': (-25.0, 134.0, 'world'), 'las vegas': (36.17, -115.14, 'world'), 'hong kong': (22.3, 114.17, 'world'), 'arizona': (34.3, -111.7, 'world'),
                'tenochtitlan': (19.43, -99.13, 'world'), 'samsø': (55.87, 10.6, 'europe'), 'carcassonne': (43.21, 2.35, 'europe'), 'mortlake': (51.47, -0.27, 'london'), 'new zealand': (-41.0, 174.0, 'world'), 'grand canyon': (36.1, -112.1, 'world'),
-               'irish sea': (53.5, -5.0, 'uk'), 'north devon': (51.05, -4.0, 'england'), 'los angeles': (34.05, -118.24, 'world'), 'france': (46.6, 2.5, 'europe'), 'denmark': (56.0, 10.0, 'europe'), 'germany': (51.0, 10.0, 'europe')}
+               'irish sea': (53.5, -5.0, 'uk'), 'north devon': (51.05, -4.0, 'england'), 'los angeles': (34.05, -118.24, 'world'), 'france': (46.6, 2.5, 'europe'), 'denmark': (56.0, 10.0, 'europe'), 'germany': (51.0, 10.0, 'europe'), 'united states of america': (39.8, -98.6, 'world'), 'usa': (39.8, -98.6, 'world'), 'california': (36.8, -119.4, 'world')}
 GENERIC = re.compile(r'\b(planet|station|prison|ship|space|base|fairground|house|school|college|bed|city|museum|cruiser|asteroid|world|foundation|institute|archipelago|republic|vault|matrix|toyroom|arcade|gardens|camp|skull|unnamed|mobile|transmission|freefall|waxworks|forest|institution|laboratory|colony|moon|ruins|heaven|sheol)\b', re.I)
 def frac_hash(name, lo=0.1, hi=0.84):
     h = int(hashlib.sha1(name.lower().encode()).hexdigest()[:6], 16) / 0xFFFFFF
     return round(lo + h * (hi - lo), 2)
-def classify_extra(q):
-    """A single clear name not in the gazetteer -> (band, y, basis) or None."""
+TARDIS_TOKENS = {"doctor's tardis", 'tardis', 'space-time visualiser', 'space-time visualizer'}
+HUMAN_EVID = re.compile(r'colonists?\b|human colony|colonised by humans|earth colony|human settlers|human settlement|settled by humans', re.I)
+def story_text(b):
+    """Text of the story's Tardis Wiki dump page (read in code only; never printed or committed)."""
+    PG, nk = dump_pages(); t = re.sub(r'\s*[\[\(].*', '', b['title']); med = b['v2'].get('media') or ''
+    c = [p for p in PG.get(nk(t), []) if mclass(p['medium']) == mclass(med) and (6 in p['doctors'] or not p['doctors'])] or [p for p in PG.get(nk(t), []) if mclass(p['medium']) == mclass(med)]
+    if not c: return []
+    return [str(x[1]) for x in c[0].get('paras', [])] + [str(c[0].get('blurb', ''))]
+def classify_extra(q, b=None):
+    """A single clear name not in the gazetteer -> (band, y, basis) or None. The Dude, 23 Dec 2026 20:28: a world we do not recognise is NOT assumed alien. A name that is not in the planets list or the wiki planet clues is classed only on the guide's evidence rules (human: the story page says the people are human colonists); otherwise it stays unclassified (None)."""
     k = re.sub(r'^the ', '', q.lower())
-    if k in ("doctor's tardis", 'tardis'): return (-3, -3.0, 'the TARDIS (Vortex band, as the other inside-the-TARDIS beats)')
+    if k in TARDIS_TOKENS: return (-3, -3.0, 'the TARDIS (Vortex band, as the other inside-the-TARDIS beats)')
+    if k == 'earth': return (6, 6.5, 'Earth with no place named: band 6 (Global Earth), middle of the band')
+    if re.search(r'parallel (universe|earth|world)|alternate (universe|earth)', q, re.I): return (-1, round(-1 - frac_hash(k), 2), 'parallel Earth: band -1 (build guide 3.2.1), name-hash fraction')
     if k in EXTRA_EARTH:
         from gazetteer import place_earth
-        la, lo, reg = EXTRA_EARTH[k]; b, y, basis = place_earth(q, la, lo, reg); return (b, y, basis)
+        la, lo, reg = EXTRA_EARTH[k]; bb, y, basis = place_earth(q, la, lo, reg); return (bb, y, basis)
     if GENERIC.search(q) or re.search(r'\d', q) or len(q.split()) > 3 or q.lower().startswith(('earth', 'london')): return None
-    return (12, round(12 + frac_hash(k), 2), 'a named world not in the gazetteer: band 12 (unknown space; no human/alien call made), name-hash fraction')
+    if b is not None and re.search(r'\b(planet|world|colony|moon|settlement|asteroid)\b', ' '.join(x for x in story_text(b) if q.lower() in x.lower()), re.I) and any(q.lower() in x.lower() and HUMAN_EVID.search(x) and re.search(r'\bhumans?\b|\bEarth\b', x) for x in story_text(b)): return (11, round(11 + frac_hash(k), 2), 'class human: the story page describes human colonists (guide evidence rule 1), band 11, name-hash fraction')
+    return None
 def is_placeholder_place(b): return (b.get('location') or '').lower().startswith('unknown location (inferred')
 def is_placeholder_date(b): return b['v2'].get('dateStatus') in ('interpolated', 'inferred') or '(inferred, not a story date)' in (b.get('yearLabel') or '')
 def place_override(b, rows):
@@ -135,13 +146,17 @@ def place_override(b, rows):
         if k in G: hits.append((q, G[k]))
         elif q.lower() in G: hits.append((q, G[q.lower()]))
     multi_raw = bool(re.search(r'\band\b|&|;', have[0]['setting note']))
-    if not hits and len(parts) == 1 and not multi_raw:
-        extra = classify_extra(parts[0])
+    if not hits and len(parts) == 1:
+        extra = classify_extra(parts[0], b)
+    elif not hits and parts and all(re.sub(r'^the ', '', q.lower()) in TARDIS_TOKENS for q in parts):
+        extra = classify_extra(parts[0], b)
     elif not hits and len(parts) == 2 and not multi_raw:   # a sub-location followed by a parent place in the EXTRA_EARTH list
-        e2 = classify_extra(parts[1]) if re.sub(r'^the ', '', parts[1].lower()) in EXTRA_EARTH else None
+        e2 = classify_extra(parts[1], b) if re.sub(r'^the ', '', parts[1].lower()) in EXTRA_EARTH else None
         if e2: extra = e2
     if extra:
-        loc = ', '.join(parts[:2]); return (loc, extra[1], 'low', 'wiki setting names %s (%s)' % (loc, extra[2])), None, None
+        loc = ', '.join(parts[:2])
+        if loc.lower() == 'earth': loc = 'Earth \u2014 place not named in the wiki setting field'
+        return (loc, extra[1], 'low', 'wiki setting names %s (%s)' % (loc, extra[2])), None, None
     if not hits: return None, 'wiki names %s: not one clear named place, so its band and y need a ruling' % ', '.join(parts[:4]), ', '.join(parts[:4])
     ok = len(hits) == len(parts) or (len(parts) == 2 and len(hits) == 1 and hits[0][0] == parts[1])   # every named place is in the gazetteer, or a sub-location followed by its parent place
     if not ok or len({h[1][0] for h in hits}) > 1 or any(q.lower() in ('earth', 'the big bang', 'post-war universe') for q in parts): return None, 'wiki names several or mixed places (%s), so the band needs a ruling' % ', '.join(parts[:4]), ', '.join(parts[:4])
