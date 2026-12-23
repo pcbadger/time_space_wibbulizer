@@ -43,6 +43,8 @@ HAND = {
  ('NOV-10-NSA24', 'date'): ('medium', "TARDIS.wiki: The Story of Martha (short story) page gives 2008 and 2009, 'The Year That Never Was'; our label 2009 is one of the two years"),
  ('NOV-10-NSA24', 'place'): ('medium', "TARDIS.wiki: The Story of Martha (short story) page names Earth, with England, France, Turkey (Izmir) and Japan, which fits our label (Martha Jones's global journey)"),
  ('GAME-10-RTE', 'place'): ('medium', "TARDIS.wiki: the Return to Earth (video game) page names the SS Lucy Gray, a colony ship in the asteroid belt near Jupiter; our label's ship is the same. The page gives the Eleventh Doctor with Amy Pond, not the Tenth Doctor, and the beat is in the Tenth Doctor's file"),
+ ('row1054', 'place'): ('medium', "Chas (sourced): The Taste of Death, Big Finish synopsis (Chas, round 22 Dec 2026; locator in his comment): the story is set on MXQ1, a resort planet; our wording names MXQ1 (resort planet)."),
+ ('NOV-10-QR01', 'place'): ('medium', "Chas (sourced): I Am a Dalek, Penguin publisher page (Chas, round 22 Dec 2026; locator in his comment): a village on the south coast of England; our wording names a coastal town in England."),
 }
 SETTING_NOTES = {}
 CANT_FIND = set()
