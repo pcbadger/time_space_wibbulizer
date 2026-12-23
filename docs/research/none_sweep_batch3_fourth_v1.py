@@ -115,6 +115,42 @@ def place_placeholder(b):
     return loc.startswith('unknown location') or 'inferred' in loc or 'placeholder' in loc
 
 GZ = {r['place'].strip().lower(): (float(r['band']), float(r['y'])) for r in csv.DictReader(open(D + 'gazetteer_v1.csv', encoding='utf-8-sig'))}
+
+# Follow-up rulings (The Dude, 23 Dec 2026): 20:28 "Don't assume a planet is alien just because you don't recognise it. There are tests."; 20:29 "parallel universe is a valid band".
+# The tests are in docs/build_guide_general.md 3.2.1 (evidence for human / alien) and 3.1 ("Assume people are human unless the evidence says otherwise"); the dump pages hold only an infobox line, so a planet with no alien evidence is human (band 11).
+import zlib
+def yfor(band, key):
+    f = zlib.crc32(key.encode('utf-8')) % 80 / 100.0
+    return round(band + 0.1 + f, 3) if band >= 0 else round(band - 0.1 - f, 3)
+EARTH = {  # beat id: (place text, band)
+ 'P31-1210': ('Papua New Guinea', 6), 'P31-0643': ('UNIT HQ, United Kingdom', 4), 'row167': ('Ongud', 6), 'CM03-0091': ('Station 5, Yorkshire, England', 3), 'row137': ('Ravencliff, Kent, England', 2),
+ 'P31-0996': ('Callahuanca', 6), 'row147': ('Calcutta, India', 6), 'row152': ('SS Maycrest, Atlantic Ocean', 6), 'P31-1238': ('Charing Cross Road, London', 1), 'P31-1202': ('Israel', 6),
+ 'V2-FOURTH-0298': ('London, England (Victorian era)', 1), 'row1739': ('New York, United States', 6), 'row143': ('England', 3), 'CM03-0114': ('Bayscroft, England', 3), 'row121': ('Newstead Abbey, England', 3),
+ 'P31-0924': ('St Albans, England', 2), 'P31-1025': ('West Berlin, Germany', 5), 'V2-FOURTH-0619': ('Post office, Ganymede', 10), 'V2-FOURTH-0756': ('United States of America', 6),
+ 'P31-1005': ('Maine, United States', 6), 'P31-1017': ('Cape Helles, Gallipoli, Turkey', 5), 'P31-0690': ('England', 3),
+ 'P31-1792': ('Memory TARDIS', -3), 'V2-FOURTH-0615': ("The Doctor's TARDIS, outside the Universe", -3),
+ 'row126': ('Purgatory 12, E-Space', -2), 'row129': ("The Engineer's planet ship, E-Space", -2), 'P31-0820': ('The Structure, E-Space', -2)}
+PLANET = {  # beat id: (planet, class, why)
+ 'P31-0636': 'Lexoptera', 'P31-0636/r145Four': 'Lexoptera', 'P31-0638': 'Tyrano', 'row166': 'Gakoria', 'CM04-0011': 'Skarol', 'P31-0641': 'Peugross', 'CM04-0013': 'Metalupiter', 'CM04-0014': 'Vona', 'row1469': 'Systalzyn',
+ 'row1346': 'Muir', 'P31-0648': 'Tantalogus', 'V2-FOURTH-0278': 'Shem', 'row1671': 'Shem', 'P31-0649': 'Pendor', 'CM04-0017': 'Zorka', 'row113': 'Chaldera', 'row157': 'Kaerula', 'V2-FOURTH-0381': 'Kaerula', 'row158': 'Kaerula',
+ 'CM04-0018': 'Xaboi', 'P31-0651': 'Zed', 'P31-0652': 'Valeria', 'P31-0654': 'Vandelan', 'V2-FOURTH-0639': 'Koblos', 'V2-FOURTH-0640': 'Neto', 'V2-FOURTH-0656': 'Deneb III', 'P31-0658': 'Xiter',
+ 'V2-FOURTH-0548': 'Vyga III', 'V2-FOURTH-0698': 'Karn', 'P31-0639': 'Zotto'}
+ALIEN_BY_EVIDENCE = {'P31-0639': 'the setting is another galaxy (the Zaurus galaxy): alien by evidence rule 2'}
+def override(bid, field, pageset):
+    """-> (location text, y, key, basis) for a held place, or None"""
+    if field != 'place': return None
+    if bid in EARTH:
+        t, band = EARTH[bid]
+        if band == -2: return (t, -2.5, 'e-space', 'pocket universe band -2 (E-Space, y -2.5 as in the build guide)')
+        if band == -3: return (t, yfor(-3, t), t.lower(), 'vortex and dimensions band -3 (TARDIS-only setting)')
+        return (t, yfor(band, t), t.lower(), 'Earth/solar-system band %d from the wiki wording (docs/build_guide_general.md spatial bands)' % band)
+    if bid in PLANET:
+        pl = PLANET[bid]; k = pl.lower().replace(' iii', ' 3').replace(' ii', ' 2').replace(' iv', ' 4')
+        if k in GZ: band, y = GZ[k]; return ('%s (%s planet)' % (pl, 'human' if band == 11 else 'alien'), y, k, 'planets list / gazetteer: band %d' % int(band))
+        if bid in ALIEN_BY_EVIDENCE: return ('%s (alien planet)' % pl, yfor(12, pl), k, 'band 12: ' + ALIEN_BY_EVIDENCE[bid])
+        return ('%s (human planet by default)' % pl, yfor(11, pl), k, 'band 11: no alien evidence on the page (guide 3.2.1 tests), so the planet is human by default (guide 3.1 "assume people are human unless the evidence says otherwise")')
+    return None
+
 ACTIONS = {}
 OWNER = 'Owner ruling (The Dude, 23 Dec 2026 19:47): wiki is better than placeholder'
 
@@ -130,12 +166,23 @@ def place_proposal(text, multi=False, note=''):
     return None
 
 def date_proposal(r):
-    """an unambiguous single year, decade or century from the dump setting field: ('year', Y) or ('range', a, b) or None"""
-    if not r or re.search(r';|\band\b|&|/', r['setting note']) or re.search(r'\d{5,}|\b(post|pre|before|after|around|circa|approx\w*|early|late|mid|c)\b|\bc\.', r['setting note'], re.I): return None
-    ys = [x for x in r['years stated'].split(';') if x]; rg = [x for x in r['year ranges stated'].split(';') if x]; cn = [x for x in r['century ranges stated'].split(';') if x]
-    if len(ys) == 1 and not rg and not cn: return ('year', int(ys[0])) if abs(int(ys[0])) <= 9999 else None
-    if not ys and len(rg) + len(cn) == 1:
-        a, b = [int(x) for x in re.fullmatch(r'(-?\d+)-(-?\d+)', (rg + cn)[0]).groups()]; return ('range', a, b)
+    """an unambiguous single year, two consecutive years, decade or century from the dump setting field: ('year', Y) or ('range', a, b) or None.
+    Follow-up (The Dude, 23 Dec 2026 20:28: "A century is a valid range"): a century is a range (early = first half, late = second half, mid = middle half, as in wiki_century_ranges_v1.py)."""
+    if not r: return None
+    note = r['setting note']
+    if re.search(r';|&|prehistor|\bfuture\b|\bpast\b|\b(post|pre|before|after|around|circa|approx\w*)\b', note, re.I): return None
+    ys = [x for x in r['years stated'].split(';') if x]; rg = [x for x in r['year ranges stated'].split(';') if x]; cn = sorted({x for x in r['century ranges stated'].split(';') if x})
+    if ys and any(abs(int(y)) > 9999 for y in ys): return None
+    if len(ys) == 1 and not rg and not cn: return ('year', int(ys[0]))
+    if len(ys) == 2 and not rg and not cn and abs(int(ys[0]) - int(ys[1])) == 1: return ('range', min(int(ys[0]), int(ys[1])), max(int(ys[0]), int(ys[1])))
+    if not ys and not cn and len(rg) == 1:
+        a, b = [int(x) for x in re.fullmatch(r'(-?\d+)-(-?\d+)', rg[0]).groups()]; return ('range', a, b)
+    if not ys and not rg and len(cn) == 1:
+        a, b = [int(x) for x in re.fullmatch(r'(-?\d+)-(-?\d+)', cn[0]).groups()]
+        if re.search(r'\bearly\b', note, re.I): return ('range', a, a + 49)
+        if re.search(r'\blate\b', note, re.I): return ('range', a + 50, b)
+        if re.search(r'\bmid\b', note, re.I): return ('range', a + 25, b - 25)
+        return ('range', a, b)
     return None
 
 def load_evidence():
@@ -171,6 +218,12 @@ def run():
         stored = b['yearLabel'] if field == 'date' else b['location']
         ph = date_placeholder(b) if field == 'date' else place_placeholder(b)
         pg = r['page'] if r else ''
+        ov = override(b['id'], field, None) if ph else None
+        if ov:
+            ACTIONS[(b['id'], field)] = (ov, 'Tardis Wiki (local dump) setting' + ('' if r else ' / TARDIS.wiki page'))
+            pgx = pg or (h[1] if h else '')
+            why = 'the stored value was an inferred placeholder; the wiki gives the setting "%s"; applied under the owner rulings (wiki is better than placeholder, 19:47; century/planet/parallel rulings, 20:28 and 20:29): %s; rated low (one source family)' % (ov[0], ov[3])
+            out.append([b['id'], b['title'], med, field, stored[:90], 'low', DUMP + ' (setting field); one source family', pgx, why, '', 'The Dude (owner ruling, 19:47 and 20:28)']); continue
         # a dump page that belongs to another Doctor was already excluded when the evidence was built; a TARDIS.wiki 'other' page is a title clash or a misfiled story
         if h and h[0] == 'other':
             rating, src, why = 'none', TW, h[2] + '; no setting can be taken from it for this beat'
@@ -245,7 +298,7 @@ def apply(out):
                 drop.setdefault(bid, set()).update({'year-placeholder', 'year-inferred'})
                 extra = ' The placeholder date "%s" is replaced by "%s" (kept in v2.dateBeforeCorrection).' % (b['yearLabel'], new)
             else:
-                loc, y, key = pr; newloc = '%s (Tardis Wiki setting)' % loc
+                loc, y, key = pr[:3]; newloc = '%s (Tardis Wiki setting)' % loc
                 corr += [[bid, 'location', json.dumps(newloc), reason], [bid, 'y', json.dumps(y), reason], [bid, 'v2.locationBeforeCorrection', json.dumps(b['location']), reason], [bid, 'locationConfidence', json.dumps('low'), reason],
                          [bid, 'v2.locationStatus', json.dumps('sourced: Tardis Wiki setting (one source family)'), reason], [bid, 'v2.locationSource', json.dumps('%s; replaces the inferred placeholder; y from the gazetteer (%s)' % (srcdesc, key)), reason]]
                 drop.setdefault(bid, set()).update({'placeholder-location', 'transit-default-unverified'})
