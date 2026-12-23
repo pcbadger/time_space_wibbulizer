@@ -35,6 +35,8 @@ def parse_row(r):
     dec = [tuple(int(x) for x in p.split('-')) for p in r['decade ranges stated'].split(';') if p]
     cen = [tuple(int(x) for x in p.split('-')) for p in r['century ranges stated'].split(';') if p]
     if r['BCE flag']: return ('bce', yrs, None, None)
+    dec = sorted(set(dec))
+    if not yrs and not cen and len(dec) > 1 and all(dec[i + 1][0] == dec[i][1] + 1 for i in range(len(dec) - 1)): dec = [(dec[0][0], dec[-1][1])]   # 'the 1960s and 1970s' is one range 1960 to 1979 (The Dude 20:28: a range is valid)
     n = len(set(yrs)) + len(set(dec)) + len(set(cen))
     if n == 0: return ('none', [], None, None)
     if n > 1: return ('multi', yrs, None, None)
@@ -49,12 +51,89 @@ BANDS = [  # (y, keywords) first match wins; only Earth and solar-system places 
     (5.1, r'\b(paris|france|germany|berlin|italy|rome|spain|madrid|russia|moscow|greece|athens|europe|vienna|austria|poland|monte carlo|monaco|switzerland)\b'),
     (6.5, r'\b(antarctic|antarctica)\b'),
     (6.3, r'\b(united states|america|michigan|washington|nevada|new york|chicago|california|san francisco|texas|mongolia|china|india|africa|egypt|cairo|australia|brazil|tokyo|japan|mexico|tenochtitlan|montserrat|canada|uluru)\b'),
-    (8.5, r'\b(moon|lunar)\b'), (10.5, r'\b(titan|saturn|pluto|neptune|jupiter)\b'), (9.5, r'\b(mars|venus|mercury)\b')]
+    (8.5, r'\b(moon|lunar)\b'), (10.5, r'\b(titan|saturn|pluto|neptune|jupiter|callisto|europa|ganymede)\b'), (9.5, r'\b(mars|venus|mercury)\b')]
 def band_of(text):
     t = (text or '').lower()
     for y, rx in BANDS:
         if re.search(rx, t): return y
     return None
+
+# ---- owner ruling (The Dude, 23 Dec 2026 20:28 and 20:29): classify a named place by the guide's tests instead of guessing; a parallel universe is a valid band (-1)
+import hashlib, pickle
+sys.path.insert(0, os.path.join(ROOT, 'exchanges', 'all_doctors_first_pass', 'eyespider', 'scripts'))
+GAZ = None
+def gazetteer():
+    global GAZ
+    if GAZ is None: GAZ = {r['place']: (int(r['band']), float(r['y'])) for r in csv.DictReader(open(D + 'gazetteer_v1.csv', encoding='utf-8'))}
+    return GAZ
+def frac_hash(name, lo=0.1, hi=0.84):
+    h = int(hashlib.sha1(name.lower().encode()).hexdigest()[:6], 16) / 0xFFFFFF
+    return round(lo + h * (hi - lo), 2)
+EARTH_EXTRA = {'putney': ('london', 51.46, -0.22), 'walford': ('london', 51.53, -0.03), 'chelmsford': ('england', 51.74, 0.47), 'blackpool': ('england', 53.82, -3.05),
+               'gibson desert': ('world', -24.5, 126.0), 'indian ocean': ('world', -20.0, 80.0), 'great rift valley': ('world', 0.0, 36.0), 'africa': ('world', 2.0, 21.0),
+               'washington dc': ('world', 38.9, -77.04), 'san francisco': ('world', 37.77, -122.42), 'montserrat': ('world', 16.74, -62.19), 'washington': ('world', 38.9, -77.04), "macy's": ('world', 40.75, -73.99), 'pine gap': ('world', -23.8, 133.7)}
+MONTHS = r'(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+def clean_parts(setting):
+    t = (setting or '').replace("''", '').replace('"', '')
+    t = re.sub(r"\{\{il\|(.*?)\}\}", lambda m: '; '.join(m.group(1).split('|')), t)
+    outp = []
+    for part in re.split(r';|,\s|\sand\s|\s&\s', t):
+        q = part.strip(' ,.')
+        if not q: continue
+        if re.search(r'\bera$', q, re.I): continue
+        if re.search(r'\d', q) and re.sub(r'[^A-Za-z]', '', re.sub(r"\b(" + MONTHS + r"|c|circa|st|nd|rd|th|century|BC|BCE|AD|CE|to|and|the|s)\b", '', q, flags=re.I)):   # a part with a digit that is more than a date (Station 14) stays a named place
+            if not re.search(r'(century|\bBC\b|far future|distant past|various times)', q, re.I): outp.append(q); continue
+        if re.search(r'\d', q) or re.search(MONTHS, q) or re.search(r'(century|\bBC\b|far future|distant past|various times|^the$|^and the$|early|late|\bmid\b)', q, re.I): continue
+        outp.append(q)
+    return outp
+GENERIC_RX = re.compile(r'\b(station|ship|spaceship|store|church|gallery|museum|skyscraper|hospital|university|manor|house|home|domicile|block|hotel|theatre|alien planet|unnamed|unnamed planet|planet|outside|space|heaven|nirvana|christmas)\b', re.I)
+_PK = None
+def story_text(title, med):
+    global _PK
+    if _PK is None:
+        _PK = pickle.load(open('/tmp/p6_wiki.pkl', 'rb')) if os.path.exists('/tmp/p6_wiki.pkl') else {}
+    base = norm(re.sub(r'\s*\[.*', '', title))
+    txt = []
+    for k, e in _PK.items():
+        if norm(re.sub(r'\s*\(.*\)$', '', k)) == base and (not med or e.get('medium') == med): txt.append(' '.join(str(e.get(x, '')) for x in ('ib', 'blurb', 'chars')) + ' ' + ' '.join(p[1] for p in e.get('paras', []) if len(p) > 1))
+    return ' '.join(txt)
+HUMAN_RX = re.compile(r"human (?:colon\w+|settlers?|population|crew|mining|outpost|base|inhabitants|survivors|empire)|colonists from earth|earth colon\w+|(?:Earth|Human) (?:Empire|Federation|Alliance)|Galactic Federation|settled by (?:the )?humans|colonised by (?:the )?humans|human-run|human-colonised", re.I)
+ALIEN_RX = re.compile(r"(?:home ?world|native planet|planet|world|home) (?:of|to) the (?!humans?\b|time lords?\b)[A-Z]\w+|inhabited by the (?!humans?\b|time lords?\b)[A-Z]\w+|\b(?:natives|indigenous \w+)\b")
+def world_class(name, text):
+    """-> ('human'|'alien'|None, basis) from the story's own wiki text; None = unknown, do not guess (guide: keep unknown when the evidence is thin)"""
+    h = HUMAN_RX.search(text or ''); a = ALIEN_RX.search(text or '')
+    if h and not a: return 'human', 'the story page says "%s"' % h.group(0)[:50]
+    if a and not h: return 'alien', 'the story page says "%s"' % a.group(0)[:50]
+    return None, ('the story page gives both human and alien clues' if (h and a) else 'the story page gives no human or alien clue for the world')
+def resolve_part(q, text):
+    """-> (band, y, basis, kind) or (None, None, reason, None)"""
+    k = re.sub(r'^the ', '', q.lower()).strip()
+    G = gazetteer()
+    if re.fullmatch(r'earth', k): return (6, 6.4, 'Earth, no place named in the wiki setting field (global Earth band 6)', 'earth')
+    if re.search(r"tardis", k) and not k.startswith('outside'): return (-3, -3.0, 'the TARDIS (Vortex & dimensions band -3, as the other inside-the-TARDIS beats)', 'tardis')
+    if re.search(r'parallel (universe|earth)|alternate (universe|earth)', k): return (-1, round(-1 - frac_hash(k), 2), 'a parallel universe is a valid band (-1, parallel Earths)', 'parallel')
+    if k.startswith('gallifrey'): g = G.get('gallifrey'); return (13, g[1] if g else 13.5, 'Gallifrey (band 13)', 'gallifrey')
+    if k in G: return (G[k][0], G[k][1], 'gazetteer band %d' % G[k][0], 'gazetteer')
+    if k in EARTH_EXTRA:
+        from gazetteer import place_earth
+        reg, la, lo = EARTH_EXTRA[k]; b, y, basis = place_earth(q, la, lo, reg); return (b, y, basis, 'earth')
+    yb = band_of(q)
+    if yb is not None: return (int(yb // 1) if yb >= 0 else int(yb), yb, 'Earth or solar-system place', 'earth')
+    if GENERIC_RX.search(q) or len(q.split()) > 3: return (None, None, '"%s" is a generic or unnamed place, not a named world' % q, None)
+    c, why = world_class(q, text)
+    if c == 'human': return (11, round(11 + frac_hash(k), 2), why + ' (human = known space, band 11)', 'human')
+    if c == 'alien': return (12, round(12 + frac_hash(k), 2), why + ' (alien = band 12)', 'alien')
+    return (None, None, 'the class of "%s" cannot be told (%s), so it stays unclassified rather than guessed' % (q, why), None)
+def classify_setting(setting, text):
+    parts = clean_parts(setting)
+    if not parts: return None, 'the setting gives no named place', ''
+    res = [resolve_part(q, text) for q in parts[:4]]
+    if len(parts) == 2 and res[0][0] is None and res[1][0] is not None and res[1][3] in ('earth', 'gazetteer') and not re.search(r';|&|\band\b', setting or ''):   # a sub-location followed by its parent place (Valhalla, Callisto)
+        return (', '.join(parts), res[1][1], 'a sub-location in %s: %s' % (parts[1], res[1][2])), None, ''
+    if any(r[0] is None for r in res): return None, next(r[2] for r in res if r[0] is None), ', '.join(parts[:4])
+    bands = {r[0] for r in res}
+    if len(bands) > 1: return None, 'the named places sit in different bands (%s), so one place cannot be chosen' % ', '.join(parts[:4]), ', '.join(parts[:4])
+    return (', '.join(parts[:4]), sorted(r[1] for r in res)[len(res) // 2], '; '.join(dict.fromkeys(r[2] for r in res))), None, ''
 
 def is_placeholder_place(loc): return (loc or '').startswith('Unknown location (inferred') or (loc or '').startswith('Unknown location')
 
@@ -144,15 +223,15 @@ def run(beats):
                 if is_placeholder_place(stored):
                     if not pt:
                         out.append([b['id'], b['title'], med, 'place', stored, 'none', srcs, 'the setting field is empty or gives only a time (sources: %s); the stored place stays the Vortex placeholder' % srcs, '', '']); return
-                    first = re.split(r'[;]', pt)[0].strip(' ,')
-                    first = re.sub(r'(,?\s+(the|early|late|mid|middle|circa|and|in|bc|bce|ad|\d{1,2}))+\s*$', '', first, flags=re.I).strip(' ,')
-                    yb = band_of(first)
-                    single = (';' not in pt) and (' & ' not in pt) and (' and ' not in pt.lower()) and 'tardis' not in pt.lower() and not re.search(r'alternate|parallel|dream|simulation|virtual', pt, re.I)
-                    if yb is not None and single and not otherdoc:
-                        loc = '%s (story-level; %s setting field)' % (first, 'Tardis Wiki / TARDIS.wiki')
-                        out.append([b['id'], b['title'], med, 'place', stored, 'low', srcs, 'the wikis name "%s" as the single setting and it is an Earth or solar-system place, so the Vortex placeholder is replaced (owner ruling 19:47: wiki is better than placeholder); one wiki family, so rated low' % first[:100], '', 'place:%s:%.1f' % (first, yb)]); return
-                    out.append([b['id'], b['title'], med, 'place', stored, 'none', srcs, 'the wikis name "%s" as the setting; the stored value is a Vortex placeholder; the setting is a several-place list, an alien or unclassified world, or another Doctor page, so no band can be chosen without a human or alien call, and the place is proposed in the questions list' % pt[:100], 'place proposed', ''])
-                    Q('place', 'Wiki setting names "%s". Replace the Vortex placeholder place with it (and set the band human or alien)?' % pt[:100], stored); return
+                    sett = next((r['setting note'] for r in rows if (r['setting note'] or '').strip()), '')
+                    res, why_no, names = classify_setting(sett, story_text(t, med))
+                    if res and not otherdoc and not re.search(r'alternate|dream|simulation|virtual', sett, re.I):
+                        loc = '%s (story-level; Tardis Wiki / TARDIS.wiki setting field)' % res[0]
+                        out.append([b['id'], b['title'], med, 'place', stored, 'low', srcs, 'the wikis name "%s" (%s); one wiki family, so rated low; the Vortex placeholder is replaced (owner ruling 19:47: wiki is better than placeholder)' % (res[0][:80], res[2][:160]), '', 'place:%s:%s' % (res[0], res[1])]); return
+                    if res and otherdoc: why_no = 'the page lists Doctor(s) %s, so it may be a cameo or multi-Doctor page' % ','.join(sorted(docs))
+                    if res and re.search(r'alternate|dream|simulation|virtual', sett, re.I): why_no = 'the setting mentions an alternate timeline, dream or simulation'
+                    out.append([b['id'], b['title'], med, 'place', stored, 'none', srcs, 'the wikis name "%s" as the setting; the stored value is a Vortex placeholder and is kept: %s' % (pt[:100], why_no), '', ''])
+                    Q('place', 'Wiki setting names "%s": %s.' % (pt[:100], why_no), stored); return
                 if not pt:
                     out.append([b['id'], b['title'], med, 'place', stored, 'none', srcs, 'no place in the setting field (sources: %s)' % srcs, '', '']); return
                 ov = toks(re.sub(r'\(.*?\)', '', stored)) & toks(pt)
