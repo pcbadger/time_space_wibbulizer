@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1765, "place": 2230}   # rolling baseline: the counts after batch 5 on this branch (batches 2 and 3 not yet merged)
+BASE = {"date": 1540, "place": 1993}   # rolling baseline recomputed on the integration base 23 Dec 2026 (main with batches 2 and 3 and the catalogue PRs) after the second pass on this batch: 1,540 unknown dates and 1,986 unknown places in the data; the place figure is 1,986 plus the seven places PR 157 retires, because the cap subtracts the seven ratchet adjustments (retired beats, none of them in this batch)
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)

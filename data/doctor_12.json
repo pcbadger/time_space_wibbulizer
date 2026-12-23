@@ -1011,10 +1011,14 @@
         "dateSource": "JSON beat NOV-12-NSA02",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); Silhouette (novel) setting names carnival, curiosities; the stored value was not changed. Step: sweep.",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for Silhouette (novel) (read 23 Dec 2026): infobox gives London, January 1890s, a decade range that overlaps our 1894; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Silhouette (novel); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -1029,9 +1033,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Sontarans; Silurians",
       "mainlineOrder": 17,
@@ -1618,9 +1620,13 @@
         "masterRow": "Twelfth Doctor #25",
         "masterGroup": "Twelfth Doctor",
         "sceneLabel": "4. Orson Pink's Spaceship — End of the Universe",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Private text: the shooting script of Listen (private source, not committed; counts only, nothing quoted): 4 of 81 scene headings name orson from our wording, no heading names the ship, and 0 headings carry all the words of the place; TARDIS.wiki puts the end-of-the-universe scene on a planet the page does not name; the place is supported at scene-heading level only; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -1637,9 +1643,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 27,
       "storyId": "DW-00002"
@@ -2499,8 +2503,12 @@
         "locationSource": "first-pass CM01-0454",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Caretaker\" and \"Silver Mosquitoes\" in the master order",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Terrorformer (comic story) (read 23 Dec 2026): main setting lists Isen VI (25th century), as in our label; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
-          "y"
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Terrorformer (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3793233; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -2518,9 +2526,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
       "monsters": "Sontarans; Silurians; Time Lords",
@@ -2802,11 +2808,15 @@
         "sceneLabel": "2. Beach on Earth — 2049",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); Kill the Moon (TV story) states 2049, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Private text: the shooting script of Kill the Moon (private source, not committed; counts only, nothing quoted): 1 of 38 scene headings names the beach from our wording, 0 headings name the shoreline; TARDIS.wiki gives the Moon, 2049; the Earth beach is supported at scene-heading level only; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -2821,9 +2831,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 47,
       "storyId": "DW-04848"
@@ -3087,10 +3095,14 @@
         "dateSource": "first-pass row1088",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); War Wounds (audio story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for War Wounds (audio story) (read 23 Dec 2026): starts at Coal Hill Secondary School and then an alien jungle (the planet is not named), as in our label (London is not stated); the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: War Wounds (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093911.xml rev 3785813; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -3105,9 +3117,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Danny Pink",
       "mainlineOrder": 52,
@@ -3973,11 +3983,15 @@
         "sceneLabel": "BBC Website Mini-Episode",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Behind You (short story) states 2014, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump page for Behind You (short story): gives the Palace Theatre (24 December 2014) and Bishop's Palace (1902), not the TARDIS console; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "month",
@@ -3991,9 +4005,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 67,
       "storyId": "DW-04865"
@@ -4786,9 +4798,17 @@
         "locationSource": "JSON beat COM-12-DWM04",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM04",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Blood and Ice (comic story) (read 23 Dec 2026): states 2048 (the Doctor says so), as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for Blood and Ice (comic story) (read 23 Dec 2026): names Snowcap University, Antarctica (Earth), not a frozen ice colony world; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "year",
-          "yearLabel"
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -4802,11 +4822,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 81,
       "storyId": "DW-04875"
@@ -5124,9 +5140,13 @@
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-TLFT",
         "sceneLabel": "Time Lord Fairy Tales",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for The Gingerbread Trap (short story) (read 23 Dec 2026): gives no in-story date (only release dates), so nothing supports 2015; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -5141,8 +5161,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -7224,12 +7242,16 @@
         "sceneLabel": "Viking Village — 9th Century",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); The Girl Who Died (TV story) gives a range or decade that overlaps the years written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Private text: the shooting script of The Girl Who Died (private source, not committed; counts only, nothing quoted): 13 of 53 scene headings name the village from our wording, 0 headings say Viking; the Tardis Wiki dump page gives the 9th century and Norway; the village is supported at scene-heading level plus the wiki; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Girl Who Died (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3862400; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -7245,9 +7267,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ashildr / Me; Clara Oswald",
       "mainlineOrder": 123,
@@ -7285,8 +7305,16 @@
         "locationSource": "JSON beat NOV-12-NSA05",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-NSA05",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Big Bang Generation (novel) (read 23 Dec 2026): lists Sydney, December 2015, as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Big Bang Generation (novel) (read 23 Dec 2026): lists Sydney, as in our label; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
-          "y"
+          "y",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -7300,11 +7328,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 124,
       "storyId": "DW-04906"
@@ -7341,6 +7365,12 @@
         "locationSource": "JSON beat NOV-12-NSA06",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-NSA06",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for Deep Time (novel) (read 23 Dec 2026): main setting the Alexandria in the far future with no year, so nothing supports ~3880; the stored value was not changed. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -7354,8 +7384,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -7394,6 +7422,12 @@
         "locationSource": "JSON beat NOV-12-NSA04",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-NSA04",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for Royal Blood (novel) (read 23 Dec 2026): gives no calendar date (a quasi-medieval city-state Varuz), so nothing supports 1245; the stored value was not changed. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -7407,8 +7441,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -7450,11 +7482,15 @@
         "dateSource": "JSON beat COM-12-DWM06",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); The Highgate Horror (comic story) setting names cemetery, highgate; the stored value was not changed. Step: sweep.",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for The Highgate Horror (comic story) (read 23 Dec 2026): states 1972 (the story's current setting), as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "year",
           "yearLabel",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Highgate Horror (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -7469,9 +7505,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Vampires",
       "mainlineOrder": 127,
@@ -8141,12 +8175,16 @@
         "sceneLabel": "1. Highwayman Road — England 1651",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); The Woman Who Lived (TV story) states 1651, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Private text: the shooting script of The Woman Who Lived (private source, not committed; counts only, nothing quoted): 7 of 50 scene headings name the road from our wording and 16 of 50 name Hounslow Heath or Tyburn, 0 name the West Country; TARDIS.wiki gives London, 1651, Tyburn, and Hounslow per the writer; the road is supported, the region West Country is not; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Woman Who Lived (novelisation) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3649386; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
@@ -8162,9 +8200,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Ashildr / Me; Clara Oswald",
       "mainlineOrder": 139,
@@ -8320,9 +8356,13 @@
         "dateSource": "JSON beat COM-12-DWM07",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); The Dragon Lord (comic story) setting names medieval; the stored value was not changed. Step: sweep.",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for The Dragon Lord (comic story) (read 23 Dec 2026): main setting names an alien medieval world and gives no year, so nothing supports ~2610; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -8336,9 +8376,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 142,
       "storyId": "DW-04923"
@@ -9525,6 +9563,12 @@
         "locationSource": "first-pass CM01-0465",
         "dateStatus": "existing",
         "dateSource": "first-pass CM01-0465",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for Clara Oswald and the School of Death (comic story) (read 23 Dec 2026): lists 2242 for the starliner bar scene and 2015 for the underwater scene; our label year 2242 is one of the years the page gives, but not the main setting; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Clara Oswald and the School of Death (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
@@ -9539,8 +9583,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -9702,9 +9744,17 @@
         "locationSource": "JSON beat COM-12-DWM08",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM08",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Theatre of the Mind (comic story) (read 23 Dec 2026): states New York City, 1925, as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for Theatre of the Mind (comic story) (read 23 Dec 2026): names New York City, not the Vortex and Dimensions; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "year",
-          "yearLabel"
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Theatre of the Mind (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3833942; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -9719,11 +9769,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 166,
@@ -9824,6 +9870,16 @@
         "locationSource": "JSON beat COM-12-DWM09",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM09",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for Witch Hunt (comic story) (read 23 Dec 2026): gives the seventeenth century (Matthew Hopkins), inside the century of our label year 1645, but not the year itself; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for Witch Hunt (comic story) (read 23 Dec 2026): gives the Coal Hill School Halloween fair, a forest and a lake in the past with the witchfinder Hopkins, consistent with 17th-century England but not naming it; the stored value was not changed. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Witch Hunt (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3786206; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -9837,11 +9893,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 168,
@@ -11101,9 +11153,17 @@
         "locationSource": "JSON beat COM-12-DWM10",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM10",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for The Stockbridge Showdown (comic story) (read 23 Dec 2026): lists Stockbridge, Autumn 2016, and Intra-Venus, Inc. in the 82nd century; the 82nd century matches the century written in our label, the 2016 scene is another setting; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for The Stockbridge Showdown (comic story) (read 23 Dec 2026): main setting names Stockbridge, as in our label; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "year",
-          "yearLabel"
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -11117,11 +11177,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 190,
       "storyId": "DW-04963"
@@ -11215,6 +11271,16 @@
         "locationSource": "JSON beat COM-12-DWM11",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM11",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for The Pestilent Heart (comic story) (read 23 Dec 2026): main setting London, 1972, as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for The Pestilent Heart (comic story) (read 23 Dec 2026): main setting London, consistent with our Greater London label but naming no more specific place; the stored value was not changed. Step: triage 1 (wikis).",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -11227,11 +11293,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 192,
       "storyId": "DW-04964"
@@ -11269,8 +11331,12 @@
         "locationSource": "JSON beat COM-12-DWM12",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM12",
+        "placeRating": "medium",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Moving In (comic story) (read 23 Dec 2026): names the Collins family home where the Doctor is staying, as in our label (the page gives no setting year); the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
-          "y"
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -11286,9 +11352,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 193,
       "storyId": "DW-04965"
@@ -11434,8 +11498,16 @@
         "locationSource": "JSON beat COM-12-DWM15",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM15",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Doorway to Hell (comic story) (read 23 Dec 2026): main setting London and another planet the page does not name, year 1973, as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for Doorway to Hell (comic story) (read 23 Dec 2026): main setting London and another planet the page does not name, consistent with our London label but naming no more specific place; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
-          "y"
+          "y",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Doorway to Hell (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3852283; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -11450,11 +11522,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Master / Missy",
       "mainlineOrder": 196,
@@ -13930,10 +13998,14 @@
         "dateSource": "first-pass row1427",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); Death Among the Stars (audio story) setting names europa, kennedy; the stored value was not changed. Step: sweep.",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Death Among the Stars (audio story) (read 23 Dec 2026): states 2060, as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
@@ -13947,9 +14019,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 240,
       "storyId": "DW-05004"
@@ -14553,8 +14623,12 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Husbands of River Song\" and \"The Broken Man\" in the master order",
         "multiDoctorStory": true,
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for R&J (audio story) (read 23 Dec 2026): lists Darillium among the settings in its continuity notes, consistent with our owner-listed planet, with no single setting stated; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
-          "y"
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: R&J (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093610.xml rev 3771306; match: title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -14572,9 +14646,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "River Song",
       "mainlineOrder": 251,
@@ -15237,11 +15309,15 @@
         "sceneLabel": "3. Harmony Shoal Orbital Ship — Earth Orbit 2016",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (rated low); The Return of Doctor Mysterio (TV story) gives a range or decade that overlaps the years written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki setting page for The Return of Doctor Mysterio (read 22 Dec 2026): lists the orbit above Earth among the settings, consistent with Earth orbit but not naming the ship; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -15256,9 +15332,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 263,
       "storyId": "DW-05020"
@@ -16853,9 +16927,13 @@
         "dateSource": "JSON beat COM-12-DWM16",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump), page summary (rated low); The Soul Garden (comic story) setting names titan; the stored value was not changed. Step: sweep.",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for The Soul Garden (comic story) (read 23 Dec 2026): main setting the Garden on Titan, no in-story year, so nothing supports ~3860; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Soul Garden (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3820850; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -16870,9 +16948,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bill Potts",
       "mainlineOrder": 291,
@@ -16972,11 +17048,15 @@
         "dateSource": "JSON beat NOV-12-NSA08",
         "dateRating": "low",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); Diamond Dogs (novel) gives a range or decade that overlaps the years written in our label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump page for Diamond Dogs (novel): gives Kollo-Zarnista, 51st century, consistent with a diamond-mining colony world but not naming it; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "year",
           "yearLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Diamond Dogs (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3862905; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -16991,9 +17071,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bill Potts",
       "mainlineOrder": 293,
@@ -17153,10 +17231,14 @@
         "dateSource": "JSON beat NOV-12-LD01",
         "multiDoctorStory": true,
         "sceneLabel": "12th Doctor — Doctor Who: Lockdown!",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for The Terror of the Umpty Ums (short story) (read 23 Dec 2026): gives Earth in the 21st century, not 1996; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
-          "v2.sceneLabel"
+          "v2.sceneLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -17172,8 +17254,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -17895,11 +17975,15 @@
         "sceneLabel": "1. St. Luke's University — 2017 Simulation",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); Extremis (TV story) states 2017, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 3 of 45 scene headings name a university from our wording and 0 name St. Luke's; TARDIS.wiki gives a simulated Shadow Earth in 2017; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -17914,9 +17998,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 309,
       "storyId": "DW-05057"
@@ -17954,11 +18036,15 @@
         "sceneLabel": "2. The Vatican — Rome 2017 Simulation",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); Extremis (TV story) states 2017, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 1 of 45 scene headings names the Vatican; TARDIS.wiki gives a simulated Shadow Earth in 2017, which our label records as a simulation; supported at scene-heading level; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -17973,9 +18059,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 310,
       "storyId": "DW-05057"
@@ -18013,11 +18097,15 @@
         "sceneLabel": "3. CERN — Geneva 2017 Simulation",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); Extremis (TV story) states 2017, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 2 of 45 scene headings name CERN; TARDIS.wiki gives a simulated Shadow Earth in 2017, which our label records as a simulation; supported at scene-heading level; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -18032,9 +18120,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 311,
       "storyId": "DW-05057"
@@ -18072,11 +18158,15 @@
         "sceneLabel": "4. The Pentagon — Washington D.C. 2017 Simulation",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); Extremis (TV story) states 2017, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "medium",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 2 of 45 scene headings name the Pentagon; TARDIS.wiki gives a simulated Shadow Earth in 2017, which our label records as a simulation; supported at scene-heading level; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -18091,9 +18181,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 312,
       "storyId": "DW-05057"
@@ -18788,9 +18876,13 @@
         "dateSource": "JSON beat COM-12-DWM18",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Matildus (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for Matildus (comic story) (read 23 Dec 2026): names the Renath Archive in the spaceport of Cornucopia, not a planet called Matildus; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Matildus (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3820851; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -18805,9 +18897,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bill Potts",
       "mainlineOrder": 324,
@@ -18848,9 +18938,13 @@
         "dateSource": "JSON beat COM-12-DWM19",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Phantom Piper (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for The Phantom Piper (comic story) (read 23 Dec 2026): main setting Athenia, a human colony on the Moon, not Hamelin in Europe; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Phantom Piper (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3834427; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -18865,9 +18959,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bill Potts",
       "mainlineOrder": 325,
@@ -18906,9 +18998,13 @@
         "locationSource": "JSON beat COM-12-DWM20",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM20",
+        "dateRating": "medium",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for The Clockwise War (comic story) (read 23 Dec 2026): gives the main action in 2018 London, as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "year",
-          "yearLabel"
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Clockwise War (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3787732; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -18925,8 +19021,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -20660,12 +20754,16 @@
         "sceneLabel": "1. South Pole 1986 Frozen in Time — Meets 1st Doctor",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Twice Upon a Time (TV story) states 1986, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump page for Twice Upon a Time (TV story): gives Antarctica, December 1986, consistent with the South Pole but less specific than our wording; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title+media",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -20684,9 +20782,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks; Cybermen",
@@ -20853,12 +20949,16 @@
         "sceneLabel": "4. Return to South Pole — 1986, 1st Doctor Leaves",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Twice Upon a Time (TV story) states 1986, as in our stored label; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated low); hand reading: Tardis Wiki dump page for Twice Upon a Time (TV story): gives Antarctica, December 1986, consistent with the South Pole but less specific than our wording; the stored value was not changed. Step: triage 1 (wikis).",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Twice Upon a Time (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214095252.xml rev 3864299; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -20878,9 +20978,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Cybermen",

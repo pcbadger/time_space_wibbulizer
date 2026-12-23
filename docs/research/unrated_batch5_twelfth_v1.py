@@ -17,6 +17,50 @@ REG = {'london', 'england', 'europe', 'britain', 'wales', 'uk', 'ealing'}
 # Second pass (The Dude, 22 Dec 2026: "treat this as a triage and have another go at the skipped ones"). Hand readings of the evidence rows for fields the rules could not judge (mostly place), plus one date given by The Dude.
 # Only applied where the rules left the field skipped ("place not matched"). Same ceiling (medium, one source family). low = consistent with the page but less specific than the page or than our wording; none = the page names a different place (listed as a flag); anything not listed stays unknown.
 HAND = {
+ ('256d', 'place'): ('low', 'Private text: the shooting script of Listen (private source, not committed; counts only, nothing quoted): 4 of 81 scene headings name orson from our wording, no heading names the ship, and 0 headings carry all the words of the place; TARDIS.wiki puts the end-of-the-universe scene on a planet the page does not name; the place is supported at scene-heading level only', 'exact label not supported'),
+ ('259b', 'place'): ('low', 'Private text: the shooting script of Kill the Moon (private source, not committed; counts only, nothing quoted): 1 of 38 scene headings names the beach from our wording, 0 headings name the shoreline; TARDIS.wiki gives the Moon, 2049; the Earth beach is supported at scene-heading level only', 'exact label not supported'),
+ ('267a', 'place'): ('medium', 'Private text: the shooting script of The Girl Who Died (private source, not committed; counts only, nothing quoted): 13 of 53 scene headings name the village from our wording, 0 headings say Viking; the Tardis Wiki dump page gives the 9th century and Norway; the village is supported at scene-heading level plus the wiki'),
+ ('267b1', 'place'): ('low', 'Private text: the shooting script of The Woman Who Lived (private source, not committed; counts only, nothing quoted): 7 of 50 scene headings name the road from our wording and 16 of 50 name Hounslow Heath or Tyburn, 0 name the West Country; TARDIS.wiki gives London, 1651, Tyburn, and Hounslow per the writer; the road is supported, the region West Country is not', 'exact label not supported'),
+ ('278a', 'place'): ('low', "Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 3 of 45 scene headings name a university from our wording and 0 name St. Luke's; TARDIS.wiki gives a simulated Shadow Earth in 2017", 'exact label not supported'),
+ ('278b', 'place'): ('medium', 'Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 1 of 45 scene headings names the Vatican; TARDIS.wiki gives a simulated Shadow Earth in 2017, which our label records as a simulation; supported at scene-heading level'),
+ ('278c', 'place'): ('medium', 'Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 2 of 45 scene headings name CERN; TARDIS.wiki gives a simulated Shadow Earth in 2017, which our label records as a simulation; supported at scene-heading level'),
+ ('278d', 'place'): ('medium', 'Private text: the shooting script of Extremis (private source, not committed; counts only, nothing quoted): 2 of 45 scene headings name the Pentagon; TARDIS.wiki gives a simulated Shadow Earth in 2017, which our label records as a simulation; supported at scene-heading level'),
+ ('274b2', 'place'): ('low', 'TARDIS.wiki setting page for The Return of Doctor Mysterio (read 22 Dec 2026): lists the orbit above Earth among the settings, consistent with Earth orbit but not naming the ship'),
+ ('282a1', 'place'): ('low', 'Tardis Wiki dump page for Twice Upon a Time (TV story): gives Antarctica, December 1986, consistent with the South Pole but less specific than our wording'),
+ ('282a4', 'place'): ('low', 'Tardis Wiki dump page for Twice Upon a Time (TV story): gives Antarctica, December 1986, consistent with the South Pole but less specific than our wording'),
+ ('COM-12-DWM04', 'date'): ('medium', 'TARDIS.wiki setting page for Blood and Ice (comic story) (read 23 Dec 2026): states 2048 (the Doctor says so), as in our stored label'),
+ ('COM-12-DWM04', 'place'): ('none', 'TARDIS.wiki setting page for Blood and Ice (comic story) (read 23 Dec 2026): names Snowcap University, Antarctica (Earth), not a frozen ice colony world'),
+ ('COM-12-DWM06', 'date'): ('medium', "TARDIS.wiki setting page for The Highgate Horror (comic story) (read 23 Dec 2026): states 1972 (the story's current setting), as in our stored label"),
+ ('COM-12-DWM07', 'date'): ('none', 'TARDIS.wiki setting page for The Dragon Lord (comic story) (read 23 Dec 2026): main setting names an alien medieval world and gives no year, so nothing supports ~2610'),
+ ('COM-12-DWM08', 'date'): ('medium', 'TARDIS.wiki setting page for Theatre of the Mind (comic story) (read 23 Dec 2026): states New York City, 1925, as in our stored label'),
+ ('COM-12-DWM08', 'place'): ('none', 'TARDIS.wiki setting page for Theatre of the Mind (comic story) (read 23 Dec 2026): names New York City, not the Vortex and Dimensions'),
+ ('COM-12-DWM09', 'date'): ('low', 'TARDIS.wiki setting page for Witch Hunt (comic story) (read 23 Dec 2026): gives the seventeenth century (Matthew Hopkins), inside the century of our label year 1645, but not the year itself'),
+ ('COM-12-DWM09', 'place'): ('low', 'TARDIS.wiki setting page for Witch Hunt (comic story) (read 23 Dec 2026): gives the Coal Hill School Halloween fair, a forest and a lake in the past with the witchfinder Hopkins, consistent with 17th-century England but not naming it'),
+ ('COM-12-DWM10', 'date'): ('low', 'TARDIS.wiki setting page for The Stockbridge Showdown (comic story) (read 23 Dec 2026): lists Stockbridge, Autumn 2016, and Intra-Venus, Inc. in the 82nd century; the 82nd century matches the century written in our label, the 2016 scene is another setting'),
+ ('COM-12-DWM10', 'place'): ('medium', 'TARDIS.wiki setting page for The Stockbridge Showdown (comic story) (read 23 Dec 2026): main setting names Stockbridge, as in our label'),
+ ('COM-12-DWM11', 'date'): ('medium', 'TARDIS.wiki setting page for The Pestilent Heart (comic story) (read 23 Dec 2026): main setting London, 1972, as in our stored label'),
+ ('COM-12-DWM11', 'place'): ('low', 'TARDIS.wiki setting page for The Pestilent Heart (comic story) (read 23 Dec 2026): main setting London, consistent with our Greater London label but naming no more specific place'),
+ ('COM-12-DWM12', 'place'): ('medium', 'TARDIS.wiki setting page for Moving In (comic story) (read 23 Dec 2026): names the Collins family home where the Doctor is staying, as in our label (the page gives no setting year)'),
+ ('COM-12-DWM15', 'date'): ('medium', 'TARDIS.wiki setting page for Doorway to Hell (comic story) (read 23 Dec 2026): main setting London and another planet the page does not name, year 1973, as in our stored label'),
+ ('COM-12-DWM15', 'place'): ('low', 'TARDIS.wiki setting page for Doorway to Hell (comic story) (read 23 Dec 2026): main setting London and another planet the page does not name, consistent with our London label but naming no more specific place'),
+ ('COM-12-DWM16', 'date'): ('none', 'TARDIS.wiki setting page for The Soul Garden (comic story) (read 23 Dec 2026): main setting the Garden on Titan, no in-story year, so nothing supports ~3860'),
+ ('COM-12-DWM20', 'date'): ('medium', 'TARDIS.wiki setting page for The Clockwise War (comic story) (read 23 Dec 2026): gives the main action in 2018 London, as in our stored label'),
+ ('COM-12-DWM18', 'place'): ('none', 'TARDIS.wiki setting page for Matildus (comic story) (read 23 Dec 2026): names the Renath Archive in the spaceport of Cornucopia, not a planet called Matildus'),
+ ('COM-12-DWM19', 'place'): ('none', 'TARDIS.wiki setting page for The Phantom Piper (comic story) (read 23 Dec 2026): main setting Athenia, a human colony on the Moon, not Hamelin in Europe'),
+ ('CM01-0454', 'place'): ('medium', 'TARDIS.wiki setting page for Terrorformer (comic story) (read 23 Dec 2026): main setting lists Isen VI (25th century), as in our label'),
+ ('CM01-0465', 'date'): ('low', 'TARDIS.wiki setting page for Clara Oswald and the School of Death (comic story) (read 23 Dec 2026): lists 2242 for the starliner bar scene and 2015 for the underwater scene; our label year 2242 is one of the years the page gives, but not the main setting', 'exact label not supported'),
+ ('NOV-12-NSA02', 'date'): ('low', 'TARDIS.wiki setting page for Silhouette (novel) (read 23 Dec 2026): infobox gives London, January 1890s, a decade range that overlaps our 1894'),
+ ('NOV-12-NSA05', 'date'): ('medium', 'TARDIS.wiki setting page for Big Bang Generation (novel) (read 23 Dec 2026): lists Sydney, December 2015, as in our stored label'),
+ ('NOV-12-NSA05', 'place'): ('medium', 'TARDIS.wiki setting page for Big Bang Generation (novel) (read 23 Dec 2026): lists Sydney, as in our label'),
+ ('NOV-12-NSA04', 'date'): ('none', 'TARDIS.wiki setting page for Royal Blood (novel) (read 23 Dec 2026): gives no calendar date (a quasi-medieval city-state Varuz), so nothing supports 1245'),
+ ('NOV-12-NSA06', 'date'): ('none', 'TARDIS.wiki setting page for Deep Time (novel) (read 23 Dec 2026): main setting the Alexandria in the far future with no year, so nothing supports ~3880'),
+ ('NOV-12-NSA08', 'place'): ('low', 'Tardis Wiki dump page for Diamond Dogs (novel): gives Kollo-Zarnista, 51st century, consistent with a diamond-mining colony world but not naming it'),
+ ('row1427', 'date'): ('medium', 'TARDIS.wiki setting page for Death Among the Stars (audio story) (read 23 Dec 2026): states 2060, as in our stored label'),
+ ('row1088', 'place'): ('medium', 'TARDIS.wiki setting page for War Wounds (audio story) (read 23 Dec 2026): starts at Coal Hill Secondary School and then an alien jungle (the planet is not named), as in our label (London is not stated)'),
+ ('SHORT-12-BY', 'place'): ('none', "Tardis Wiki dump page for Behind You (short story): gives the Palace Theatre (24 December 2014) and Bishop's Palace (1902), not the TARDIS console"),
+ ('NOV-12-LD01', 'date'): ('none', 'TARDIS.wiki setting page for The Terror of the Umpty Ums (short story) (read 23 Dec 2026): gives Earth in the 21st century, not 1996', 'wiki disagrees'),
+ ('NOV-12-TLFT', 'date'): ('none', 'TARDIS.wiki setting page for The Gingerbread Trap (short story) (read 23 Dec 2026): gives no in-story date (only release dates), so nothing supports 2015'),
+ ('row1746', 'place'): ('low', 'TARDIS.wiki setting page for R&J (audio story) (read 23 Dec 2026): lists Darillium among the settings in its continuity notes, consistent with our owner-listed planet, with no single setting stated'),
 }
 SETTING_NOTES = {}
 CANT_FIND = set()
@@ -149,13 +193,14 @@ def step_of(rating, src, why):
 def apply(out):
     corr = []; led = []
     for bid, title, med, field, stored, rating, src, page, why, flag in out:
+        looked = '23 Dec 2026' if '23 Dec 2026' in str(why) else LOOKED   # second pass (The Dude away; more research on 23 Dec 2026) is dated by its own finding
         if not rating:
-            led.append([title, bid, field, stored, why, 'unrated batch 5 (%s): %s' % (LOOKED, src or 'no source'), 'held: unrated batch 5, left unknown (%s)' % flag.replace('skipped: ', '')]); continue
+            led.append([title, bid, field, stored, why, 'unrated batch 5 (%s): %s' % (looked, src or 'no source'), 'held: unrated batch 5, left unknown (%s)' % flag.replace('skipped: ', '')]); continue
         k = 'v2.' + ('dateRating' if field == 'date' else 'placeRating')
-        if src.startswith('The Dude'): note = '%s: rated on %s, not a wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
-        elif src.startswith('Chas'): note = '%s: rated on a sourced finding by %s; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
-        elif src.startswith('outside source'): note = '%s: rated on an %s, not the wiki lookup; %s; the stored value was not changed.%s' % (LOOKED, src, why, ' Flagged: listed for a separate decision.' if flag else '')
-        else: note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (LOOKED, src, 'one source family, so medium is the most it can give' if rating == 'medium' else 'rated ' + rating, why, ' Flagged: the source disagrees with the stored value, listed for a separate decision.' if flag else '')
+        if src.startswith('The Dude'): note = '%s: rated on %s, not a wiki lookup; %s; the stored value was not changed.%s' % (looked, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        elif src.startswith('Chas'): note = '%s: rated on a sourced finding by %s; %s; the stored value was not changed.%s' % (looked, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        elif src.startswith('outside source'): note = '%s: rated on an %s, not the wiki lookup; %s; the stored value was not changed.%s' % (looked, src, why, ' Flagged: listed for a separate decision.' if flag else '')
+        else: note = '%s: looked at %s (%s); %s; the stored value was not changed.%s' % (looked, src, 'one source family, so medium is the most it can give' if rating == 'medium' else 'rated ' + rating, why, ' Flagged: the source disagrees with the stored value, listed for a separate decision.' if flag else '')
         reason = 'Unrated review batch 5, Twelfth Doctor (Sonic Sweep, The Dude, 22 Dec 2026; plan: ladder amended on PR 144): %s' % why
         note += ' Step: %s.' % step_of(rating, src, why)
         corr += [[bid, k, json.dumps(rating), reason], [bid, k + 'Review', json.dumps(note), reason]]
