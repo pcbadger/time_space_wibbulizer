@@ -92,6 +92,7 @@ def decide_date(b, rows):
     S = int(math.floor(b['year'])); best = None
     # the stored LABEL decides (Chas, round 481): years written in the label; the plotting year is only a fallback and can give low at most
     lab = b.get('yearLabel') or ''
+    lab = re.sub(r'(?i)\b(floor|level|deck|sector|issue|vol(?:ume)?\.?|no\.?|part|episode|chapter|series|#)\s*\d+', ' ', lab)   # Chas, 23 Dec 2026: a floor, issue or part number in the label is not a year (The Doctor Falls: 'Floor 507')
     # Chas, rounds 483-487: BCE labels are parsed (negative years), 'Nth century' labels give a range, and a relative or non-numeric label has no written year, so the plotting year is not a stated year
     bce = re.search(r'\b(BCE|BC|B\.C\.)', lab) is not None
     LY = {(-1 if bce else 1) * int(m.replace(',', '')) for m in re.findall(r'(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d{3,4})(?![\d,])', lab) if 100 <= int(m.replace(',', '')) <= 9999 or ',' in m}
