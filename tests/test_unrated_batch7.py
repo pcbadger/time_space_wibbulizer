@@ -76,7 +76,7 @@ check("supersession example: only a non-pilot row after the pilot row supersedes
 ex2 = ex + [["c", "v2.dateRating", '"medium"', "a later batch"], ["a", "v2.placeRating", '"none"', "even later"]]
 check("supersession example: a skipped field (no row of its own) is superseded only by a non-batch row after the batch's last row", superseded_skipped(ex2) == {("b", "v2.placeRating"), ("c", "v2.dateRating"), ("a", "v2.placeRating")}, superseded_skipped(ex2))
 # ratchet with separate accounting (Chas, round 481): cap = baseline - unknowns of beats retired since + unknowns of explicitly approved new or restored beats, so dropping a beat never frees room to un-rate another
-BASE = {"date": 1488, "place": 1891}   # rolling baseline recomputed 23 Dec 2026 (third pass, both wikis): 1,488 unknown dates and 1,884 unknown places in the data; the place baseline is 1,884 + the 7 box-set place unknowns that PR 157 already removed and lists as retired adjustments, so the cap equals the actual 1,884
+BASE = {"date": 1488, "place": 1889}   # band pass 23 Dec 2026 (The Dude): 2 more places rated (Lords of the Storm human, Spring alien), baseline 1,891 to 1,889; earlier note: rolling baseline recomputed 23 Dec 2026 (third pass, both wikis): 1,488 unknown dates and 1,884 unknown places in the data; the place baseline is 1,884 + the 7 box-set place unknowns that PR 157 already removed and lists as retired adjustments, so the cap equals the actual 1,884
 ADJ = os.path.join(ROOT, "docs", "research", "ratchet_adjustments_v1.csv")
 adj = list(csv.DictReader(open(ADJ, encoding="utf-8-sig"))) if os.path.exists(ADJ) else []
 def cap(adjustments, field): return BASE[field] + sum(int(a[field + " unknown"]) * (1 if a["kind"] == "added" else -1) for a in adjustments)
@@ -123,4 +123,8 @@ for _f in _glob.glob(os.path.join(ROOT, "data", "doctor_*.json")):
     _d = _json.load(open(_f, encoding="utf-8")); _d = _d if isinstance(_d, list) else _d["beats"]
     for _b in _d: _B[_b["v2"]["btId"]] = _b
 check("Chas's Cobwebs and Waters of Amsterdam research is recorded (4 rows, each with a URL) and changes no rating: dates still unknown, places still rated", len(_ch) == 4 and all(r["URL"].startswith("https://") for r in _ch) and all(_B[i]["v2"].get("dateRating") in (None, "unknown") for i in ("BT-002810", "BT-002732")) and all(_B[i]["v2"].get("placeRating") == "medium" for i in ("BT-002810", "BT-002732")))
+# Band pass (The Dude, 23 Dec 2026 16:13): two generic places rated low as human or alien; the vortex-band beats stay unknown because no page supports the band
+_bp = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "unrated_batch7_band_pass_v1.csv"), encoding="utf-8")))
+check("band pass: 15 beats recorded, exactly the two human/alien calls rated low, no vortex-band beat rated", len(_bp) == 15 and [r["rating"] for r in _bp if r["rating"]] == ["low", "low"] and {r["band call"] for r in _bp if r["rating"]} == {"human", "alien"}, len(_bp))
+
 sys.exit(1 if fails else 0)
