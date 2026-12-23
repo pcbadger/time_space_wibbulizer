@@ -17,6 +17,7 @@ dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_swee
 KEY = {"date": "dateRating", "place": "placeRating"}
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) > 450, len(dec))
 CORR = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig"))]
+CORR = [r for r in CORR if r and r[0] in {d['beat id'] for d in dec}]   # only this batch's beats: other batches use the same owner-ruling reason wording
 mine = [r for r in CORR if len(r) > 3 and (r[3].startswith(P.REASON) or r[3].startswith(P.OWNER))]
 RATING = ("v2.dateRating", "v2.dateRatingReview", "v2.placeRating", "v2.placeRatingReview")
 last = {}
