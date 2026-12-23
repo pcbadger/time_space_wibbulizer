@@ -74,6 +74,14 @@ HAND = {
  ('row1537', 'place'): ('low', 'TARDIS.wiki (read 23 Dec 2026) Chain Reaction: main setting England, no year (2011 is the release date); the stored "Earth" is consistent but less specific'),
  ('row1215', 'place'): ('medium', 'TARDIS.wiki (read 23 Dec 2026) Exploration Earth: The Time Machine: main setting Earth, the distant past; the plot sends the TARDIS back about 4,500 million years'),
  ('row82', 'date'): ('none', 'TARDIS.wiki (read 23 Dec 2026) Destroy the Infinite: names the colony planet Delafoss and gives no in-story year; nothing supports the stored ~1981 placeholder year (not a contradiction)'),
+ ('NOV-4-COL', 'date'): ('medium', 'TARDIS.wiki (read 23 Dec 2026) page for The Cabinet of Light (novel) sets the story in London in 1949; the Telos novella text (private, counts only) gives 1949 once; matches the stored 1949 CE'),
+ ('NOV-4-COL', 'place'): ('low', 'Private text: the Telos novella The Cabinet of Light (private source, not committed; counts only, nothing quoted): London 46 times, Berlin twice, Europe and "parallel" never; TARDIS.wiki gives London 1949; the stored "parallel timeline, 1949 Europe" is only partly supported'),
+ ('VMA-02', 'place'): ('low', 'Private text: the Virgin Missing Adventures novel Evolution (private source, not committed; counts only, nothing quoted): England 5 times, Victorian 6, London 11 and Darwin once; supports England and the Victorian period only broadly'),
+ ('VMA-15', 'place'): ('low', 'Private text: the Virgin Missing Adventures novel The English Way of Death (private source, not committed; counts only, nothing quoted): London 49 times, England 5 and the year 1930 four times; "country house" never; supports England in the 1930s only broadly'),
+ ('VMA-25a', 'place'): ('medium', 'Private text: the Virgin Missing Adventures novel The Shadow of Weng-Chiang (private source, not committed; counts only, nothing quoted): Shanghai 41 times and Weng-Chiang 69'),
+ ('VMA-25b', 'place'): ('medium', 'Private text: the Virgin Missing Adventures novel The Shadow of Weng-Chiang (private source, not committed; counts only, nothing quoted): London 20 times and Weng-Chiang 69'),
+ ('100a', 'date'): ('none', 'tardis.guide (read 23 Dec 2026) story page for The Ribos Operation gives no year or era (the planet Ribos, opening scene inside the TARDIS); the subtitles and the Target novelisation (private, counts only) never say 1978; nothing supports the stored ~1978 CE (not a contradiction)'),
+ ('GAME-4-FASA4', 'place'): ('low', 'tardis.guide (read 23 Dec 2026) story page for The Legions of Death (FASA module) gives the location as United Kingdom, England, with a Roman army and emperor lured into a trap by British tribesmen, and no year; "Europe, Roman frontier and alien incursion" is consistent but less specific'),
 }
 SETTING_NOTES = {}
 CANT_FIND = set()
