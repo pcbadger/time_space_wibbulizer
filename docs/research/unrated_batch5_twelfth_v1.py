@@ -168,6 +168,10 @@ def run(write=True):
                 py = {int(y) for y in re.findall(r'(?<!\d)(\d{4})(?!\d)', str(why).split(' not ')[0])}
                 if any(o is not b and norm(o['title']) == norm(b['title']) and py & {int(y) for y in re.findall(r'(?<!\d)(\d{4})(?!\d)', o.get('yearLabel') or '')} for o in SIBS): rating, flag, why = None, 'skipped: multi-setting page', str(why).replace('; stored year not supported', '') + '; another beat of this story is set in that year, so no conflict is claimed for this beat'
             out.append([b['id'], b['title'], med or '', field, stored[:90], rating or '', src, rows[0]['page'] if len(rows) == 1 else ' | '.join(r['page'] for r in rows), why, flag])
+    # Pass 3 two-wiki audit (23 Dec 2026): a rating from pass 1 that the second wiki does not support is withdrawn
+    AUDIT_WITHDRAW = {('281b', 'date'): 'Two-wiki audit (23 Dec 2026): the "507" matched was the floor number (Floor 507 Solar Farm), not a year; Tardis Fandom and TARDIS.wiki both give no in-universe year; the label is Far Future; withdrawn, left unknown'}
+    for r in out:
+        if (r[0], r[3]) in AUDIT_WITHDRAW and r[5]: r[5], r[8], r[9] = '', AUDIT_WITHDRAW[(r[0], r[3])], 'withdrawn: two-wiki audit'
     for r in out:   # attribution (Chas, round 476): a hand reading is credited to its real source, never to the wiki metadata that happened to be on file
         if r[5] and str(r[8]).startswith('hand reading: '):
             t = str(r[8])
