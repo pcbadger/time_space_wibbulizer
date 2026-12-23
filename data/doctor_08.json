@@ -13893,7 +13893,7 @@
       "era": "TV",
       "title": "Doctors Assemble!",
       "doctor": "8th Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "TARDIS (time vortex)",
       "y": -2.11,
       "transit": "vortex",
@@ -13902,7 +13902,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "tv",
+        "mini",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -13919,6 +13919,10 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "masterOrderBeforeTimelineSplit": 33,
         "eighthTimeline": "B",
         "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Where's the Doctor?; Organism 96); placed from eyespider neighbours",
