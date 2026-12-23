@@ -6616,9 +6616,9 @@
       "companions": "Jamie McCrimmon, Victoria Waterfield",
       "event": "[📖] The Dead Men Diaries Anthology Story (Barry Letts)",
       "note": "Written by Barry Letts for BBC Books' The Dead Men Diaries.",
-      "category": "novel",
+      "category": "spinoff",
       "flags": [
-        "novel"
+        "spinoff"
       ],
       "dateConfidence": "medium",
       "locationConfidence": "medium",
@@ -6635,6 +6635,10 @@
         "locationSource": "JSON beat SS-2-DMD",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-2-DMD",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -6643,10 +6647,10 @@
         "timelineIndex": 2,
         "btId": "BT-001079",
         "classes": {
-          "spinoff": false
+          "spinoff": true
         },
         "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
+          "spinoff": "derived: spinoff flag on a beat of the story"
         },
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup",

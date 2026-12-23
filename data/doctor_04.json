@@ -17569,9 +17569,9 @@
       "companions": "Sarah Jane Smith",
       "event": "[📖] The Dead Men Diaries Anthology Story (Barry Letts)",
       "note": "Written by former producer Barry Letts for BBC Books' The Dead Men Diaries.",
-      "category": "novel",
+      "category": "spinoff",
       "flags": [
-        "novel"
+        "spinoff"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -17588,6 +17588,10 @@
         "locationSource": "JSON beat SS-4-DMD",
         "dateStatus": "existing",
         "dateSource": "JSON beat SS-4-DMD",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -17596,10 +17600,10 @@
         "timelineIndex": 4,
         "btId": "BT-002153",
         "classes": {
-          "spinoff": false
+          "spinoff": true
         },
         "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
+          "spinoff": "derived: spinoff flag on a beat of the story"
         },
         "dateRating": "unknown",
         "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
