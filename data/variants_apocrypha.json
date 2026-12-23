@@ -503,6 +503,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Auld Mortality (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Alternate Gallifrey\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Auld Mortality (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -515,11 +525,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Time Lords",
       "storyId": "DW-05365"
@@ -531,10 +537,10 @@
       "series": "Alternative first Doctor",
       "doctor": "Alternative first Doctor",
       "category": "short",
-      "location": "Unknown location (inferred: Alternative first Doctor's typical placement, in the Vortex)",
-      "y": -3.63,
-      "year": 2111.0,
-      "yearLabel": "~2111 (placeholder, not a story date)",
+      "location": "Parallel universe (Auld Mortality's universe)",
+      "y": -1.37,
+      "year": 1961.0,
+      "yearLabel": "1961 CE (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "placeholder",
       "flags": [
@@ -547,27 +553,44 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "placeholder",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "yearBeforeCorrection": "~2111 (placeholder, not a story date)",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"1961\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date 1961 CE is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"Judaea, Auld Mortality's universe / parallel universe / London, , Auld Mortality's universe / parallel universe\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"Parallel universe (Auld Mortality's universe)\" is applied and rated low. Classed from the wiki setting and the build guide: parallel universe: band -1 (Parallel Earths, build guide spatial bands); class unknown/parallel Earth (band -1, y -1.37). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Alternative first Doctor's typical placement, in the Vortex)",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007250",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05366"
     },
@@ -600,6 +623,12 @@
         "dateSource": "fan wiki | listing: A Storm of Angels (audio story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214130942-part01.xml rev 3836564; match: title+media",
         "newBeat": true,
         "notes": "wiki page \"A Storm of Angels (audio story)\" (Tardis-categories-20261214130942-part01.xml rev 3836564); infobox doctor: The Doctor (Auld Mortality's universe){{!}}The Doctor; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"The Golden Hind and Nonsuch Palace\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "year",
         "dateOffsetDerived": true,
@@ -613,9 +642,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "storyId": "DW-05367"
     },
@@ -694,6 +721,16 @@
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"Scream of the Shalka\"",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Feast of the Stone (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Feast of the Stone (short story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -705,11 +742,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05369"
     },
@@ -800,10 +833,18 @@
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
         "mergedFootnoteFrom": "100 Days of the Doctor",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -816,11 +857,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-02060"
     },
@@ -852,6 +889,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Masters of War (audio story); TARDIS.wiki: Masters of War (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Skaro, Unbound Universe\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Masters of War (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "pass6Cast": "Davros added (audio transcript cast list (The Dude, 20 Dec 2026) plus the Tardis Wiki, checked 21 Dec 2026: heard 57 times; infobox featuring (Masters of War (audio story), revision 3825973, alias Davros); private transcript, not committed) | Chas row, filled by Clive; Chas to double-check",
@@ -865,11 +912,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "foes": "Davros",
@@ -905,8 +948,12 @@
         "newBeat": true,
         "bandBasis": "same place as 2 sourced beat(s) already placed (median y of the main band; 2 of 2 in that band)",
         "notes": "wiki page \"The Library in the Body (audio story)\" (Tardis-categories-20261214101755.xml rev 3799683); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Library in the Body (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
         "corrected": [
-          "y"
+          "y",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Library in the Body (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -920,8 +967,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -956,6 +1001,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Planet X (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"The Capital, / /\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -967,11 +1022,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05373"
     },
@@ -1003,6 +1054,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Very Dark Thing (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Tramatz\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1014,11 +1075,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05374"
     },
@@ -1050,6 +1107,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Emporium at the End (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Gateway Emporium\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: The Emporium at the End (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101755.xml rev 3799686; match: title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -1062,11 +1129,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Master / Missy",
       "storyId": "DW-05375"
@@ -1100,10 +1163,18 @@
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
         "mergedFootnoteFrom": "Time Lord Immemorial",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Time Lord Immemorial (audio story); TARDIS.wiki: Time Lord Immemorial (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Hall of the Time Lord Immemorial | Hall of the Time Lord Immemorial\")\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -1116,11 +1187,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-03491"
     },
@@ -1152,6 +1219,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The City and the Clock (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"City of Merin\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1163,11 +1240,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05376"
     },
@@ -1199,6 +1272,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Asking for a Friend (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Guilana's office\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Asking for a Friend (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -1211,11 +1294,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Time Lords",
       "storyId": "DW-05377"
@@ -1248,6 +1327,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Truant (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Kellor\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1259,11 +1348,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05378"
     },
@@ -1295,6 +1380,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The True Saviour of the Universe (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Parliament\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: The True Saviour of the Universe (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101755.xml rev 3827463; match: title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -1307,11 +1402,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Master / Missy",
       "storyId": "DW-05379"
@@ -1344,6 +1435,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Angel of History (audio story); TARDIS.wiki: The Angel of History (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"University, unnamed planet\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1355,11 +1456,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05380"
     },
@@ -1391,6 +1488,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Pride of the Lampian (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Pride of the Lampian (audio story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1402,11 +1509,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05381"
     },
@@ -1438,6 +1541,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Clear History (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Civitas G\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1449,11 +1562,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05382"
     },
@@ -1485,6 +1594,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Dead and Breakfast (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Neirut\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1496,11 +1615,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05383"
     },
@@ -1532,6 +1647,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Burrowed Time (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Burrowed Time (audio story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1543,11 +1668,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05384"
     },
@@ -1579,6 +1700,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Have I Told You Lately? (audio story); TARDIS.wiki: Have I Told You Lately? (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Ark of Whispers\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1590,11 +1721,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05385"
     },
@@ -1626,6 +1753,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Undying Truth (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Undying Truth (audio story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1637,11 +1774,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05386"
     },
@@ -1673,6 +1806,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Inertia (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"An unnamed planet\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1684,11 +1827,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05387"
     },
@@ -1722,6 +1861,12 @@
         "newBeat": true,
         "bandBasis": "same place as 87 sourced beat(s) already placed (median y of the main band; 87 of 87 in that band)",
         "notes": "wiki page \"Gallifrey (audio story)\" (Tardis-categories-20261214101755.xml rev 3777056); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Gallifrey (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -1733,8 +1878,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -1749,8 +1892,8 @@
       "category": "audio",
       "location": "Berlin",
       "y": 5.178,
-      "year": 1935.0,
-      "yearLabel": "~1935 (placeholder, not a story date)",
+      "year": 1934.5,
+      "yearLabel": "the 1930s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "placeholder",
       "flags": [
@@ -1765,18 +1908,32 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Willkommen (audio story) (wiki dump) | level 4 | infobox setting: \"Berlin, 1930s\"; Tardis-20261214093211.xml rev 3731110; match: title+media",
-        "dateStatus": "placeholder",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: 1935 for 1930s Berlin (Blood and Steel) (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: set in 1930s Berlin (Blood and Steel); wiki page \"Willkommen (audio story)\" (Tardis-20261214093211.xml rev 3731110); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "newBeat": true,
         "bandBasis": "same place as 5 sourced beat(s) already placed (median y of the main band; 5 of 5 in that band)",
+        "yearBeforeCorrection": "~1935 (placeholder, not a story date)",
+        "yearFrom": 1930,
+        "yearTo": 1939,
+        "datePrecision": "approximate",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"1930s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 1930s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
         "corrected": [
-          "y"
+          "y",
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Willkommen (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateOffsetDerived": true,
         "placement": "deliberate",
         "btId": "BT-007274",
         "classes": {
@@ -1785,8 +1942,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -1802,8 +1957,8 @@
       "category": "audio",
       "location": "Germany",
       "y": 5.147,
-      "year": 1935.0,
-      "yearLabel": "~1935 (placeholder, not a story date)",
+      "year": 1934.5,
+      "yearLabel": "the 1930s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "placeholder",
       "flags": [
@@ -1818,18 +1973,32 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Wulf (audio story) (wiki dump) | level 4 | infobox setting: \"Germany, 1930s\"; Tardis-20261214093211.xml rev 3731113; match: title+media",
-        "dateStatus": "placeholder",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: 1935 for 1930s Berlin (Blood and Steel) (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: set in 1930s Berlin (Blood and Steel); wiki page \"Wulf (audio story)\" (Tardis-20261214093211.xml rev 3731113); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "newBeat": true,
         "bandBasis": "same place as 6 sourced beat(s) already placed (median y of the main band; 6 of 6 in that band)",
+        "yearBeforeCorrection": "~1935 (placeholder, not a story date)",
+        "yearFrom": 1930,
+        "yearTo": 1939,
+        "datePrecision": "approximate",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"1930s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 1930s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
         "corrected": [
-          "y"
+          "y",
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Wulf (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateOffsetDerived": true,
         "placement": "deliberate",
         "btId": "BT-007275",
         "classes": {
@@ -1838,8 +2007,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -1855,8 +2022,8 @@
       "category": "audio",
       "location": "Teutoburg Forest",
       "y": 5.26,
-      "year": 1935.0,
-      "yearLabel": "~1935 (placeholder, not a story date)",
+      "year": 1934.5,
+      "yearLabel": "the 1930s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "placeholder",
       "flags": [
@@ -1871,15 +2038,31 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Übermensch (audio story) (wiki dump) | level 4 | infobox setting: \"Teutoburg Forest, 1930s\"; Tardis-20261214093211.xml rev 3731115; match: title+media",
-        "dateStatus": "placeholder",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: 1935 for 1930s Berlin (Blood and Steel) (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: set in 1930s Berlin (Blood and Steel); wiki page \"Übermensch (audio story)\" (Tardis-20261214093211.xml rev 3731115); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "newBeat": true,
         "bandBasis": "gazetteer_v1: Europe: distance from the UK",
+        "yearBeforeCorrection": "~1935 (placeholder, not a story date)",
+        "yearFrom": 1930,
+        "yearTo": 1939,
+        "datePrecision": "approximate",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"1930s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 1930s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Übermensch (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateOffsetDerived": true,
         "placement": "deliberate",
         "btId": "BT-007276",
         "classes": {
@@ -1888,8 +2071,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -1905,8 +2086,8 @@
       "category": "audio",
       "location": "Berlin",
       "y": 5.178,
-      "year": 1935.0,
-      "yearLabel": "~1935 (placeholder, not a story date)",
+      "year": 1934.5,
+      "yearLabel": "the 1930s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "placeholder",
       "flags": [
@@ -1921,18 +2102,32 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: Auf Wiedersehen (audio story) (wiki dump) | level 4 | infobox setting: \"Berlin, 1930s\"; Tardis-20261214093211.xml rev 3867438; match: title+media",
-        "dateStatus": "placeholder",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: 1935 for 1930s Berlin (Blood and Steel) (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: set in 1930s Berlin (Blood and Steel); wiki page \"Auf Wiedersehen (audio story)\" (Tardis-20261214093211.xml rev 3867438); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "newBeat": true,
         "bandBasis": "same place as 5 sourced beat(s) already placed (median y of the main band; 5 of 5 in that band)",
+        "yearBeforeCorrection": "~1935 (placeholder, not a story date)",
+        "yearFrom": 1930,
+        "yearTo": 1939,
+        "datePrecision": "approximate",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"1930s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 1930s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
         "corrected": [
-          "y"
+          "y",
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Auf Wiedersehen (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateOffsetDerived": true,
         "placement": "deliberate",
         "btId": "BT-007277",
         "classes": {
@@ -1941,8 +2136,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -1978,8 +2171,16 @@
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The War Master (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Dark Gallifrey, Braxiatel University\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
         "corrected": [
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The War Master (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101755.xml rev 3854039; match: title+media",
         "sceneAnalysis": "whole story",
@@ -1993,11 +2194,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Master / Missy",
       "storyId": "DW-03496"
@@ -2009,8 +2206,8 @@
       "series": "Cinematic Doctor (Peter Cushing)",
       "doctor": "Cinematic Doctor (Peter Cushing)",
       "category": "mini",
-      "location": "Unknown location (inferred: Cinematic Doctor (Peter Cushing)'s typical placement, in the Vortex)",
-      "y": -3.57,
+      "location": "Skaro",
+      "y": 12.69,
       "year": 1965.0,
       "yearLabel": "~1965 (placeholder, not a story date)",
       "locationConfidence": "inferred",
@@ -2025,28 +2222,38 @@
         "media": "Video",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "placeholder",
         "dateSource": "placeholder: release year (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: Dr. Who and the Daleks (theatrical film)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "locationBeforeCorrection": "Unknown location (inferred: Cinematic Doctor (Peter Cushing)'s typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"Skaro\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"Skaro\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"Skaro\" (band 12, y 12.69). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007278",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "storyId": "DW-05393"
@@ -2060,8 +2267,8 @@
       "category": "short",
       "location": "Unknown location (inferred: Cinematic Doctor (Peter Cushing)'s typical placement, in the Vortex)",
       "y": -3.57,
-      "year": 2000.0,
-      "yearLabel": "~2000 (placeholder, not a story date)",
+      "year": 1950.5,
+      "yearLabel": "the 20th century (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "placeholder",
       "flags": [
@@ -2076,12 +2283,32 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "placeholder",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: release year (The Dude, 20:47)",
         "newBeat": true,
-        "sceneAnalysis": "whole story",
+        "yearBeforeCorrection": "~2000 (placeholder, not a story date)",
+        "yearFrom": 1901,
+        "yearTo": 2000,
         "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"20th century\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 20th century is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Oldark House, Oldark Moor\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
+        "sceneAnalysis": "whole story",
+        "dateOffsetDerived": true,
         "unknownLocationProxy": true,
         "placement": "default",
         "btId": "BT-007279",
@@ -2090,11 +2317,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05394"
     },
@@ -2105,8 +2328,8 @@
       "series": "Cinematic Doctor (Peter Cushing)",
       "doctor": "Cinematic Doctor (Peter Cushing)",
       "category": "comic",
-      "location": "Unknown location (inferred: Cinematic Doctor (Peter Cushing)'s typical placement, in the Vortex)",
-      "y": -3.57,
+      "location": "Mars",
+      "y": 9.4,
       "year": 1996.0,
       "yearLabel": "~1996 (placeholder, not a story date)",
       "locationConfidence": "inferred",
@@ -2121,28 +2344,38 @@
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "placeholder",
         "dateSource": "placeholder: release year (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Daleks Versus the Martians (comic story); TARDIS.wiki: Daleks Versus the Martians (comic story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "locationBeforeCorrection": "Unknown location (inferred: Cinematic Doctor (Peter Cushing)'s typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"Mars\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"Mars\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"Mars\" (band 9, y 9.4). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Daleks Versus the Martians (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007280",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "storyId": "DW-05395"
@@ -2154,10 +2387,10 @@
       "series": "Cinematic Doctor (Peter Cushing)",
       "doctor": "Cinematic Doctor (Peter Cushing)",
       "category": "mini",
-      "location": "Unknown location (inferred: Cinematic Doctor (Peter Cushing)'s typical placement, in the Vortex)",
-      "y": -3.57,
-      "year": 1966.0,
-      "yearLabel": "~1966 (placeholder, not a story date)",
+      "location": "London",
+      "y": 1.4,
+      "year": 2150.0,
+      "yearLabel": "2150 CE (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "placeholder",
       "flags": [
@@ -2170,16 +2403,35 @@
         "media": "Video",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "placeholder",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: release year (The Dude, 20:47)",
         "newBeat": true,
+        "yearBeforeCorrection": "~1966 (placeholder, not a story date)",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2150\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date 2150 CE is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Cinematic Doctor (Peter Cushing)'s typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"London, .\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"London\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"London\" (band 1, y 1.4). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "btId": "BT-007281",
         "classes": {
@@ -2187,11 +2439,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "storyId": "DW-05396"
@@ -2224,6 +2472,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: release year (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Dr. Who & the Mechonoids (comic story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Dr. Who & the Mechonoids (comic story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -2235,11 +2493,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05397"
     },
@@ -2273,6 +2527,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 1975, just after Genesis of the Daleks (Doctor of War: Genesis) (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: set just after Genesis of the Daleks (1975), alternative timeline",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Dust Devil (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Aridius, London, Gallifrey, Skaro, Last Great Time War\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Dust Devil (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -2285,11 +2549,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks; Time Lords",
       "storyId": "DW-02483"
@@ -2324,6 +2584,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 1975, just after Genesis of the Daleks (Doctor of War: Genesis) (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: set just after Genesis of the Daleks (1975), alternative timeline",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: Aftershocks (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Celestial Intervention Agency facility, Unified Skaroan Alliance base, Carrisent Particum timelines\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -2336,11 +2606,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "storyId": "DW-05398"
@@ -2375,6 +2641,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 1975, just after Genesis of the Daleks (Doctor of War: Genesis) (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: set just after Genesis of the Daleks (1975), alternative timeline",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Difference Office (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Gallifrey, the Warrior's universe\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -2387,11 +2663,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "storyId": "DW-05399"
@@ -2425,6 +2697,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: Who Am I? (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Planet, the Warrior's universe\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -2436,11 +2718,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05400"
     },
@@ -2473,6 +2751,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: Time Killers (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Marinus, the Warrior's universe\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -2484,11 +2772,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05401"
     },
@@ -2520,6 +2804,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Key To Key To Time (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"The Warrior's universe Wilderness Beyond Time Great Lock of Time\")\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -2531,11 +2825,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05402"
     },
@@ -2596,10 +2886,10 @@
       "series": "Future Merlin Doctor",
       "doctor": "Future Merlin Doctor",
       "category": "short",
-      "location": "Unknown location (inferred: Future Merlin Doctor's typical placement, in the Vortex)",
-      "y": -3.53,
-      "year": 1956.0,
-      "yearLabel": "~1956 (inferred, not a story date)",
+      "location": "Cambridge",
+      "y": 3.44,
+      "year": 2034.5,
+      "yearLabel": "the 2030s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
@@ -2612,27 +2902,47 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "inferred",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest later dated beat \"Revenants\"",
         "newBeat": true,
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
+        "yearBeforeCorrection": "~1956 (inferred, not a story date)",
+        "yearFrom": 2030,
+        "yearTo": 2039,
         "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2030s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 2030s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Future Merlin Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"Cambridge\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"Cambridge\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"Cambridge\" (band 3, y 3.44). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
+        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
         "btId": "BT-007289",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05404"
     },
@@ -2712,6 +3022,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"Revenants\"",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Greenaway (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Greenaway (short story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -2725,11 +3045,7 @@
         "classSources": {
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-01949"
     },
@@ -2740,8 +3056,8 @@
       "series": "Future Variant",
       "doctor": "Future Variant",
       "category": "novel",
-      "location": "Unknown location (inferred: Future Variant's typical placement, in the Vortex)",
-      "y": -3.51,
+      "location": "Gallifrey",
+      "y": 13.18,
       "year": 5300.0,
       "yearLabel": "~5300 (placeholder, not a story date)",
       "locationConfidence": "inferred",
@@ -2756,28 +3072,40 @@
         "media": "Novel",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "placeholder",
         "dateSource": "placeholder: Gallifrey-based, far in the future; medium confidence (The Dude, 20:47); year borrowed from the far-future Gallifrey beat The Timeless Children (ruins)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Infinity Doctors (novel)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"Gallifrey / The Needle\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"Gallifrey\" is applied and rated low. Classed from the wiki setting and the build guide: Gallifrey: band 13 (gazetteer entry \"gallifrey\"); the wiki setting names Gallifrey and the Needle, both on Gallifrey (band 13, y 13.18). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Future Variant's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Infinity Doctors (novel); text: same Doctor and medium | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007291",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Sontarans; Rutans; Time Lords",
       "storyId": "DW-05406"
@@ -2810,6 +3138,16 @@
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest later dated beat \"Meta-Crisis Tenth Doctor (Bad Wolf \"",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Turning of the Tide (short story); TARDIS.wiki: The Turning of the Tide (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Canticum, Pete's World\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Turning of the Tide (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -2822,11 +3160,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "storyId": "DW-05407"
@@ -2838,10 +3172,10 @@
       "series": "Meta-Crisis Doctor",
       "doctor": "Meta-Crisis Doctor",
       "category": "audio",
-      "location": "Unknown location (inferred: Meta-Crisis Doctor's typical placement, in the Vortex)",
-      "y": -3.49,
-      "year": 2010.0,
-      "yearLabel": "~2010 (inferred, not a story date)",
+      "location": "London, Pete's World (parallel Earth)",
+      "y": -1.33,
+      "year": 2014.5,
+      "yearLabel": "the 2010s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
@@ -2854,28 +3188,50 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "inferred",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest later dated beat \"Meta-Crisis Tenth Doctor (Bad Wolf \"",
         "newBeat": true,
+        "yearBeforeCorrection": "~2010 (inferred, not a story date)",
+        "yearFrom": 2010,
+        "yearTo": 2019,
+        "datePrecision": "approximate",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2010s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 2010s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"London, Pete's World\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"London, Pete's World (parallel Earth)\" is applied and rated low. Classed from the wiki setting and the build guide: parallel universe: band -1 (Parallel Earths, build guide spatial bands); class unknown/parallel Earth (band -1, y -1.33). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Meta-Crisis Doctor's typical placement, in the Vortex)",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Siege of Big Ben (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
         "btId": "BT-007293",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks; Cybermen",
       "storyId": "DW-05408"
@@ -2887,10 +3243,10 @@
       "series": "Meta-Crisis Doctor",
       "doctor": "Meta-Crisis Doctor",
       "category": "audio",
-      "location": "Unknown location (inferred: Meta-Crisis Doctor's typical placement, in the Vortex)",
-      "y": -3.49,
-      "year": 2010.0,
-      "yearLabel": "~2010 (inferred, not a story date)",
+      "location": "A Zeppelin, Pete's World (parallel Earth)",
+      "y": -1.4,
+      "year": 2014.5,
+      "yearLabel": "the 2010s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
@@ -2903,27 +3259,49 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "inferred",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest later dated beat \"Meta-Crisis Tenth Doctor (Bad Wolf \"",
         "newBeat": true,
-        "sceneAnalysis": "whole story",
+        "yearBeforeCorrection": "~2010 (inferred, not a story date)",
+        "yearFrom": 2010,
+        "yearTo": 2019,
         "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2010s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 2010s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"A Zeppelin, Pete's World\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"A Zeppelin, Pete's World (parallel Earth)\" is applied and rated low. Classed from the wiki setting and the build guide: parallel universe: band -1 (Parallel Earths, build guide spatial bands); class unknown/parallel Earth (band -1, y -1.4). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Meta-Crisis Doctor's typical placement, in the Vortex)",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
+        "sceneAnalysis": "whole story",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
         "btId": "BT-007294",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05409"
     },
@@ -3058,10 +3436,10 @@
       "series": "Other alternative realities and divergent timelines",
       "doctor": "Other alternative realities and divergent timelines",
       "category": "audio",
-      "location": "Unknown location (inferred: Other alternative realities and divergent timelines's typical placement, in the Vortex)",
-      "y": -3.47,
-      "year": 1989.0,
-      "yearLabel": "~1989 (inferred, not a story date)",
+      "location": "London",
+      "y": 1.4,
+      "year": 2000.0,
+      "yearLabel": "2000 CE (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
@@ -3074,15 +3452,34 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "inferred",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest later dated beat \"The Ultimate Adventure\"",
         "newBeat": true,
+        "yearBeforeCorrection": "~1989 (inferred, not a story date)",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2000\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date 2000 CE is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Other alternative realities and divergent timelines's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"London\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"London\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"London\" (band 1, y 1.4). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "btId": "BT-007296",
         "classes": {
@@ -3090,11 +3487,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05411"
     },
@@ -3153,8 +3546,8 @@
       "series": "Other alternative realities and divergent timelines",
       "doctor": "Other alternative realities and divergent timelines",
       "category": "audio",
-      "location": "Unknown location (inferred: Other alternative realities and divergent timelines's typical placement, in the Vortex)",
-      "y": -3.47,
+      "location": "The Matrix and the Valeyard's TARDIS",
+      "y": -3.33,
       "year": 1989.0,
       "yearLabel": "~1989 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -3169,27 +3562,39 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Ultimate Adventure\"",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the date \"1981; 1989\". The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"The Matrix; The Valeyard's TARDIS\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"The Matrix and the Valeyard's TARDIS\" is applied and rated low. Classed from the wiki setting and the build guide: Vortex and dimensions: band -3 (the Matrix is a dimension, the TARDIS is TARDIS-only travel) (band -3, y -3.33). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: Other alternative realities and divergent timelines's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007297",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05412"
     },
@@ -3222,8 +3627,16 @@
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Ultimate Adventure\"",
         "newBeat": true,
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
         "corrected": [
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -3238,11 +3651,7 @@
         "classSources": {
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05364"
     },
@@ -3253,8 +3662,8 @@
       "series": "Other potential future Doctors",
       "doctor": "Other potential future Doctors",
       "category": "stage",
-      "location": "Unknown location (inferred: Other potential future Doctors's typical placement, in the Vortex)",
-      "y": -3.45,
+      "location": "Rome",
+      "y": 5.48,
       "year": 2600.0,
       "yearLabel": "~2600 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -3269,27 +3678,37 @@
         "media": "Live",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest later dated beat \"Alien Bodies\"",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Empress of Othernow (stage play)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "locationBeforeCorrection": "Unknown location (inferred: Other potential future Doctors's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"Rome\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"Rome\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"Rome\" (band 5, y 5.48). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007299",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05413"
     },
@@ -3377,6 +3796,16 @@
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"Alien Bodies\"",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -3388,11 +3817,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05414"
     },
@@ -3406,7 +3831,7 @@
       "location": "Unknown location (inferred: Pragmatic future Doctor's typical placement, in the Vortex)",
       "y": -3.43,
       "year": 2040.0,
-      "yearLabel": "~2040 (placeholder, not a story date)",
+      "yearLabel": "2040 CE (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "placeholder",
       "flags": [
@@ -3421,10 +3846,25 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "placeholder",
+        "dateStatus": "ruling",
         "dateSource": "placeholder: 2040, Short Trips: 2040 (The Dude, 20:47 and 20:50)",
         "notes": "series clue used as the placeholder: Short Trips: 2040, set in 2040",
         "newBeat": true,
+        "yearBeforeCorrection": "~2040 (placeholder, not a story date)",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2040\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date 2040 CE is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Sunbelt\")\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -3436,11 +3876,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05415"
     },
@@ -3472,6 +3908,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the date \"2039; 2066\". The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"DEEP\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -3483,11 +3929,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05416"
     },
@@ -3568,8 +4010,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"Scream of the Shalka\"",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Feast of the Stone (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Feast of the Stone (short story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
         "corrected": [
-          "v2.media"
+          "v2.media",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -3582,11 +4032,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05369"
     },
@@ -3855,6 +4301,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Day of the Doctor\"",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Then and the Now (comic story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Then and the Now (comic story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -3866,11 +4322,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-00252"
     },
@@ -3881,10 +4333,10 @@
       "series": "The Curator",
       "doctor": "The Curator",
       "category": "audio",
-      "location": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
-      "y": -3.39,
-      "year": 2463.0,
-      "yearLabel": "~2463 (inferred, not a story date)",
+      "location": "London",
+      "y": 1.4,
+      "year": 2020.0,
+      "yearLabel": "2020 CE (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
@@ -3897,18 +4349,35 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "inferred",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Day of the Doctor\"",
         "multiDoctorStory": true,
+        "yearBeforeCorrection": "~2463 (inferred, not a story date)",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2020\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date 2020 CE is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"London\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"London\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"London\" (band 1, y 1.4). The previous placeholder is kept in v2.locationBeforeCorrection.",
         "corrected": [
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "btId": "BT-004398",
         "classes": {
@@ -3916,11 +4385,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-03312"
     },
@@ -3931,8 +4396,8 @@
       "series": "The Curator",
       "doctor": "The Curator",
       "category": "novel",
-      "location": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
-      "y": -3.39,
+      "location": "Verbier Museum of the Impossible, Verbier, Switzerland",
+      "y": 5.31,
       "year": 2463.0,
       "yearLabel": "~2463 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -3947,29 +4412,39 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Day of the Doctor\"",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Canaries (short story); TARDIS.wiki: Canaries (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"Verbier Museum of the Impossible, Verbier | Verbier Museum of the Impossible, Verbier\")\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"Verbier Museum of the Impossible, Verbier, Switzerland\" is applied and rated low. Classed from the wiki setting and the build guide: class human (Earth); Europe: distance from the UK (band 5, y 5.31). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
         "corrected": [
-          "v2.media"
+          "v2.media",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-004469",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-03371"
     },
@@ -4000,6 +4475,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "inferred",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Day of the Doctor\"",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: Dr Black (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: Dr Black (short story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -4011,11 +4496,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05419"
     },
@@ -4026,10 +4507,10 @@
       "series": "The Curator",
       "doctor": "The Curator",
       "category": "tv",
-      "location": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
-      "y": -3.39,
-      "year": 2463.0,
-      "yearLabel": "~2463 (inferred, not a story date)",
+      "location": "London",
+      "y": 1.4,
+      "year": 2050.5,
+      "yearLabel": "the 21st century (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
@@ -4042,14 +4523,38 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "inferred",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Day of the Doctor\"",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
+        "yearBeforeCorrection": "~2463 (inferred, not a story date)",
+        "yearFrom": 2001,
+        "yearTo": 2100,
         "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"21st century\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 21st century is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"London\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"London\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"London\" (band 1, y 1.4). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
+        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
+        "dateOffsetDerived": true,
         "placement": "default",
         "btId": "BT-007306",
         "classes": {
@@ -4057,11 +4562,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05420"
     },
@@ -4193,8 +4694,12 @@
         "bandBasis": "gazetteer_v1: Greater London: distance from Shoreditch",
         "notes": "wiki page \"The Keys of Baker Street (audio story)\" (Tardis-20261214093610.xml rev 3826466); infobox doctor: Eighth Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the date \"107\". The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
         "corrected": [
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -4207,8 +4712,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -4221,10 +4724,10 @@
       "series": "The Curator",
       "doctor": "The Curator",
       "category": "novel",
-      "location": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
-      "y": -3.39,
-      "year": 2463.0,
-      "yearLabel": "~2463 (inferred, not a story date)",
+      "location": "London",
+      "y": 1.4,
+      "year": 2014.5,
+      "yearLabel": "the 2010s (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
@@ -4237,14 +4740,38 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "inferred",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
+        "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Day of the Doctor\"",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
+        "yearBeforeCorrection": "~2463 (inferred, not a story date)",
+        "yearFrom": 2010,
+        "yearTo": 2019,
         "datePrecision": "approximate",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"2010s\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 2010s is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: The Curator's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the place \"London\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored place was a placeholder, so the place \"London\" is applied (the single, unambiguous setting on the page) and rated low. Plotting band set from the gazetteer entry \"London\" (band 1, y 1.4). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "corrected": [
+          "year",
+          "yearLabel",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
+        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
+        "dateOffsetDerived": true,
         "placement": "default",
         "btId": "BT-007308",
         "classes": {
@@ -4252,11 +4779,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05422"
     },
@@ -4589,8 +5112,8 @@
       "series": "The Valeyard",
       "doctor": "The Valeyard",
       "category": "audio",
-      "location": "Unknown location (inferred: The Valeyard's typical placement, in the Vortex)",
-      "y": -3.37,
+      "location": "The Matrix and the Valeyard's TARDIS",
+      "y": -3.33,
       "year": 1889.0,
       "yearLabel": "~1889 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -4605,26 +5128,38 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Matrix\" and \"Stage Fright\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the date \"1981; 1989\". The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"The Matrix; The Valeyard's TARDIS\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"The Matrix and the Valeyard's TARDIS\" is applied and rated low. Classed from the wiki setting and the build guide: Vortex and dimensions: band -3 (the Matrix is a dimension, the TARDIS is TARDIS-only travel) (band -3, y -3.33). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: The Valeyard's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007298",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05412"
     },
@@ -4635,8 +5170,8 @@
       "series": "The Valeyard",
       "doctor": "The Valeyard",
       "category": "novel",
-      "location": "Unknown location (inferred: The Valeyard's typical placement, in the Vortex)",
-      "y": -3.37,
+      "location": "The Matrix",
+      "y": -3.63,
       "year": 1889.0,
       "yearLabel": "~1889 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -4651,26 +5186,38 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Matrix\" and \"Stage Fright\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Dark Scrolls of the Valeyard (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"The Matrix\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"The Matrix\" is applied and rated low. Classed from the wiki setting and the build guide: Vortex and dimensions: band -3 (the Matrix is a dimension) (band -3, y -3.63). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: The Valeyard's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007309",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05423"
     },
@@ -4703,8 +5250,12 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Matrix\" and \"Stage Fright\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Trial of the Valeyard (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
         "corrected": [
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Trial of the Valeyard (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -4718,8 +5269,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -4807,6 +5356,12 @@
         "locationSource": "first-pass row209",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Stage Fright\" and \"Interstitial Insecurity\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Brink of Death (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: The Brink of Death (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093211.xml rev 3848061; match: title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Brink of Death (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -4820,8 +5375,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -4856,6 +5409,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Stage Fright\" and \"Interstitial Insecurity\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Hard Stair (poem)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Hard Stair (poem)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -4867,11 +5430,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05424"
     },
@@ -4903,6 +5462,12 @@
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: Every Dark Thought (audio story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214120200.xml rev 3852402; match: title+media",
         "notes": "wiki page \"Every Dark Thought (audio story)\" (Tardis-categories-20261214120200.xml rev 3852402); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Ogoychao\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "pass2Cast": "fan wiki | listing: Every Dark Thought (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214120200.xml rev 3852402; match: title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -4917,9 +5482,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "foes": "The Valeyard",
       "storyId": "DW-05425"
@@ -4952,8 +5515,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Stage Fright\" and \"Interstitial Insecurity\" in the master order",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Fugitive in Time (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Thellian\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
         "corrected": [
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Fugitive in Time (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093610.xml rev 3827069; match: title+media",
         "sceneAnalysis": "whole story",
@@ -4968,11 +5539,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Valeyard",
       "monsters": "Daleks; Time Lords",
@@ -5008,9 +5575,13 @@
         "bandBasis": "gazetteer_v1: planets list: type alien, band 12, name-hash fraction below 0.85",
         "notes": "wiki page \"The War Valeyard (audio story)\" (Tardis-20261214093610.xml rev 3827071); infobox doctor: Eighth Doctor; provisional: page is for a different Doctor than this row (same title and media); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "multiDoctorStory": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The War Valeyard (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
         "corrected": [
           "y",
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The War Valeyard (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093610.xml rev 3827071; match: title+media",
         "sceneAnalysis": "whole story",
@@ -5025,8 +5596,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -5063,6 +5632,12 @@
         "dateSource": "interpolated between \"Stage Fright\" and \"Interstitial Insecurity\" in the master order",
         "bandBasis": "same place as 1 sourced beat(s) already placed (median y of the main band; 1 of 1 in that band)",
         "notes": "wiki page \"The Inquisitor (short story)\" (Tardis-categories-20261214101510.xml rev 3648118); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): The Inquisitor (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Inquisitor (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
@@ -5075,8 +5650,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -5163,6 +5736,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -5174,11 +5757,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05426"
     },
@@ -5210,6 +5789,16 @@
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -5221,11 +5810,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05427"
     },
@@ -5258,6 +5843,12 @@
         "dateSource": "outside source (web) | listing: Warsmith (2002 stage play); UK Theatre Web listing | level 4 | live Tardis Wiki page or web search, 14 Dec 2026; see least_confidence_100_external_v1.csv",
         "newBeat": true,
         "notes": "The Dude authorised these corrections 14 Dec 2026 (least-confidence 100 check)",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
@@ -5271,9 +5862,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (outside source (web))' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (outside source (web))' (confidence_map_v1.csv); not a fresh lookup"
       },
       "storyId": "DW-05428"
     },
@@ -5306,6 +5895,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "placeholder",
         "dateSource": "placeholder: 2111, no date clue (The Dude, 20:47)",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Time Lord Immemorial (audio story); TARDIS.wiki: Time Lord Immemorial (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Hall of the Time Lord Immemorial | Hall of the Time Lord Immemorial\")\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -5317,11 +5916,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'placeholder' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-03491"
     },
@@ -5634,6 +6229,16 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Thief of Sherwood\" and \"The Meeting\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): All Our Christmases (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"A lodge\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -5645,11 +6250,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-05431"
     },
@@ -5792,6 +6393,16 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Meeting\" and \"The Terror of the Umpty Ums\" in the master order",
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); no page of the same medium was found (not in the dump; TARDIS.wiki gave no page at that title). The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -5803,11 +6414,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-00511"
     },
@@ -5840,6 +6447,12 @@
         "dateSource": "fan wiki | listing: Summer Falls (novel) (wiki dump) | level 4 | infobox setting; Tardis-20261214094321.xml rev 3818123; match: title+media",
         "newBeat": true,
         "notes": "wiki page \"Summer Falls (novel)\" (Tardis-20261214094321.xml rev 3818123); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "placeRating": "none",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Watchcombe\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "corrected": [
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
@@ -5853,9 +6466,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "storyId": "DW-04624"
     },
@@ -5866,8 +6477,8 @@
       "series": "apocrypha",
       "doctor": "apocrypha",
       "category": "short",
-      "location": "Unknown location (inferred: apocrypha's typical placement, in the Vortex)",
-      "y": -3.31,
+      "location": "Verbier Museum of the Impossible, Verbier, Switzerland",
+      "y": 5.31,
       "year": 1996.0,
       "yearLabel": "~1996 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -5882,27 +6493,39 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "graphical placeholder: median y of all existing JSON beats",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Meeting\" and \"The Terror of the Umpty Ums\" in the master order",
         "newBeat": true,
+        "dateRating": "none",
+        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Canaries (short story); TARDIS.wiki: Canaries (short story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (follow-up after the 20:28 rulings; one source family, so low is the ceiling); the wiki gives the place \"Verbier Museum of the Impossible, Verbier | Verbier Museum of the Impossible, Verbier\")\". Owner rulings (The Dude, 23 Dec 2026: \"Wiki is better than placeholder\"; \"Don't assume a planet is alien just because you don't recognise it. There are tests.\"; \"parallel universe is a valid band\"): the stored place was a placeholder, so \"Verbier Museum of the Impossible, Verbier, Switzerland\" is applied and rated low. Classed from the wiki setting and the build guide: class human (Earth); Europe: distance from the UK (band 5, y 5.31). The previous placeholder is kept in v2.locationBeforeCorrection.",
+        "locationBeforeCorrection": "Unknown location (inferred: apocrypha's typical placement, in the Vortex)",
+        "corrected": [
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.placeRating",
+          "v2.placeRatingReview"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-004470",
         "classes": {
           "spinoff": false
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "storyId": "DW-03371"
     },
