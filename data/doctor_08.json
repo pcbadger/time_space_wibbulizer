@@ -14253,7 +14253,7 @@
       "era": "TV",
       "title": "Doctors Assemble!",
       "doctor": "8th Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "TARDIS (time vortex)",
       "y": -2.11,
       "transit": "vortex",
@@ -14262,7 +14262,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "tv",
+        "mini",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -14279,6 +14279,10 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "masterOrderBeforeTimelineSplit": 33,
         "eighthTimeline": "B",
         "eighthTimelineRule": "eyespider order: both neighbours in the master order are Timeline B (Where's the Doctor?; Organism 96); placed from eyespider neighbours",
@@ -20852,7 +20856,7 @@
     {
       "id": "V2-EIGHTH-0278",
       "era": "Short story • ST: Day in the Life",
-      "title": "Round Trip",
+      "title": "Untitled 0025",
       "doctor": "8th Doctor",
       "category": "short",
       "location": "Unknown location (inferred: 8th Doctor's typical placement, in the Vortex)",
@@ -20877,7 +20881,10 @@
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Terror Firma\" and \"Other Lives\" in the master order",
         "newBeat": true,
+        "titleBeforeCorrection": "Round Trip",
         "corrected": [
+          "title",
+          "v2.titleBeforeCorrection",
           "title"
         ],
         "masterOrderBeforeTimelineSplit": 278,
@@ -37871,7 +37878,7 @@
       "era": "TV",
       "title": "The Legend of... the Master?",
       "doctor": "8th Doctor",
-      "category": "tv",
+      "category": "mini",
       "location": "Unknown location (inferred: 8th Doctor's typical placement, in the Vortex)",
       "y": -3.85,
       "year": 1970.0,
@@ -37879,7 +37886,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "tv",
+        "mini",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -37893,6 +37900,10 @@
         "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Doctor Who: Legacy\" and \"The Shoreditch Intervention\" in the master order",
+        "corrected": [
+          "category",
+          "flags"
+        ],
         "masterOrderBeforeTimelineSplit": 548,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2020: from 2005, most likely B); fallback",
