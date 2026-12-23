@@ -569,7 +569,7 @@
       "doctor": "4th Doctor",
       "era": "Comic • IDW Crossover (Multi-Doctor)",
       "title": "Assimilation2",
-      "location": "Vortex & Dimensions — Borg-Cyberman Alliance & USS Enterprise",
+      "location": "Star Trek universe — aboard or around Captain Kirk's USS Enterprise (flashback)",
       "year": 2267,
       "yearLabel": "2267 CE (IDW Publishing — Multi-Doctor)",
       "y": -3.21,
@@ -593,15 +593,28 @@
           "CM01-0181",
           "MD-4-COM-ASSIM"
         ],
-        "locationStatus": "existing",
+        "locationStatus": "ruling",
         "locationSource": "JSON beat MD-4-COM-ASSIM",
-        "dateStatus": "existing",
+        "dateStatus": "ruling",
         "dateSource": "JSON beat MD-4-COM-ASSIM",
         "mergedFootnoteFrom": "Assimilation² (4th Doctor — Star Trek: The Original Series Crossover)",
+        "locationBeforeCorrection": "Vortex & Dimensions — Borg-Cyberman Alliance & USS Enterprise",
+        "dateRating": "low",
+        "dateRatingReview": "23 Dec 2026: rated on The Dude (owner ruling, 09:44), not a wiki lookup; flashback to the Fourth Doctor meeting Captain Kirk, probably equivalent to Star Trek: The Original Series season 2, in-universe 2267 per the Okuda Star Trek Chronology, which is also our stored label (stored value not changed); low because the ruling said \"probably\". Both wikis give the beat no calendar year (TARDIS.wiki gives 2368 only for the main Delta IV setting; Tardis Wiki dump nothing). Step: The Dude.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: rated on The Dude (owner ruling, 09:44), not a wiki lookup; placeholder-level reading: the Star Trek universe aboard or around Kirk's USS Enterprise, no planet named (both wikis put the Fourth Doctor scene on Aprilia III, Federation archaeological facility, which the ruling did not adopt); the stored wording \"Vortex & Dimensions — Borg-Cyberman Alliance & USS Enterprise\" fits the main Eleventh Doctor strand, so it was replaced and kept in v2.locationBeforeCorrection. Step: The Dude.",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "location",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.dateStatus",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -615,11 +628,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 10,
       "storyId": "DW-01106"
