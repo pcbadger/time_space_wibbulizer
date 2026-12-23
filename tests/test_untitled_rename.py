@@ -28,7 +28,7 @@ rk = "story id (provisional)"
 rows_by = {}
 for x in reg: rows_by.setdefault(x[rk], []).append(x)
 SHARED = {"DW-00265", "DW-00266", "DW-03688"}  # Chas, PR 159: shared identity kept; the register shows the renamed beat as its own row
-check("canonical story count: unique DW IDs in the register equal the unique story IDs in the built crosswalk (5,815 on main and here), however many rows share one", len(rows_by) == len({x["story id"] for x in xw.values()}) == 5815, str((len(reg), len(rows_by))))
+check("canonical story count: unique DW IDs in the register equal the unique story IDs in the built crosswalk (and the active stories in story_ids_v1.csv), however many rows share one", len(rows_by) == len({x["story id"] for x in xw.values()}) == sum(1 for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "story_ids_v1.csv"), encoding="utf-8-sig")) if x["status"].startswith("active")), str((len(reg), len(rows_by))))
 dups = {k for k, v in rows_by.items() if len(v) > 1}
 check("only the three shared stories add duplicate register rows beyond main's one existing case (DW-01721)", dups == SHARED | {"DW-01721"}, str(sorted(dups)))
 check("for all three, rows sharing the ID sum to exactly the beats the crosswalk gives that story (nothing overwritten, nothing double-counted)", all(sum(int(r["beats"]) for r in rows_by[k]) == len(by[k]) for k in SHARED), str([(k, [r["beats"] for r in rows_by[k]], len(by[k])) for k in sorted(SHARED)]))
