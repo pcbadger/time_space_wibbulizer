@@ -21145,10 +21145,10 @@
       "id": "P31-0738",
       "era": "Short story • Annual 2012",
       "title": "Amy's Escapade - Rory's Adventure",
-      "location": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
+      "location": "Spaceport One (alien planet)",
       "year": 1886.0,
       "yearLabel": "886 to 2886 (midpoint)",
-      "y": -3.77,
+      "y": 12.18,
       "transit": "vortex",
       "category": "short",
       "doctor": "11th Doctor",
@@ -21157,7 +21157,6 @@
       "flags": [
         "short",
         "transit-default-unverified",
-        "placeholder-location",
         "date-assumed"
       ],
       "v2": {
@@ -21170,18 +21169,19 @@
           "P31-0738",
           "P31-0739"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 886 CE to 2886 CE, assumed: after The Terrible Lizards.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) and TARDIS.wiki (rated none); no page found: not in the dump, and TARDIS.wiki has no page with a setting under the usual title suffixes for this medium (its MediaWiki API reports those titles missing or the setting field empty); the stored value was not changed. Step: sweep (looked).",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: Spaceport One, an alien planet.",
         "yearBeforeCorrection": "~-139999283 (inferred, not a story date)",
         "yearFrom": 886,
         "yearTo": 2886,
         "datePrecision": "range",
+        "locationBeforeCorrection": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
         "corrected": [
           "title",
           "v2.dateRating",
@@ -21199,12 +21199,19 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 298,
         "timelineIndex": 12,
         "btId": "BT-005765",
@@ -21870,10 +21877,10 @@
       "doctor": "11th Doctor",
       "era": "Untelevised • A Good Man Goes to War",
       "title": "A Good Man Goes to War",
-      "location": "Earth — Deep Space / Caribbean (~1700ish)",
+      "location": "Deep Space — Avery's spaceship",
       "year": 1699.5,
       "yearLabel": "1699 to 1700 (midpoint)",
-      "y": 6.21,
+      "y": 12.45,
       "transit": "vortex",
       "companions": "Rory Williams",
       "event": "[📜] Untelevised pickup: recruits Captain Henry Avery & his son",
@@ -21897,8 +21904,8 @@
           "UNTEL-11-JUD",
           "UNTEL-11-SIL"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat UNTEL-11-AVERY",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "notes": "4 JSON beats for this story; values from the first",
@@ -21909,6 +21916,9 @@
         "datePrecision": "range",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (earth-period). 1699 CE to 1700 CE, assumed: Captain Avery's time.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: the Doctor picks up the pirates from The Curse of the Black Spot.",
+        "locationBeforeCorrection": "Earth — Deep Space / Caribbean (~1700ish)",
         "corrected": [
           "v2.media",
           "title",
@@ -21925,7 +21935,15 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
@@ -21938,9 +21956,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 309,
       "storyId": "DW-04477"
@@ -21950,7 +21966,7 @@
       "doctor": "11th Doctor",
       "era": "Untelevised • A Good Man Goes to War",
       "title": "A Good Man Goes to War",
-      "location": "Earth — Subterranean Silurian Enclave (21st Century?)",
+      "location": "Earth — Subterranean Silurian Enclave (21st Century)",
       "year": 2055.5,
       "yearLabel": "2011 to 2100 (midpoint)",
       "y": 6.45,
@@ -21969,8 +21985,8 @@
         "sourceIds": [
           "UNTEL-11-SIL"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat UNTEL-11-SIL",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "masterRow": "Eleventh Doctor #263",
@@ -21982,6 +21998,9 @@
         "datePrecision": "range",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (earth-period). 2011 CE to 2100 CE, assumed: 21st century.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: the Silurians are collected in the 21st century: only Vastra is awake in 1888.",
+        "locationBeforeCorrection": "Earth — Subterranean Silurian Enclave (21st Century?)",
         "corrected": [
           "title",
           "v2.sceneLabel",
@@ -21996,7 +22015,14 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -22010,9 +22036,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Silurians",
       "mainlineOrder": 310,
@@ -22023,7 +22047,7 @@
       "doctor": "11th Doctor",
       "era": "Untelevised • A Good Man Goes to War",
       "title": "A Good Man Goes to War",
-      "location": "Deep Space — Shadow Proclamation? (21st Century?)",
+      "location": "Deep Space — Shadow Proclamation",
       "year": 2582.0,
       "yearLabel": "2432 to 2732 (midpoint)",
       "y": 11.88,
@@ -22040,8 +22064,8 @@
         "sourceIds": [
           "UNTEL-11-JUD"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat UNTEL-11-JUD",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "masterRow": "Eleventh Doctor #263",
@@ -22053,6 +22077,9 @@
         "datePrecision": "range",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: owner ruling (colony). Human space, no date in any source: owner default range, moved two years later for each beat so they do not stack. The earlier value is kept in the before-correction field.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: the Judoon are picked up from the Shadow Proclamation.",
+        "locationBeforeCorrection": "Deep Space — Shadow Proclamation? (21st Century?)",
         "corrected": [
           "title",
           "v2.sceneLabel",
@@ -22066,7 +22093,14 @@
           "v2.yearTo",
           "v2.datePrecision",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -22080,9 +22114,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Judoon",
       "mainlineOrder": 311,
@@ -29626,10 +29658,10 @@
       "id": "CM01-0412",
       "era": "Comic • IDW mini-series",
       "title": "Assimilation2",
-      "location": "Naia VII (planet; Tardis Wiki planet list, owner-authoritative)",
+      "location": "Naia VII, Star Trek universe (parallel universe)",
       "year": 2267.0,
       "yearLabel": "~2267 CE (matched from JSON beat MD-4-COM-ASSIM; not verified)",
-      "y": 12.1,
+      "y": -0.51,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
@@ -29638,7 +29670,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder",
         "planet-page-lead",
         "planet-page-authoritative"
@@ -29652,11 +29683,22 @@
         "sourceIds": [
           "CM01-0412"
         ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass CM01-0412",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "matched: title+media",
         "dateSource": "JSON beat MD-4-COM-ASSIM",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: set in the Star Trek universe, so parallel.",
+        "locationBeforeCorrection": "Naia VII (planet; Tardis Wiki planet list, owner-authoritative)",
         "corrected": [
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection",
           "y"
         ],
         "pass2Cast": "fan wiki | listing: Assimilation² (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3851304; match: doctor+title+media",
@@ -29675,9 +29717,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
       "monsters": "Cybermen; Cyberleader; Judoon",

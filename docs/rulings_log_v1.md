@@ -111,3 +111,7 @@ Merged by The Dude's authorisation: 65, 66, 69, 70, 73 (main head 92a3987). Open
 ## 24 December 2026, 18:22: minis and the Asylum prequel
 
 Destination: Daleks, 15 Years of the War Master! and the Asylum of the Daleks prequel are mini-episodes. The prequel is set in an English cafe. Script: `docs/research/minis_cafe_v1.py`.
+
+## 24 December 2026, 18:34 to 18:38: answers in the unknown-places sheet
+
+Ten places answered, applied at his "Yes please". Vastra is the only Silurian awake in 1888, so the Silurians of A Good Man Goes to War are collected in the 21st century; the Judoon come from the Shadow Proclamation. Script: `docs/research/sheet_answers_v1.py`.
