@@ -167,3 +167,7 @@ The 58 entries with a place written in but not confirmed were checked. Results, 
 ## 24 December 2026, 22:39: twelve entries retired
 
 Three Bernice Summerfield stories filed under a Doctor (four entries), four scenes that are not in their story, and four repeats. Script: `docs/research/written_places_retired_v1.py`.
+
+## 24 December 2026, 22:54: The Light at the End and far dates
+
+In The Light at the End the Doctor tries to reach Gallifrey but does not get there, so BT-000280 stays retired. A date a long way out is fine if that is the date (The Pilot).
