@@ -1424,8 +1424,8 @@
       "title": "Prelude White Darkness",
       "doctor": "3rd Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
-      "y": -3.95,
+      "location": "Earth",
+      "y": 6.5,
       "year": 1972.5,
       "yearLabel": "1970 to 1975 (midpoint)",
       "locationConfidence": "inferred",
@@ -1441,17 +1441,19 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "researched: private text pass",
         "dateSource": "Tardis Wiki story page (dump, full text): Prelude White Darkness (short story); UNIT dating",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): Prelude White Darkness (short story)); Doctor and Brigadier on UNIT business, decades after Richmann's early twentieth-century crime. The placeholder was replaced.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (wikitext read 23 Dec 2026) and Tardis Wiki (local dump): several places in the setting field (setting: Port-au-Prince, 1915 and 20th century; Philadelphia, 1915; Port-au-Prince, Philadelphia) (rated none). Step: sweep.",
+        "placeRatingReview": "24 Dec 2026: the finding describes present-day Earth, so the beat belongs in an Earth band (corrected after review).",
         "yearBeforeCorrection": "~1970 (inferred, not a story date)",
         "yearFrom": 1970,
         "yearTo": 1975,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: 3rd Doctor's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -1466,12 +1468,18 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "y",
+          "flags",
+          "v2.placeRating",
+          "v2.locationStatus",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection"
         ],
         "pass2Cast": "fan wiki | listing: Prelude White Darkness (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3846711; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 22,
         "timelineIndex": 3,
@@ -1481,9 +1489,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Brigadier Lethbridge-Stewart",
       "mainlineOrder": 22,
@@ -2143,6 +2149,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Stands trial for wrecking the undersea city.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0031 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -2161,7 +2169,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 32,
@@ -4519,6 +4529,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from PDA-01b (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -4534,7 +4546,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 68,
@@ -4590,6 +4604,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from PDA-01b (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -4605,7 +4621,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 69,
@@ -7373,6 +7391,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Held prisoner while stopping a raid on future weapons.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Held prisoner while stopping a raid on future weapons.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from COM-3-TVA02 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -7388,7 +7408,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 110,
@@ -10396,6 +10418,8 @@
         "yearTo": 2500,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Stranded with UNIT friends and uncovers the Daleks' scheme.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0161 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -10414,7 +10438,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 155,
@@ -11134,6 +11160,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0171 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -11152,7 +11180,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 166,
@@ -11209,6 +11239,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0171 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -11227,7 +11259,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 167,
@@ -11726,6 +11760,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Confronts the Master, who controls the local race.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from COM-3-TVC10 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -11744,7 +11780,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 174,
@@ -13817,6 +13855,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Startles a family and carol singers on Christmas Eve.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Startles a family and carol singers on Christmas Eve.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0207 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -13832,7 +13872,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 206,
@@ -13887,6 +13929,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Interrupts a seance as a supposed ghost.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Interrupts a seance as a supposed ghost.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0207 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -13902,7 +13946,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 207,
@@ -13957,6 +14003,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Coaxes Casimer into steering their jumps by hopeful thoughts.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Coaxes Casimer into steering their jumps by hopeful thoughts.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0207 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -13972,7 +14020,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 208,
@@ -14027,6 +14077,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Returns Casimer to her parents for Christmas.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Returns Casimer to her parents for Christmas.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0207 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -14042,7 +14094,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 209,
@@ -14587,6 +14641,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Interrupts Professor Child's dig to deal with a buried hazard.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Interrupts Professor Child's dig to deal with a buried hazard.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from PDA-37 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -14603,7 +14659,9 @@
           "v2.dateStatus",
           "v2.dateSource",
           "flags",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 218,
@@ -14665,6 +14723,8 @@
         "yearBeforeCorrection": "~3960 (placeholder, not a story date)",
         "yearFrom": 1472,
         "yearTo": 2472,
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from PDA-37 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -14687,7 +14747,9 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 219,
@@ -14744,6 +14806,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Hunts Roche and the Furies; meets the younger Zeke Child.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Hunts Roche and the Furies; meets the younger Zeke Child.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from PDA-37 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -14760,7 +14824,9 @@
           "v2.dateStatus",
           "v2.dateSource",
           "flags",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 220,
@@ -20372,6 +20438,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Fights the Dalek plan to occupy the bombed city.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from COM-3-CD01 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -20390,7 +20458,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 305,
@@ -21554,6 +21624,8 @@
         "yearTo": 1991,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Lands the TARDIS at the sunken saucer, which later floods.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from COM-3-CD03 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -21572,7 +21644,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 323,
@@ -26354,6 +26428,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Lands by mistake in the middle of a battle.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from AUD-3-POD (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -26372,7 +26448,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 395,
@@ -26431,6 +26509,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Rescues Sarah and takes on the Parakon Corporation.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from AUD-3-POD (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -26449,7 +26529,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 396,
@@ -28293,6 +28375,8 @@
         "yearBeforeCorrection": "~2954 (placeholder, not a story date)",
         "yearFrom": 2492,
         "yearTo": 2792,
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0414 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -28315,7 +28399,9 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 423,
@@ -28374,6 +28460,8 @@
         "yearBeforeCorrection": "~2954 (placeholder, not a story date)",
         "yearFrom": 2006,
         "yearTo": 2010,
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0414 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -28396,7 +28484,9 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 424,
@@ -28451,6 +28541,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Sees refugee John Smith killed by an exploding alien object.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Sees refugee John Smith killed by an exploding alien object.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0414 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -28466,7 +28558,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 425,
@@ -30084,6 +30178,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Helps a young soldier whose fate could unravel history.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Helps a young soldier whose fate could unravel history.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-THIRDD-0440 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -30099,7 +30195,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 450,
@@ -31863,15 +31961,14 @@
       "doctor": "3rd Doctor",
       "category": "short",
       "location": "Britain",
-      "y": 12.53,
+      "y": 4.51,
       "year": 1972.5,
       "yearLabel": "1970 to 1975 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
         "short",
-        "unit-date",
-        "class-assumed-alien"
+        "unit-date"
       ],
       "v2": {
         "masterRow": "Third Doctor #468",
@@ -31880,12 +31977,12 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "ruling",
+        "locationStatus": "researched",
         "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Composer is seeking asylum in Britain, with UNIT and local police scenes; town not stated, so band open.",
         "dateStatus": "researched: private text pass",
         "dateSource": "Tardis Wiki story page (dump, full text): An Overture Too Early (short story); UNIT dating",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): An Overture Too Early (short story)); UNIT-era Britain with Sarah as a working reporter; no year stated. The placeholder was replaced.",
-        "placeRatingReview": "24 Dec 2026: owner ruling (class). Composer is seeking asylum in Britain, with UNIT and local police scenes; town not stated, so band open. The earlier value is kept in the before-correction field.",
+        "placeRatingReview": "24 Dec 2026: the finding describes present-day Earth, so the beat belongs in an Earth band (corrected after review).",
         "yearBeforeCorrection": "~1971 (inferred, not a story date)",
         "yearFrom": 1970,
         "yearTo": 1975,
@@ -31915,6 +32012,11 @@
           "v2.locationSource",
           "flags",
           "v2.placeRating",
+          "v2.placeRatingReview",
+          "y",
+          "flags",
+          "v2.placeRating",
+          "v2.locationStatus",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",

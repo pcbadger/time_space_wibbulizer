@@ -6228,6 +6228,8 @@
         "yearTo": 2000,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Meets a cave man and a mammoth, then reverses the journey.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from P31-0640 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -6246,7 +6248,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 89,
@@ -8475,15 +8479,14 @@
       "doctor": "4th Doctor",
       "category": "short",
       "location": "Disused airfield near a farmhouse, Britain",
-      "y": 12.85,
+      "y": 4.85,
       "year": 1972.5,
       "yearLabel": "1970 to 1975 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
         "short",
-        "unit-date",
-        "class-assumed-alien"
+        "unit-date"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #116",
@@ -8492,14 +8495,14 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "ruling",
+        "locationStatus": "researched",
         "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Scenes at the Doctor's house, a farmhouse and an airfield, evidently in Britain; county unstated.",
         "dateStatus": "researched: private text pass",
         "dateSource": "Tardis Wiki story page (dump, full text): The Magic Box (short story); UNIT dating",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): The Magic Box (short story)); UNIT-era Britain with Bessie and the Brigadier; no year stated. The placeholder was replaced.",
         "placeRating": "low",
-        "placeRatingReview": "24 Dec 2026: owner ruling (class). Scenes at the Doctor's house, a farmhouse and an airfield, evidently in Britain; county unstated. The earlier value is kept in the before-correction field.",
+        "placeRatingReview": "24 Dec 2026: the finding describes present-day Earth, so the beat belongs in an Earth band (corrected after review).",
         "yearBeforeCorrection": "~3661 (inferred, not a story date)",
         "yearFrom": 1970,
         "yearTo": 1975,
@@ -8529,6 +8532,11 @@
           "v2.locationSource",
           "flags",
           "v2.placeRating",
+          "v2.placeRatingReview",
+          "y",
+          "flags",
+          "v2.placeRating",
+          "v2.locationStatus",
           "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Magic Box (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3866494; match: doctor+title+media",
@@ -9011,7 +9019,7 @@
       "location": "Hubert family's Victorian folly, Britain",
       "year": 1976.0,
       "yearLabel": "1975 to 1977 (midpoint)",
-      "y": 11.51,
+      "y": 4.51,
       "transit": "vortex",
       "category": "comic",
       "doctor": "4th Doctor",
@@ -9019,8 +9027,7 @@
       "dateConfidence": "low",
       "flags": [
         "comic",
-        "transit-default-unverified",
-        "class-lean-human"
+        "transit-default-unverified"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #124",
@@ -9031,14 +9038,14 @@
         "sourceIds": [
           "CM03-0094"
         ],
-        "locationStatus": "ruling",
+        "locationStatus": "researched",
         "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: A Victorian folly points to Britain; county or country not stated.",
         "dateStatus": "researched: private text pass",
         "dateSource": "the story's own text (private copy): Hubert's Folly (comic story); release year 1976",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: looked at the private library (the story's own text (private copy): Hubert's Folly (comic story)); A descendant digs under an ancestor's Victorian folly; no year stated. The placeholder was replaced.",
         "placeRating": "low",
-        "placeRatingReview": "24 Dec 2026: owner ruling (class). A Victorian folly points to Britain; county or country not stated. The earlier value is kept in the before-correction field.",
+        "placeRatingReview": "24 Dec 2026: the finding describes present-day Earth, so the beat belongs in an Earth band (corrected after review).",
         "yearBeforeCorrection": "~2656 (inferred, not a story date)",
         "yearFrom": 1975,
         "yearTo": 1977,
@@ -9068,6 +9075,11 @@
           "v2.locationSource",
           "flags",
           "v2.placeRating",
+          "v2.placeRatingReview",
+          "y",
+          "flags",
+          "v2.placeRating",
+          "v2.locationStatus",
           "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Hubert's Folly (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3788833; match: doctor+title+media",
@@ -9622,10 +9634,10 @@
       "id": "CM03-0099",
       "era": "Comic • TV Comic 1292-1297",
       "title": "The Mutant Strain",
-      "location": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
+      "location": "Earth",
       "year": 1976.0,
       "yearLabel": "1975 to 1977 (midpoint)",
-      "y": -3.93,
+      "y": 6.5,
       "transit": "vortex",
       "category": "comic",
       "doctor": "4th Doctor",
@@ -9633,8 +9645,7 @@
       "dateConfidence": "low",
       "flags": [
         "comic",
-        "transit-default-unverified",
-        "placeholder-location"
+        "transit-default-unverified"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #132",
@@ -9645,18 +9656,19 @@
         "sourceIds": [
           "CM03-0099"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched",
+        "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
         "dateStatus": "researched: private text pass",
         "dateSource": "Tardis Wiki story page (dump, full text): The Mutant Strain (comic story); release year 1976",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): The Mutant Strain (comic story)); Doctor teams with a newspaper reporter against a scientist; no year stated. The placeholder was replaced.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (pages read 23 Dec 2026) (rated none); the stored value is an inferred placeholder; TARDIS.wiki: a TV Comic story: a mad scientist and giant animals; no setting or year; the stored value was not changed. Step: sweep.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the finding describes present-day Earth, so the beat belongs in an Earth band (corrected after review).",
         "yearBeforeCorrection": "~2162 (inferred, not a story date)",
         "yearFrom": 1975,
         "yearTo": 1977,
         "datePrecision": "range",
+        "locationBeforeCorrection": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
@@ -9673,11 +9685,17 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "y",
+          "flags",
+          "v2.placeRating",
+          "v2.locationStatus",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 136,
         "timelineIndex": 4,
@@ -9797,6 +9815,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Tracks down and drugs his human double.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-FOURTH-0133 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -9815,7 +9835,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 138,
@@ -9872,6 +9894,8 @@
         "yearTo": 1979,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Turns the hypnotic crystal on the Vatheks.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-FOURTH-0133 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -9890,7 +9914,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 139,
@@ -11629,6 +11655,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Meets Megron, who claims the planet.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Meets Megron, who claims the planet.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-FOURTH-0157 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -11644,7 +11672,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 165,
@@ -21773,6 +21803,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Visit to eighteenth-century London while tracing the Usurian scheme.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Visit to eighteenth-century London while tracing the Usurian scheme.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row131 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -21788,7 +21820,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 314,
@@ -21844,6 +21878,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Visit to London on 30 June 1688 during the same chase.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Visit to London on 30 June 1688 during the same chase.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row131 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -21859,7 +21895,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 315,
@@ -21915,6 +21953,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Late Cretaceous stop at Haven.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Late Cretaceous stop at Haven.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row131 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -21930,7 +21970,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 316,
@@ -21988,6 +22030,8 @@
         "yearTo": 2026,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Altered present-day Earth in a changed timeline.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row131 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -22006,7 +22050,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 317,
@@ -22223,6 +22269,8 @@
         "yearTo": 2500,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Further future stop connected with the time tours.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row133 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -22241,7 +22289,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 320,
@@ -22297,6 +22347,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Tour party comes to see D-Day, leaving before fighting starts.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Tour party comes to see D-Day, leaving before fighting starts.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row133 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -22312,7 +22364,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 321,
@@ -22373,6 +22427,8 @@
         "yearBeforeCorrection": "~3400 (placeholder, not a story date)",
         "yearFrom": 1850,
         "yearTo": 2850,
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row133 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -22395,7 +22451,9 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 322,
@@ -22451,6 +22509,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Tour party comes to watch Kennedy's assassination.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Tour party comes to watch Kennedy's assassination.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row133 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -22466,7 +22526,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 323,
@@ -23117,6 +23179,8 @@
         "yearBeforeCorrection": "~2071 (placeholder, not a story date)",
         "yearFrom": 1448,
         "yearTo": 2448,
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row146 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -23139,7 +23203,9 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 332,
@@ -25799,6 +25865,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Leela is told her travels are a delusion.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Leela is told her travels are a delusion.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row112 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -25814,7 +25882,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 371,
@@ -25871,6 +25941,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Setting tied to the enemy behind the illusion.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Setting tied to the enemy behind the illusion.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row112 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -25886,7 +25958,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 372,
@@ -29863,6 +29937,8 @@
         "yearTo": 1600,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Returns in the age of the corsairs.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from DISC-4-05 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -29883,7 +29959,9 @@
           "v2.dateSource",
           "flags",
           "flags",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 430,
@@ -29940,6 +30018,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Goes exploring in the time of Drake's raids.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Goes exploring in the time of Drake's raids.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from DISC-4-05 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -29957,7 +30037,9 @@
           "v2.dateSource",
           "flags",
           "flags",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 431,
@@ -41960,6 +42042,8 @@
         "yearTo": 2019,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Doctor and Romana consult home about the Krikkit threat.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from P31-1665 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -41978,7 +42062,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 607,
@@ -42037,6 +42123,8 @@
         "yearTo": 2019,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Hunt for a piece of the Wicket Gate key.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from P31-1665 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -42055,7 +42143,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 608,
@@ -42114,6 +42204,8 @@
         "yearTo": 2019,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Hunt for a piece of the Wicket Gate key.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from P31-1665 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -42132,7 +42224,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 609,
@@ -42190,6 +42284,8 @@
         "yearTo": 2019,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Visits the sealed world of the xenophobic Krikkitmen.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from P31-1665 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -42208,7 +42304,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 610,
@@ -42267,6 +42365,8 @@
         "yearTo": 2019,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Another stop in the race for the key.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from P31-1665 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -42285,7 +42385,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 611,

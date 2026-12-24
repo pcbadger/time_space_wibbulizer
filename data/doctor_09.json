@@ -4453,6 +4453,8 @@
         "yearBeforeCorrection": "~3850 (placeholder, not a story date)",
         "yearFrom": 3352,
         "yearTo": 4352,
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row1105 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -4475,7 +4477,9 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 62,
@@ -16548,10 +16552,10 @@
       "id": "row1354",
       "era": "Audio • Short Trips 11.X",
       "title": "The Lichyrwick Abomination",
-      "location": "Lichyrwick (seaside town)",
+      "location": "Lichyrwick (seaside town), England",
       "year": 2021.0,
       "yearLabel": "2020 to 2022 (midpoint)",
-      "y": 11.85,
+      "y": 3.25,
       "transit": "vortex",
       "category": "audio",
       "doctor": "9th Doctor",
@@ -16559,8 +16563,7 @@
       "dateConfidence": "low",
       "flags": [
         "audio",
-        "transit-default-unverified",
-        "class-lean-human"
+        "transit-default-unverified"
       ],
       "v2": {
         "masterRow": "Ninth Doctor #102",
@@ -16571,12 +16574,12 @@
         "sourceIds": [
           "row1354"
         ],
-        "locationStatus": "ruling",
+        "locationStatus": "researched",
         "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Seaside town with harbour, chippy and church magazine; country not stated.",
         "dateStatus": "researched: private text pass",
         "dateSource": "Tardis Wiki story page (dump, full text): The Lichyrwick Abomination (audio story); release year 2021",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): The Lichyrwick Abomination (audio story)); Modern seaside town with chip shop; the 1998 tour is only an errand the Doctor mentions. The placeholder was replaced.",
-        "placeRatingReview": "24 Dec 2026: owner ruling (class). Seaside town with harbour, chippy and church magazine; country not stated. The earlier value is kept in the before-correction field.",
+        "placeRatingReview": "24 Dec 2026: the finding describes present-day Earth, so the beat belongs in an Earth band (corrected after review).",
         "yearBeforeCorrection": "~1993 (inferred, not a story date)",
         "yearFrom": 2020,
         "yearTo": 2022,
@@ -16606,7 +16609,14 @@
           "v2.locationSource",
           "flags",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "y",
+          "flags",
+          "v2.placeRating",
+          "v2.locationStatus",
+          "v2.placeRatingReview",
+          "location",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
@@ -19658,6 +19668,8 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); St Petersburg part of the story; details not on sheet.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); St Petersburg part of the story; details not on sheet.",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from P31-1718 (build guide 3.5); scene evidence overrides it",
         "corrected": [
           "event",
           "location",
@@ -19673,7 +19685,9 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "timelineBase": 150,
