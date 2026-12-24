@@ -127,3 +127,7 @@ Robot v Robot is retired as a duplicate of Robot vs Robot. The Stella Stora entr
 ## 24 December 2026, 19:59: Campaign and the Asylum prequel
 
 Campaign is dated 218 BC (Hannibal crossing the Alps). The two entries for the Asylum of the Daleks prequel are one mini-episode; the wiki title is kept. Script: `docs/research/campaign_and_prequel_v1.py`.
+
+## 24 December 2026, 21:04: Shadow Proclamation and Susan
+
+The Shadow Proclamation entry of A Good Man Goes to War is in alien space. The Message of Mystery is on Skaro and is a solo Susan story: no Doctor, kept beside the First Doctor for placement only. Script: `docs/research/judoon_and_susan_v1.py`.
