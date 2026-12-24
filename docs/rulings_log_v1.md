@@ -115,3 +115,7 @@ Destination: Daleks, 15 Years of the War Master! and the Asylum of the Daleks pr
 ## 24 December 2026, 18:34 to 18:38: answers in the unknown-places sheet
 
 Ten places answered, applied at his "Yes please". Vastra is the only Silurian awake in 1888, so the Silurians of A Good Man Goes to War are collected in the 21st century; the Judoon come from the Shadow Proclamation. Script: `docs/research/sheet_answers_v1.py`.
+
+## 24 December 2026, 19:22: Redux and the Ark
+
+The Sirens of Time Redux is retired as a re-edit of The Sirens of Time. Doctor Who and the Ark goes on a space station in Earth orbit. Script: `docs/research/redux_and_ark_v1.py`.
