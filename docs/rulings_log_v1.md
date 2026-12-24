@@ -119,3 +119,7 @@ Ten places answered, applied at his "Yes please". Vastra is the only Silurian aw
 ## 24 December 2026, 19:22: Redux and the Ark
 
 The Sirens of Time Redux is retired as a re-edit of The Sirens of Time. Doctor Who and the Ark goes on a space station in Earth orbit. Script: `docs/research/redux_and_ark_v1.py`.
+
+## 24 December 2026, 19:48: Robot, Beautiful Chaos, Liverpool docks
+
+Robot v Robot is retired as a duplicate of Robot vs Robot. The Stella Stora entry under Beautiful Chaos is retired. The Liverpool docks are confirmed. Script: `docs/research/robot_chaos_docks_v1.py`.

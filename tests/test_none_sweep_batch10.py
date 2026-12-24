@@ -16,6 +16,7 @@ check("the decisions file lists each beat and field once", len({(r["beat id"], r
 live = [r for r in dec if not r["beat id"].startswith("GL-")]
 CORR = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig"))]
 later = {(r[0], r[1]) for i, r in enumerate(CORR) if len(r) > 3 and not r[3].startswith("None sweep batch 10") and r[1] in ("v2.dateRating", "v2.placeRating", "v2.dateRatingReview", "v2.placeRatingReview", "year", "yearLabel", "location")}
+live = [r for r in live if r["beat id"] not in {x["legacy beat id"] for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig")) if x["status"].startswith("retired")}]   # retired later: nothing left to compare
 def live_ok(r): return (r["beat id"], "v2." + KEY[r["field"]]) not in later and (r["beat id"], "v2." + KEY[r["field"]] + "Review") not in later
 bad = [r["beat id"] for r in live if live_ok(r) and (B[r["beat id"]]["v2"].get(KEY[r["field"]]) != r["rating"] or not str(B[r["beat id"]]["v2"].get(KEY[r["field"]] + "Review", "")).startswith("23 Dec 2026: looked at"))]
 check("every decision matches the data: the rating and a review note that says the field was looked at", not bad, bad[:5])
