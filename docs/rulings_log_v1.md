@@ -13,7 +13,7 @@ One place for what The Dude decided, in his words where I have them, with the da
 | Source ranking: story text first; then Tardis Wiki and AHistory on a par; then earlier stored values. Same title is not the same story. | 14 Dec 09:29 (`build_guide.md` 7.54) and 15 Dec |
 | An unknown rating on a value from the original dataset meant unchecked: rate it low. Wiki is better than a placeholder. A century is a valid range. Never assume a planet is alien because the name is unfamiliar. Parallel universe is a valid band. | 23 Dec 17:58, 19:47, 20:28, 20:29 |
 | Present-day Earth with no stated year is within a year of the release date (Earth only). | 24 Dec 07:58, 08:09 |
-| Tenth Doctor present day is release year plus one, because Rose's timeline jumped forward a year; it returns to the release year with the Eleventh Doctor. The Sarah Jane Adventures series 2 is 2009. | 24 Dec, form |
+| Tenth Doctor present day is release year plus one, because Rose's timeline jumped forward a year; it returns to the release year with the Eleventh Doctor. The Sarah Jane Adventures series 2 is 2009. Utopia's Cardiff scene and the Torchwood series 1 finale are 2008; Partners in Crime, Planet of the Dead and The End of Time keep their stored dates (08:49). | 24 Dec, form |
 | A real stored value changes only if two sources agree. Non-TV places guessed from titles ("Planet — ...", "Deep Space — ...") count as placeholders. | 24 Dec, form |
 | When the wiki and AHistory differ, use whichever cites the story. An AHistory estimate is usable, rated low. | 24 Dec, form |
 | Named worlds: clues lean human = human space; lean alien, or no clue = alien space; all low and flagged so they can be found. Looking like Earth is not enough to say it is Earth. | 24 Dec, form |
