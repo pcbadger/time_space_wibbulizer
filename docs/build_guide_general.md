@@ -378,6 +378,10 @@ These apply to human settings. For aliens, use the chain rule instead.
 - "Not far from X" sets both the band fraction and the year: cluster the fractions near X's.
 - Stories that share a setting or series share a base position, with their places clustered within about ±0.02. Examples are the Stockbridge stories and the Concordium stories.
 
+#### 6a. Band 11 fractions
+
+- When a human-space place has a specific year and nothing else shows where it is, the later the year, the higher in the band (The Dude, 24 Dec 2026): 11.05 at 2100 or earlier, 11.90 at 12,000, on a log scale. Method: `docs/research/human_band_by_year_v1.py`.
+
 #### 7. Band 12 fractions
 
 - Use the remote fractions (0.85 and above) only for narratively remote places: other galaxies, distinct realms and "edge of the universe" settings.

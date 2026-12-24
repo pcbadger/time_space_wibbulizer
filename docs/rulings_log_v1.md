@@ -11,6 +11,17 @@ One place for what The Dude decided, in his words where I have them, with the da
 | The master list is frozen at v0.1.0 except where The Dude overrides it (he has: Miracle Day, 16 Dec 20:46). | standing |
 | Copyrighted text (novels, subtitles, comic and magazine OCR, audio transcripts, wiki dumps) is never committed. Only classifications, titles, issue numbers, keywords and short evidence notes go in the repo. | standing |
 | Source ranking: story text first; then Tardis Wiki and AHistory on a par; then earlier stored values. Same title is not the same story. | 14 Dec 09:29 (`build_guide.md` 7.54) and 15 Dec |
+| An unknown rating on a value from the original dataset meant unchecked: rate it low. Wiki is better than a placeholder. A century is a valid range. Never assume a planet is alien because the name is unfamiliar. Parallel universe is a valid band. | 23 Dec 17:58, 19:47, 20:28, 20:29 |
+| Present-day Earth with no stated year is within a year of the release date (Earth only). | 24 Dec 07:58, 08:09 |
+| Tenth Doctor present day is release year plus one, because Rose's timeline jumped forward a year; it returns to the release year with the Eleventh Doctor. The Sarah Jane Adventures series 2 is 2009. | 24 Dec, form |
+| A real stored value changes only if two sources agree. Non-TV places guessed from titles ("Planet — ...", "Deep Space — ...") count as placeholders. | 24 Dec, form |
+| When the wiki and AHistory differ, use whichever cites the story. An AHistory estimate is usable, rated low. | 24 Dec, form |
+| Named worlds: clues lean human = human space; lean alien, or no clue = alien space; all low and flagged so they can be found. Looking like Earth is not enough to say it is Earth. | 24 Dec, form |
+| Undated human colony: 2200 to 2500, moved two years later for each beat. Undated TV Comic, Countdown and TV Action strips are dated from their neighbours. Enormous spans plot at the end of the range. | 24 Dec, form |
+| A story with several settings is split into one beat each; if there is only one date, both use it. A flashback stays with its frame story unless it is explicitly set during another story. | 24 Dec, form |
+| Beats under the wrong Doctor move to the right one. Unbound Universe is always parallel. Real-world TV items stay at their broadcast date. Split The Slitheen Excursion into ancient Greece and modern day. | 24 Dec, form |
+| Fields no source can answer are marked confirmed unknown, but still need a place and date, even with wide error bars. | 24 Dec, form |
+| In human space, with a specific year and no other sign of where it is, the later the year, the higher in the band. | 24 Dec 08:42 |
 | Big Finish: "don't check big finish for these, place them based on existing data and my guidance". | 16 Dec 21:07, verbatim |
 | Parked items are not revisited unless he says so, and are left out of counts of unplaced stories unless the spin-offs are explicitly mentioned. | 16 Dec 20:46 |
 | Spin-offs and variants are much less important than the Doctor timeline; broad assumptions about cast placement are fine. | 16 Dec 22:53 |

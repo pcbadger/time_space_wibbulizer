@@ -17,7 +17,8 @@ aud = list(csv.DictReader(open(os.path.join(R, "none_sweep_batch11_two_wiki_audi
 KEY = {"date": "dateRating", "place": "placeRating"}
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) == 405, len(dec))
 SUPERSEDED = {(r["beat id"], r["field"]) for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "private_text_pass_decisions_v1.csv"), encoding="utf-8")) if r["outcome"] in ("apply", "support")}
-dec = [r for r in dec if (r["beat id"], r["field"]) not in SUPERSEDED]   # fields the later private text pass rated are checked by tests/test_private_text_pass.py
+SUPERSEDED |= {(r["beat id"], r["field"]) for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "owner_rulings_24dec_v1.csv"), encoding="utf-8"))}
+dec = [r for r in dec if (r["beat id"], r["field"]) not in SUPERSEDED]   # fields later rated by the private text pass or the 24 Dec owner rulings have their own tests
 check("every decided beat is in the data", all(r["beat id"] in B for r in dec))
 app = [r for r in dec if r["outcome"] == "applied"]; rest = [r for r in dec if r["outcome"] != "applied"]
 check("an applied wiki value is rated low and a field the wiki could not settle stays none", all(B[r["beat id"]]["v2"].get(KEY[r["field"]]) == "low" and r["rating (after)"] == "low" for r in app) and all(B[r["beat id"]]["v2"].get(KEY[r["field"]]) == "none" and r["rating (after)"] == "none" for r in rest), (len(app), len(rest)))

@@ -1858,7 +1858,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -1886,6 +1885,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -2101,10 +2101,10 @@
       "id": "row1352",
       "era": "Audio • Short Trips 9.X",
       "title": "The Best-Laid Plans",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "Dowdonia",
       "year": 3552.0,
       "yearLabel": "~3552 (inferred, not a story date)",
-      "y": -3.75,
+      "y": 11.6,
       "transit": "vortex",
       "category": "audio",
       "doctor": "12th Doctor",
@@ -2113,8 +2113,8 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "year-placeholder",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #32",
@@ -2126,21 +2126,30 @@
           "row1352",
           "row1625"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Setting named; property moguls, architects and an ex-postman among the clients sound human",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Time Heist\" and \"The Eye of Torment\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Best-Laid Plans (audio story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Best-Laid Plans (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Setting named; property moguls, architects and an ex-postman among the clients sound human The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 34,
         "timelineIndex": 13,
         "btId": "BT-006184",
@@ -2151,9 +2160,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 34,
       "storyId": "DW-04837"
@@ -2359,7 +2366,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -2386,6 +2392,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -2795,10 +2802,10 @@
       "doctor": "12th Doctor",
       "era": "Short Story • American Adventures (2017)",
       "title": "A Long Way Down",
-      "location": "Earth — Grand Canyon, Arizona (1930s / Modern)",
+      "location": "The Doctor's TARDIS",
       "year": 1933.6,
       "yearLabel": "1933 CE (American Adventures #1)",
-      "y": 6.142,
+      "y": -2.12,
       "transit": "vortex",
       "companions": "Clara Oswald",
       "event": "[📖] American Adventures Anthology Story #1 (Justin Richards)",
@@ -2819,18 +2826,28 @@
           "NOV-12-AA01",
           "P31-0380"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-12-AA01",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule title-guess: infobox setting is the TARDIS; page does not mention the Grand Canyon",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-AA01",
         "sceneLabel": "American Adventures",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); A Long Way Down (short story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "locationBeforeCorrection": "Earth — Grand Canyon, Arizona (1930s / Modern)",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner ruling (title-guess). infobox setting is the TARDIS; page does not mention the Grand Canyon The earlier value is kept in the before-correction field.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: A Long Way Down (short story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101510.xml rev 3641860; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -2845,9 +2862,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 45,
@@ -4156,10 +4171,10 @@
       "doctor": "12th Doctor",
       "era": "Nu-Who • S8 Short",
       "title": "Behind You",
-      "location": "Time Vortex — TARDIS Console (2014)",
+      "location": "Palace Theatre, Earth (unnamed town)",
       "year": 2014.92,
       "yearLabel": "Nov 2014 CE (Mini-Episode)",
-      "y": -3.0,
+      "y": 6.25,
       "transit": "vortex",
       "companions": "Solo",
       "event": "[🎬] BBC Doctor Who Website Mini-Episode",
@@ -4180,20 +4195,28 @@
           "P31-1742",
           "SHORT-12-BY"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SHORT-12-BY",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule title-guess: main action is backstage at a theatre during a 2014 pantomime; the TARDIS and a 1902 palace are secondary",
         "dateStatus": "existing",
         "dateSource": "JSON beat SHORT-12-BY",
         "sceneLabel": "BBC Website Mini-Episode",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Behind You (short story) states 2014, as in our stored label; the stored value was not changed. Step: sweep.",
-        "placeRating": "none",
-        "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (rated none); hand reading: Tardis Wiki dump page for Behind You (short story): gives the Palace Theatre (24 December 2014) and Bishop's Palace (1902), not the TARDIS console; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner ruling (title-guess). main action is backstage at a theatre during a 2014 pantomime; the TARDIS and a 1902 palace are secondary The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Time Vortex — TARDIS Console (2014)",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
           "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -4592,10 +4615,10 @@
       "id": "CM07-0219",
       "era": "Comic • DWA 361",
       "title": "The Wheelers",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "Spokinium",
       "year": 2017.0,
       "yearLabel": "~2017 (inferred, not a story date)",
-      "y": -3.75,
+      "y": 11.49,
       "transit": "vortex",
       "category": "comic",
       "doctor": "12th Doctor",
@@ -4604,8 +4627,8 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "year-placeholder",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #71",
@@ -4616,22 +4639,31 @@
         "sourceIds": [
           "CM07-0219"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Infobox setting; only clue is the enemy, Captain Ratlett, a human-sounding name",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Sonic Adventure\" and \"Space Invaders!\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Wheelers (comic story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Wheelers (comic story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Infobox setting; only clue is the enemy, Captain Ratlett, a human-sounding name The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Wheelers (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3833181; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 74,
         "timelineIndex": 13,
         "btId": "BT-006217",
@@ -4642,9 +4674,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 74,
@@ -4655,19 +4685,17 @@
       "era": "Comic • DWA 362",
       "title": "Five a Day",
       "location": "Luna Schlosser, a moon",
-      "year": 2034.0,
-      "yearLabel": "~2034 (inferred, not a story date)",
+      "year": 2598.0,
+      "yearLabel": "2448 to 2748 (midpoint)",
       "y": 11.17,
       "transit": "vortex",
       "category": "comic",
       "doctor": "12th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "inferred",
       "flags": [
         "comic",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "transit-default-unverified"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #72",
@@ -4681,11 +4709,16 @@
         "locationStatus": "researched: private text pass",
         "locationSource": "Tardis Wiki, another page citing the story (dump): Luna Schlosser",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Sonic Adventure\" and \"Space Invaders!\" in the master order",
-        "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Five a Day (comic story) gives no in-universe year; rating stays none, the stored value was not changed.",
+        "dateSource": "Editor range midpoint",
+        "dateRatingReview": "24 Dec 2026: owner ruling (colony). Human space, no date in any source: owner default range, moved two years later for each beat so they do not stack. The earlier value is kept in the before-correction field.",
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki, another page citing the story (dump): Luna Schlosser); Farming moon growing giant crops for the Earth Empire The placeholder was replaced.",
         "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "yearBeforeCorrection": "~2034 (inferred, not a story date)",
+        "yearFrom": 2448,
+        "yearTo": 2748,
+        "datePrecision": "range",
+        "dateRating": "low",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -4694,12 +4727,24 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "flags",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Five a Day (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3836679; match: doctor+title+media",
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 75,
@@ -4710,9 +4755,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 75,
@@ -5024,10 +5067,10 @@
       "doctor": "12th Doctor",
       "era": "Comic • DWM #485–488",
       "title": "Blood and Ice",
-      "location": "Planet — Frozen Ice Colony World",
+      "location": "Snowcap University, Antarctica",
       "year": 2048.5,
       "yearLabel": "2048 CE (Tardis Wiki category \"Stories set in 2048\"); Tardis Wiki, story-level, scene not checked; replaces ~3510 CE (DWM #485–488)",
-      "y": 12.565,
+      "y": 6.39,
       "transit": "vortex",
       "companions": "Clara Oswald",
       "event": "[💬] DWM Comic",
@@ -5048,19 +5091,27 @@
           "CM01-0437",
           "COM-12-DWM04"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat COM-12-DWM04",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule title-guess: set on Earth at an Antarctic university, not an ice colony planet",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM04",
         "dateRating": "medium",
         "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for Blood and Ice (comic story) (read 23 Dec 2026): states 2048 (the Doctor says so), as in our stored label; the stored value was not changed. Step: triage 1 (wikis).",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for Blood and Ice (comic story) (read 23 Dec 2026): names Snowcap University, Antarctica (Earth), not a frozen ice colony world; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner ruling (title-guess). set on Earth at an Antarctic university, not an ice colony planet The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Planet — Frozen Ice Colony World",
         "corrected": [
           "year",
           "yearLabel",
           "v2.dateRating",
           "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -5531,7 +5582,7 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location"
+        "year-placeholder"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #86",
@@ -5575,6 +5626,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -5672,7 +5724,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -5699,6 +5750,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -5926,14 +5978,15 @@
       "title": "Helana and the Beast",
       "doctor": "12th Doctor",
       "category": "short",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
-      "y": -3.75,
+      "location": "The Beast's house, in empty countryside",
+      "y": 11.7,
       "year": 2016.0,
       "yearLabel": "~2016 (inferred, not a story date)",
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "short"
+        "short",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #92",
@@ -5942,21 +5995,30 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: World not named; Helana's library and shop jobs and her father's corporation work seem human",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Big Bang Generation\" and \"Class: For Tonight We Might Die\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Helana and the Beast (short story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Helana and the Beast (short story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). World not named; Helana's library and shop jobs and her father's corporation work seem human The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 95,
         "timelineIndex": 13,
         "btId": "BT-006239",
@@ -5967,9 +6029,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 95,
       "storyId": "DW-04888"
@@ -5989,8 +6049,7 @@
       "dateConfidence": "medium",
       "flags": [
         "comic",
-        "transit-default-unverified",
-        "placeholder-location"
+        "transit-default-unverified"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #93",
@@ -6029,6 +6088,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -6476,7 +6536,7 @@
       "location": "Ravis 2 (moonlet), Asurmian Reach",
       "year": 2450.0,
       "yearLabel": "25th century",
-      "y": 11.0,
+      "y": 11.328,
       "transit": "vortex",
       "category": "audio",
       "doctor": "12th Doctor",
@@ -6509,7 +6569,8 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "y"
         ],
         "pass2Cast": "fan wiki | listing: The House of Winter (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093911.xml rev 3815013; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -6537,7 +6598,7 @@
       "location": "The Alexandria, a human expedition ship",
       "year": 3000.0,
       "yearLabel": "far future (3000s)",
-      "y": 11.79,
+      "y": 11.475,
       "transit": "vortex",
       "category": "novel",
       "doctor": "12th Doctor",
@@ -6546,7 +6607,6 @@
       "flags": [
         "novel",
         "transit-default-unverified",
-        "placeholder-location",
         "lead-v17"
       ],
       "v2": {
@@ -6576,8 +6636,10 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "y"
         ],
         "pass2Cast": "fan wiki | listing: Deep Time (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214094321.xml rev 3862904; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -6964,8 +7026,8 @@
       "era": "Nu-Who • S9",
       "title": "The Magician's Apprentice",
       "location": "Deep Space — The Maldovarium (Unspecified Time)",
-      "year": 5146,
-      "yearLabel": "Unspecified Time (Maldovarium)",
+      "year": 2600.0,
+      "yearLabel": "2450 to 2750 (midpoint)",
       "y": 11.962,
       "transit": "vortex",
       "companions": "Solo",
@@ -6974,7 +7036,7 @@
       "category": "tv",
       "flags": [],
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "inferred",
       "v2": {
         "beatSource": "carried JSON beat (extra beat of a story, kept as it was)",
         "sourceIds": [
@@ -6982,21 +7044,37 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat 265d",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 265d",
+        "dateStatus": "interpolated",
+        "dateSource": "Editor range midpoint",
         "masterRow": "Twelfth Doctor #106",
         "masterGroup": "Twelfth Doctor",
         "sceneLabel": "4. Maldovarium",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: spatial band pass (The Dude, 23 Dec 2026): looked at the Tardis Wiki local dump and TARDIS.wiki page The Magician's Apprentice (TV story) (one source family, band level only, so low); call: alien setting; the Maldovarium is run by Dorium Maldovar and its patrons include an Ood, a Hath, a Sycorax and a Kahler: an alien-run place; the page does not name its planet; the stored value was not changed. Step: triage 1 (wikis).",
+        "yearBeforeCorrection": "Unspecified Time (Maldovarium)",
+        "yearFrom": 2450,
+        "yearTo": 2750,
+        "datePrecision": "range",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: owner ruling (colony). Human space, no date in any source: owner default range, moved two years later for each beat so they do not stack. The earlier value is kept in the before-correction field.",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 112,
@@ -7008,9 +7086,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "unknown",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 112,
       "storyId": "DW-04898"
@@ -8192,19 +8268,17 @@
       "era": "Audio • BBC audiobook",
       "title": "The Sins of Winter",
       "location": "Space cathedral of the Cult of the Prime Self",
-      "year": 4162.0,
-      "yearLabel": "~4162 (inferred, not a story date)",
+      "year": 2602.0,
+      "yearLabel": "2452 to 2752 (midpoint)",
       "y": 11.56,
       "transit": "vortex",
       "category": "audio",
       "doctor": "12th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "inferred",
       "flags": [
         "audio",
-        "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "transit-default-unverified"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #124",
@@ -8218,11 +8292,16 @@
         "locationStatus": "researched: private text pass",
         "locationSource": "Tardis Wiki story page (dump, full text): The Sins of Winter (audio story)",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"The Lights of Skaro (Short — The Ta\" and \"Distant Voices\" in the master order",
-        "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Sins of Winter (audio story) gives no in-universe year; rating stays none, the stored value was not changed.",
+        "dateSource": "Editor range midpoint",
+        "dateRatingReview": "24 Dec 2026: owner ruling (colony). Human space, no date in any source: owner default range, moved two years later for each beat so they do not stack. The earlier value is kept in the before-correction field.",
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): The Sins of Winter (audio story)); Run by Shadrak Winter, of the family first met on a human colony The placeholder was replaced.",
         "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "yearBeforeCorrection": "~4162 (inferred, not a story date)",
+        "yearFrom": 2452,
+        "yearTo": 2752,
+        "datePrecision": "range",
+        "dateRating": "low",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -8231,12 +8310,24 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "flags",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Sins of Winter (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093911.xml rev 3799362; match: doctor+title+media",
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 132,
@@ -8247,9 +8338,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "mainlineOrder": 132,
@@ -8271,7 +8360,7 @@
       "flags": [
         "short",
         "transit-default-unverified",
-        "placeholder-location"
+        "year-placeholder"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #125",
@@ -8315,6 +8404,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -8338,10 +8428,10 @@
       "id": "CM07-0230",
       "era": "Comic • DWA v2 9",
       "title": "The Ministry of Time",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "Garage 10",
       "year": 3446.0,
       "yearLabel": "~3446 (inferred, not a story date)",
-      "y": -3.75,
+      "y": 12.1,
       "transit": "vortex",
       "category": "comic",
       "doctor": "12th Doctor",
@@ -8350,8 +8440,8 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "year-placeholder",
+        "class-lean-alien"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #126",
@@ -8362,21 +8452,30 @@
         "sourceIds": [
           "CM07-0230"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Service garage with Zygon, Adipose, Sontaran and Judoon present; no humans mentioned",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Lights of Skaro (Short — The Ta\" and \"Distant Voices\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Ministry of Time (comic story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Ministry of Time (comic story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Service garage with Zygon, Adipose, Sontaran and Judoon present; no humans mentioned The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 134,
         "timelineIndex": 13,
         "btId": "BT-006272",
@@ -8387,9 +8486,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 134,
       "storyId": "DW-04916"
@@ -8978,7 +9075,7 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location"
+        "year-placeholder"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #136",
@@ -9022,6 +9119,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -10695,7 +10793,6 @@
       "flags": [
         "novel",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -10723,6 +10820,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -10953,7 +11051,7 @@
       "flags": [
         "short",
         "transit-default-unverified",
-        "placeholder-location"
+        "year-placeholder"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #164",
@@ -10991,6 +11089,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -11209,7 +11308,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -11236,6 +11334,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -11446,14 +11545,15 @@
       "title": "Terror Moon",
       "doctor": "12th Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
-      "y": -3.75,
+      "location": "Moon base on a far-off moon",
+      "y": 11.36,
       "year": 25000000001247.0,
       "yearLabel": "~25000000001247 (inferred, not a story date)",
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "novel"
+        "novel",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #172",
@@ -11462,22 +11562,31 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Moon unnamed; Kate Stewart features, but the base's owners are not stated",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Hell Bent\" and \"The Astrea Conspiracy\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Terror Moon (novel) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Terror Moon (novel) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Moon unnamed; Kate Stewart features, but the base's owners are not stated The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Terror Moon (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101947.xml rev 3646842; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 183,
         "timelineIndex": 13,
         "btId": "BT-006319",
@@ -11488,9 +11597,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Kate Stewart",
       "mainlineOrder": 183,
@@ -11502,14 +11609,15 @@
       "title": "The Mondas Touch",
       "doctor": "12th Doctor",
       "category": "short",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
-      "y": -3.75,
+      "location": "Catrigan Nova",
+      "y": 11.44,
       "year": 16666666668053.0,
       "yearLabel": "~16666666668053 (inferred, not a story date)",
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "short"
+        "short",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #173",
@@ -11518,22 +11626,31 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Planet with a palace and gold whirlpools; Cyber-converted guards and a woman called Lydia suggest humans",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Hell Bent\" and \"The Astrea Conspiracy\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Mondas Touch (short story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Mondas Touch (short story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Planet with a palace and gold whirlpools; Cyber-converted guards and a woman called Lydia suggest humans The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Mondas Touch (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 184,
         "timelineIndex": 13,
         "btId": "BT-006320",
@@ -11544,9 +11661,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen",
       "mainlineOrder": 184,
@@ -12758,10 +12873,10 @@
       "id": "CM07-0243",
       "era": "Comic • DWA v2 22",
       "title": "Wings of the Predator",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "Zangger Institute for the Genetically Privileged",
       "year": 1999.0,
       "yearLabel": "~1999 (inferred, not a story date)",
-      "y": -3.75,
+      "y": 11.71,
       "transit": "vortex",
       "category": "comic",
       "doctor": "12th Doctor",
@@ -12770,8 +12885,8 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "year-placeholder",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #196",
@@ -12782,21 +12897,30 @@
         "sourceIds": [
           "CM07-0243"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: School for mutant students, world not named; the enemy is called Owen",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Doorway to Hell\" and \"Supremacy of the Cybermen\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Wings of the Predator (comic story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Wings of the Predator (comic story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). School for mutant students, world not named; the enemy is called Owen The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 205,
         "timelineIndex": 13,
         "btId": "BT-006339",
@@ -12807,9 +12931,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 205,
       "storyId": "DW-04977"
@@ -12830,7 +12952,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -12857,6 +12978,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -13529,10 +13651,10 @@
       "id": "CM25-0019",
       "era": "Comic • Annual 2017",
       "title": "Elephant in the Room",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "The King's palace, unnamed world",
       "year": 1980.0,
       "yearLabel": "~1980 (inferred, not a story date)",
-      "y": -3.75,
+      "y": 12.11,
       "transit": "vortex",
       "category": "comic",
       "doctor": "12th Doctor",
@@ -13541,8 +13663,8 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "year-placeholder",
+        "class-lean-alien"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #209",
@@ -13553,21 +13675,30 @@
         "sourceIds": [
           "CM25-0019"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Only inhabitant described is Probosco, an elephant-like humanoid",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Prisoners of Time\" and \"Looking for Pudsey\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Elephant in the Room (comic story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Elephant in the Room (comic story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Only inhabitant described is Probosco, an elephant-like humanoid The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 218,
         "timelineIndex": 13,
         "btId": "BT-006349",
@@ -13578,9 +13709,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 218,
       "storyId": "DW-04987"
@@ -15248,14 +15377,15 @@
       "title": "Entry 15234/C-4",
       "doctor": "12th Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
-      "y": -3.75,
+      "location": "Sigma",
+      "y": 11.82,
       "year": 4010.0,
       "yearLabel": "~4010 (inferred, not a story date)",
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "novel"
+        "novel",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #239",
@@ -15264,21 +15394,30 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Only bog-monsters at this date; later home of Ivan Asimoff, a human-sounding name",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Good Companion\" and \"The Husbands of River Song\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Entry 15234/C-4 (short story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Entry 15234/C-4 (short story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Only bog-monsters at this date; later home of Ivan Asimoff, a human-sounding name The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 246,
         "timelineIndex": 13,
         "btId": "BT-006370",
@@ -15289,9 +15428,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 246,
       "storyId": "DW-05008"
@@ -15673,10 +15810,10 @@
       "id": "row1097",
       "era": "Audio • BF 12DA 1.1",
       "title": "The Second Death",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "Kersarin",
       "year": 3680.0,
       "yearLabel": "~3680 (inferred, not a story date)",
-      "y": -3.75,
+      "y": 11.68,
       "transit": "vortex",
       "category": "audio",
       "doctor": "12th Doctor",
@@ -15685,8 +15822,8 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "year-placeholder",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #244",
@@ -15697,21 +15834,30 @@
         "sourceIds": [
           "row1097"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Named wasteland world with settlements; wanderer Ash Wilton has a human name",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Husbands of River Song\" and \"The Broken Man\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Second Death (audio story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Second Death (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Named wasteland world with settlements; wanderer Ash Wilton has a human name The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 253,
         "timelineIndex": 13,
         "btId": "BT-006376",
@@ -15722,9 +15868,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 253,
       "storyId": "DW-05012"
@@ -15910,10 +16054,10 @@
       "id": "row1099",
       "era": "Audio • BF 12DA 1.3",
       "title": "The Beautiful and the Damned",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "Mentior City",
       "year": 2011.0,
       "yearLabel": "~2011 (inferred, not a story date)",
-      "y": -3.75,
+      "y": 11.45,
       "transit": "vortex",
       "category": "audio",
       "doctor": "12th Doctor",
@@ -15922,8 +16066,8 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "placeholder-location",
-        "year-placeholder"
+        "year-placeholder",
+        "class-lean-human"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #248",
@@ -15934,21 +16078,30 @@
         "sourceIds": [
           "row1099"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Resort for content creators run by Best Life Inc.; world not named, culture sounds human",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Broken Man\" and \"The Return of Doctor Mysterio\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Beautiful and the Damned (audio story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Beautiful and the Damned (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Resort for content creators run by Best Life Inc.; world not named, culture sounds human The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 257,
         "timelineIndex": 13,
         "btId": "BT-006380",
@@ -15959,9 +16112,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 257,
       "storyId": "DW-05016"
@@ -16348,7 +16499,6 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -16376,6 +16526,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -16416,7 +16567,6 @@
       "flags": [
         "short",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -16443,6 +16593,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -18178,10 +18329,10 @@
       "doctor": "12th Doctor",
       "era": "Novel • BBC NSA #60 (12th #07)",
       "title": "The Shining Man",
-      "location": "England — St. Luke's University & Shining Entities (2017)",
+      "location": "Huckensall, England",
       "year": 2017.31,
       "yearLabel": "2017 CE (BBC NSA #07 — Bill Potts)",
-      "y": 3.59,
+      "y": 3.13,
       "transit": "vortex",
       "companions": "Bill Potts",
       "event": "[📖] BBC Twelfth Doctor Adventures #07 (Cavan Scott — Bill Potts)",
@@ -18203,16 +18354,26 @@
           "P31-0374",
           "SS-12-ANN15"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-12-NSA07",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule title-guess: infobox names Huckensall, not St Luke's; England comes from the stored entry; the Invisible is secondary",
         "dateStatus": "existing",
         "dateSource": "JSON beat NOV-12-NSA07",
         "notes": "2 JSON beats for this story; values from the first",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Shining Man (novel) states 2017, as in our stored label; the stored value was not changed. Step: sweep.",
+        "locationBeforeCorrection": "England — St. Luke's University & Shining Entities (2017)",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner ruling (title-guess). infobox names Huckensall, not St Luke's; England comes from the stored entry; the Invisible is secondary The earlier value is kept in the before-correction field.",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: The Shining Man (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214094321.xml rev 3862906; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
@@ -18227,9 +18388,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Bill Potts",
       "mainlineOrder": 294,
@@ -18740,7 +18899,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder"
       ],
       "v2": {
@@ -18767,6 +18925,7 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.locationSource",
+          "flags",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -19673,14 +19832,15 @@
       "title": "A Time for Heroes",
       "doctor": "12th Doctor",
       "category": "mini",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
-      "y": -3.75,
+      "location": "A library (unnamed)",
+      "y": 12.49,
       "year": 1995.0,
       "yearLabel": "~1995 (inferred, not a story date)",
       "locationConfidence": "inferred",
       "dateConfidence": "interpolated",
       "flags": [
-        "mini"
+        "mini",
+        "class-assumed-alien"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #297",
@@ -19689,16 +19849,26 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule class: Trio run down a library corridor toward a vortex; world never named.",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Lie of the Land\" and \"The Parliament of Fear\" in the master order",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); A Time For Heroes (TV story) gives no in-universe year; rating stays none, the stored value was not changed.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); A Time For Heroes (TV story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: owner ruling (class). Trio run down a library corridor toward a vortex; world never named. The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "corrected": [
           "category",
           "flags",
           "v2.dateRatingReview",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "flags",
+          "v2.placeRating",
           "v2.placeRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: A Time For Heroes (TV story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214095252.xml rev 3809536; match: doctor+title+media",
@@ -19706,8 +19876,7 @@
         "monstersBasis": "whole story; page: A Time For Heroes (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 318,
         "timelineIndex": 13,
         "btId": "BT-006437",
@@ -19718,9 +19887,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bill Potts; Nardole",
       "monsters": "Ice Warriors",
@@ -20095,10 +20262,10 @@
       "doctor": "12th Doctor",
       "era": "Comic • DWM #519–523",
       "title": "The Phantom Piper",
-      "location": "Europe — Hamelin & Alien Rift",
+      "location": "Athenia, human colony on the Moon",
       "year": 1284.5,
       "yearLabel": "1284 CE (DWM #519–523)",
-      "y": 5.235,
+      "y": 8.38,
       "transit": "vortex",
       "companions": "Bill Potts",
       "event": "[💬] DWM Comic (Fey Truscott-Sade)",
@@ -20119,17 +20286,25 @@
           "CM01-0452",
           "COM-12-DWM19"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat COM-12-DWM19",
+        "locationStatus": "ruling",
+        "locationSource": "Owner rulings (The Dude, 24 Dec 2026), rule title-guess: main action is in the lunar city Athenia; Hamelin not in evidence.",
         "dateStatus": "existing",
         "dateSource": "JSON beat COM-12-DWM19",
         "dateRating": "none",
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Phantom Piper (comic story) gives no in-universe year; the stored value was not changed. Step: sweep.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki setting page for The Phantom Piper (comic story) (read 23 Dec 2026): main setting Athenia, a human colony on the Moon, not Hamelin in Europe; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner ruling (title-guess). main action is in the lunar city Athenia; Hamelin not in evidence. The earlier value is kept in the before-correction field.",
+        "locationBeforeCorrection": "Europe — Hamelin & Alien Rift",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview"
         ],
@@ -21553,10 +21728,10 @@
       "category": "novel",
       "location": "Mondasian colony ship, near a black hole",
       "y": 11.61,
-      "year": 3809.0,
-      "yearLabel": "~3809 (inferred, not a story date)",
+      "year": 2604.0,
+      "yearLabel": "2454 to 2754 (midpoint)",
       "locationConfidence": "inferred",
-      "dateConfidence": "interpolated",
+      "dateConfidence": "inferred",
       "flags": [
         "novel"
       ],
@@ -21570,11 +21745,16 @@
         "locationStatus": "researched: private text pass",
         "locationSource": "Tardis Wiki story page (dump, full text): Jorj (short story)",
         "dateStatus": "interpolated",
-        "dateSource": "interpolated between \"Where's the Doctor?\" and \"World Enough and Time / The Doctor \" in the master order",
-        "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Jorj (short story) gives no in-universe year; rating stays none, the stored value was not changed.",
+        "dateSource": "Editor range midpoint",
+        "dateRatingReview": "24 Dec 2026: owner ruling (colony). Human space, no date in any source: owner default range, moved two years later for each beat so they do not stack. The earlier value is kept in the before-correction field.",
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): Jorj (short story)); Jorj's log is kept on the colony ship, whose crew are described as human. The placeholder was replaced.",
         "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "yearBeforeCorrection": "~3809 (inferred, not a story date)",
+        "yearFrom": 2454,
+        "yearTo": 2754,
+        "datePrecision": "range",
+        "dateRating": "low",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -21584,10 +21764,20 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearBeforeCorrection",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 349,
@@ -21598,9 +21788,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "none",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'interpolated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 349,
       "storyId": "DW-05084"

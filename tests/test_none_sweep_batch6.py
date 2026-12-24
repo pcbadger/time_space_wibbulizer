@@ -12,7 +12,8 @@ B = {b["id"]: b for b in json.load(open(os.path.join(ROOT, "data", "doctor_07.js
 dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_sweep_batch6_decisions_v1.csv"), encoding="utf-8")))
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) > 300, len(dec))
 SUPERSEDED = {(r["beat id"], r["field"]) for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "private_text_pass_decisions_v1.csv"), encoding="utf-8")) if r["outcome"] in ("apply", "support")}
-dec = [r for r in dec if (r["beat id"], r["field"]) not in SUPERSEDED]   # fields the later private text pass rated are checked by tests/test_private_text_pass.py
+SUPERSEDED |= {(r["beat id"], r["field"]) for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "owner_rulings_24dec_v1.csv"), encoding="utf-8"))}
+dec = [r for r in dec if (r["beat id"], r["field"]) not in SUPERSEDED]   # fields later rated by the private text pass or the 24 Dec owner rulings have their own tests
 KEY = {"date": "dateRating", "place": "placeRating"}
 live = [r for r in dec if r["beat id"] in B]
 check("every decision names a beat in the file", len(live) == len(dec), len(dec) - len(live))

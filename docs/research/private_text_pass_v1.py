@@ -44,6 +44,7 @@ for r in csv.DictReader(open("docs/research/private_text_pass_decisions_v1.csv",
         if nf != fl: vals.append(("flags", nf))
     if out == "apply" and fld == "place":
         vals = [("location", r["place"]), ("y", coord(r["place"], int(r["band"]))), ("v2.locationBeforeCorrection", r["stored value (before)"]), ("v2.locationStatus", "researched: private text pass"), ("v2.locationSource", src)]
+        if "placeholder-location" in (b.get("flags") or []): b["flags"] = [x for x in b["flags"] if x != "placeholder-location"]; vals.append(("flags", b["flags"]))
     vals += [("v2." + key, r["rating"]), ("v2.%sReview" % key, "24 Dec 2026: looked at the private library (%s); %s %s" % (src, r["finding"], "The placeholder was replaced." if out == "apply" else "The stored value is supported and was not changed."))]
     for k, v in vals: rows.append([i, k, json.dumps(v, ensure_ascii=False), why])
 with open(D, "a", newline="", encoding="utf-8") as f: csv.writer(f, lineterminator="\n").writerows(rows)
