@@ -17,6 +17,8 @@ for f in glob.glob(os.path.join(ROOT, "data", "*.json")):
 dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_sweep_batch5_decisions_v1.csv"), encoding="utf-8")))
 KEY = {"date": "dateRating", "place": "placeRating"}
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) > 300, len(dec))
+SUPERSEDED = {(r["beat id"], r["field"]) for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "private_text_pass_decisions_v1.csv"), encoding="utf-8")) if r["outcome"] in ("apply", "support")}
+dec = [r for r in dec if (r["beat id"], r["field"]) not in SUPERSEDED]   # fields the later private text pass rated are checked by tests/test_private_text_pass.py
 CORR = list(csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")))
 mine = [r for r in CORR if len(r) > 3 and r[3].startswith(("None sweep batch 5, Sixth Doctor", "None sweep batch 5 rule 1"))]
 later = {(r[0], r[1]) for i, r in enumerate(CORR) if len(r) > 3 and not r[3].startswith(("None sweep batch 5, Sixth Doctor", "None sweep batch 5 rule 1")) and any(m[0] == r[0] and m[1] == r[1] for m in mine) and i > max(j for j, m in enumerate(CORR) if m is not None and len(m) > 3 and m[3].startswith("None sweep batch 5") and m[0] == r[0] and m[1] == r[1])}
