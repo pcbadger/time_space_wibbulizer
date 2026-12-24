@@ -14,6 +14,8 @@ for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "
     if len(r) > 3: last[(r[0], r[1])] = r[3]
 mine = lambda i, k: last.get((i, k), "").startswith(TAGS)
 S = rd("docs", "research", "second_source_v1.csv"); P = rd("docs", "research", "setting_splits_v1.csv"); K = {"date": "dateRating", "place": "placeRating"}
+GONE = {r["legacy beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig")) if r["status"].startswith("retired")}
+N = len(S); S = [r for r in S if r["id"] not in GONE]   # retired later: nothing left to compare
 bad = [r["id"] for r in S if mine(r["id"], "v2." + K[r["field"]]) and B[r["id"]]["v2"].get(K[r["field"]]) != r["rating"]]
 check("each second-source decision carries its rating", not bad and len(S) > 70, bad[:5] or len(S))
 check("medium only from the story's own text", all(r["basis"] == "the story's own text" for r in S if r["rating"] == "medium"))

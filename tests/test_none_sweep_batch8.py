@@ -13,6 +13,8 @@ for f in glob.glob(os.path.join(ROOT, "data", "*.json")):
         for b in json.load(open(f, encoding="utf-8"))["beats"]: B[b["id"]] = b
 dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_sweep_batch8_decisions_v1.csv"), encoding="utf-8")))
 KEY = {"date": "dateRating", "place": "placeRating"}
+GONE = {r["legacy beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig")) if r["status"].startswith("retired")}
+dec = [r for r in dec if r["beat id"] not in GONE]   # retired later: nothing left to compare
 CORR = list(csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")))
 TAG = "None sweep batch 8, Ninth and Twelfth Doctors"
 last = {}

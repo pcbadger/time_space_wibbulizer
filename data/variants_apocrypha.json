@@ -2836,7 +2836,7 @@
       "title": "Dr. Who and the Daleks",
       "series": "Cinematic Doctor (Peter Cushing)",
       "doctor": "Cinematic Doctor (Peter Cushing)",
-      "category": "mini",
+      "category": "tv",
       "location": "Skaro",
       "y": 12.69,
       "year": 1936.0,
@@ -2844,14 +2844,14 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "mini",
+        "tv",
         "date-assumed"
       ],
       "v2": {
         "masterRow": "Cinematic Doctor (Peter Cushing) #1",
         "masterGroup": "Cinematic Doctor (Peter Cushing)",
         "masterOrder": 1,
-        "media": "Video",
+        "media": "Film",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "ruling",
@@ -2888,7 +2888,10 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.media",
+          "category",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -3056,7 +3059,7 @@
       "title": "Daleks' Invasion Earth 2150 A.D.",
       "series": "Cinematic Doctor (Peter Cushing)",
       "doctor": "Cinematic Doctor (Peter Cushing)",
-      "category": "mini",
+      "category": "tv",
       "location": "London",
       "y": 1.4,
       "year": 2150.0,
@@ -3064,13 +3067,13 @@
       "locationConfidence": "inferred",
       "dateConfidence": "placeholder",
       "flags": [
-        "mini"
+        "tv"
       ],
       "v2": {
         "masterRow": "Cinematic Doctor (Peter Cushing) #4",
         "masterGroup": "Cinematic Doctor (Peter Cushing)",
         "masterOrder": 4,
-        "media": "Video",
+        "media": "Film",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "ruling",
@@ -3096,7 +3099,10 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.media",
+          "category",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -3275,8 +3281,8 @@
       "series": "Doctor of War",
       "doctor": "Doctor of War",
       "category": "audio",
-      "location": "Unknown location (inferred: Doctor of War's typical placement, in the Vortex)",
-      "y": -3.55,
+      "location": "Celestial Intervention Agency facility, Gallifrey",
+      "y": 13.52,
       "year": 1988.0,
       "yearLabel": "988 CE to 2988 CE (assumed: after Dr. Who & the Mechonoids)",
       "locationConfidence": "inferred",
@@ -3294,19 +3300,20 @@
         "sourceIds": [
           "row1364"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "ruling",
         "dateSource": "The Dude, 24 Dec 2026: assumed range, after Dr. Who & the Mechonoids",
         "notes": "series clue used as the placeholder: set just after Genesis of the Daleks (1975), alternative timeline",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 988 CE to 2988 CE, assumed: after Dr. Who & the Mechonoids.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Celestial Intervention Agency facility, Unified Skaroan Alliance base, Carrisent Particum timelines\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Celestial Intervention Agency facility, Gallifrey.",
         "yearBeforeCorrection": "~1975 (placeholder, not a story date)",
         "yearFrom": 988,
         "yearTo": 2988,
         "datePrecision": "year",
+        "locationBeforeCorrection": "Unknown location (inferred: Doctor of War's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
@@ -3323,13 +3330,20 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007283",
         "classes": {
           "spinoff": false
@@ -3339,6 +3353,80 @@
         }
       },
       "monsters": "Daleks",
+      "storyId": "DW-05398"
+    },
+    {
+      "id": "SPL-V2-DOCTOR-0002-2",
+      "era": "Audio • Genesis",
+      "title": "Aftershocks",
+      "series": "Doctor of War",
+      "doctor": "Doctor of War",
+      "category": "audio",
+      "location": "Unified Skaroan Alliance base",
+      "y": 12.38,
+      "year": 1988.0,
+      "yearLabel": "988 CE to 2988 CE (assumed: after Dr. Who & the Mechonoids)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio",
+        "date-assumed"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Doctor of War #2",
+        "masterGroup": "Doctor of War",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-DOCTOR-0002"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Aftershocks (wiki dump) | infobox setting: \"Unified Skaroan Alliance base\" | docs/research/page_rules_v1.py | match: wiki story page",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
+        "bandBasis": "page rule, 24 Dec 2026",
+        "splitFrom": "V2-DOCTOR-0002",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The Unified Skaroan Alliance base scenes. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Unified Skaroan Alliance base.",
+        "yearFrom": 988,
+        "yearTo": 2988,
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: shares the date of the story's first beat (owner ruling).",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from V2-DOCTOR-0002 (build guide 3.5); scene evidence overrides it",
+        "corrected": [
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "event",
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007649",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "event": "The Unified Skaroan Alliance base scenes",
       "storyId": "DW-05398"
     },
     {
@@ -3430,8 +3518,8 @@
       "series": "Doctor of War",
       "doctor": "Doctor of War",
       "category": "audio",
-      "location": "Unknown location (inferred: Doctor of War's typical placement, in the Vortex)",
-      "y": -3.55,
+      "location": "Planet in the Warrior's universe",
+      "y": -1.3,
       "year": 1992.0,
       "yearLabel": "992 CE to 2992 CE (assumed: after Dr. Who & the Mechonoids)",
       "locationConfidence": "inferred",
@@ -3449,18 +3537,19 @@
         "sourceIds": [
           "row1366"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "ruling",
         "dateSource": "The Dude, 24 Dec 2026: assumed range, after Dr. Who & the Mechonoids",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 992 CE to 2992 CE, assumed: after Dr. Who & the Mechonoids.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Planet, the Warrior's universe\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Planet in the Warrior's universe.",
         "yearBeforeCorrection": "~2111 (placeholder, not a story date)",
         "yearFrom": 992,
         "yearTo": 2992,
         "datePrecision": "year",
+        "locationBeforeCorrection": "Unknown location (inferred: Doctor of War's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
@@ -3477,12 +3566,19 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007285",
         "classes": {
           "spinoff": false
@@ -4861,15 +4957,14 @@
       "series": "Pragmatic future Doctor",
       "doctor": "Pragmatic future Doctor",
       "category": "audio",
-      "location": "Unknown location (inferred: Pragmatic future Doctor's typical placement, in the Vortex)",
-      "y": -3.43,
-      "year": 2042.0,
-      "yearLabel": "1042 CE to 3042 CE (assumed: after Sustainable Energy)",
+      "location": "The DEEP, Earth",
+      "y": 6.16,
+      "year": 2039.0,
+      "yearLabel": "2039 CE (wiki story page)",
       "locationConfidence": "inferred",
-      "dateConfidence": "low",
+      "dateConfidence": "medium",
       "flags": [
-        "audio",
-        "date-assumed"
+        "audio"
       ],
       "v2": {
         "masterRow": "Pragmatic future Doctor #2",
@@ -4878,19 +4973,20 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "ruling",
-        "dateSource": "The Dude, 24 Dec 2026: assumed range, after Sustainable Energy",
+        "dateSource": "Page rule (The Dude, 24 Dec 2026, 16:23): wiki story page",
         "newBeat": true,
-        "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1042 CE to 3042 CE, assumed: after Sustainable Energy.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"DEEP\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
-        "yearBeforeCorrection": "~2111 (placeholder, not a story date)",
-        "yearFrom": 1042,
-        "yearTo": 3042,
+        "dateRating": "medium",
+        "dateRatingReview": "24 Dec 2026: 2039 CE, wiki story page.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives The DEEP, Earth.",
+        "yearBeforeCorrection": "1042 CE to 3042 CE (assumed: after Sustainable Energy)",
+        "yearFrom": null,
+        "yearTo": null,
         "datePrecision": "year",
+        "locationBeforeCorrection": "Unknown location (inferred: Pragmatic future Doctor's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
@@ -4907,12 +5003,30 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags",
+          "v2.yearBeforeCorrection",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007302",
         "classes": {
           "spinoff": false
@@ -4921,6 +5035,78 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
+      "storyId": "DW-05416"
+    },
+    {
+      "id": "SPL-V2-PRAGMA-0002-2",
+      "era": "Audio • BF Unbound 3",
+      "title": "Full Fathom Five",
+      "series": "Pragmatic future Doctor",
+      "doctor": "Pragmatic future Doctor",
+      "category": "audio",
+      "location": "The DEEP, Earth",
+      "y": 6.16,
+      "year": 2066.0,
+      "yearLabel": "2066 CE (wiki setting)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Pragmatic future Doctor #2",
+        "masterGroup": "Pragmatic future Doctor",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-PRAGMA-0002"
+        ],
+        "dateStatus": "ruling",
+        "dateSource": "Page rule (The Dude, 24 Dec 2026, 16:23): wiki setting",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
+        "bandBasis": "page rule, 24 Dec 2026",
+        "splitFrom": "V2-PRAGMA-0002",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The 2066 strand. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives The DEEP, Earth.",
+        "yearFrom": null,
+        "yearTo": null,
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: 2066 CE, wiki setting.",
+        "corrected": [
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "event",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007650",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "event": "The 2066 strand",
       "storyId": "DW-05416"
     },
     {
@@ -5558,7 +5744,7 @@
       "title": "Twenty-First-Century London",
       "series": "The Curator",
       "doctor": "The Curator",
-      "category": "tv",
+      "category": "short",
       "location": "London",
       "y": 1.4,
       "year": 2050.5,
@@ -5566,13 +5752,13 @@
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
-        "tv"
+        "short"
       ],
       "v2": {
         "masterRow": "The Curator #7",
         "masterGroup": "The Curator",
         "masterOrder": 7,
-        "media": "TV",
+        "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "ruling",
@@ -5603,7 +5789,10 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.media",
+          "category",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
@@ -6520,7 +6709,7 @@
       "title": "The Hard Stair",
       "series": "The Valeyard",
       "doctor": "The Valeyard",
-      "category": "novel",
+      "category": "untelevised",
       "location": "Unknown location (inferred: The Valeyard's typical placement, in the Vortex)",
       "y": -3.37,
       "year": 1962.0,
@@ -6528,7 +6717,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "novel",
+        "untelevised",
         "date-assumed"
       ],
       "v2": {
@@ -6566,7 +6755,10 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.media",
+          "category",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
@@ -7785,7 +7977,8 @@
       "locationConfidence": "inferred",
       "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
-        "novel"
+        "novel",
+        "in-universe-fiction"
       ],
       "v2": {
         "masterRow": "apocrypha #15",
@@ -7812,7 +8005,9 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "note",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -7828,6 +8023,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "note": "A novel that exists as a book in the Doctor's universe, credited there to Amelia Williams. Its story is fiction, inspired by an actual Eleventh Doctor adventure (BT-005935) (The Dude, 24 Dec 2026).",
       "storyId": "DW-04624"
     },
     {

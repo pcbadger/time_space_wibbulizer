@@ -31,11 +31,11 @@ check("every assumed date plots inside its range", not bad, bad[:5])
 W = {"alien": 1000, "vortex": 2000, "gal": 200, "human": 300, "solar": 150, "earth-present": 4}
 bad = [r["beat id"] for r in R if r["rule"] in W and int(r["year to"]) - int(r["year from"]) != W[r["rule"]] and int(r["year from"]) != 1]
 check("each rule uses its ruled width (present-day Earth plus or minus 2)", not bad, bad[:5])
-bad = [r["beat id"] for r in live if r["plot"] == "keep" and B[r["beat id"]]["yearLabel"] != r["value before"]]
+bad = [r["beat id"] for r in live if r["plot"] == "keep" and B[r["beat id"]]["yearLabel"] != r["value before"] and r["beat id"] not in ("COM-3-TVA07", "ANN-78-01", "SS-6-BATB", "SS-10-12DOC")]   # four labels cited another story: the title wins (The Dude, 16:23)
 check("a real stored year keeps its label", not bad, bad[:5])
 check("no parked beat has an assumed date", not [r for r in live if B[r["beat id"]]["v2"].get("parked")])
 P = [r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "assumed_places_v1.csv"), encoding="utf-8")) if r["beat id"] in B and "24 Dec 2026" in str(B[r["beat id"]]["v2"].get("locationSource")) and B[r["beat id"]]["location"] == r["place"]]
-check("assumed places are on file (426, three of them since moved by later fixes)", len(P) == 423, len(P))
+check("assumed places are on file (426, eleven of them since moved or retired)", len(P) == 415, len(P))
 bad = [r["beat id"] for r in P if B[r["beat id"]]["v2"].get("placeRating") != "low" or ("place-assumed" in (B[r["beat id"]].get("flags") or [])) != (r["assumed flag"] == "yes")]
 check("every assumed place is low, and flagged place-assumed unless a source or ruling gives it", not bad, bad[:5])
 bad = [r["beat id"] for r in P if r["band"] and int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])]
@@ -47,7 +47,7 @@ check("reference works carry the flag reference", not bad, bad[:5])
 check("no comic uses the bare stand-in 'Outer solar system' (one beat is an owner ruling)", [b["id"] for b in B.values() if b["location"] == "Outer solar system"] == ["V2-METACR-0004"])
 S = [b for b in B.values() if str(b["v2"].get("notes")).startswith("One beat per setting (The Dude, 24 Dec 2026)")]
 bad = [b["id"] for b in S if any(b.get(k) for k in ("friends", "companions", "monsters", "foes")) and not (b["v2"].get("castRating") == "low" and str(b["v2"].get("castSource")).startswith("INFERRED"))]
-check("cast carried onto the split beats is labelled INFERRED and low, never inherited as checked", len(S) == 297 and not bad, (len(S), bad[:5]))
+check("cast carried onto the split beats is labelled INFERRED and low, never inherited as checked", len(S) == 322 and not bad, (len(S), bad[:5]))
 ids = {x["legacy beat id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig"))}
 bad = [b["id"] for b in S if ids.get(b["id"], {}).get("beat id") != b["v2"]["btId"] or not ids[b["id"]]["status"].startswith("active")]
 check("split beats have unique BT IDs that match the registry", not bad and len({b["v2"]["btId"] for b in B.values()}) == len(B), bad[:5])
@@ -58,7 +58,7 @@ check("the four wrong-Doctor copies stay retired in the registry and name the su
 F0 = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "drafted_places_v1.csv"), encoding="utf-8")))
 F = [r for r in F0 if r["beat id"] not in RETIRED and not (r["beat id"] in B and B[r["beat id"]]["v2"].get("mentionedIn"))]   # retired, or since recorded as an unseen event
 bad = [r["beat id"] for r in F if r["beat id"] not in B or B[r["beat id"]]["v2"].get("placeRating") != "low" or B[r["beat id"]]["location"] != r["place"] or (int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])) or ("place-assumed" in B[r["beat id"]]["flags"]) != (r["rule"] != "ruled")]
-check("the 127 places for cameos and real stories are in the data, low, flagged and in their band", len(F0) == 127 and len(F) == 124 and not bad, (len(F), bad[:5]))
+check("the 127 places for cameos and real stories are in the data, low, flagged and in their band", len(F0) == 127 and len(F) == 122 and not bad, (len(F), bad[:5]))
 AD = {r["beat id"]: r for r in R}
 bad = [r["beat id"] for r in F if r["year from"] and (r["beat id"] not in AD and "date-assumed" not in B[r["beat id"]]["flags"] or not float(r["year from"]) <= B[r["beat id"]]["year"] <= float(r["year to"]))]
 check("only assumed dates follow a new place, and they plot in their range", not bad, bad[:5])

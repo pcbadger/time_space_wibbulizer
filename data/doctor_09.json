@@ -1667,14 +1667,15 @@
       "title": "The Dalek Factor",
       "doctor": "War Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
-      "y": -3.83,
+      "location": "Unnamed planet (The Dalek Factor)",
+      "y": 12.52,
       "year": 3340,
       "yearLabel": "3340 (AHistory dating)",
       "locationConfidence": "inferred",
       "dateConfidence": "AHistory",
       "flags": [
-        "novel"
+        "novel",
+        "class-assumed-alien"
       ],
       "v2": {
         "masterRow": "War Doctor #19",
@@ -1683,21 +1684,30 @@
         "media": "Novel",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "sourced",
         "dateSource": "AHistory (Parkin and Pearson 2007), other (read the footnote); basis: weak beat date filled; The Dude 15 Dec 2026",
         "newBeat": true,
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Dalek Factor (novel) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Unnamed planet (The Dalek Factor).",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "dateBeforeAHistory": 2453.0,
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 24,
         "timelineIndex": 9,
@@ -1709,9 +1719,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "high",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
       "mainlineOrder": 24,
@@ -4147,10 +4155,10 @@
       "id": "row1178",
       "era": "Audio",
       "title": "The Dead Sea",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+      "location": "Oakview, Falk",
       "year": 3863.0,
       "yearLabel": "~3863 CE (INTERPOLATED Gallifrey-time placement in the Time War, 3363 to 4063; recalibrate if the chronology changes)",
-      "y": -3.83,
+      "y": 11.88,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
@@ -4159,7 +4167,6 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "location-unknown",
         "year-unknown",
         "date-assumed"
       ],
@@ -4172,13 +4179,15 @@
         "sourceIds": [
           "row1178"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: evenly spaced between 3363 and 4063 in release/series order (old order kept; no other dating information)",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2863 CE to 4863 CE, assumed: placed by an earlier owner ruling.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Dead Sea (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Oakview, Falk.",
         "dateRating": "low",
+        "placeRating": "medium",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -4190,13 +4199,20 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 58,
         "timelineIndex": 9,
         "btId": "BT-004607",
@@ -4205,9 +4221,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 58,
       "storyId": "DW-03484"
@@ -4285,10 +4299,10 @@
       "id": "row1179",
       "era": "Audio",
       "title": "Unit 26",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+      "location": "Oakview, Falk",
       "year": 3875.5,
       "yearLabel": "~3876 CE (INTERPOLATED Gallifrey-time placement in the Time War, 3363 to 4063; recalibrate if the chronology changes)",
-      "y": -3.83,
+      "y": 11.88,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
@@ -4297,7 +4311,6 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "location-unknown",
         "year-unknown",
         "date-assumed"
       ],
@@ -4310,13 +4323,15 @@
         "sourceIds": [
           "row1179"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: evenly spaced between 3363 and 4063 in release/series order (old order kept; no other dating information)",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2876 CE to 4876 CE, assumed: placed by an earlier owner ruling.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Unit 26 (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Oakview, Falk.",
         "dateRating": "low",
+        "placeRating": "medium",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -4328,13 +4343,20 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 60,
         "timelineIndex": 9,
         "btId": "BT-004609",
@@ -4343,9 +4365,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 60,
       "storyId": "DW-03486"
@@ -4521,10 +4541,10 @@
       "id": "row1180",
       "era": "Audio",
       "title": "Yesterday is Tomorrow and Tomorrow is Today",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+      "location": "Oakview, Falk",
       "year": 3813.0,
       "yearLabel": "~3813 CE (INTERPOLATED Gallifrey-time placement in the Time War, 3363 to 4063; recalibrate if the chronology changes)",
-      "y": -3.83,
+      "y": 11.88,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
@@ -4533,7 +4553,6 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "location-unknown",
         "year-unknown",
         "date-assumed"
       ],
@@ -4546,13 +4565,15 @@
         "sourceIds": [
           "row1180"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: evenly spaced between 3363 and 4063 in release/series order (old order kept; no other dating information)",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2813 CE to 4813 CE, assumed: placed by an earlier owner ruling.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Yesterday is Tomorrow and Tomorrow is Today (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Oakview, Falk.",
         "dateRating": "low",
+        "placeRating": "medium",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -4564,13 +4585,20 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 63,
         "timelineIndex": 9,
         "btId": "BT-004611",
@@ -4579,9 +4607,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 63,
       "storyId": "DW-03488"
@@ -4976,10 +5002,10 @@
       "id": "row1121",
       "era": "Audio • Once and Future 7",
       "title": "The Union",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+      "location": "The Diamond Array (space station)",
       "year": 3613.0,
       "yearLabel": "~3613 CE (INTERPOLATED Gallifrey-time placement in the Time War, 3363 to 4063; recalibrate if the chronology changes)",
-      "y": -3.83,
+      "y": 12.62,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
@@ -4988,10 +5014,10 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "location-unknown",
         "year-unknown",
         "degeneration",
-        "date-assumed"
+        "date-assumed",
+        "class-assumed-alien"
       ],
       "v2": {
         "masterRow": "War Doctor #58",
@@ -5002,13 +5028,15 @@
         "sourceIds": [
           "row1121"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: evenly spaced between 3363 and 4063 in release/series order (old order kept; no other dating information)",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2613 CE to 4613 CE, assumed: placed by an earlier owner ruling.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Union (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives The Diamond Array (space station).",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -5020,13 +5048,20 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 69,
         "timelineIndex": 9,
         "btId": "BT-004618",
@@ -5035,9 +5070,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 69,
       "storyId": "DW-03492"
@@ -5694,15 +5727,16 @@
       "title": "Fear of the Light",
       "doctor": "War Doctor",
       "category": "audio",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
-      "y": -3.83,
+      "location": "Onyx",
+      "y": 12.48,
       "year": 3742.0,
       "yearLabel": "2742 to 4742 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
         "audio",
-        "date-assumed"
+        "date-assumed",
+        "class-assumed-alien"
       ],
       "v2": {
         "masterRow": "War Doctor #67",
@@ -5711,17 +5745,19 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 2742 CE to 4742 CE, assumed: after Fallen Heroes.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Fear of the Light (audio story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Onyx.",
         "yearBeforeCorrection": "~2138 (inferred, not a story date)",
         "yearFrom": 2742,
         "yearTo": 4742,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -5736,13 +5772,20 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Fear of the Light (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 78,
         "timelineIndex": 9,
         "btId": "BT-004630",
@@ -5751,9 +5794,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks",
       "mainlineOrder": 78,
@@ -6153,89 +6194,6 @@
       "storyId": "DW-00252"
     },
     {
-      "id": "CM33-0003/r75WarD",
-      "era": "Comic",
-      "title": "The Then and the Now",
-      "location": "The Last Great Time War, place not named",
-      "year": 3713.0,
-      "yearLabel": "3363 to 4063 (midpoint)",
-      "y": 12.48,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "War Doctor",
-      "locationConfidence": "lead only",
-      "dateConfidence": "inferred",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "year-unknown",
-        "degeneration",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "War Doctor #75",
-        "masterGroup": "War Doctor",
-        "masterOrder": 75,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM33-0003"
-        ],
-        "locationStatus": "researched",
-        "locationSource": "24 Dec 2026: the wiki page names The Last Great Time War, place not named; 'Outer solar system' was only a stand-in",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "multiDoctorStory": true,
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (period). 3363 CE to 4063 CE, assumed: the Last Great Time War.",
-        "locationBeforeCorrection": "Outer solar system",
-        "placeRating": "low",
-        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names The Last Great Time War, place not named; 'Outer solar system' was only a stand-in.",
-        "yearBeforeCorrection": "~2014 (inferred, not a story date)",
-        "yearFrom": 3363,
-        "yearTo": 4063,
-        "datePrecision": "range",
-        "dateRating": "low",
-        "corrected": [
-          "v2.dateRatingReview",
-          "location",
-          "y",
-          "v2.locationBeforeCorrection",
-          "v2.locationStatus",
-          "v2.locationSource",
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "flags",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 84,
-        "timelineIndex": 9,
-        "btId": "BT-000591",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "mainlineOrder": 84,
-      "storyId": "DW-00252"
-    },
-    {
       "id": "V2-WARDOC-0076",
       "era": "Comic",
       "title": "Pull to Open",
@@ -6282,7 +6240,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 85,
+        "timelineBase": 84,
         "timelineIndex": 9,
         "btId": "BT-004640",
         "classes": {
@@ -6295,7 +6253,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 85,
+      "mainlineOrder": 84,
       "storyId": "DW-03503"
     },
     {
@@ -6367,7 +6325,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 86,
+        "timelineBase": 85,
         "timelineIndex": 9,
         "btId": "BT-004641",
         "classes": {
@@ -6377,87 +6335,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 86,
-      "storyId": "DW-03504"
-    },
-    {
-      "id": "CM33-0005/r78WarD",
-      "era": "Comic",
-      "title": "Outrun",
-      "location": "Veestrax (planet; Tardis Wiki planet list, owner-authoritative)",
-      "year": 2017.0,
-      "yearLabel": "1517 to 2517 (midpoint)",
-      "y": 12.22,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "War Doctor",
-      "locationConfidence": "unrated",
-      "dateConfidence": "inferred",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "keyword-lead",
-        "year-unknown",
-        "planet-page-lead",
-        "planet-page-authoritative",
-        "degeneration",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "War Doctor #78",
-        "masterGroup": "War Doctor",
-        "masterOrder": 78,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM33-0005"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass CM33-0005",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "multiDoctorStory": true,
-        "placeRating": "medium",
-        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Outrun (comic story) setting names veestrax; the stored value was not changed.",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (alien). 1517 CE to 2517 CE, assumed: after Pull to Open.",
-        "yearBeforeCorrection": "~2013 (inferred, not a story date)",
-        "yearFrom": 1517,
-        "yearTo": 2517,
-        "datePrecision": "range",
-        "dateRating": "low",
-        "corrected": [
-          "y",
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "v2.dateRatingReview",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 87,
-        "timelineIndex": 9,
-        "btId": "BT-004642",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "mainlineOrder": 87,
+      "mainlineOrder": 85,
       "storyId": "DW-03504"
     },
     {
@@ -6509,7 +6387,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 88,
+        "timelineBase": 86,
         "timelineIndex": 9,
         "btId": "BT-004643",
         "classes": {
@@ -6521,7 +6399,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 88,
+      "mainlineOrder": 86,
       "storyId": "DW-03505"
     },
     {
@@ -6579,7 +6457,7 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 89,
+        "timelineBase": 87,
         "timelineIndex": 9,
         "btId": "BT-004645",
         "classes": {
@@ -6592,7 +6470,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 89,
+      "mainlineOrder": 87,
       "storyId": "DW-03506"
     },
     {
@@ -6666,7 +6544,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 90,
+        "timelineBase": 88,
         "timelineIndex": 9,
         "btId": "BT-004646",
         "classes": {
@@ -6676,89 +6554,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 90,
-      "storyId": "DW-03507"
-    },
-    {
-      "id": "CM33-0008/r82WarD",
-      "era": "Comic",
-      "title": "First Rule",
-      "location": "The Doctor's TARDIS",
-      "year": 3713.0,
-      "yearLabel": "3363 to 4063 (midpoint)",
-      "y": -2.12,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "War Doctor",
-      "locationConfidence": "lead only",
-      "dateConfidence": "inferred",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "year-unknown",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "War Doctor #82",
-        "masterGroup": "War Doctor",
-        "masterOrder": 82,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM33-0008"
-        ],
-        "locationStatus": "researched",
-        "locationSource": "24 Dec 2026: the wiki page names The Doctor's TARDIS; 'Outer solar system' was only a stand-in",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "multiDoctorStory": true,
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (period). 3363 CE to 4063 CE, assumed: the story page or title points to that time.",
-        "locationBeforeCorrection": "Outer solar system",
-        "placeRating": "low",
-        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names The Doctor's TARDIS; 'Outer solar system' was only a stand-in.",
-        "yearBeforeCorrection": "~2015 (inferred, not a story date)",
-        "yearFrom": 3363,
-        "yearTo": 4063,
-        "datePrecision": "range",
-        "dateRating": "low",
-        "corrected": [
-          "v2.dateRatingReview",
-          "location",
-          "y",
-          "v2.locationBeforeCorrection",
-          "v2.locationStatus",
-          "v2.locationSource",
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "flags",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 91,
-        "timelineIndex": 9,
-        "btId": "BT-004647",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "mainlineOrder": 91,
+      "mainlineOrder": 88,
       "storyId": "DW-03507"
     },
     {
@@ -6814,7 +6610,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 92,
+        "timelineBase": 89,
         "timelineIndex": 9,
         "btId": "BT-001302",
         "classes": {
@@ -6827,7 +6623,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 92,
+      "mainlineOrder": 89,
       "storyId": "DW-00661"
     },
     {
@@ -6898,7 +6694,7 @@
         "monstersBasis": "whole story; page: Prologue: The War Doctor (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 93,
+        "timelineBase": 90,
         "timelineIndex": 9,
         "btId": "BT-004648",
         "classes": {
@@ -6909,7 +6705,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 93,
+      "mainlineOrder": 90,
       "storyId": "DW-03508"
     },
     {
@@ -6918,8 +6714,8 @@
       "title": "The Organ Grinder",
       "doctor": "War Doctor",
       "category": "comic",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
-      "y": -3.83,
+      "location": "Golgauth",
+      "y": 12.53,
       "year": 2019.0,
       "yearLabel": "1019 to 3019 (midpoint)",
       "locationConfidence": "inferred",
@@ -6935,19 +6731,21 @@
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "newBeat": true,
         "mergedFootnoteFrom": "The Organ Grinder",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1019 CE to 3019 CE, assumed: after Supremacy of the Cybermen.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Organ Grinder (comic story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Golgauth.",
         "yearBeforeCorrection": "~2143 (inferred, not a story date)",
         "yearFrom": 1019,
         "yearTo": 3019,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
           "title",
           "v2.media",
@@ -6965,13 +6763,20 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 94,
+        "placement": "deliberate",
+        "timelineBase": 91,
         "timelineIndex": 9,
         "btId": "BT-004649",
         "classes": {
@@ -6979,11 +6784,9 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
-      "mainlineOrder": 94,
+      "mainlineOrder": 91,
       "storyId": "DW-03509"
     },
     {
@@ -6992,8 +6795,8 @@
       "title": "The Organ Grinder",
       "doctor": "War Doctor",
       "category": "comic",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
-      "y": -3.83,
+      "location": "Golgauth",
+      "y": 12.53,
       "year": 2019.0,
       "yearLabel": "1019 to 3019 (midpoint)",
       "locationConfidence": "inferred",
@@ -7009,18 +6812,20 @@
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1019 CE to 3019 CE, assumed: after Supremacy of the Cybermen.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Organ Grinder (comic story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Golgauth.",
         "yearBeforeCorrection": "~2206 (inferred, not a story date)",
         "yearFrom": 1019,
         "yearTo": 3019,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -7035,15 +6840,22 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "pass2Cast": "fan wiki | listing: The Organ Grinder (comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3840410; match: title+media",
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 95,
+        "timelineBase": 92,
         "timelineIndex": 9,
         "btId": "BT-004650",
         "classes": {
@@ -7051,12 +6863,10 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 95,
+      "mainlineOrder": 92,
       "storyId": "DW-03509"
     },
     {
@@ -7124,7 +6934,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 96,
+        "timelineBase": 93,
         "timelineIndex": 9,
         "btId": "BT-004651",
         "classes": {
@@ -7135,7 +6945,7 @@
         }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 96,
+      "mainlineOrder": 93,
       "storyId": "DW-03510"
     },
     {
@@ -7207,7 +7017,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 97,
+        "timelineBase": 94,
         "timelineIndex": 9,
         "btId": "BT-004652",
         "classes": {
@@ -7217,7 +7027,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 97,
+      "mainlineOrder": 94,
       "storyId": "DW-03511"
     },
     {
@@ -7289,7 +7099,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 98,
+        "timelineBase": 95,
         "timelineIndex": 9,
         "btId": "BT-004653",
         "classes": {
@@ -7299,7 +7109,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 98,
+      "mainlineOrder": 95,
       "storyId": "DW-03512"
     },
     {
@@ -7362,7 +7172,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 99,
+        "timelineBase": 96,
         "timelineIndex": 9,
         "btId": "BT-004654",
         "classes": {
@@ -7373,7 +7183,7 @@
         }
       },
       "monsters": "Daleks; Autons",
-      "mainlineOrder": 99,
+      "mainlineOrder": 96,
       "storyId": "DW-03513"
     },
     {
@@ -7437,7 +7247,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 100,
+        "timelineBase": 97,
         "timelineIndex": 9,
         "btId": "BT-004508",
         "classes": {
@@ -7448,7 +7258,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 100,
+      "mainlineOrder": 97,
       "storyId": "DW-03397"
     },
     {
@@ -7512,7 +7322,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 101,
+        "timelineBase": 98,
         "timelineIndex": 9,
         "btId": "BT-004655",
         "classes": {
@@ -7523,7 +7333,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 101,
+      "mainlineOrder": 98,
       "storyId": "DW-03514"
     },
     {
@@ -7568,7 +7378,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 102,
+        "timelineBase": 99,
         "timelineIndex": 9,
         "btId": "BT-004656",
         "classes": {
@@ -7583,7 +7393,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 102,
+      "mainlineOrder": 99,
       "storyId": "DW-03515"
     },
     {
@@ -7628,7 +7438,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 103,
+        "timelineBase": 100,
         "timelineIndex": 9,
         "btId": "BT-004657",
         "classes": {
@@ -7643,7 +7453,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 103,
+      "mainlineOrder": 100,
       "storyId": "DW-03516"
     },
     {
@@ -7711,7 +7521,7 @@
         "monstersBasis": "whole story; page: Legion of the Lost (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 104,
+        "timelineBase": 101,
         "timelineIndex": 9,
         "btId": "BT-004659",
         "classes": {
@@ -7722,7 +7532,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 104,
+      "mainlineOrder": 101,
       "storyId": "DW-03518"
     },
     {
@@ -7796,7 +7606,7 @@
         "monstersBasis": "whole story; page: A Thing of Guile (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 105,
+        "timelineBase": 102,
         "timelineIndex": 9,
         "btId": "BT-004660",
         "classes": {
@@ -7807,7 +7617,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 105,
+      "mainlineOrder": 102,
       "storyId": "DW-03519"
     },
     {
@@ -7863,7 +7673,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 106,
+        "timelineBase": 103,
         "timelineIndex": 9,
         "btId": "BT-004661",
         "classes": {
@@ -7874,7 +7684,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 106,
+      "mainlineOrder": 103,
       "storyId": "DW-03520"
     },
     {
@@ -7934,7 +7744,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 107,
+        "timelineBase": 104,
         "timelineIndex": 9,
         "btId": "BT-004662",
         "classes": {
@@ -7945,7 +7755,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 107,
+      "mainlineOrder": 104,
       "storyId": "DW-03520"
     },
     {
@@ -8006,7 +7816,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 108,
+        "timelineBase": 105,
         "timelineIndex": 9,
         "btId": "BT-004664",
         "classes": {
@@ -8017,7 +7827,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 108,
+      "mainlineOrder": 105,
       "storyId": "DW-03522"
     },
     {
@@ -8071,7 +7881,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 109,
+        "timelineBase": 106,
         "timelineIndex": 9,
         "btId": "BT-004666",
         "classes": {
@@ -8084,7 +7894,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 109,
+      "mainlineOrder": 106,
       "storyId": "DW-03524"
     },
     {
@@ -8153,7 +7963,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 110,
+        "timelineBase": 107,
         "timelineIndex": 9,
         "btId": "BT-004667",
         "classes": {
@@ -8163,7 +7973,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 110,
+      "mainlineOrder": 107,
       "storyId": "DW-03525"
     },
     {
@@ -8208,7 +8018,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 111,
+        "timelineBase": 108,
         "timelineIndex": 9,
         "btId": "BT-004668",
         "classes": {
@@ -8222,7 +8032,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 111,
+      "mainlineOrder": 108,
       "storyId": "DW-03526"
     },
     {
@@ -8289,7 +8099,7 @@
         "monstersBasis": "whole story; page: Pretty Lies (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 112,
+        "timelineBase": 109,
         "timelineIndex": 9,
         "btId": "BT-004669",
         "classes": {
@@ -8300,7 +8110,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 112,
+      "mainlineOrder": 109,
       "storyId": "DW-03527"
     },
     {
@@ -8369,7 +8179,7 @@
         "monstersBasis": "whole story; page: The Lady of Obsidian (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 113,
+        "timelineBase": 110,
         "timelineIndex": 9,
         "btId": "BT-004670",
         "classes": {
@@ -8381,7 +8191,7 @@
       },
       "friends": "Leela",
       "monsters": "Daleks",
-      "mainlineOrder": 113,
+      "mainlineOrder": 110,
       "storyId": "DW-03528"
     },
     {
@@ -8443,7 +8253,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 114,
+        "timelineBase": 111,
         "timelineIndex": 9,
         "btId": "BT-004671",
         "classes": {
@@ -8454,7 +8264,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 114,
+      "mainlineOrder": 111,
       "storyId": "DW-03529"
     },
     {
@@ -8518,7 +8328,7 @@
         "monstersBasis": "whole story; page: The Enigma Dimension (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 115,
+        "timelineBase": 112,
         "timelineIndex": 9,
         "btId": "BT-004672",
         "classes": {
@@ -8532,7 +8342,7 @@
       },
       "friends": "Leela",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 115,
+      "mainlineOrder": 112,
       "storyId": "DW-03530"
     },
     {
@@ -8593,7 +8403,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 116,
+        "timelineBase": 113,
         "timelineIndex": 9,
         "btId": "BT-004673",
         "classes": {
@@ -8605,74 +8415,7 @@
       },
       "event": "[📜] Flashback in The Bidding War, not part of its narrative",
       "monsters": "Cyberleader",
-      "mainlineOrder": 116,
-      "storyId": "DW-03531"
-    },
-    {
-      "id": "CM01-0334-ESWD/r109WarD",
-      "era": "Comic",
-      "title": "The Bidding War",
-      "location": "Multiple planets: Gharusa Prime; Nomicae (split candidate)",
-      "year": 5324.5,
-      "yearLabel": "5324 or 5325",
-      "y": 12.0,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "War Doctor",
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "keyword-lead",
-        "timeline-date-approx",
-        "planet-page-lead",
-        "planet-page-authoritative",
-        "lead-v17",
-        "eyespider-13dec"
-      ],
-      "v2": {
-        "masterRow": "War Doctor #109",
-        "masterGroup": "War Doctor",
-        "masterOrder": 109,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM01-0334-ESWD"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass CM01-0334-ESWD",
-        "dateStatus": "existing",
-        "dateSource": "first-pass CM01-0334-ESWD",
-        "multiDoctorStory": true,
-        "dateRating": "low",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); The Bidding War (comic story) gives a range or decade that overlaps the years written in our label; the stored value was not changed.",
-        "placeRating": "medium",
-        "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Bidding War (comic story) setting names nomicae; the stored value was not changed.",
-        "corrected": [
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "v2.placeRating",
-          "v2.placeRatingReview"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: The Bidding War (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "year",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 117,
-        "timelineIndex": 9,
-        "btId": "BT-004674",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "monsters": "Cyberleader",
-      "mainlineOrder": 117,
+      "mainlineOrder": 113,
       "storyId": "DW-03531"
     },
     {
@@ -8747,7 +8490,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 118,
+        "timelineBase": 114,
         "timelineIndex": 9,
         "btId": "BT-004677",
         "classes": {
@@ -8757,7 +8500,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 118,
+      "mainlineOrder": 114,
       "storyId": "DW-03532"
     },
     {
@@ -8830,7 +8573,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 119,
+        "timelineBase": 115,
         "timelineIndex": 9,
         "btId": "BT-004678",
         "classes": {
@@ -8840,7 +8583,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 119,
+      "mainlineOrder": 115,
       "storyId": "DW-03533"
     },
     {
@@ -8911,7 +8654,7 @@
         "monstersBasis": "whole story; page: The Whole Thing's Bananas (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 120,
+        "timelineBase": 116,
         "timelineIndex": 9,
         "btId": "BT-004680",
         "classes": {
@@ -8922,7 +8665,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 120,
+      "mainlineOrder": 116,
       "storyId": "DW-03534"
     },
     {
@@ -8988,7 +8731,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 121,
+        "timelineBase": 117,
         "timelineIndex": 9,
         "btId": "BT-004681",
         "classes": {
@@ -9000,7 +8743,7 @@
       },
       "friends": "Cinder",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 121,
+      "mainlineOrder": 117,
       "storyId": "DW-03535"
     },
     {
@@ -9061,7 +8804,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 122,
+        "timelineBase": 118,
         "timelineIndex": 9,
         "btId": "BT-004682",
         "classes": {
@@ -9073,7 +8816,7 @@
       },
       "friends": "Cinder",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 122,
+      "mainlineOrder": 118,
       "storyId": "DW-03535"
     },
     {
@@ -9143,7 +8886,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 123,
+        "timelineBase": 119,
         "timelineIndex": 9,
         "btId": "BT-000717",
         "classes": {
@@ -9155,7 +8898,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 123,
+      "mainlineOrder": 119,
       "storyId": "DW-00333"
     },
     {
@@ -9195,7 +8938,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 124,
+        "timelineBase": 120,
         "timelineIndex": 9,
         "btId": "BT-004683",
         "classes": {
@@ -9211,7 +8954,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 124,
+      "mainlineOrder": 120,
       "storyId": "DW-03536"
     },
     {
@@ -9272,7 +9015,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 125,
+        "timelineBase": 121,
         "timelineIndex": 9,
         "btId": "BT-004687",
         "classes": {
@@ -9282,7 +9025,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 125,
+      "mainlineOrder": 121,
       "storyId": "DW-03537"
     },
     {
@@ -9359,7 +9102,7 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 126,
+        "timelineBase": 122,
         "timelineIndex": 9,
         "btId": "BT-001303",
         "classes": {
@@ -9370,7 +9113,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 126,
+      "mainlineOrder": 122,
       "storyId": "DW-00661"
     },
     {
@@ -9440,7 +9183,7 @@
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
         "multiDoctorStory": true,
-        "timelineBase": 127,
+        "timelineBase": 123,
         "timelineIndex": 9,
         "orderRating": "high",
         "btId": "BT-000782",
@@ -9451,7 +9194,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 127,
+      "mainlineOrder": 123,
       "storyId": "DW-00339"
     },
     {
@@ -9516,7 +9259,7 @@
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
         "multiDoctorStory": true,
-        "timelineBase": 128,
+        "timelineBase": 124,
         "timelineIndex": 9,
         "orderRating": "high",
         "btId": "BT-007335",
@@ -9528,7 +9271,7 @@
         }
       },
       "event": "Helps end the Zygon stand-off beside his later selves",
-      "mainlineOrder": 128,
+      "mainlineOrder": 124,
       "storyId": "DW-00339"
     },
     {
@@ -9567,7 +9310,7 @@
         "sharedWith": "9th Doctor",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 129,
+        "timelineBase": 125,
         "dateRating": "medium",
         "placeRating": "medium",
         "timelineIndex": 9,
@@ -9579,7 +9322,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 129,
+      "mainlineOrder": 125,
       "storyId": "DW-00339"
     },
     {
@@ -10503,81 +10246,6 @@
       "storyId": "DW-03543"
     },
     {
-      "id": "CM25-0003/r15Nint",
-      "era": "Comic",
-      "title": "The Promise",
-      "location": "Unnamed planet (The Promise) (planet; Tardis Wiki planet list, owner-authoritative)",
-      "year": 2008.0,
-      "yearLabel": "1508 to 2508 (midpoint)",
-      "y": 12.0,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "9th Doctor",
-      "locationConfidence": "unrated",
-      "dateConfidence": "inferred",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "keyword-lead",
-        "planet-page-lead",
-        "planet-page-authoritative",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #15",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 15,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM25-0003"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass CM25-0003",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "multiDoctorStory": true,
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (alien). 1508 CE to 2508 CE, assumed: after Heloise and the Graske.",
-        "yearBeforeCorrection": "~1944 (inferred, not a story date)",
-        "yearFrom": 1508,
-        "yearTo": 2508,
-        "datePrecision": "range",
-        "dateRating": "low",
-        "corrected": [
-          "v2.dateRatingReview",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "dateOffsetDerived": false,
-        "placement": "default",
-        "mainDoctor": null,
-        "timelineBase": 14,
-        "timelineIndex": 10,
-        "btId": "BT-004694",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "mainlineOrder": 14,
-      "storyId": "DW-03543"
-    },
-    {
       "id": "169a",
       "doctor": "9th Doctor",
       "era": "Untelevised • Inferred",
@@ -10623,7 +10291,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 15,
+        "timelineBase": 14,
         "timelineIndex": 10,
         "btId": "BT-004700",
         "classes": {
@@ -10633,7 +10301,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 15,
+      "mainlineOrder": 14,
       "storyId": "DW-03544"
     },
     {
@@ -10697,7 +10365,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 16,
+        "timelineBase": 15,
         "timelineIndex": 10,
         "btId": "BT-004701",
         "classes": {
@@ -10707,7 +10375,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 16,
+      "mainlineOrder": 15,
       "storyId": "DW-03545"
     },
     {
@@ -10772,7 +10440,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 17,
+        "timelineBase": 16,
         "timelineIndex": 10,
         "btId": "BT-007499",
         "classes": {
@@ -10783,7 +10451,7 @@
         }
       },
       "event": "Doctor interrupts the Cult of the Breaking Sunset",
-      "mainlineOrder": 17,
+      "mainlineOrder": 16,
       "storyId": "DW-03545"
     },
     {
@@ -10831,7 +10499,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 18,
+        "timelineBase": 17,
         "timelineIndex": 10,
         "btId": "BT-004702",
         "classes": {
@@ -10844,7 +10512,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 18,
+      "mainlineOrder": 17,
       "storyId": "DW-03546"
     },
     {
@@ -10897,7 +10565,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 19,
+        "timelineBase": 18,
         "timelineIndex": 10,
         "btId": "BT-004703",
         "classes": {
@@ -10910,7 +10578,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 19,
+      "mainlineOrder": 18,
       "storyId": "DW-03547"
     },
     {
@@ -10965,7 +10633,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 20,
+        "timelineBase": 19,
         "timelineIndex": 10,
         "btId": "BT-004704",
         "classes": {
@@ -10975,7 +10643,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 20,
+      "mainlineOrder": 19,
       "storyId": "DW-03548"
     },
     {
@@ -11015,7 +10683,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 21,
+        "timelineBase": 20,
         "timelineIndex": 10,
         "btId": "BT-004705",
         "classes": {
@@ -11029,7 +10697,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 21,
+      "mainlineOrder": 20,
       "storyId": "DW-03549"
     },
     {
@@ -11069,7 +10737,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 22,
+        "timelineBase": 21,
         "timelineIndex": 10,
         "btId": "BT-004706",
         "classes": {
@@ -11083,7 +10751,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 22,
+      "mainlineOrder": 21,
       "storyId": "DW-03550"
     },
     {
@@ -11141,7 +10809,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 23,
+        "timelineBase": 22,
         "timelineIndex": 10,
         "btId": "BT-004707",
         "classes": {
@@ -11151,7 +10819,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 23,
+      "mainlineOrder": 22,
       "storyId": "DW-03551"
     },
     {
@@ -11193,7 +10861,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 24,
+        "timelineBase": 23,
         "timelineIndex": 10,
         "btId": "BT-000550",
         "classes": {
@@ -11208,7 +10876,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Sontarans",
-      "mainlineOrder": 24,
+      "mainlineOrder": 23,
       "storyId": "DW-00244"
     },
     {
@@ -11261,7 +10929,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 25,
+        "timelineBase": 24,
         "timelineIndex": 10,
         "btId": "BT-004708",
         "classes": {
@@ -11271,7 +10939,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 25,
+      "mainlineOrder": 24,
       "storyId": "DW-03552"
     },
     {
@@ -11321,7 +10989,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 26,
+        "timelineBase": 25,
         "timelineIndex": 10,
         "btId": "BT-004709",
         "classes": {
@@ -11331,7 +10999,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 26,
+      "mainlineOrder": 25,
       "storyId": "DW-03553"
     },
     {
@@ -11381,7 +11049,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 27,
+        "timelineBase": 26,
         "timelineIndex": 10,
         "btId": "BT-004710",
         "classes": {
@@ -11391,7 +11059,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 27,
+      "mainlineOrder": 26,
       "storyId": "DW-03554"
     },
     {
@@ -11458,7 +11126,7 @@
         "monstersBasis": "whole story; page: Planet of the End (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 28,
+        "timelineBase": 27,
         "timelineIndex": 10,
         "btId": "BT-004711",
         "classes": {
@@ -11469,7 +11137,7 @@
         }
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 28,
+      "mainlineOrder": 27,
       "storyId": "DW-03555"
     },
     {
@@ -11519,7 +11187,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 29,
+        "timelineBase": 28,
         "timelineIndex": 10,
         "btId": "BT-004712",
         "classes": {
@@ -11529,7 +11197,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 29,
+      "mainlineOrder": 28,
       "storyId": "DW-03556"
     },
     {
@@ -11593,7 +11261,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 30,
+        "timelineBase": 29,
         "timelineIndex": 10,
         "btId": "BT-004713",
         "classes": {
@@ -11603,7 +11271,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 30,
+      "mainlineOrder": 29,
       "storyId": "DW-03557"
     },
     {
@@ -11654,7 +11322,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 31,
+        "timelineBase": 30,
         "timelineIndex": 10,
         "btId": "BT-004714",
         "classes": {
@@ -11665,7 +11333,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 31,
+      "mainlineOrder": 30,
       "storyId": "DW-03558"
     },
     {
@@ -11736,7 +11404,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 32,
+        "timelineBase": 31,
         "timelineIndex": 10,
         "btId": "BT-004715",
         "classes": {
@@ -11746,7 +11414,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 32,
+      "mainlineOrder": 31,
       "storyId": "DW-03559"
     },
     {
@@ -11795,7 +11463,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 33,
+        "timelineBase": 32,
         "timelineIndex": 10,
         "btId": "BT-004716",
         "classes": {
@@ -11807,7 +11475,7 @@
         "dateRating": "low",
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 33,
+      "mainlineOrder": 32,
       "storyId": "DW-03560"
     },
     {
@@ -11848,7 +11516,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 34,
+        "timelineBase": 33,
         "timelineIndex": 10,
         "btId": "BT-004717",
         "classes": {
@@ -11862,7 +11530,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 34,
+      "mainlineOrder": 33,
       "storyId": "DW-03561"
     },
     {
@@ -11897,7 +11565,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 35,
+        "timelineBase": 34,
         "timelineIndex": 10,
         "btId": "BT-004718",
         "classes": {
@@ -11911,7 +11579,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 35,
+      "mainlineOrder": 34,
       "storyId": "DW-03562"
     },
     {
@@ -11969,7 +11637,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 36,
+        "timelineBase": 35,
         "timelineIndex": 10,
         "btId": "BT-004719",
         "classes": {
@@ -11979,7 +11647,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 36,
+      "mainlineOrder": 35,
       "storyId": "DW-03563"
     },
     {
@@ -12029,7 +11697,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 37,
+        "timelineBase": 36,
         "timelineIndex": 10,
         "btId": "BT-004720",
         "classes": {
@@ -12039,7 +11707,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 37,
+      "mainlineOrder": 36,
       "storyId": "DW-03564"
     },
     {
@@ -12089,7 +11757,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 38,
+        "timelineBase": 37,
         "timelineIndex": 10,
         "btId": "BT-004721",
         "classes": {
@@ -12099,7 +11767,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 38,
+      "mainlineOrder": 37,
       "storyId": "DW-03565"
     },
     {
@@ -12156,7 +11824,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 39,
+        "timelineBase": 38,
         "timelineIndex": 10,
         "btId": "BT-004722",
         "classes": {
@@ -12168,7 +11836,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 39,
+      "mainlineOrder": 38,
       "storyId": "DW-03566"
     },
     {
@@ -12216,7 +11884,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 40,
+        "timelineBase": 39,
         "timelineIndex": 10,
         "btId": "BT-004723",
         "classes": {
@@ -12229,7 +11897,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 40,
+      "mainlineOrder": 39,
       "storyId": "DW-03567"
     },
     {
@@ -12300,7 +11968,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 41,
+        "timelineBase": 40,
         "timelineIndex": 10,
         "btId": "BT-004724",
         "classes": {
@@ -12310,7 +11978,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 41,
+      "mainlineOrder": 40,
       "storyId": "DW-03568"
     },
     {
@@ -12369,7 +12037,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 42,
+        "timelineBase": 41,
         "timelineIndex": 10,
         "btId": "BT-004725",
         "classes": {
@@ -12381,7 +12049,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 42,
+      "mainlineOrder": 41,
       "storyId": "DW-03569"
     },
     {
@@ -12443,7 +12111,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 43,
+        "timelineBase": 42,
         "timelineIndex": 10,
         "btId": "BT-004726",
         "classes": {
@@ -12455,7 +12123,7 @@
         "placeRating": "none",
         "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 43,
+      "mainlineOrder": 42,
       "storyId": "DW-03570"
     },
     {
@@ -12517,7 +12185,7 @@
         "monstersBasis": "whole story; page: The Seas of Titan (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 44,
+        "timelineBase": 43,
         "timelineIndex": 10,
         "btId": "BT-004727",
         "classes": {
@@ -12530,7 +12198,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Sea Devils",
-      "mainlineOrder": 44,
+      "mainlineOrder": 43,
       "storyId": "DW-03571"
     },
     {
@@ -12571,7 +12239,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 45,
+        "timelineBase": 44,
         "timelineIndex": 10,
         "btId": "BT-004728",
         "classes": {
@@ -12585,7 +12253,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 45,
+      "mainlineOrder": 44,
       "storyId": "DW-03572"
     },
     {
@@ -12626,7 +12294,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 46,
+        "timelineBase": 45,
         "timelineIndex": 10,
         "btId": "BT-004729",
         "classes": {
@@ -12640,7 +12308,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 46,
+      "mainlineOrder": 45,
       "storyId": "DW-03573"
     },
     {
@@ -12711,7 +12379,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 47,
+        "timelineBase": 46,
         "timelineIndex": 10,
         "btId": "BT-004730",
         "classes": {
@@ -12721,7 +12389,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 47,
+      "mainlineOrder": 46,
       "storyId": "DW-03574"
     },
     {
@@ -12764,7 +12432,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 48,
+        "timelineBase": 47,
         "timelineIndex": 10,
         "btId": "BT-004731",
         "classes": {
@@ -12780,7 +12448,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 48,
+      "mainlineOrder": 47,
       "storyId": "DW-03575"
     },
     {
@@ -12850,7 +12518,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 49,
+        "timelineBase": 48,
         "timelineIndex": 10,
         "btId": "BT-004732",
         "classes": {
@@ -12860,7 +12528,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 49,
+      "mainlineOrder": 48,
       "storyId": "DW-03576"
     },
     {
@@ -12901,7 +12569,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 50,
+        "timelineBase": 49,
         "timelineIndex": 10,
         "btId": "BT-004733",
         "classes": {
@@ -12915,7 +12583,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 50,
+      "mainlineOrder": 49,
       "storyId": "DW-03577"
     },
     {
@@ -12984,7 +12652,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 51,
+        "timelineBase": 50,
         "timelineIndex": 10,
         "btId": "BT-004734",
         "classes": {
@@ -12994,7 +12662,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 51,
+      "mainlineOrder": 50,
       "storyId": "DW-03578"
     },
     {
@@ -13057,7 +12725,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 52,
+        "timelineBase": 51,
         "timelineIndex": 10,
         "btId": "BT-004735",
         "classes": {
@@ -13067,7 +12735,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 52,
+      "mainlineOrder": 51,
       "storyId": "DW-03579"
     },
     {
@@ -13076,15 +12744,16 @@
       "title": "Hall of Monsters",
       "doctor": "9th Doctor",
       "category": "mini",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
-      "y": -3.81,
+      "location": "The Space Museum",
+      "y": 12.85,
       "year": 2546.0,
       "yearLabel": "1546 to 3546 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
         "mini",
-        "date-assumed"
+        "date-assumed",
+        "class-assumed-alien"
       ],
       "v2": {
         "masterRow": "Ninth Doctor #50",
@@ -13093,17 +12762,19 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1546 CE to 3546 CE, assumed: after The Green Gift.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Hall of Monsters (webcast) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives The Space Museum.",
         "yearBeforeCorrection": "~1981 (inferred, not a story date)",
         "yearFrom": 1546,
         "yearTo": 3546,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
         "corrected": [
           "category",
           "flags",
@@ -13120,13 +12791,20 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 53,
+        "placement": "deliberate",
+        "timelineBase": 52,
         "timelineIndex": 10,
         "btId": "BT-004736",
         "classes": {
@@ -13134,11 +12812,9 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
-      "mainlineOrder": 53,
+      "mainlineOrder": 52,
       "storyId": "DW-03580"
     },
     {
@@ -13188,7 +12864,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 54,
+        "timelineBase": 53,
         "timelineIndex": 10,
         "btId": "BT-004737",
         "classes": {
@@ -13198,7 +12874,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 54,
+      "mainlineOrder": 53,
       "storyId": "DW-03581"
     },
     {
@@ -13248,7 +12924,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 55,
+        "timelineBase": 54,
         "timelineIndex": 10,
         "btId": "BT-004738",
         "classes": {
@@ -13258,7 +12934,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 55,
+      "mainlineOrder": 54,
       "storyId": "DW-03582"
     },
     {
@@ -13308,7 +12984,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 56,
+        "timelineBase": 55,
         "timelineIndex": 10,
         "btId": "BT-004739",
         "classes": {
@@ -13318,7 +12994,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 56,
+      "mainlineOrder": 55,
       "storyId": "DW-03583"
     },
     {
@@ -13382,7 +13058,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 57,
+        "timelineBase": 56,
         "timelineIndex": 10,
         "btId": "BT-004740",
         "classes": {
@@ -13392,7 +13068,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 57,
+      "mainlineOrder": 56,
       "storyId": "DW-03584"
     },
     {
@@ -13461,7 +13137,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 58,
+        "timelineBase": 57,
         "timelineIndex": 10,
         "btId": "BT-004741",
         "classes": {
@@ -13471,7 +13147,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 58,
+      "mainlineOrder": 57,
       "storyId": "DW-03585"
     },
     {
@@ -13520,7 +13196,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 59,
+        "timelineBase": 58,
         "timelineIndex": 10,
         "btId": "BT-004742",
         "classes": {
@@ -13532,7 +13208,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'researched, one wiki page' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 59,
+      "mainlineOrder": 58,
       "storyId": "DW-03586"
     },
     {
@@ -13576,7 +13252,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 60,
+        "timelineBase": 59,
         "timelineIndex": 10,
         "btId": "BT-004743",
         "classes": {
@@ -13590,7 +13266,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 60,
+      "mainlineOrder": 59,
       "storyId": "DW-03587"
     },
     {
@@ -13631,7 +13307,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 61,
+        "timelineBase": 60,
         "timelineIndex": 10,
         "btId": "BT-004744",
         "classes": {
@@ -13645,7 +13321,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 61,
+      "mainlineOrder": 60,
       "storyId": "DW-03588"
     },
     {
@@ -13700,7 +13376,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 62,
+        "timelineBase": 61,
         "timelineIndex": 10,
         "btId": "BT-004745",
         "classes": {
@@ -13713,7 +13389,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 62,
+      "mainlineOrder": 61,
       "storyId": "DW-03589"
     },
     {
@@ -13776,7 +13452,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 63,
+        "timelineBase": 62,
         "timelineIndex": 10,
         "btId": "BT-004746",
         "classes": {
@@ -13786,7 +13462,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 63,
+      "mainlineOrder": 62,
       "storyId": "DW-03590"
     },
     {
@@ -13859,7 +13535,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 64,
+        "timelineBase": 63,
         "timelineIndex": 10,
         "btId": "BT-004747",
         "classes": {
@@ -13870,7 +13546,7 @@
         }
       },
       "monsters": "Daleks; Sontarans; Zygons",
-      "mainlineOrder": 64,
+      "mainlineOrder": 63,
       "storyId": "DW-03591"
     },
     {
@@ -13922,7 +13598,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 65,
+        "timelineBase": 64,
         "timelineIndex": 10,
         "btId": "BT-004751",
         "classes": {
@@ -13932,7 +13608,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 65,
+      "mainlineOrder": 64,
       "storyId": "DW-03592"
     },
     {
@@ -13997,7 +13673,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 66,
+        "timelineBase": 65,
         "timelineIndex": 10,
         "btId": "BT-004752",
         "classes": {
@@ -14007,7 +13683,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 66,
+      "mainlineOrder": 65,
       "storyId": "DW-03593"
     },
     {
@@ -14078,7 +13754,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 67,
+        "timelineBase": 66,
         "timelineIndex": 10,
         "btId": "BT-004753",
         "classes": {
@@ -14088,7 +13764,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 67,
+      "mainlineOrder": 66,
       "storyId": "DW-03594"
     },
     {
@@ -14153,7 +13829,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 68,
+        "timelineBase": 67,
         "timelineIndex": 10,
         "btId": "BT-004754",
         "classes": {
@@ -14163,7 +13839,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 68,
+      "mainlineOrder": 67,
       "storyId": "DW-03595"
     },
     {
@@ -14224,7 +13900,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 69,
+        "timelineBase": 68,
         "timelineIndex": 10,
         "btId": "BT-004755",
         "classes": {
@@ -14236,7 +13912,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 69,
+      "mainlineOrder": 68,
       "storyId": "DW-03596"
     },
     {
@@ -14296,7 +13972,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 70,
+        "timelineBase": 69,
         "timelineIndex": 10,
         "btId": "BT-004756",
         "classes": {
@@ -14306,7 +13982,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 70,
+      "mainlineOrder": 69,
       "storyId": "DW-03597"
     },
     {
@@ -14359,7 +14035,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 71,
+        "timelineBase": 70,
         "timelineIndex": 10,
         "btId": "BT-004757",
         "classes": {
@@ -14370,7 +14046,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 71,
+      "mainlineOrder": 70,
       "storyId": "DW-03598"
     },
     {
@@ -14422,7 +14098,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 72,
+        "timelineBase": 71,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004758",
@@ -14435,7 +14111,7 @@
       },
       "friends": "Mickey Smith; Rose Tyler",
       "monsters": "Autons; Nestene",
-      "mainlineOrder": 72,
+      "mainlineOrder": 71,
       "storyId": "DW-03599"
     },
     {
@@ -14479,7 +14155,7 @@
           "v2.cls_companionOnly"
         ],
         "placement": "deliberate",
-        "timelineBase": 73,
+        "timelineBase": 72,
         "timelineIndex": 10,
         "btId": "BT-007328",
         "classes": {
@@ -14495,7 +14171,7 @@
         "placeRating": "high",
         "placeRatingBasis": "migrated from legacy locationConfidence 'sourced' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 73,
+      "mainlineOrder": 72,
       "storyId": "DW-05432"
     },
     {
@@ -14564,7 +14240,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 74,
+        "timelineBase": 73,
         "timelineIndex": 10,
         "btId": "BT-004759",
         "classes": {
@@ -14575,7 +14251,7 @@
         }
       },
       "friends": "Mickey Smith; Rose Tyler",
-      "mainlineOrder": 74,
+      "mainlineOrder": 73,
       "storyId": "DW-03600"
     },
     {
@@ -14630,7 +14306,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 75,
+        "timelineBase": 74,
         "timelineIndex": 10,
         "btId": "BT-004760",
         "classes": {
@@ -14640,7 +14316,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 75,
+      "mainlineOrder": 74,
       "storyId": "DW-03601"
     },
     {
@@ -14709,7 +14385,7 @@
         "monstersBasis": "whole story; page: Little Rose Riding Hood (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 76,
+        "timelineBase": 75,
         "timelineIndex": 10,
         "btId": "BT-004761",
         "classes": {
@@ -14721,7 +14397,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Zygons",
-      "mainlineOrder": 76,
+      "mainlineOrder": 75,
       "storyId": "DW-03602"
     },
     {
@@ -14769,7 +14445,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 77,
+        "timelineBase": 76,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004762",
@@ -14780,7 +14456,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 77,
+      "mainlineOrder": 76,
       "storyId": "DW-03603"
     },
     {
@@ -14841,7 +14517,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 78,
+        "timelineBase": 77,
         "timelineIndex": 10,
         "btId": "BT-004763",
         "classes": {
@@ -14852,7 +14528,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 78,
+      "mainlineOrder": 77,
       "storyId": "DW-03604"
     },
     {
@@ -14901,7 +14577,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 79,
+        "timelineBase": 78,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004764",
@@ -14912,7 +14588,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 79,
+      "mainlineOrder": 78,
       "storyId": "DW-03605"
     },
     {
@@ -14954,6 +14630,7 @@
         "placeRating": "low",
         "placeRatingReview": "24 Dec 2026: line check; its 1914 date is the Ninth Doctor's trenches scene, not Menkaure's tomb.",
         "sceneRole": "flashback",
+        "castMergedFrom": "BT-000237",
         "corrected": [
           "y",
           "title",
@@ -14979,14 +14656,16 @@
           "v2.sceneRole",
           "category",
           "flags",
-          "event"
+          "event",
+          "monsters",
+          "v2.castMergedFrom"
         ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 80,
+        "timelineBase": 79,
         "timelineIndex": 10,
         "btId": "BT-000236",
         "classes": {
@@ -14998,87 +14677,7 @@
       },
       "event": "[📜] Flashback in The Forgotten, not part of its narrative",
       "monsters": "Daleks; Time Lords; Judoon",
-      "mainlineOrder": 80,
-      "storyId": "DW-00076"
-    },
-    {
-      "id": "CM01-0335/r78Nint",
-      "era": "Comic",
-      "title": "The Forgotten",
-      "location": "Western Front trenches",
-      "year": 1914.0,
-      "yearLabel": "1914 CE (Tardis Wiki)",
-      "y": 5.5,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "9th Doctor",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "low",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "timeline-date-approx"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #78",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 78,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM01-0335"
-        ],
-        "locationStatus": "matched: title+media",
-        "locationSource": "JSON beat COM-CM01-0035-01 (9 candidates, first used)",
-        "dateStatus": "researched: private text pass",
-        "dateSource": "Tardis Wiki, another page citing the story (dump): John Benton",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence",
-        "lowConfidence": true,
-        "multiDoctorStory": true,
-        "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki, another page citing the story (dump): John Benton); Ninth Doctor and Rose are in the First World War trenches in 1914. The placeholder was replaced.",
-        "yearBeforeCorrection": "~2009 CE (graphical placeholder year, not a story date)",
-        "locationBeforeCorrection": "Egypt — tomb and palace of Menkaure",
-        "placeRating": "low",
-        "placeRatingReview": "24 Dec 2026: line check; its 1914 date is the Ninth Doctor's trenches scene, not Menkaure's tomb.",
-        "corrected": [
-          "y",
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "year",
-          "yearLabel",
-          "dateConfidence",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "location",
-          "y",
-          "v2.locationBeforeCorrection",
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "flags"
-        ],
-        "sceneAnalysis": "story level (scene not located)",
-        "monstersBasis": "story level (scene not located); page: The Forgotten (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "year",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 81,
-        "timelineIndex": 10,
-        "btId": "BT-000237",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "monsters": "Daleks; Time Lords; Judoon; Autons",
-      "mainlineOrder": 81,
+      "mainlineOrder": 79,
       "storyId": "DW-00076"
     },
     {
@@ -15133,7 +14732,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 82,
+        "timelineBase": 80,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004765",
@@ -15144,7 +14743,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 82,
+      "mainlineOrder": 80,
       "storyId": "DW-03606"
     },
     {
@@ -15192,7 +14791,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 83,
+        "timelineBase": 81,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004766",
@@ -15203,7 +14802,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 83,
+      "mainlineOrder": 81,
       "storyId": "DW-03607"
     },
     {
@@ -15253,7 +14852,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 84,
+        "timelineBase": 82,
         "timelineIndex": 10,
         "btId": "BT-004767",
         "classes": {
@@ -15264,7 +14863,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 84,
+      "mainlineOrder": 82,
       "storyId": "DW-03608"
     },
     {
@@ -15311,7 +14910,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 85,
+        "timelineBase": 83,
         "timelineIndex": 10,
         "btId": "BT-004768",
         "classes": {
@@ -15323,7 +14922,7 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 85,
+      "mainlineOrder": 83,
       "storyId": "DW-03609"
     },
     {
@@ -15379,7 +14978,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 86,
+        "timelineBase": 84,
         "timelineIndex": 10,
         "btId": "BT-004769",
         "classes": {
@@ -15390,7 +14989,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 86,
+      "mainlineOrder": 84,
       "storyId": "DW-03610"
     },
     {
@@ -15442,7 +15041,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 87,
+        "timelineBase": 85,
         "timelineIndex": 10,
         "btId": "BT-004770",
         "classes": {
@@ -15453,7 +15052,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 87,
+      "mainlineOrder": 85,
       "storyId": "DW-03610"
     },
     {
@@ -15506,7 +15105,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 88,
+        "timelineBase": 86,
         "timelineIndex": 10,
         "btId": "BT-004771",
         "classes": {
@@ -15517,7 +15116,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 88,
+      "mainlineOrder": 86,
       "storyId": "DW-03611"
     },
     {
@@ -15576,7 +15175,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 89,
+        "timelineBase": 87,
         "timelineIndex": 10,
         "btId": "BT-004772",
         "classes": {
@@ -15587,7 +15186,7 @@
         }
       },
       "friends": "Jackie Tyler; Mickey Smith; Rose Tyler",
-      "mainlineOrder": 89,
+      "mainlineOrder": 87,
       "storyId": "DW-03612"
     },
     {
@@ -15640,7 +15239,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 90,
+        "timelineBase": 88,
         "timelineIndex": 10,
         "btId": "BT-004773",
         "classes": {
@@ -15653,7 +15252,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 90,
+      "mainlineOrder": 88,
       "storyId": "DW-03613"
     },
     {
@@ -15703,7 +15302,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 91,
+        "timelineBase": 89,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004774",
@@ -15715,7 +15314,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 91,
+      "mainlineOrder": 89,
       "storyId": "DW-03614"
     },
     {
@@ -15766,7 +15365,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 92,
+        "timelineBase": 90,
         "timelineIndex": 10,
         "btId": "BT-004775",
         "classes": {
@@ -15778,7 +15377,7 @@
       },
       "friends": "Adam Mitchell; Rose Tyler",
       "companions": "Adam Mitchell; Rose Tyler",
-      "mainlineOrder": 92,
+      "mainlineOrder": 90,
       "storyId": "DW-03615"
     },
     {
@@ -15827,7 +15426,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 93,
+        "timelineBase": 91,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004776",
@@ -15838,7 +15437,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 93,
+      "mainlineOrder": 91,
       "storyId": "DW-03616"
     },
     {
@@ -15889,7 +15488,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 94,
+        "timelineBase": 92,
         "timelineIndex": 10,
         "btId": "BT-004777",
         "classes": {
@@ -15902,7 +15501,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 94,
+      "mainlineOrder": 92,
       "storyId": "DW-03617"
     },
     {
@@ -15969,7 +15568,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 95,
+        "timelineBase": 93,
         "timelineIndex": 10,
         "btId": "BT-004778",
         "classes": {
@@ -15979,7 +15578,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 95,
+      "mainlineOrder": 93,
       "storyId": "DW-03618"
     },
     {
@@ -16025,7 +15624,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 96,
+        "timelineBase": 94,
         "timelineIndex": 10,
         "btId": "BT-000918",
         "classes": {
@@ -16039,7 +15638,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 96,
+      "mainlineOrder": 94,
       "storyId": "DW-00389"
     },
     {
@@ -16088,7 +15687,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 97,
+        "timelineBase": 95,
         "timelineIndex": 10,
         "btId": "BT-004779",
         "classes": {
@@ -16098,7 +15697,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 97,
+      "mainlineOrder": 95,
       "storyId": "DW-03619"
     },
     {
@@ -16145,7 +15744,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 98,
+        "timelineBase": 96,
         "timelineIndex": 10,
         "btId": "BT-004780",
         "classes": {
@@ -16158,7 +15757,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 98,
+      "mainlineOrder": 96,
       "storyId": "DW-03620"
     },
     {
@@ -16226,7 +15825,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 99,
+        "timelineBase": 97,
         "timelineIndex": 10,
         "btId": "BT-004781",
         "classes": {
@@ -16237,7 +15836,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 99,
+      "mainlineOrder": 97,
       "storyId": "DW-03621"
     },
     {
@@ -16309,7 +15908,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 100,
+        "timelineBase": 98,
         "timelineIndex": 10,
         "btId": "BT-004782",
         "classes": {
@@ -16320,7 +15919,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 100,
+      "mainlineOrder": 98,
       "storyId": "DW-03622"
     },
     {
@@ -16376,7 +15975,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 101,
+        "timelineBase": 99,
         "timelineIndex": 10,
         "btId": "BT-004783",
         "classes": {
@@ -16387,7 +15986,7 @@
         }
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 101,
+      "mainlineOrder": 99,
       "storyId": "DW-03623"
     },
     {
@@ -16396,15 +15995,14 @@
       "title": "Doom's Day: Extraction Point",
       "doctor": "9th Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
-      "y": -3.81,
-      "year": 1986.0,
-      "yearLabel": "986 to 2986 (midpoint)",
+      "location": "Satellite Five, Earth orbit",
+      "y": 7.12,
+      "year": 200003.0,
+      "yearLabel": "200003 CE (wiki story page)",
       "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "dateConfidence": "low",
       "flags": [
-        "novel",
-        "date-assumed"
+        "novel"
       ],
       "v2": {
         "masterRow": "Ninth Doctor #98",
@@ -16413,18 +16011,20 @@
         "media": "Novel",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
+        "dateStatus": "ruling",
+        "dateSource": "Page rule (The Dude, 24 Dec 2026, 16:23): wiki story page",
         "newBeat": true,
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 986 CE to 2986 CE, assumed: after 1983 UNIT HQ Visit with the Brigadier.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Doom's Day: Extraction Point (novel) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
-        "yearBeforeCorrection": "~1995 (inferred, not a story date)",
-        "yearFrom": 986,
-        "yearTo": 2986,
-        "datePrecision": "range",
+        "dateRatingReview": "24 Dec 2026: 200003 CE, wiki story page.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Satellite Five, Earth orbit.",
+        "yearBeforeCorrection": "986 to 2986 (midpoint)",
+        "yearFrom": null,
+        "yearTo": null,
+        "datePrecision": "year",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -16439,13 +16039,31 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags",
+          "v2.yearBeforeCorrection",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 102,
+        "placement": "deliberate",
+        "timelineBase": 100,
         "timelineIndex": 10,
         "btId": "BT-001272",
         "classes": {
@@ -16453,11 +16071,9 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
-      "mainlineOrder": 102,
+      "mainlineOrder": 100,
       "storyId": "DW-00642"
     },
     {
@@ -16521,7 +16137,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 103,
+        "timelineBase": 101,
         "timelineIndex": 10,
         "btId": "BT-004784",
         "classes": {
@@ -16533,7 +16149,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 103,
+      "mainlineOrder": 101,
       "storyId": "DW-03624"
     },
     {
@@ -16606,7 +16222,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 104,
+        "timelineBase": 102,
         "timelineIndex": 10,
         "btId": "BT-000827",
         "classes": {
@@ -16617,7 +16233,7 @@
         }
       },
       "event": "[📜] Flashback in Death to the Doctor!, not part of its narrative",
-      "mainlineOrder": 104,
+      "mainlineOrder": 102,
       "storyId": "DW-00359"
     },
     {
@@ -16666,7 +16282,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 105,
+        "timelineBase": 103,
         "timelineIndex": 10,
         "btId": "BT-004786",
         "classes": {
@@ -16676,7 +16292,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 105,
+      "mainlineOrder": 103,
       "storyId": "DW-03625"
     },
     {
@@ -16752,7 +16368,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 106,
+        "timelineBase": 104,
         "timelineIndex": 10,
         "btId": "BT-004787",
         "classes": {
@@ -16762,7 +16378,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 106,
+      "mainlineOrder": 104,
       "storyId": "DW-03626"
     },
     {
@@ -16806,7 +16422,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 107,
+        "timelineBase": 105,
         "timelineIndex": 10,
         "btId": "BT-001219",
         "classes": {
@@ -16820,7 +16436,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 107,
+      "mainlineOrder": 105,
       "storyId": "DW-00605"
     },
     {
@@ -16882,7 +16498,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 108,
+        "timelineBase": 106,
         "timelineIndex": 10,
         "btId": "BT-004788",
         "classes": {
@@ -16895,7 +16511,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 108,
+      "mainlineOrder": 106,
       "storyId": "DW-03627"
     },
     {
@@ -16951,7 +16567,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 109,
+        "timelineBase": 107,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004789",
@@ -16962,7 +16578,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 109,
+      "mainlineOrder": 107,
       "storyId": "DW-03628"
     },
     {
@@ -17013,7 +16629,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 110,
+        "timelineBase": 108,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004790",
@@ -17026,7 +16642,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 110,
+      "mainlineOrder": 108,
       "storyId": "DW-03628"
     },
     {
@@ -17075,7 +16691,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 111,
+        "timelineBase": 109,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004791",
@@ -17086,7 +16702,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 111,
+      "mainlineOrder": 109,
       "storyId": "DW-03628"
     },
     {
@@ -17131,7 +16747,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 112,
+        "timelineBase": 110,
         "timelineIndex": 10,
         "btId": "BT-004792",
         "classes": {
@@ -17146,7 +16762,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 112,
+      "mainlineOrder": 110,
       "storyId": "DW-03629"
     },
     {
@@ -17203,7 +16819,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 113,
+        "timelineBase": 111,
         "timelineIndex": 10,
         "btId": "BT-004793",
         "classes": {
@@ -17216,7 +16832,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 113,
+      "mainlineOrder": 111,
       "storyId": "DW-03630"
     },
     {
@@ -17261,7 +16877,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 114,
+        "timelineBase": 112,
         "timelineIndex": 10,
         "btId": "BT-004794",
         "classes": {
@@ -17276,7 +16892,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 114,
+      "mainlineOrder": 112,
       "storyId": "DW-03631"
     },
     {
@@ -17330,7 +16946,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 115,
+        "timelineBase": 113,
         "timelineIndex": 10,
         "btId": "BT-004795",
         "classes": {
@@ -17343,7 +16959,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 115,
+      "mainlineOrder": 113,
       "storyId": "DW-03632"
     },
     {
@@ -17388,7 +17004,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 116,
+        "timelineBase": 114,
         "timelineIndex": 10,
         "btId": "BT-004796",
         "classes": {
@@ -17403,7 +17019,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 116,
+      "mainlineOrder": 114,
       "storyId": "DW-03633"
     },
     {
@@ -17465,7 +17081,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 117,
+        "timelineBase": 115,
         "timelineIndex": 10,
         "btId": "BT-004797",
         "classes": {
@@ -17478,7 +17094,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 117,
+      "mainlineOrder": 115,
       "storyId": "DW-03634"
     },
     {
@@ -17526,7 +17142,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 118,
+        "timelineBase": 116,
         "timelineIndex": 10,
         "btId": "BT-004798",
         "classes": {
@@ -17539,7 +17155,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 118,
+      "mainlineOrder": 116,
       "storyId": "DW-03635"
     },
     {
@@ -17608,7 +17224,7 @@
         "monstersBasis": "whole story; page: The Masks of Makassar (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 119,
+        "timelineBase": 117,
         "timelineIndex": 10,
         "btId": "BT-004799",
         "classes": {
@@ -17620,7 +17236,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Time Lords",
-      "mainlineOrder": 119,
+      "mainlineOrder": 117,
       "storyId": "DW-03636"
     },
     {
@@ -17671,7 +17287,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 120,
+        "timelineBase": 118,
         "timelineIndex": 10,
         "btId": "BT-004800",
         "classes": {
@@ -17682,7 +17298,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 120,
+      "mainlineOrder": 118,
       "storyId": "DW-03637"
     },
     {
@@ -17746,7 +17362,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 121,
+        "timelineBase": 119,
         "timelineIndex": 10,
         "btId": "BT-004801",
         "classes": {
@@ -17757,7 +17373,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 121,
+      "mainlineOrder": 119,
       "storyId": "DW-03638"
     },
     {
@@ -17824,7 +17440,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 122,
+        "timelineBase": 120,
         "timelineIndex": 10,
         "btId": "BT-004802",
         "classes": {
@@ -17834,7 +17450,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 122,
+      "mainlineOrder": 120,
       "storyId": "DW-03639"
     },
     {
@@ -17905,7 +17521,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 123,
+        "timelineBase": 121,
         "timelineIndex": 10,
         "btId": "BT-004803",
         "classes": {
@@ -17915,7 +17531,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 123,
+      "mainlineOrder": 121,
       "storyId": "DW-03640"
     },
     {
@@ -17971,7 +17587,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 124,
+        "timelineBase": 122,
         "timelineIndex": 10,
         "btId": "BT-004804",
         "classes": {
@@ -17981,7 +17597,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 124,
+      "mainlineOrder": 122,
       "storyId": "DW-03641"
     },
     {
@@ -18025,7 +17641,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 125,
+        "timelineBase": 123,
         "timelineIndex": 10,
         "btId": "BT-002027",
         "classes": {
@@ -18042,7 +17658,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 125,
+      "mainlineOrder": 123,
       "storyId": "DW-01249"
     },
     {
@@ -18088,7 +17704,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 126,
+        "timelineBase": 124,
         "timelineIndex": 10,
         "btId": "BT-000141",
         "classes": {
@@ -18102,7 +17718,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 126,
+      "mainlineOrder": 124,
       "storyId": "DW-00041"
     },
     {
@@ -18146,7 +17762,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 127,
+        "timelineBase": 125,
         "timelineIndex": 10,
         "btId": "BT-000142",
         "classes": {
@@ -18160,7 +17776,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 127,
+      "mainlineOrder": 125,
       "storyId": "DW-00041"
     },
     {
@@ -18210,7 +17826,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 128,
+        "timelineBase": 126,
         "timelineIndex": 10,
         "btId": "BT-004805",
         "classes": {
@@ -18222,7 +17838,7 @@
       },
       "friends": "Jackie Tyler; Rose Tyler",
       "companions": "Rose Tyler",
-      "mainlineOrder": 128,
+      "mainlineOrder": 126,
       "storyId": "DW-03642"
     },
     {
@@ -18267,7 +17883,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 129,
+        "timelineBase": 127,
         "timelineIndex": 10,
         "btId": "BT-004806",
         "classes": {
@@ -18282,7 +17898,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 129,
+      "mainlineOrder": 127,
       "storyId": "DW-03643"
     },
     {
@@ -18354,7 +17970,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 130,
+        "timelineBase": 128,
         "timelineIndex": 10,
         "btId": "BT-004807",
         "classes": {
@@ -18365,7 +17981,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 130,
+      "mainlineOrder": 128,
       "storyId": "DW-03644"
     },
     {
@@ -18415,7 +18031,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 131,
+        "timelineBase": 129,
         "timelineIndex": 10,
         "btId": "BT-004808",
         "classes": {
@@ -18429,7 +18045,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Autons",
-      "mainlineOrder": 131,
+      "mainlineOrder": 129,
       "storyId": "DW-03645"
     },
     {
@@ -18474,7 +18090,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 132,
+        "timelineBase": 130,
         "timelineIndex": 10,
         "btId": "BT-004809",
         "classes": {
@@ -18489,7 +18105,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Jackie Tyler; Rose Tyler",
-      "mainlineOrder": 132,
+      "mainlineOrder": 130,
       "storyId": "DW-03646"
     },
     {
@@ -18549,7 +18165,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 133,
+        "timelineBase": 131,
         "timelineIndex": 10,
         "btId": "BT-004810",
         "classes": {
@@ -18559,7 +18175,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 133,
+      "mainlineOrder": 131,
       "storyId": "DW-03647"
     },
     {
@@ -18621,7 +18237,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 134,
+        "timelineBase": 132,
         "timelineIndex": 10,
         "btId": "BT-004811",
         "classes": {
@@ -18633,7 +18249,7 @@
         "placeRating": "none",
         "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 134,
+      "mainlineOrder": 132,
       "storyId": "DW-03648"
     },
     {
@@ -18690,7 +18306,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 135,
+        "timelineBase": 133,
         "timelineIndex": 10,
         "btId": "BT-004812",
         "classes": {
@@ -18701,7 +18317,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 135,
+      "mainlineOrder": 133,
       "storyId": "DW-03649"
     },
     {
@@ -18769,7 +18385,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 136,
+        "timelineBase": 134,
         "timelineIndex": 10,
         "btId": "BT-004813",
         "classes": {
@@ -18780,7 +18396,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 136,
+      "mainlineOrder": 134,
       "storyId": "DW-03650"
     },
     {
@@ -18848,7 +18464,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 137,
+        "timelineBase": 135,
         "timelineIndex": 10,
         "btId": "BT-004633",
         "classes": {
@@ -18859,7 +18475,7 @@
         }
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 137,
+      "mainlineOrder": 135,
       "storyId": "DW-03502"
     },
     {
@@ -18914,7 +18530,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 138,
+        "timelineBase": 136,
         "timelineIndex": 10,
         "btId": "BT-004634",
         "classes": {
@@ -18927,7 +18543,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 138,
+      "mainlineOrder": 136,
       "storyId": "DW-03502"
     },
     {
@@ -18997,7 +18613,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 139,
+        "timelineBase": 137,
         "timelineIndex": 10,
         "btId": "BT-004814",
         "classes": {
@@ -19007,7 +18623,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 139,
+      "mainlineOrder": 137,
       "storyId": "DW-03651"
     },
     {
@@ -19059,7 +18675,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 140,
+        "timelineBase": 138,
         "timelineIndex": 10,
         "btId": "BT-004815",
         "classes": {
@@ -19069,7 +18685,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 140,
+      "mainlineOrder": 138,
       "storyId": "DW-03652"
     },
     {
@@ -19138,7 +18754,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 141,
+        "timelineBase": 139,
         "timelineIndex": 10,
         "btId": "BT-004816",
         "classes": {
@@ -19148,7 +18764,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 141,
+      "mainlineOrder": 139,
       "storyId": "DW-03653"
     },
     {
@@ -19217,7 +18833,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 142,
+        "timelineBase": 140,
         "timelineIndex": 10,
         "btId": "BT-004817",
         "classes": {
@@ -19227,7 +18843,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 142,
+      "mainlineOrder": 140,
       "storyId": "DW-03654"
     },
     {
@@ -19290,7 +18906,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 143,
+        "timelineBase": 141,
         "timelineIndex": 10,
         "btId": "BT-000385",
         "classes": {
@@ -19304,80 +18920,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 143,
-      "storyId": "DW-00157"
-    },
-    {
-      "id": "CM01-0336/r139Nint",
-      "era": "Comic",
-      "title": "Prisoners of Time",
-      "location": "Altair VII, outer rim of the galaxy (Drake Ayelbourne's monument)",
-      "year": 2013.5,
-      "yearLabel": "Date unknown (placed at the 2013 publication year of the series)",
-      "y": 1.651,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "9th Doctor",
-      "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "low",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "placeholder-location",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #139",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 139,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM01-0336"
-        ],
-        "locationStatus": "matched: title+media",
-        "locationSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
-        "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence",
-        "lowConfidence": true,
-        "multiDoctorStory": true,
-        "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 1514 CE to 2514 CE, assumed: placed by an earlier owner ruling.",
-        "corrected": [
-          "y",
-          "location",
-          "locationConfidence",
-          "year",
-          "yearLabel",
-          "dateConfidence",
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "dateConfidence",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "year",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 144,
-        "timelineIndex": 10,
-        "btId": "BT-000386",
-        "classes": {
-          "divergentTimeline": true,
-          "spinoff": false
-        },
-        "classSources": {
-          "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "medium",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "mainlineOrder": 144,
+      "mainlineOrder": 141,
       "storyId": "DW-00157"
     },
     {
@@ -19447,7 +18990,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 145,
+        "timelineBase": 142,
         "timelineIndex": 10,
         "btId": "BT-004818",
         "classes": {
@@ -19457,7 +19000,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 145,
+      "mainlineOrder": 142,
       "storyId": "DW-03655"
     },
     {
@@ -19526,7 +19069,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 146,
+        "timelineBase": 143,
         "timelineIndex": 10,
         "btId": "BT-004819",
         "classes": {
@@ -19536,7 +19079,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 146,
+      "mainlineOrder": 143,
       "storyId": "DW-03656"
     },
     {
@@ -19605,7 +19148,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 147,
+        "timelineBase": 144,
         "timelineIndex": 10,
         "btId": "BT-004820",
         "classes": {
@@ -19615,7 +19158,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 147,
+      "mainlineOrder": 144,
       "storyId": "DW-03657"
     },
     {
@@ -19671,7 +19214,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 148,
+        "timelineBase": 145,
         "timelineIndex": 10,
         "btId": "BT-004821",
         "classes": {
@@ -19686,7 +19229,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 148,
+      "mainlineOrder": 145,
       "storyId": "DW-03658"
     },
     {
@@ -19750,7 +19293,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 149,
+        "timelineBase": 146,
         "timelineIndex": 10,
         "btId": "BT-004822",
         "classes": {
@@ -19761,7 +19304,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 149,
+      "mainlineOrder": 146,
       "storyId": "DW-03659"
     },
     {
@@ -19825,7 +19368,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 150,
+        "timelineBase": 147,
         "timelineIndex": 10,
         "btId": "BT-007500",
         "classes": {
@@ -19836,7 +19379,7 @@
         }
       },
       "event": "St Petersburg part of the story; details not on sheet",
-      "mainlineOrder": 150,
+      "mainlineOrder": 147,
       "storyId": "DW-03659"
     },
     {
@@ -19878,6 +19421,7 @@
         "yearTo": 2472,
         "datePrecision": "range",
         "dateRating": "low",
+        "castMergedFrom": "BT-004487",
         "corrected": [
           "title",
           "v2.media",
@@ -19894,12 +19438,15 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "friends",
+          "v2.castMergedFrom",
+          "monsters"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 151,
+        "timelineBase": 148,
         "timelineIndex": 10,
         "btId": "BT-004486",
         "classes": {
@@ -19911,85 +19458,9 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 151,
-      "storyId": "DW-03378"
-    },
-    {
-      "id": "P31-1645/r146Nint",
-      "era": "Prose",
-      "title": "The Knight, The Fool and The Dead",
-      "location": "Gallifrey",
-      "year": 2372.0,
-      "yearLabel": "2272 to 2472 (midpoint)",
-      "y": 13.5,
-      "transit": "vortex",
-      "category": "novel",
-      "doctor": "9th Doctor",
-      "locationConfidence": "lead only",
-      "dateConfidence": "inferred",
-      "flags": [
-        "novel",
-        "transit-default-unverified",
-        "keyword-lead",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #146",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 146,
-        "media": "Novel",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "P31-1645"
-        ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass P31-1645",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "multiDoctorStory": true,
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (gal). 2272 CE to 2472 CE, assumed: Gallifrey time, after Dark Eyes 4: Eye of Darkness.",
-        "yearBeforeCorrection": "~1919 (inferred, not a story date)",
-        "yearFrom": 2272,
-        "yearTo": 2472,
-        "datePrecision": "range",
-        "dateRating": "low",
-        "corrected": [
-          "v2.media",
-          "v2.dateRatingReview",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "pass2Cast": "fan wiki | listing: The Knight, The Fool and The Dead (novel) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214094321.xml rev 3815016; match: title+media",
-        "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "monstersBasis": "scene (located in the wiki plot or the text); page: The Knight, The Fool and The Dead (novel); text: none | Chas row, filled by Clive; Chas to double-check",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 152,
-        "timelineIndex": 10,
-        "btId": "BT-004487",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
-      },
       "friends": "Rose Tyler",
       "monsters": "Daleks; Vampires",
-      "mainlineOrder": 152,
+      "mainlineOrder": 148,
       "storyId": "DW-03378"
     },
     {
@@ -20061,7 +19532,7 @@
         "monstersBasis": "whole story; page: Monstrous Beauty (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 153,
+        "timelineBase": 149,
         "timelineIndex": 10,
         "btId": "BT-004823",
         "classes": {
@@ -20073,7 +19544,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 153,
+      "mainlineOrder": 149,
       "storyId": "DW-03660"
     },
     {
@@ -20137,7 +19608,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 154,
+        "timelineBase": 150,
         "timelineIndex": 10,
         "btId": "BT-004482",
         "classes": {
@@ -20150,7 +19621,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 154,
+      "mainlineOrder": 150,
       "storyId": "DW-03377"
     },
     {
@@ -20200,7 +19671,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 155,
+        "timelineBase": 151,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004824",
@@ -20211,7 +19682,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 155,
+      "mainlineOrder": 151,
       "storyId": "DW-03661"
     },
     {
@@ -20251,7 +19722,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 156,
+        "timelineBase": 152,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004825",
@@ -20266,7 +19737,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 156,
+      "mainlineOrder": 152,
       "storyId": "DW-03662"
     },
     {
@@ -20322,7 +19793,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 157,
+        "timelineBase": 153,
         "timelineIndex": 10,
         "btId": "BT-001304",
         "classes": {
@@ -20335,76 +19806,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 157,
-      "storyId": "DW-00661"
-    },
-    {
-      "id": "CM01-0338/r151Nint",
-      "era": "Comic",
-      "title": "Supremacy of the Cybermen",
-      "location": "The Capitol, Gallifrey",
-      "year": 2016.7,
-      "yearLabel": "~2017 CE (matched from JSON beat MD-2-COM-SOTC (6 candidates, first used); not verified)",
-      "y": 13.12,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "9th Doctor",
-      "locationConfidence": "lead only",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "year-placeholder"
-      ],
-      "v2": {
-        "masterRow": "Ninth Doctor #151",
-        "masterGroup": "Ninth Doctor",
-        "masterOrder": 151,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM01-0338"
-        ],
-        "locationStatus": "researched",
-        "locationSource": "24 Dec 2026: the wiki page names The Capitol, Gallifrey; 'Outer solar system' was only a stand-in",
-        "dateStatus": "matched: title+media",
-        "dateSource": "JSON beat MD-2-COM-SOTC (6 candidates, first used)",
-        "notes": "date matched from another Doctor's beat of a multi-Doctor story; low confidence",
-        "lowConfidence": true,
-        "multiDoctorStory": true,
-        "locationBeforeCorrection": "Outer solar system",
-        "placeRating": "low",
-        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names The Capitol, Gallifrey; 'Outer solar system' was only a stand-in.",
-        "corrected": [
-          "location",
-          "y",
-          "v2.locationBeforeCorrection",
-          "v2.locationStatus",
-          "v2.locationSource",
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "flags"
-        ],
-        "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "monstersBasis": "scene (located in the wiki plot or the text); page: Supremacy of the Cybermen (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 158,
-        "timelineIndex": 10,
-        "btId": "BT-001305",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "monsters": "Cybermen",
-      "mainlineOrder": 158,
+      "mainlineOrder": 153,
       "storyId": "DW-00661"
     },
     {
@@ -20471,7 +19873,7 @@
         "monstersBasis": "whole story; page: Weapons of Past Destruction (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 159,
+        "timelineBase": 154,
         "timelineIndex": 10,
         "btId": "BT-004826",
         "classes": {
@@ -20483,7 +19885,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Daleks; Cybermen; Sontarans; Time Lords",
-      "mainlineOrder": 159,
+      "mainlineOrder": 154,
       "storyId": "DW-03663"
     },
     {
@@ -20537,7 +19939,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 160,
+        "timelineBase": 155,
         "timelineIndex": 10,
         "btId": "BT-004827",
         "classes": {
@@ -20549,7 +19951,7 @@
       },
       "friends": "Captain Jack Harkness; Rose Tyler",
       "monsters": "Vampires",
-      "mainlineOrder": 160,
+      "mainlineOrder": 155,
       "storyId": "DW-03664"
     },
     {
@@ -20606,7 +20008,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 161,
+        "timelineBase": 156,
         "timelineIndex": 10,
         "btId": "BT-004828",
         "classes": {
@@ -20619,7 +20021,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 161,
+      "mainlineOrder": 156,
       "storyId": "DW-03665"
     },
     {
@@ -20687,7 +20089,7 @@
         "monstersBasis": "whole story; page: Hacked (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 162,
+        "timelineBase": 157,
         "timelineIndex": 10,
         "btId": "BT-004830",
         "classes": {
@@ -20699,7 +20101,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Judoon",
-      "mainlineOrder": 162,
+      "mainlineOrder": 157,
       "storyId": "DW-03666"
     },
     {
@@ -20751,7 +20153,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 163,
+        "timelineBase": 158,
         "timelineIndex": 10,
         "btId": "BT-004831",
         "classes": {
@@ -20762,7 +20164,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 163,
+      "mainlineOrder": 158,
       "storyId": "DW-03667"
     },
     {
@@ -20813,7 +20215,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 164,
+        "timelineBase": 159,
         "timelineIndex": 10,
         "btId": "BT-004832",
         "classes": {
@@ -20826,7 +20228,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Mickey Smith; Rose Tyler",
-      "mainlineOrder": 164,
+      "mainlineOrder": 159,
       "storyId": "DW-03668"
     },
     {
@@ -20880,7 +20282,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 165,
+        "timelineBase": 160,
         "timelineIndex": 10,
         "btId": "BT-004833",
         "classes": {
@@ -20894,7 +20296,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Autons",
-      "mainlineOrder": 165,
+      "mainlineOrder": 160,
       "storyId": "DW-03669"
     },
     {
@@ -20948,7 +20350,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 166,
+        "timelineBase": 161,
         "timelineIndex": 10,
         "btId": "BT-004834",
         "classes": {
@@ -20962,7 +20364,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Judoon",
-      "mainlineOrder": 166,
+      "mainlineOrder": 161,
       "storyId": "DW-03670"
     },
     {
@@ -21020,7 +20422,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 167,
+        "timelineBase": 162,
         "timelineIndex": 10,
         "btId": "BT-004835",
         "classes": {
@@ -21032,7 +20434,7 @@
         "placeRating": "none",
         "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 167,
+      "mainlineOrder": 162,
       "storyId": "DW-03671"
     },
     {
@@ -21088,7 +20490,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 168,
+        "timelineBase": 163,
         "timelineIndex": 10,
         "btId": "BT-004836",
         "classes": {
@@ -21098,7 +20500,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 168,
+      "mainlineOrder": 163,
       "storyId": "DW-03672"
     },
     {
@@ -21146,7 +20548,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 169,
+        "timelineBase": 164,
         "timelineIndex": 10,
         "btId": "BT-003256",
         "classes": {
@@ -21161,7 +20563,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 169,
+      "mainlineOrder": 164,
       "storyId": "DW-02273"
     },
     {
@@ -21218,7 +20620,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 170,
+        "timelineBase": 165,
         "timelineIndex": 10,
         "btId": "BT-004837",
         "classes": {
@@ -21229,7 +20631,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 170,
+      "mainlineOrder": 165,
       "storyId": "DW-03673"
     },
     {
@@ -21285,7 +20687,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 171,
+        "timelineBase": 166,
         "timelineIndex": 10,
         "btId": "BT-004675",
         "classes": {
@@ -21297,7 +20699,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Cyberleader",
-      "mainlineOrder": 171,
+      "mainlineOrder": 166,
       "storyId": "DW-03531"
     },
     {
@@ -21355,7 +20757,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 172,
+        "timelineBase": 167,
         "timelineIndex": 10,
         "btId": "BT-004838",
         "classes": {
@@ -21366,7 +20768,7 @@
         }
       },
       "friends": "Captain Jack Harkness; Rose Tyler",
-      "mainlineOrder": 172,
+      "mainlineOrder": 167,
       "storyId": "DW-03674"
     },
     {
@@ -21427,7 +20829,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 173,
+        "timelineBase": 168,
         "timelineIndex": 10,
         "btId": "BT-004839",
         "classes": {
@@ -21438,7 +20840,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 173,
+      "mainlineOrder": 168,
       "storyId": "DW-03674"
     },
     {
@@ -21497,7 +20899,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 174,
+        "timelineBase": 169,
         "timelineIndex": 10,
         "btId": "BT-004840",
         "classes": {
@@ -21511,7 +20913,7 @@
       },
       "friends": "Rose Tyler",
       "monsters": "Autons",
-      "mainlineOrder": 174,
+      "mainlineOrder": 169,
       "storyId": "DW-03675"
     },
     {
@@ -21566,7 +20968,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 175,
+        "timelineBase": 170,
         "timelineIndex": 10,
         "btId": "BT-000746",
         "classes": {
@@ -21578,7 +20980,7 @@
         "dateRating": "low",
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 175,
+      "mainlineOrder": 170,
       "storyId": "DW-00335"
     },
     {
@@ -21634,7 +21036,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 176,
+        "timelineBase": 171,
         "timelineIndex": 10,
         "btId": "BT-000747",
         "classes": {
@@ -21647,7 +21049,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 176,
+      "mainlineOrder": 171,
       "storyId": "DW-00335"
     },
     {
@@ -21656,15 +21058,14 @@
       "title": "Madame Vastra",
       "doctor": "9th Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
-      "y": -3.81,
-      "year": 2020.0,
-      "yearLabel": "1020 to 3020 (midpoint)",
+      "location": "Egypt",
+      "y": 6.154,
+      "year": 1881.0,
+      "yearLabel": "1881 CE (wiki story page)",
       "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "dateConfidence": "medium",
       "flags": [
-        "novel",
-        "date-assumed"
+        "novel"
       ],
       "v2": {
         "masterRow": "Ninth Doctor #169",
@@ -21673,17 +21074,19 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1020 CE to 3020 CE, assumed: after The Lost Dimension.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Madame Vastra (short story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
-        "yearBeforeCorrection": "~2096 (inferred, not a story date)",
-        "yearFrom": 1020,
-        "yearTo": 3020,
-        "datePrecision": "range",
-        "dateRating": "low",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
+        "dateStatus": "ruling",
+        "dateSource": "Page rule (The Dude, 24 Dec 2026, 16:23): wiki story page",
+        "dateRatingReview": "24 Dec 2026: 1881 CE, wiki story page.",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives Egypt.",
+        "yearBeforeCorrection": "1020 to 3020 (midpoint)",
+        "yearFrom": null,
+        "yearTo": null,
+        "datePrecision": "year",
+        "dateRating": "medium",
+        "placeRating": "medium",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -21698,13 +21101,31 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags",
+          "v2.yearBeforeCorrection",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 177,
+        "placement": "deliberate",
+        "timelineBase": 172,
         "timelineIndex": 10,
         "btId": "BT-004841",
         "classes": {
@@ -21712,11 +21133,83 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
-      "mainlineOrder": 177,
+      "mainlineOrder": 172,
+      "storyId": "DW-03676"
+    },
+    {
+      "id": "SPL-V2-NINTHD-0169-2",
+      "era": "Prose",
+      "title": "Madame Vastra",
+      "doctor": "9th Doctor",
+      "category": "novel",
+      "location": "London, England",
+      "y": 1.6,
+      "year": 1850.5,
+      "yearLabel": "1801 to 1900 (midpoint)",
+      "locationConfidence": "low",
+      "dateConfidence": "inferred",
+      "flags": [
+        "novel"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Ninth Doctor #169",
+        "masterGroup": "Ninth Doctor",
+        "media": "Prose",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-NINTHD-0169"
+        ],
+        "dateStatus": "interpolated",
+        "dateSource": "Editor range midpoint",
+        "locationStatus": "ruling",
+        "locationSource": "Page rule (The Dude, 24 Dec 2026, 16:23): the story's own wiki page",
+        "bandBasis": "page rule, 24 Dec 2026",
+        "splitFrom": "V2-NINTHD-0169",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The London scenes. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "range",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the story's own wiki page gives London, England.",
+        "yearFrom": 1801,
+        "yearTo": 1900,
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: 1801 CE to 1900 CE, wiki setting.",
+        "corrected": [
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "event",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "timelineBase": 173,
+        "timelineIndex": 10,
+        "btId": "BT-007630",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "event": "The London scenes",
+      "mainlineOrder": 173,
       "storyId": "DW-03676"
     },
     {
@@ -21758,7 +21251,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 178,
+        "timelineBase": 174,
         "timelineIndex": 10,
         "btId": "BT-000339",
         "classes": {
@@ -21772,7 +21265,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 178,
+      "mainlineOrder": 174,
       "storyId": "DW-00137"
     },
     {
@@ -21837,7 +21330,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 179,
+        "timelineBase": 175,
         "timelineIndex": 10,
         "btId": "BT-004842",
         "classes": {
@@ -21850,7 +21343,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Jackie Tyler",
-      "mainlineOrder": 179,
+      "mainlineOrder": 175,
       "storyId": "DW-03677"
     },
     {
@@ -21924,7 +21417,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 180,
+        "timelineBase": 176,
         "timelineIndex": 10,
         "btId": "BT-004403",
         "classes": {
@@ -21936,7 +21429,7 @@
       },
       "monsters": "Daleks; Time Lords; Vampires",
       "foes": "Sutekh",
-      "mainlineOrder": 180,
+      "mainlineOrder": 176,
       "storyId": "DW-03316"
     },
     {
@@ -21984,7 +21477,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 181,
+        "timelineBase": 177,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004844",
@@ -21995,7 +21488,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 181,
+      "mainlineOrder": 177,
       "storyId": "DW-03678"
     },
     {
@@ -22054,7 +21547,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 182,
+        "timelineBase": 178,
         "timelineIndex": 10,
         "btId": "BT-004845",
         "classes": {
@@ -22065,7 +21558,7 @@
         }
       },
       "friends": "Captain Jack Harkness; Rose Tyler",
-      "mainlineOrder": 182,
+      "mainlineOrder": 178,
       "storyId": "DW-03679"
     },
     {
@@ -22120,7 +21613,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 183,
+        "timelineBase": 179,
         "timelineIndex": 10,
         "btId": "BT-002796",
         "classes": {
@@ -22132,7 +21625,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 183,
+      "mainlineOrder": 179,
       "storyId": "DW-01892"
     },
     {
@@ -22190,7 +21683,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 184,
+        "timelineBase": 180,
         "timelineIndex": 10,
         "btId": "BT-003518",
         "classes": {
@@ -22202,7 +21695,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 184,
+      "mainlineOrder": 180,
       "storyId": "DW-02505"
     },
     {
@@ -22254,7 +21747,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 185,
+        "timelineBase": 181,
         "timelineIndex": 10,
         "btId": "BT-004846",
         "classes": {
@@ -22264,7 +21757,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 185,
+      "mainlineOrder": 181,
       "storyId": "DW-03680"
     },
     {
@@ -22320,7 +21813,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 186,
+        "timelineBase": 182,
         "timelineIndex": 10,
         "btId": "BT-004847",
         "classes": {
@@ -22331,7 +21824,7 @@
         }
       },
       "friends": "Rose Tyler",
-      "mainlineOrder": 186,
+      "mainlineOrder": 182,
       "storyId": "DW-03681"
     },
     {
@@ -22401,7 +21894,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 187,
+        "timelineBase": 183,
         "timelineIndex": 10,
         "btId": "BT-000718",
         "classes": {
@@ -22413,7 +21906,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 187,
+      "mainlineOrder": 183,
       "storyId": "DW-00333"
     },
     {
@@ -22471,7 +21964,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 188,
+        "timelineBase": 184,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004848",
@@ -22484,7 +21977,7 @@
       },
       "foes": "The Dalek Emperor",
       "monsters": "Daleks",
-      "mainlineOrder": 188,
+      "mainlineOrder": 184,
       "storyId": "DW-03682"
     },
     {
@@ -22528,7 +22021,7 @@
         "placement": "deliberate",
         "mainDoctor": "9",
         "timelineStory": "screen/The Parting of the Ways",
-        "timelineBase": 189,
+        "timelineBase": 185,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004849",
@@ -22543,7 +22036,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 189,
+      "mainlineOrder": 185,
       "storyId": "DW-03683"
     },
     {
@@ -22608,7 +22101,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 190,
+        "timelineBase": 186,
         "timelineIndex": 10,
         "btId": "BT-004852",
         "classes": {
@@ -22618,7 +22111,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 190,
+      "mainlineOrder": 186,
       "storyId": "DW-03684"
     },
     {
@@ -22689,7 +22182,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 191,
+        "timelineBase": 187,
         "timelineIndex": 10,
         "btId": "BT-000620",
         "classes": {
@@ -22699,7 +22192,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 191,
+      "mainlineOrder": 187,
       "storyId": "DW-00265"
     },
     {
@@ -22756,7 +22249,7 @@
         "timelineStory": "screen/The Parting of the Ways",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 192,
+        "timelineBase": 188,
         "timelineIndex": 10,
         "orderRating": "high",
         "btId": "BT-004850",
@@ -22770,7 +22263,7 @@
       "friends": "Mickey Smith; Rose Tyler",
       "foes": "The Dalek Emperor",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 192,
+      "mainlineOrder": 188,
       "storyId": "DW-03683"
     }
   ],
