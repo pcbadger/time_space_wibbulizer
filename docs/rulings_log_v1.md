@@ -131,3 +131,31 @@ Campaign is dated 218 BC (Hannibal crossing the Alps). The two entries for the A
 ## 24 December 2026, 21:04: Shadow Proclamation and Susan
 
 The Shadow Proclamation entry of A Good Man Goes to War is in alien space. The Message of Mystery is on Skaro and is a solo Susan story: no Doctor, kept beside the First Doctor for placement only. Script: `docs/research/judoon_and_susan_v1.py`.
+
+## 24 December 2026, 21:21: Dark Eyes 1, A Tangled Web and Interference
+
+Dark Eyes 1 was stored twice; the "Dark Eyes 1:" titles stay, in story order where the other copy sat, with the extra Fugitives scenes. The Eleventh Doctor comic A Tangled Web is on a windswept moor on Earth. Interference has two titles, one per book; Dust is in the 38th century and the Earth scenes are in 1996. Script: `docs/research/dark_eyes_interference_v1.py`.
+
+## 24 December 2026, 21:31: Dark Eyes 2, 3 and 4
+
+Also stored twice. The "Dark Eyes N:" titles stay, in story order. Script: `docs/research/dark_eyes_2_to_4_v1.py`.
+
+## 24 December 2026, 21:35: Rivers of Light
+
+Third Doctor, UNIT era with Liz Shaw: 1970. No longer parked. Script: `docs/research/rivers_of_light_v1.py`.
+
+## 24 December 2026, 21:43: more duplicates and River Song
+
+One entry per story for Breadcrumbs, Davarrk's Experiment, A Yuletide Tale and The Feast of the Stone; Faithful Friends is two parts with a Doctor; The Last Resort is only the Eighth Doctor novel. Expiry Dating stays as four scenes. Dead Rising is on the Vrexel colony, Never Alone is 1970, Suspicious Minds is at Madame Tussauds in the mid-2000s, Peepshow is on Inter Minor (still undated). Script: `docs/research/duplicates_and_river_v1.py`.
+
+## 24 December 2026, 21:49: Shalka and The Unknown
+
+Scream of the Shalka is one entry, under Shalka Doctor. The Unknown is in Earth's solar system in the 2300s. Script: `docs/research/shalka_and_unknown_v1.py`.
+
+## 24 December 2026, 21:56: second round in the unknown-places sheet
+
+The Mines of Terror is on an alien planet; The Rebel's Gamble is in Virginia in the American Civil War. Formats filled in or corrected for twelve entries. Script: `docs/research/sheet_answers_2_v1.py`.
+
+## 24 December 2026, 22:01: formats and four duplicates
+
+The Way Forward, The Potential Daleks (a box set title), the prose copy of Search for the Doctor and Swamp of Horrors – Viewing Notes are retired. Every blank format is filled. Script: `docs/research/formats_and_four_v1.py`.
