@@ -7,7 +7,7 @@ fails = []
 def check(name, ok, info=""):
     print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % info if info else "")); ok or fails.append(name)
 files = {f: [b["id"] for b in json.load(open(f, encoding="utf-8"))["beats"]] for f in glob.glob(os.path.join(ROOT, "data", "doctor_*.json"))}
-where = {i: (f, n) for f, ids in files.items() for n, i in enumerate(ids)}
+where = {i: (f, n) for f, ids in files.items() for n, i in enumerate([x for x in ids if not x.startswith("SPL-")])}   # a story's split scenes follow their first beat, so they may sit between a moved beat and its host
 rows = list(csv.DictReader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_moves_v1.csv"), encoding="utf-8-sig")))
 check("there is at least one move", len(rows) >= 1)
 for r in rows:

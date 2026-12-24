@@ -131,3 +131,7 @@ Campaign is dated 218 BC (Hannibal crossing the Alps). The two entries for the A
 ## 24 December 2026, 21:04: Shadow Proclamation and Susan
 
 The Shadow Proclamation entry of A Good Man Goes to War is in alien space. The Message of Mystery is on Skaro and is a solo Susan story: no Doctor, kept beside the First Doctor for placement only. Script: `docs/research/judoon_and_susan_v1.py`.
+
+## 24 December 2026, 21:21: Dark Eyes 1, A Tangled Web and Interference
+
+Dark Eyes 1 was stored twice; the "Dark Eyes 1:" titles stay, in story order where the other copy sat, with the extra Fugitives scenes. The Eleventh Doctor comic A Tangled Web is on a windswept moor on Earth. Interference has two titles, one per book; Dust is in the 38th century and the Earth scenes are in 1996. Script: `docs/research/dark_eyes_interference_v1.py`.
