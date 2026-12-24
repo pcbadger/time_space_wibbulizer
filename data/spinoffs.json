@@ -10009,12 +10009,12 @@
       "title": "Rogue State",
       "series": "UNIT",
       "category": "audio",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "Valge Maja and Geneva",
+      "y": 5.5,
       "year": 1998.0,
-      "yearLabel": "1998 CE (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
+      "yearLabel": "1998 CE (setting date)",
       "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "dateConfidence": "low",
       "flags": [
         "audio"
       ],
@@ -10025,16 +10025,17 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "ruling",
-        "dateSource": "inferred: same year as the nearest later dated beat \"Deadstar\"",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Bambera hunts Krojač, then is recalled to UNIT headquarters [Rogue State (audio story)]",
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): Bambera hunts Krojač, then is recalled to UNIT headquarters [Rogue State (audio story)]",
         "newBeat": true,
         "yearBeforeCorrection": "~2023 (inferred, not a story date)",
         "dateRating": "low",
-        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"1998\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date 1998 CE is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"London, / Geneva\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Bambera hunts Krojač, then is recalled to UNIT headquarters.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Bambera hunts Krojač, then is recalled to UNIT headquarters.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -10043,13 +10044,27 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
+        "datePrecision": "year",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-006985",
         "classes": {
           "spinoff": true
@@ -10058,6 +10073,72 @@
           "spinoff": "derived: series prefix UNIT"
         }
       },
+      "storyId": "UNIT-00007"
+    },
+    {
+      "id": "SPL-V2-UNIT-0007-2",
+      "era": "Audio • Seabird One",
+      "title": "Rogue State",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "London",
+      "y": 1.44,
+      "year": 1998.0,
+      "yearLabel": "1998 CE (setting date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #7",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0007"
+        ],
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): The canister shipment brings the case to England [Rogue State (audio story)]",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): The canister shipment brings the case to England [Rogue State (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-UNIT-0007",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The canister shipment brings the case to England. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); The canister shipment brings the case to England.",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); The canister shipment brings the case to England.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags"
+        ],
+        "placement": "default",
+        "btId": "BT-007611",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "The canister shipment brings the case to England",
       "storyId": "UNIT-00007"
     },
     {
@@ -10894,8 +10975,8 @@
       "title": "The Wasting",
       "series": "UNIT",
       "category": "audio",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "England",
+      "y": 3.5,
       "year": 2005.5,
       "yearLabel": "2005 CE (Tardis Wiki dump infobox setting: \"England and Russia, 2005\"; story-level, scene not checked)",
       "locationConfidence": "inferred",
@@ -10910,23 +10991,30 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Chaudhry and the Brigadier fight ICIS amid an epidemic [The Wasting (audio story)]",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: The Wasting (audio story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214115313.xml rev 3826591; match: title+media",
         "newBeat": true,
         "notes": "wiki page \"The Wasting (audio story)\" (Tardis-categories-20261214115313.xml rev 3826591); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"England and Russia\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Chaudhry and the Brigadier fight ICIS amid an epidemic.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Wasting (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
         "placement": "default",
         "btId": "BT-007001",
         "classes": {
@@ -10939,6 +11027,72 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Silurians",
+      "storyId": "UNIT-00023"
+    },
+    {
+      "id": "SPL-V2-UNIT-0019-2",
+      "era": "Audio • Big Finish 4",
+      "title": "The Wasting",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "Russia",
+      "y": 5.39,
+      "year": 2005.0,
+      "yearLabel": "2005 CE (setting date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #19",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0019"
+        ],
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): The trail of the conspiracy leads abroad [The Wasting (audio story)]",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): The trail of the conspiracy leads abroad [The Wasting (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-UNIT-0019",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The trail of the conspiracy leads abroad. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": true,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); The trail of the conspiracy leads abroad.",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); The trail of the conspiracy leads abroad.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007612",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "The trail of the conspiracy leads abroad",
       "storyId": "UNIT-00023"
     },
     {
@@ -12273,8 +12427,8 @@
       "title": "The Sontaran Project",
       "series": "UNIT",
       "category": "audio",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "Ardennes Forest",
+      "y": 5.35,
       "year": 2014.77,
       "yearLabel": "~2014.77 (PLACED: UNIT story with Kate Stewart, spread between the end of The Power of Three 2012.83 and 2020 (wiki decade 2010s) in series order; plotting proxy, not a story date)",
       "locationConfidence": "inferred",
@@ -12289,15 +12443,16 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Shindi investigates traces of alien technology [The Sontaran Project (audio story)]",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026 20:46 (UNIT stories with Kate Stewart sit between the end of The Power of Three and 2025); wiki setting 2010s",
         "newBeat": true,
         "notes": "wiki page \"The Sontaran Project (audio story)\" (Tardis-categories-20261214120200.xml rev 3835641); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "dateBeforeCorrection": "2015.0 the 2010s (midpoint 2015.0; Tardis Wiki category \"Stories set in the 2010s\"; period only, plotting proxy; story-level, scene not checked)",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Ardennes Forest and Kent\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Shindi investigates traces of alien technology.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -12306,14 +12461,20 @@
           "v2.dateSource",
           "v2.dateBeforeCorrection",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Sontaran Project (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007026",
         "classes": {
           "spinoff": true
@@ -12325,6 +12486,71 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'ruling' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Sontarans",
+      "storyId": "UNIT-00048"
+    },
+    {
+      "id": "SPL-V2-UNIT-0032-2",
+      "era": "Audio • Encounters",
+      "title": "The Sontaran Project",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "Kent",
+      "y": 2.48,
+      "year": 2014.77,
+      "yearLabel": "~2014.77 (PLACED: UNIT story with Kate Stewart, spread between the end of The Power of Three 2012.83 and 2020 (wiki decade 2010s) in series order; plotting proxy, not a story date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #32",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0032"
+        ],
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): Osgood finds Sontaran cloning at Torrance's facility [The Sontaran Project (audio story)]",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Osgood finds Sontaran cloning at Torrance's facility [The Sontaran Project (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-UNIT-0032",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). Osgood finds Sontaran cloning at Torrance's facility. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": true,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Osgood finds Sontaran cloning at Torrance's facility.",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Osgood finds Sontaran cloning at Torrance's facility.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007613",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "Osgood finds Sontaran cloning at Torrance's facility",
       "storyId": "UNIT-00048"
     },
     {
@@ -13073,8 +13299,8 @@
       "title": "Tempest",
       "series": "UNIT",
       "category": "audio",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "Outer Hebrides",
+      "y": 4.77,
       "year": 2016.86,
       "yearLabel": "~2016.86 (PLACED: UNIT story with Kate Stewart, spread between the end of The Power of Three 2012.83 and 2020 (wiki decade 2010s) in series order; plotting proxy, not a story date)",
       "locationConfidence": "inferred",
@@ -13089,15 +13315,16 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Osgood and Sam hear alien voices in a chimney [Tempest (audio story)]",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026 20:46 (UNIT stories with Kate Stewart sit between the end of The Power of Three and 2025); wiki setting 2010s",
         "newBeat": true,
         "notes": "wiki page \"Tempest (audio story)\" (Tardis-categories-20261214120200.xml rev 3786936); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "dateBeforeCorrection": "2015.0 the 2010s (midpoint 2015.0; Tardis Wiki category \"Stories set in the 2010s\"; period only, plotting proxy; story-level, scene not checked)",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Outer Hebrides and North Atlantic\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Osgood and Sam hear alien voices in a chimney.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -13106,13 +13333,19 @@
           "v2.dateSource",
           "v2.dateBeforeCorrection",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007040",
         "classes": {
           "spinoff": true
@@ -13123,6 +13356,71 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'ruling' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "storyId": "UNIT-00062"
+    },
+    {
+      "id": "SPL-V2-UNIT-0043-2",
+      "era": "Audio • Incursions",
+      "title": "Tempest",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "Oil rig, North Atlantic",
+      "y": 6.18,
+      "year": 2016.86,
+      "yearLabel": "~2016.86 (PLACED: UNIT story with Kate Stewart, spread between the end of The Power of Three 2012.83 and 2020 (wiki decade 2010s) in series order; plotting proxy, not a story date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #43",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0043"
+        ],
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): Kate finds workers being lured into the sea [Tempest (audio story)]",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Kate finds workers being lured into the sea [Tempest (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-UNIT-0043",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). Kate finds workers being lured into the sea. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": true,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Kate finds workers being lured into the sea.",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Kate finds workers being lured into the sea.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007614",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "Kate finds workers being lured into the sea",
       "storyId": "UNIT-00062"
     },
     {
@@ -13544,8 +13842,8 @@
       "title": "Eleven's Eleven",
       "series": "UNIT",
       "category": "audio",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "Middle Mouse, near Anglesey",
+      "y": 4.49,
       "year": 2018.06,
       "yearLabel": "~2018.06 (PLACED: UNIT story with Kate Stewart, spread between the end of The Power of Three 2012.83 and 2020 (wiki decade 2010s) in series order; plotting proxy, not a story date)",
       "locationConfidence": "inferred",
@@ -13560,15 +13858,16 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Osgood studies the Arch in an old lighthouse [Eleven's Eleven (audio story)]",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026 20:46 (UNIT stories with Kate Stewart sit between the end of The Power of Three and 2025); wiki setting 2010s",
         "newBeat": true,
         "notes": "wiki page \"Eleven's Eleven (audio story)\" (Tardis-categories-20261214120200.xml rev 3827041); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "dateBeforeCorrection": "2015.0 the 2010s (midpoint 2015.0; Tardis Wiki category \"Stories set in the 2010s\"; period only, plotting proxy; story-level, scene not checked)",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"London and Middle Mouse\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Osgood studies the Arch in an old lighthouse.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -13577,14 +13876,20 @@
           "v2.dateSource",
           "v2.dateBeforeCorrection",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Eleven's Eleven (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007048",
         "classes": {
           "spinoff": true
@@ -13596,6 +13901,71 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'ruling' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Sontarans",
+      "storyId": "UNIT-00070"
+    },
+    {
+      "id": "SPL-V2-UNIT-0051-2",
+      "era": "Audio • Between Two Worlds",
+      "title": "Eleven's Eleven",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "London",
+      "y": 1.44,
+      "year": 2018.06,
+      "yearLabel": "~2018.06 (PLACED: UNIT story with Kate Stewart, spread between the end of The Power of Three 2012.83 and 2020 (wiki decade 2010s) in series order; plotting proxy, not a story date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #51",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0051"
+        ],
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): The Eleven's gang raids a Knightsbridge vault [Eleven's Eleven (audio story)]",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): The Eleven's gang raids a Knightsbridge vault [Eleven's Eleven (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-UNIT-0051",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The Eleven's gang raids a Knightsbridge vault. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": true,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); The Eleven's gang raids a Knightsbridge vault.",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); The Eleven's gang raids a Knightsbridge vault.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags"
+        ],
+        "placement": "default",
+        "btId": "BT-007615",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "The Eleven's gang raids a Knightsbridge vault",
       "storyId": "UNIT-00070"
     },
     {
@@ -13897,8 +14267,8 @@
       "title": "The Turn of the Tides",
       "series": "UNIT",
       "category": "audio",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "Amazon",
+      "y": 6.85,
       "year": 2015.0,
       "yearLabel": "the 2010s (midpoint 2015.0; Tardis Wiki category \"Stories set in the 2010s\"; period only, plotting proxy; story-level, scene not checked)",
       "locationConfidence": "inferred",
@@ -13913,24 +14283,31 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Rani and Jo look into strange weather [The Turn of the Tides (audio story)]",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: The Turn of the Tides (audio story) (wiki dump) | level 4 | category tag; Tardis-categories-20261214120200.xml rev 3860146; match: title+media",
         "newBeat": true,
         "notes": "wiki page \"The Turn of the Tides (audio story)\" (Tardis-categories-20261214120200.xml rev 3860146); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Amazon and the Moon\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Rani and Jo look into strange weather.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection"
         ],
         "pass2Cast": "fan wiki | listing: The Turn of the Tides (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214120200.xml rev 3860146; match: title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007054",
         "classes": {
           "spinoff": true
@@ -13942,6 +14319,72 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "foes": "The Rani",
+      "storyId": "UNIT-00076"
+    },
+    {
+      "id": "SPL-V2-UNIT-0056-2",
+      "era": "Audio • Protectors of Time",
+      "title": "The Turn of the Tides",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "The Moon",
+      "y": 8.5,
+      "year": 2015.0,
+      "yearLabel": "the 2010s (midpoint 2015.0; Tardis Wiki category \"Stories set in the 2010s\"; period only, plotting proxy; story-level, scene not checked)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "foes": "The Rani",
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #56",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0056"
+        ],
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): Jo, Rani and Jac go on a lunar mission [The Turn of the Tides (audio story)]",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Jo, Rani and Jac go on a lunar mission [The Turn of the Tides (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-UNIT-0056",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). Jo, Rani and Jac go on a lunar mission. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Jo, Rani and Jac go on a lunar mission.",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Jo, Rani and Jac go on a lunar mission.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007616",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "Jo, Rani and Jac go on a lunar mission",
       "storyId": "UNIT-00076"
     },
     {
@@ -19394,12 +19837,12 @@
       "title": "The Splintered Gate",
       "series": "Companions' adventures",
       "category": "short",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "Seaside town, Dorset",
+      "y": 3.82,
       "year": 1950.5,
-      "yearLabel": "the 20th century (Tardis Wiki and TARDIS.wiki setting; owner ruling: wiki is better than placeholder)",
+      "yearLabel": "1901 CE to 2000 CE (setting date)",
       "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
+      "dateConfidence": "low",
       "flags": [
         "short"
       ],
@@ -19410,19 +19853,20 @@
         "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "ruling",
-        "dateSource": "inferred: same year as the nearest later dated beat \"Harry Sullivan's War\"",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Ian cuts his hand and alarms a fortune teller [02 - Companions - Jacqeline Rayner.txt]",
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): Ian cuts his hand and alarms a fortune teller [02 - Companions - Jacqeline Rayner.txt]",
         "newBeat": true,
         "yearBeforeCorrection": "~1986 (inferred, not a story date)",
         "yearFrom": 1901,
         "yearTo": 2000,
-        "datePrecision": "approximate",
+        "datePrecision": "year",
         "dateRating": "low",
-        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"20th century\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date the 20th century is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Dorset and London\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Ian cuts his hand and alarms a fortune teller.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Ian cuts his hand and alarms a fortune teller.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "year",
           "yearLabel",
@@ -19434,12 +19878,29 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007148",
         "classes": {
           "spinoff": true
@@ -19448,6 +19909,77 @@
           "spinoff": "derived: series prefix CA"
         }
       },
+      "storyId": "CA-00001"
+    },
+    {
+      "id": "SPL-V2-COMPAN-0001-2",
+      "era": "Short story • ST: Companions",
+      "title": "The Splintered Gate",
+      "series": "Companions' adventures",
+      "category": "short",
+      "location": "London",
+      "y": 1.44,
+      "year": 1950.5,
+      "yearLabel": "1901 CE to 2000 CE (setting date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "short"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Companions' adventures #1",
+        "masterGroup": "Companions' adventures",
+        "media": "Short story",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-COMPAN-0001"
+        ],
+        "dateStatus": "researched: setting split",
+        "dateSource": "Setting split (24 Dec 2026): Rosemary foretells Ian's fate; he takes her parcel [02 - Companions - Jacqeline Rayner.txt]",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Rosemary foretells Ian's fate; he takes her parcel [02 - Companions - Jacqeline Rayner.txt]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-COMPAN-0001",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). Rosemary foretells Ian's fate; he takes her parcel. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "range",
+        "dateOffsetDerived": true,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Rosemary foretells Ian's fate; he takes her parcel.",
+        "yearFrom": 1901,
+        "yearTo": 2000,
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Rosemary foretells Ian's fate; he takes her parcel.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "flags"
+        ],
+        "placement": "default",
+        "btId": "BT-007617",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix CA"
+        }
+      },
+      "event": "Rosemary foretells Ian's fate; he takes her parcel",
       "storyId": "CA-00001"
     },
     {
@@ -20889,8 +21421,8 @@
       "title": "Sphere of Influence",
       "series": "Companions' adventures",
       "category": "audio",
-      "location": "Unknown location (inferred: typical placement, in the Vortex)",
-      "y": -3.65,
+      "location": "Battle TARDIS",
+      "y": -2.1,
       "year": 2808.0,
       "yearLabel": "~2808 (inferred, not a story date)",
       "locationConfidence": "inferred",
@@ -20905,27 +21437,34 @@
         "media": "Audio",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Daleks board; Susan and Veklin escape in a secondary room [Sphere of Influence (audio story)]",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Harry Sullivan's War\" and \"The Time Museum\" in the master order",
         "newBeat": true,
         "dateRating": "none",
         "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (Tardis Wiki (local dump): Sphere of Influence (audio story)) but they give no date. The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the place \"Gallifrey / Sense Sphere / Battle TARDIS (All Hands on Deck) / Battle TARDIS\". The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Daleks board; Susan and Veklin escape in a secondary room.",
+        "locationBeforeCorrection": "Unknown location (inferred: typical placement, in the Vortex)",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Sphere of Influence (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007174",
         "classes": {
           "spinoff": true
@@ -20935,6 +21474,129 @@
         }
       },
       "monsters": "Daleks; Time Lords",
+      "storyId": "CA-00027"
+    },
+    {
+      "id": "SPL-V2-COMPAN-0027-2",
+      "era": "Audio • Susan's War 1.1",
+      "title": "Sphere of Influence",
+      "series": "Companions' adventures",
+      "category": "audio",
+      "location": "Gallifrey",
+      "y": 13.15,
+      "year": 2808.0,
+      "yearLabel": "~2808 (placeholder, not a story date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Companions' adventures #27",
+        "masterGroup": "Companions' adventures",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-COMPAN-0027"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Sphere of Influence (audio story) (wiki dump) | infobox setting: \"Gallifrey\" | docs/research/setting_splits_v1.csv | match: read from the story's evidence sheet",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Rasmus briefs Susan, who is reunited with Ian [Sphere of Influence (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-COMPAN-0027",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). Rasmus briefs Susan, who is reunited with Ian. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Rasmus briefs Susan, who is reunited with Ian.",
+        "dateRating": "none",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Rasmus briefs Susan, who is reunited with Ian. No date for this setting in any source read.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007618",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix CA"
+        }
+      },
+      "event": "Rasmus briefs Susan, who is reunited with Ian",
+      "storyId": "CA-00027"
+    },
+    {
+      "id": "SPL-V2-COMPAN-0027-3",
+      "era": "Audio • Susan's War 1.1",
+      "title": "Sphere of Influence",
+      "series": "Companions' adventures",
+      "category": "audio",
+      "location": "Sense Sphere",
+      "y": 12.26,
+      "year": 2808.0,
+      "yearLabel": "~2808 (placeholder, not a story date)",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio",
+        "class-lean-alien"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "Companions' adventures #27",
+        "masterGroup": "Companions' adventures",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-COMPAN-0027"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "Sphere of Influence (audio story) (wiki dump) | infobox setting: \"Sense Sphere\" | docs/research/setting_splits_v1.csv | match: read from the story's evidence sheet",
+        "locationStatus": "researched: setting split",
+        "locationSource": "Setting split (24 Dec 2026): Susan and Ian seek the Sensorites' telepathic aid [Sphere of Influence (audio story)]",
+        "bandBasis": "setting split, 24 Dec 2026",
+        "splitFrom": "V2-COMPAN-0027",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). Susan and Ian seek the Sensorites' telepathic aid. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "approximate",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Susan and Ian seek the Sensorites' telepathic aid.",
+        "dateRating": "none",
+        "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Susan and Ian seek the Sensorites' telepathic aid. No date for this setting in any source read.",
+        "corrected": [
+          "event",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007619",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix CA"
+        }
+      },
+      "event": "Susan and Ian seek the Sensorites' telepathic aid",
       "storyId": "CA-00027"
     },
     {

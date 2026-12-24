@@ -15,9 +15,8 @@ dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_swee
 ev = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_sweep_batch2_evidence_v1.csv"), encoding="utf-8")))
 KEY = {"date": "dateRating", "place": "placeRating"}
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) > 250, len(dec))
-SUPERSEDED = {(r["beat id"], r["field"]) for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "private_text_pass_decisions_v1.csv"), encoding="utf-8")) if r["outcome"] in ("apply", "support")}
-SUPERSEDED |= {(r["beat id"], r["field"]) for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "owner_rulings_24dec_v1.csv"), encoding="utf-8"))}
-dec = [r for r in dec if (r["beat id"], r["field"]) not in SUPERSEDED]   # fields later rated by the private text pass or the 24 Dec owner rulings have their own tests
+SUPERSEDED = {(r[0], "date" if r[1] == "v2.dateRating" else "place") for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig")) if len(r) > 3 and r[1] in ("v2.dateRating", "v2.placeRating") and r[3].startswith(("Private text pass (24 Dec", "Owner rulings (The Dude, 24 Dec", "Second source (24 Dec", "Setting split (24 Dec"))}
+dec = [r for r in dec if (r["beat id"], r["field"]) not in SUPERSEDED]   # fields rated by the later passes of 24 Dec have their own tests
 check("every decision beat is in the Third Doctor file", all(r["beat id"] in B for r in dec))
 check("evidence: both wikis have a row for every decided beat", all({s["source"] for s in ev if s["beat id"] == i} == {P.SRC_F, P.SRC_T} for i in {r["beat id"] for r in dec}))
 check("ratchet: no beat of the Third Doctor file is none with an empty review note", not [(i, k) for i, b in B.items() for k in ("dateRating", "placeRating") if b["v2"].get(k) == "none" and not b["v2"].get(k + "Review")])

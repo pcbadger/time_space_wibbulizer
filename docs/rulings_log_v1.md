@@ -21,6 +21,7 @@ One place for what The Dude decided, in his words where I have them, with the da
 | A story with several settings is split into one beat each; if there is only one date, both use it. A flashback stays with its frame story unless it is explicitly set during another story. | 24 Dec, form |
 | Beats under the wrong Doctor move to the right one. Unbound Universe is always parallel. Real-world TV items stay at their broadcast date. Split The Slitheen Excursion into ancient Greece and modern day. | 24 Dec, form |
 | Fields no source can answer are marked confirmed unknown, but still need a place and date, even with wide error bars. | 24 Dec, form |
+| The story's own text counts on its own against a stored value. How far apart two dates may be depends on the distance: a year matters in the 1980s, a few years hardly matter in the 16th century, and resolution falls the further out. Clive's scale: exact from 1945 to 2035, otherwise about 2% of the distance from 2000, 5% beyond 10,000 years. | 24 Dec 09:05, 09:08 |
 | In human space, with a specific year and no other sign of where it is, the later the year, the higher in the band. | 24 Dec 08:42 |
 | Big Finish: "don't check big finish for these, place them based on existing data and my guidance". | 16 Dec 21:07, verbatim |
 | Parked items are not revisited unless he says so, and are left out of counts of unplaced stories unless the spin-offs are explicitly mentioned. | 16 Dec 20:46 |
