@@ -19,7 +19,7 @@ ids = {x["beat id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "
 check("their BT IDs stay in the registry as retired (never reused)", all(not ids[r["BT id"]]["status"].startswith("active") for r in ret))
 sid = {x["story id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "story_ids_v1.csv"), encoding="utf-8-sig"))}
 check("the 8 fixed beats are short stories with a short flag and no novel flag", all(B[r["BT id"]]["category"] == "short" and "short" in B[r["BT id"]]["flags"] and "novel" not in B[r["BT id"]]["flags"] for r in med))
-check("unrelated flags survive (placeholder and transit flags on BT-005900 and BT-003086)", all(f in B[i]["flags"] for i in ("BT-005900", "BT-003086") for f in ("transit-default-unverified", "placeholder-location", "year-placeholder")))
+check("unrelated flags survive (placeholder and transit flags on BT-005900 and BT-003086)", all(f in B[i]["flags"] for i in ("BT-005900", "BT-003086") for f in ("transit-default-unverified",)) and all({"placeholder-location", "place-assumed"} & set(B[i]["flags"]) for i in ("BT-005900", "BT-003086")) and all({"year-placeholder", "date-assumed"} & set(B[i]["flags"]) for i in ("BT-005900", "BT-003086")))   # 24 Dec 2026: an assumed place and date replace the placeholders
 check("the 8 fixed beats keep their media, so story IDs are unchanged", all(B[r["BT id"]]["v2"].get("media") == "Prose" for r in med))
 EPISODES = {  # box set: (episode BT IDs, in running order); sources in the ledger (TARDIS.wiki and Big Finish release pages)
     "BT-004663 Battlegrounds": ("BT-004574", "BT-004576", "BT-004577"),

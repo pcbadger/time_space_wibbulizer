@@ -103,7 +103,7 @@ def initialize(docs):
     docs['doctor_16.json'] = dict(doctorIndex=16, doctor=LABELS['16'], datasetType='conformed', beats=[])
     for key,owner,title,foot in [
         (TRIAL,'2','The War Games',False),
-        (WAR,'war','The Day of the Doctor',True),
+        (WAR,'war','The Day of the Doctor',False),
         (CALL,'11','Deep Breath',False),
         (SIXTEEN,'16','The Reality War',False),
         (RETURN,'16','Doctor Who Will Return',True)]:
@@ -114,7 +114,8 @@ def initialize(docs):
         ids[key]['v2']['sceneLabel'] = lab   # bracket text is a scene label, not part of the story title (The Dude, 18 Dec 2026)
     ids[CALL].update(friends='Clara Oswald', event='The Eleventh Doctor calls Clara.')
     ids[TRIAL]['v2'].update(mainDoctor='2', doctorsPresent=['2','3'], sharedWith=LABELS['3'])
-    ids[WAR]['v2'].update(mainDoctor='war', doctorsPresent=['war','9'], sharedWith=LABELS['9'])
+    ids[WAR]['era'] = 'Footnote'  # a second scene of the story, but part of its narrative, so TV and not untelevised (The Dude, 24 Dec 2026, 15:38)
+    ids[WAR]['v2'].update(sceneRole='narrative', mainDoctor='war', doctorsPresent=['war','9'], sharedWith=LABELS['9'])
     ids[SIXTEEN]['v2'].update(mainDoctor='15', doctorsPresent=['15','16'])
     ids[RETURN].update(yearLabel='Undated · terminal proxy', location='Unknown', transit=None)
     ids[RETURN]['v2']['placement'] = 'default'

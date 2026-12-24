@@ -122,7 +122,7 @@ _B = {}
 for _f in _glob.glob(os.path.join(ROOT, "data", "doctor_*.json")):
     _d = _json.load(open(_f, encoding="utf-8")); _d = _d if isinstance(_d, list) else _d["beats"]
     for _b in _d: _B[_b["v2"]["btId"]] = _b
-check("Chas's Cobwebs and Waters of Amsterdam research is recorded (4 rows, each with a URL) and changes no rating: dates still unknown, places still rated", len(_ch) == 4 and all(r["URL"].startswith("https://") for r in _ch) and all(_B[i]["v2"].get("dateRating") in (None, "unknown") for i in ("BT-002810", "BT-002732")) and all(_B[i]["v2"].get("placeRating") == "medium" for i in ("BT-002810", "BT-002732")))
+check("Chas's Cobwebs and Waters of Amsterdam research is recorded (4 rows, each with a URL) and changes no rating: dates still unknown or assumed (The Dude, 24 Dec), places still rated", len(_ch) == 4 and all(r["URL"].startswith("https://") for r in _ch) and all(_B[i]["v2"].get("dateRating") in (None, "unknown") or "date-assumed" in _B[i]["flags"] for i in ("BT-002810", "BT-002732")) and all(_B[i]["v2"].get("placeRating") == "medium" for i in ("BT-002810", "BT-002732")))
 # Band pass (The Dude, 23 Dec 2026 16:13): two generic places rated low as human or alien; the vortex-band beats stay unknown because no page supports the band
 _bp = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "unrated_batch7_band_pass_v1.csv"), encoding="utf-8")))
 check("band pass: 15 beats recorded, exactly the two human/alien calls rated low, no vortex-band beat rated", len(_bp) == 15 and [r["rating"] for r in _bp if r["rating"]] == ["low", "low"] and {r["band call"] for r in _bp if r["rating"]} == {"human", "alien"}, len(_bp))

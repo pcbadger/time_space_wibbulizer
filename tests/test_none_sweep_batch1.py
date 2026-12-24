@@ -15,6 +15,8 @@ for f in glob.glob(os.path.join(ROOT, "data", "*.json")):
 dec = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "none_sweep_batch1_decisions_v1.csv"), encoding="utf-8")))
 check("the decisions file lists each beat and field once", len({(r["beat id"], r["field"]) for r in dec}) == len(dec) and len(dec) > 250, len(dec))
 KEY = {"date": "dateRating", "place": "placeRating"}
+GONE = {r["legacy beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig")) if r["status"].startswith("retired")}
+dec = [r for r in dec if r["beat id"] not in GONE]   # retired later: nothing left to compare
 CORR = [r for r in csv.reader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "beat_corrections_v1.csv"), encoding="utf-8-sig"))]
 TAG = "None sweep batch 1"
 mine = {(r[0], r[1]): i for i, r in enumerate(CORR) if len(r) > 3 and r[3].startswith(TAG)}
