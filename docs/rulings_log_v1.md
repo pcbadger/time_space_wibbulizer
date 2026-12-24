@@ -143,3 +143,7 @@ Also stored twice. The "Dark Eyes N:" titles stay, in story order. Script: `docs
 ## 24 December 2026, 21:35: Rivers of Light
 
 Third Doctor, UNIT era with Liz Shaw: 1970. No longer parked. Script: `docs/research/rivers_of_light_v1.py`.
+
+## 24 December 2026, 21:43: more duplicates and River Song
+
+One entry per story for Breadcrumbs, Davarrk's Experiment, A Yuletide Tale and The Feast of the Stone; Faithful Friends is two parts with a Doctor; The Last Resort is only the Eighth Doctor novel. Expiry Dating stays as four scenes. Dead Rising is on the Vrexel colony, Never Alone is 1970, Suspicious Minds is at Madame Tussauds in the mid-2000s, Peepshow is on Inter Minor (still undated). Script: `docs/research/duplicates_and_river_v1.py`.
