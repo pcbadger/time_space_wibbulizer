@@ -1,7 +1,7 @@
 """Wide assumed ranges for beats no source can date (The Dude, 24 Dec 2026, 09:33): "I'd change the present day earth range to plus or minus 2. Put them all as low because they are reasoned deductions, not just random".
 Rules in assumed_dates_v1.csv:  alien  previous dated story in that Doctor's run, 500 years either side.   vortex  no place, the TARDIS, the vortex and pocket or parallel worlds: the same, 1,000 either side.
 gal  Gallifrey time following the Doctor's run, 100 either side.   human  2200 to 2500, two years later for each story (continues the earlier colony rule).   solar  the rest of the solar system, 2050 to 2200.
-earth-present  release year, 2 either side (Tenth Doctor: release year plus one).   earth-period  Earth stories with a clear period, set by hand from the finding on file.
+earth-present  release year, 2 either side (Tenth Doctor: release year plus one).   period  stories with a clear period, set by hand from the finding on file.   same-story  the date of another beat of the same story, where the place was taken from it.
 kept  a real stored year, or one placed by an earlier owner ruling, keeps its year and label and is rated low; the likely range (the width for its place; Earth: 5% of the distance from 2000, at least 2 years) is given in the note only,
       because a stored range makes the editor replan the label and would lose months and seasons.
 One story shares one date within a kind of place; undated stories in a row step two years so they do not stack; dates more than 10,000 years from 2000 are never used as the previous story. Spans over 100,000 years plot at the end.

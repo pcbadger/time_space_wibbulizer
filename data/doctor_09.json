@@ -5839,10 +5839,10 @@
       "id": "GL05-0017",
       "era": "Interactive",
       "title": "Bigger on the Inside",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
-      "year": 1926.0,
-      "yearLabel": "926 to 2926 (midpoint)",
-      "y": -3.83,
+      "location": "The TARDIS interior",
+      "year": 1977.0,
+      "yearLabel": "977 to 2977 (midpoint)",
+      "y": -2.1,
       "transit": "vortex",
       "category": "game",
       "doctor": "War Doctor",
@@ -5851,8 +5851,8 @@
       "flags": [
         "game",
         "transit-default-unverified",
-        "location-unknown",
         "year-unknown",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -5864,21 +5864,31 @@
         "sourceIds": [
           "GL05-0017"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: place of another beat of the same story (BT-001609)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 926 CE to 2926 CE, assumed: after Four Doctors.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Bigger on the Inside (video game) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 977 CE to 2977 CE, assumed: after Time Tunnel.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (same-story). Place of another beat of the same story (BT-001609).",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~2127 (inferred, not a story date)",
-        "yearFrom": 926,
-        "yearTo": 2926,
+        "yearFrom": 977,
+        "yearTo": 2977,
         "datePrecision": "range",
         "dateRating": "low",
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -5894,8 +5904,7 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 81,
         "timelineIndex": 9,
@@ -5905,9 +5914,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 81,
       "storyId": "DW-00916"
@@ -8888,7 +8895,7 @@
       "title": "Whotopia: The Ultimate Guide to the Whoniverse",
       "doctor": "War Doctor",
       "category": "untelevised",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.83,
       "year": 1718.0,
       "yearLabel": "718 to 2718 (midpoint)",
@@ -8896,6 +8903,7 @@
       "dateConfidence": "inferred",
       "flags": [
         "untelevised",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -8905,13 +8913,15 @@
         "media": "Other",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 718 CE to 2718 CE, assumed: after Ten Fathom Pirates.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); no Tardis Fandom dump page and no TARDIS.wiki page found under the usual suffixes (Doctor Who Experience / game / board-game titles not fetched); rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~2239 (inferred, not a story date)",
         "yearFrom": 718,
         "yearTo": 2718,
@@ -8920,6 +8930,14 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -8935,7 +8953,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
         "timelineBase": 123,
@@ -8948,9 +8965,7 @@
         "classSources": {
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 123,
       "storyId": "DW-00333"
@@ -13548,15 +13563,17 @@
       "era": "Prose",
       "title": "The Secret Lives of Monsters",
       "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "category": "untelevised",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 1730.0,
       "yearLabel": "730 to 2730 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
+        "untelevised",
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -13566,13 +13583,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 730 CE to 2730 CE, assumed: after Double Falsehood.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Secret Lives of Monsters (short story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~2807 (inferred, not a story date)",
         "yearFrom": 730,
         "yearTo": 2730,
@@ -13581,6 +13600,15 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "category",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -13597,7 +13625,6 @@
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: The Secret Lives of Monsters (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
         "timelineBase": 64,
@@ -13608,9 +13635,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks; Sontarans; Zygons",
       "mainlineOrder": 64,
@@ -15621,7 +15646,7 @@
       "title": "Robot Rose",
       "doctor": "9th Doctor",
       "category": "game",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 3608.0,
       "yearLabel": "2608 to 4608 (midpoint)",
@@ -15629,6 +15654,7 @@
       "dateConfidence": "inferred",
       "flags": [
         "game",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -15638,12 +15664,14 @@
         "media": "Interactive",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: game with no single setting",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 2608 CE to 4608 CE, assumed: after Art Attack.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Robot Rose (game) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Game with no single setting.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~1998 (inferred, not a story date)",
         "yearFrom": 2608,
         "yearTo": 4608,
@@ -15652,6 +15680,14 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -15667,7 +15703,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 95,
         "timelineIndex": 10,
@@ -15677,9 +15712,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 95,
       "storyId": "DW-03618"
@@ -17447,7 +17480,7 @@
       "title": "TARDIS Teaser",
       "doctor": "9th Doctor",
       "category": "game",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 2550.0,
       "yearLabel": "1550 to 3550 (midpoint)",
@@ -17455,6 +17488,7 @@
       "dateConfidence": "inferred",
       "flags": [
         "game",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -17464,12 +17498,14 @@
         "media": "Interactive",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1550 CE to 3550 CE, assumed: after Pitter-patter.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); TARDIS Teaser (game) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~2006 (inferred, not a story date)",
         "yearFrom": 1550,
         "yearTo": 3550,
@@ -17478,6 +17514,14 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -17493,7 +17537,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 122,
         "timelineIndex": 10,
@@ -17503,9 +17546,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 122,
       "storyId": "DW-03639"
@@ -17514,7 +17555,7 @@
       "id": "GL01-0073",
       "era": "Interactive",
       "title": "The Interactive Electronic Board Game",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "year": 2552.0,
       "yearLabel": "1552 to 3552 (midpoint)",
       "y": -3.81,
@@ -17526,7 +17567,7 @@
       "flags": [
         "game",
         "transit-default-unverified",
-        "placeholder-location",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -17538,12 +17579,14 @@
         "sourceIds": [
           "GL01-0073"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: game with no single setting",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1552 CE to 3552 CE, assumed: after Pitter-patter.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); no Tardis Fandom dump page and no TARDIS.wiki page found under the usual suffixes (Doctor Who Experience / game / board-game titles not fetched); rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Game with no single setting.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~2006 (inferred, not a story date)",
         "yearFrom": 1552,
         "yearTo": 3552,
@@ -17552,6 +17595,14 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -17567,7 +17618,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 123,
         "timelineIndex": 10,
@@ -17577,9 +17627,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 123,
       "storyId": "DW-03640"
@@ -18584,7 +18632,7 @@
       "title": "Untitled 0027",
       "doctor": "9th Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 1926.0,
       "yearLabel": "926 to 2926 (midpoint)",
@@ -18592,6 +18640,7 @@
       "dateConfidence": "inferred",
       "flags": [
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -18601,13 +18650,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: untitled entry, nothing to place it by",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "titleBeforeCorrection": "A Great Fan",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 926 CE to 2926 CE, assumed: after Four Doctors.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Untitled 0027 (short story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Untitled entry, nothing to place it by.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~1825 (inferred, not a story date)",
         "yearFrom": 926,
         "yearTo": 2926,
@@ -18618,6 +18669,14 @@
           "title",
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -18633,7 +18692,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 139,
         "timelineIndex": 10,
@@ -18643,9 +18701,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 139,
       "storyId": "DW-03651"
@@ -18717,15 +18773,17 @@
       "era": "Prose",
       "title": "Congratulations and Regrets",
       "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "category": "untelevised",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 1886.0,
       "yearLabel": "886 to 2886 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
+        "untelevised",
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -18735,12 +18793,14 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 886 CE to 2886 CE, assumed: after Krakatoa Eruption.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Congratulations and Regrets (short story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~1878 (inferred, not a story date)",
         "yearFrom": 886,
         "yearTo": 2886,
@@ -18749,6 +18809,15 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "category",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -18764,7 +18833,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 141,
         "timelineIndex": 10,
@@ -18774,9 +18842,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 141,
       "storyId": "DW-03653"
@@ -18786,15 +18852,17 @@
       "era": "Prose",
       "title": "Everything has its Time",
       "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "category": "untelevised",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 1888.0,
       "yearLabel": "888 to 2888 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
+        "untelevised",
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -18804,12 +18872,14 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 888 CE to 2888 CE, assumed: after Krakatoa Eruption.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Everything has its Time (short story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~1873 (inferred, not a story date)",
         "yearFrom": 888,
         "yearTo": 2888,
@@ -18818,6 +18888,15 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "category",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -18833,7 +18912,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 142,
         "timelineIndex": 10,
@@ -18843,9 +18921,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 142,
       "storyId": "DW-03654"
@@ -19002,7 +19078,7 @@
       "title": "Untitled 0028",
       "doctor": "9th Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 2016.0,
       "yearLabel": "1016 to 3016 (midpoint)",
@@ -19010,6 +19086,7 @@
       "dateConfidence": "inferred",
       "flags": [
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -19019,13 +19096,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: untitled entry, nothing to place it by",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "titleBeforeCorrection": "I Want Some Answers",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1016 CE to 3016 CE, assumed: after Prisoners of Time.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Untitled 0028 (short story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Untitled entry, nothing to place it by.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~1875 (inferred, not a story date)",
         "yearFrom": 1016,
         "yearTo": 3016,
@@ -19036,6 +19115,14 @@
           "title",
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -19051,7 +19138,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 145,
         "timelineIndex": 10,
@@ -19061,9 +19147,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 145,
       "storyId": "DW-03655"
@@ -19073,15 +19157,17 @@
       "era": "Prose",
       "title": "Please Look After This Slitheen",
       "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "category": "untelevised",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 2018.0,
       "yearLabel": "1018 to 3018 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
+        "untelevised",
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -19091,12 +19177,14 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1018 CE to 3018 CE, assumed: after Prisoners of Time.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Please Look After This Slitheen (short story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~1883 (inferred, not a story date)",
         "yearFrom": 1018,
         "yearTo": 3018,
@@ -19105,6 +19193,15 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "category",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -19120,7 +19217,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 146,
         "timelineIndex": 10,
@@ -19130,9 +19226,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 146,
       "storyId": "DW-03656"
@@ -19142,15 +19236,17 @@
       "era": "Prose",
       "title": "Welcome Home",
       "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "category": "untelevised",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 2020.0,
       "yearLabel": "1020 to 3020 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
+        "untelevised",
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -19160,12 +19256,14 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1020 CE to 3020 CE, assumed: after Prisoners of Time.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Welcome Home (short story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~1890 (inferred, not a story date)",
         "yearFrom": 1020,
         "yearTo": 3020,
@@ -19174,6 +19272,15 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "category",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -19189,7 +19296,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "timelineBase": 147,
         "timelineIndex": 10,
@@ -19199,9 +19305,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 147,
       "storyId": "DW-03657"
@@ -21370,15 +21474,17 @@
       "era": "Prose",
       "title": "The Guide to the Dark Times",
       "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "category": "untelevised",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 2022.0,
       "yearLabel": "1022 to 3022 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
+        "untelevised",
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -21388,13 +21494,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1022 CE to 3022 CE, assumed: after Divine Intervention.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Guide to the Dark Times (short story) names a place our wording does not match; left unknown for a reading; rating stays none, the stored value was not changed. The stored place is a placeholder and the wiki names a place; not replaced here (alien, multi-setting or unclear): listed as a place candidate.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~2062 (inferred, not a story date)",
         "yearFrom": 1022,
         "yearTo": 3022,
@@ -21403,6 +21511,15 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "category",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -21420,7 +21537,6 @@
         "monstersBasis": "story level (scene not located); page: The Guide to the Dark Times (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "pass6Cast": "Sutekh added (story level (scene not located); page: The Guide to the Dark Times (short story); text: none) | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
         "timelineBase": 180,
@@ -21431,9 +21547,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks; Time Lords; Vampires",
       "foes": "Sutekh",
@@ -21833,7 +21947,7 @@
       "title": "Whotopia: The Ultimate Guide to the Whoniverse",
       "doctor": "9th Doctor",
       "category": "untelevised",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 1718.0,
       "yearLabel": "718 to 2718 (midpoint)",
@@ -21841,6 +21955,7 @@
       "dateConfidence": "inferred",
       "flags": [
         "untelevised",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -21850,13 +21965,15 @@
         "media": "Other",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 718 CE to 2718 CE, assumed: after Ten Fathom Pirates.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); no Tardis Fandom dump page and no TARDIS.wiki page found under the usual suffixes (Doctor Who Experience / game / board-game titles not fetched); rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~100718 (inferred, not a story date)",
         "yearFrom": 718,
         "yearTo": 2718,
@@ -21865,6 +21982,14 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -21880,7 +22005,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
         "timelineBase": 187,
@@ -21893,9 +22017,7 @@
         "classSources": {
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 187,
       "storyId": "DW-00333"
@@ -22110,15 +22232,17 @@
       "era": "Prose",
       "title": "Full Stop",
       "doctor": "9th Doctor",
-      "category": "novel",
-      "location": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+      "category": "untelevised",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "y": -3.81,
       "year": 5214.0,
       "yearLabel": "4214 to 6214 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
+        "untelevised",
         "novel",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -22128,13 +22252,15 @@
         "media": "Prose",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: reference work, poem, promo or stage show with no setting of its own",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 4214 CE to 6214 CE, assumed: after The Doctor Falls.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Full Stop (short story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). Reference work, poem, promo or stage show with no setting of its own.",
+        "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~200100 (inferred, not a story date)",
         "yearFrom": 4214,
         "yearTo": 6214,
@@ -22143,6 +22269,15 @@
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "category",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -22158,7 +22293,6 @@
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
         "timelineBase": 191,
@@ -22169,9 +22303,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 191,
       "storyId": "DW-00265"

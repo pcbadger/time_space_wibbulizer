@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assumed dates (The Dude, 24 Dec 2026, 09:33): docs/research/assumed_dates_v1.csv and its script. Every assumed date is low, flagged, inside its range, and never touches a parked beat or a date with a source."""
+"""Assumed dates and places (The Dude, 24 Dec 2026, 09:33 and 09:57): docs/research/assumed_dates_v1.csv and its script. Every assumed date is low, flagged, inside its range, and never touches a parked beat or a date with a source."""
 import csv, glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); fails = []
 def check(n, ok, d=""):
@@ -21,4 +21,12 @@ check("each rule uses its ruled width (present-day Earth plus or minus 2)", not 
 bad = [r["beat id"] for r in live if r["plot"] == "keep" and B[r["beat id"]]["yearLabel"] != r["value before"]]
 check("a real stored year keeps its label", not bad, bad[:5])
 check("no parked beat has an assumed date", not [r for r in live if B[r["beat id"]]["v2"].get("parked")])
+P = [r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "assumed_places_v1.csv"), encoding="utf-8")) if r["beat id"] in B and "24 Dec 2026" in str(B[r["beat id"]]["v2"].get("locationSource")) and B[r["beat id"]]["location"] == r["place"]]
+check("assumed places are on file", len(P) == 237, len(P))
+bad = [r["beat id"] for r in P if B[r["beat id"]]["v2"].get("placeRating") != "low" or ("place-assumed" in (B[r["beat id"]].get("flags") or [])) != (r["assumed flag"] == "yes")]
+check("every assumed place is low, and flagged place-assumed unless a source or ruling gives it", not bad, bad[:5])
+bad = [r["beat id"] for r in P if r["band"] and int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])]
+check("every assumed place plots in its band", not bad, bad[:5])
+bad = [r["beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "untelevised_category_v1.csv"), encoding="utf-8")) if r["beat id"] in B and (B[r["beat id"]]["category"] != "untelevised" or "untelevised" not in B[r["beat id"]]["flags"])]
+check("guides, letters and poems are in untelevised adventures", not bad, bad[:5])
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(bool(fails))
