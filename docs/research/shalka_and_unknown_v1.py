@@ -1,0 +1,15 @@
+"""The Dude, 24 Dec 2026, 21:49: Scream of the Shalka is one entry, under Shalka Doctor; The Unknown (The Diary of River Song) is in Earth's solar system in the 2300s. Run once from the repo root."""
+import csv, glob, json
+D = "docs/eyespider_combined_list/"; L = "docs/research/story_evidence_ledger_v1.csv"; TAG = "Shalka and The Unknown (The Dude, 24 Dec 2026, 21:49)"
+B = {b["id"]: b for f in glob.glob("data/*.json") if "manifest" not in f for b in json.load(open(f, encoding="utf-8"))["beats"]}
+keep, u = B["SHALKA-8TH"], B["row1737"]; DROP = [B["V2-ALTERN-0001/r1Alte"], B["V2-SHALKA-0001"]]
+vals = {keep["id"]: {"doctor": "Shalka Doctor", "series": "Shalka Doctor", "v2.media": "Video"},
+        u["id"]: {"location": "The Saturnius, Earth's solar system", "y": 9.5, "v2.locationStatus": "ruling", "v2.locationSource": TAG, "v2.placeRating": "medium", "v2.placeRatingReview": "24 Dec 2026: owner: Earth's solar system. The Tardis Wiki has it aboard the Saturnius there.", "v2.locationBeforeCorrection": u["location"],
+                  "year": 2349.5, "yearLabel": "2300 CE to 2399 CE (owner: the 2300s)", "dateConfidence": "medium", "v2.yearFrom": 2300, "v2.yearTo": 2399, "v2.datePrecision": "range", "v2.dateRating": "medium", "v2.dateStatus": "ruling", "v2.dateSource": TAG, "v2.dateRatingReview": "24 Dec 2026: owner: the 2300s.", "v2.yearBeforeCorrection": u["yearLabel"],
+                  "flags": [x for x in u["flags"] if x not in ("placeholder-location", "year-placeholder")], "v2.parked": None, "v2.parkedReason": None}}
+with open(D + "beat_corrections_v1.csv", "a", newline="", encoding="utf-8") as f: csv.writer(f, lineterminator="\n").writerows([i, k, json.dumps(x, ensure_ascii=False), TAG] for i, v in vals.items() for k, x in v.items())
+with open(D + "dropped_new_beats_v1.csv", "a", newline="", encoding="utf-8") as f: csv.writer(f, lineterminator="\n").writerows([b["id"], b["title"], "The same webcast as BT-%s, under another name for the same Doctor (%s)" % (keep["v2"]["btId"][3:], TAG)] for b in DROP)
+with open("docs/migration/identity_changes_v1.csv", "a", newline="", encoding="utf-8") as f: csv.writer(f, lineterminator="\r\n").writerows(["24 Dec 2026", "merge", b["storyId"], keep["storyId"], "Scream of the Shalka stored three times; %s kept" % keep["v2"]["btId"], "The Dude"] for b in DROP if b["storyId"] != keep["storyId"])
+p = D + "parked_spinoffs_v1.csv"; s = open(p, encoding="utf-8", newline="").read().split("\r\n")
+s = [x.replace(",parked,", ",unparked,").replace('20:46)"', '20:46); dated by The Dude, 24 Dec 2026 21:49"') if x.startswith("row1737,") else x for x in s]; open(p, "w", encoding="utf-8", newline="").write("\r\n".join(s))
+with open(L, "a", newline="", encoding="utf-8") as f: csv.writer(f, lineterminator="\r\n").writerows([[b["title"], b["id"], "story", "separate entry", "retired", TAG, "applied: duplicate of " + keep["v2"]["btId"]] for b in DROP] + [[u["title"], u["id"], "place", u["location"], vals[u["id"]]["location"], TAG, "applied: owner ruling (rating medium)"], [u["title"], u["id"], "date", u["yearLabel"], vals[u["id"]]["yearLabel"], TAG, "applied: owner ruling (rating medium)"]])

@@ -702,53 +702,6 @@
       "storyId": "DW-05367"
     },
     {
-      "id": "V2-ALTERN-0001/r1Alte",
-      "era": "Video • BBCi webcast",
-      "title": "Scream of the Shalka",
-      "series": "Alternative ninth Doctor",
-      "doctor": "Alternative ninth Doctor",
-      "category": "mini",
-      "location": "Parallel / Divergent Timeline — Lannet, Lancashire (Nov 2003)",
-      "y": -1.34,
-      "transit": "variant",
-      "year": 2003.85,
-      "yearLabel": "~2004 CE (matched from JSON beat SHALKA-8TH; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "mini"
-      ],
-      "v2": {
-        "masterRow": "Alternative ninth Doctor #1",
-        "masterGroup": "Alternative ninth Doctor",
-        "masterOrder": 1,
-        "media": "Video",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title",
-        "locationSource": "JSON beat SHALKA-8TH",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat SHALKA-8TH",
-        "newBeat": true,
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "btId": "BT-007252",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "storyId": "DW-05368"
-    },
-    {
       "id": "V2-ALTERN-0001/r1Alte-2",
       "era": "Audio • BF Unbound 2",
       "title": "Sympathy for the Devil",
@@ -5041,54 +4994,6 @@
       "storyId": "DW-05416"
     },
     {
-      "id": "V2-SHALKA-0001",
-      "era": "TV",
-      "title": "Scream of the Shalka",
-      "series": "Shalka Doctor",
-      "doctor": "Shalka Doctor",
-      "category": "tv",
-      "location": "Parallel / Divergent Timeline — Lannet, Lancashire (Nov 2003)",
-      "y": -1.34,
-      "transit": "variant",
-      "year": 2003.85,
-      "yearLabel": "~2004 CE (matched from JSON beat SHALKA-8TH; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "tv"
-      ],
-      "v2": {
-        "masterRow": "Shalka Doctor #1",
-        "masterGroup": "Shalka Doctor",
-        "masterOrder": 1,
-        "media": "TV",
-        "beatSource": "new beat",
-        "sourceIds": [
-          "OWNER-0002"
-        ],
-        "locationStatus": "matched: title",
-        "locationSource": "JSON beat SHALKA-8TH",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat SHALKA-8TH",
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "btId": "BT-007303",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "storyId": "DW-05417"
-    },
-    {
       "id": "V2-SHALKA-0002",
       "era": "Prose",
       "title": "The Feast of the Stone",
@@ -5161,7 +5066,7 @@
     },
     {
       "id": "SHALKA-8TH",
-      "doctor": "Shalka Doctor (Richard E. Grant 9th)",
+      "doctor": "Shalka Doctor",
       "era": "Variant • Scream of the Shalka",
       "branchId": "8th-shalka",
       "branchFromId": "EDA-73b",
@@ -5179,14 +5084,14 @@
         "mini",
         "variant"
       ],
-      "series": "Shalka Doctor (Richard E. Grant 9th)",
+      "series": "Shalka Doctor",
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
       "v2": {
         "masterRow": "Shalka Doctor (Richard E. Grant 9th) #1",
         "masterGroup": "Shalka Doctor (Richard E. Grant 9th)",
         "masterOrder": 1,
-        "media": "Prose",
+        "media": "Video",
         "beatSource": "existing JSON beat",
         "sourceIds": [
           "SHALKA-8TH"
@@ -5206,7 +5111,10 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "doctor",
+          "series",
+          "v2.media"
         ],
         "pass2Cast": "story text | listing: Scream of the Shalka (Richard E. Grant 9th Doctor) | level 3 | name counts (>=8) in the story text",
         "sceneAnalysis": "story level (scene not located)",

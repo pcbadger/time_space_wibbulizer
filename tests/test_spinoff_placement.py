@@ -74,7 +74,7 @@ check("Memory Tardis: Yaz's story is ten years after her last appearance (Tsuran
 rows = list(csv.DictReader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "parked_spinoffs_v1.csv"), encoding="utf-8")))
 parked = {r["beat id"] for r in rows if r["decision"] == "parked"}
 flag = {i for i, b in B.items() if b["v2"].get("parked")}
-check("Parked list matches the parked flag in the data", parked == flag and len(parked) == 45,   # Rivers of Light, Dead Rising, Never Alone and Suspicious Minds unparked and dated by The Dude, 24 Dec 2026
+check("Parked list matches the parked flag in the data", parked == flag and len(parked) == 44,   # The Unknown, Rivers of Light, Dead Rising, Never Alone and Suspicious Minds unparked and dated by The Dude, 24 Dec 2026
        "%d" % len(parked))
 check("Parked: all ten Rose Tyler and 24 Bernice Summerfield beats, none of the River Song TV episodes", sum(1 for i in parked if B[i]["v2"].get("masterGroup") == "Rose Tyler") == 10
       and sum(1 for i in parked if B[i]["v2"].get("masterGroup") == "Bernice Summerfield") == 24 and not any(i in parked for i in ("231b2", "232a", "273a1", "273b")))

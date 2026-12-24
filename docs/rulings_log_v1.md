@@ -147,3 +147,7 @@ Third Doctor, UNIT era with Liz Shaw: 1970. No longer parked. Script: `docs/rese
 ## 24 December 2026, 21:43: more duplicates and River Song
 
 One entry per story for Breadcrumbs, Davarrk's Experiment, A Yuletide Tale and The Feast of the Stone; Faithful Friends is two parts with a Doctor; The Last Resort is only the Eighth Doctor novel. Expiry Dating stays as four scenes. Dead Rising is on the Vrexel colony, Never Alone is 1970, Suspicious Minds is at Madame Tussauds in the mid-2000s, Peepshow is on Inter Minor (still undated). Script: `docs/research/duplicates_and_river_v1.py`.
+
+## 24 December 2026, 21:49: Shalka and The Unknown
+
+Scream of the Shalka is one entry, under Shalka Doctor. The Unknown is in Earth's solar system in the 2300s. Script: `docs/research/shalka_and_unknown_v1.py`.
