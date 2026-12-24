@@ -163,3 +163,7 @@ The Way Forward, The Potential Daleks (a box set title), the prose copy of Searc
 ## 24 December 2026, 22:22: written-in places checked
 
 The 58 entries with a place written in but not confirmed were checked. Results, and the entries left for a ruling, are in `docs/research/written_places_v1.csv`. Script: `docs/research/written_places_v1.py`.
+
+## 24 December 2026, 22:39: twelve entries retired
+
+Three Bernice Summerfield stories filed under a Doctor (four entries), four scenes that are not in their story, and four repeats. Script: `docs/research/written_places_retired_v1.py`.
