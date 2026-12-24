@@ -21145,10 +21145,10 @@
       "id": "P31-0738",
       "era": "Short story • Annual 2012",
       "title": "Amy's Escapade - Rory's Adventure",
-      "location": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
+      "location": "Spaceport One (alien planet)",
       "year": 1886.0,
       "yearLabel": "886 to 2886 (midpoint)",
-      "y": -3.77,
+      "y": 12.18,
       "transit": "vortex",
       "category": "short",
       "doctor": "11th Doctor",
@@ -21157,7 +21157,6 @@
       "flags": [
         "short",
         "transit-default-unverified",
-        "placeholder-location",
         "date-assumed"
       ],
       "v2": {
@@ -21170,18 +21169,19 @@
           "P31-0738",
           "P31-0739"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 886 CE to 2886 CE, assumed: after The Terrible Lizards.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) and TARDIS.wiki (rated none); no page found: not in the dump, and TARDIS.wiki has no page with a setting under the usual title suffixes for this medium (its MediaWiki API reports those titles missing or the setting field empty); the stored value was not changed. Step: sweep (looked).",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: Spaceport One, an alien planet.",
         "yearBeforeCorrection": "~-139999283 (inferred, not a story date)",
         "yearFrom": 886,
         "yearTo": 2886,
         "datePrecision": "range",
+        "locationBeforeCorrection": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
         "corrected": [
           "title",
           "v2.dateRating",
@@ -21199,12 +21199,19 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 298,
         "timelineIndex": 12,
         "btId": "BT-005765",
@@ -21870,10 +21877,10 @@
       "doctor": "11th Doctor",
       "era": "Untelevised • A Good Man Goes to War",
       "title": "A Good Man Goes to War",
-      "location": "Earth — Deep Space / Caribbean (~1700ish)",
+      "location": "Deep Space — Avery's spaceship",
       "year": 1699.5,
       "yearLabel": "1699 to 1700 (midpoint)",
-      "y": 6.21,
+      "y": 12.45,
       "transit": "vortex",
       "companions": "Rory Williams",
       "event": "[📜] Untelevised pickup: recruits Captain Henry Avery & his son",
@@ -21897,8 +21904,8 @@
           "UNTEL-11-JUD",
           "UNTEL-11-SIL"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat UNTEL-11-AVERY",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "notes": "4 JSON beats for this story; values from the first",
@@ -21909,6 +21916,9 @@
         "datePrecision": "range",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (earth-period). 1699 CE to 1700 CE, assumed: Captain Avery's time.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: the Doctor picks up the pirates from The Curse of the Black Spot.",
+        "locationBeforeCorrection": "Earth — Deep Space / Caribbean (~1700ish)",
         "corrected": [
           "v2.media",
           "title",
@@ -21925,7 +21935,15 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
@@ -21938,9 +21956,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 309,
       "storyId": "DW-04477"
@@ -21950,7 +21966,7 @@
       "doctor": "11th Doctor",
       "era": "Untelevised • A Good Man Goes to War",
       "title": "A Good Man Goes to War",
-      "location": "Earth — Subterranean Silurian Enclave (21st Century?)",
+      "location": "Earth — Subterranean Silurian Enclave (21st Century)",
       "year": 2055.5,
       "yearLabel": "2011 to 2100 (midpoint)",
       "y": 6.45,
@@ -21969,8 +21985,8 @@
         "sourceIds": [
           "UNTEL-11-SIL"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat UNTEL-11-SIL",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "masterRow": "Eleventh Doctor #263",
@@ -21982,6 +21998,9 @@
         "datePrecision": "range",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (earth-period). 2011 CE to 2100 CE, assumed: 21st century.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: the Silurians are collected in the 21st century: only Vastra is awake in 1888.",
+        "locationBeforeCorrection": "Earth — Subterranean Silurian Enclave (21st Century?)",
         "corrected": [
           "title",
           "v2.sceneLabel",
@@ -21996,7 +22015,14 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -22010,9 +22036,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Silurians",
       "mainlineOrder": 310,
@@ -22023,10 +22047,10 @@
       "doctor": "11th Doctor",
       "era": "Untelevised • A Good Man Goes to War",
       "title": "A Good Man Goes to War",
-      "location": "Deep Space — Shadow Proclamation? (21st Century?)",
+      "location": "Deep Space — Shadow Proclamation",
       "year": 2582.0,
       "yearLabel": "2432 to 2732 (midpoint)",
-      "y": 11.88,
+      "y": 12.36,
       "transit": "vortex",
       "companions": "Rory Williams, Madame Vastra, Jenny Flint",
       "event": "[📜] Untelevised pickup: recruits Judoon platoon",
@@ -22040,8 +22064,8 @@
         "sourceIds": [
           "UNTEL-11-JUD"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat UNTEL-11-JUD",
+        "locationStatus": "ruling",
+        "locationSource": "Judoon and Susan (The Dude, 24 Dec 2026, 21:04)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "masterRow": "Eleventh Doctor #263",
@@ -22053,6 +22077,9 @@
         "datePrecision": "range",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: owner ruling (colony). Human space, no date in any source: owner default range, moved two years later for each beat so they do not stack. The earlier value is kept in the before-correction field.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: the Judoon are picked up from the Shadow Proclamation, in alien space.",
+        "locationBeforeCorrection": "Deep Space — Shadow Proclamation? (21st Century?)",
         "corrected": [
           "title",
           "v2.sceneLabel",
@@ -22066,7 +22093,18 @@
           "v2.yearTo",
           "v2.datePrecision",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -22080,9 +22118,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Judoon",
       "mainlineOrder": 311,
@@ -29626,10 +29662,10 @@
       "id": "CM01-0412",
       "era": "Comic • IDW mini-series",
       "title": "Assimilation2",
-      "location": "Naia VII (planet; Tardis Wiki planet list, owner-authoritative)",
+      "location": "Naia VII, Star Trek universe (parallel universe)",
       "year": 2267.0,
       "yearLabel": "~2267 CE (matched from JSON beat MD-4-COM-ASSIM; not verified)",
-      "y": 12.1,
+      "y": -0.51,
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
@@ -29638,7 +29674,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "placeholder-location",
         "year-placeholder",
         "planet-page-lead",
         "planet-page-authoritative"
@@ -29652,11 +29687,22 @@
         "sourceIds": [
           "CM01-0412"
         ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass CM01-0412",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers (The Dude, 24 Dec 2026, 18:34)",
         "dateStatus": "matched: title+media",
         "dateSource": "JSON beat MD-4-COM-ASSIM",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: set in the Star Trek universe, so parallel.",
+        "locationBeforeCorrection": "Naia VII (planet; Tardis Wiki planet list, owner-authoritative)",
         "corrected": [
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
+          "location",
+          "v2.locationBeforeCorrection",
           "y"
         ],
         "pass2Cast": "fan wiki | listing: Assimilation² (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3851304; match: doctor+title+media",
@@ -29675,9 +29721,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
       "monsters": "Cybermen; Cyberleader; Judoon",
@@ -33905,67 +33949,6 @@
       "storyId": "DW-04611"
     },
     {
-      "id": "SHORT-11-AOTDP",
-      "doctor": "11th Doctor",
-      "era": "Nu-Who • S7 Short",
-      "title": "Asylum of the Daleks Prequel",
-      "location": "Planet Skaro — Hooded Messenger",
-      "year": 2012.66,
-      "yearLabel": "Sept 2012 CE (Prequel)",
-      "y": 12.337,
-      "transit": "vortex",
-      "companions": "Solo",
-      "event": "[🎬] Asylum of the Daleks Prequel Mini-Episode",
-      "note": "A hooded messenger summons the Doctor to Skaro to rescue Darla von Karlsen's daughter.",
-      "category": "mini",
-      "flags": [
-        "mini"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
-      "v2": {
-        "masterRow": "Eleventh Doctor #407",
-        "masterGroup": "Eleventh Doctor",
-        "masterOrder": 407,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "SHORT-11-AOTDP"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat SHORT-11-AOTDP",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat SHORT-11-AOTDP",
-        "placeRating": "low",
-        "placeRatingReview": "23 Dec 2026: rated low on provenance (The Dude, 17:58): the stored place (Planet Skaro — Hooded Messenger) comes from the original dataset (JSON beat SHORT-11-AOTDP); no source found contradicts it; unknown meant unchecked, not wrong; stored value not changed.",
-        "dateRating": "low",
-        "dateRatingReview": "23 Dec 2026: rated low on provenance (The Dude, 17:58): the stored date (Sept 2012 CE (Prequel)) comes from the original dataset (JSON beat SHORT-11-AOTDP); no source found contradicts it; unknown meant unchecked, not wrong; stored value not changed.",
-        "corrected": [
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "monstersBasis": "whole story; page: none; text: none | Chas row, filled by Clive; Chas to double-check",
-        "datePrecision": "month",
-        "dateOffsetDerived": false,
-        "placement": "deliberate",
-        "timelineBase": 476,
-        "timelineIndex": 12,
-        "btId": "BT-005923",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "monsters": "Daleks",
-      "mainlineOrder": 476,
-      "storyId": "DW-04612"
-    },
-    {
       "id": "NOV-11-NSA14",
       "doctor": "11th Doctor",
       "era": "Novel • BBC NSA #50 (11th #14)",
@@ -34023,7 +34006,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 477,
+        "timelineBase": 476,
         "timelineIndex": 12,
         "btId": "BT-002181",
         "classes": {
@@ -34033,7 +34016,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 477,
+      "mainlineOrder": 476,
       "storyId": "DW-01382"
     },
     {
@@ -34105,7 +34088,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 478,
+        "timelineBase": 477,
         "timelineIndex": 12,
         "btId": "BT-005924",
         "classes": {
@@ -34115,7 +34098,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 478,
+      "mainlineOrder": 477,
       "storyId": "DW-04613"
     },
     {
@@ -34164,7 +34147,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 479,
+        "timelineBase": 478,
         "timelineIndex": 12,
         "btId": "BT-005925",
         "classes": {
@@ -34174,7 +34157,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 479,
+      "mainlineOrder": 478,
       "storyId": "DW-04614"
     },
     {
@@ -34236,7 +34219,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 480,
+        "timelineBase": 479,
         "timelineIndex": 12,
         "btId": "BT-005926",
         "classes": {
@@ -34246,7 +34229,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 480,
+      "mainlineOrder": 479,
       "storyId": "DW-04615"
     },
     {
@@ -34312,7 +34295,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 481,
+        "timelineBase": 480,
         "timelineIndex": 12,
         "btId": "BT-005927",
         "classes": {
@@ -34322,7 +34305,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 481,
+      "mainlineOrder": 480,
       "storyId": "DW-04616"
     },
     {
@@ -34376,7 +34359,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 482,
+        "timelineBase": 481,
         "timelineIndex": 12,
         "btId": "BT-005928",
         "classes": {
@@ -34388,7 +34371,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 482,
+      "mainlineOrder": 481,
       "storyId": "DW-04617"
     },
     {
@@ -34454,7 +34437,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 483,
+        "timelineBase": 482,
         "timelineIndex": 12,
         "btId": "BT-005929",
         "classes": {
@@ -34464,7 +34447,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 483,
+      "mainlineOrder": 482,
       "storyId": "DW-04618"
     },
     {
@@ -34517,7 +34500,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 484,
+        "timelineBase": 483,
         "timelineIndex": 12,
         "btId": "BT-005930",
         "classes": {
@@ -34529,7 +34512,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 484,
+      "mainlineOrder": 483,
       "storyId": "DW-04619"
     },
     {
@@ -34600,7 +34583,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 485,
+        "timelineBase": 484,
         "timelineIndex": 12,
         "btId": "BT-001258",
         "classes": {
@@ -34610,7 +34593,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 485,
+      "mainlineOrder": 484,
       "storyId": "DW-00631"
     },
     {
@@ -34656,7 +34639,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 486,
+        "timelineBase": 485,
         "timelineIndex": 12,
         "btId": "BT-005931",
         "classes": {
@@ -34669,7 +34652,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 486,
+      "mainlineOrder": 485,
       "storyId": "DW-04620"
     },
     {
@@ -34741,7 +34724,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 487,
+        "timelineBase": 486,
         "timelineIndex": 12,
         "btId": "BT-005932",
         "classes": {
@@ -34751,7 +34734,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 487,
+      "mainlineOrder": 486,
       "storyId": "DW-04621"
     },
     {
@@ -34803,7 +34786,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 488,
+        "timelineBase": 487,
         "timelineIndex": 12,
         "btId": "BT-005933",
         "classes": {
@@ -34813,7 +34796,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 488,
+      "mainlineOrder": 487,
       "storyId": "DW-04622"
     },
     {
@@ -34866,7 +34849,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 489,
+        "timelineBase": 488,
         "timelineIndex": 12,
         "btId": "BT-005934",
         "classes": {
@@ -34876,7 +34859,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 489,
+      "mainlineOrder": 488,
       "storyId": "DW-04623"
     },
     {
@@ -34942,7 +34925,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 490,
+        "timelineBase": 489,
         "timelineIndex": 12,
         "btId": "BT-005935",
         "classes": {
@@ -34956,7 +34939,7 @@
       },
       "event": "The Eleventh Doctor adventure that inspired the book Summer Falls",
       "note": "A real adventure, never shown. The book Summer Falls (BT-005936) is fiction in the Doctor's universe, inspired by it (The Dude, 24 Dec 2026).",
-      "mainlineOrder": 490,
+      "mainlineOrder": 489,
       "storyId": "DW-04624"
     },
     {
@@ -35018,7 +35001,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 491,
+        "timelineBase": 490,
         "timelineIndex": 12,
         "btId": "BT-005937",
         "classes": {
@@ -35030,7 +35013,7 @@
       },
       "friends": "River Song",
       "monsters": "Silurians; Zygons; Weeping Angels",
-      "mainlineOrder": 491,
+      "mainlineOrder": 490,
       "storyId": "DW-04625"
     },
     {
@@ -35087,7 +35070,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 492,
+        "timelineBase": 491,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005938",
@@ -35098,7 +35081,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 492,
+      "mainlineOrder": 491,
       "storyId": "DW-04626"
     },
     {
@@ -35146,7 +35129,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 493,
+        "timelineBase": 492,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005939",
@@ -35157,7 +35140,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 493,
+      "mainlineOrder": 492,
       "storyId": "DW-04626"
     },
     {
@@ -35205,7 +35188,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 494,
+        "timelineBase": 493,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005940",
@@ -35216,7 +35199,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 494,
+      "mainlineOrder": 493,
       "storyId": "DW-04626"
     },
     {
@@ -35264,7 +35247,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 495,
+        "timelineBase": 494,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005941",
@@ -35275,7 +35258,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 495,
+      "mainlineOrder": 494,
       "storyId": "DW-04626"
     },
     {
@@ -35323,7 +35306,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 496,
+        "timelineBase": 495,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005942",
@@ -35334,7 +35317,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 496,
+      "mainlineOrder": 495,
       "storyId": "DW-04626"
     },
     {
@@ -35415,7 +35398,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 497,
+        "timelineBase": 496,
         "timelineIndex": 12,
         "btId": "BT-005943",
         "classes": {
@@ -35425,7 +35408,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 497,
+      "mainlineOrder": 496,
       "storyId": "DW-04627"
     },
     {
@@ -35459,7 +35442,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 499,
+        "timelineBase": 498,
         "timelineIndex": 12,
         "btId": "BT-005944",
         "classes": {
@@ -35473,7 +35456,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 499,
+      "mainlineOrder": 498,
       "storyId": "DW-04628"
     },
     {
@@ -35525,7 +35508,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 500,
+        "timelineBase": 499,
         "timelineIndex": 12,
         "btId": "BT-005945",
         "classes": {
@@ -35538,7 +35521,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 500,
+      "mainlineOrder": 499,
       "storyId": "DW-04629"
     },
     {
@@ -35591,7 +35574,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 501,
+        "timelineBase": 500,
         "timelineIndex": 12,
         "btId": "BT-005946",
         "classes": {
@@ -35602,7 +35585,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 501,
+      "mainlineOrder": 500,
       "storyId": "DW-04630"
     },
     {
@@ -35670,7 +35653,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 502,
+        "timelineBase": 501,
         "timelineIndex": 12,
         "btId": "BT-005947",
         "classes": {
@@ -35681,7 +35664,7 @@
         }
       },
       "friends": "Amy Pond",
-      "mainlineOrder": 502,
+      "mainlineOrder": 501,
       "storyId": "DW-04631"
     },
     {
@@ -35753,7 +35736,7 @@
         "monstersBasis": "whole story; page: Summer Wholiday (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 503,
+        "timelineBase": 502,
         "timelineIndex": 12,
         "btId": "BT-005948",
         "classes": {
@@ -35765,7 +35748,7 @@
       },
       "friends": "Amy Pond; River Song; Rory Williams",
       "monsters": "Silurians",
-      "mainlineOrder": 503,
+      "mainlineOrder": 502,
       "storyId": "DW-04632"
     },
     {
@@ -35837,7 +35820,7 @@
         "monstersBasis": "whole story; page: Timeliney Wimey (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 504,
+        "timelineBase": 503,
         "timelineIndex": 12,
         "btId": "BT-005949",
         "classes": {
@@ -35849,7 +35832,7 @@
       },
       "friends": "River Song",
       "monsters": "Judoon",
-      "mainlineOrder": 504,
+      "mainlineOrder": 503,
       "storyId": "DW-04633"
     },
     {
@@ -35921,7 +35904,7 @@
         "monstersBasis": "whole story; page: No Win, No Fez (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 505,
+        "timelineBase": 504,
         "timelineIndex": 12,
         "btId": "BT-005950",
         "classes": {
@@ -35933,7 +35916,7 @@
       },
       "friends": "River Song",
       "monsters": "Time Lords; Judoon",
-      "mainlineOrder": 505,
+      "mainlineOrder": 504,
       "storyId": "DW-04634"
     },
     {
@@ -35986,7 +35969,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 506,
+        "timelineBase": 505,
         "timelineIndex": 12,
         "btId": "BT-005951",
         "classes": {
@@ -35999,7 +35982,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 506,
+      "mainlineOrder": 505,
       "storyId": "DW-04635"
     },
     {
@@ -36052,7 +36035,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 507,
+        "timelineBase": 506,
         "timelineIndex": 12,
         "btId": "BT-005952",
         "classes": {
@@ -36065,7 +36048,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 507,
+      "mainlineOrder": 506,
       "storyId": "DW-04636"
     },
     {
@@ -36136,7 +36119,7 @@
         "monstersBasis": "whole story; page: Time Spill on Aisle 5 (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 508,
+        "timelineBase": 507,
         "timelineIndex": 12,
         "btId": "BT-005953",
         "classes": {
@@ -36147,7 +36130,7 @@
         }
       },
       "monsters": "Silurians; Judoon",
-      "mainlineOrder": 508,
+      "mainlineOrder": 507,
       "storyId": "DW-04637"
     },
     {
@@ -36156,8 +36139,8 @@
       "title": "Prequel to Asylum of the Daleks",
       "doctor": "11th Doctor",
       "category": "mini",
-      "location": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
-      "y": -3.77,
+      "location": "Café, England",
+      "y": 3.64,
       "year": 1962.5,
       "yearLabel": "1962.5 (set in a dream: date of the previous story, Bus Replacement TARDIS; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "inferred",
@@ -36172,26 +36155,35 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "ruling",
+        "locationSource": "Minis and cafe (The Dude, 24 Dec 2026, 18:22)",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: Prequel to Asylum of the Daleks (webcast) (wiki dump) | level 4 | category tag ['dream', 'tardis']; Tardis-categories-20261214131025-part01.xml rev 3829458; match: doctor+title",
         "notes": "wiki page \"Prequel to Asylum of the Daleks (webcast)\" (Tardis-categories-20261214131025-part01.xml rev 3829458); infobox doctor: Eleventh Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Prequel to Asylum of the Daleks (webcast) has no setting field in the infobox and TARDIS.wiki gave no setting for this title, so there was nothing to compare; the stored value was not changed. Step: sweep (looked).",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: set in an English cafe.",
+        "locationBeforeCorrection": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
         "corrected": [
           "category",
           "flags",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection",
+          "flags",
+          "event"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Prequel to Asylum of the Daleks (webcast); text: none | Chas row, filled by Clive; Chas to double-check",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 509,
+        "placement": "deliberate",
+        "timelineBase": 508,
         "timelineIndex": 12,
         "btId": "BT-005954",
         "classes": {
@@ -36203,8 +36195,9 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "event": "[🎬] Asylum of the Daleks Prequel Mini-Episode",
       "monsters": "Daleks",
-      "mainlineOrder": 509,
+      "mainlineOrder": 508,
       "storyId": "DW-04638"
     },
     {
@@ -36279,7 +36272,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 510,
+        "timelineBase": 509,
         "timelineIndex": 12,
         "btId": "BT-004749",
         "classes": {
@@ -36290,7 +36283,7 @@
         }
       },
       "monsters": "Daleks; Sontarans; Zygons",
-      "mainlineOrder": 510,
+      "mainlineOrder": 509,
       "storyId": "DW-03591"
     },
     {
@@ -36343,7 +36336,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 511,
+        "timelineBase": 510,
         "timelineIndex": 12,
         "btId": "BT-005955",
         "classes": {
@@ -36354,7 +36347,7 @@
         }
       },
       "monsters": "The Silence",
-      "mainlineOrder": 511,
+      "mainlineOrder": 510,
       "storyId": "DW-04639"
     },
     {
@@ -36415,7 +36408,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 512,
+        "timelineBase": 511,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005956",
@@ -36427,7 +36420,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 512,
+      "mainlineOrder": 511,
       "storyId": "DW-04640"
     },
     {
@@ -36490,7 +36483,7 @@
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 513,
+        "timelineBase": 512,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005957",
@@ -36502,7 +36495,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 513,
+      "mainlineOrder": 512,
       "storyId": "DW-04640"
     },
     {
@@ -36557,7 +36550,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 514,
+        "timelineBase": 513,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005958",
@@ -36569,7 +36562,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 514,
+      "mainlineOrder": 513,
       "storyId": "DW-04640"
     },
     {
@@ -36626,7 +36619,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 515,
+        "timelineBase": 514,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005959",
@@ -36637,7 +36630,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 515,
+      "mainlineOrder": 514,
       "storyId": "DW-04641"
     },
     {
@@ -36685,7 +36678,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 516,
+        "timelineBase": 515,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005960",
@@ -36696,7 +36689,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 516,
+      "mainlineOrder": 515,
       "storyId": "DW-04641"
     },
     {
@@ -36744,7 +36737,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 517,
+        "timelineBase": 516,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005961",
@@ -36755,7 +36748,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 517,
+      "mainlineOrder": 516,
       "storyId": "DW-04641"
     },
     {
@@ -36804,7 +36797,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 518,
+        "timelineBase": 517,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005962",
@@ -36816,7 +36809,7 @@
         }
       },
       "monsters": "Silurians",
-      "mainlineOrder": 518,
+      "mainlineOrder": 517,
       "storyId": "DW-04641"
     },
     {
@@ -36858,7 +36851,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 519,
+        "timelineBase": 518,
         "timelineIndex": 12,
         "btId": "BT-005963",
         "classes": {
@@ -36873,7 +36866,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 519,
+      "mainlineOrder": 518,
       "storyId": "DW-04642"
     },
     {
@@ -36915,7 +36908,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 520,
+        "timelineBase": 519,
         "timelineIndex": 12,
         "btId": "BT-005964",
         "classes": {
@@ -36930,7 +36923,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 520,
+      "mainlineOrder": 519,
       "storyId": "DW-04643"
     },
     {
@@ -36988,7 +36981,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 521,
+        "timelineBase": 520,
         "timelineIndex": 12,
         "btId": "BT-005965",
         "classes": {
@@ -37002,7 +36995,7 @@
       },
       "friends": "Amy Pond; Rory Williams",
       "monsters": "Cybermen; The Silence",
-      "mainlineOrder": 521,
+      "mainlineOrder": 520,
       "storyId": "DW-04644"
     },
     {
@@ -37072,7 +37065,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 522,
+        "timelineBase": 521,
         "timelineIndex": 12,
         "btId": "BT-005966",
         "classes": {
@@ -37083,7 +37076,7 @@
         }
       },
       "friends": "Amy Pond",
-      "mainlineOrder": 522,
+      "mainlineOrder": 521,
       "storyId": "DW-04645"
     },
     {
@@ -37153,7 +37146,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 523,
+        "timelineBase": 522,
         "timelineIndex": 12,
         "btId": "BT-005967",
         "classes": {
@@ -37164,7 +37157,7 @@
         }
       },
       "friends": "Rory Williams",
-      "mainlineOrder": 523,
+      "mainlineOrder": 522,
       "storyId": "DW-04646"
     },
     {
@@ -37213,7 +37206,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 524,
+        "timelineBase": 523,
         "timelineIndex": 12,
         "btId": "BT-005968",
         "classes": {
@@ -37226,7 +37219,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 524,
+      "mainlineOrder": 523,
       "storyId": "DW-04647"
     },
     {
@@ -37266,7 +37259,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 525,
+        "timelineBase": 524,
         "timelineIndex": 12,
         "btId": "BT-001162",
         "classes": {
@@ -37280,7 +37273,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 525,
+      "mainlineOrder": 524,
       "storyId": "DW-00561"
     },
     {
@@ -37333,7 +37326,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 526,
+        "timelineBase": 525,
         "timelineIndex": 12,
         "btId": "BT-005969",
         "classes": {
@@ -37346,7 +37339,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Amy Pond",
-      "mainlineOrder": 526,
+      "mainlineOrder": 525,
       "storyId": "DW-04648"
     },
     {
@@ -37416,7 +37409,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 527,
+        "timelineBase": 526,
         "timelineIndex": 12,
         "btId": "BT-005970",
         "classes": {
@@ -37427,7 +37420,7 @@
         }
       },
       "friends": "Amy Pond",
-      "mainlineOrder": 527,
+      "mainlineOrder": 526,
       "storyId": "DW-04649"
     },
     {
@@ -37476,7 +37469,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 528,
+        "timelineBase": 527,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005971",
@@ -37487,7 +37480,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 528,
+      "mainlineOrder": 527,
       "storyId": "DW-04650"
     },
     {
@@ -37542,7 +37535,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 529,
+        "timelineBase": 528,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005972",
@@ -37553,7 +37546,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 529,
+      "mainlineOrder": 528,
       "storyId": "DW-04651"
     },
     {
@@ -37602,7 +37595,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 530,
+        "timelineBase": 529,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005973",
@@ -37613,7 +37606,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 530,
+      "mainlineOrder": 529,
       "storyId": "DW-04651"
     },
     {
@@ -37661,7 +37654,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 531,
+        "timelineBase": 530,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005974",
@@ -37672,7 +37665,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 531,
+      "mainlineOrder": 530,
       "storyId": "DW-04651"
     },
     {
@@ -37750,7 +37743,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 532,
+        "timelineBase": 531,
         "timelineIndex": 12,
         "btId": "BT-004903",
         "classes": {
@@ -37760,7 +37753,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 532,
+      "mainlineOrder": 531,
       "storyId": "DW-03717"
     },
     {
@@ -37829,7 +37822,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 533,
+        "timelineBase": 532,
         "timelineIndex": 12,
         "btId": "BT-005975",
         "classes": {
@@ -37839,7 +37832,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 533,
+      "mainlineOrder": 532,
       "storyId": "DW-04652"
     },
     {
@@ -37904,7 +37897,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 534,
+        "timelineBase": 533,
         "timelineIndex": 12,
         "btId": "BT-005976",
         "classes": {
@@ -37914,7 +37907,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 534,
+      "mainlineOrder": 533,
       "storyId": "DW-04653"
     },
     {
@@ -37970,7 +37963,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 535,
+        "timelineBase": 534,
         "timelineIndex": 12,
         "btId": "BT-005977",
         "classes": {
@@ -37984,7 +37977,7 @@
       },
       "friends": "Amy Pond; Rory Williams",
       "monsters": "Time Lords",
-      "mainlineOrder": 535,
+      "mainlineOrder": 534,
       "storyId": "DW-04654"
     },
     {
@@ -38054,7 +38047,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 536,
+        "timelineBase": 535,
         "timelineIndex": 12,
         "btId": "BT-005978",
         "classes": {
@@ -38065,7 +38058,7 @@
         }
       },
       "friends": "Rory Williams; Strax",
-      "mainlineOrder": 536,
+      "mainlineOrder": 535,
       "storyId": "DW-04655"
     },
     {
@@ -38135,7 +38128,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 537,
+        "timelineBase": 536,
         "timelineIndex": 12,
         "btId": "BT-005979",
         "classes": {
@@ -38146,7 +38139,7 @@
         }
       },
       "friends": "Amy Pond; Rory Williams; Strax",
-      "mainlineOrder": 537,
+      "mainlineOrder": 536,
       "storyId": "DW-04656"
     },
     {
@@ -38216,7 +38209,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 538,
+        "timelineBase": 537,
         "timelineIndex": 12,
         "btId": "BT-005980",
         "classes": {
@@ -38227,7 +38220,7 @@
         }
       },
       "friends": "Amy Pond",
-      "mainlineOrder": 538,
+      "mainlineOrder": 537,
       "storyId": "DW-04657"
     },
     {
@@ -38293,7 +38286,7 @@
           "v2.castSource"
         ],
         "placement": "default",
-        "timelineBase": 539,
+        "timelineBase": 538,
         "timelineIndex": 12,
         "btId": "BT-007565",
         "classes": {
@@ -38304,7 +38297,7 @@
         }
       },
       "event": "The Doctor collects Guy Fawkes on 5 November",
-      "mainlineOrder": 539,
+      "mainlineOrder": 538,
       "storyId": "DW-04657"
     },
     {
@@ -38377,7 +38370,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 540,
+        "timelineBase": 539,
         "timelineIndex": 12,
         "btId": "BT-005981",
         "classes": {
@@ -38388,7 +38381,7 @@
         }
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 540,
+      "mainlineOrder": 539,
       "storyId": "DW-04658"
     },
     {
@@ -38456,7 +38449,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 541,
+        "timelineBase": 540,
         "timelineIndex": 12,
         "btId": "BT-005982",
         "classes": {
@@ -38467,7 +38460,7 @@
         }
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 541,
+      "mainlineOrder": 540,
       "storyId": "DW-04659"
     },
     {
@@ -38535,7 +38528,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 542,
+        "timelineBase": 541,
         "timelineIndex": 12,
         "btId": "BT-005983",
         "classes": {
@@ -38546,7 +38539,7 @@
         }
       },
       "friends": "Amy Pond; Rory Williams",
-      "mainlineOrder": 542,
+      "mainlineOrder": 541,
       "storyId": "DW-04660"
     },
     {
@@ -38604,7 +38597,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 543,
+        "timelineBase": 542,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005984",
@@ -38616,7 +38609,7 @@
         }
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 543,
+      "mainlineOrder": 542,
       "storyId": "DW-04661"
     },
     {
@@ -38665,7 +38658,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 544,
+        "timelineBase": 543,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005985",
@@ -38676,7 +38669,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 544,
+      "mainlineOrder": 543,
       "storyId": "DW-04661"
     },
     {
@@ -38724,7 +38717,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 545,
+        "timelineBase": 544,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005986",
@@ -38735,7 +38728,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 545,
+      "mainlineOrder": 544,
       "storyId": "DW-04661"
     },
     {
@@ -38784,7 +38777,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 546,
+        "timelineBase": 545,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-005987",
@@ -38795,7 +38788,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 546,
+      "mainlineOrder": 545,
       "storyId": "DW-04661"
     },
     {
@@ -38866,7 +38859,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 547,
+        "timelineBase": 546,
         "timelineIndex": 12,
         "btId": "BT-000293",
         "classes": {
@@ -38877,7 +38870,7 @@
         }
       },
       "friends": "Clara Oswald; River Song",
-      "mainlineOrder": 547,
+      "mainlineOrder": 546,
       "storyId": "DW-00105"
     },
     {
@@ -38933,7 +38926,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 548,
+        "timelineBase": 547,
         "timelineIndex": 12,
         "btId": "BT-004473",
         "classes": {
@@ -38947,7 +38940,7 @@
       },
       "friends": "Amy Pond",
       "monsters": "Sontarans",
-      "mainlineOrder": 548,
+      "mainlineOrder": 547,
       "storyId": "DW-03372"
     },
     {
@@ -38998,7 +38991,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 549,
+        "timelineBase": 548,
         "timelineIndex": 12,
         "btId": "BT-005988",
         "classes": {
@@ -39010,7 +39003,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 549,
+      "mainlineOrder": 548,
       "storyId": "DW-04662"
     },
     {
@@ -39064,7 +39057,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 550,
+        "timelineBase": 549,
         "timelineIndex": 12,
         "btId": "BT-005989",
         "classes": {
@@ -39076,7 +39069,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 550,
+      "mainlineOrder": 549,
       "storyId": "DW-04663"
     },
     {
@@ -39120,7 +39113,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 551,
+        "timelineBase": 550,
         "timelineIndex": 12,
         "btId": "BT-005990",
         "classes": {
@@ -39134,7 +39127,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 551,
+      "mainlineOrder": 550,
       "storyId": "DW-04664"
     },
     {
@@ -39189,7 +39182,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 552,
+        "timelineBase": 551,
         "timelineIndex": 12,
         "btId": "BT-005991",
         "classes": {
@@ -39202,7 +39195,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Silurians",
-      "mainlineOrder": 552,
+      "mainlineOrder": 551,
       "storyId": "DW-04665"
     },
     {
@@ -39264,7 +39257,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 553,
+        "timelineBase": 552,
         "timelineIndex": 12,
         "btId": "BT-005992",
         "classes": {
@@ -39274,7 +39267,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 553,
+      "mainlineOrder": 552,
       "storyId": "DW-04666"
     },
     {
@@ -39341,7 +39334,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 554,
+        "timelineBase": 553,
         "timelineIndex": 12,
         "btId": "BT-005993",
         "classes": {
@@ -39351,7 +39344,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 554,
+      "mainlineOrder": 553,
       "storyId": "DW-04667"
     },
     {
@@ -39406,7 +39399,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 555,
+        "timelineBase": 554,
         "timelineIndex": 12,
         "btId": "BT-005994",
         "classes": {
@@ -39418,7 +39411,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 555,
+      "mainlineOrder": 554,
       "storyId": "DW-04668"
     },
     {
@@ -39460,7 +39453,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 556,
+        "timelineBase": 555,
         "timelineIndex": 12,
         "btId": "BT-005995",
         "classes": {
@@ -39475,7 +39468,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 556,
+      "mainlineOrder": 555,
       "storyId": "DW-04669"
     },
     {
@@ -39541,7 +39534,7 @@
         "monstersBasis": "whole story; page: The Winter's Tale (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 557,
+        "timelineBase": 556,
         "timelineIndex": 12,
         "btId": "BT-005996",
         "classes": {
@@ -39552,7 +39545,7 @@
         }
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 557,
+      "mainlineOrder": 556,
       "storyId": "DW-04670"
     },
     {
@@ -39617,7 +39610,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 558,
+        "timelineBase": 557,
         "timelineIndex": 12,
         "btId": "BT-005997",
         "classes": {
@@ -39627,7 +39620,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 558,
+      "mainlineOrder": 557,
       "storyId": "DW-04671"
     },
     {
@@ -39678,7 +39671,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 559,
+        "timelineBase": 558,
         "timelineIndex": 12,
         "btId": "BT-005998",
         "classes": {
@@ -39689,7 +39682,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 559,
+      "mainlineOrder": 558,
       "storyId": "DW-04672"
     },
     {
@@ -39762,7 +39755,7 @@
         "monstersBasis": "whole story; page: The Mist of Sorrow (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 560,
+        "timelineBase": 559,
         "timelineIndex": 12,
         "btId": "BT-005999",
         "classes": {
@@ -39773,7 +39766,7 @@
         }
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 560,
+      "mainlineOrder": 559,
       "storyId": "DW-04673"
     },
     {
@@ -39814,7 +39807,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 561,
+        "timelineBase": 560,
         "timelineIndex": 12,
         "btId": "BT-006000",
         "classes": {
@@ -39828,7 +39821,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 561,
+      "mainlineOrder": 560,
       "storyId": "DW-04674"
     },
     {
@@ -39899,7 +39892,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 562,
+        "timelineBase": 561,
         "timelineIndex": 12,
         "btId": "BT-006001",
         "classes": {
@@ -39909,7 +39902,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 562,
+      "mainlineOrder": 561,
       "storyId": "DW-04675"
     },
     {
@@ -39981,7 +39974,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 563,
+        "timelineBase": 562,
         "timelineIndex": 12,
         "btId": "BT-006002",
         "classes": {
@@ -39991,7 +39984,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 563,
+      "mainlineOrder": 562,
       "storyId": "DW-04676"
     },
     {
@@ -40058,7 +40051,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 564,
+        "timelineBase": 563,
         "timelineIndex": 12,
         "btId": "BT-006003",
         "classes": {
@@ -40068,7 +40061,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 564,
+      "mainlineOrder": 563,
       "storyId": "DW-04677"
     },
     {
@@ -40117,7 +40110,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 565,
+        "timelineBase": 564,
         "timelineIndex": 12,
         "btId": "BT-006004",
         "classes": {
@@ -40129,7 +40122,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 565,
+      "mainlineOrder": 564,
       "storyId": "DW-04678"
     },
     {
@@ -40196,7 +40189,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 566,
+        "timelineBase": 565,
         "timelineIndex": 12,
         "btId": "BT-006005",
         "classes": {
@@ -40206,7 +40199,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 566,
+      "mainlineOrder": 565,
       "storyId": "DW-04679"
     },
     {
@@ -40268,7 +40261,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 567,
+        "timelineBase": 566,
         "timelineIndex": 12,
         "btId": "BT-006006",
         "classes": {
@@ -40280,7 +40273,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 567,
+      "mainlineOrder": 566,
       "storyId": "DW-04680"
     },
     {
@@ -40346,7 +40339,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 568,
+        "timelineBase": 567,
         "timelineIndex": 12,
         "btId": "BT-006007",
         "classes": {
@@ -40358,7 +40351,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 568,
+      "mainlineOrder": 567,
       "storyId": "DW-04681"
     },
     {
@@ -40399,7 +40392,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 569,
+        "timelineBase": 568,
         "timelineIndex": 12,
         "btId": "BT-006008",
         "classes": {
@@ -40413,7 +40406,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 569,
+      "mainlineOrder": 568,
       "storyId": "DW-04682"
     },
     {
@@ -40481,7 +40474,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 570,
+        "timelineBase": 569,
         "timelineIndex": 12,
         "btId": "BT-006009",
         "classes": {
@@ -40491,7 +40484,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 570,
+      "mainlineOrder": 569,
       "storyId": "DW-04683"
     },
     {
@@ -40564,7 +40557,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 571,
+        "timelineBase": 570,
         "timelineIndex": 12,
         "btId": "BT-006010",
         "classes": {
@@ -40574,7 +40567,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 571,
+      "mainlineOrder": 570,
       "storyId": "DW-04684"
     },
     {
@@ -40647,7 +40640,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 572,
+        "timelineBase": 571,
         "timelineIndex": 12,
         "btId": "BT-006011",
         "classes": {
@@ -40657,7 +40650,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 572,
+      "mainlineOrder": 571,
       "storyId": "DW-04685"
     },
     {
@@ -40704,7 +40697,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 573,
+        "timelineBase": 572,
         "timelineIndex": 12,
         "btId": "BT-006012",
         "classes": {
@@ -40716,7 +40709,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 573,
+      "mainlineOrder": 572,
       "storyId": "DW-04686"
     },
     {
@@ -40778,7 +40771,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 574,
+        "timelineBase": 573,
         "timelineIndex": 12,
         "btId": "BT-006013",
         "classes": {
@@ -40790,7 +40783,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 574,
+      "mainlineOrder": 573,
       "storyId": "DW-04687"
     },
     {
@@ -40841,7 +40834,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 575,
+        "timelineBase": 574,
         "timelineIndex": 12,
         "btId": "BT-006014",
         "classes": {
@@ -40853,7 +40846,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 575,
+      "mainlineOrder": 574,
       "storyId": "DW-04688"
     },
     {
@@ -40926,7 +40919,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 576,
+        "timelineBase": 575,
         "timelineIndex": 12,
         "btId": "BT-006015",
         "classes": {
@@ -40936,7 +40929,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 576,
+      "mainlineOrder": 575,
       "storyId": "DW-04689"
     },
     {
@@ -40976,7 +40969,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 577,
+        "timelineBase": 576,
         "timelineIndex": 12,
         "btId": "BT-006016",
         "classes": {
@@ -40991,7 +40984,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 577,
+      "mainlineOrder": 576,
       "storyId": "DW-04690"
     },
     {
@@ -41045,7 +41038,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 578,
+        "timelineBase": 577,
         "timelineIndex": 12,
         "btId": "BT-006017",
         "classes": {
@@ -41057,7 +41050,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 578,
+      "mainlineOrder": 577,
       "storyId": "DW-04691"
     },
     {
@@ -41112,7 +41105,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 579,
+        "timelineBase": 578,
         "timelineIndex": 12,
         "btId": "BT-006018",
         "classes": {
@@ -41124,7 +41117,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 579,
+      "mainlineOrder": 578,
       "storyId": "DW-04692"
     },
     {
@@ -41197,7 +41190,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 580,
+        "timelineBase": 579,
         "timelineIndex": 12,
         "btId": "BT-006019",
         "classes": {
@@ -41207,7 +41200,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 580,
+      "mainlineOrder": 579,
       "storyId": "DW-04693"
     },
     {
@@ -41274,7 +41267,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 581,
+        "timelineBase": 580,
         "timelineIndex": 12,
         "btId": "BT-006020",
         "classes": {
@@ -41284,7 +41277,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 581,
+      "mainlineOrder": 580,
       "storyId": "DW-04694"
     },
     {
@@ -41351,7 +41344,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 582,
+        "timelineBase": 581,
         "timelineIndex": 12,
         "btId": "BT-006021",
         "classes": {
@@ -41361,7 +41354,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 582,
+      "mainlineOrder": 581,
       "storyId": "DW-04695"
     },
     {
@@ -41428,7 +41421,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 583,
+        "timelineBase": 582,
         "timelineIndex": 12,
         "btId": "BT-006022",
         "classes": {
@@ -41438,7 +41431,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 583,
+      "mainlineOrder": 582,
       "storyId": "DW-04696"
     },
     {
@@ -41486,7 +41479,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 584,
+        "timelineBase": 583,
         "timelineIndex": 12,
         "btId": "BT-006023",
         "classes": {
@@ -41499,7 +41492,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen; Sontarans",
-      "mainlineOrder": 584,
+      "mainlineOrder": 583,
       "storyId": "DW-04697"
     },
     {
@@ -41561,7 +41554,7 @@
         "monstersBasis": "whole story; page: Father of the Daleks (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 585,
+        "timelineBase": 584,
         "timelineIndex": 12,
         "btId": "BT-006024",
         "classes": {
@@ -41575,7 +41568,7 @@
       },
       "foes": "Davros",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 585,
+      "mainlineOrder": 584,
       "storyId": "DW-04698"
     },
     {
@@ -41647,7 +41640,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 586,
+        "timelineBase": 585,
         "timelineIndex": 12,
         "btId": "BT-004468",
         "classes": {
@@ -41657,7 +41650,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 586,
+      "mainlineOrder": 585,
       "storyId": "DW-03371"
     },
     {
@@ -41709,7 +41702,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 587,
+        "timelineBase": 586,
         "timelineIndex": 12,
         "btId": "BT-006025",
         "classes": {
@@ -41723,7 +41716,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'ruling' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 587,
+      "mainlineOrder": 586,
       "storyId": "DW-04699"
     },
     {
@@ -41768,7 +41761,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 588,
+        "timelineBase": 587,
         "timelineIndex": 12,
         "btId": "BT-006026",
         "classes": {
@@ -41782,7 +41775,7 @@
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 588,
+      "mainlineOrder": 587,
       "storyId": "DW-04700"
     },
     {
@@ -41841,7 +41834,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 589,
+        "timelineBase": 588,
         "timelineIndex": 12,
         "btId": "BT-004829",
         "classes": {
@@ -41853,7 +41846,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 589,
+      "mainlineOrder": 588,
       "storyId": "DW-03665"
     },
     {
@@ -41912,7 +41905,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 590,
+        "timelineBase": 589,
         "timelineIndex": 12,
         "btId": "BT-005196",
         "classes": {
@@ -41924,7 +41917,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 590,
+      "mainlineOrder": 589,
       "storyId": "DW-03974"
     },
     {
@@ -41990,7 +41983,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 591,
+        "timelineBase": 590,
         "timelineIndex": 12,
         "btId": "BT-006027",
         "classes": {
@@ -42001,7 +41994,7 @@
         }
       },
       "monsters": "Vampires",
-      "mainlineOrder": 591,
+      "mainlineOrder": 590,
       "storyId": "DW-04701"
     },
     {
@@ -42059,7 +42052,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 592,
+        "timelineBase": 591,
         "timelineIndex": 12,
         "btId": "BT-006028",
         "classes": {
@@ -42070,7 +42063,7 @@
         }
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 592,
+      "mainlineOrder": 591,
       "storyId": "DW-04702"
     },
     {
@@ -42128,7 +42121,7 @@
           "flags"
         ],
         "placement": "default",
-        "timelineBase": 593,
+        "timelineBase": 592,
         "timelineIndex": 12,
         "btId": "BT-007566",
         "classes": {
@@ -42139,7 +42132,7 @@
         }
       },
       "event": "The Angel visits the museum and the memorial",
-      "mainlineOrder": 593,
+      "mainlineOrder": 592,
       "storyId": "DW-04702"
     },
     {
@@ -42191,7 +42184,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 594,
+        "timelineBase": 593,
         "timelineIndex": 12,
         "btId": "BT-006029",
         "classes": {
@@ -42201,7 +42194,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 594,
+      "mainlineOrder": 593,
       "storyId": "DW-04703"
     },
     {
@@ -42251,7 +42244,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 595,
+        "timelineBase": 594,
         "timelineIndex": 12,
         "btId": "BT-006030",
         "classes": {
@@ -42261,7 +42254,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 595,
+      "mainlineOrder": 594,
       "storyId": "DW-04704"
     },
     {
@@ -42316,7 +42309,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 596,
+        "timelineBase": 595,
         "timelineIndex": 12,
         "btId": "BT-006031",
         "classes": {
@@ -42326,7 +42319,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 596,
+      "mainlineOrder": 595,
       "storyId": "DW-04705"
     },
     {
@@ -42384,7 +42377,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 597,
+        "timelineBase": 596,
         "timelineIndex": 12,
         "btId": "BT-006032",
         "classes": {
@@ -42395,7 +42388,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 597,
+      "mainlineOrder": 596,
       "storyId": "DW-04706"
     },
     {
@@ -42461,7 +42454,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 598,
+        "timelineBase": 597,
         "timelineIndex": 12,
         "btId": "BT-002775",
         "classes": {
@@ -42471,7 +42464,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 598,
+      "mainlineOrder": 597,
       "storyId": "DW-01876"
     },
     {
@@ -42514,7 +42507,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 599,
+        "timelineBase": 598,
         "timelineIndex": 12,
         "btId": "BT-002776",
         "classes": {
@@ -42528,7 +42521,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 599,
+      "mainlineOrder": 598,
       "storyId": "DW-01876"
     },
     {
@@ -42599,7 +42592,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 600,
+        "timelineBase": 599,
         "timelineIndex": 12,
         "btId": "BT-006033",
         "classes": {
@@ -42609,7 +42602,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 600,
+      "mainlineOrder": 599,
       "storyId": "DW-04707"
     },
     {
@@ -42682,7 +42675,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 601,
+        "timelineBase": 600,
         "timelineIndex": 12,
         "btId": "BT-000622",
         "classes": {
@@ -42692,7 +42685,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 601,
+      "mainlineOrder": 600,
       "storyId": "DW-00265"
     },
     {
@@ -42757,7 +42750,7 @@
         "monstersBasis": "story level (scene not located); page: Regeneration Impossible (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 602,
+        "timelineBase": 601,
         "timelineIndex": 12,
         "btId": "BT-006034",
         "classes": {
@@ -42770,7 +42763,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Vampires",
-      "mainlineOrder": 602,
+      "mainlineOrder": 601,
       "storyId": "DW-04708"
     },
     {
@@ -42814,7 +42807,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 603,
+        "timelineBase": 602,
         "timelineIndex": 12,
         "btId": "BT-006035",
         "classes": {
@@ -42829,7 +42822,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Vampires",
-      "mainlineOrder": 603,
+      "mainlineOrder": 602,
       "storyId": "DW-04708"
     },
     {
@@ -42882,7 +42875,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 604,
+        "timelineBase": 603,
         "timelineIndex": 12,
         "btId": "BT-006037",
         "classes": {
@@ -42892,7 +42885,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 604,
+      "mainlineOrder": 603,
       "storyId": "DW-04709"
     },
     {
@@ -42942,7 +42935,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 605,
+        "timelineBase": 604,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006038",
@@ -42954,7 +42947,7 @@
         }
       },
       "foes": "The Great Intelligence",
-      "mainlineOrder": 605,
+      "mainlineOrder": 604,
       "storyId": "DW-04710"
     },
     {
@@ -42993,7 +42986,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 606,
+        "timelineBase": 605,
         "timelineIndex": 12,
         "btId": "BT-006039",
         "classes": {
@@ -43007,7 +43000,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 606,
+      "mainlineOrder": 605,
       "storyId": "DW-04711"
     },
     {
@@ -43048,7 +43041,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 607,
+        "timelineBase": 606,
         "timelineIndex": 12,
         "btId": "BT-006040",
         "classes": {
@@ -43062,7 +43055,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 607,
+      "mainlineOrder": 606,
       "storyId": "DW-04712"
     },
     {
@@ -43114,7 +43107,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 608,
+        "timelineBase": 607,
         "timelineIndex": 12,
         "btId": "BT-006041",
         "classes": {
@@ -43124,7 +43117,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 608,
+      "mainlineOrder": 607,
       "storyId": "DW-04713"
     },
     {
@@ -43175,7 +43168,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 609,
+        "timelineBase": 608,
         "timelineIndex": 12,
         "btId": "BT-006042",
         "classes": {
@@ -43186,7 +43179,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 609,
+      "mainlineOrder": 608,
       "storyId": "DW-04714"
     },
     {
@@ -43257,7 +43250,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 610,
+        "timelineBase": 609,
         "timelineIndex": 12,
         "btId": "BT-006043",
         "classes": {
@@ -43267,7 +43260,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 610,
+      "mainlineOrder": 609,
       "storyId": "DW-04715"
     },
     {
@@ -43308,7 +43301,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 611,
+        "timelineBase": 610,
         "timelineIndex": 12,
         "btId": "BT-006044",
         "classes": {
@@ -43323,7 +43316,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 611,
+      "mainlineOrder": 610,
       "storyId": "DW-04716"
     },
     {
@@ -43390,7 +43383,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 612,
+        "timelineBase": 611,
         "timelineIndex": 12,
         "btId": "BT-006045",
         "classes": {
@@ -43400,7 +43393,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 612,
+      "mainlineOrder": 611,
       "storyId": "DW-04717"
     },
     {
@@ -43464,7 +43457,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 613,
+        "timelineBase": 612,
         "timelineIndex": 12,
         "btId": "BT-006046",
         "classes": {
@@ -43474,7 +43467,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 613,
+      "mainlineOrder": 612,
       "storyId": "DW-04718"
     },
     {
@@ -43533,7 +43526,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 614,
+        "timelineBase": 613,
         "timelineIndex": 12,
         "btId": "BT-007567",
         "classes": {
@@ -43544,7 +43537,7 @@
         }
       },
       "event": "A rift links to jailed Galois; another Doctor lands here",
-      "mainlineOrder": 614,
+      "mainlineOrder": 613,
       "storyId": "DW-04718"
     },
     {
@@ -43607,7 +43600,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 615,
+        "timelineBase": 614,
         "timelineIndex": 12,
         "btId": "BT-006047",
         "classes": {
@@ -43619,7 +43612,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 615,
+      "mainlineOrder": 614,
       "storyId": "DW-04719"
     },
     {
@@ -43692,7 +43685,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 616,
+        "timelineBase": 615,
         "timelineIndex": 12,
         "btId": "BT-006048",
         "classes": {
@@ -43702,7 +43695,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 616,
+      "mainlineOrder": 615,
       "storyId": "DW-04720"
     },
     {
@@ -43776,7 +43769,7 @@
         "monstersBasis": "whole story; page: Broken Hearts (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 617,
+        "timelineBase": 616,
         "timelineIndex": 12,
         "btId": "BT-006049",
         "classes": {
@@ -43787,7 +43780,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 617,
+      "mainlineOrder": 616,
       "storyId": "DW-04721"
     },
     {
@@ -43843,7 +43836,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 618,
+        "timelineBase": 617,
         "timelineIndex": 12,
         "btId": "BT-006050",
         "classes": {
@@ -43856,7 +43849,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "foes": "Clara Oswald",
-      "mainlineOrder": 618,
+      "mainlineOrder": 617,
       "storyId": "DW-04722"
     },
     {
@@ -43898,7 +43891,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 619,
+        "timelineBase": 618,
         "timelineIndex": 12,
         "btId": "BT-006051",
         "classes": {
@@ -43913,7 +43906,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 619,
+      "mainlineOrder": 618,
       "storyId": "DW-04723"
     },
     {
@@ -43987,7 +43980,7 @@
         "monstersBasis": "whole story; page: Sins of the Flesh (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 620,
+        "timelineBase": 619,
         "timelineIndex": 12,
         "btId": "BT-006052",
         "classes": {
@@ -43998,7 +43991,7 @@
         }
       },
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 620,
+      "mainlineOrder": 619,
       "storyId": "DW-04724"
     },
     {
@@ -44061,7 +44054,7 @@
         "monstersBasis": "whole story; page: Didn't You Kill My Mother? (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 621,
+        "timelineBase": 620,
         "timelineIndex": 12,
         "btId": "BT-006053",
         "classes": {
@@ -44074,7 +44067,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 621,
+      "mainlineOrder": 620,
       "storyId": "DW-04725"
     },
     {
@@ -44143,7 +44136,7 @@
         "monstersBasis": "whole story; page: Daleks Victorious (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 622,
+        "timelineBase": 621,
         "timelineIndex": 12,
         "btId": "BT-006054",
         "classes": {
@@ -44154,7 +44147,7 @@
         }
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 622,
+      "mainlineOrder": 621,
       "storyId": "DW-04726"
     },
     {
@@ -44195,7 +44188,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 623,
+        "timelineBase": 622,
         "timelineIndex": 12,
         "btId": "BT-006055",
         "classes": {
@@ -44210,7 +44203,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 623,
+      "mainlineOrder": 622,
       "storyId": "DW-04727"
     },
     {
@@ -44273,7 +44266,7 @@
         "monstersBasis": "whole story; page: Victory of the Doctor (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 624,
+        "timelineBase": 623,
         "timelineIndex": 12,
         "btId": "BT-006057",
         "classes": {
@@ -44286,7 +44279,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 624,
+      "mainlineOrder": 623,
       "storyId": "DW-04728"
     },
     {
@@ -44356,7 +44349,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 625,
+        "timelineBase": 624,
         "timelineIndex": 12,
         "btId": "BT-006056",
         "classes": {
@@ -44366,7 +44359,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 625,
+      "mainlineOrder": 624,
       "storyId": "DW-04727"
     },
     {
@@ -44408,7 +44401,7 @@
         ],
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 626,
+        "timelineBase": 625,
         "timelineIndex": 12,
         "btId": "BT-006058",
         "classes": {
@@ -44422,7 +44415,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 626,
+      "mainlineOrder": 625,
       "storyId": "DW-04728"
     },
     {
@@ -44476,7 +44469,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 627,
+        "timelineBase": 626,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006059",
@@ -44487,7 +44480,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 627,
+      "mainlineOrder": 626,
       "storyId": "DW-04729"
     },
     {
@@ -44535,7 +44528,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 628,
+        "timelineBase": 627,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006060",
@@ -44546,7 +44539,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 628,
+      "mainlineOrder": 627,
       "storyId": "DW-04729"
     },
     {
@@ -44600,7 +44593,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 629,
+        "timelineBase": 628,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006061",
@@ -44611,7 +44604,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 629,
+      "mainlineOrder": 628,
       "storyId": "DW-04730"
     },
     {
@@ -44685,7 +44678,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 630,
+        "timelineBase": 629,
         "timelineIndex": 12,
         "btId": "BT-006062",
         "classes": {
@@ -44696,7 +44689,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 630,
+      "mainlineOrder": 629,
       "storyId": "DW-04731"
     },
     {
@@ -44762,7 +44755,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 631,
+        "timelineBase": 630,
         "timelineIndex": 12,
         "btId": "BT-006063",
         "classes": {
@@ -44772,7 +44765,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 631,
+      "mainlineOrder": 630,
       "storyId": "DW-04732"
     },
     {
@@ -44833,7 +44826,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 632,
+        "timelineBase": 631,
         "timelineIndex": 12,
         "btId": "BT-006064",
         "classes": {
@@ -44846,7 +44839,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 632,
+      "mainlineOrder": 631,
       "storyId": "DW-04733"
     },
     {
@@ -44919,7 +44912,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 633,
+        "timelineBase": 632,
         "timelineIndex": 12,
         "btId": "BT-006065",
         "classes": {
@@ -44930,7 +44923,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 633,
+      "mainlineOrder": 632,
       "storyId": "DW-04734"
     },
     {
@@ -44981,7 +44974,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 634,
+        "timelineBase": 633,
         "timelineIndex": 12,
         "btId": "BT-006066",
         "classes": {
@@ -44994,7 +44987,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 634,
+      "mainlineOrder": 633,
       "storyId": "DW-04735"
     },
     {
@@ -45067,7 +45060,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 635,
+        "timelineBase": 634,
         "timelineIndex": 12,
         "btId": "BT-006067",
         "classes": {
@@ -45078,7 +45071,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 635,
+      "mainlineOrder": 634,
       "storyId": "DW-04736"
     },
     {
@@ -45135,7 +45128,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 636,
+        "timelineBase": 635,
         "timelineIndex": 12,
         "btId": "BT-000389",
         "classes": {
@@ -45149,7 +45142,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 636,
+      "mainlineOrder": 635,
       "storyId": "DW-00157"
     },
     {
@@ -45200,7 +45193,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 637,
+        "timelineBase": 636,
         "timelineIndex": 12,
         "btId": "BT-006068",
         "classes": {
@@ -45211,7 +45204,7 @@
         }
       },
       "friends": "Amy Pond; Clara Oswald",
-      "mainlineOrder": 637,
+      "mainlineOrder": 636,
       "storyId": "DW-04737"
     },
     {
@@ -45260,7 +45253,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 638,
+        "timelineBase": 637,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006069",
@@ -45271,7 +45264,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 638,
+      "mainlineOrder": 637,
       "storyId": "DW-04738"
     },
     {
@@ -45326,7 +45319,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 639,
+        "timelineBase": 638,
         "timelineIndex": 12,
         "btId": "BT-006070",
         "classes": {
@@ -45340,7 +45333,7 @@
       },
       "friends": "Clara Oswald; Madame Vastra; River Song; Strax",
       "foes": "The Great Intelligence",
-      "mainlineOrder": 639,
+      "mainlineOrder": 638,
       "storyId": "DW-04739"
     },
     {
@@ -45399,7 +45392,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 640,
+        "timelineBase": 639,
         "timelineIndex": 12,
         "btId": "BT-006071",
         "classes": {
@@ -45410,7 +45403,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 640,
+      "mainlineOrder": 639,
       "storyId": "DW-04740"
     },
     {
@@ -45463,7 +45456,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 641,
+        "timelineBase": 640,
         "timelineIndex": 12,
         "btId": "BT-006072",
         "classes": {
@@ -45473,7 +45466,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 641,
+      "mainlineOrder": 640,
       "storyId": "DW-04741"
     },
     {
@@ -45530,7 +45523,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 642,
+        "timelineBase": 641,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006073",
@@ -45542,7 +45535,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 642,
+      "mainlineOrder": 641,
       "storyId": "DW-04742"
     },
     {
@@ -45591,7 +45584,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 643,
+        "timelineBase": 642,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006074",
@@ -45603,7 +45596,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 643,
+      "mainlineOrder": 642,
       "storyId": "DW-04742"
     },
     {
@@ -45652,7 +45645,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 644,
+        "timelineBase": 643,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006075",
@@ -45664,7 +45657,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 644,
+      "mainlineOrder": 643,
       "storyId": "DW-04742"
     },
     {
@@ -45713,7 +45706,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 645,
+        "timelineBase": 644,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006076",
@@ -45725,7 +45718,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 645,
+      "mainlineOrder": 644,
       "storyId": "DW-04742"
     },
     {
@@ -45795,7 +45788,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 646,
+        "timelineBase": 645,
         "timelineIndex": 12,
         "btId": "BT-006077",
         "classes": {
@@ -45806,7 +45799,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 646,
+      "mainlineOrder": 645,
       "storyId": "DW-04743"
     },
     {
@@ -45861,7 +45854,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 647,
+        "timelineBase": 646,
         "timelineIndex": 12,
         "btId": "BT-006078",
         "classes": {
@@ -45874,7 +45867,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 647,
+      "mainlineOrder": 646,
       "storyId": "DW-04744"
     },
     {
@@ -45942,7 +45935,7 @@
         "unknownLocationProxy": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 648,
+        "timelineBase": 647,
         "timelineIndex": 12,
         "btId": "BT-001716",
         "classes": {
@@ -45953,7 +45946,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 648,
+      "mainlineOrder": 647,
       "storyId": "DW-01007"
     },
     {
@@ -46021,7 +46014,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 649,
+        "timelineBase": 648,
         "timelineIndex": 12,
         "btId": "BT-006079",
         "classes": {
@@ -46032,7 +46025,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 649,
+      "mainlineOrder": 648,
       "storyId": "DW-04745"
     },
     {
@@ -46088,7 +46081,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 650,
+        "timelineBase": 649,
         "timelineIndex": 12,
         "btId": "BT-006080",
         "classes": {
@@ -46101,7 +46094,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 650,
+      "mainlineOrder": 649,
       "storyId": "DW-04746"
     },
     {
@@ -46155,7 +46148,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 651,
+        "timelineBase": 650,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006081",
@@ -46166,7 +46159,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 651,
+      "mainlineOrder": 650,
       "storyId": "DW-04747"
     },
     {
@@ -46217,7 +46210,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 652,
+        "timelineBase": 651,
         "timelineIndex": 12,
         "btId": "BT-006082",
         "classes": {
@@ -46228,7 +46221,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 652,
+      "mainlineOrder": 651,
       "storyId": "DW-04748"
     },
     {
@@ -46264,7 +46257,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 653,
+        "timelineBase": 652,
         "timelineIndex": 12,
         "btId": "BT-006083",
         "classes": {
@@ -46281,7 +46274,7 @@
       "friends": "Clara Oswald",
       "foes": "The Master / Missy",
       "monsters": "Judoon",
-      "mainlineOrder": 653,
+      "mainlineOrder": 652,
       "storyId": "DW-04749"
     },
     {
@@ -46323,7 +46316,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 654,
+        "timelineBase": 653,
         "timelineIndex": 12,
         "btId": "BT-000341",
         "classes": {
@@ -46337,7 +46330,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 654,
+      "mainlineOrder": 653,
       "storyId": "DW-00137"
     },
     {
@@ -46387,7 +46380,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 655,
+        "timelineBase": 654,
         "timelineIndex": 12,
         "btId": "BT-006084",
         "classes": {
@@ -46400,7 +46393,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 655,
+      "mainlineOrder": 654,
       "storyId": "DW-04750"
     },
     {
@@ -46466,7 +46459,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 656,
+        "timelineBase": 655,
         "timelineIndex": 12,
         "btId": "BT-006085",
         "classes": {
@@ -46479,7 +46472,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 656,
+      "mainlineOrder": 655,
       "storyId": "DW-04751"
     },
     {
@@ -46524,7 +46517,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 657,
+        "timelineBase": 656,
         "timelineIndex": 12,
         "btId": "BT-006086",
         "classes": {
@@ -46539,7 +46532,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 657,
+      "mainlineOrder": 656,
       "storyId": "DW-04752"
     },
     {
@@ -46602,7 +46595,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 658,
+        "timelineBase": 657,
         "timelineIndex": 12,
         "btId": "BT-006087",
         "classes": {
@@ -46615,7 +46608,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 658,
+      "mainlineOrder": 657,
       "storyId": "DW-04753"
     },
     {
@@ -46689,7 +46682,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 659,
+        "timelineBase": 658,
         "timelineIndex": 12,
         "btId": "BT-006088",
         "classes": {
@@ -46700,7 +46693,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 659,
+      "mainlineOrder": 658,
       "storyId": "DW-04754"
     },
     {
@@ -46761,7 +46754,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 660,
+        "timelineBase": 659,
         "timelineIndex": 12,
         "btId": "BT-006089",
         "classes": {
@@ -46774,7 +46767,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 660,
+      "mainlineOrder": 659,
       "storyId": "DW-04755"
     },
     {
@@ -46842,7 +46835,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 661,
+        "timelineBase": 660,
         "timelineIndex": 12,
         "btId": "BT-006090",
         "classes": {
@@ -46853,7 +46846,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 661,
+      "mainlineOrder": 660,
       "storyId": "DW-04756"
     },
     {
@@ -46926,7 +46919,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 662,
+        "timelineBase": 661,
         "timelineIndex": 12,
         "btId": "BT-006091",
         "classes": {
@@ -46937,7 +46930,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 662,
+      "mainlineOrder": 661,
       "storyId": "DW-04757"
     },
     {
@@ -47019,7 +47012,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 663,
+        "timelineBase": 662,
         "timelineIndex": 12,
         "btId": "BT-006092",
         "classes": {
@@ -47029,7 +47022,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 663,
+      "mainlineOrder": 662,
       "storyId": "DW-04758"
     },
     {
@@ -47095,7 +47088,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 664,
+        "timelineBase": 663,
         "timelineIndex": 12,
         "btId": "BT-006093",
         "classes": {
@@ -47106,7 +47099,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 664,
+      "mainlineOrder": 663,
       "storyId": "DW-04759"
     },
     {
@@ -47156,7 +47149,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 665,
+        "timelineBase": 664,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006094",
@@ -47168,7 +47161,7 @@
         }
       },
       "friends": "Clara Oswald; Madame Vastra; Strax",
-      "mainlineOrder": 665,
+      "mainlineOrder": 664,
       "storyId": "DW-04760"
     },
     {
@@ -47222,7 +47215,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 666,
+        "timelineBase": 665,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006095",
@@ -47233,7 +47226,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 666,
+      "mainlineOrder": 665,
       "storyId": "DW-04761"
     },
     {
@@ -47293,7 +47286,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 667,
+        "timelineBase": 666,
         "timelineIndex": 12,
         "btId": "BT-006096",
         "classes": {
@@ -47304,7 +47297,7 @@
         }
       },
       "friends": "Madame Vastra",
-      "mainlineOrder": 667,
+      "mainlineOrder": 666,
       "storyId": "DW-04762"
     },
     {
@@ -47376,7 +47369,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 668,
+        "timelineBase": 667,
         "timelineIndex": 12,
         "btId": "BT-006097",
         "classes": {
@@ -47386,7 +47379,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 668,
+      "mainlineOrder": 667,
       "storyId": "DW-04763"
     },
     {
@@ -47459,7 +47452,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 669,
+        "timelineBase": 668,
         "timelineIndex": 12,
         "btId": "BT-006098",
         "classes": {
@@ -47470,7 +47463,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 669,
+      "mainlineOrder": 668,
       "storyId": "DW-04764"
     },
     {
@@ -47519,7 +47512,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 670,
+        "timelineBase": 669,
         "timelineIndex": 12,
         "btId": "BT-006099",
         "classes": {
@@ -47532,7 +47525,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 670,
+      "mainlineOrder": 669,
       "storyId": "DW-04765"
     },
     {
@@ -47592,7 +47585,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 671,
+        "timelineBase": 670,
         "timelineIndex": 12,
         "btId": "BT-006100",
         "classes": {
@@ -47602,7 +47595,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 671,
+      "mainlineOrder": 670,
       "storyId": "DW-04766"
     },
     {
@@ -47670,7 +47663,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 672,
+        "timelineBase": 671,
         "timelineIndex": 12,
         "btId": "BT-006105",
         "classes": {
@@ -47681,7 +47674,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 672,
+      "mainlineOrder": 671,
       "storyId": "DW-04768"
     },
     {
@@ -47755,7 +47748,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 673,
+        "timelineBase": 672,
         "timelineIndex": 12,
         "btId": "BT-006106",
         "classes": {
@@ -47766,7 +47759,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 673,
+      "mainlineOrder": 672,
       "storyId": "DW-04769"
     },
     {
@@ -47840,7 +47833,7 @@
         "monstersBasis": "whole story; page: The Birthday Boy (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 674,
+        "timelineBase": 673,
         "timelineIndex": 12,
         "btId": "BT-006107",
         "classes": {
@@ -47852,7 +47845,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Cybermen; Ice Warriors; Silurians; Zygons",
-      "mainlineOrder": 674,
+      "mainlineOrder": 673,
       "storyId": "DW-04770"
     },
     {
@@ -47903,7 +47896,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 675,
+        "timelineBase": 674,
         "timelineIndex": 12,
         "btId": "BT-006108",
         "classes": {
@@ -47914,7 +47907,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 675,
+      "mainlineOrder": 674,
       "storyId": "DW-04771"
     },
     {
@@ -47977,7 +47970,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 676,
+        "timelineBase": 675,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000024",
@@ -47991,7 +47984,7 @@
       "friends": "Clara Oswald; Madame Vastra",
       "foes": "The Great Intelligence",
       "monsters": "Daleks",
-      "mainlineOrder": 676,
+      "mainlineOrder": 675,
       "storyId": "DW-00009"
     },
     {
@@ -48068,7 +48061,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 677,
+        "timelineBase": 676,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000025",
@@ -48082,7 +48075,7 @@
       "friends": "Clara Oswald; Madame Vastra",
       "foes": "The Great Intelligence",
       "monsters": "Time Lords",
-      "mainlineOrder": 677,
+      "mainlineOrder": 676,
       "storyId": "DW-00009"
     },
     {
@@ -48149,7 +48142,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 678,
+        "timelineBase": 677,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-007329",
@@ -48160,7 +48153,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 678,
+      "mainlineOrder": 677,
       "storyId": "DW-00009"
     },
     {
@@ -48212,7 +48205,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 679,
+        "timelineBase": 678,
         "timelineIndex": 12,
         "btId": "BT-006109",
         "classes": {
@@ -48222,7 +48215,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 679,
+      "mainlineOrder": 678,
       "storyId": "DW-04772"
     },
     {
@@ -48288,7 +48281,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 680,
+        "timelineBase": 679,
         "timelineIndex": 12,
         "btId": "BT-006110",
         "classes": {
@@ -48299,7 +48292,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 680,
+      "mainlineOrder": 679,
       "storyId": "DW-04773"
     },
     {
@@ -48373,7 +48366,7 @@
         "monstersBasis": "whole story; page: Rearguard (audio story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 681,
+        "timelineBase": 680,
         "timelineIndex": 12,
         "btId": "BT-006111",
         "classes": {
@@ -48384,7 +48377,7 @@
         }
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 681,
+      "mainlineOrder": 680,
       "storyId": "DW-04774"
     },
     {
@@ -48434,7 +48427,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 682,
+        "timelineBase": 681,
         "timelineIndex": 12,
         "btId": "BT-006112",
         "classes": {
@@ -48448,7 +48441,7 @@
         "placeRating": "high",
         "placeRatingBasis": "migrated from legacy locationConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 682,
+      "mainlineOrder": 681,
       "storyId": "DW-04775"
     },
     {
@@ -48492,7 +48485,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 683,
+        "timelineBase": 682,
         "timelineIndex": 12,
         "btId": "BT-006113",
         "classes": {
@@ -48506,7 +48499,7 @@
         "placeRating": "high",
         "placeRatingBasis": "migrated from legacy locationConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 683,
+      "mainlineOrder": 682,
       "storyId": "DW-04775"
     },
     {
@@ -48550,7 +48543,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 684,
+        "timelineBase": 683,
         "timelineIndex": 12,
         "btId": "BT-006114",
         "classes": {
@@ -48564,7 +48557,7 @@
         "placeRating": "high",
         "placeRatingBasis": "migrated from legacy locationConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 684,
+      "mainlineOrder": 683,
       "storyId": "DW-04775"
     },
     {
@@ -48619,7 +48612,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 685,
+        "timelineBase": 684,
         "timelineIndex": 12,
         "btId": "BT-006115",
         "classes": {
@@ -48632,7 +48625,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 685,
+      "mainlineOrder": 684,
       "storyId": "DW-04776"
     },
     {
@@ -48704,7 +48697,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 686,
+        "timelineBase": 685,
         "timelineIndex": 12,
         "btId": "BT-000720",
         "classes": {
@@ -48716,7 +48709,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 686,
+      "mainlineOrder": 685,
       "storyId": "DW-00333"
     },
     {
@@ -48766,7 +48759,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 687,
+        "timelineBase": 686,
         "timelineIndex": 12,
         "btId": "BT-006116",
         "classes": {
@@ -48776,7 +48769,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 687,
+      "mainlineOrder": 686,
       "storyId": "DW-04777"
     },
     {
@@ -48818,7 +48811,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 688,
+        "timelineBase": 687,
         "timelineIndex": 12,
         "btId": "BT-006117",
         "classes": {
@@ -48833,7 +48826,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 688,
+      "mainlineOrder": 687,
       "storyId": "DW-04778"
     },
     {
@@ -48886,7 +48879,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 689,
+        "timelineBase": 688,
         "timelineIndex": 12,
         "btId": "BT-004644",
         "classes": {
@@ -48898,7 +48891,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 689,
+      "mainlineOrder": 688,
       "storyId": "DW-03505"
     },
     {
@@ -48951,7 +48944,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 690,
+        "timelineBase": 689,
         "timelineIndex": 12,
         "btId": "BT-000116",
         "classes": {
@@ -48964,7 +48957,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 690,
+      "mainlineOrder": 689,
       "storyId": "DW-00037"
     },
     {
@@ -49023,7 +49016,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 691,
+        "timelineBase": 690,
         "timelineIndex": 12,
         "btId": "BT-006118",
         "classes": {
@@ -49035,7 +49028,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 691,
+      "mainlineOrder": 690,
       "storyId": "DW-04779"
     },
     {
@@ -49094,7 +49087,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 692,
+        "timelineBase": 691,
         "timelineIndex": 12,
         "btId": "BT-006119",
         "classes": {
@@ -49106,7 +49099,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 692,
+      "mainlineOrder": 691,
       "storyId": "DW-04780"
     },
     {
@@ -49175,7 +49168,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 693,
+        "timelineBase": 692,
         "timelineIndex": 12,
         "btId": "BT-006120",
         "classes": {
@@ -49186,7 +49179,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 693,
+      "mainlineOrder": 692,
       "storyId": "DW-04781"
     },
     {
@@ -49259,7 +49252,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 694,
+        "timelineBase": 693,
         "timelineIndex": 12,
         "btId": "BT-006121",
         "classes": {
@@ -49270,7 +49263,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 694,
+      "mainlineOrder": 693,
       "storyId": "DW-04782"
     },
     {
@@ -49336,7 +49329,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 695,
+        "timelineBase": 694,
         "timelineIndex": 12,
         "btId": "BT-006122",
         "classes": {
@@ -49347,7 +49340,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 695,
+      "mainlineOrder": 694,
       "storyId": "DW-04783"
     },
     {
@@ -49407,7 +49400,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 696,
+        "timelineBase": 695,
         "timelineIndex": 12,
         "btId": "BT-006123",
         "classes": {
@@ -49418,7 +49411,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 696,
+      "mainlineOrder": 695,
       "storyId": "DW-04784"
     },
     {
@@ -49454,7 +49447,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 697,
+        "timelineBase": 696,
         "timelineIndex": 12,
         "btId": "BT-006124",
         "classes": {
@@ -49469,7 +49462,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 697,
+      "mainlineOrder": 696,
       "storyId": "DW-04785"
     },
     {
@@ -49532,7 +49525,7 @@
         "placement": "deliberate",
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 698,
+        "timelineBase": 697,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000789",
@@ -49545,7 +49538,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Zygons",
-      "mainlineOrder": 698,
+      "mainlineOrder": 697,
       "storyId": "DW-00339"
     },
     {
@@ -49599,7 +49592,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 699,
+        "timelineBase": 698,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000790",
@@ -49612,7 +49605,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 699,
+      "mainlineOrder": 698,
       "storyId": "DW-00339"
     },
     {
@@ -49666,7 +49659,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 700,
+        "timelineBase": 699,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000791",
@@ -49679,7 +49672,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Zygons",
-      "mainlineOrder": 700,
+      "mainlineOrder": 699,
       "storyId": "DW-00339"
     },
     {
@@ -49733,7 +49726,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 701,
+        "timelineBase": 700,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000792",
@@ -49746,7 +49739,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Zygons",
-      "mainlineOrder": 701,
+      "mainlineOrder": 700,
       "storyId": "DW-00339"
     },
     {
@@ -49810,7 +49803,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 702,
+        "timelineBase": 701,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000793",
@@ -49823,7 +49816,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 702,
+      "mainlineOrder": 701,
       "storyId": "DW-00339"
     },
     {
@@ -49876,7 +49869,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 703,
+        "timelineBase": 702,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-000794",
@@ -49889,7 +49882,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Zygons",
-      "mainlineOrder": 703,
+      "mainlineOrder": 702,
       "storyId": "DW-00339"
     },
     {
@@ -49945,7 +49938,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 704,
+        "timelineBase": 703,
         "timelineIndex": 12,
         "btId": "BT-006125",
         "classes": {
@@ -49960,7 +49953,7 @@
       "friends": "River Song",
       "foes": "The Dalek Emperor",
       "monsters": "Daleks; Cybermen; Silurians; The Silence",
-      "mainlineOrder": 704,
+      "mainlineOrder": 703,
       "storyId": "DW-04786"
     },
     {
@@ -50008,7 +50001,7 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 705,
+        "timelineBase": 704,
         "timelineIndex": 12,
         "btId": "BT-006126",
         "classes": {
@@ -50023,7 +50016,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 5 split (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Cybermen; Silurians; The Silence",
-      "mainlineOrder": 705,
+      "mainlineOrder": 704,
       "storyId": "DW-04786"
     },
     {
@@ -50071,7 +50064,7 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 706,
+        "timelineBase": 705,
         "timelineIndex": 12,
         "btId": "BT-006127",
         "classes": {
@@ -50086,7 +50079,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 5 split (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Cybermen; Silurians; The Silence",
-      "mainlineOrder": 706,
+      "mainlineOrder": 705,
       "storyId": "DW-04786"
     },
     {
@@ -50157,7 +50150,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 707,
+        "timelineBase": 706,
         "timelineIndex": 12,
         "btId": "BT-006128",
         "classes": {
@@ -50167,7 +50160,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 707,
+      "mainlineOrder": 706,
       "storyId": "DW-04787"
     },
     {
@@ -50226,7 +50219,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 708,
+        "timelineBase": 707,
         "timelineIndex": 12,
         "btId": "BT-006129",
         "classes": {
@@ -50238,7 +50231,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 708,
+      "mainlineOrder": 707,
       "storyId": "DW-04788"
     },
     {
@@ -50302,7 +50295,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 709,
+        "timelineBase": 708,
         "timelineIndex": 12,
         "btId": "BT-006130",
         "classes": {
@@ -50313,7 +50306,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 709,
+      "mainlineOrder": 708,
       "storyId": "DW-04789"
     },
     {
@@ -50376,7 +50369,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 710,
+        "timelineBase": 709,
         "timelineIndex": 12,
         "btId": "BT-006131",
         "classes": {
@@ -50389,7 +50382,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 710,
+      "mainlineOrder": 709,
       "storyId": "DW-04790"
     },
     {
@@ -50463,7 +50456,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 711,
+        "timelineBase": 710,
         "timelineIndex": 12,
         "btId": "BT-006132",
         "classes": {
@@ -50474,7 +50467,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 711,
+      "mainlineOrder": 710,
       "storyId": "DW-04791"
     },
     {
@@ -50548,7 +50541,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 712,
+        "timelineBase": 711,
         "timelineIndex": 12,
         "btId": "BT-006133",
         "classes": {
@@ -50559,7 +50552,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 712,
+      "mainlineOrder": 711,
       "storyId": "DW-04792"
     },
     {
@@ -50602,7 +50595,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 713,
+        "timelineBase": 712,
         "timelineIndex": 12,
         "btId": "BT-006134",
         "classes": {
@@ -50617,7 +50610,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 713,
+      "mainlineOrder": 712,
       "storyId": "DW-04793"
     },
     {
@@ -50673,7 +50666,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 714,
+        "timelineBase": 713,
         "timelineIndex": 12,
         "btId": "BT-006135",
         "classes": {
@@ -50686,7 +50679,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 714,
+      "mainlineOrder": 713,
       "storyId": "DW-04794"
     },
     {
@@ -50741,7 +50734,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 715,
+        "timelineBase": 714,
         "timelineIndex": 12,
         "btId": "BT-006136",
         "classes": {
@@ -50754,7 +50747,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 715,
+      "mainlineOrder": 714,
       "storyId": "DW-04795"
     },
     {
@@ -50828,7 +50821,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 716,
+        "timelineBase": 715,
         "timelineIndex": 12,
         "btId": "BT-006137",
         "classes": {
@@ -50839,7 +50832,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 716,
+      "mainlineOrder": 715,
       "storyId": "DW-04796"
     },
     {
@@ -50902,7 +50895,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 717,
+        "timelineBase": 716,
         "timelineIndex": 12,
         "btId": "BT-006138",
         "classes": {
@@ -50915,7 +50908,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 717,
+      "mainlineOrder": 716,
       "storyId": "DW-04797"
     },
     {
@@ -50988,7 +50981,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 718,
+        "timelineBase": 717,
         "timelineIndex": 12,
         "btId": "BT-006139",
         "classes": {
@@ -50999,7 +50992,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 718,
+      "mainlineOrder": 717,
       "storyId": "DW-04798"
     },
     {
@@ -51054,7 +51047,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 719,
+        "timelineBase": 718,
         "timelineIndex": 12,
         "btId": "BT-006140",
         "classes": {
@@ -51067,7 +51060,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 719,
+      "mainlineOrder": 718,
       "storyId": "DW-04799"
     },
     {
@@ -51108,7 +51101,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 720,
+        "timelineBase": 719,
         "timelineIndex": 12,
         "btId": "BT-006141",
         "classes": {
@@ -51123,7 +51116,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 720,
+      "mainlineOrder": 719,
       "storyId": "DW-04800"
     },
     {
@@ -51189,7 +51182,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 721,
+        "timelineBase": 720,
         "timelineIndex": 12,
         "btId": "BT-006142",
         "classes": {
@@ -51200,7 +51193,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 721,
+      "mainlineOrder": 720,
       "storyId": "DW-04801"
     },
     {
@@ -51273,7 +51266,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 722,
+        "timelineBase": 721,
         "timelineIndex": 12,
         "btId": "BT-006143",
         "classes": {
@@ -51284,7 +51277,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 722,
+      "mainlineOrder": 721,
       "storyId": "DW-04802"
     },
     {
@@ -51356,7 +51349,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 723,
+        "timelineBase": 722,
         "timelineIndex": 12,
         "btId": "BT-006144",
         "classes": {
@@ -51367,79 +51360,8 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 723,
+      "mainlineOrder": 722,
       "storyId": "DW-04803"
-    },
-    {
-      "id": "V2-ELEVEN-0627",
-      "era": "Comic • DWA 349",
-      "title": "Robot v Robot",
-      "doctor": "11th Doctor",
-      "category": "comic",
-      "location": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
-      "y": -3.77,
-      "year": 2598.0,
-      "yearLabel": "1598 to 3598 (midpoint)",
-      "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
-      "flags": [
-        "comic",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "Eleventh Doctor #627",
-        "masterGroup": "Eleventh Doctor",
-        "masterOrder": 627,
-        "media": "Comic",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "newBeat": true,
-        "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1598 CE to 3598 CE, assumed: after Eternity Springs.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) and TARDIS.wiki (rated none); no page found: not in the dump, and TARDIS.wiki has no page with a setting under the usual title suffixes for this medium (its MediaWiki API reports those titles missing or the setting field empty); the stored value was not changed. Step: sweep (looked).",
-        "yearBeforeCorrection": "~2922 (inferred, not a story date)",
-        "yearFrom": 1598,
-        "yearTo": 3598,
-        "datePrecision": "range",
-        "corrected": [
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
-        "timelineBase": 724,
-        "timelineIndex": 12,
-        "btId": "BT-006145",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "mainlineOrder": 724,
-      "storyId": "DW-04804"
     },
     {
       "id": "CM07-0207",
@@ -51504,7 +51426,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 725,
+        "timelineBase": 723,
         "timelineIndex": 12,
         "btId": "BT-006146",
         "classes": {
@@ -51515,7 +51437,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 725,
+      "mainlineOrder": 723,
       "storyId": "DW-04805"
     },
     {
@@ -51581,7 +51503,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 726,
+        "timelineBase": 724,
         "timelineIndex": 12,
         "btId": "BT-006147",
         "classes": {
@@ -51592,7 +51514,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 726,
+      "mainlineOrder": 724,
       "storyId": "DW-04806"
     },
     {
@@ -51657,7 +51579,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 727,
+        "timelineBase": 725,
         "timelineIndex": 12,
         "btId": "BT-006148",
         "classes": {
@@ -51667,7 +51589,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 727,
+      "mainlineOrder": 725,
       "storyId": "DW-04807"
     },
     {
@@ -51734,7 +51656,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 728,
+        "timelineBase": 726,
         "timelineIndex": 12,
         "btId": "BT-006149",
         "classes": {
@@ -51745,7 +51667,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 728,
+      "mainlineOrder": 726,
       "storyId": "DW-04808"
     },
     {
@@ -51807,7 +51729,7 @@
         "monstersBasis": "whole story; page: The Blood of Azrael (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 729,
+        "timelineBase": 727,
         "timelineIndex": 12,
         "btId": "BT-006150",
         "classes": {
@@ -51821,7 +51743,7 @@
       },
       "friends": "Amy Pond; Clara Oswald",
       "monsters": "Sontarans",
-      "mainlineOrder": 729,
+      "mainlineOrder": 727,
       "storyId": "DW-04809"
     },
     {
@@ -51892,7 +51814,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 730,
+        "timelineBase": 728,
         "timelineIndex": 12,
         "btId": "BT-005419",
         "classes": {
@@ -51902,7 +51824,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 730,
+      "mainlineOrder": 728,
       "storyId": "DW-04176"
     },
     {
@@ -51961,7 +51883,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 731,
+        "timelineBase": 729,
         "timelineIndex": 12,
         "btId": "BT-005420",
         "classes": {
@@ -51973,7 +51895,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 731,
+      "mainlineOrder": 729,
       "storyId": "DW-04176"
     },
     {
@@ -52038,7 +51960,7 @@
         "placement": "deliberate",
         "mainDoctor": "11",
         "timelineStory": "screen/The Time of the Doctor",
-        "timelineBase": 732,
+        "timelineBase": 730,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006151",
@@ -52051,7 +51973,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Cybermen; Sontarans; The Silence; Weeping Angels; Time Lords",
-      "mainlineOrder": 732,
+      "mainlineOrder": 730,
       "storyId": "DW-04810"
     },
     {
@@ -52110,7 +52032,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "11",
         "timelineStory": "screen/The Time of the Doctor",
-        "timelineBase": 733,
+        "timelineBase": 731,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006152",
@@ -52123,7 +52045,7 @@
       },
       "friends": "Clara Oswald",
       "monsters": "Daleks; Cybermen; Sontarans; The Silence; Weeping Angels; Time Lords",
-      "mainlineOrder": 733,
+      "mainlineOrder": 731,
       "storyId": "DW-04810"
     },
     {
@@ -52183,7 +52105,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 734,
+        "timelineBase": 732,
         "timelineIndex": 12,
         "btId": "BT-006155",
         "classes": {
@@ -52195,7 +52117,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 734,
+      "mainlineOrder": 732,
       "storyId": "DW-04811"
     },
     {
@@ -52255,7 +52177,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 735,
+        "timelineBase": 733,
         "timelineIndex": 12,
         "btId": "BT-006156",
         "classes": {
@@ -52267,7 +52189,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 735,
+      "mainlineOrder": 733,
       "storyId": "DW-04812"
     },
     {
@@ -52328,7 +52250,7 @@
         "monstersBasis": "whole story; page: Strangers in the Outland (short story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 736,
+        "timelineBase": 734,
         "timelineIndex": 12,
         "btId": "BT-006157",
         "classes": {
@@ -52341,7 +52263,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Autons; Nestene",
-      "mainlineOrder": 736,
+      "mainlineOrder": 734,
       "storyId": "DW-04813"
     },
     {
@@ -52402,7 +52324,7 @@
         "pass6Cast": "The Mara added (whole story; page: The Dreaming (short story); text: none) | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 737,
+        "timelineBase": 735,
         "timelineIndex": 12,
         "btId": "BT-006158",
         "classes": {
@@ -52415,7 +52337,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "foes": "The Mara",
-      "mainlineOrder": 737,
+      "mainlineOrder": 735,
       "storyId": "DW-04814"
     },
     {
@@ -52488,7 +52410,7 @@
         "monstersBasis": "whole story; page: How to be a Time Lord (novel); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 738,
+        "timelineBase": 736,
         "timelineIndex": 12,
         "btId": "BT-006159",
         "classes": {
@@ -52499,7 +52421,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 738,
+      "mainlineOrder": 736,
       "storyId": "DW-04815"
     },
     {
@@ -52529,7 +52451,7 @@
         "locationSource": "Proxy from 252a2",
         "locationStatus": "inferred",
         "sceneLabel": "Phone call from Trenzalore",
-        "timelineBase": 739,
+        "timelineBase": 737,
         "dateRating": "low",
         "placeRating": "medium",
         "timelineIndex": 12,
@@ -52545,7 +52467,7 @@
       "friends": "Clara Oswald",
       "event": "The Eleventh Doctor calls Clara.",
       "note": "The phone call from Trenzalore, made near the end of The Time of the Doctor.",
-      "mainlineOrder": 739,
+      "mainlineOrder": 737,
       "storyId": "DW-04816"
     },
     {
@@ -52604,7 +52526,7 @@
         "timelineStory": "screen/The Time of the Doctor",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 740,
+        "timelineBase": 738,
         "timelineIndex": 12,
         "orderRating": "high",
         "btId": "BT-006153",
@@ -52616,7 +52538,7 @@
         }
       },
       "friends": "Clara Oswald",
-      "mainlineOrder": 740,
+      "mainlineOrder": 738,
       "storyId": "DW-04810"
     },
     {
@@ -52671,7 +52593,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 498,
+        "timelineBase": 497,
         "btId": "BT-006162",
         "classes": {
           "spinoff": false

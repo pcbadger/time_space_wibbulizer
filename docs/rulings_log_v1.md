@@ -107,3 +107,27 @@ What it changed: 56 present-day Earth beats dated by interpolation (59 first, co
 ## E. PR history (why some are closed)
 
 Merged by The Dude's authorisation: 65, 66, 69, 70, 73 (main head 92a3987). Open drafts: 61 (Giggle rebuild, not authorised), 72 (read-only broad-class report, not for merge until he says), 74 (this branch). Closed without merge: 59, 62, 63, 64, 67, 68, 71. I do not hold the reason for each closure beyond that they were superseded or abandoned; the PR threads on GitHub are the record. Treat this line as a gap to fill from the threads.
+
+## 24 December 2026, 18:22: minis and the Asylum prequel
+
+Destination: Daleks, 15 Years of the War Master! and the Asylum of the Daleks prequel are mini-episodes. The prequel is set in an English cafe. Script: `docs/research/minis_cafe_v1.py`.
+
+## 24 December 2026, 18:34 to 18:38: answers in the unknown-places sheet
+
+Ten places answered, applied at his "Yes please". Vastra is the only Silurian awake in 1888, so the Silurians of A Good Man Goes to War are collected in the 21st century; the Judoon come from the Shadow Proclamation. Script: `docs/research/sheet_answers_v1.py`.
+
+## 24 December 2026, 19:22: Redux and the Ark
+
+The Sirens of Time Redux is retired as a re-edit of The Sirens of Time. Doctor Who and the Ark goes on a space station in Earth orbit. Script: `docs/research/redux_and_ark_v1.py`.
+
+## 24 December 2026, 19:48: Robot, Beautiful Chaos, Liverpool docks
+
+Robot v Robot is retired as a duplicate of Robot vs Robot. The Stella Stora entry under Beautiful Chaos is retired. The Liverpool docks are confirmed. Script: `docs/research/robot_chaos_docks_v1.py`.
+
+## 24 December 2026, 19:59: Campaign and the Asylum prequel
+
+Campaign is dated 218 BC (Hannibal crossing the Alps). The two entries for the Asylum of the Daleks prequel are one mini-episode; the wiki title is kept. Script: `docs/research/campaign_and_prequel_v1.py`.
+
+## 24 December 2026, 21:04: Shadow Proclamation and Susan
+
+The Shadow Proclamation entry of A Good Man Goes to War is in alien space. The Message of Mystery is on Skaro and is a solo Susan story: no Doctor, kept beside the First Doctor for placement only. Script: `docs/research/judoon_and_susan_v1.py`.
