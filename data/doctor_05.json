@@ -1352,8 +1352,8 @@
       "era": "Classic • S19",
       "title": "Kinda",
       "location": "Planet Deva Loka",
-      "year": 3250,
-      "yearLabel": "~3250 CE",
+      "year": 3984.0,
+      "yearLabel": "3984 CE (circa, wiki)",
       "y": 12.11,
       "transit": "vortex",
       "companions": "Adric, Nyssa, Tegan Jovanka",
@@ -1363,7 +1363,7 @@
         "tv"
       ],
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "low",
       "v2": {
         "masterRow": "Fifth Doctor #23",
         "masterGroup": "Fifth Doctor",
@@ -1375,22 +1375,37 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat 120",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat 120",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Kinda (TV story) states 3984, not 3250; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "dateStatus": "ruling",
+        "dateSource": "Owner answer (The Dude, 24 Dec 2026, PR 162): circa, wiki",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: owner answer. 3984 CE, circa, wiki.",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); Kinda (TV story) setting names deva, loka; the stored value was not changed. Step: sweep.",
+        "yearFrom": null,
+        "yearTo": null,
+        "datePrecision": "year",
+        "yearBeforeCorrection": "~3250 CE",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearBeforeCorrection",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: Kinda (TV story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214130911-part01.xml rev 3864646; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
         "pass6Cast": "The Mara added (story level (scene not located); page: Kinda (TV story); text: Target novelisation text of the TV story)",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 19,
@@ -1491,10 +1506,10 @@
       "id": "row1538",
       "era": "Audio • Short Trips 2",
       "title": "Sock Pig",
-      "location": "Earth [owner master list]",
+      "location": "England",
       "year": 2011.0,
       "yearLabel": "2009 to 2013 (midpoint)",
-      "y": 6.0,
+      "y": 3.5,
       "transit": "vortex",
       "category": "audio",
       "doctor": "5th Doctor",
@@ -1515,18 +1530,19 @@
         "sourceIds": [
           "row1538"
         ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass row1538",
+        "locationStatus": "ruling",
+        "locationSource": "Owner answer (The Dude, 24 Dec 2026, PR 162)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
-        "placeRating": "none",
-        "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated none); hand reading: TARDIS.wiki page Sock Pig (read 23 Dec 2026): the page names no place, only that the story sits between Kinda and The Visitation; a real lookup that found no setting place; the stored value was not changed. Step: triage 1 (wikis).",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner answer. England.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (earth-present). 2009 CE to 2013 CE, assumed: present-day Earth, release year.",
         "yearBeforeCorrection": "~2194 (inferred, not a story date)",
         "yearFrom": 2009,
         "yearTo": 2013,
         "datePrecision": "range",
+        "locationBeforeCorrection": "Earth [owner master list]",
         "corrected": [
           "v2.placeRating",
           "v2.placeRatingReview",
@@ -1543,7 +1559,15 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
@@ -5435,8 +5459,8 @@
       "era": "Novella • 50th Anniversary (2013)",
       "title": "Tip of the Tongue",
       "location": "Earth — 1940s American Suburbia & Truth-Curse",
-      "year": 1948.5,
-      "yearLabel": "1948 CE (Puffin 50th Novella — Patrick Ness)",
+      "year": 1945.0,
+      "yearLabel": "1945 CE (wiki story page)",
       "y": 6.135,
       "transit": "vortex",
       "companions": "Nyssa",
@@ -5447,7 +5471,7 @@
         "novel"
       ],
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "medium",
       "v2": {
         "masterRow": "Fifth Doctor #75",
         "masterGroup": "Fifth Doctor",
@@ -5460,24 +5484,39 @@
         ],
         "locationStatus": "existing",
         "locationSource": "JSON beat NOV-5-TOT",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-5-TOT",
+        "dateStatus": "ruling",
+        "dateSource": "Owner answer (The Dude, 24 Dec 2026, PR 162): wiki story page",
         "sceneLabel": "50th Anniversary",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Tip of the Tongue (short story) states 1945, not 1948; stored year not supported; the stored value was not changed. Flagged: the source disagrees with the stored value, listed for a separate decision. Step: sweep.",
+        "dateRating": "medium",
+        "dateRatingReview": "24 Dec 2026: owner answer. 1945 CE, wiki story page.",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at wiki page already on file (Tardis Wiki dump or TARDIS.wiki; one source family) (one source family, so medium is the most it can give); hand reading: Tardis Wiki dump (infobox setting, read 22 Dec 2026): Temperance, Maine, 1945, which matches the stored 1940s American suburbia; the stored value was not changed. Step: triage 1 (wikis).",
+        "yearFrom": null,
+        "yearTo": null,
+        "datePrecision": "year",
+        "yearBeforeCorrection": "1948 CE (Puffin 50th Novella — Patrick Ness)",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearBeforeCorrection",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
-        "datePrecision": "year",
-        "dateOffsetDerived": true,
+        "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 78,
         "timelineIndex": 5,
@@ -10732,10 +10771,10 @@
       "id": "row836",
       "era": "Audio • BF 168",
       "title": "1001 Nights",
-      "location": "Norwood, London 1892 (DiscCon)",
+      "location": "The Sultan's prison, unnamed planet",
       "year": 1892.0,
       "yearLabel": "1892 (DiscCon location line)",
-      "y": 1.853,
+      "y": 12.33,
       "transit": "vortex",
       "category": "audio",
       "doctor": "5th Doctor",
@@ -10757,18 +10796,29 @@
         "sourceIds": [
           "row836"
         ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass row836",
+        "locationStatus": "ruling",
+        "locationSource": "Owner answer (The Dude, 24 Dec 2026, PR 162)",
         "dateStatus": "existing",
         "dateSource": "first-pass row836",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 1887 CE to 1897 CE, assumed: the stored year is a real one, nothing better found.",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner answer. The Sultan's prison, unnamed planet.",
+        "locationBeforeCorrection": "Norwood, London 1892 (DiscCon)",
         "corrected": [
           "y",
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: 1001 Nights (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093520.xml rev 3857414; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -10783,12 +10833,90 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Nyssa",
       "mainlineOrder": 153,
+      "storyId": "DW-01829"
+    },
+    {
+      "id": "SPL-row836-2",
+      "era": "Audio • BF 168",
+      "title": "1001 Nights",
+      "location": "Norwood, London",
+      "year": 1892.0,
+      "yearLabel": "1892 (DiscCon location line)",
+      "y": 1.21,
+      "transit": "unknown",
+      "category": "audio",
+      "doctor": "5th Doctor",
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "flags": [
+        "audio",
+        "transit-default-unverified",
+        "disccon-location",
+        "disccon-date",
+        "date-assumed"
+      ],
+      "friends": "Nyssa",
+      "v2": {
+        "masterRow": "Fifth Doctor #152",
+        "masterGroup": "Fifth Doctor",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "row836"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "1001 Nights (wiki dump) | infobox setting: \"Norwood, London\" | docs/research/owner_answers_24dec_v1.py | match: owner answer",
+        "locationStatus": "ruling",
+        "locationSource": "Owner answer (The Dude, 24 Dec 2026, PR 162)",
+        "bandBasis": "owner answer, 24 Dec 2026",
+        "splitFrom": "row836",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The Norwood tale inside the framing story. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "year",
+        "dateOffsetDerived": false,
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner answer. Norwood, London.",
+        "yearFrom": null,
+        "yearTo": null,
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: shares the date of the story's first beat (owner ruling).",
+        "castRating": "low",
+        "castSource": "INFERRED: the story's cast carried from row836 (build guide 3.5); scene evidence overrides it",
+        "corrected": [
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "event",
+          "flags",
+          "v2.castRating",
+          "v2.castSource"
+        ],
+        "placement": "deliberate",
+        "timelineBase": 154,
+        "timelineIndex": 5,
+        "btId": "BT-007622",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "event": "The Norwood tale inside the framing story",
+      "mainlineOrder": 154,
       "storyId": "DW-01829"
     },
     {
@@ -10842,7 +10970,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 154,
+        "timelineBase": 155,
         "timelineIndex": 5,
         "btId": "BT-000272",
         "classes": {
@@ -10855,7 +10983,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 154,
+      "mainlineOrder": 155,
       "storyId": "DW-00097"
     },
     {
@@ -10907,7 +11035,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 155,
+        "timelineBase": 156,
         "timelineIndex": 5,
         "btId": "BT-000273",
         "classes": {
@@ -10921,7 +11049,7 @@
       },
       "friends": "Nyssa; Peri Brown",
       "foes": "The Master / Missy",
-      "mainlineOrder": 155,
+      "mainlineOrder": 156,
       "storyId": "DW-00097"
     },
     {
@@ -10973,7 +11101,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 156,
+        "timelineBase": 157,
         "timelineIndex": 5,
         "btId": "BT-002719",
         "classes": {
@@ -10985,7 +11113,7 @@
       },
       "friends": "Nyssa",
       "monsters": "Time Lords",
-      "mainlineOrder": 156,
+      "mainlineOrder": 157,
       "storyId": "DW-01830"
     },
     {
@@ -11035,7 +11163,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 157,
+        "timelineBase": 158,
         "timelineIndex": 5,
         "btId": "BT-002720",
         "classes": {
@@ -11046,7 +11174,7 @@
         }
       },
       "friends": "Nyssa",
-      "mainlineOrder": 157,
+      "mainlineOrder": 158,
       "storyId": "DW-01831"
     },
     {
@@ -11110,7 +11238,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 158,
+        "timelineBase": 159,
         "timelineIndex": 5,
         "btId": "BT-002721",
         "classes": {
@@ -11121,7 +11249,7 @@
         }
       },
       "friends": "Nyssa",
-      "mainlineOrder": 158,
+      "mainlineOrder": 159,
       "storyId": "DW-01832"
     },
     {
@@ -11168,7 +11296,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 159,
+        "timelineBase": 160,
         "timelineIndex": 5,
         "btId": "BT-002722",
         "classes": {
@@ -11181,7 +11309,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Nyssa",
-      "mainlineOrder": 159,
+      "mainlineOrder": 160,
       "storyId": "DW-01833"
     },
     {
@@ -11249,7 +11377,7 @@
         "monstersBasis": "whole story; page: Alien Heart (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 160,
+        "timelineBase": 161,
         "timelineIndex": 5,
         "btId": "BT-002723",
         "classes": {
@@ -11261,7 +11389,7 @@
       },
       "friends": "Nyssa",
       "monsters": "Daleks",
-      "mainlineOrder": 160,
+      "mainlineOrder": 161,
       "storyId": "DW-01834"
     },
     {
@@ -11330,7 +11458,7 @@
         "monstersBasis": "whole story; page: Dalek Soul (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 161,
+        "timelineBase": 162,
         "timelineIndex": 5,
         "btId": "BT-002724",
         "classes": {
@@ -11342,7 +11470,7 @@
       },
       "friends": "Nyssa",
       "monsters": "Daleks",
-      "mainlineOrder": 161,
+      "mainlineOrder": 162,
       "storyId": "DW-01835"
     },
     {
@@ -11397,7 +11525,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 162,
+        "timelineBase": 163,
         "timelineIndex": 5,
         "btId": "BT-002725",
         "classes": {
@@ -11410,7 +11538,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Nyssa",
-      "mainlineOrder": 162,
+      "mainlineOrder": 163,
       "storyId": "DW-01836"
     },
     {
@@ -11482,7 +11610,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 163,
+        "timelineBase": 164,
         "timelineIndex": 5,
         "btId": "BT-002726",
         "classes": {
@@ -11493,7 +11621,7 @@
         }
       },
       "friends": "Nyssa",
-      "mainlineOrder": 163,
+      "mainlineOrder": 164,
       "storyId": "DW-01837"
     },
     {
@@ -11544,7 +11672,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 164,
+        "timelineBase": 165,
         "timelineIndex": 5,
         "btId": "BT-002727",
         "classes": {
@@ -11555,7 +11683,7 @@
         }
       },
       "friends": "Nyssa",
-      "mainlineOrder": 164,
+      "mainlineOrder": 165,
       "storyId": "DW-01838"
     },
     {
@@ -11629,7 +11757,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 165,
+        "timelineBase": 166,
         "timelineIndex": 5,
         "btId": "BT-002728",
         "classes": {
@@ -11640,7 +11768,7 @@
         }
       },
       "friends": "Nyssa",
-      "mainlineOrder": 165,
+      "mainlineOrder": 166,
       "storyId": "DW-01839"
     },
     {
@@ -11698,7 +11826,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 166,
+        "timelineBase": 167,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002729",
@@ -11711,7 +11839,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Time Lords",
-      "mainlineOrder": 166,
+      "mainlineOrder": 167,
       "storyId": "DW-01840"
     },
     {
@@ -11767,7 +11895,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 167,
+        "timelineBase": 168,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002730",
@@ -11780,7 +11908,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Time Lords",
-      "mainlineOrder": 167,
+      "mainlineOrder": 168,
       "storyId": "DW-01840"
     },
     {
@@ -11831,7 +11959,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 168,
+        "timelineBase": 169,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002731",
@@ -11844,7 +11972,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Time Lords",
-      "mainlineOrder": 168,
+      "mainlineOrder": 169,
       "storyId": "DW-01840"
     },
     {
@@ -11898,7 +12026,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 169,
+        "timelineBase": 170,
         "timelineIndex": 5,
         "btId": "BT-002732",
         "classes": {
@@ -11909,7 +12037,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 169,
+      "mainlineOrder": 170,
       "storyId": "DW-01841"
     },
     {
@@ -11976,7 +12104,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 170,
+        "timelineBase": 171,
         "timelineIndex": 5,
         "btId": "BT-007403",
         "classes": {
@@ -11987,7 +12115,7 @@
         }
       },
       "event": "Questions Rembrandt about his spaceship drawings",
-      "mainlineOrder": 170,
+      "mainlineOrder": 171,
       "storyId": "DW-01841"
     },
     {
@@ -12054,7 +12182,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 171,
+        "timelineBase": 172,
         "timelineIndex": 5,
         "btId": "BT-007404",
         "classes": {
@@ -12065,7 +12193,7 @@
         }
       },
       "event": "Changed 1983 where a Dutch company owns starships",
-      "mainlineOrder": 171,
+      "mainlineOrder": 172,
       "storyId": "DW-01841"
     },
     {
@@ -12122,7 +12250,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 172,
+        "timelineBase": 173,
         "timelineIndex": 5,
         "btId": "BT-002733",
         "classes": {
@@ -12133,7 +12261,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 172,
+      "mainlineOrder": 173,
       "storyId": "DW-01842"
     },
     {
@@ -12206,7 +12334,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 173,
+        "timelineBase": 174,
         "timelineIndex": 5,
         "btId": "BT-002734",
         "classes": {
@@ -12216,7 +12344,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 173,
+      "mainlineOrder": 174,
       "storyId": "DW-01843"
     },
     {
@@ -12260,7 +12388,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 174,
+        "timelineBase": 175,
         "timelineIndex": 5,
         "btId": "BT-002023",
         "classes": {
@@ -12277,7 +12405,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 174,
+      "mainlineOrder": 175,
       "storyId": "DW-01249"
     },
     {
@@ -12344,7 +12472,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 175,
+        "timelineBase": 176,
         "timelineIndex": 5,
         "btId": "BT-002735",
         "classes": {
@@ -12354,7 +12482,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 175,
+      "mainlineOrder": 176,
       "storyId": "DW-01844"
     },
     {
@@ -12400,7 +12528,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 176,
+        "timelineBase": 177,
         "timelineIndex": 5,
         "btId": "BT-000161",
         "classes": {
@@ -12414,7 +12542,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 176,
+      "mainlineOrder": 177,
       "storyId": "DW-00044"
     },
     {
@@ -12467,7 +12595,7 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 177,
+        "timelineBase": 178,
         "timelineIndex": 5,
         "btId": "BT-000573",
         "classes": {
@@ -12480,7 +12608,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Peri Brown",
-      "mainlineOrder": 177,
+      "mainlineOrder": 178,
       "storyId": "DW-00248"
     },
     {
@@ -12523,7 +12651,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 178,
+        "timelineBase": 179,
         "timelineIndex": 5,
         "btId": "BT-000122",
         "classes": {
@@ -12537,7 +12665,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 178,
+      "mainlineOrder": 179,
       "storyId": "DW-00040"
     },
     {
@@ -12592,7 +12720,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 179,
+        "timelineBase": 180,
         "timelineIndex": 5,
         "btId": "BT-002736",
         "classes": {
@@ -12604,7 +12732,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 179,
+      "mainlineOrder": 180,
       "storyId": "DW-01845"
     },
     {
@@ -12656,7 +12784,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 180,
+        "timelineBase": 181,
         "timelineIndex": 5,
         "btId": "BT-002737",
         "classes": {
@@ -12666,7 +12794,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 180,
+      "mainlineOrder": 181,
       "storyId": "DW-01846"
     },
     {
@@ -12707,7 +12835,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 181,
+        "timelineBase": 182,
         "timelineIndex": 5,
         "btId": "BT-002738",
         "classes": {
@@ -12721,7 +12849,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 181,
+      "mainlineOrder": 182,
       "storyId": "DW-01847"
     },
     {
@@ -12775,7 +12903,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 182,
+        "timelineBase": 183,
         "timelineIndex": 5,
         "btId": "BT-002739",
         "classes": {
@@ -12787,7 +12915,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 182,
+      "mainlineOrder": 183,
       "storyId": "DW-01848"
     },
     {
@@ -12842,7 +12970,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 183,
+        "timelineBase": 184,
         "timelineIndex": 5,
         "btId": "BT-002740",
         "classes": {
@@ -12854,7 +12982,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 183,
+      "mainlineOrder": 184,
       "storyId": "DW-01849"
     },
     {
@@ -12908,7 +13036,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 184,
+        "timelineBase": 185,
         "timelineIndex": 5,
         "btId": "BT-002741",
         "classes": {
@@ -12920,7 +13048,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 184,
+      "mainlineOrder": 185,
       "storyId": "DW-01850"
     },
     {
@@ -12987,7 +13115,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 185,
+        "timelineBase": 186,
         "timelineIndex": 5,
         "btId": "BT-002742",
         "classes": {
@@ -12997,7 +13125,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 185,
+      "mainlineOrder": 186,
       "storyId": "DW-01851"
     },
     {
@@ -13066,7 +13194,7 @@
         "monstersBasis": "whole story; page: The Elite (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 186,
+        "timelineBase": 187,
         "timelineIndex": 5,
         "btId": "BT-002743",
         "classes": {
@@ -13078,7 +13206,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Daleks",
-      "mainlineOrder": 186,
+      "mainlineOrder": 187,
       "storyId": "DW-01852"
     },
     {
@@ -13130,7 +13258,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 187,
+        "timelineBase": 188,
         "timelineIndex": 5,
         "btId": "BT-002744",
         "classes": {
@@ -13142,7 +13270,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Cybermen",
-      "mainlineOrder": 187,
+      "mainlineOrder": 188,
       "storyId": "DW-01853"
     },
     {
@@ -13194,7 +13322,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 188,
+        "timelineBase": 189,
         "timelineIndex": 5,
         "btId": "BT-002745",
         "classes": {
@@ -13206,7 +13334,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Time Lords",
-      "mainlineOrder": 188,
+      "mainlineOrder": 189,
       "storyId": "DW-01854"
     },
     {
@@ -13271,7 +13399,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 189,
+        "timelineBase": 190,
         "timelineIndex": 5,
         "btId": "BT-002746",
         "classes": {
@@ -13282,7 +13410,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 189,
+      "mainlineOrder": 190,
       "storyId": "DW-01855"
     },
     {
@@ -13342,7 +13470,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 190,
+        "timelineBase": 191,
         "timelineIndex": 5,
         "btId": "BT-002747",
         "classes": {
@@ -13353,7 +13481,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 190,
+      "mainlineOrder": 191,
       "storyId": "DW-01856"
     },
     {
@@ -13408,7 +13536,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 191,
+        "timelineBase": 192,
         "timelineIndex": 5,
         "btId": "BT-002748",
         "classes": {
@@ -13420,7 +13548,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "foes": "Sutekh",
-      "mainlineOrder": 191,
+      "mainlineOrder": 192,
       "storyId": "DW-01856"
     },
     {
@@ -13474,7 +13602,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 192,
+        "timelineBase": 193,
         "timelineIndex": 5,
         "btId": "BT-002749",
         "classes": {
@@ -13486,7 +13614,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "foes": "Sutekh",
-      "mainlineOrder": 192,
+      "mainlineOrder": 193,
       "storyId": "DW-01856"
     },
     {
@@ -13538,7 +13666,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 193,
+        "timelineBase": 194,
         "timelineIndex": 5,
         "btId": "BT-002751",
         "classes": {
@@ -13548,7 +13676,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 193,
+      "mainlineOrder": 194,
       "storyId": "DW-01857"
     },
     {
@@ -13601,7 +13729,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 194,
+        "timelineBase": 195,
         "timelineIndex": 5,
         "btId": "BT-002752",
         "classes": {
@@ -13612,7 +13740,7 @@
         }
       },
       "monsters": "Sontarans",
-      "mainlineOrder": 194,
+      "mainlineOrder": 195,
       "storyId": "DW-01858"
     },
     {
@@ -13664,7 +13792,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 195,
+        "timelineBase": 196,
         "timelineIndex": 5,
         "btId": "BT-002753",
         "classes": {
@@ -13676,7 +13804,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Time Lords",
-      "mainlineOrder": 195,
+      "mainlineOrder": 196,
       "storyId": "DW-01859"
     },
     {
@@ -13731,7 +13859,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 196,
+        "timelineBase": 197,
         "timelineIndex": 5,
         "btId": "BT-002754",
         "classes": {
@@ -13741,7 +13869,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 196,
+      "mainlineOrder": 197,
       "storyId": "DW-01860"
     },
     {
@@ -13815,7 +13943,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 197,
+        "timelineBase": 198,
         "timelineIndex": 5,
         "btId": "BT-002755",
         "classes": {
@@ -13826,7 +13954,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 197,
+      "mainlineOrder": 198,
       "storyId": "DW-01861"
     },
     {
@@ -13876,7 +14004,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 198,
+        "timelineBase": 199,
         "timelineIndex": 5,
         "btId": "BT-002756",
         "classes": {
@@ -13887,7 +14015,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 198,
+      "mainlineOrder": 199,
       "storyId": "DW-01862"
     },
     {
@@ -13959,7 +14087,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 199,
+        "timelineBase": 200,
         "timelineIndex": 5,
         "btId": "BT-002757",
         "classes": {
@@ -13970,7 +14098,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 199,
+      "mainlineOrder": 200,
       "storyId": "DW-01863"
     },
     {
@@ -14037,7 +14165,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 200,
+        "timelineBase": 201,
         "timelineIndex": 5,
         "btId": "BT-002758",
         "classes": {
@@ -14048,7 +14176,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 200,
+      "mainlineOrder": 201,
       "storyId": "DW-01864"
     },
     {
@@ -14115,7 +14243,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 201,
+        "timelineBase": 202,
         "timelineIndex": 5,
         "btId": "BT-002759",
         "classes": {
@@ -14126,7 +14254,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 201,
+      "mainlineOrder": 202,
       "storyId": "DW-01865"
     },
     {
@@ -14181,7 +14309,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 202,
+        "timelineBase": 203,
         "timelineIndex": 5,
         "btId": "BT-002760",
         "classes": {
@@ -14194,7 +14322,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 202,
+      "mainlineOrder": 203,
       "storyId": "DW-01866"
     },
     {
@@ -14236,7 +14364,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 203,
+        "timelineBase": 204,
         "timelineIndex": 5,
         "btId": "BT-002761",
         "classes": {
@@ -14251,7 +14379,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 203,
+      "mainlineOrder": 204,
       "storyId": "DW-01867"
     },
     {
@@ -14319,7 +14447,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 204,
+        "timelineBase": 205,
         "timelineIndex": 5,
         "btId": "BT-002762",
         "classes": {
@@ -14330,7 +14458,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 204,
+      "mainlineOrder": 205,
       "storyId": "DW-01868"
     },
     {
@@ -14380,7 +14508,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 205,
+        "timelineBase": 206,
         "timelineIndex": 5,
         "btId": "BT-002763",
         "classes": {
@@ -14394,7 +14522,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 205,
+      "mainlineOrder": 206,
       "storyId": "DW-01869"
     },
     {
@@ -14435,7 +14563,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 206,
+        "timelineBase": 207,
         "timelineIndex": 5,
         "btId": "BT-002764",
         "classes": {
@@ -14449,7 +14577,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 206,
+      "mainlineOrder": 207,
       "storyId": "DW-01870"
     },
     {
@@ -14493,7 +14621,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 207,
+        "timelineBase": 208,
         "timelineIndex": 5,
         "btId": "BT-002765",
         "classes": {
@@ -14507,7 +14635,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (outside source (web))' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 207,
+      "mainlineOrder": 208,
       "storyId": "DW-01871"
     },
     {
@@ -14561,7 +14689,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 208,
+        "timelineBase": 209,
         "timelineIndex": 5,
         "btId": "BT-002766",
         "classes": {
@@ -14573,7 +14701,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 208,
+      "mainlineOrder": 209,
       "storyId": "DW-01872"
     },
     {
@@ -14627,7 +14755,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 209,
+        "timelineBase": 210,
         "timelineIndex": 5,
         "btId": "BT-002769",
         "classes": {
@@ -14639,7 +14767,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 209,
+      "mainlineOrder": 210,
       "storyId": "DW-01874"
     },
     {
@@ -14704,7 +14832,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 210,
+        "timelineBase": 211,
         "timelineIndex": 5,
         "btId": "BT-002770",
         "classes": {
@@ -14714,7 +14842,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 210,
+      "mainlineOrder": 211,
       "storyId": "DW-01875"
     },
     {
@@ -14757,7 +14885,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 211,
+        "timelineBase": 212,
         "timelineIndex": 5,
         "btId": "BT-002774",
         "classes": {
@@ -14771,7 +14899,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 211,
+      "mainlineOrder": 212,
       "storyId": "DW-01876"
     },
     {
@@ -14840,7 +14968,7 @@
         "monstersBasis": "whole story; page: Madquake (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 212,
+        "timelineBase": 213,
         "timelineIndex": 5,
         "btId": "BT-002777",
         "classes": {
@@ -14852,7 +14980,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Cybermen",
-      "mainlineOrder": 212,
+      "mainlineOrder": 213,
       "storyId": "DW-01877"
     },
     {
@@ -14919,7 +15047,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 213,
+        "timelineBase": 214,
         "timelineIndex": 5,
         "btId": "BT-002778",
         "classes": {
@@ -14930,7 +15058,7 @@
         }
       },
       "friends": "Adric; Nyssa; Tegan Jovanka",
-      "mainlineOrder": 213,
+      "mainlineOrder": 214,
       "storyId": "DW-01878"
     },
     {
@@ -14983,7 +15111,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 214,
+        "timelineBase": 215,
         "timelineIndex": 5,
         "btId": "BT-002779",
         "classes": {
@@ -14994,7 +15122,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 214,
+      "mainlineOrder": 215,
       "storyId": "DW-01879"
     },
     {
@@ -15036,7 +15164,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 215,
+        "timelineBase": 216,
         "timelineIndex": 5,
         "btId": "BT-002780",
         "classes": {
@@ -15052,7 +15180,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Daleks",
-      "mainlineOrder": 215,
+      "mainlineOrder": 216,
       "storyId": "DW-01880"
     },
     {
@@ -15117,7 +15245,7 @@
         "monstersBasis": "whole story; page: Men of the Earth (short story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 216,
+        "timelineBase": 217,
         "timelineIndex": 5,
         "btId": "BT-002781",
         "classes": {
@@ -15131,7 +15259,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Silurians",
-      "mainlineOrder": 216,
+      "mainlineOrder": 217,
       "storyId": "DW-01881"
     },
     {
@@ -15189,7 +15317,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 217,
+        "timelineBase": 218,
         "timelineIndex": 5,
         "btId": "BT-002782",
         "classes": {
@@ -15200,7 +15328,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 217,
+      "mainlineOrder": 218,
       "storyId": "DW-01882"
     },
     {
@@ -15249,7 +15377,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 218,
+        "timelineBase": 219,
         "timelineIndex": 5,
         "btId": "BT-002783",
         "classes": {
@@ -15259,7 +15387,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 218,
+      "mainlineOrder": 219,
       "storyId": "DW-01883"
     },
     {
@@ -15332,7 +15460,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 219,
+        "timelineBase": 220,
         "timelineIndex": 5,
         "btId": "BT-002784",
         "classes": {
@@ -15343,7 +15471,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 219,
+      "mainlineOrder": 220,
       "storyId": "DW-01884"
     },
     {
@@ -15397,7 +15525,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 220,
+        "timelineBase": 221,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002785",
@@ -15409,7 +15537,7 @@
         }
       },
       "foes": "The Mara",
-      "mainlineOrder": 220,
+      "mainlineOrder": 221,
       "storyId": "DW-01885"
     },
     {
@@ -15468,7 +15596,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 221,
+        "timelineBase": 222,
         "timelineIndex": 5,
         "btId": "BT-002329",
         "classes": {
@@ -15480,7 +15608,7 @@
       },
       "friends": "Nyssa; Romana I; Romana II; Tegan Jovanka",
       "monsters": "Rutans; Vampires",
-      "mainlineOrder": 221,
+      "mainlineOrder": 222,
       "storyId": "DW-01515"
     },
     {
@@ -15537,7 +15665,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 222,
+        "timelineBase": 223,
         "timelineIndex": 5,
         "btId": "BT-002330",
         "classes": {
@@ -15549,7 +15677,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 222,
+      "mainlineOrder": 223,
       "storyId": "DW-01515"
     },
     {
@@ -15618,7 +15746,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 223,
+        "timelineBase": 224,
         "timelineIndex": 5,
         "btId": "BT-002786",
         "classes": {
@@ -15630,7 +15758,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 223,
+      "mainlineOrder": 224,
       "storyId": "DW-01886"
     },
     {
@@ -15697,7 +15825,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 224,
+        "timelineBase": 225,
         "timelineIndex": 5,
         "btId": "BT-002787",
         "classes": {
@@ -15708,7 +15836,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 224,
+      "mainlineOrder": 225,
       "storyId": "DW-01887"
     },
     {
@@ -15759,7 +15887,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 225,
+        "timelineBase": 226,
         "timelineIndex": 5,
         "btId": "BT-002788",
         "classes": {
@@ -15770,7 +15898,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 225,
+      "mainlineOrder": 226,
       "storyId": "DW-01888"
     },
     {
@@ -15844,7 +15972,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 226,
+        "timelineBase": 227,
         "timelineIndex": 5,
         "btId": "BT-002789",
         "classes": {
@@ -15855,7 +15983,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 226,
+      "mainlineOrder": 227,
       "storyId": "DW-01889"
     },
     {
@@ -15906,7 +16034,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 227,
+        "timelineBase": 228,
         "timelineIndex": 5,
         "btId": "BT-002790",
         "classes": {
@@ -15917,7 +16045,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka",
-      "mainlineOrder": 227,
+      "mainlineOrder": 228,
       "storyId": "DW-01890"
     },
     {
@@ -15961,7 +16089,7 @@
         "mainDoctor": "10",
         "timelineStory": "screen/Time Crash",
         "multiDoctorStory": true,
-        "timelineBase": 228,
+        "timelineBase": 229,
         "timelineIndex": 5,
         "btId": "BT-002791",
         "classes": {
@@ -15975,7 +16103,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 228,
+      "mainlineOrder": 229,
       "storyId": "DW-01891"
     },
     {
@@ -16016,7 +16144,7 @@
         "placement": "deliberate",
         "mainDoctor": "10",
         "timelineStory": "screen/Time Crash",
-        "timelineBase": 229,
+        "timelineBase": 230,
         "timelineIndex": 5,
         "btId": "BT-002792",
         "classes": {
@@ -16032,7 +16160,7 @@
       },
       "monsters": "Cybermen; Time Lords",
       "foes": "The Mara",
-      "mainlineOrder": 229,
+      "mainlineOrder": 230,
       "storyId": "DW-01891"
     },
     {
@@ -16089,7 +16217,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 230,
+        "timelineBase": 231,
         "timelineIndex": 5,
         "btId": "BT-002794",
         "classes": {
@@ -16101,7 +16229,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 230,
+      "mainlineOrder": 231,
       "storyId": "DW-01892"
     },
     {
@@ -16159,7 +16287,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 231,
+        "timelineBase": 232,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002798",
@@ -16173,7 +16301,7 @@
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "monsters": "Zygons",
       "foes": "The Black Guardian",
-      "mainlineOrder": 231,
+      "mainlineOrder": 232,
       "storyId": "DW-01893"
     },
     {
@@ -16223,7 +16351,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 232,
+        "timelineBase": 233,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002799",
@@ -16236,7 +16364,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "monsters": "Zygons",
-      "mainlineOrder": 232,
+      "mainlineOrder": 233,
       "storyId": "DW-01893"
     },
     {
@@ -16286,7 +16414,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 233,
+        "timelineBase": 234,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002800",
@@ -16299,7 +16427,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "monsters": "Zygons",
-      "mainlineOrder": 233,
+      "mainlineOrder": 234,
       "storyId": "DW-01893"
     },
     {
@@ -16367,7 +16495,7 @@
         "pass6Cast": "The Black Guardian added (whole story; page: Gardens of the Dead (audio story); text: none)",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 234,
+        "timelineBase": 235,
         "timelineIndex": 5,
         "btId": "BT-002801",
         "classes": {
@@ -16379,7 +16507,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka",
       "foes": "The Black Guardian",
-      "mainlineOrder": 234,
+      "mainlineOrder": 235,
       "storyId": "DW-01894"
     },
     {
@@ -16421,7 +16549,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 235,
+        "timelineBase": 236,
         "timelineIndex": 5,
         "btId": "BT-002802",
         "classes": {
@@ -16436,7 +16564,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 235,
+      "mainlineOrder": 236,
       "storyId": "DW-01895"
     },
     {
@@ -16508,7 +16636,7 @@
         "monstersBasis": "whole story; page: Ophiuchus (comic story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 236,
+        "timelineBase": 237,
         "timelineIndex": 5,
         "btId": "BT-002803",
         "classes": {
@@ -16520,7 +16648,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "monsters": "Cybermen; Time Lords",
-      "mainlineOrder": 236,
+      "mainlineOrder": 237,
       "storyId": "DW-01896"
     },
     {
@@ -16574,7 +16702,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 237,
+        "timelineBase": 238,
         "timelineIndex": 5,
         "btId": "BT-000274",
         "classes": {
@@ -16587,7 +16715,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 237,
+      "mainlineOrder": 238,
       "storyId": "DW-00097"
     },
     {
@@ -16643,7 +16771,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 238,
+        "timelineBase": 239,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002804",
@@ -16656,7 +16784,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "foes": "The Black Guardian",
-      "mainlineOrder": 238,
+      "mainlineOrder": 239,
       "storyId": "DW-01897"
     },
     {
@@ -16707,7 +16835,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 239,
+        "timelineBase": 240,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002805",
@@ -16722,7 +16850,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "foes": "The Black Guardian",
-      "mainlineOrder": 239,
+      "mainlineOrder": 240,
       "storyId": "DW-01897"
     },
     {
@@ -16773,7 +16901,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 240,
+        "timelineBase": 241,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002806",
@@ -16788,7 +16916,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "foes": "The Black Guardian",
-      "mainlineOrder": 240,
+      "mainlineOrder": 241,
       "storyId": "DW-01897"
     },
     {
@@ -16843,7 +16971,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 241,
+        "timelineBase": 242,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002807",
@@ -16856,7 +16984,7 @@
       },
       "friends": "Tegan Jovanka; Vislor Turlough; The White Guardian",
       "foes": "The Black Guardian",
-      "mainlineOrder": 241,
+      "mainlineOrder": 242,
       "storyId": "DW-01898"
     },
     {
@@ -16907,7 +17035,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 242,
+        "timelineBase": 243,
         "timelineIndex": 5,
         "btId": "BT-002808",
         "classes": {
@@ -16918,7 +17046,7 @@
         }
       },
       "foes": "The Black Guardian",
-      "mainlineOrder": 242,
+      "mainlineOrder": 243,
       "storyId": "DW-01899"
     },
     {
@@ -16973,7 +17101,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 243,
+        "timelineBase": 244,
         "timelineIndex": 5,
         "btId": "BT-002810",
         "classes": {
@@ -16985,7 +17113,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "foes": "The Black Guardian",
-      "mainlineOrder": 243,
+      "mainlineOrder": 244,
       "storyId": "DW-01901"
     },
     {
@@ -17053,7 +17181,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 244,
+        "timelineBase": 245,
         "timelineIndex": 5,
         "btId": "BT-007405",
         "classes": {
@@ -17064,7 +17192,7 @@
         }
       },
       "event": "Poses as an inspector while the base is staffed",
-      "mainlineOrder": 244,
+      "mainlineOrder": 245,
       "storyId": "DW-01901"
     },
     {
@@ -17121,7 +17249,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 245,
+        "timelineBase": 246,
         "timelineIndex": 5,
         "btId": "BT-002811",
         "classes": {
@@ -17133,7 +17261,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "foes": "The Mara",
-      "mainlineOrder": 245,
+      "mainlineOrder": 246,
       "storyId": "DW-01902"
     },
     {
@@ -17188,7 +17316,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 246,
+        "timelineBase": 247,
         "timelineIndex": 5,
         "btId": "BT-002812",
         "classes": {
@@ -17200,7 +17328,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "foes": "The Mara",
-      "mainlineOrder": 246,
+      "mainlineOrder": 247,
       "storyId": "DW-01903"
     },
     {
@@ -17268,7 +17396,7 @@
         "pass6Cast": "The Mara added (whole story; page: Heroes of Sontar (audio story); text: none)",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 247,
+        "timelineBase": 248,
         "timelineIndex": 5,
         "btId": "BT-002813",
         "classes": {
@@ -17281,7 +17409,7 @@
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "monsters": "Sontarans; Rutans",
       "foes": "The Mara",
-      "mainlineOrder": 247,
+      "mainlineOrder": 248,
       "storyId": "DW-01904"
     },
     {
@@ -17328,7 +17456,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 248,
+        "timelineBase": 249,
         "timelineIndex": 5,
         "btId": "BT-002814",
         "classes": {
@@ -17341,7 +17469,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 248,
+      "mainlineOrder": 249,
       "storyId": "DW-01905"
     },
     {
@@ -17393,7 +17521,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 249,
+        "timelineBase": 250,
         "timelineIndex": 5,
         "btId": "BT-002815",
         "classes": {
@@ -17404,7 +17532,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 249,
+      "mainlineOrder": 250,
       "storyId": "DW-01906"
     },
     {
@@ -17455,7 +17583,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 250,
+        "timelineBase": 251,
         "timelineIndex": 5,
         "btId": "BT-002816",
         "classes": {
@@ -17466,7 +17594,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 250,
+      "mainlineOrder": 251,
       "storyId": "DW-01907"
     },
     {
@@ -17516,7 +17644,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 251,
+        "timelineBase": 252,
         "timelineIndex": 5,
         "btId": "BT-002817",
         "classes": {
@@ -17527,7 +17655,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 251,
+      "mainlineOrder": 252,
       "storyId": "DW-01908"
     },
     {
@@ -17578,7 +17706,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 252,
+        "timelineBase": 253,
         "timelineIndex": 5,
         "btId": "BT-002818",
         "classes": {
@@ -17589,7 +17717,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 252,
+      "mainlineOrder": 253,
       "storyId": "DW-01909"
     },
     {
@@ -17645,7 +17773,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 253,
+        "timelineBase": 254,
         "timelineIndex": 5,
         "btId": "BT-002819",
         "classes": {
@@ -17659,7 +17787,7 @@
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "monsters": "Time Lords",
-      "mainlineOrder": 253,
+      "mainlineOrder": 254,
       "storyId": "DW-01910"
     },
     {
@@ -17711,7 +17839,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 254,
+        "timelineBase": 255,
         "timelineIndex": 5,
         "btId": "BT-002820",
         "classes": {
@@ -17722,7 +17850,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 254,
+      "mainlineOrder": 255,
       "storyId": "DW-01911"
     },
     {
@@ -17774,7 +17902,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 255,
+        "timelineBase": 256,
         "timelineIndex": 5,
         "btId": "BT-002821",
         "classes": {
@@ -17785,7 +17913,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 255,
+      "mainlineOrder": 256,
       "storyId": "DW-01912"
     },
     {
@@ -17844,7 +17972,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 256,
+        "timelineBase": 257,
         "timelineIndex": 5,
         "btId": "BT-002822",
         "classes": {
@@ -17855,7 +17983,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 256,
+      "mainlineOrder": 257,
       "storyId": "DW-01913"
     },
     {
@@ -17906,7 +18034,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 257,
+        "timelineBase": 258,
         "timelineIndex": 5,
         "btId": "BT-002823",
         "classes": {
@@ -17917,7 +18045,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 257,
+      "mainlineOrder": 258,
       "storyId": "DW-01914"
     },
     {
@@ -17984,7 +18112,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 258,
+        "timelineBase": 259,
         "timelineIndex": 5,
         "btId": "BT-002824",
         "classes": {
@@ -17995,7 +18123,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 258,
+      "mainlineOrder": 259,
       "storyId": "DW-01915"
     },
     {
@@ -18046,7 +18174,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 259,
+        "timelineBase": 260,
         "timelineIndex": 5,
         "btId": "BT-002825",
         "classes": {
@@ -18057,7 +18185,7 @@
         }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 259,
+      "mainlineOrder": 260,
       "storyId": "DW-01916"
     },
     {
@@ -18099,7 +18227,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 261,
+        "timelineBase": 262,
         "timelineIndex": 5,
         "btId": "BT-002826",
         "classes": {
@@ -18114,7 +18242,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 261,
+      "mainlineOrder": 262,
       "storyId": "DW-01917"
     },
     {
@@ -18164,7 +18292,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 262,
+        "timelineBase": 263,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002827",
@@ -18176,7 +18304,7 @@
         }
       },
       "foes": "The Master",
-      "mainlineOrder": 262,
+      "mainlineOrder": 263,
       "storyId": "DW-01918"
     },
     {
@@ -18228,7 +18356,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 263,
+        "timelineBase": 264,
         "timelineIndex": 5,
         "btId": "BT-002828",
         "classes": {
@@ -18238,7 +18366,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 263,
+      "mainlineOrder": 264,
       "storyId": "DW-01919"
     },
     {
@@ -18307,7 +18435,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 264,
+        "timelineBase": 265,
         "timelineIndex": 5,
         "btId": "BT-002829",
         "classes": {
@@ -18318,7 +18446,7 @@
         }
       },
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 264,
+      "mainlineOrder": 265,
       "storyId": "DW-01920"
     },
     {
@@ -18388,7 +18516,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 265,
+        "timelineBase": 266,
         "timelineIndex": 5,
         "btId": "BT-002830",
         "classes": {
@@ -18399,7 +18527,7 @@
         }
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 265,
+      "mainlineOrder": 266,
       "storyId": "DW-01921"
     },
     {
@@ -18448,7 +18576,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 266,
+        "timelineBase": 267,
         "timelineIndex": 5,
         "btId": "BT-002831",
         "classes": {
@@ -18463,7 +18591,7 @@
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
       "foes": "The Master / Missy",
       "monsters": "Daleks; Cybermen; Draconians; Sontarans; Rutans; Time Lords",
-      "mainlineOrder": 266,
+      "mainlineOrder": 267,
       "storyId": "DW-01922"
     },
     {
@@ -18537,7 +18665,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 267,
+        "timelineBase": 268,
         "timelineIndex": 5,
         "btId": "BT-002832",
         "classes": {
@@ -18548,7 +18676,7 @@
         }
       },
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 267,
+      "mainlineOrder": 268,
       "storyId": "DW-01923"
     },
     {
@@ -18593,7 +18721,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 268,
+        "timelineBase": 269,
         "timelineIndex": 5,
         "btId": "BT-002833",
         "classes": {
@@ -18608,7 +18736,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 268,
+      "mainlineOrder": 269,
       "storyId": "DW-01924"
     },
     {
@@ -18650,7 +18778,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 269,
+        "timelineBase": 270,
         "timelineIndex": 5,
         "btId": "BT-002834",
         "classes": {
@@ -18665,7 +18793,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 269,
+      "mainlineOrder": 270,
       "storyId": "DW-01925"
     },
     {
@@ -18733,7 +18861,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 270,
+        "timelineBase": 271,
         "timelineIndex": 5,
         "btId": "BT-002835",
         "classes": {
@@ -18744,7 +18872,7 @@
         }
       },
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 270,
+      "mainlineOrder": 271,
       "storyId": "DW-01926"
     },
     {
@@ -18800,7 +18928,7 @@
         "placement": "deliberate",
         "mainDoctor": "5",
         "timelineStory": "screen/The Five Doctors",
-        "timelineBase": 271,
+        "timelineBase": 272,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-000518",
@@ -18814,7 +18942,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 271,
+      "mainlineOrder": 272,
       "storyId": "DW-00233"
     },
     {
@@ -18864,7 +18992,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "5",
         "timelineStory": "screen/The Five Doctors",
-        "timelineBase": 272,
+        "timelineBase": 273,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-000519",
@@ -18879,7 +19007,7 @@
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
       "monsters": "Daleks; Cybermen; Time Lords",
-      "mainlineOrder": 272,
+      "mainlineOrder": 273,
       "storyId": "DW-00233"
     },
     {
@@ -18929,7 +19057,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "5",
         "timelineStory": "screen/The Five Doctors",
-        "timelineBase": 273,
+        "timelineBase": 274,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-000520",
@@ -18944,7 +19072,7 @@
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 273,
+      "mainlineOrder": 274,
       "storyId": "DW-00233"
     },
     {
@@ -19010,7 +19138,7 @@
         "monstersBasis": "whole story; page: The Five Companions (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 274,
+        "timelineBase": 275,
         "timelineIndex": 5,
         "btId": "BT-002836",
         "classes": {
@@ -19022,7 +19150,7 @@
       },
       "friends": "Nyssa",
       "monsters": "Daleks; Sontarans",
-      "mainlineOrder": 274,
+      "mainlineOrder": 275,
       "storyId": "DW-01927"
     },
     {
@@ -19083,7 +19211,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 275,
+        "timelineBase": 276,
         "timelineIndex": 5,
         "btId": "BT-002837",
         "classes": {
@@ -19093,7 +19221,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 275,
+      "mainlineOrder": 276,
       "storyId": "DW-01928"
     },
     {
@@ -19147,7 +19275,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 276,
+        "timelineBase": 277,
         "timelineIndex": 5,
         "btId": "BT-000176",
         "classes": {
@@ -19157,7 +19285,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 276,
+      "mainlineOrder": 277,
       "storyId": "DW-00048"
     },
     {
@@ -19215,7 +19343,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 277,
+        "timelineBase": 278,
         "timelineIndex": 5,
         "btId": "BT-000177",
         "classes": {
@@ -19228,7 +19356,7 @@
       "friends": "Brigadier Lethbridge-Stewart; Romana I; Tegan Jovanka; Vislor Turlough",
       "foes": "The Master / Missy; The Valeyard",
       "monsters": "Sontarans",
-      "mainlineOrder": 277,
+      "mainlineOrder": 278,
       "storyId": "DW-00048"
     },
     {
@@ -19287,7 +19415,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 278,
+        "timelineBase": 279,
         "timelineIndex": 5,
         "btId": "BT-002838",
         "classes": {
@@ -19298,7 +19426,7 @@
         }
       },
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 278,
+      "mainlineOrder": 279,
       "storyId": "DW-01929"
     },
     {
@@ -19352,7 +19480,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 279,
+        "timelineBase": 280,
         "timelineIndex": 5,
         "btId": "BT-002839",
         "classes": {
@@ -19363,7 +19491,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 279,
+      "mainlineOrder": 280,
       "storyId": "DW-01930"
     },
     {
@@ -19415,7 +19543,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 280,
+        "timelineBase": 281,
         "timelineIndex": 5,
         "btId": "BT-002840",
         "classes": {
@@ -19426,7 +19554,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 280,
+      "mainlineOrder": 281,
       "storyId": "DW-01930"
     },
     {
@@ -19491,7 +19619,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 281,
+        "timelineBase": 282,
         "timelineIndex": 5,
         "btId": "BT-002844",
         "classes": {
@@ -19501,7 +19629,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 281,
+      "mainlineOrder": 282,
       "storyId": "DW-01931"
     },
     {
@@ -19585,7 +19713,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 282,
+        "timelineBase": 283,
         "timelineIndex": 5,
         "btId": "BT-002845",
         "classes": {
@@ -19596,7 +19724,7 @@
         }
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 282,
+      "mainlineOrder": 283,
       "storyId": "DW-01932"
     },
     {
@@ -19663,7 +19791,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 283,
+        "timelineBase": 284,
         "timelineIndex": 5,
         "btId": "BT-002846",
         "classes": {
@@ -19673,7 +19801,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 283,
+      "mainlineOrder": 284,
       "storyId": "DW-01933"
     },
     {
@@ -19723,7 +19851,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 284,
+        "timelineBase": 285,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002847",
@@ -19736,7 +19864,7 @@
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
       "monsters": "Silurians; Sea Devils",
-      "mainlineOrder": 284,
+      "mainlineOrder": 285,
       "storyId": "DW-01934"
     },
     {
@@ -19791,7 +19919,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 285,
+        "timelineBase": 286,
         "timelineIndex": 5,
         "btId": "BT-001659",
         "classes": {
@@ -19802,7 +19930,7 @@
         }
       },
       "friends": "Brigadier Lethbridge-Stewart; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 285,
+      "mainlineOrder": 286,
       "storyId": "DW-00956"
     },
     {
@@ -19861,7 +19989,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 286,
+        "timelineBase": 287,
         "timelineIndex": 5,
         "btId": "BT-002848",
         "classes": {
@@ -19872,7 +20000,7 @@
         }
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 286,
+      "mainlineOrder": 287,
       "storyId": "DW-01935"
     },
     {
@@ -19948,7 +20076,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 287,
+        "timelineBase": 288,
         "timelineIndex": 5,
         "btId": "BT-002849",
         "classes": {
@@ -19959,7 +20087,7 @@
         }
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 287,
+      "mainlineOrder": 288,
       "storyId": "DW-01936"
     },
     {
@@ -20016,7 +20144,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 288,
+        "timelineBase": 289,
         "timelineIndex": 5,
         "btId": "BT-002850",
         "classes": {
@@ -20029,7 +20157,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 288,
+      "mainlineOrder": 289,
       "storyId": "DW-01937"
     },
     {
@@ -20084,7 +20212,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 289,
+        "timelineBase": 290,
         "timelineIndex": 5,
         "btId": "BT-002851",
         "classes": {
@@ -20097,7 +20225,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 289,
+      "mainlineOrder": 290,
       "storyId": "DW-01938"
     },
     {
@@ -20170,7 +20298,7 @@
         "monstersBasis": "whole story; page: The Velvet Dark (short story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 290,
+        "timelineBase": 291,
         "timelineIndex": 5,
         "btId": "BT-002852",
         "classes": {
@@ -20183,7 +20311,7 @@
       "friends": "Tegan Jovanka; Vislor Turlough",
       "foes": "The Master / Missy",
       "monsters": "Time Lords",
-      "mainlineOrder": 290,
+      "mainlineOrder": 291,
       "storyId": "DW-01939"
     },
     {
@@ -20268,7 +20396,7 @@
         "pass6Cast": "The Mara added (whole story; page: Mark of the Medusa (short story); text: none)",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 291,
+        "timelineBase": 292,
         "timelineIndex": 5,
         "btId": "BT-002853",
         "classes": {
@@ -20280,7 +20408,7 @@
       },
       "friends": "Kamelion; Tegan Jovanka; Vislor Turlough",
       "foes": "The Mara",
-      "mainlineOrder": 291,
+      "mainlineOrder": 292,
       "storyId": "DW-01940"
     },
     {
@@ -20329,7 +20457,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 292,
+        "timelineBase": 293,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-002854",
@@ -20341,7 +20469,7 @@
         }
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 292,
+      "mainlineOrder": 293,
       "storyId": "DW-01941"
     },
     {
@@ -20407,7 +20535,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 293,
+        "timelineBase": 294,
         "timelineIndex": 5,
         "btId": "BT-002855",
         "classes": {
@@ -20419,7 +20547,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 293,
+      "mainlineOrder": 294,
       "storyId": "DW-01942"
     },
     {
@@ -20471,7 +20599,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 294,
+        "timelineBase": 295,
         "timelineIndex": 5,
         "btId": "BT-002857",
         "classes": {
@@ -20483,7 +20611,7 @@
       },
       "foes": "The Master / Missy",
       "monsters": "Time Lords",
-      "mainlineOrder": 294,
+      "mainlineOrder": 295,
       "storyId": "DW-01943"
     },
     {
@@ -20535,7 +20663,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 295,
+        "timelineBase": 296,
         "timelineIndex": 5,
         "btId": "BT-002858",
         "classes": {
@@ -20547,7 +20675,7 @@
       },
       "friends": "Brigadier Lethbridge-Stewart; Tegan Jovanka; Vislor Turlough",
       "monsters": "Daleks; Cybermen; Time Lords",
-      "mainlineOrder": 295,
+      "mainlineOrder": 296,
       "storyId": "DW-01944"
     },
     {
@@ -20602,7 +20730,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 296,
+        "timelineBase": 297,
         "timelineIndex": 5,
         "btId": "BT-002859",
         "classes": {
@@ -20612,7 +20740,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 296,
+      "mainlineOrder": 297,
       "storyId": "DW-01945"
     },
     {
@@ -20677,7 +20805,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 297,
+        "timelineBase": 298,
         "timelineIndex": 5,
         "btId": "BT-002771",
         "classes": {
@@ -20687,7 +20815,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 297,
+      "mainlineOrder": 298,
       "storyId": "DW-01875"
     },
     {
@@ -20745,7 +20873,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 298,
+        "timelineBase": 299,
         "timelineIndex": 5,
         "btId": "BT-002860",
         "classes": {
@@ -20757,7 +20885,7 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 298,
+      "mainlineOrder": 299,
       "storyId": "DW-01946"
     },
     {
@@ -20814,7 +20942,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 299,
+        "timelineBase": 300,
         "timelineIndex": 5,
         "btId": "BT-002861",
         "classes": {
@@ -20826,7 +20954,7 @@
       },
       "foes": "The Monk",
       "monsters": "Ice Warriors",
-      "mainlineOrder": 299,
+      "mainlineOrder": 300,
       "storyId": "DW-01947"
     },
     {
@@ -20878,7 +21006,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 300,
+        "timelineBase": 301,
         "timelineIndex": 5,
         "btId": "BT-002862",
         "classes": {
@@ -20890,7 +21018,7 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 300,
+      "mainlineOrder": 301,
       "storyId": "DW-01948"
     },
     {
@@ -20939,7 +21067,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 301,
+        "timelineBase": 302,
         "timelineIndex": 5,
         "btId": "BT-000561",
         "classes": {
@@ -20953,7 +21081,7 @@
         "dateRating": "low",
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 301,
+      "mainlineOrder": 302,
       "storyId": "DW-00246"
     },
     {
@@ -21003,7 +21131,7 @@
         "dateOffsetDerived": true,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 302,
+        "timelineBase": 303,
         "timelineIndex": 5,
         "btId": "BT-000562",
         "classes": {
@@ -21017,7 +21145,7 @@
         "dateRating": "low",
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 302,
+      "mainlineOrder": 303,
       "storyId": "DW-00246"
     },
     {
@@ -21093,7 +21221,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 303,
+        "timelineBase": 304,
         "timelineIndex": 5,
         "btId": "BT-002863",
         "classes": {
@@ -21105,7 +21233,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 303,
+      "mainlineOrder": 304,
       "storyId": "DW-01949"
     },
     {
@@ -21172,7 +21300,7 @@
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
         "multiDoctorStory": true,
-        "timelineBase": 304,
+        "timelineBase": 305,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-000767",
@@ -21184,7 +21312,7 @@
         }
       },
       "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 304,
+      "mainlineOrder": 305,
       "storyId": "DW-00339"
     },
     {
@@ -21250,7 +21378,7 @@
         "placement": "deliberate",
         "mainDoctor": "11",
         "timelineStory": "screen/The Day of the Doctor",
-        "timelineBase": 305,
+        "timelineBase": 306,
         "timelineIndex": 5,
         "orderRating": "high",
         "btId": "BT-000768",
@@ -21262,7 +21390,7 @@
         }
       },
       "monsters": "Daleks; Zygons; Time Lords",
-      "mainlineOrder": 305,
+      "mainlineOrder": 306,
       "storyId": "DW-00339"
     },
     {
@@ -21297,7 +21425,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 306,
+        "timelineBase": 307,
         "timelineIndex": 5,
         "btId": "BT-002866",
         "classes": {
@@ -21311,7 +21439,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 306,
+      "mainlineOrder": 307,
       "storyId": "DW-01950"
     },
     {
@@ -21354,7 +21482,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 307,
+        "timelineBase": 308,
         "timelineIndex": 5,
         "btId": "BT-000883",
         "classes": {
@@ -21368,7 +21496,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 307,
+      "mainlineOrder": 308,
       "storyId": "DW-00383"
     },
     {
@@ -21423,7 +21551,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 308,
+        "timelineBase": 309,
         "timelineIndex": 5,
         "btId": "BT-000913",
         "classes": {
@@ -21433,7 +21561,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 308,
+      "mainlineOrder": 309,
       "storyId": "DW-00389"
     },
     {
@@ -21482,7 +21610,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 309,
+        "timelineBase": 310,
         "timelineIndex": 5,
         "btId": "BT-002867",
         "classes": {
@@ -21492,7 +21620,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 309,
+      "mainlineOrder": 310,
       "storyId": "DW-01951"
     },
     {
@@ -21562,7 +21690,7 @@
         "monstersBasis": "whole story; page: Catalogue of Events (short story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 310,
+        "timelineBase": 311,
         "timelineIndex": 5,
         "btId": "BT-002868",
         "classes": {
@@ -21573,7 +21701,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 310,
+      "mainlineOrder": 311,
       "storyId": "DW-01952"
     },
     {
@@ -21616,7 +21744,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 311,
+        "timelineBase": 312,
         "timelineIndex": 5,
         "btId": "BT-002869",
         "classes": {
@@ -21630,7 +21758,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 311,
+      "mainlineOrder": 312,
       "storyId": "DW-01953"
     },
     {
@@ -21695,7 +21823,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 312,
+        "timelineBase": 313,
         "timelineIndex": 5,
         "btId": "BT-002870",
         "classes": {
@@ -21707,7 +21835,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 312,
+      "mainlineOrder": 313,
       "storyId": "DW-01954"
     },
     {
@@ -21773,7 +21901,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 313,
+        "timelineBase": 314,
         "timelineIndex": 5,
         "btId": "BT-002871",
         "classes": {
@@ -21786,7 +21914,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 313,
+      "mainlineOrder": 314,
       "storyId": "DW-01954"
     },
     {
@@ -21831,7 +21959,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 314,
+        "timelineBase": 315,
         "timelineIndex": 5,
         "btId": "BT-000095",
         "classes": {
@@ -21847,7 +21975,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 314,
+      "mainlineOrder": 315,
       "storyId": "DW-00028"
     },
     {
@@ -21893,7 +22021,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 315,
+        "timelineBase": 316,
         "timelineIndex": 5,
         "btId": "BT-000096",
         "classes": {
@@ -21909,7 +22037,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 315,
+      "mainlineOrder": 316,
       "storyId": "DW-00028"
     },
     {
@@ -21964,7 +22092,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 316,
+        "timelineBase": 317,
         "timelineIndex": 5,
         "btId": "BT-002877",
         "classes": {
@@ -21977,7 +22105,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Sarah Jane Smith",
-      "mainlineOrder": 316,
+      "mainlineOrder": 317,
       "storyId": "DW-01955"
     },
     {
@@ -22050,7 +22178,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 317,
+        "timelineBase": 318,
         "timelineIndex": 5,
         "btId": "BT-002878",
         "classes": {
@@ -22060,7 +22188,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 317,
+      "mainlineOrder": 318,
       "storyId": "DW-01956"
     },
     {
@@ -22104,7 +22232,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 318,
+        "timelineBase": 319,
         "timelineIndex": 5,
         "btId": "BT-002879",
         "classes": {
@@ -22118,7 +22246,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 318,
+      "mainlineOrder": 319,
       "storyId": "DW-01957"
     },
     {
@@ -22187,7 +22315,7 @@
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 319,
+        "timelineBase": 320,
         "timelineIndex": 5,
         "btId": "BT-002880",
         "classes": {
@@ -22199,7 +22327,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 319,
+      "mainlineOrder": 320,
       "storyId": "DW-01958"
     },
     {
@@ -22267,7 +22395,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 320,
+        "timelineBase": 321,
         "timelineIndex": 5,
         "btId": "BT-002881",
         "classes": {
@@ -22279,7 +22407,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 320,
+      "mainlineOrder": 321,
       "storyId": "DW-01958"
     },
     {
@@ -22329,7 +22457,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 321,
+        "timelineBase": 322,
         "timelineIndex": 5,
         "btId": "BT-002885",
         "classes": {
@@ -22340,7 +22468,7 @@
         }
       },
       "monsters": "Vampires",
-      "mainlineOrder": 321,
+      "mainlineOrder": 322,
       "storyId": "DW-01959"
     },
     {
@@ -22412,7 +22540,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 322,
+        "timelineBase": 323,
         "timelineIndex": 5,
         "btId": "BT-002886",
         "classes": {
@@ -22422,7 +22550,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 322,
+      "mainlineOrder": 323,
       "storyId": "DW-01960"
     },
     {
@@ -22472,7 +22600,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 323,
+        "timelineBase": 324,
         "timelineIndex": 5,
         "btId": "BT-000417",
         "classes": {
@@ -22482,7 +22610,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 323,
+      "mainlineOrder": 324,
       "storyId": "DW-00177"
     },
     {
@@ -22556,7 +22684,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 324,
+        "timelineBase": 325,
         "timelineIndex": 5,
         "btId": "BT-000582",
         "classes": {
@@ -22567,7 +22695,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 324,
+      "mainlineOrder": 325,
       "storyId": "DW-00251"
     },
     {
@@ -22612,7 +22740,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 325,
+        "timelineBase": 326,
         "timelineIndex": 5,
         "btId": "BT-000427",
         "classes": {
@@ -22626,7 +22754,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 325,
+      "mainlineOrder": 326,
       "storyId": "DW-00186"
     },
     {
@@ -22674,7 +22802,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 326,
+        "timelineBase": 327,
         "timelineIndex": 5,
         "btId": "BT-000428",
         "classes": {
@@ -22688,7 +22816,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 326,
+      "mainlineOrder": 327,
       "storyId": "DW-00186"
     },
     {
@@ -22749,7 +22877,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 327,
+        "timelineBase": 328,
         "timelineIndex": 5,
         "btId": "BT-002887",
         "classes": {
@@ -22760,7 +22888,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 327,
+      "mainlineOrder": 328,
       "storyId": "DW-01961"
     },
     {
@@ -22812,7 +22940,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 328,
+        "timelineBase": 329,
         "timelineIndex": 5,
         "btId": "BT-002888",
         "classes": {
@@ -22822,7 +22950,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 328,
+      "mainlineOrder": 329,
       "storyId": "DW-01962"
     },
     {
@@ -22874,7 +23002,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 329,
+        "timelineBase": 330,
         "timelineIndex": 5,
         "btId": "BT-002889",
         "classes": {
@@ -22884,7 +23012,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 329,
+      "mainlineOrder": 330,
       "storyId": "DW-01963"
     },
     {
@@ -22936,7 +23064,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 330,
+        "timelineBase": 331,
         "timelineIndex": 5,
         "btId": "BT-002890",
         "classes": {
@@ -22946,7 +23074,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 330,
+      "mainlineOrder": 331,
       "storyId": "DW-01964"
     },
     {
@@ -22987,7 +23115,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 331,
+        "timelineBase": 332,
         "timelineIndex": 5,
         "btId": "BT-002891",
         "classes": {
@@ -23001,7 +23129,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 331,
+      "mainlineOrder": 332,
       "storyId": "DW-01965"
     },
     {
@@ -23050,7 +23178,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 332,
+        "timelineBase": 333,
         "timelineIndex": 5,
         "btId": "BT-002892",
         "classes": {
@@ -23063,7 +23191,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 332,
+      "mainlineOrder": 333,
       "storyId": "DW-01966"
     },
     {
@@ -23110,7 +23238,7 @@
           "v2.sceneLabel"
         ],
         "placement": "deliberate",
-        "timelineBase": 333,
+        "timelineBase": 334,
         "timelineIndex": 5,
         "btId": "BT-002893",
         "classes": {
@@ -23125,7 +23253,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 5 split (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Weeping Angels",
-      "mainlineOrder": 333,
+      "mainlineOrder": 334,
       "storyId": "DW-01966"
     },
     {
@@ -23191,7 +23319,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 334,
+        "timelineBase": 335,
         "timelineIndex": 5,
         "btId": "BT-002894",
         "classes": {
@@ -23203,7 +23331,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 334,
+      "mainlineOrder": 335,
       "storyId": "DW-01967"
     },
     {
@@ -23250,7 +23378,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 335,
+        "timelineBase": 336,
         "timelineIndex": 5,
         "btId": "BT-002895",
         "classes": {
@@ -23265,7 +23393,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 335,
+      "mainlineOrder": 336,
       "storyId": "DW-01968"
     },
     {
@@ -23312,7 +23440,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 336,
+        "timelineBase": 337,
         "timelineIndex": 5,
         "btId": "BT-002896",
         "classes": {
@@ -23327,7 +23455,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 336,
+      "mainlineOrder": 337,
       "storyId": "DW-01968"
     },
     {
@@ -23362,7 +23490,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 337,
+        "timelineBase": 338,
         "timelineIndex": 5,
         "btId": "BT-002898",
         "classes": {
@@ -23376,7 +23504,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 337,
+      "mainlineOrder": 338,
       "storyId": "DW-01969"
     },
     {
@@ -23442,7 +23570,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 338,
+        "timelineBase": 339,
         "timelineIndex": 5,
         "btId": "BT-000290",
         "classes": {
@@ -23454,7 +23582,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 338,
+      "mainlineOrder": 339,
       "storyId": "DW-00105"
     },
     {
@@ -23498,7 +23626,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 339,
+        "timelineBase": 340,
         "timelineIndex": 5,
         "btId": "BT-000505",
         "classes": {
@@ -23512,7 +23640,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 339,
+      "mainlineOrder": 340,
       "storyId": "DW-00229"
     },
     {
@@ -23554,7 +23682,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 340,
+        "timelineBase": 341,
         "timelineIndex": 5,
         "btId": "BT-000548",
         "classes": {
@@ -23569,7 +23697,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Sontarans",
-      "mainlineOrder": 340,
+      "mainlineOrder": 341,
       "storyId": "DW-00244"
     },
     {
@@ -23623,7 +23751,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 341,
+        "timelineBase": 342,
         "timelineIndex": 5,
         "btId": "BT-000735",
         "classes": {
@@ -23633,7 +23761,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 341,
+      "mainlineOrder": 342,
       "storyId": "DW-00335"
     },
     {
@@ -23689,7 +23817,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 342,
+        "timelineBase": 343,
         "timelineIndex": 5,
         "btId": "BT-000736",
         "classes": {
@@ -23700,7 +23828,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 342,
+      "mainlineOrder": 343,
       "storyId": "DW-00335"
     },
     {
@@ -23765,7 +23893,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 343,
+        "timelineBase": 344,
         "timelineIndex": 5,
         "btId": "BT-002070",
         "classes": {
@@ -23775,7 +23903,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 343,
+      "mainlineOrder": 344,
       "storyId": "DW-01280"
     },
     {
@@ -23836,7 +23964,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 344,
+        "timelineBase": 345,
         "timelineIndex": 5,
         "btId": "BT-002899",
         "classes": {
@@ -23848,7 +23976,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 344,
+      "mainlineOrder": 345,
       "storyId": "DW-01970"
     },
     {
@@ -23904,7 +24032,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 345,
+        "timelineBase": 346,
         "timelineIndex": 5,
         "btId": "BT-002900",
         "classes": {
@@ -23915,7 +24043,7 @@
         }
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 345,
+      "mainlineOrder": 346,
       "storyId": "DW-01971"
     },
     {
@@ -23974,7 +24102,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 346,
+        "timelineBase": 347,
         "timelineIndex": 5,
         "btId": "BT-000212",
         "classes": {
@@ -23984,7 +24112,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 346,
+      "mainlineOrder": 347,
       "storyId": "DW-00071"
     },
     {
@@ -24045,7 +24173,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 347,
+        "timelineBase": 348,
         "timelineIndex": 5,
         "btId": "BT-002901",
         "classes": {
@@ -24060,7 +24188,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Brigadier Lethbridge-Stewart; Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 347,
+      "mainlineOrder": 348,
       "storyId": "DW-01972"
     },
     {
@@ -24104,7 +24232,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 348,
+        "timelineBase": 349,
         "timelineIndex": 5,
         "btId": "BT-000018",
         "classes": {
@@ -24120,7 +24248,7 @@
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
       "foes": "The Master / Missy",
-      "mainlineOrder": 348,
+      "mainlineOrder": 349,
       "storyId": "DW-00007"
     },
     {
@@ -24162,7 +24290,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 349,
+        "timelineBase": 350,
         "timelineIndex": 5,
         "btId": "BT-002902",
         "classes": {
@@ -24177,17 +24305,17 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 349,
+      "mainlineOrder": 350,
       "storyId": "DW-01973"
     },
     {
       "id": "P31-0845",
       "era": "Short story • ST: Life Science",
       "title": "Lant Land",
-      "location": "Earth [owner master list]",
+      "location": "Lant Land, another dimension",
       "year": 2004.0,
       "yearLabel": "2002 to 2006 (midpoint)",
-      "y": 6.0,
+      "y": -2.5,
       "transit": "vortex",
       "category": "short",
       "doctor": "5th Doctor",
@@ -24208,8 +24336,8 @@
         "sourceIds": [
           "P31-0845"
         ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass P31-0845",
+        "locationStatus": "ruling",
+        "locationSource": "Owner answer (The Dude, 24 Dec 2026, PR 162)",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
@@ -24218,6 +24346,9 @@
         "yearFrom": 2002,
         "yearTo": 2006,
         "datePrecision": "range",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: owner answer. Lant Land, another dimension.",
+        "locationBeforeCorrection": "Earth [owner master list]",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
@@ -24232,13 +24363,21 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: Lant Land (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3826206; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
-        "placement": "default",
-        "timelineBase": 350,
+        "placement": "deliberate",
+        "timelineBase": 351,
         "timelineIndex": 5,
         "btId": "BT-002903",
         "classes": {
@@ -24246,88 +24385,11 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "friends": "Tegan Jovanka; Vislor Turlough",
-      "mainlineOrder": 350,
-      "storyId": "DW-01974"
-    },
-    {
-      "id": "row1309",
-      "era": "Audio",
-      "title": "Lant Land",
-      "location": "Earth [owner master list]",
-      "year": 2004.0,
-      "yearLabel": "2002 to 2006 (midpoint)",
-      "y": 6.0,
-      "transit": "vortex",
-      "category": "audio",
-      "doctor": "5th Doctor",
-      "locationConfidence": "unrated",
-      "dateConfidence": "inferred",
-      "flags": [
-        "audio",
-        "transit-default-unverified",
-        "owner-list",
-        "eyespider-13dec",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "Fifth Doctor #359",
-        "masterGroup": "Fifth Doctor",
-        "masterOrder": 359,
-        "media": "Audio",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "row1309"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "first-pass row1309",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (earth-present). 2002 CE to 2006 CE, assumed: present-day Earth, release year.",
-        "yearBeforeCorrection": "~1970 (inferred, not a story date)",
-        "yearFrom": 2002,
-        "yearTo": 2006,
-        "datePrecision": "range",
-        "corrected": [
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "pass2Cast": "fan wiki | listing: Lant Land (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3826206; match: doctor+title",
-        "sceneAnalysis": "story level (scene not located)",
-        "dateOffsetDerived": false,
-        "placement": "default",
-        "timelineBase": 351,
-        "timelineIndex": 5,
-        "btId": "BT-002904",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Tegan Jovanka; Vislor Turlough",
       "mainlineOrder": 351,
-      "storyId": "DW-01975"
+      "storyId": "DW-01974"
     },
     {
       "id": "P31-0874",
@@ -33349,7 +33411,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 260,
+        "timelineBase": 261,
         "btId": "BT-003031",
         "classes": {
           "spinoff": false
