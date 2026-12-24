@@ -34,4 +34,7 @@ one = lambda t: [b.get("doctor") for b in B.values() if b["title"] == t]
 check("last questions: one Doctor each", one("The Bidding War") == ["9th Doctor"] and one("The Terror of the Umpty Ums") == ["13th Doctor"] and one("Anything You Can Do") == ["4th Doctor"] and not one("The Strange Case of the Skinny Man"))
 s3 = T["BT-001567"]; check("The Three Little Sontarans has no Doctor and is not companion-only", s3["v2"]["doctorsPresent"] == [] and s3["v2"]["classes"].get("companionOnly") is False and len(one("The Three Little Sontarans")) == 1)
 check("Paradox Lost has one beat per setting", sorted(b["year"] for b in B.values() if b["title"] == "Paradox Lost") == [1910, 2789])
+check("The Constant Doctor: one Fifth and one Twelfth Doctor beat on Lemaria at one date, and the First Doctor's visit as an unseen event", sorted(one("The Constant Doctor")) == ["12th Doctor", "5th Doctor"] and len({(b["year"], b["y"]) for b in B.values() if b["title"] == "The Constant Doctor"}) == 1 and B["UNS-1-LEMARIA"]["v2"]["mentionedIn"]["title"] == "The Constant Doctor")
+au = [b for b in json.load(open(os.path.join(ROOT, "data", "doctor_05.json"), encoding="utf-8"))["beats"]]; k = [b["id"] for b in au].index("row183")
+check("The Auton Infinity: Snowdonia, then the spaceship in the vortex, one date", au[k + 1]["id"] == "V2-FIFTHD-0021" and au[k + 1]["y"] < -3 and au[k + 1]["year"] == au[k]["year"] and "Snowdonia" in au[k]["location"])
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(1 if fails else 0)
