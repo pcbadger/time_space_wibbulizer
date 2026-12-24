@@ -25238,24 +25238,25 @@
     },
     {
       "id": "V2-SEVENT-0335",
-      "era": "footnote (scene in another story)",
-      "title": "The Last Emperor",
+      "era": "Untelevised • mentioned in The Last Emperor",
+      "title": "Untelevised: sending Ace and Benny to Antarctica",
       "doctor": "7th Doctor",
       "category": "untelevised",
-      "location": "England and Antarctica",
-      "y": 6.9,
+      "location": "Unknown location (assumed: drawn in the Vortex)",
+      "y": -3.5,
       "year": 2040.0,
       "yearLabel": "~2040 CE (matched from JSON beat P31-0901; not verified)",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised"
+        "untelevised",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "Seventh Doctor #335",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 335,
-        "media": "Short story",
+        "media": "Other",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "matched: title",
@@ -25264,15 +25265,35 @@
         "dateSource": "JSON beat P31-0901",
         "newBeat": true,
         "mergedFootnoteFrom": "The Last Emperor",
+        "mentionedIn": {
+          "storyId": "DW-00475",
+          "title": "The Last Emperor",
+          "doctor": "Second Doctor"
+        },
+        "originalTitle": "The Last Emperor",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: the earlier place belonged to the story that mentions this event; its own place is not known.",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "title",
+          "category",
+          "era",
+          "event",
+          "v2.media",
+          "v2.mentionedIn",
+          "v2.originalTitle",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "deliberate",
+        "placement": "default",
         "timelineBase": 359,
         "timelineIndex": 7,
         "btId": "BT-001056",
@@ -25283,12 +25304,11 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "event": "[📜] Mentioned in The Last Emperor (Second Doctor story), not seen there",
       "mainlineOrder": 359,
-      "storyId": "DW-00475"
+      "storyId": "DW-05447"
     },
     {
       "id": "P31-1012",
@@ -31573,8 +31593,8 @@
     },
     {
       "id": "V2-SEVENT-0420",
-      "era": "footnote (scene in another story)",
-      "title": "The Veiled Leopard",
+      "era": "Untelevised • mentioned in The Veiled Leopard",
+      "title": "Untelevised: sending Ace and Hex to Monte Carlo",
       "doctor": "7th Doctor",
       "category": "untelevised",
       "location": "Monte Carlo (story-level; Tardis Wiki / TARDIS.wiki setting field)",
@@ -31590,7 +31610,7 @@
         "masterRow": "Seventh Doctor #420",
         "masterGroup": "Seventh Doctor",
         "masterOrder": 420,
-        "media": "Audio",
+        "media": "Other",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "sourced: wiki setting field, story-level (not scene-verified)",
@@ -31604,6 +31624,12 @@
         "locationBeforeCorrection": "Unknown location (inferred: 7th Doctor's typical placement, in the Vortex) (y -3.87) [typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)]",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (page read 23 Dec 2026) (rated low, one wiki family); the wikis name \"Monte Carlo\" (Earth or solar-system place); one wiki family, so rated low; the Vortex placeholder is replaced (owner ruling 19:47: wiki is better than placeholder); the Vortex placeholder place is kept in v2.locationBeforeCorrection. Step: sweep.",
+        "mentionedIn": {
+          "storyId": "DW-02057",
+          "title": "The Veiled Leopard",
+          "doctor": "Fifth Doctor"
+        },
+        "originalTitle": "The Veiled Leopard",
         "corrected": [
           "title",
           "v2.media",
@@ -31621,7 +31647,15 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "title",
+          "category",
+          "era",
+          "event",
+          "v2.media",
+          "v2.mentionedIn",
+          "v2.originalTitle",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
@@ -31638,8 +31672,9 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'high' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "event": "[📜] Mentioned in The Veiled Leopard (Fifth Doctor story), not seen there",
       "mainlineOrder": 453,
-      "storyId": "DW-02057"
+      "storyId": "DW-05448"
     },
     {
       "id": "row717",

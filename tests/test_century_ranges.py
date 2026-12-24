@@ -26,6 +26,6 @@ for i, q in SRC.items():
     check("%s: dateSource quotes the wiki setting (%s) and says the range is the owner's rule, not source" % (i, q), q in ds and "Owner rule, not source" in ds and ds.startswith("Source evidence:"))
 check("a season ('late Autumn', 'late October') is not read as 'late 21st century': those two end at 2026", all(B[i]["v2"]["yearTo"] == 2026 for i in ("P31-0505", "P31-0503")))
 check("only the two 'late 21st century' settings are 2051 to 2100", {i for i in SRC if B[i]["v2"]["yearFrom"] == 2051} == {"V2-THIRDD-0238", "row1391"})
-check("the Fifth Doctor Deadstone Memorial beat is untouched (2004, sourced)", B["V2-FIFTHD-0031"]["year"] == 2004 and B["V2-FIFTHD-0031"]["v2"]["dateStatus"] == "sourced" and "yearFrom" not in B["V2-FIFTHD-0031"]["v2"])
+check("the Fifth Doctor Deadstone Memorial copy is retired (The Dude, 24 Dec 2026: the story is the Eighth Doctor's)", "V2-FIFTHD-0031" not in B and "P31-1506" in B)
 check("The Caves of Androzani V2-FIFTHD-0022 takes the date of the story's AHistory-dated beat, as an assumed date (The Dude, 24 Dec 2026, 11:05)", B["V2-FIFTHD-0022"]["year"] == B["137"]["year"] and "date-assumed" in B["V2-FIFTHD-0022"]["flags"] and B["137"]["v2"]["dateStatus"] == "sourced")
 print("RESULT: " + ("FAIL" if fails else "PASS")); sys.exit(1 if fails else 0)

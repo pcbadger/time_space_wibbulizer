@@ -26,6 +26,8 @@ One place for what The Dude decided, in his words where I have them, with the da
 | HMS Aquitaine is a spaceship: placed near a black hole in human space, replacing "ship at sea" (12 Dec). Reference works: no further investigation for now, to come back to later. | 24 Dec, 10:45 |
 | PR 162 batches 1 to 5: 91 beats answered, listed in `docs/research/owner_answers_24dec_v1.py`. | 24 Dec, 11:31 to 13:58 |
 | UNIT dating, only where there is no date or the evidence conflicts: Third Doctor with Liz Shaw 1970, Jo Grant 1971 to 1973, Sarah Jane 1974; Fourth Doctor with Sarah Jane and UNIT 1975. | 24 Dec, 11:35 and 11:36 |
+| Events a story only mentions are untelevised adventures, recorded without the Doctor appearing to be in that story (`v2.mentionedIn`). Petrified is two different stories with one title. | 24 Dec, 15:05 and 15:20 |
+| Retire the wrong-Doctor copies of Trading Futures, Deep Blue, Goth Opera, The Deadstone Memorial and The Fall of Yquatine. State of Decay is already covered, so Goth Opera needs no Fourth Doctor scene. | 24 Dec, 15:20 |
 | Fields no source can answer are marked confirmed unknown, but still need a place and date, even with wide error bars. | 24 Dec, form |
 | The story's own text counts on its own against a stored value. How far apart two dates may be depends on the distance: a year matters in the 1980s, a few years hardly matter in the 16th century, and resolution falls the further out. Clive's scale: exact from 1945 to 2035, otherwise about 2% of the distance from 2000, 5% beyond 10,000 years. | 24 Dec 09:05, 09:08 |
 | In human space, with a specific year and no other sign of where it is, the later the year, the higher in the band. | 24 Dec 08:42 |

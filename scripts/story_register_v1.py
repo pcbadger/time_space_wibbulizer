@@ -22,7 +22,7 @@ for f in files:
 # The Dude's rulings (19 Dec 2026): these stories have several Doctors (multi-Doctor); these titles are several unrelated stories, one per Doctor and medium
 MULTI = {key(t) for t in ['Five Card Draw', "The Juror's Story", 'Heart of TARDIS', 'All-Consuming Fire', 'The Forgotten', 'The Eight Doctors',
         'That Time I Nearly Destroyed the World Whilst Looking for a Dress', 'Categorical Imperative', 'Birth of a Renegade']}
-SEPARATE = {key('The Daleks'), key('The Gift'), key('The Revenants'), key('Return of the Daleks'), key('The Return of the Daleks')}
+SEPARATE = {key('The Daleks'), key('The Gift'), key('The Revenants'), key('Return of the Daleks'), key('The Return of the Daleks'), key('Petrified')}
 DIVERGENT = {key(t) for t in ['The Ultimate Adventure', 'The Star Beast', 'Human Nature', 'The Lodger', 'Shada']}
 # Stories already checked (docs/migration/story_checks_v1.csv): the flag below never fires on them again. Add a row there when a story has been checked.
 CHECKED = {(r['series'], key(r['story title'])) for r in csv.DictReader(open(ROOT + '/docs/migration/story_checks_v1.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + '/docs/migration/story_checks_v1.csv') else set()
@@ -36,6 +36,8 @@ for b in beats:
     fam_of.setdefault((b['_s'], key(b['title'])), set()).add(family(b['v2'].get('media')))
 for b in beats:
     k = key(b['title'])
+    if b['v2'].get('mentionedIn'):   # an unseen event that another story only mentions is never a beat of that story (The Dude, 24 Dec 2026): it is a story of its own
+        groups.setdefault((b['_s'], k, 'mentioned', b['_doc']), []).append(b); continue
     sub = (b['_doc'], b['v2'].get('media')) if k in SEPARATE else None
     fs = fam_of[(b['_s'], k)] - {None, 'None'}
     f = family(b['v2'].get('media'))
@@ -60,7 +62,7 @@ new_story = []; new_beat = []; drift = []
 for (s, k, sub, fam), bl in groups.items():
     counter[s] += 1
     mkey = '|'.join([s, k, str(sub), fam])
-    known = collections.Counter(beat_reg[b['id']]['story id'] for b in bl if b['id'] in beat_reg)
+    known = collections.Counter(beat_reg[b['id']]['story id'] for b in bl if b['id'] in beat_reg and beat_reg[b['id']]['story id'] != (b['v2'].get('mentionedIn') or {}).get('storyId'))
     if known: sid = known.most_common(1)[0][0]     # the story its beats already belong to (a story keeps its ID when other beats are dropped or its grouping key changes)
     elif mkey in story_reg and not story_reg[mkey]['status'].startswith('retired'): sid = story_reg[mkey]['story id']
     else:
@@ -79,6 +81,7 @@ for (s, k, sub, fam), bl in groups.items():
     rows.append([sid, next((r['display title'] for r in story_reg.values() if r['story id'] == sid), story_reg.get(mkey, {}).get('display title', '')), s, len(bl), '; '.join(docs), '; '.join(media), flag])
     for b in bl:
         old = beat_reg.get(b['id'])
+        if old and b['v2'].get('mentionedIn') and old['story id'] == b['v2']['mentionedIn'].get('storyId'): old['story id'] = sid   # leaves the story that mentions it, once (logged in identity_changes_v1.csv)
         if old:
             if old['story id'] != sid: drift.append([b['id'], old['story id'], sid]); sid_use = old['story id']
             else: sid_use = sid
