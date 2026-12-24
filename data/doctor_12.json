@@ -3699,19 +3699,20 @@
       "era": "Audio • BF 12DC 1.2",
       "title": "War Wounds",
       "location": "Coal Hill School, London, and an alien jungle planet",
-      "year": 2015.0,
-      "yearLabel": "2010s",
+      "year": 2020.0,
+      "yearLabel": "2019 to 2021 (midpoint)",
       "y": 1.744,
       "transit": "vortex",
       "category": "audio",
       "doctor": "12th Doctor",
       "locationConfidence": "unrated",
-      "dateConfidence": "unrated",
+      "dateConfidence": "inferred",
       "flags": [
         "audio",
         "transit-default-unverified",
         "placeholder-location",
-        "lead-v17"
+        "lead-v17",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #50",
@@ -3724,22 +3725,37 @@
         ],
         "locationStatus": "existing",
         "locationSource": "first-pass row1088",
-        "dateStatus": "existing",
-        "dateSource": "first-pass row1088",
-        "dateRating": "none",
-        "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated none); War Wounds (audio story) gives no in-universe year; the stored value was not changed. Step: sweep.",
+        "dateStatus": "interpolated",
+        "dateSource": "Editor range midpoint",
+        "dateRating": "low",
+        "dateRatingReview": "24 Dec 2026: owner answer. 2019 CE to 2021 CE, assumed: present day, release year 2020.",
         "placeRating": "medium",
         "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (one source family, so medium is the most it can give); hand reading: TARDIS.wiki setting page for War Wounds (audio story) (read 23 Dec 2026): starts at Coal Hill Secondary School and then an alien jungle (the planet is not named), as in our label (London is not stated); the stored value was not changed. Step: triage 1 (wikis).",
+        "yearFrom": 2019,
+        "yearTo": 2021,
+        "datePrecision": "range",
+        "yearBeforeCorrection": "2010s",
         "corrected": [
           "y",
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateRatingReview",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.yearBeforeCorrection",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: War Wounds (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093911.xml rev 3785813; match: doctor+title+media",
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 53,
@@ -21483,74 +21499,6 @@
       "storyId": "DW-05047"
     },
     {
-      "id": "NOV-12-LD01",
-      "doctor": "12th Doctor",
-      "era": "Short Story • Doctor Who: Lockdown! (2020)",
-      "title": "The Terror of the Umpty Ums",
-      "location": "England — Amelia Pond's Childhood & Imaginary Friend (1996 / 2017)",
-      "year": 1996.3,
-      "yearLabel": "1996 CE (Doctor Who: Lockdown! — Steven Moffat)",
-      "y": 3.164,
-      "transit": "vortex",
-      "companions": "Solo (Amelia Pond)",
-      "event": "[📖] Doctor Who: Lockdown! Short Story by Steven Moffat (The Eleventh Hour Watchalong)",
-      "note": "Written by Steven Moffat for Doctor Who: Lockdown! (2020); the 12th Doctor visits young Amelia Pond about her imaginary friend, the Umpty Ums.",
-      "category": "novel",
-      "flags": [
-        "novel",
-        "date-assumed"
-      ],
-      "locationConfidence": "unrated",
-      "dateConfidence": "low",
-      "v2": {
-        "masterRow": "Twelfth Doctor #282",
-        "masterGroup": "Twelfth Doctor",
-        "masterOrder": 282,
-        "media": "Prose",
-        "beatSource": "existing JSON beat",
-        "sourceIds": [
-          "NOV-12-LD01"
-        ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat NOV-12-LD01",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat NOV-12-LD01",
-        "multiDoctorStory": true,
-        "sceneLabel": "12th Doctor — Doctor Who: Lockdown!",
-        "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 1994 CE to 1998 CE, assumed: the stored year is a real one, nothing better found.",
-        "corrected": [
-          "y",
-          "title",
-          "v2.sceneLabel",
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "dateConfidence",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "year",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "mainDoctor": null,
-        "timelineBase": 307,
-        "timelineIndex": 13,
-        "btId": "BT-006102",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "mainlineOrder": 307,
-      "storyId": "DW-04767"
-    },
-    {
       "id": "CM25-0010/r283Twel",
       "era": "Comic • Titan FCBD 2017",
       "title": "The Promise",
@@ -21620,7 +21568,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 308,
+        "timelineBase": 307,
         "timelineIndex": 13,
         "btId": "BT-004699",
         "classes": {
@@ -21631,7 +21579,7 @@
         }
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 308,
+      "mainlineOrder": 307,
       "storyId": "DW-03543"
     },
     {
@@ -21702,7 +21650,7 @@
         "monstersBasis": "whole story; page: A History of Humankind (novel); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 309,
+        "timelineBase": 308,
         "timelineIndex": 13,
         "btId": "BT-006418",
         "classes": {
@@ -21713,7 +21661,7 @@
         }
       },
       "monsters": "Daleks; Silurians",
-      "mainlineOrder": 309,
+      "mainlineOrder": 308,
       "storyId": "DW-05048"
     },
     {
@@ -21783,7 +21731,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 310,
+        "timelineBase": 309,
         "timelineIndex": 13,
         "btId": "BT-006419",
         "classes": {
@@ -21793,7 +21741,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 310,
+      "mainlineOrder": 309,
       "storyId": "DW-05049"
     },
     {
@@ -21848,7 +21796,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 311,
+        "timelineBase": 310,
         "timelineIndex": 13,
         "btId": "BT-006420",
         "classes": {
@@ -21862,7 +21810,7 @@
       },
       "friends": "Bill Potts",
       "monsters": "Daleks",
-      "mainlineOrder": 311,
+      "mainlineOrder": 310,
       "storyId": "DW-05050"
     },
     {
@@ -21916,7 +21864,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 312,
+        "timelineBase": 311,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006421",
@@ -21927,7 +21875,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 312,
+      "mainlineOrder": 311,
       "storyId": "DW-05051"
     },
     {
@@ -21975,7 +21923,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 313,
+        "timelineBase": 312,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006422",
@@ -21986,7 +21934,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 313,
+      "mainlineOrder": 312,
       "storyId": "DW-05051"
     },
     {
@@ -22040,7 +21988,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 314,
+        "timelineBase": 313,
         "timelineIndex": 13,
         "btId": "BT-006423",
         "classes": {
@@ -22053,7 +22001,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 314,
+      "mainlineOrder": 313,
       "storyId": "DW-05052"
     },
     {
@@ -22124,7 +22072,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 315,
+        "timelineBase": 314,
         "timelineIndex": 13,
         "btId": "BT-002608",
         "classes": {
@@ -22135,7 +22083,7 @@
         }
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 315,
+      "mainlineOrder": 314,
       "storyId": "DW-01736"
     },
     {
@@ -22180,7 +22128,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 316,
+        "timelineBase": 315,
         "timelineIndex": 13,
         "btId": "BT-006424",
         "classes": {
@@ -22195,7 +22143,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Nardole",
-      "mainlineOrder": 316,
+      "mainlineOrder": 315,
       "storyId": "DW-05053"
     },
     {
@@ -22238,7 +22186,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 317,
+        "timelineBase": 316,
         "timelineIndex": 13,
         "btId": "BT-006425",
         "classes": {
@@ -22252,7 +22200,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 317,
+      "mainlineOrder": 316,
       "storyId": "DW-05054"
     },
     {
@@ -22310,7 +22258,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 318,
+        "timelineBase": 317,
         "timelineIndex": 13,
         "btId": "BT-006426",
         "classes": {
@@ -22322,7 +22270,7 @@
         "placeRating": "none",
         "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 318,
+      "mainlineOrder": 317,
       "storyId": "DW-05055"
     },
     {
@@ -22381,7 +22329,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 319,
+        "timelineBase": 318,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006427",
@@ -22392,7 +22340,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 319,
+      "mainlineOrder": 318,
       "storyId": "DW-05056"
     },
     {
@@ -22449,7 +22397,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 320,
+        "timelineBase": 319,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006428",
@@ -22460,7 +22408,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 320,
+      "mainlineOrder": 319,
       "storyId": "DW-05057"
     },
     {
@@ -22510,7 +22458,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 321,
+        "timelineBase": 320,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006429",
@@ -22521,7 +22469,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 321,
+      "mainlineOrder": 320,
       "storyId": "DW-05057"
     },
     {
@@ -22571,7 +22519,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 322,
+        "timelineBase": 321,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006430",
@@ -22582,7 +22530,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 322,
+      "mainlineOrder": 321,
       "storyId": "DW-05057"
     },
     {
@@ -22632,7 +22580,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 323,
+        "timelineBase": 322,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006431",
@@ -22643,7 +22591,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 323,
+      "mainlineOrder": 322,
       "storyId": "DW-05057"
     },
     {
@@ -22698,7 +22646,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 324,
+        "timelineBase": 323,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006432",
@@ -22710,7 +22658,7 @@
         }
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 324,
+      "mainlineOrder": 323,
       "storyId": "DW-05058"
     },
     {
@@ -22759,7 +22707,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 325,
+        "timelineBase": 324,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006433",
@@ -22771,7 +22719,7 @@
         }
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 325,
+      "mainlineOrder": 324,
       "storyId": "DW-05058"
     },
     {
@@ -22831,7 +22779,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 326,
+        "timelineBase": 325,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006434",
@@ -22844,7 +22792,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 326,
+      "mainlineOrder": 325,
       "storyId": "DW-05059"
     },
     {
@@ -22894,7 +22842,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 327,
+        "timelineBase": 326,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006435",
@@ -22905,7 +22853,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 327,
+      "mainlineOrder": 326,
       "storyId": "DW-05059"
     },
     {
@@ -22956,7 +22904,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 328,
+        "timelineBase": 327,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006436",
@@ -22967,7 +22915,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 328,
+      "mainlineOrder": 327,
       "storyId": "DW-05059"
     },
     {
@@ -23038,7 +22986,7 @@
         "monstersBasis": "whole story; page: A Time For Heroes (TV story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 329,
+        "timelineBase": 328,
         "timelineIndex": 13,
         "btId": "BT-006437",
         "classes": {
@@ -23050,7 +22998,7 @@
       },
       "friends": "Bill Potts; Nardole",
       "monsters": "Ice Warriors",
-      "mainlineOrder": 329,
+      "mainlineOrder": 328,
       "storyId": "DW-05060"
     },
     {
@@ -23109,7 +23057,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 330,
+        "timelineBase": 329,
         "timelineIndex": 13,
         "btId": "BT-006438",
         "classes": {
@@ -23121,7 +23069,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 330,
+      "mainlineOrder": 329,
       "storyId": "DW-05061"
     },
     {
@@ -23172,7 +23120,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 331,
+        "timelineBase": 330,
         "timelineIndex": 13,
         "btId": "BT-006439",
         "classes": {
@@ -23184,7 +23132,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 331,
+      "mainlineOrder": 330,
       "storyId": "DW-05062"
     },
     {
@@ -23243,7 +23191,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 332,
+        "timelineBase": 331,
         "timelineIndex": 13,
         "btId": "BT-006440",
         "classes": {
@@ -23255,7 +23203,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 332,
+      "mainlineOrder": 331,
       "storyId": "DW-05063"
     },
     {
@@ -23300,7 +23248,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 333,
+        "timelineBase": 332,
         "timelineIndex": 13,
         "btId": "BT-006441",
         "classes": {
@@ -23315,7 +23263,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 333,
+      "mainlineOrder": 332,
       "storyId": "DW-05064"
     },
     {
@@ -23366,7 +23314,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 334,
+        "timelineBase": 333,
         "timelineIndex": 13,
         "btId": "BT-006442",
         "classes": {
@@ -23377,7 +23325,7 @@
         }
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 334,
+      "mainlineOrder": 333,
       "storyId": "DW-05065"
     },
     {
@@ -23435,7 +23383,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 335,
+        "timelineBase": 334,
         "timelineIndex": 13,
         "btId": "BT-006443",
         "classes": {
@@ -23446,7 +23394,7 @@
         }
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 335,
+      "mainlineOrder": 334,
       "storyId": "DW-05066"
     },
     {
@@ -23510,7 +23458,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 336,
+        "timelineBase": 335,
         "timelineIndex": 13,
         "btId": "BT-006444",
         "classes": {
@@ -23521,7 +23469,7 @@
         }
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 336,
+      "mainlineOrder": 335,
       "storyId": "DW-05067"
     },
     {
@@ -23571,7 +23519,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 337,
+        "timelineBase": 336,
         "timelineIndex": 13,
         "btId": "BT-004598",
         "classes": {
@@ -23585,7 +23533,7 @@
       },
       "friends": "Bill Potts",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 337,
+      "mainlineOrder": 336,
       "storyId": "DW-03476"
     },
     {
@@ -23652,7 +23600,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 338,
+        "timelineBase": 337,
         "timelineIndex": 13,
         "btId": "BT-007486",
         "classes": {
@@ -23662,7 +23610,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 338,
+      "mainlineOrder": 337,
       "storyId": "DW-03476"
     },
     {
@@ -23728,7 +23676,7 @@
           "v2.castSource"
         ],
         "placement": "default",
-        "timelineBase": 339,
+        "timelineBase": 338,
         "timelineIndex": 13,
         "btId": "BT-007487",
         "classes": {
@@ -23738,7 +23686,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 339,
+      "mainlineOrder": 338,
       "storyId": "DW-03476"
     },
     {
@@ -23804,7 +23752,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 340,
+        "timelineBase": 339,
         "timelineIndex": 13,
         "btId": "BT-007488",
         "classes": {
@@ -23814,7 +23762,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 340,
+      "mainlineOrder": 339,
       "storyId": "DW-03476"
     },
     {
@@ -23865,7 +23813,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 341,
+        "timelineBase": 340,
         "timelineIndex": 13,
         "btId": "BT-006445",
         "classes": {
@@ -23876,7 +23824,7 @@
         }
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 341,
+      "mainlineOrder": 340,
       "storyId": "DW-05068"
     },
     {
@@ -23935,7 +23883,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 342,
+        "timelineBase": 341,
         "timelineIndex": 13,
         "btId": "BT-006446",
         "classes": {
@@ -23946,7 +23894,7 @@
         }
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 342,
+      "mainlineOrder": 341,
       "storyId": "DW-05069"
     },
     {
@@ -24009,7 +23957,7 @@
           "v2.castSource"
         ],
         "placement": "default",
-        "timelineBase": 343,
+        "timelineBase": 342,
         "timelineIndex": 13,
         "btId": "BT-007581",
         "classes": {
@@ -24020,7 +23968,7 @@
         }
       },
       "event": "He arrives on Gunpowder Plot day",
-      "mainlineOrder": 343,
+      "mainlineOrder": 342,
       "storyId": "DW-05069"
     },
     {
@@ -24084,7 +24032,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 344,
+        "timelineBase": 343,
         "timelineIndex": 13,
         "btId": "BT-007582",
         "classes": {
@@ -24095,7 +24043,7 @@
         }
       },
       "event": "Its computers try to sell the Doctor gadgets",
-      "mainlineOrder": 344,
+      "mainlineOrder": 343,
       "storyId": "DW-05069"
     },
     {
@@ -24159,7 +24107,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 345,
+        "timelineBase": 344,
         "timelineIndex": 13,
         "btId": "BT-007583",
         "classes": {
@@ -24170,7 +24118,7 @@
         }
       },
       "event": "A vapouriser threatens Nardole and the temple",
-      "mainlineOrder": 345,
+      "mainlineOrder": 344,
       "storyId": "DW-05069"
     },
     {
@@ -24233,7 +24181,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 346,
+        "timelineBase": 345,
         "timelineIndex": 13,
         "btId": "BT-007584",
         "classes": {
@@ -24244,7 +24192,7 @@
         }
       },
       "event": "The Sontaran homeworld, late in the Key quest",
-      "mainlineOrder": 346,
+      "mainlineOrder": 345,
       "storyId": "DW-05069"
     },
     {
@@ -24294,7 +24242,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 347,
+        "timelineBase": 346,
         "timelineIndex": 13,
         "btId": "BT-006447",
         "classes": {
@@ -24304,7 +24252,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 347,
+      "mainlineOrder": 346,
       "storyId": "DW-05070"
     },
     {
@@ -24348,7 +24296,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 348,
+        "timelineBase": 347,
         "timelineIndex": 13,
         "btId": "BT-002030",
         "classes": {
@@ -24365,7 +24313,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 348,
+      "mainlineOrder": 347,
       "storyId": "DW-01249"
     },
     {
@@ -24415,7 +24363,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 349,
+        "timelineBase": 348,
         "timelineIndex": 13,
         "btId": "BT-006448",
         "classes": {
@@ -24425,7 +24373,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 349,
+      "mainlineOrder": 348,
       "storyId": "DW-05071"
     },
     {
@@ -24477,7 +24425,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 350,
+        "timelineBase": 349,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006449",
@@ -24488,7 +24436,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 350,
+      "mainlineOrder": 349,
       "storyId": "DW-05072"
     },
     {
@@ -24541,7 +24489,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 351,
+        "timelineBase": 350,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006450",
@@ -24553,7 +24501,7 @@
         }
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 351,
+      "mainlineOrder": 350,
       "storyId": "DW-05073"
     },
     {
@@ -24605,7 +24553,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 352,
+        "timelineBase": 351,
         "timelineIndex": 13,
         "btId": "BT-006451",
         "classes": {
@@ -24615,7 +24563,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 352,
+      "mainlineOrder": 351,
       "storyId": "DW-05074"
     },
     {
@@ -24664,7 +24612,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 353,
+        "timelineBase": 352,
         "timelineIndex": 13,
         "btId": "BT-006452",
         "classes": {
@@ -24677,7 +24625,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 353,
+      "mainlineOrder": 352,
       "storyId": "DW-05075"
     },
     {
@@ -24719,7 +24667,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 354,
+        "timelineBase": 353,
         "timelineIndex": 13,
         "btId": "BT-006453",
         "classes": {
@@ -24734,7 +24682,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 354,
+      "mainlineOrder": 353,
       "storyId": "DW-05076"
     },
     {
@@ -24791,7 +24739,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 355,
+        "timelineBase": 354,
         "timelineIndex": 13,
         "btId": "BT-003947",
         "classes": {
@@ -24805,7 +24753,7 @@
       },
       "friends": "Bill Potts",
       "monsters": "Ice Warriors",
-      "mainlineOrder": 355,
+      "mainlineOrder": 354,
       "storyId": "DW-02890"
     },
     {
@@ -24861,7 +24809,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 356,
+        "timelineBase": 355,
         "timelineIndex": 13,
         "btId": "BT-000751",
         "classes": {
@@ -24874,7 +24822,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Madame Vastra; Petronella Osgood",
-      "mainlineOrder": 356,
+      "mainlineOrder": 355,
       "storyId": "DW-00335"
     },
     {
@@ -24928,7 +24876,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 357,
+        "timelineBase": 356,
         "timelineIndex": 13,
         "btId": "BT-006454",
         "classes": {
@@ -24941,7 +24889,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 357,
+      "mainlineOrder": 356,
       "storyId": "DW-05077"
     },
     {
@@ -24986,7 +24934,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 358,
+        "timelineBase": 357,
         "timelineIndex": 13,
         "btId": "BT-006455",
         "classes": {
@@ -25001,7 +24949,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bill Potts; Nardole",
-      "mainlineOrder": 358,
+      "mainlineOrder": 357,
       "storyId": "DW-05078"
     },
     {
@@ -25062,7 +25010,7 @@
         "monstersBasis": "whole story; page: The Dalek Invasion of Time (video game); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 359,
+        "timelineBase": 358,
         "timelineIndex": 13,
         "btId": "BT-006456",
         "classes": {
@@ -25076,7 +25024,7 @@
       },
       "friends": "Bill Potts; Nardole; Petronella Osgood",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 359,
+      "mainlineOrder": 358,
       "storyId": "DW-05079"
     },
     {
@@ -25146,7 +25094,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 360,
+        "timelineBase": 359,
         "timelineIndex": 13,
         "btId": "BT-000721",
         "classes": {
@@ -25158,7 +25106,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 360,
+      "mainlineOrder": 359,
       "storyId": "DW-00333"
     },
     {
@@ -25228,7 +25176,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 361,
+        "timelineBase": 360,
         "timelineIndex": 13,
         "btId": "BT-006457",
         "classes": {
@@ -25241,7 +25189,7 @@
       "friends": "Bill Potts; Nardole",
       "foes": "The Master / Missy",
       "monsters": "Weeping Angels",
-      "mainlineOrder": 361,
+      "mainlineOrder": 360,
       "storyId": "DW-05080"
     },
     {
@@ -25287,7 +25235,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 362,
+        "timelineBase": 361,
         "timelineIndex": 13,
         "btId": "BT-000147",
         "classes": {
@@ -25301,7 +25249,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 362,
+      "mainlineOrder": 361,
       "storyId": "DW-00041"
     },
     {
@@ -25345,7 +25293,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 363,
+        "timelineBase": 362,
         "timelineIndex": 13,
         "btId": "BT-000148",
         "classes": {
@@ -25359,7 +25307,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 363,
+      "mainlineOrder": 362,
       "storyId": "DW-00041"
     },
     {
@@ -25412,7 +25360,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 364,
+        "timelineBase": 363,
         "timelineIndex": 13,
         "btId": "BT-006458",
         "classes": {
@@ -25425,7 +25373,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Bill Potts",
-      "mainlineOrder": 364,
+      "mainlineOrder": 363,
       "storyId": "DW-05081"
     },
     {
@@ -25496,7 +25444,7 @@
         "monstersBasis": "whole story; page: Harvest of the Daleks (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 365,
+        "timelineBase": 364,
         "timelineIndex": 13,
         "btId": "BT-006459",
         "classes": {
@@ -25508,7 +25456,7 @@
       },
       "friends": "Bill Potts",
       "monsters": "Daleks",
-      "mainlineOrder": 365,
+      "mainlineOrder": 364,
       "storyId": "DW-05082"
     },
     {
@@ -25577,7 +25525,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 366,
+        "timelineBase": 365,
         "timelineIndex": 13,
         "btId": "BT-006460",
         "classes": {
@@ -25587,7 +25535,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 366,
+      "mainlineOrder": 365,
       "storyId": "DW-05083"
     },
     {
@@ -25650,7 +25598,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 367,
+        "timelineBase": 366,
         "timelineIndex": 13,
         "btId": "BT-006461",
         "classes": {
@@ -25660,7 +25608,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 367,
+      "mainlineOrder": 366,
       "storyId": "DW-05084"
     },
     {
@@ -25728,7 +25676,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 368,
+        "timelineBase": 367,
         "timelineIndex": 13,
         "btId": "BT-001488",
         "classes": {
@@ -25739,7 +25687,7 @@
         }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 368,
+      "mainlineOrder": 367,
       "storyId": "DW-00815"
     },
     {
@@ -25799,7 +25747,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 369,
+        "timelineBase": 368,
         "timelineIndex": 13,
         "btId": "BT-006462",
         "classes": {
@@ -25810,7 +25758,7 @@
         }
       },
       "foes": "The Master / Missy",
-      "mainlineOrder": 369,
+      "mainlineOrder": 368,
       "storyId": "DW-05085"
     },
     {
@@ -25878,7 +25826,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 370,
+        "timelineBase": 369,
         "timelineIndex": 13,
         "btId": "BT-007585",
         "classes": {
@@ -25889,7 +25837,7 @@
         }
       },
       "event": "Doom's new mission is interrupted by a visitor",
-      "mainlineOrder": 370,
+      "mainlineOrder": 369,
       "storyId": "DW-05085"
     },
     {
@@ -25964,7 +25912,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 371,
+        "timelineBase": 370,
         "timelineIndex": 13,
         "btId": "BT-007586",
         "classes": {
@@ -25975,7 +25923,7 @@
         }
       },
       "event": "Doom pursues a target at a futuristic fan convention",
-      "mainlineOrder": 371,
+      "mainlineOrder": 370,
       "storyId": "DW-05085"
     },
     {
@@ -26050,7 +25998,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 372,
+        "timelineBase": 371,
         "timelineIndex": 13,
         "btId": "BT-007587",
         "classes": {
@@ -26061,7 +26009,7 @@
         }
       },
       "event": "Tea for three with the last of a species",
-      "mainlineOrder": 372,
+      "mainlineOrder": 371,
       "storyId": "DW-05085"
     },
     {
@@ -26125,7 +26073,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 373,
+        "timelineBase": 372,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006463",
@@ -26136,7 +26084,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 373,
+      "mainlineOrder": 372,
       "storyId": "DW-05086"
     },
     {
@@ -26193,7 +26141,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 374,
+        "timelineBase": 373,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-006464",
@@ -26204,7 +26152,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 374,
+      "mainlineOrder": 373,
       "storyId": "DW-05086"
     },
     {
@@ -26263,7 +26211,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 375,
+        "timelineBase": 374,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-000610",
@@ -26277,7 +26225,7 @@
       "friends": "Bill Potts; Nardole",
       "foes": "The Master / Missy",
       "monsters": "Cybermen; Time Lords",
-      "mainlineOrder": 375,
+      "mainlineOrder": 374,
       "storyId": "DW-00263"
     },
     {
@@ -26348,7 +26296,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 376,
+        "timelineBase": 375,
         "timelineIndex": 13,
         "btId": "BT-004904",
         "classes": {
@@ -26358,7 +26306,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 376,
+      "mainlineOrder": 375,
       "storyId": "DW-03717"
     },
     {
@@ -26422,7 +26370,7 @@
         "placement": "deliberate",
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 377,
+        "timelineBase": 376,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-000928",
@@ -26435,7 +26383,7 @@
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 377,
+      "mainlineOrder": 376,
       "storyId": "DW-00391"
     },
     {
@@ -26492,7 +26440,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 378,
+        "timelineBase": 377,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-000929",
@@ -26505,7 +26453,7 @@
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks",
-      "mainlineOrder": 378,
+      "mainlineOrder": 377,
       "storyId": "DW-00391"
     },
     {
@@ -26558,7 +26506,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 379,
+        "timelineBase": 378,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-000930",
@@ -26570,7 +26518,7 @@
         }
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
-      "mainlineOrder": 379,
+      "mainlineOrder": 378,
       "storyId": "DW-00391"
     },
     {
@@ -26624,7 +26572,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 380,
+        "timelineBase": 379,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-000931",
@@ -26637,7 +26585,7 @@
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Cybermen",
-      "mainlineOrder": 380,
+      "mainlineOrder": 379,
       "storyId": "DW-00391"
     },
     {
@@ -26694,7 +26642,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "12",
         "timelineStory": "screen/Twice Upon a Time",
-        "timelineBase": 381,
+        "timelineBase": 380,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-000932",
@@ -26707,7 +26655,7 @@
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks",
-      "mainlineOrder": 381,
+      "mainlineOrder": 380,
       "storyId": "DW-00391"
     },
     {
@@ -26776,7 +26724,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 382,
+        "timelineBase": 381,
         "timelineIndex": 13,
         "btId": "BT-006465",
         "classes": {
@@ -26786,7 +26734,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 382,
+      "mainlineOrder": 381,
       "storyId": "DW-05087"
     },
     {
@@ -26846,7 +26794,7 @@
         "timelineStory": "screen/Twice Upon a Time",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 383,
+        "timelineBase": 382,
         "timelineIndex": 13,
         "orderRating": "high",
         "btId": "BT-000933",
@@ -26859,7 +26807,7 @@
       },
       "friends": "Bill Potts; Clara Oswald; Nardole",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 383,
+      "mainlineOrder": 382,
       "storyId": "DW-00391"
     }
   ],

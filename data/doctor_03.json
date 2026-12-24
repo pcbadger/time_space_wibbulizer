@@ -12830,7 +12830,7 @@
       "transit": "vortex",
       "companions": "Jo Grant",
       "event": "[📖] Time Lord Fairy Tales Anthology Story (Justin Richards)",
-      "note": "3rd Doctor fairy tale from Puffin's Time Lord Fairy Tales.",
+      "note": "A Time Lord Fairy Tales story with no Doctor in it (The Dude, 24 Dec 2026). Filed beside the Third Doctor for placement only.",
       "category": "novel",
       "flags": [
         "novel"
@@ -12856,13 +12856,18 @@
         "placeRatingReview": "23 Dec 2026: rated low on provenance (The Dude, 17:58): the stored place (Planet — Sontaran Clones & Fortress Fable) comes from the original dataset (JSON beat SS-3-3LS); no source found contradicts it; unknown meant unchecked, not wrong; stored value not changed.",
         "dateRating": "low",
         "dateRatingReview": "23 Dec 2026: rated low on provenance (The Dude, 17:58): the stored date (~2698 CE (Time Lord Fairy Tales — Justin Richards)) comes from the original dataset (JSON beat SS-3-3LS); no source found contradicts it; unknown meant unchecked, not wrong; stored value not changed.",
+        "doctorsPresent": [],
+        "cls_companionOnly": "false",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.placeRating",
           "v2.placeRatingReview",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.doctorsPresent",
+          "v2.cls_companionOnly",
+          "note"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none",
@@ -12874,9 +12879,11 @@
         "timelineIndex": 3,
         "btId": "BT-001567",
         "classes": {
+          "companionOnly": false,
           "spinoff": false
         },
         "classSources": {
+          "companionOnly": "override: editor correction on this beat",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
