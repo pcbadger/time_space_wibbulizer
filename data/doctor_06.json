@@ -13352,6 +13352,7 @@
       "flags": [
         "untelevised",
         "novel",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -19227,10 +19228,10 @@
       "id": "CM17-0011",
       "era": "Comic",
       "title": "Prologue: The Sixth Doctor",
-      "location": "Outer solar system",
-      "year": 2125.0,
-      "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "location": "Space Station Zenobia",
+      "year": 2280.0,
+      "yearLabel": "2180 to 2380 (midpoint)",
+      "y": 13.38,
       "transit": "vortex",
       "category": "comic",
       "doctor": "6th Doctor",
@@ -19239,7 +19240,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "date-assumed"
       ],
       "v2": {
@@ -19251,18 +19251,29 @@
         "sourceIds": [
           "CM17-0011"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM17-0011",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Space Station Zenobia; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (gal). 2180 CE to 2380 CE, assumed: Gallifrey time, after The Ultimate Foe.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Space Station Zenobia; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~1957 (inferred, not a story date)",
-        "yearFrom": 2050,
-        "yearTo": 2200,
+        "yearFrom": 2180,
+        "yearTo": 2380,
         "datePrecision": "range",
         "dateRating": "low",
         "corrected": [
           "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -19280,7 +19291,7 @@
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Prologue: The Sixth Doctor (comic story); text: none",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 278,
         "timelineIndex": 6,
         "btId": "BT-003275",
@@ -19289,9 +19300,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Melanie Bush",
       "monsters": "Cybermen",
@@ -20377,6 +20386,7 @@
         "untelevised",
         "novel",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -35122,6 +35132,7 @@
       "flags": [
         "untelevised",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {

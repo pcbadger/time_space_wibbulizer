@@ -22,11 +22,14 @@ bad = [r["beat id"] for r in live if r["plot"] == "keep" and B[r["beat id"]]["ye
 check("a real stored year keeps its label", not bad, bad[:5])
 check("no parked beat has an assumed date", not [r for r in live if B[r["beat id"]]["v2"].get("parked")])
 P = [r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "assumed_places_v1.csv"), encoding="utf-8")) if r["beat id"] in B and "24 Dec 2026" in str(B[r["beat id"]]["v2"].get("locationSource")) and B[r["beat id"]]["location"] == r["place"]]
-check("assumed places are on file", len(P) == 237, len(P))
+check("assumed places are on file", len(P) == 426, len(P))
 bad = [r["beat id"] for r in P if B[r["beat id"]]["v2"].get("placeRating") != "low" or ("place-assumed" in (B[r["beat id"]].get("flags") or [])) != (r["assumed flag"] == "yes")]
 check("every assumed place is low, and flagged place-assumed unless a source or ruling gives it", not bad, bad[:5])
 bad = [r["beat id"] for r in P if r["band"] and int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])]
 check("every assumed place plots in its band", not bad, bad[:5])
 bad = [r["beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "untelevised_category_v1.csv"), encoding="utf-8")) if r["beat id"] in B and (B[r["beat id"]]["category"] != "untelevised" or "untelevised" not in B[r["beat id"]]["flags"])]
 check("guides, letters and poems are in untelevised adventures", not bad, bad[:5])
+bad = [r["beat id"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "reference_works_v1.csv"), encoding="utf-8")) if r["beat id"] in B and "reference" not in (B[r["beat id"]].get("flags") or [])]
+check("reference works carry the flag reference", not bad, bad[:5])
+check("no comic uses the bare stand-in 'Outer solar system' (one beat is an owner ruling)", [b["id"] for b in B.values() if b["location"] == "Outer solar system"] == ["V2-METACR-0004"])
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(bool(fails))

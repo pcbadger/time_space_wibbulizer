@@ -2509,10 +2509,10 @@
       "id": "CM32-0025",
       "era": "footnote (scene in another story)",
       "title": "The Last Action Figure",
-      "location": "Outer solar system",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "year": 1992.0,
       "yearLabel": "1992 CE (Tardis Wiki)",
-      "y": 10.5,
+      "y": -3.5,
       "transit": "vortex",
       "category": "comic",
       "doctor": "5th Doctor",
@@ -2521,7 +2521,7 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead"
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "Fifth Doctor #41",
@@ -2532,14 +2532,17 @@
         "sourceIds": [
           "CM32-0025"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM32-0025",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: no place on the wiki page; 'Outer solar system' was only a stand-in",
         "dateStatus": "researched: private text pass",
         "dateSource": "Tardis Wiki, another page citing the story (dump): Ross Brimmicombe-Wood",
         "mergedFootnoteFrom": "The Last Action Figure",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki, another page citing the story (dump): Ross Brimmicombe-Wood); Fifth Doctor has the exploded toy factory sealed in 1992. The placeholder was replaced.",
         "yearBeforeCorrection": "~1878 (inferred, not a story date)",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). No place on the wiki page; 'Outer solar system' was only a stand-in.",
         "corrected": [
           "title",
           "v2.media",
@@ -2554,7 +2557,15 @@
           "v2.dateSource",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -2568,9 +2579,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 36,
       "storyId": "DW-01736"
@@ -16352,10 +16361,10 @@
       "id": "CM01-0206",
       "era": "Comic • The Many Lives of Doctor Who",
       "title": "Ophiuchus",
-      "location": "Outer solar system",
-      "year": 2125.0,
-      "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "location": "The Cloisters, Gallifrey",
+      "year": 1984.0,
+      "yearLabel": "1884 to 2084 (midpoint)",
+      "y": 13.54,
       "transit": "vortex",
       "category": "comic",
       "doctor": "5th Doctor",
@@ -16364,7 +16373,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "date-assumed"
       ],
       "v2": {
@@ -16376,19 +16384,30 @@
         "sourceIds": [
           "CM01-0206"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM01-0206",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names The Cloisters, Gallifrey; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (gal). 1884 CE to 2084 CE, assumed: Gallifrey time, after Blood Invocation.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names The Cloisters, Gallifrey; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~1969 (inferred, not a story date)",
-        "yearFrom": 2050,
-        "yearTo": 2200,
+        "yearFrom": 1884,
+        "yearTo": 2084,
         "datePrecision": "range",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -16406,7 +16425,7 @@
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Ophiuchus (comic story); text: none",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 236,
         "timelineIndex": 5,
         "btId": "BT-002803",
@@ -16415,9 +16434,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Nyssa; Tegan Jovanka; Vislor Turlough",
       "monsters": "Cybermen; Time Lords",
@@ -28465,6 +28482,7 @@
       "flags": [
         "untelevised",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -28676,10 +28694,10 @@
       "id": "CM17-0010",
       "era": "Comic",
       "title": "Prologue: The Fifth Doctor",
-      "location": "Outer solar system",
-      "year": 2125.0,
-      "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "location": "Skaro",
+      "year": 2019.0,
+      "yearLabel": "1519 to 2519 (midpoint)",
+      "y": 12.337,
       "transit": "vortex",
       "category": "comic",
       "doctor": "5th Doctor",
@@ -28688,7 +28706,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "date-assumed"
       ],
       "v2": {
@@ -28700,19 +28717,30 @@
         "sourceIds": [
           "CM17-0010"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM17-0010",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Skaro; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (alien). 1519 CE to 2519 CE, assumed: after Supremacy of the Cybermen.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Skaro; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~2012 (inferred, not a story date)",
-        "yearFrom": 2050,
-        "yearTo": 2200,
+        "yearFrom": 1519,
+        "yearTo": 2519,
         "datePrecision": "range",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -28730,7 +28758,7 @@
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Prologue: The Fifth Doctor (comic story); text: none",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 415,
         "timelineIndex": 5,
         "btId": "BT-002962",
@@ -28739,9 +28767,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Peri Brown",
       "monsters": "Daleks; Cybermen; Cyberleader",
@@ -32935,6 +32961,7 @@
         "untelevised",
         "novel",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {

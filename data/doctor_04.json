@@ -682,10 +682,10 @@
       "id": "CM32-0020",
       "era": "Comic",
       "title": "The Swords of Kali",
-      "location": "Outer solar system",
-      "year": 2125.0,
-      "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "location": "Fortress Scindia, Hyderabad, India",
+      "year": 2314.5,
+      "yearLabel": "2314 to 2315 (midpoint)",
+      "y": 6.74,
       "transit": "vortex",
       "category": "comic",
       "doctor": "4th Doctor",
@@ -694,7 +694,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "eyespider-13dec",
         "date-assumed"
       ],
@@ -707,20 +706,31 @@
         "sourceIds": [
           "CM32-0020"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM32-0020",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Fortress Scindia, Hyderabad, India; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (period). 2314 CE to 2315 CE, assumed: the story page dates the Indian scenes 2314 to 2315.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Fortress Scindia, Hyderabad, India; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~2166 (inferred, not a story date)",
-        "yearFrom": 2050,
-        "yearTo": 2200,
+        "yearFrom": 2314,
+        "yearTo": 2315,
         "datePrecision": "range",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -735,8 +745,8 @@
           "v2.dateRatingReview"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "dateOffsetDerived": false,
-        "placement": "default",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 11,
         "timelineIndex": 4,
@@ -746,9 +756,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 11,
       "storyId": "DW-01107"
@@ -829,10 +837,10 @@
       "id": "CM35-0004",
       "era": "Comic",
       "title": "Day of the Tune",
-      "location": "Outer solar system",
+      "location": "Planet Karaoke",
       "year": 1963.0,
       "yearLabel": "~1963 CE (matched from JSON beat NEW-1-148; not verified)",
-      "y": 10.5,
+      "y": 12.43,
       "transit": "vortex",
       "category": "comic",
       "doctor": "4th Doctor",
@@ -841,7 +849,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder"
       ],
       "v2": {
@@ -853,20 +860,31 @@
         "sourceIds": [
           "CM35-0004"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM35-0004",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Planet Karaoke; 'Outer solar system' was only a stand-in",
         "dateStatus": "matched: title+media",
         "dateSource": "JSON beat NEW-1-148",
         "notes": "date matched from another Doctor's beat of a multi-Doctor story; low confidence",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Planet Karaoke; 'Outer solar system' was only a stand-in.",
         "corrected": [
-          "title"
+          "title",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 13,
         "timelineIndex": 4,
@@ -878,9 +896,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 13,
       "storyId": "DW-00214"
@@ -3417,6 +3433,7 @@
         "untelevised",
         "novel",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -16142,10 +16159,10 @@
       "id": "P31-0970",
       "era": "Short story • ST: Solar System",
       "title": "Earth",
-      "location": "Outer solar system",
+      "location": "Earth, 50 million years from now",
       "year": 50000000.0,
       "yearLabel": "50000000 CE (Tardis Wiki)",
-      "y": 10.5,
+      "y": 6.22,
       "transit": "vortex",
       "category": "short",
       "doctor": "4th Doctor",
@@ -16153,8 +16170,7 @@
       "dateConfidence": "low",
       "flags": [
         "short",
-        "transit-default-unverified",
-        "keyword-lead"
+        "transit-default-unverified"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #230",
@@ -16165,13 +16181,16 @@
         "sourceIds": [
           "P31-0970"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass P31-0970",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Earth, 50 million years from now; 'Outer solar system' was only a stand-in",
         "dateStatus": "researched: private text pass",
         "dateSource": "Tardis Wiki story page (dump, full text): Earth (short story)",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): Earth (short story)); Infobox and plot give Earth fifty million years ahead. The placeholder was replaced.",
         "yearBeforeCorrection": "~3876 (inferred, not a story date)",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Earth, 50 million years from now; 'Outer solar system' was only a stand-in.",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
@@ -16183,12 +16202,20 @@
           "v2.dateSource",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 234,
         "timelineIndex": 4,
         "btId": "BT-002075",
@@ -16197,9 +16224,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 234,
       "storyId": "DW-01283"
@@ -28154,6 +28179,7 @@
       "flags": [
         "novel",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -29270,7 +29296,8 @@
       "note": "Second volume of the Doctor Who Discovers series, featuring the 4th Doctor and Leela exploring human prehistory.",
       "category": "novel",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -29295,7 +29322,8 @@
           "v2.placeRating",
           "v2.placeRatingReview",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -29329,7 +29357,8 @@
       "note": "First volume of the 1977–1978 Doctor Who Discovers series written by Malcolm Hulke, framed around the 4th Doctor and Leela.",
       "category": "novel",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -29354,7 +29383,8 @@
           "v2.placeRating",
           "v2.placeRatingReview",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -29388,7 +29418,8 @@
       "note": "Third volume of the Doctor Who Discovers series, with the 4th Doctor guiding Leela through the history and future of spaceflight.",
       "category": "novel",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -29413,7 +29444,8 @@
           "v2.placeRating",
           "v2.placeRatingReview",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -29445,7 +29477,8 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #423",
@@ -29489,7 +29522,8 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "v2.yearBeforeCorrection"
+          "v2.yearBeforeCorrection",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
@@ -29520,7 +29554,8 @@
       "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "transit": "unknown",
       "v2": {
@@ -29559,6 +29594,7 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
+          "flags",
           "flags"
         ],
         "placement": "deliberate",
@@ -29589,7 +29625,8 @@
       "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "transit": "unknown",
       "v2": {
@@ -29628,6 +29665,7 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
+          "flags",
           "flags"
         ],
         "placement": "deliberate",
@@ -29661,6 +29699,7 @@
       "category": "novel",
       "flags": [
         "novel",
+        "reference",
         "date-assumed"
       ],
       "locationConfidence": "unrated",
@@ -29686,6 +29725,7 @@
           "y",
           "v2.placeRating",
           "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "flags",
           "v2.dateRating",
@@ -29726,6 +29766,7 @@
       "category": "novel",
       "flags": [
         "novel",
+        "reference",
         "date-assumed"
       ],
       "locationConfidence": "unrated",
@@ -29756,6 +29797,7 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.locationBeforeCorrection",
+          "flags",
           "dateConfidence",
           "flags",
           "v2.dateRating",
@@ -29793,7 +29835,8 @@
       "note": "Fifth volume of the Doctor Who Discovers series, exploring piracy across history with the 4th Doctor and Leela.",
       "category": "novel",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "locationConfidence": "low",
       "dateConfidence": "low",
@@ -29839,6 +29882,7 @@
           "v2.dateStatus",
           "v2.dateSource",
           "flags",
+          "flags",
           "flags"
         ],
         "placement": "deliberate",
@@ -29870,7 +29914,8 @@
       "note": "Fifth volume of the Doctor Who Discovers series, exploring piracy across history with the 4th Doctor and Leela.",
       "category": "novel",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "locationConfidence": "low",
       "dateConfidence": "low",
@@ -29910,6 +29955,7 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
+          "flags",
           "flags",
           "flags"
         ],
@@ -40024,10 +40070,10 @@
       "id": "CM34-0013",
       "era": "Comic",
       "title": "The One",
-      "location": "Outer solar system",
-      "year": 2125.0,
-      "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "location": "Stormcage Containment Facility",
+      "year": 5150.5,
+      "yearLabel": "5101 to 5200 (midpoint)",
+      "y": 11.54,
       "transit": "vortex",
       "category": "comic",
       "doctor": "4th Doctor",
@@ -40036,7 +40082,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "timeline-date-approx",
         "eyespider-13dec",
         "date-assumed"
@@ -40050,18 +40095,29 @@
         "sourceIds": [
           "CM34-0013"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM34-0013",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Stormcage Containment Facility; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Stormcage Containment Facility; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~1981 CE (graphical placeholder year, not a story date)",
-        "yearFrom": 2050,
-        "yearTo": 2200,
+        "yearFrom": 5101,
+        "yearTo": 5200,
         "datePrecision": "range",
         "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (period). 5101 CE to 5200 CE, assumed: the story page or title points to that time.",
         "corrected": [
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -40077,8 +40133,8 @@
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The One (comic story); text: none",
-        "dateOffsetDerived": false,
-        "placement": "default",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 581,
         "timelineIndex": 4,
@@ -40088,9 +40144,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Time Lords",
       "mainlineOrder": 581,
@@ -41240,10 +41294,10 @@
       "id": "CM17-0009",
       "era": "Comic",
       "title": "Prologue: The Fourth Doctor",
-      "location": "Outer solar system",
-      "year": 2125.0,
-      "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "location": "Unknown location (assumed: drawn in the Vortex)",
+      "year": 1861.0,
+      "yearLabel": "861 to 2861 (midpoint)",
+      "y": -3.5,
       "transit": "vortex",
       "category": "comic",
       "doctor": "4th Doctor",
@@ -41252,7 +41306,7 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -41264,19 +41318,30 @@
         "sourceIds": [
           "CM17-0009"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM17-0009",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: no place on the wiki page; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 861 CE to 2861 CE, assumed: after Casualties of Time.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). No place on the wiki page; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~2764 (inferred, not a story date)",
-        "yearFrom": 2050,
-        "yearTo": 2200,
+        "yearFrom": 861,
+        "yearTo": 2861,
         "datePrecision": "range",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -41303,9 +41368,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "K9 Mark I; K9 Mark II",
       "monsters": "Cybermen; Cyberleader",
@@ -50362,6 +50425,7 @@
       "flags": [
         "untelevised",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -51630,7 +51694,8 @@
       "note": "Fourth volume of the Doctor Who Discovers series, taking Leela across the age of dinosaurs.",
       "category": "novel",
       "flags": [
-        "novel"
+        "novel",
+        "reference"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -51655,7 +51720,8 @@
           "v2.placeRating",
           "v2.placeRatingReview",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",

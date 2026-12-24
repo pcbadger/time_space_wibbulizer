@@ -747,6 +747,7 @@
         "untelevised",
         "eighth-timeline-A",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -13385,6 +13386,7 @@
         "novel",
         "eighth-timeline-A",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -20703,10 +20705,10 @@
       "id": "P31-0969",
       "era": "Short story • ST: Solar System",
       "title": "Venus",
-      "location": "Outer solar system",
+      "location": "Venus",
       "year": 2125.0,
       "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "y": 9.2,
       "transit": "vortex",
       "category": "short",
       "doctor": "8th Doctor",
@@ -20715,7 +20717,6 @@
       "flags": [
         "short",
         "transit-default-unverified",
-        "keyword-lead",
         "eighth-timeline-B",
         "date-assumed"
       ],
@@ -20728,12 +20729,15 @@
         "sourceIds": [
           "P31-0969"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass P31-0969",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Venus; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Venus; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~2024 (inferred, not a story date)",
         "yearFrom": 2050,
         "yearTo": 2200,
@@ -20741,6 +20745,14 @@
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -20760,7 +20772,7 @@
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2005: from 2005, most likely B); fallback",
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 273,
         "timelineIndex": 8,
         "btId": "BT-004229",
@@ -20769,9 +20781,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Charley Pollard",
       "mainlineOrder": 273,
@@ -29466,10 +29476,10 @@
       "id": "CM17-0013",
       "era": "Comic",
       "title": "Prologue: The Eighth Doctor",
-      "location": "Outer solar system",
-      "year": 2125.0,
-      "yearLabel": "2050 to 2200 (midpoint)",
-      "y": 10.5,
+      "location": "Unknown location (assumed: drawn in the Vortex)",
+      "year": 1976.0,
+      "yearLabel": "976 to 2976 (midpoint)",
+      "y": -3.5,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -29478,8 +29488,8 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "eighth-timeline-B",
+        "place-assumed",
         "date-assumed"
       ],
       "v2": {
@@ -29491,19 +29501,30 @@
         "sourceIds": [
           "CM17-0013"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM17-0013",
+        "locationStatus": "ruling",
+        "locationSource": "24 Dec 2026: no place on the wiki page; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (solar). 2050 CE to 2200 CE, assumed: settled solar system.",
+        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 976 CE to 2976 CE, assumed: after The Curse of the Fugue.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: reasoned place (stand-in). No place on the wiki page; 'Outer solar system' was only a stand-in.",
         "yearBeforeCorrection": "~1961 (inferred, not a story date)",
-        "yearFrom": 2050,
-        "yearTo": 2200,
+        "yearFrom": 976,
+        "yearTo": 2976,
         "datePrecision": "range",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags",
           "dateConfidence",
           "year",
           "yearLabel",
@@ -29532,9 +29553,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Cybermen",
       "mainlineOrder": 391,
@@ -35676,6 +35695,7 @@
         "novel",
         "eighth-timeline-B",
         "place-assumed",
+        "reference",
         "date-assumed"
       ],
       "v2": {
@@ -39948,10 +39968,10 @@
       "id": "CM14-0006",
       "era": "Comic • Titan mini-series 3",
       "title": "The Silvering",
-      "location": "Outer solar system",
+      "location": "Edinburgh, Scotland",
       "year": 1866.76,
       "yearLabel": "1866 CE (Tardis Wiki dump infobox setting: \"Edinburgh, 6 October 1866, Mirror Edinburgh\"; story-level, scene not checked)",
-      "y": 10.5,
+      "y": 4.63,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -39960,7 +39980,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder",
         "eighth-timeline-B"
       ],
@@ -39973,18 +39992,31 @@
         "sourceIds": [
           "CM14-0006"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM14-0006",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Edinburgh, Scotland; 'Outer solar system' was only a stand-in",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: The Silvering (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3831679; match: doctor+title+media",
         "notes": "wiki page \"The Silvering (comic story)\" (Tardis-categories-20261214100958.xml rev 3831679); infobox doctor: Eighth Doctor",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Edinburgh, Scotland; 'Outer solar system' was only a stand-in.",
+        "corrected": [
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
+        ],
         "masterOrderBeforeTimelineSplit": 467,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2016: from 2005, most likely B); fallback",
         "sceneAnalysis": "whole story",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 536,
         "timelineIndex": 8,
         "btId": "BT-004459",
@@ -39995,9 +40027,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 536,
       "storyId": "DW-03366"
@@ -40006,10 +40036,10 @@
       "id": "CM14-0007",
       "era": "Comic • Titan mini-series 4",
       "title": "Briarwood",
-      "location": "Outer solar system",
+      "location": "Briarwood House, England",
       "year": 1932.28,
       "yearLabel": "1932 CE (Tardis Wiki dump infobox setting: \"Briarwood House, 12 April 1932\"; story-level, scene not checked)",
-      "y": 10.5,
+      "y": 3.21,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -40018,7 +40048,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder",
         "eighth-timeline-B"
       ],
@@ -40031,19 +40060,32 @@
         "sourceIds": [
           "CM14-0007"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM14-0007",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Briarwood House, England; 'Outer solar system' was only a stand-in",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: Briarwood (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3835398; match: doctor+title+media",
         "multiDoctorStory": true,
         "notes": "wiki page \"Briarwood (comic story)\" (Tardis-categories-20261214100958.xml rev 3835398); infobox doctor: Eighth Doctor",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Briarwood House, England; 'Outer solar system' was only a stand-in.",
+        "corrected": [
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
+        ],
         "masterOrderBeforeTimelineSplit": 468,
         "eighthTimeline": "B",
         "eighthTimelineRule": "guide rule 4: publication date fallback (wiki release year 2016: from 2005, most likely B); fallback",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
         "datePrecision": "day",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 537,
         "timelineIndex": 8,
@@ -40055,9 +40097,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 537,
       "storyId": "DW-03367"
@@ -40066,10 +40106,10 @@
       "id": "CM01-0312",
       "era": "Comic • Titan mini-series 5",
       "title": "A Matter of Life and Death",
-      "location": "Outer solar system",
+      "location": "Wales",
       "year": 2013.0,
       "yearLabel": "~2013 (inferred, not a story date)",
-      "y": 10.5,
+      "y": 4.48,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -40078,7 +40118,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder",
         "eighth-timeline-B"
       ],
@@ -40091,15 +40130,26 @@
         "sourceIds": [
           "CM01-0312"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM01-0312",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Wales; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"Dark Eyes 4: The Monster of Montmar\" and \"Supremacy of the Cybermen\" in the master order",
         "dateRating": "low",
         "dateRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) and TARDIS.wiki (setting page read 23 Dec 2026) (rated low); A Matter of Life and Death (comic story) | TARDIS.wiki page for A Matter of Life and Death gives the range 2001 to 2100, which contains our stored year (interpolated label, so the page now supports it, loosely). The stored value was not changed. Step: sweep.",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Wales; 'Outer solar system' was only a stand-in.",
         "corrected": [
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "masterOrderBeforeTimelineSplit": 469,
         "eighthTimeline": "B",
@@ -40107,7 +40157,7 @@
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 538,
         "timelineIndex": 8,
         "btId": "BT-004464",
@@ -40116,9 +40166,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 538,
       "storyId": "DW-03368"
@@ -40188,10 +40236,10 @@
       "id": "CM01-0316",
       "era": "footnote (scene in another story)",
       "title": "The Lost Dimension",
-      "location": "Outer solar system",
+      "location": "The Void",
       "year": 2017.7,
       "yearLabel": "~2018 CE (matched from JSON beat MD-2-COM-LD (6 candidates, first used); not verified)",
-      "y": 10.5,
+      "y": -3.5,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -40200,7 +40248,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder",
         "eighth-timeline-B"
       ],
@@ -40213,15 +40260,26 @@
         "sourceIds": [
           "CM01-0316"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM01-0316",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names The Void; 'Outer solar system' was only a stand-in",
         "dateStatus": "matched: title",
         "dateSource": "JSON beat MD-2-COM-LD (6 candidates, first used)",
         "mergedFootnoteFrom": "The Lost Dimension",
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names The Void; 'Outer solar system' was only a stand-in.",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "masterOrderBeforeTimelineSplit": 471,
         "eighthTimeline": "B",
@@ -40229,7 +40287,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 540,
         "timelineIndex": 8,
         "btId": "BT-000742",
@@ -40240,9 +40298,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 540,
       "storyId": "DW-00335"
@@ -40251,10 +40307,10 @@
       "id": "CM01-0316/r472Eigh",
       "era": "Comic",
       "title": "The Lost Dimension",
-      "location": "Outer solar system",
+      "location": "The Void",
       "year": 2017.5,
       "yearLabel": "2017 CE (Tardis Wiki dump infobox setting: \"St Luke's University 2017, The Void\"; story-level, scene not checked)",
-      "y": 10.5,
+      "y": -3.5,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -40263,7 +40319,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder",
         "eighth-timeline-B"
       ],
@@ -40276,13 +40331,26 @@
         "sourceIds": [
           "CM01-0316"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM01-0316",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names The Void; 'Outer solar system' was only a stand-in",
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: The Lost Dimension (comic story) (wiki dump) | level 4 | infobox setting; Tardis-categories-20261214100958.xml rev 3852219; match: title+media",
         "notes": "date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"The Lost Dimension (comic story)\" (Tardis-categories-20261214100958.xml rev 3852219); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only)",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names The Void; 'Outer solar system' was only a stand-in.",
+        "corrected": [
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
+        ],
         "pass2Cast": "fan wiki | listing: The Lost Dimension (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3852219; match: title+media",
         "masterOrderBeforeTimelineSplit": 472,
         "eighthTimeline": "B",
@@ -40290,7 +40358,7 @@
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 541,
         "timelineIndex": 8,
@@ -40302,9 +40370,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
       "mainlineOrder": 541,
@@ -40524,10 +40590,10 @@
       "id": "CM14-0002",
       "era": "footnote (scene in another story)",
       "title": "Empire of the Wolf",
-      "location": "Outer solar system",
+      "location": "Creern",
       "year": 1975.0,
       "yearLabel": "the 1970s (midpoint 1975.0; Tardis Wiki category \"Stories set in the 1970s\"; period only, plotting proxy; story-level, scene not checked; matched from CM14-0003)",
-      "y": 10.5,
+      "y": 12.55,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -40536,7 +40602,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder",
         "eighth-timeline-B"
       ],
@@ -40549,12 +40614,15 @@
         "sourceIds": [
           "CM14-0002"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM14-0002",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Creern; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Lost Dimension\" and \"The Company of Friends: / Mary's St\" in the master order",
         "mergedFootnoteFrom": "Empire of the Wolf",
         "multiDoctorStory": true,
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Creern; 'Outer solar system' was only a stand-in.",
         "corrected": [
           "title",
           "v2.media",
@@ -40562,7 +40630,15 @@
           "year",
           "yearLabel",
           "dateConfidence",
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "masterOrderBeforeTimelineSplit": 476,
         "eighthTimeline": "B",
@@ -40570,7 +40646,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 545,
         "timelineIndex": 8,
@@ -40582,9 +40658,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "mainlineOrder": 545,
       "storyId": "DW-03372"
@@ -40593,10 +40667,10 @@
       "id": "CM14-0002/r477Eigh",
       "era": "Comic",
       "title": "Empire of the Wolf",
-      "location": "Outer solar system",
+      "location": "Creern",
       "year": 1975.0,
       "yearLabel": "the 1970s (midpoint 1975.0; Tardis Wiki category \"Stories set in the 1970s\"; period only, plotting proxy; story-level, scene not checked; matched from CM14-0003)",
-      "y": 10.5,
+      "y": 12.55,
       "transit": "vortex",
       "category": "comic",
       "doctor": "8th Doctor",
@@ -40605,7 +40679,6 @@
       "flags": [
         "comic",
         "transit-default-unverified",
-        "keyword-lead",
         "year-placeholder",
         "eighth-timeline-B"
       ],
@@ -40618,15 +40691,26 @@
         "sourceIds": [
           "CM14-0002"
         ],
-        "locationStatus": "existing (lead only)",
-        "locationSource": "first-pass CM14-0002",
+        "locationStatus": "researched",
+        "locationSource": "24 Dec 2026: the wiki page names Creern; 'Outer solar system' was only a stand-in",
         "dateStatus": "interpolated",
         "dateSource": "interpolated between \"The Lost Dimension\" and \"The Company of Friends: / Mary's St\" in the master order",
         "multiDoctorStory": true,
+        "locationBeforeCorrection": "Outer solar system",
+        "placeRating": "low",
+        "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names Creern; 'Outer solar system' was only a stand-in.",
         "corrected": [
           "year",
           "yearLabel",
-          "dateConfidence"
+          "dateConfidence",
+          "location",
+          "y",
+          "v2.locationBeforeCorrection",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "masterOrderBeforeTimelineSplit": 477,
         "eighthTimeline": "B",
@@ -40635,7 +40719,7 @@
         "monstersBasis": "scene (located in the wiki plot or the text); page: Empire of the Wolf (comic story); text: none",
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 546,
         "timelineIndex": 8,
@@ -40647,9 +40731,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
         "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
+        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Sontarans",
       "mainlineOrder": 546,
