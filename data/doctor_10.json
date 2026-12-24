@@ -8678,12 +8678,12 @@
       "yearLabel": "1954 CE (assumed: same date as another beat of the same story)",
       "y": 6.53,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "10th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "date-assumed",
         "place-assumed"
@@ -8711,6 +8711,7 @@
         "yearTo": null,
         "datePrecision": "year",
         "locationBeforeCorrection": "Unknown location (inferred: 10th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -8748,7 +8749,10 @@
           "v2.yearFrom",
           "v2.yearTo",
           "v2.datePrecision",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
@@ -9623,12 +9627,12 @@
       "yearLabel": "the mid-1950s (period only; plotting proxy) (Tardis Wiki, Quiet on the Set (issue 10); story-level, scene not checked)",
       "y": 1.651,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "comic",
       "doctor": "10th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
-        "untelevised",
+        "comic",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -9647,6 +9651,7 @@
         "dateStatus": "matched: title",
         "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
         "mergedFootnoteFrom": "Prisoners of Time",
+        "sceneRole": "narrative",
         "corrected": [
           "y",
           "title",
@@ -9656,7 +9661,10 @@
           "locationConfidence",
           "year",
           "yearLabel",
-          "dateConfidence"
+          "dateConfidence",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",

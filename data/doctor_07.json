@@ -7553,12 +7553,12 @@
       "yearLabel": "~1698 CE (matched from JSON beat NEW-1-022 (3 candidates, first used); not verified)",
       "y": 12.0,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "7th Doctor",
       "locationConfidence": "unrated",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -7579,12 +7579,16 @@
         "mergedFootnoteFrom": "The Glass Princess",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Glass Princess (short story) setting names unnamed; the stored value was not changed. Step: sweep.",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
           "v2.mergedFootnoteFrom",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -16887,11 +16891,14 @@
         "dateSource": "JSON beat NOV-13-NSA05",
         "newBeat": true,
         "mergedFootnoteFrom": "At Childhood's End",
+        "sceneRole": "flashback",
         "corrected": [
           "y",
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.sceneRole",
+          "event"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -16911,6 +16918,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "event": "[📜] Flashback in At Childhood's End, not part of its narrative",
       "mainlineOrder": 239,
       "storyId": "DW-02674"
     },
@@ -30856,12 +30864,12 @@
       "yearLabel": "5000 to 5999 (midpoint)",
       "y": 11.12,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "7th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "untelevised"
+        "short"
       ],
       "v2": {
         "masterRow": "Seventh Doctor #410",
@@ -30886,6 +30894,7 @@
         "yearFrom": 5000,
         "yearTo": 5999,
         "datePrecision": "range",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -30911,7 +30920,10 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
@@ -38001,7 +38013,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Story of Extinction",
       "doctor": "7th Doctor",
-      "category": "untelevised",
+      "category": "audio",
       "location": "The planet Amyrndaa, where a survey team studies why nothing lives long",
       "y": 12.622,
       "year": 2016.0,
@@ -38009,7 +38021,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised"
+        "audio"
       ],
       "v2": {
         "masterRow": "Seventh Doctor #502",
@@ -38024,10 +38036,14 @@
         "dateSource": "JSON beat row562",
         "newBeat": true,
         "mergedFootnoteFrom": "The Story of Extinction",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -43259,12 +43275,12 @@
       "yearLabel": "1979 CE (Tardis Wiki)",
       "y": 5.129,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "7th Doctor",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "placeholder-location"
       ],
@@ -43285,6 +43301,7 @@
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): Notre Dame du Temps (short story)); Seventh Doctor watches his fourth self and Romana in Paris, 1979; TARDIS scenes are Anji's. The placeholder was replaced.",
         "yearBeforeCorrection": "~2113 (inferred, not a story date)",
+        "sceneRole": "narrative",
         "corrected": [
           "y",
           "title",
@@ -43300,7 +43317,10 @@
           "v2.dateSource",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",

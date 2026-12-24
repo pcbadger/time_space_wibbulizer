@@ -482,12 +482,12 @@
       "yearLabel": "September 1986 CE (Tardis Wiki infobox setting: England, September 1986; story-level)",
       "y": 3.5,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "novel",
       "doctor": "6th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "medium",
       "flags": [
-        "untelevised",
+        "novel",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -511,6 +511,7 @@
         "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated low); rule 1 (placeholder place overridden by the wiki): wiki setting names England (gazetteer band 3); y 3.50 from the gazetteer; replaces the placeholder (Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)), which is kept in the before-correction field. Step: sweep (rule 1, none sweep).",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -528,7 +529,10 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
@@ -5708,12 +5712,12 @@
       "yearLabel": "1101 to 1200 (midpoint)",
       "y": 12.55,
       "transit": "local",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "6th Doctor",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "placeholder-location",
         "timeline-date-approx"
@@ -5738,6 +5742,7 @@
         "yearFrom": 1101,
         "yearTo": 1200,
         "datePrecision": "range",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -5755,7 +5760,10 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
@@ -9312,12 +9320,12 @@
       "yearLabel": "~1698 CE (matched from JSON beat NEW-1-022 (3 candidates, first used); not verified)",
       "y": 12.0,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "6th Doctor",
       "locationConfidence": "unrated",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -9338,12 +9346,16 @@
         "mergedFootnoteFrom": "The Glass Princess",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Glass Princess (short story) setting names unnamed; the stored value was not changed. Step: sweep.",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
           "v2.mergedFootnoteFrom",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -9829,12 +9841,12 @@
       "yearLabel": "~3858 CE (matched from JSON beat COM-7-DWM21; not verified)",
       "y": 11.745,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "comic",
       "doctor": "6th Doctor",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised",
+        "comic",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -9853,10 +9865,14 @@
         "dateStatus": "matched: title",
         "dateSource": "JSON beat COM-7-DWM21",
         "mergedFootnoteFrom": "Party Animals",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -11104,7 +11120,7 @@
       "era": "footnote (scene in another story)",
       "title": "Death to the Doctor!",
       "doctor": "6th Doctor",
-      "category": "comic",
+      "category": "untelevised",
       "location": "Truro, Cornwall, England — Research Base Truro",
       "y": 2.0,
       "year": 2000.5,
@@ -11112,7 +11128,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
-        "comic",
+        "untelevised",
         "date-assumed",
         "place-assumed"
       ],
@@ -11138,6 +11154,7 @@
         "datePrecision": "range",
         "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
@@ -11174,7 +11191,11 @@
           "v2.yearFrom",
           "v2.yearTo",
           "v2.datePrecision",
-          "flags"
+          "flags",
+          "v2.sceneRole",
+          "category",
+          "flags",
+          "event"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
@@ -11189,6 +11210,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
+      "event": "[📜] Flashback in Death to the Doctor!, not part of its narrative",
       "mainlineOrder": 162,
       "storyId": "DW-00359"
     },
@@ -19172,12 +19194,12 @@
       "yearLabel": "2006 CE (stated in the story)",
       "y": 6.48,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "6th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "year-placeholder"
       ],
@@ -19201,6 +19223,7 @@
         "yearBeforeCorrection": "~1970 (inferred, not a story date)",
         "dateRating": "low",
         "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -19224,7 +19247,10 @@
           "v2.locationSource",
           "flags",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -19784,12 +19810,12 @@
       "yearLabel": "~1935 CE (matched from JSON beat P31-1223; not verified)",
       "y": 1.4,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "6th Doctor",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -19808,10 +19834,14 @@
         "dateStatus": "matched: title",
         "dateSource": "JSON beat P31-1223",
         "mergedFootnoteFrom": "Pass It On",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
@@ -29257,7 +29287,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Ultimate Adventure",
       "doctor": "6th Doctor",
-      "category": "untelevised",
+      "category": "stage",
       "location": "Skaro",
       "y": 12.337,
       "year": 1789.0,
@@ -29265,7 +29295,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "untelevised"
+        "stage"
       ],
       "v2": {
         "masterRow": "Sixth Doctor #419",
@@ -29286,6 +29316,7 @@
         "placeRating": "low",
         "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
         "yearBeforeCorrection": "~2005 (inferred, not a story date)",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -29307,7 +29338,10 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "v2.yearBeforeCorrection"
+          "v2.yearBeforeCorrection",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none",
@@ -29333,7 +29367,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Ultimate Adventure",
       "doctor": "6th Doctor",
-      "category": "untelevised",
+      "category": "stage",
       "location": "Altair III",
       "y": 12.78,
       "year": 1789.0,
@@ -29341,7 +29375,7 @@
       "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "stage",
         "class-assumed-alien"
       ],
       "transit": "unknown",
@@ -29366,6 +29400,7 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); World targeted by a Dalek invasion attempt.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); World targeted by a Dalek invasion attempt.",
+        "sceneRole": "narrative",
         "corrected": [
           "event",
           "location",
@@ -29381,7 +29416,10 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "placement": "deliberate",
         "timelineBase": 425,
@@ -29403,7 +29441,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Ultimate Adventure",
       "doctor": "6th Doctor",
-      "category": "untelevised",
+      "category": "stage",
       "location": "Bar Galactica",
       "y": 12.36,
       "year": 1789.0,
@@ -29411,7 +29449,7 @@
       "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "stage",
         "class-assumed-alien"
       ],
       "transit": "unknown",
@@ -29436,6 +29474,7 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
+        "sceneRole": "narrative",
         "corrected": [
           "event",
           "location",
@@ -29451,7 +29490,10 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "placement": "deliberate",
         "timelineBase": 426,
@@ -29473,7 +29515,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Ultimate Adventure",
       "doctor": "6th Doctor",
-      "category": "untelevised",
+      "category": "stage",
       "location": "Paris, France",
       "y": 5.129,
       "year": 1789.0,
@@ -29481,7 +29523,7 @@
       "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
-        "untelevised"
+        "stage"
       ],
       "transit": "unknown",
       "v2": {
@@ -29505,6 +29547,7 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Lands during the French Revolution.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Lands during the French Revolution.",
+        "sceneRole": "narrative",
         "corrected": [
           "event",
           "location",
@@ -29520,7 +29563,10 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "placement": "deliberate",
         "timelineBase": 427,
@@ -29542,7 +29588,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Ultimate Adventure",
       "doctor": "6th Doctor",
-      "category": "untelevised",
+      "category": "stage",
       "location": "Dalek Emperor's ship",
       "y": 12.1,
       "year": 1789.0,
@@ -29550,7 +29596,7 @@
       "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
-        "untelevised"
+        "stage"
       ],
       "transit": "unknown",
       "v2": {
@@ -29574,6 +29620,7 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Listed setting; exact events here not described.",
+        "sceneRole": "narrative",
         "corrected": [
           "event",
           "location",
@@ -29589,7 +29636,10 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "placement": "deliberate",
         "timelineBase": 428,
@@ -34270,7 +34320,7 @@
       "era": "footnote (scene in another story)",
       "title": "Expiry Dating",
       "doctor": "6th Doctor",
-      "category": "untelevised",
+      "category": "audio",
       "location": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
       "y": -3.89,
       "year": 1521.0,
@@ -34278,7 +34328,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
-        "untelevised",
+        "audio",
         "date-assumed"
       ],
       "v2": {
@@ -34301,6 +34351,7 @@
         "yearTo": 2521,
         "datePrecision": "range",
         "dateRating": "low",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -34318,7 +34369,10 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
@@ -35555,12 +35609,12 @@
       "yearLabel": "September 1986 CE (Tardis Wiki infobox setting: England, September 1986; story-level)",
       "y": 3.5,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "novel",
       "doctor": "6th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "medium",
       "flags": [
-        "untelevised",
+        "novel",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -35584,6 +35638,7 @@
         "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated low); rule 1 (placeholder place overridden by the wiki): wiki setting names England (gazetteer band 3); y 3.50 from the gazetteer; replaces the placeholder (Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)), which is kept in the before-correction field. Step: sweep (rule 1, none sweep).",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -35601,7 +35656,10 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
@@ -36748,12 +36806,12 @@
       "yearLabel": "September 1986 CE (Tardis Wiki infobox setting: England, September 1986; story-level)",
       "y": 3.5,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "novel",
       "doctor": "6th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "medium",
       "flags": [
-        "untelevised",
+        "novel",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder"
@@ -36777,6 +36835,7 @@
         "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated low); rule 1 (placeholder place overridden by the wiki): wiki setting names England (gazetteer band 3); y 3.50 from the gazetteer; replaces the placeholder (Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)), which is kept in the before-correction field. Step: sweep (rule 1, none sweep).",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -36794,7 +36853,10 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,

@@ -3153,7 +3153,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Clockwise War",
       "doctor": "War Doctor",
-      "category": "comic",
+      "category": "untelevised",
       "location": "Time Vortex & Multi-Doctor Temporal Front",
       "y": -3.16,
       "transit": "vortex",
@@ -3162,7 +3162,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "comic"
+        "untelevised"
       ],
       "v2": {
         "masterRow": "War Doctor #38",
@@ -3177,10 +3177,15 @@
         "dateSource": "JSON beat COM-12-DWM20",
         "newBeat": true,
         "mergedFootnoteFrom": "The Clockwise War",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.sceneRole",
+          "category",
+          "flags",
+          "event"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -3200,6 +3205,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "event": "[📜] Flashback in The Clockwise War, not part of its narrative",
       "mainlineOrder": 44,
       "storyId": "DW-03476"
     },
@@ -8570,6 +8576,7 @@
         "dateRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (rated low); The Bidding War (comic story) gives a range or decade that overlaps the years written in our label; the stored value was not changed.",
         "placeRating": "medium",
         "placeRatingReview": "22 Dec 2026: looked at Tardis Wiki (local dump) (one source family, so medium is the most it can give); The Bidding War (comic story) setting names nomicae; the stored value was not changed.",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
@@ -8577,7 +8584,9 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.sceneRole",
+          "event"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: The Bidding War (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -8594,6 +8603,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
+      "event": "[📜] Flashback in The Bidding War, not part of its narrative",
       "monsters": "Cyberleader",
       "mainlineOrder": 116,
       "storyId": "DW-03531"
@@ -9280,7 +9290,7 @@
       "era": "footnote (scene in another story)",
       "title": "Supremacy of the Cybermen",
       "doctor": "War Doctor",
-      "category": "untelevised",
+      "category": "comic",
       "location": "The Capitol, Gallifrey",
       "y": 13.12,
       "year": 2017.0,
@@ -9288,7 +9298,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
-        "untelevised",
+        "comic",
         "date-assumed",
         "place-assumed"
       ],
@@ -9314,6 +9324,7 @@
         "dateRating": "low",
         "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -9339,7 +9350,10 @@
           "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "monstersBasis": "story level (scene not located); page: none; text: none | Chas row, filled by Clive; Chas to double-check",
@@ -9364,7 +9378,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Day of the Doctor",
       "doctor": "War Doctor",
-      "category": "untelevised",
+      "category": "tv",
       "location": "England, 1562 (including the Tower of London)",
       "y": 3.89,
       "year": 1562.0,
@@ -9372,7 +9386,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "untelevised"
+        "tv"
       ],
       "v2": {
         "masterRow": "War Doctor #118",
@@ -9393,6 +9407,7 @@
         "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "dateRating": "low",
         "yearBeforeCorrection": "~2458 (inferred, not a story date)",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -9413,14 +9428,21 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "v2.yearBeforeCorrection"
+          "v2.yearBeforeCorrection",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
+        "mainDoctor": "11",
+        "timelineStory": "screen/The Day of the Doctor",
+        "multiDoctorStory": true,
         "timelineBase": 127,
         "timelineIndex": 9,
+        "orderRating": "high",
         "btId": "BT-000782",
         "classes": {
           "spinoff": false
@@ -9437,7 +9459,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Day of the Doctor",
       "doctor": "War Doctor",
-      "category": "untelevised",
+      "category": "tv",
       "location": "London, England (National Gallery and UNIT's Black Archive)",
       "y": 1.3,
       "year": 2013.0,
@@ -9445,7 +9467,7 @@
       "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
-        "untelevised"
+        "tv"
       ],
       "transit": "unknown",
       "v2": {
@@ -9469,6 +9491,7 @@
         "placeRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Helps end the Zygon stand-off beside his later selves.",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: one beat per setting (owner ruling); Helps end the Zygon stand-off beside his later selves.",
+        "sceneRole": "narrative",
         "corrected": [
           "event",
           "location",
@@ -9484,11 +9507,18 @@
           "v2.dateRatingReview",
           "v2.dateStatus",
           "v2.dateSource",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "placement": "deliberate",
+        "mainDoctor": "11",
+        "timelineStory": "screen/The Day of the Doctor",
+        "multiDoctorStory": true,
         "timelineBase": 128,
         "timelineIndex": 9,
+        "orderRating": "high",
         "btId": "BT-007335",
         "classes": {
           "spinoff": false
@@ -9510,9 +9540,9 @@
       "id": "GL-WAR-09",
       "doctor": "War Doctor",
       "title": "The Day of the Doctor",
-      "category": "untelevised",
+      "category": "tv",
       "flags": [
-        "untelevised",
+        "tv",
         "regen"
       ],
       "era": "Footnote",
@@ -9521,13 +9551,14 @@
           "168d"
         ],
         "generatedFrom": "168d",
-        "media": "Footnote",
+        "media": "TV",
         "placement": "deliberate",
         "dateSource": "Proxy from 168d",
         "dateStatus": "inferred",
         "locationSource": "Proxy from 168d",
         "locationStatus": "inferred",
         "sceneLabel": "War/9th Doctor Regeneration",
+        "sceneRole": "narrative",
         "mainDoctor": "war",
         "doctorsPresent": [
           "war",
@@ -9542,16 +9573,14 @@
         "timelineIndex": 9,
         "btId": "BT-004688",
         "classes": {
-          "companionOnly": false,
           "spinoff": false
         },
         "classSources": {
-          "companionOnly": "derived: doctorsPresent",
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
       "mainlineOrder": 129,
-      "storyId": "DW-03538"
+      "storyId": "DW-00339"
     },
     {
       "id": "P31-1793",
@@ -14895,12 +14924,12 @@
       "yearLabel": "1914 CE (Tardis Wiki)",
       "y": 5.5,
       "transit": "vortex",
-      "category": "comic",
+      "category": "untelevised",
       "doctor": "9th Doctor",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "low",
       "flags": [
-        "comic",
+        "untelevised",
         "transit-default-unverified",
         "timeline-date-approx"
       ],
@@ -14924,6 +14953,7 @@
         "locationBeforeCorrection": "Egypt — tomb and palace of Menkaure",
         "placeRating": "low",
         "placeRatingReview": "24 Dec 2026: line check; its 1914 date is the Ninth Doctor's trenches scene, not Menkaure's tomb.",
+        "sceneRole": "flashback",
         "corrected": [
           "y",
           "title",
@@ -14945,7 +14975,11 @@
           "v2.locationBeforeCorrection",
           "v2.placeRating",
           "v2.placeRatingReview",
-          "flags"
+          "flags",
+          "v2.sceneRole",
+          "category",
+          "flags",
+          "event"
         ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level) | Chas row, filled by Clive; Chas to double-check",
@@ -14962,6 +14996,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
+      "event": "[📜] Flashback in The Forgotten, not part of its narrative",
       "monsters": "Daleks; Time Lords; Judoon",
       "mainlineOrder": 80,
       "storyId": "DW-00076"
@@ -16506,7 +16541,7 @@
       "era": "footnote (scene in another story)",
       "title": "Death to the Doctor!",
       "doctor": "9th Doctor",
-      "category": "comic",
+      "category": "untelevised",
       "location": "Powell Estate, London",
       "y": 1.127,
       "year": 2007.0,
@@ -16514,7 +16549,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "comic"
+        "untelevised"
       ],
       "v2": {
         "masterRow": "Ninth Doctor #100",
@@ -16538,6 +16573,7 @@
         "dateRating": "low",
         "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
@@ -16561,7 +16597,11 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.sceneRole",
+          "category",
+          "flags",
+          "event"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
@@ -16576,6 +16616,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
+      "event": "[📜] Flashback in Death to the Doctor!, not part of its narrative",
       "mainlineOrder": 104,
       "storyId": "DW-00359"
     },
@@ -19198,12 +19239,12 @@
       "yearLabel": "Date unknown (placed at the 2013 publication year of the series)",
       "y": 1.651,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "comic",
       "doctor": "9th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "comic",
         "transit-default-unverified",
         "placeholder-location",
         "date-assumed"
@@ -19224,6 +19265,7 @@
         "mergedFootnoteFrom": "Prisoners of Time",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 1514 CE to 2514 CE, assumed: placed by an earlier owner ruling.",
+        "sceneRole": "narrative",
         "corrected": [
           "y",
           "title",
@@ -19239,7 +19281,10 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",

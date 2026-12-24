@@ -1729,12 +1729,12 @@
       "yearLabel": "February 2000 CE (Tardis Wiki, The Body Politic (issue 8); story-level, scene not checked)",
       "y": 1.651,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "comic",
       "doctor": "8th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
       "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
-        "untelevised",
+        "comic",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder",
@@ -1755,6 +1755,7 @@
         "dateSource": "JSON beat COM-CM01-0036-01 (8 candidates, first used)",
         "mergedFootnoteFrom": "Prisoners of Time",
         "multiDoctorStory": true,
+        "sceneRole": "narrative",
         "corrected": [
           "y",
           "title",
@@ -1765,7 +1766,10 @@
           "locationConfidence",
           "year",
           "yearLabel",
-          "dateConfidence"
+          "dateConfidence",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "masterOrderBeforeTimelineSplit": 20,
         "eighthTimeline": "A",
@@ -5012,12 +5016,12 @@
       "yearLabel": "~1964 CE (matched from JSON beat NEW-1-055 (2 candidates, first used); not verified)",
       "y": 0.45,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "8th Doctor",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder",
@@ -5037,10 +5041,14 @@
         "dateStatus": "matched: title",
         "dateSource": "JSON beat NEW-1-055 (2 candidates, first used)",
         "mergedFootnoteFrom": "The Juror's Story",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "masterOrderBeforeTimelineSplit": 73,
         "eighthTimeline": "A",
@@ -14875,12 +14883,12 @@
       "yearLabel": "~2028 CE (matched from JSON beat MD-1-STREP (6 candidates, first used); not verified)",
       "y": -2.16,
       "transit": "eddy",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "8th Doctor",
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "placeholder-location",
         "year-placeholder",
@@ -14900,10 +14908,14 @@
         "dateStatus": "matched: title",
         "dateSource": "JSON beat MD-1-STREP (6 candidates, first used)",
         "mergedFootnoteFrom": "Categorical Imperative",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "masterOrderBeforeTimelineSplit": 216,
         "eighthTimeline": "A",
@@ -19025,7 +19037,7 @@
       "era": "footnote (scene in another story)",
       "title": "Death to the Doctor!",
       "doctor": "8th Doctor",
-      "category": "comic",
+      "category": "untelevised",
       "location": "Truro, Cornwall, England — Research Base Truro",
       "y": 2.0,
       "year": 2000.5,
@@ -19033,7 +19045,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "comic",
+        "untelevised",
         "eighth-timeline-B",
         "place-assumed"
       ],
@@ -19059,6 +19071,7 @@
         "datePrecision": "range",
         "dateBeforeCorrection": "1396.0 ~1396 (inferred, not a story date) (interpolated)",
         "locationBeforeCorrection": "Unknown location (inferred: 8th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
@@ -19086,7 +19099,11 @@
           "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview",
-          "flags"
+          "flags",
+          "v2.sceneRole",
+          "category",
+          "flags",
+          "event"
         ],
         "masterOrderBeforeTimelineSplit": 175,
         "eighthTimeline": "B",
@@ -19104,6 +19121,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
+      "event": "[📜] Flashback in Death to the Doctor!, not part of its narrative",
       "mainlineOrder": 247,
       "storyId": "DW-00359"
     },
@@ -26196,7 +26214,7 @@
       "era": "footnote (scene in another story)",
       "title": "100 Days of the Doctor",
       "doctor": "8th Doctor",
-      "category": "untelevised",
+      "category": "audio",
       "location": "American frontier town, USA",
       "y": 6.55,
       "year": 1874.5,
@@ -26204,7 +26222,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "audio",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -26229,6 +26247,7 @@
         "yearTo": 1879,
         "datePrecision": "range",
         "locationBeforeCorrection": "Unknown location (inferred: 8th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -26254,7 +26273,10 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "masterOrderBeforeTimelineSplit": 285,
         "eighthTimeline": "B",
@@ -28119,7 +28141,7 @@
       "era": "footnote (scene in another story)",
       "title": "100 Days of the Doctor",
       "doctor": "8th Doctor",
-      "category": "untelevised",
+      "category": "audio",
       "location": "American frontier town, USA",
       "y": 6.55,
       "year": 1874.5,
@@ -28127,7 +28149,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "untelevised",
+        "audio",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -28152,6 +28174,7 @@
         "yearTo": 1879,
         "datePrecision": "range",
         "locationBeforeCorrection": "Unknown location (inferred: 8th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -28177,7 +28200,10 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "masterOrderBeforeTimelineSplit": 330,
         "eighthTimeline": "B",
@@ -40563,7 +40589,7 @@
       "era": "footnote (scene in another story)",
       "title": "Supremacy of the Cybermen",
       "doctor": "8th Doctor",
-      "category": "untelevised",
+      "category": "comic",
       "location": "Vortex & Dimensions — Cyberman Time-Conquest",
       "y": -3.23,
       "transit": "vortex",
@@ -40572,7 +40598,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised",
+        "comic",
         "eighth-timeline-B"
       ],
       "v2": {
@@ -40588,10 +40614,14 @@
         "dateSource": "JSON beat MD-2-COM-SOTC (6 candidates, first used)",
         "newBeat": true,
         "mergedFootnoteFrom": "Supremacy of the Cybermen",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "masterOrderBeforeTimelineSplit": 470,
         "eighthTimeline": "B",
@@ -42530,10 +42560,13 @@
         "dateStatus": "matched: Doctor+title",
         "dateSource": "first-pass CM01-0313",
         "mergedFootnoteFrom": "The Forgotten",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "v2.sceneRole",
+          "event"
         ],
         "masterOrderBeforeTimelineSplit": 498,
         "eighthTimeline": "B",
@@ -42556,6 +42589,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "event": "[📜] Flashback in The Forgotten, not part of its narrative",
       "mainlineOrder": 566,
       "storyId": "DW-00076"
     },

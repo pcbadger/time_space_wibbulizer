@@ -15993,12 +15993,12 @@
       "yearLabel": "1900 to 1909 (midpoint)",
       "y": 5.3,
       "transit": "vortex",
-      "category": "untelevised",
+      "category": "short",
       "doctor": "4th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
-        "untelevised",
+        "short",
         "transit-default-unverified",
         "date-assumed",
         "place-assumed"
@@ -16026,6 +16026,7 @@
         "yearTo": 1909,
         "datePrecision": "range",
         "locationBeforeCorrection": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "narrative",
         "corrected": [
           "title",
           "v2.media",
@@ -16063,7 +16064,10 @@
           "v2.yearFrom",
           "v2.yearTo",
           "v2.datePrecision",
-          "flags"
+          "flags",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
@@ -17325,7 +17329,7 @@
       "era": "footnote (scene in another story)",
       "title": "Dumb Waiter",
       "doctor": "4th Doctor",
-      "category": "untelevised",
+      "category": "audio",
       "location": "Garden party hosted by Mrs De Winter",
       "y": 3.895,
       "year": 2018.0,
@@ -17333,7 +17337,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised"
+        "audio"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #245",
@@ -17348,11 +17352,15 @@
         "dateSource": "JSON beat row570",
         "newBeat": true,
         "mergedFootnoteFrom": "Dumb Waiter",
+        "sceneRole": "narrative",
         "corrected": [
           "y",
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -34914,12 +34922,12 @@
       "yearLabel": "2002 CE (Tardis Wiki)",
       "y": 1.11,
       "transit": "vortex",
-      "category": "audio",
+      "category": "untelevised",
       "doctor": "4th Doctor",
       "locationConfidence": "inferred",
       "dateConfidence": "low",
       "flags": [
-        "audio",
+        "untelevised",
         "transit-default-unverified",
         "year-placeholder",
         "eyespider-13dec"
@@ -34944,6 +34952,7 @@
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki, another page citing the story (dump): London); Fourth Doctor and Romana I's art robbery case is in Kensington. The placeholder was replaced.",
         "yearBeforeCorrection": "~2480 (inferred, not a story date)",
         "locationBeforeCorrection": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
@@ -34968,7 +34977,11 @@
           "v2.locationSource",
           "flags",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.sceneRole",
+          "category",
+          "flags",
+          "event"
         ],
         "sceneAnalysis": "copied from a sibling beat of the same story (story level)",
         "monstersBasis": "copied from a sibling beat of the same story (story level)",
@@ -34985,6 +34998,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
+      "event": "[📜] Flashback in Tales from the Vault, not part of its narrative",
       "monsters": "Ice Warriors; Sontarans",
       "mainlineOrder": 498,
       "storyId": "DW-00363"
@@ -35072,61 +35086,6 @@
       "storyId": "DW-00363"
     },
     {
-      "id": "V2-FOURTH-0513",
-      "era": "footnote (scene in another story)",
-      "title": "Falls the Shadow",
-      "doctor": "4th Doctor",
-      "category": "untelevised",
-      "location": "Home Counties — Oxford (1994)",
-      "y": 2.73,
-      "transit": "vortex",
-      "year": 1994.4,
-      "yearLabel": "~1994 CE (matched from JSON beat VNA-32; not verified)",
-      "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
-      "flags": [
-        "untelevised"
-      ],
-      "v2": {
-        "masterRow": "Fourth Doctor #513",
-        "masterGroup": "Fourth Doctor",
-        "masterOrder": 513,
-        "media": "Novel",
-        "beatSource": "new beat",
-        "sourceIds": [],
-        "locationStatus": "matched: title",
-        "locationSource": "JSON beat VNA-32 (2 candidates, first used)",
-        "dateStatus": "matched: title",
-        "dateSource": "JSON beat VNA-32",
-        "newBeat": true,
-        "mergedFootnoteFrom": "Falls the Shadow",
-        "corrected": [
-          "title",
-          "v2.media",
-          "v2.mergedFootnoteFrom"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": true,
-        "placement": "deliberate",
-        "timelineBase": 500,
-        "timelineIndex": 4,
-        "btId": "BT-002314",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
-        "placeRating": "low",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
-      },
-      "mainlineOrder": 500,
-      "storyId": "DW-01504"
-    },
-    {
       "id": "104",
       "doctor": "4th Doctor",
       "era": "Classic • S16",
@@ -35175,7 +35134,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 501,
+        "timelineBase": 500,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002316",
@@ -35189,7 +35148,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I",
-      "mainlineOrder": 501,
+      "mainlineOrder": 500,
       "storyId": "DW-01505"
     },
     {
@@ -35252,7 +35211,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 502,
+        "timelineBase": 501,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002317",
@@ -35266,7 +35225,7 @@
       "friends": "K9 Mark I; K9 Mark II; Romana I; The White Guardian",
       "monsters": "Time Lords",
       "foes": "The Black Guardian",
-      "mainlineOrder": 502,
+      "mainlineOrder": 501,
       "storyId": "DW-01506"
     },
     {
@@ -35322,7 +35281,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 503,
+        "timelineBase": 502,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002318",
@@ -35335,7 +35294,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; The White Guardian",
       "foes": "The Black Guardian",
-      "mainlineOrder": 503,
+      "mainlineOrder": 502,
       "storyId": "DW-01506"
     },
     {
@@ -35392,7 +35351,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 504,
+        "timelineBase": 503,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002319",
@@ -35406,7 +35365,7 @@
       "friends": "K9 Mark I; K9 Mark II; Romana I; The White Guardian",
       "monsters": "Time Lords",
       "foes": "The Black Guardian",
-      "mainlineOrder": 504,
+      "mainlineOrder": 503,
       "storyId": "DW-01506"
     },
     {
@@ -35478,7 +35437,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 505,
+        "timelineBase": 504,
         "timelineIndex": 4,
         "btId": "BT-002320",
         "classes": {
@@ -35489,7 +35448,7 @@
         }
       },
       "friends": "Romana I",
-      "mainlineOrder": 505,
+      "mainlineOrder": 504,
       "storyId": "DW-01507"
     },
     {
@@ -35541,7 +35500,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 506,
+        "timelineBase": 505,
         "timelineIndex": 4,
         "btId": "BT-002321",
         "classes": {
@@ -35553,7 +35512,7 @@
       },
       "friends": "Romana I",
       "foes": "The Black Guardian",
-      "mainlineOrder": 506,
+      "mainlineOrder": 505,
       "storyId": "DW-01508"
     },
     {
@@ -35627,7 +35586,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 507,
+        "timelineBase": 506,
         "timelineIndex": 4,
         "btId": "BT-002322",
         "classes": {
@@ -35638,7 +35597,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 507,
+      "mainlineOrder": 506,
       "storyId": "DW-01509"
     },
     {
@@ -35705,7 +35664,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 508,
+        "timelineBase": 507,
         "timelineIndex": 4,
         "btId": "BT-002323",
         "classes": {
@@ -35715,7 +35674,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 508,
+      "mainlineOrder": 507,
       "storyId": "DW-01510"
     },
     {
@@ -35758,7 +35717,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 509,
+        "timelineBase": 508,
         "timelineIndex": 4,
         "btId": "BT-002324",
         "classes": {
@@ -35772,7 +35731,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 509,
+      "mainlineOrder": 508,
       "storyId": "DW-01511"
     },
     {
@@ -35820,7 +35779,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 510,
+        "timelineBase": 509,
         "timelineIndex": 4,
         "btId": "BT-002325",
         "classes": {
@@ -35833,7 +35792,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I",
-      "mainlineOrder": 510,
+      "mainlineOrder": 509,
       "storyId": "DW-01512"
     },
     {
@@ -35884,7 +35843,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 511,
+        "timelineBase": 510,
         "timelineIndex": 4,
         "btId": "BT-002326",
         "classes": {
@@ -35894,7 +35853,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 511,
+      "mainlineOrder": 510,
       "storyId": "DW-01513"
     },
     {
@@ -35936,7 +35895,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 512,
+        "timelineBase": 511,
         "timelineIndex": 4,
         "btId": "BT-002327",
         "classes": {
@@ -35951,7 +35910,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 512,
+      "mainlineOrder": 511,
       "storyId": "DW-01514"
     },
     {
@@ -36013,7 +35972,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 513,
+        "timelineBase": 512,
         "timelineIndex": 4,
         "btId": "BT-000102",
         "classes": {
@@ -36026,7 +35985,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 513,
+      "mainlineOrder": 512,
       "storyId": "DW-00031"
     },
     {
@@ -36094,7 +36053,7 @@
         "monstersBasis": "whole story; page: none; text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 514,
+        "timelineBase": 513,
         "timelineIndex": 4,
         "btId": "BT-002331",
         "classes": {
@@ -36105,7 +36064,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 514,
+      "mainlineOrder": 513,
       "storyId": "DW-01516"
     },
     {
@@ -36149,7 +36108,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 515,
+        "timelineBase": 514,
         "timelineIndex": 4,
         "btId": "BT-002332",
         "classes": {
@@ -36163,7 +36122,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 515,
+      "mainlineOrder": 514,
       "storyId": "DW-01517"
     },
     {
@@ -36213,7 +36172,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 516,
+        "timelineBase": 515,
         "timelineIndex": 4,
         "btId": "BT-002333",
         "classes": {
@@ -36224,7 +36183,7 @@
         }
       },
       "friends": "Romana I",
-      "mainlineOrder": 516,
+      "mainlineOrder": 515,
       "storyId": "DW-01518"
     },
     {
@@ -36298,7 +36257,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 517,
+        "timelineBase": 516,
         "timelineIndex": 4,
         "btId": "BT-000581",
         "classes": {
@@ -36309,7 +36268,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 517,
+      "mainlineOrder": 516,
       "storyId": "DW-00251"
     },
     {
@@ -36376,7 +36335,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 518,
+        "timelineBase": 517,
         "timelineIndex": 4,
         "btId": "BT-002334",
         "classes": {
@@ -36387,7 +36346,7 @@
         }
       },
       "friends": "Romana I",
-      "mainlineOrder": 518,
+      "mainlineOrder": 517,
       "storyId": "DW-01519"
     },
     {
@@ -36461,7 +36420,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 519,
+        "timelineBase": 518,
         "timelineIndex": 4,
         "btId": "BT-002335",
         "classes": {
@@ -36472,7 +36431,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 519,
+      "mainlineOrder": 518,
       "storyId": "DW-01520"
     },
     {
@@ -36542,7 +36501,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 520,
+        "timelineBase": 519,
         "timelineIndex": 4,
         "btId": "BT-002336",
         "classes": {
@@ -36553,7 +36512,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 520,
+      "mainlineOrder": 519,
       "storyId": "DW-01521"
     },
     {
@@ -36612,7 +36571,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 521,
+        "timelineBase": 520,
         "timelineIndex": 4,
         "btId": "BT-002337",
         "classes": {
@@ -36623,7 +36582,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 521,
+      "mainlineOrder": 520,
       "storyId": "DW-01522"
     },
     {
@@ -36698,7 +36657,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 522,
+        "timelineBase": 521,
         "timelineIndex": 4,
         "btId": "BT-002338",
         "classes": {
@@ -36709,7 +36668,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 522,
+      "mainlineOrder": 521,
       "storyId": "DW-01523"
     },
     {
@@ -36779,7 +36738,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 523,
+        "timelineBase": 522,
         "timelineIndex": 4,
         "btId": "BT-002339",
         "classes": {
@@ -36790,7 +36749,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 523,
+      "mainlineOrder": 522,
       "storyId": "DW-01524"
     },
     {
@@ -36860,7 +36819,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 524,
+        "timelineBase": 523,
         "timelineIndex": 4,
         "btId": "BT-002340",
         "classes": {
@@ -36871,7 +36830,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I",
-      "mainlineOrder": 524,
+      "mainlineOrder": 523,
       "storyId": "DW-01525"
     },
     {
@@ -36879,7 +36838,7 @@
       "era": "footnote (scene in another story)",
       "title": "Death to the Doctor!",
       "doctor": "4th Doctor",
-      "category": "comic",
+      "category": "untelevised",
       "location": "Truro, Cornwall, England — Research Base Truro",
       "y": 2.0,
       "year": 2000.5,
@@ -36887,7 +36846,7 @@
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
-        "comic",
+        "untelevised",
         "date-assumed",
         "place-assumed"
       ],
@@ -36913,6 +36872,7 @@
         "yearTo": 2100,
         "datePrecision": "range",
         "locationBeforeCorrection": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
+        "sceneRole": "flashback",
         "corrected": [
           "title",
           "v2.media",
@@ -36950,12 +36910,16 @@
           "v2.yearFrom",
           "v2.yearTo",
           "v2.datePrecision",
-          "flags"
+          "flags",
+          "v2.sceneRole",
+          "category",
+          "flags",
+          "event"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 525,
+        "timelineBase": 524,
         "timelineIndex": 4,
         "btId": "BT-000824",
         "classes": {
@@ -36965,7 +36929,8 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 525,
+      "event": "[📜] Flashback in Death to the Doctor!, not part of its narrative",
+      "mainlineOrder": 524,
       "storyId": "DW-00359"
     },
     {
@@ -37036,7 +37001,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 526,
+        "timelineBase": 525,
         "timelineIndex": 4,
         "btId": "BT-002341",
         "classes": {
@@ -37047,7 +37012,7 @@
         }
       },
       "friends": "Romana I",
-      "mainlineOrder": 526,
+      "mainlineOrder": 525,
       "storyId": "DW-01526"
     },
     {
@@ -37089,7 +37054,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 527,
+        "timelineBase": 526,
         "timelineIndex": 4,
         "btId": "BT-002342",
         "classes": {
@@ -37104,7 +37069,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I",
-      "mainlineOrder": 527,
+      "mainlineOrder": 526,
       "storyId": "DW-01527"
     },
     {
@@ -37151,7 +37116,7 @@
           "v2.sceneLabel"
         ],
         "placement": "default",
-        "timelineBase": 528,
+        "timelineBase": 527,
         "timelineIndex": 4,
         "btId": "BT-002343",
         "classes": {
@@ -37165,7 +37130,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 5 split (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 528,
+      "mainlineOrder": 527,
       "storyId": "DW-01527"
     },
     {
@@ -37214,7 +37179,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 529,
+        "timelineBase": 528,
         "timelineIndex": 4,
         "btId": "BT-002344",
         "classes": {
@@ -37224,7 +37189,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 529,
+      "mainlineOrder": 528,
       "storyId": "DW-01528"
     },
     {
@@ -37280,7 +37245,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 530,
+        "timelineBase": 529,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002345",
@@ -37294,7 +37259,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 530,
+      "mainlineOrder": 529,
       "storyId": "DW-01529"
     },
     {
@@ -37344,7 +37309,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 531,
+        "timelineBase": 530,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002346",
@@ -37358,7 +37323,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 531,
+      "mainlineOrder": 530,
       "storyId": "DW-01529"
     },
     {
@@ -37401,7 +37366,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 532,
+        "timelineBase": 531,
         "timelineIndex": 4,
         "btId": "BT-002347",
         "classes": {
@@ -37417,7 +37382,7 @@
       },
       "friends": "Romana I",
       "monsters": "Daleks",
-      "mainlineOrder": 532,
+      "mainlineOrder": 531,
       "storyId": "DW-01530"
     },
     {
@@ -37468,7 +37433,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 533,
+        "timelineBase": 532,
         "timelineIndex": 4,
         "btId": "BT-002348",
         "classes": {
@@ -37482,7 +37447,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 533,
+      "mainlineOrder": 532,
       "storyId": "DW-01531"
     },
     {
@@ -37544,7 +37509,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 534,
+        "timelineBase": 533,
         "timelineIndex": 4,
         "btId": "BT-002352",
         "classes": {
@@ -37557,7 +37522,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 534,
+      "mainlineOrder": 533,
       "storyId": "DW-01532"
     },
     {
@@ -37637,7 +37602,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 535,
+        "timelineBase": 534,
         "timelineIndex": 4,
         "btId": "BT-002353",
         "classes": {
@@ -37647,7 +37612,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 535,
+      "mainlineOrder": 534,
       "storyId": "DW-01533"
     },
     {
@@ -37694,7 +37659,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 536,
+        "timelineBase": 535,
         "timelineIndex": 4,
         "btId": "BT-001266",
         "classes": {
@@ -37706,7 +37671,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 536,
+      "mainlineOrder": 535,
       "storyId": "DW-00637"
     },
     {
@@ -37766,7 +37731,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 537,
+        "timelineBase": 536,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002354",
@@ -37779,7 +37744,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 537,
+      "mainlineOrder": 536,
       "storyId": "DW-01534"
     },
     {
@@ -37830,7 +37795,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 538,
+        "timelineBase": 537,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002355",
@@ -37843,7 +37808,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 538,
+      "mainlineOrder": 537,
       "storyId": "DW-01534"
     },
     {
@@ -37894,7 +37859,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 539,
+        "timelineBase": 538,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002356",
@@ -37907,7 +37872,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 539,
+      "mainlineOrder": 538,
       "storyId": "DW-01534"
     },
     {
@@ -37957,7 +37922,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 540,
+        "timelineBase": 539,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002357",
@@ -37970,7 +37935,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 540,
+      "mainlineOrder": 539,
       "storyId": "DW-01534"
     },
     {
@@ -38021,7 +37986,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 541,
+        "timelineBase": 540,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002358",
@@ -38034,7 +37999,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 541,
+      "mainlineOrder": 540,
       "storyId": "DW-01534"
     },
     {
@@ -38079,7 +38044,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 542,
+        "timelineBase": 541,
         "timelineIndex": 4,
         "btId": "BT-002359",
         "classes": {
@@ -38094,7 +38059,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 542,
+      "mainlineOrder": 541,
       "storyId": "DW-01535"
     },
     {
@@ -38160,7 +38125,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 543,
+        "timelineBase": 542,
         "timelineIndex": 4,
         "btId": "BT-002360",
         "classes": {
@@ -38171,7 +38136,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 543,
+      "mainlineOrder": 542,
       "storyId": "DW-01536"
     },
     {
@@ -38225,7 +38190,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 544,
+        "timelineBase": 543,
         "timelineIndex": 4,
         "btId": "BT-000733",
         "classes": {
@@ -38235,7 +38200,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 544,
+      "mainlineOrder": 543,
       "storyId": "DW-00335"
     },
     {
@@ -38291,7 +38256,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 545,
+        "timelineBase": 544,
         "timelineIndex": 4,
         "btId": "BT-000734",
         "classes": {
@@ -38302,7 +38267,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 545,
+      "mainlineOrder": 544,
       "storyId": "DW-00335"
     },
     {
@@ -38356,7 +38321,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 546,
+        "timelineBase": 545,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002361",
@@ -38368,7 +38333,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 546,
+      "mainlineOrder": 545,
       "storyId": "DW-01537"
     },
     {
@@ -38417,7 +38382,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 547,
+        "timelineBase": 546,
         "timelineIndex": 4,
         "btId": "BT-002362",
         "classes": {
@@ -38432,7 +38397,7 @@
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "foes": "The Master / Missy",
       "monsters": "Ogrons",
-      "mainlineOrder": 547,
+      "mainlineOrder": 546,
       "storyId": "DW-01538"
     },
     {
@@ -38469,7 +38434,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 548,
+        "timelineBase": 547,
         "timelineIndex": 4,
         "btId": "BT-002363",
         "classes": {
@@ -38486,7 +38451,7 @@
       "friends": "Romana I; K9 Mark I",
       "foes": "The Master / Missy",
       "monsters": "Time Lords; Ogrons",
-      "mainlineOrder": 548,
+      "mainlineOrder": 547,
       "storyId": "DW-01539"
     },
     {
@@ -38538,7 +38503,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 549,
+        "timelineBase": 548,
         "timelineIndex": 4,
         "btId": "BT-002364",
         "classes": {
@@ -38550,7 +38515,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "foes": "The Master / Missy; The Black Guardian",
-      "mainlineOrder": 549,
+      "mainlineOrder": 548,
       "storyId": "DW-01540"
     },
     {
@@ -38588,7 +38553,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 550,
+        "timelineBase": 549,
         "timelineIndex": 4,
         "btId": "BT-002365",
         "classes": {
@@ -38604,7 +38569,7 @@
       },
       "friends": "Romana I; K9 Mark I",
       "foes": "The Master / Missy; The Black Guardian",
-      "mainlineOrder": 550,
+      "mainlineOrder": 549,
       "storyId": "DW-01541"
     },
     {
@@ -38649,7 +38614,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 551,
+        "timelineBase": 550,
         "timelineIndex": 4,
         "btId": "BT-000074",
         "classes": {
@@ -38663,7 +38628,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 551,
+      "mainlineOrder": 550,
       "storyId": "DW-00022"
     },
     {
@@ -38706,7 +38671,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 552,
+        "timelineBase": 551,
         "timelineIndex": 4,
         "btId": "BT-000075",
         "classes": {
@@ -38720,7 +38685,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 552,
+      "mainlineOrder": 551,
       "storyId": "DW-00022"
     },
     {
@@ -38771,7 +38736,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 553,
+        "timelineBase": 552,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002366",
@@ -38784,7 +38749,7 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 553,
+      "mainlineOrder": 552,
       "storyId": "DW-01542"
     },
     {
@@ -38829,7 +38794,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 554,
+        "timelineBase": 553,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002367",
@@ -38842,7 +38807,7 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 554,
+      "mainlineOrder": 553,
       "storyId": "DW-01542"
     },
     {
@@ -38879,7 +38844,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 555,
+        "timelineBase": 554,
         "timelineIndex": 4,
         "btId": "BT-000032",
         "classes": {
@@ -38893,7 +38858,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 555,
+      "mainlineOrder": 554,
       "storyId": "DW-00010"
     },
     {
@@ -38965,7 +38930,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 556,
+        "timelineBase": 555,
         "timelineIndex": 4,
         "btId": "BT-002368",
         "classes": {
@@ -38975,7 +38940,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 556,
+      "mainlineOrder": 555,
       "storyId": "DW-01543"
     },
     {
@@ -39027,7 +38992,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 557,
+        "timelineBase": 556,
         "timelineIndex": 4,
         "btId": "BT-002369",
         "classes": {
@@ -39040,7 +39005,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 557,
+      "mainlineOrder": 556,
       "storyId": "DW-01544"
     },
     {
@@ -39086,7 +39051,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 558,
+        "timelineBase": 557,
         "timelineIndex": 4,
         "btId": "BT-002370",
         "classes": {
@@ -39102,7 +39067,7 @@
       },
       "friends": "Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 558,
+      "mainlineOrder": 557,
       "storyId": "DW-01545"
     },
     {
@@ -39171,7 +39136,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 559,
+        "timelineBase": 558,
         "timelineIndex": 4,
         "btId": "BT-000105",
         "classes": {
@@ -39182,7 +39147,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 559,
+      "mainlineOrder": 558,
       "storyId": "DW-00032"
     },
     {
@@ -39238,7 +39203,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 560,
+        "timelineBase": 559,
         "timelineIndex": 4,
         "btId": "BT-002371",
         "classes": {
@@ -39251,7 +39216,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 560,
+      "mainlineOrder": 559,
       "storyId": "DW-01546"
     },
     {
@@ -39324,7 +39289,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 561,
+        "timelineBase": 560,
         "timelineIndex": 4,
         "btId": "BT-002372",
         "classes": {
@@ -39335,7 +39300,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 561,
+      "mainlineOrder": 560,
       "storyId": "DW-01547"
     },
     {
@@ -39413,7 +39378,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 562,
+        "timelineBase": 561,
         "timelineIndex": 4,
         "btId": "BT-002373",
         "classes": {
@@ -39426,7 +39391,7 @@
         }
       },
       "monsters": "Cybermen; Sontarans",
-      "mainlineOrder": 562,
+      "mainlineOrder": 561,
       "storyId": "DW-01548"
     },
     {
@@ -39486,7 +39451,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 563,
+        "timelineBase": 562,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002378",
@@ -39497,7 +39462,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 563,
+      "mainlineOrder": 562,
       "storyId": "DW-01549"
     },
     {
@@ -39551,7 +39516,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 564,
+        "timelineBase": 563,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002379",
@@ -39562,7 +39527,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 564,
+      "mainlineOrder": 563,
       "storyId": "DW-01549"
     },
     {
@@ -39616,7 +39581,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 565,
+        "timelineBase": 564,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002380",
@@ -39627,7 +39592,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 565,
+      "mainlineOrder": 564,
       "storyId": "DW-01549"
     },
     {
@@ -39680,7 +39645,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 566,
+        "timelineBase": 565,
         "timelineIndex": 4,
         "btId": "BT-000226",
         "classes": {
@@ -39692,7 +39657,7 @@
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 566,
+      "mainlineOrder": 565,
       "storyId": "DW-00076"
     },
     {
@@ -39746,7 +39711,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 567,
+        "timelineBase": 566,
         "timelineIndex": 4,
         "btId": "BT-000227",
         "classes": {
@@ -39758,7 +39723,7 @@
         "placeRating": "unknown",
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 567,
+      "mainlineOrder": 566,
       "storyId": "DW-00076"
     },
     {
@@ -39811,7 +39776,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 568,
+        "timelineBase": 567,
         "timelineIndex": 4,
         "btId": "BT-002381",
         "classes": {
@@ -39821,7 +39786,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 568,
+      "mainlineOrder": 567,
       "storyId": "DW-01550"
     },
     {
@@ -39873,7 +39838,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 569,
+        "timelineBase": 568,
         "timelineIndex": 4,
         "btId": "BT-002382",
         "classes": {
@@ -39883,7 +39848,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 569,
+      "mainlineOrder": 568,
       "storyId": "DW-01551"
     },
     {
@@ -39949,7 +39914,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 570,
+        "timelineBase": 569,
         "timelineIndex": 4,
         "btId": "BT-002383",
         "classes": {
@@ -39959,7 +39924,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 570,
+      "mainlineOrder": 569,
       "storyId": "DW-01552"
     },
     {
@@ -40002,7 +39967,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 571,
+        "timelineBase": 570,
         "timelineIndex": 4,
         "btId": "BT-002385",
         "classes": {
@@ -40018,7 +39983,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 571,
+      "mainlineOrder": 570,
       "storyId": "DW-01553"
     },
     {
@@ -40084,7 +40049,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 572,
+        "timelineBase": 571,
         "timelineIndex": 4,
         "btId": "BT-002386",
         "classes": {
@@ -40095,7 +40060,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 572,
+      "mainlineOrder": 571,
       "storyId": "DW-01554"
     },
     {
@@ -40157,7 +40122,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 573,
+        "timelineBase": 572,
         "timelineIndex": 4,
         "btId": "BT-002387",
         "classes": {
@@ -40168,7 +40133,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 573,
+      "mainlineOrder": 572,
       "storyId": "DW-01555"
     },
     {
@@ -40220,7 +40185,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 574,
+        "timelineBase": 573,
         "timelineIndex": 4,
         "btId": "BT-002388",
         "classes": {
@@ -40231,7 +40196,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 574,
+      "mainlineOrder": 573,
       "storyId": "DW-01555"
     },
     {
@@ -40288,7 +40253,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 575,
+        "timelineBase": 574,
         "timelineIndex": 4,
         "btId": "BT-002389",
         "classes": {
@@ -40299,7 +40264,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 575,
+      "mainlineOrder": 574,
       "storyId": "DW-01555"
     },
     {
@@ -40350,7 +40315,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 576,
+        "timelineBase": 575,
         "timelineIndex": 4,
         "btId": "BT-002390",
         "classes": {
@@ -40361,7 +40326,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 576,
+      "mainlineOrder": 575,
       "storyId": "DW-01555"
     },
     {
@@ -40413,7 +40378,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 577,
+        "timelineBase": 576,
         "timelineIndex": 4,
         "btId": "BT-002391",
         "classes": {
@@ -40425,7 +40390,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Ice Warriors; Zygons; Time Lords",
-      "mainlineOrder": 577,
+      "mainlineOrder": 576,
       "storyId": "DW-01555"
     },
     {
@@ -40477,7 +40442,7 @@
         "placement": "deliberate",
         "multiDoctorStory": true,
         "mainDoctor": null,
-        "timelineBase": 578,
+        "timelineBase": 577,
         "timelineIndex": 4,
         "btId": "BT-002392",
         "classes": {
@@ -40488,7 +40453,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 578,
+      "mainlineOrder": 577,
       "storyId": "DW-01555"
     },
     {
@@ -40544,7 +40509,7 @@
         "placement": "deliberate",
         "mainDoctor": "5",
         "timelineStory": "screen/The Five Doctors",
-        "timelineBase": 579,
+        "timelineBase": 578,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-000517",
@@ -40557,7 +40522,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 579,
+      "mainlineOrder": 578,
       "storyId": "DW-00233"
     },
     {
@@ -40630,7 +40595,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 580,
+        "timelineBase": 579,
         "timelineIndex": 4,
         "btId": "BT-002398",
         "classes": {
@@ -40641,7 +40606,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 580,
+      "mainlineOrder": 579,
       "storyId": "DW-01557"
     },
     {
@@ -40683,7 +40648,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 581,
+        "timelineBase": 580,
         "timelineIndex": 4,
         "btId": "BT-002399",
         "classes": {
@@ -40698,7 +40663,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 581,
+      "mainlineOrder": 580,
       "storyId": "DW-01558"
     },
     {
@@ -40770,7 +40735,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 582,
+        "timelineBase": 581,
         "timelineIndex": 4,
         "btId": "BT-002400",
         "classes": {
@@ -40780,7 +40745,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 582,
+      "mainlineOrder": 581,
       "storyId": "DW-01559"
     },
     {
@@ -40833,7 +40798,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 583,
+        "timelineBase": 582,
         "timelineIndex": 4,
         "btId": "BT-002401",
         "classes": {
@@ -40845,7 +40810,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 583,
+      "mainlineOrder": 582,
       "storyId": "DW-01560"
     },
     {
@@ -40929,7 +40894,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 584,
+        "timelineBase": 583,
         "timelineIndex": 4,
         "btId": "BT-002402",
         "classes": {
@@ -40939,7 +40904,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 584,
+      "mainlineOrder": 583,
       "storyId": "DW-01561"
     },
     {
@@ -41018,7 +40983,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 585,
+        "timelineBase": 584,
         "timelineIndex": 4,
         "btId": "BT-002403",
         "classes": {
@@ -41028,7 +40993,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 585,
+      "mainlineOrder": 584,
       "storyId": "DW-01561"
     },
     {
@@ -41102,7 +41067,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 586,
+        "timelineBase": 585,
         "timelineIndex": 4,
         "btId": "BT-002404",
         "classes": {
@@ -41113,7 +41078,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 586,
+      "mainlineOrder": 585,
       "storyId": "DW-01562"
     },
     {
@@ -41165,7 +41130,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 587,
+        "timelineBase": 586,
         "timelineIndex": 4,
         "btId": "BT-002405",
         "classes": {
@@ -41177,7 +41142,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 587,
+      "mainlineOrder": 586,
       "storyId": "DW-01563"
     },
     {
@@ -41287,7 +41252,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 588,
+        "timelineBase": 587,
         "timelineIndex": 4,
         "btId": "BT-002406",
         "classes": {
@@ -41298,7 +41263,7 @@
         }
       },
       "event": "[📜] Mentioned in Telling Tales (Sixth Doctor story), not seen there",
-      "mainlineOrder": 588,
+      "mainlineOrder": 587,
       "storyId": "DW-05442"
     },
     {
@@ -41408,7 +41373,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 589,
+        "timelineBase": 588,
         "timelineIndex": 4,
         "btId": "BT-002408",
         "classes": {
@@ -41419,7 +41384,7 @@
         }
       },
       "event": "[📜] Mentioned in Seven Deadly Sins (Eighth Doctor story), not seen there",
-      "mainlineOrder": 589,
+      "mainlineOrder": 588,
       "storyId": "DW-05443"
     },
     {
@@ -41469,7 +41434,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 590,
+        "timelineBase": 589,
         "timelineIndex": 4,
         "btId": "BT-002410",
         "classes": {
@@ -41480,7 +41445,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 590,
+      "mainlineOrder": 589,
       "storyId": "DW-01566"
     },
     {
@@ -41531,7 +41496,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 591,
+        "timelineBase": 590,
         "timelineIndex": 4,
         "btId": "BT-002411",
         "classes": {
@@ -41543,7 +41508,7 @@
       },
       "friends": "Romana I; Romana II",
       "monsters": "Vampires",
-      "mainlineOrder": 591,
+      "mainlineOrder": 590,
       "storyId": "DW-01567"
     },
     {
@@ -41605,7 +41570,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 592,
+        "timelineBase": 591,
         "timelineIndex": 4,
         "btId": "BT-002412",
         "classes": {
@@ -41617,7 +41582,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 592,
+      "mainlineOrder": 591,
       "storyId": "DW-01568"
     },
     {
@@ -41660,7 +41625,7 @@
           "flags"
         ],
         "placement": "default",
-        "timelineBase": 593,
+        "timelineBase": 592,
         "timelineIndex": 4,
         "btId": "BT-002413",
         "classes": {
@@ -41674,7 +41639,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 593,
+      "mainlineOrder": 592,
       "storyId": "DW-01569"
     },
     {
@@ -41721,7 +41686,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 594,
+        "timelineBase": 593,
         "timelineIndex": 4,
         "btId": "BT-002414",
         "classes": {
@@ -41733,7 +41698,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 594,
+      "mainlineOrder": 593,
       "storyId": "DW-01570"
     },
     {
@@ -41799,7 +41764,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 595,
+        "timelineBase": 594,
         "timelineIndex": 4,
         "btId": "BT-002415",
         "classes": {
@@ -41810,7 +41775,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 595,
+      "mainlineOrder": 594,
       "storyId": "DW-01571"
     },
     {
@@ -41862,7 +41827,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 596,
+        "timelineBase": 595,
         "timelineIndex": 4,
         "btId": "BT-002416",
         "classes": {
@@ -41872,7 +41837,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 596,
+      "mainlineOrder": 595,
       "storyId": "DW-01572"
     },
     {
@@ -41912,7 +41877,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 597,
+        "timelineBase": 596,
         "timelineIndex": 4,
         "btId": "BT-002417",
         "classes": {
@@ -41926,7 +41891,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 597,
+      "mainlineOrder": 596,
       "storyId": "DW-01573"
     },
     {
@@ -41999,7 +41964,7 @@
         "monstersBasis": "whole story; page: Prologue: The Fourth Doctor (comic story); text: none",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 598,
+        "timelineBase": 597,
         "timelineIndex": 4,
         "btId": "BT-002418",
         "classes": {
@@ -42011,7 +41976,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II",
       "monsters": "Cybermen; Cyberleader",
-      "mainlineOrder": 598,
+      "mainlineOrder": 597,
       "storyId": "DW-01574"
     },
     {
@@ -42085,7 +42050,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 599,
+        "timelineBase": 598,
         "timelineIndex": 4,
         "btId": "BT-002419",
         "classes": {
@@ -42096,7 +42061,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 599,
+      "mainlineOrder": 598,
       "storyId": "DW-01575"
     },
     {
@@ -42157,7 +42122,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 600,
+        "timelineBase": 599,
         "timelineIndex": 4,
         "btId": "BT-002420",
         "classes": {
@@ -42170,7 +42135,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 600,
+      "mainlineOrder": 599,
       "storyId": "DW-01576"
     },
     {
@@ -42221,7 +42186,7 @@
         "datePrecision": "day",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 601,
+        "timelineBase": 600,
         "timelineIndex": 4,
         "btId": "BT-002421",
         "classes": {
@@ -42232,7 +42197,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 601,
+      "mainlineOrder": 600,
       "storyId": "DW-01577"
     },
     {
@@ -42294,7 +42259,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 602,
+        "timelineBase": 601,
         "timelineIndex": 4,
         "btId": "BT-002422",
         "classes": {
@@ -42307,7 +42272,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 602,
+      "mainlineOrder": 601,
       "storyId": "DW-01578"
     },
     {
@@ -42377,7 +42342,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 603,
+        "timelineBase": 602,
         "timelineIndex": 4,
         "btId": "BT-002423",
         "classes": {
@@ -42388,7 +42353,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 603,
+      "mainlineOrder": 602,
       "storyId": "DW-01579"
     },
     {
@@ -42457,7 +42422,7 @@
         "monstersBasis": "whole story; page: Sweet Flower of Uthe (short story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 604,
+        "timelineBase": 603,
         "timelineIndex": 4,
         "btId": "BT-002424",
         "classes": {
@@ -42469,7 +42434,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 604,
+      "mainlineOrder": 603,
       "storyId": "DW-01580"
     },
     {
@@ -42542,7 +42507,7 @@
         "pass6Cast": "The Black Guardian added (whole story; page: Doctor Who and the Krikkitmen (novelisation); text: none); The White Guardian added (whole story; page: Doctor Who and the Krikkitmen (novelisation); text: none)",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 605,
+        "timelineBase": 604,
         "timelineIndex": 4,
         "btId": "BT-002425",
         "classes": {
@@ -42555,7 +42520,7 @@
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II; The White Guardian",
       "monsters": "Time Lords",
       "foes": "The Black Guardian",
-      "mainlineOrder": 605,
+      "mainlineOrder": 604,
       "storyId": "DW-01581"
     },
     {
@@ -42624,7 +42589,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 606,
+        "timelineBase": 605,
         "timelineIndex": 4,
         "btId": "BT-007395",
         "classes": {
@@ -42635,7 +42600,7 @@
         }
       },
       "event": "Doctor and Romana consult home about the Krikkit threat",
-      "mainlineOrder": 606,
+      "mainlineOrder": 605,
       "storyId": "DW-01581"
     },
     {
@@ -42705,7 +42670,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 607,
+        "timelineBase": 606,
         "timelineIndex": 4,
         "btId": "BT-007396",
         "classes": {
@@ -42716,7 +42681,7 @@
         }
       },
       "event": "Hunt for a piece of the Wicket Gate key",
-      "mainlineOrder": 607,
+      "mainlineOrder": 606,
       "storyId": "DW-01581"
     },
     {
@@ -42786,7 +42751,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 608,
+        "timelineBase": 607,
         "timelineIndex": 4,
         "btId": "BT-007397",
         "classes": {
@@ -42797,7 +42762,7 @@
         }
       },
       "event": "Hunt for a piece of the Wicket Gate key",
-      "mainlineOrder": 608,
+      "mainlineOrder": 607,
       "storyId": "DW-01581"
     },
     {
@@ -42866,7 +42831,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 609,
+        "timelineBase": 608,
         "timelineIndex": 4,
         "btId": "BT-007398",
         "classes": {
@@ -42877,7 +42842,7 @@
         }
       },
       "event": "Visits the sealed world of the xenophobic Krikkitmen",
-      "mainlineOrder": 609,
+      "mainlineOrder": 608,
       "storyId": "DW-01581"
     },
     {
@@ -42947,7 +42912,7 @@
           "v2.castSource"
         ],
         "placement": "deliberate",
-        "timelineBase": 610,
+        "timelineBase": 609,
         "timelineIndex": 4,
         "btId": "BT-007399",
         "classes": {
@@ -42958,7 +42923,7 @@
         }
       },
       "event": "Another stop in the race for the key",
-      "mainlineOrder": 610,
+      "mainlineOrder": 609,
       "storyId": "DW-01581"
     },
     {
@@ -43011,7 +42976,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 611,
+        "timelineBase": 610,
         "timelineIndex": 4,
         "btId": "BT-002426",
         "classes": {
@@ -43021,7 +42986,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 611,
+      "mainlineOrder": 610,
       "storyId": "DW-01582"
     },
     {
@@ -43094,7 +43059,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 612,
+        "timelineBase": 611,
         "timelineIndex": 4,
         "btId": "BT-002427",
         "classes": {
@@ -43105,7 +43070,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 612,
+      "mainlineOrder": 611,
       "storyId": "DW-01583"
     },
     {
@@ -43165,7 +43130,7 @@
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 613,
+        "timelineBase": 612,
         "timelineIndex": 4,
         "btId": "BT-002428",
         "classes": {
@@ -43178,7 +43143,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 613,
+      "mainlineOrder": 612,
       "storyId": "DW-01584"
     },
     {
@@ -43239,7 +43204,7 @@
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 614,
+        "timelineBase": 613,
         "timelineIndex": 4,
         "btId": "BT-002429",
         "classes": {
@@ -43252,7 +43217,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 614,
+      "mainlineOrder": 613,
       "storyId": "DW-01585"
     },
     {
@@ -43325,7 +43290,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 615,
+        "timelineBase": 614,
         "timelineIndex": 4,
         "btId": "BT-002430",
         "classes": {
@@ -43336,7 +43301,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 615,
+      "mainlineOrder": 614,
       "storyId": "DW-01586"
     },
     {
@@ -43400,7 +43365,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 616,
+        "timelineBase": 615,
         "timelineIndex": 4,
         "btId": "BT-002431",
         "classes": {
@@ -43411,7 +43376,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 616,
+      "mainlineOrder": 615,
       "storyId": "DW-01587"
     },
     {
@@ -43419,7 +43384,7 @@
       "era": "footnote (scene in another story)",
       "title": "The Dying Days",
       "doctor": "4th Doctor",
-      "category": "untelevised",
+      "category": "novel",
       "location": "Greater London — Whitehall & St Paul's (1997)",
       "y": 1.124,
       "transit": "vortex",
@@ -43428,7 +43393,7 @@
       "locationConfidence": "matched, not verified",
       "dateConfidence": "matched, not verified",
       "flags": [
-        "untelevised"
+        "novel"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #612",
@@ -43443,17 +43408,21 @@
         "dateSource": "JSON beat VNA-61Ba (2 candidates, first used)",
         "newBeat": true,
         "mergedFootnoteFrom": "The Dying Days",
+        "sceneRole": "narrative",
         "corrected": [
           "y",
           "title",
           "v2.media",
-          "v2.mergedFootnoteFrom"
+          "v2.mergedFootnoteFrom",
+          "category",
+          "flags",
+          "v2.sceneRole"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 617,
+        "timelineBase": 616,
         "timelineIndex": 4,
         "btId": "BT-002432",
         "classes": {
@@ -43467,7 +43436,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 617,
+      "mainlineOrder": 616,
       "storyId": "DW-01588"
     },
     {
@@ -43529,7 +43498,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 618,
+        "timelineBase": 617,
         "timelineIndex": 4,
         "btId": "BT-002435",
         "classes": {
@@ -43542,7 +43511,7 @@
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "foes": "The Master / Missy; The Black Guardian",
       "monsters": "Time Lords",
-      "mainlineOrder": 618,
+      "mainlineOrder": 617,
       "storyId": "DW-01589"
     },
     {
@@ -43579,7 +43548,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 619,
+        "timelineBase": 618,
         "timelineIndex": 4,
         "btId": "BT-002436",
         "classes": {
@@ -43596,7 +43565,7 @@
       "friends": "Romana I; K9 Mark I",
       "foes": "The Master / Missy; The Black Guardian",
       "monsters": "Time Lords",
-      "mainlineOrder": 619,
+      "mainlineOrder": 618,
       "storyId": "DW-01590"
     },
     {
@@ -43645,7 +43614,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 620,
+        "timelineBase": 619,
         "timelineIndex": 4,
         "btId": "BT-002437",
         "classes": {
@@ -43658,7 +43627,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 620,
+      "mainlineOrder": 619,
       "storyId": "DW-01591"
     },
     {
@@ -43729,7 +43698,7 @@
         "monstersBasis": "whole story; page: The Not-So-Sinister Sponge (short story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 621,
+        "timelineBase": 620,
         "timelineIndex": 4,
         "btId": "BT-002438",
         "classes": {
@@ -43741,7 +43710,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 621,
+      "mainlineOrder": 620,
       "storyId": "DW-01592"
     },
     {
@@ -43804,7 +43773,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 622,
+        "timelineBase": 621,
         "timelineIndex": 4,
         "btId": "BT-002439",
         "classes": {
@@ -43815,7 +43784,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 622,
+      "mainlineOrder": 621,
       "storyId": "DW-01593"
     },
     {
@@ -43881,7 +43850,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 623,
+        "timelineBase": 622,
         "timelineIndex": 4,
         "btId": "BT-002440",
         "classes": {
@@ -43892,7 +43861,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 623,
+      "mainlineOrder": 622,
       "storyId": "DW-01594"
     },
     {
@@ -43964,7 +43933,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 624,
+        "timelineBase": 623,
         "timelineIndex": 4,
         "btId": "BT-002441",
         "classes": {
@@ -43974,7 +43943,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 624,
+      "mainlineOrder": 623,
       "storyId": "DW-01595"
     },
     {
@@ -44031,7 +44000,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 625,
+        "timelineBase": 624,
         "timelineIndex": 4,
         "btId": "BT-002444",
         "classes": {
@@ -44043,7 +44012,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 625,
+      "mainlineOrder": 624,
       "storyId": "DW-01596"
     },
     {
@@ -44095,7 +44064,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 626,
+        "timelineBase": 625,
         "timelineIndex": 4,
         "btId": "BT-002445",
         "classes": {
@@ -44105,7 +44074,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 626,
+      "mainlineOrder": 625,
       "storyId": "DW-01597"
     },
     {
@@ -44179,7 +44148,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 627,
+        "timelineBase": 626,
         "timelineIndex": 4,
         "btId": "BT-002446",
         "classes": {
@@ -44189,7 +44158,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 627,
+      "mainlineOrder": 626,
       "storyId": "DW-01598"
     },
     {
@@ -44257,7 +44226,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 628,
+        "timelineBase": 627,
         "timelineIndex": 4,
         "btId": "BT-002447",
         "classes": {
@@ -44267,7 +44236,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 628,
+      "mainlineOrder": 627,
       "storyId": "DW-01599"
     },
     {
@@ -44334,7 +44303,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 629,
+        "timelineBase": 628,
         "timelineIndex": 4,
         "btId": "BT-002448",
         "classes": {
@@ -44344,7 +44313,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 629,
+      "mainlineOrder": 628,
       "storyId": "DW-01600"
     },
     {
@@ -44417,7 +44386,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 630,
+        "timelineBase": 629,
         "timelineIndex": 4,
         "btId": "BT-002449",
         "classes": {
@@ -44427,7 +44396,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 630,
+      "mainlineOrder": 629,
       "storyId": "DW-01601"
     },
     {
@@ -44492,7 +44461,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 631,
+        "timelineBase": 630,
         "timelineIndex": 4,
         "btId": "BT-002450",
         "classes": {
@@ -44502,7 +44471,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 631,
+      "mainlineOrder": 630,
       "storyId": "DW-01602"
     },
     {
@@ -44558,7 +44527,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 632,
+        "timelineBase": 631,
         "timelineIndex": 4,
         "btId": "BT-002451",
         "classes": {
@@ -44572,7 +44541,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 632,
+      "mainlineOrder": 631,
       "storyId": "DW-01603"
     },
     {
@@ -44624,7 +44593,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 633,
+        "timelineBase": 632,
         "timelineIndex": 4,
         "btId": "BT-002452",
         "classes": {
@@ -44636,7 +44605,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 633,
+      "mainlineOrder": 632,
       "storyId": "DW-01604"
     },
     {
@@ -44707,7 +44676,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 634,
+        "timelineBase": 633,
         "timelineIndex": 4,
         "btId": "BT-002453",
         "classes": {
@@ -44718,7 +44687,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 634,
+      "mainlineOrder": 633,
       "storyId": "DW-01605"
     },
     {
@@ -44761,7 +44730,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 635,
+        "timelineBase": 634,
         "timelineIndex": 4,
         "btId": "BT-000895",
         "classes": {
@@ -44775,7 +44744,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 635,
+      "mainlineOrder": 634,
       "storyId": "DW-00386"
     },
     {
@@ -44835,7 +44804,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 636,
+        "timelineBase": 635,
         "timelineIndex": 4,
         "btId": "BT-002454",
         "classes": {
@@ -44845,7 +44814,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 636,
+      "mainlineOrder": 635,
       "storyId": "DW-01606"
     },
     {
@@ -44887,7 +44856,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 637,
+        "timelineBase": 636,
         "timelineIndex": 4,
         "btId": "BT-002289",
         "classes": {
@@ -44902,7 +44871,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (planets list)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 637,
+      "mainlineOrder": 636,
       "storyId": "DW-01484"
     },
     {
@@ -44973,7 +44942,7 @@
         "monstersBasis": "whole story; page: K-9's Finest Hour (comic story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 638,
+        "timelineBase": 637,
         "timelineIndex": 4,
         "btId": "BT-002455",
         "classes": {
@@ -44985,7 +44954,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II",
       "monsters": "Sontarans",
-      "mainlineOrder": 638,
+      "mainlineOrder": 637,
       "storyId": "DW-01607"
     },
     {
@@ -45052,7 +45021,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 639,
+        "timelineBase": 638,
         "timelineIndex": 4,
         "btId": "BT-002456",
         "classes": {
@@ -45062,7 +45031,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 639,
+      "mainlineOrder": 638,
       "storyId": "DW-01608"
     },
     {
@@ -45126,7 +45095,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 640,
+        "timelineBase": 639,
         "timelineIndex": 4,
         "btId": "BT-002457",
         "classes": {
@@ -45139,7 +45108,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 640,
+      "mainlineOrder": 639,
       "storyId": "DW-01609"
     },
     {
@@ -45205,7 +45174,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 641,
+        "timelineBase": 640,
         "timelineIndex": 4,
         "btId": "BT-002458",
         "classes": {
@@ -45216,7 +45185,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 641,
+      "mainlineOrder": 640,
       "storyId": "DW-01610"
     },
     {
@@ -45282,7 +45251,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 642,
+        "timelineBase": 641,
         "timelineIndex": 4,
         "btId": "BT-002459",
         "classes": {
@@ -45293,7 +45262,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 642,
+      "mainlineOrder": 641,
       "storyId": "DW-01611"
     },
     {
@@ -45361,7 +45330,7 @@
         "monstersBasis": "whole story; page: none; text: none",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 643,
+        "timelineBase": 642,
         "timelineIndex": 4,
         "btId": "BT-002460",
         "classes": {
@@ -45372,7 +45341,7 @@
         }
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 643,
+      "mainlineOrder": 642,
       "storyId": "DW-01612"
     },
     {
@@ -45426,7 +45395,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 644,
+        "timelineBase": 643,
         "timelineIndex": 4,
         "btId": "BT-002461",
         "classes": {
@@ -45438,7 +45407,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 644,
+      "mainlineOrder": 643,
       "storyId": "DW-01613"
     },
     {
@@ -45498,7 +45467,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 645,
+        "timelineBase": 644,
         "timelineIndex": 4,
         "btId": "BT-002462",
         "classes": {
@@ -45508,7 +45477,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 645,
+      "mainlineOrder": 644,
       "storyId": "DW-01614"
     },
     {
@@ -45580,7 +45549,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 646,
+        "timelineBase": 645,
         "timelineIndex": 4,
         "btId": "BT-002463",
         "classes": {
@@ -45590,7 +45559,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 646,
+      "mainlineOrder": 645,
       "storyId": "DW-01615"
     },
     {
@@ -45669,7 +45638,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 647,
+        "timelineBase": 646,
         "timelineIndex": 4,
         "btId": "BT-002464",
         "classes": {
@@ -45679,7 +45648,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 647,
+      "mainlineOrder": 646,
       "storyId": "DW-01616"
     },
     {
@@ -45735,7 +45704,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 648,
+        "timelineBase": 647,
         "timelineIndex": 4,
         "btId": "BT-002465",
         "classes": {
@@ -45745,7 +45714,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 648,
+      "mainlineOrder": 647,
       "storyId": "DW-01617"
     },
     {
@@ -45794,7 +45763,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 649,
+        "timelineBase": 648,
         "timelineIndex": 4,
         "btId": "BT-002466",
         "classes": {
@@ -45807,7 +45776,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II; Sharon Davies",
-      "mainlineOrder": 649,
+      "mainlineOrder": 648,
       "storyId": "DW-01618"
     },
     {
@@ -45843,7 +45812,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 650,
+        "timelineBase": 649,
         "timelineIndex": 4,
         "btId": "BT-002467",
         "classes": {
@@ -45858,7 +45827,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Brigadier Lethbridge-Stewart; Harry Sullivan; Sarah Jane Smith",
-      "mainlineOrder": 650,
+      "mainlineOrder": 649,
       "storyId": "DW-01619"
     },
     {
@@ -45924,7 +45893,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 651,
+        "timelineBase": 650,
         "timelineIndex": 4,
         "btId": "BT-002468",
         "classes": {
@@ -45935,7 +45904,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 651,
+      "mainlineOrder": 650,
       "storyId": "DW-01620"
     },
     {
@@ -45977,7 +45946,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 652,
+        "timelineBase": 651,
         "timelineIndex": 4,
         "btId": "BT-002469",
         "classes": {
@@ -45992,7 +45961,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "foes": "Sutekh",
-      "mainlineOrder": 652,
+      "mainlineOrder": 651,
       "storyId": "DW-01621"
     },
     {
@@ -46073,7 +46042,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 653,
+        "timelineBase": 652,
         "timelineIndex": 4,
         "btId": "BT-002470",
         "classes": {
@@ -46084,7 +46053,7 @@
         }
       },
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 653,
+      "mainlineOrder": 652,
       "storyId": "DW-01622"
     },
     {
@@ -46145,7 +46114,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 654,
+        "timelineBase": 653,
         "timelineIndex": 4,
         "btId": "BT-002471",
         "classes": {
@@ -46156,7 +46125,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 654,
+      "mainlineOrder": 653,
       "storyId": "DW-01623"
     },
     {
@@ -46217,7 +46186,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 655,
+        "timelineBase": 654,
         "timelineIndex": 4,
         "btId": "BT-002472",
         "classes": {
@@ -46228,7 +46197,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 655,
+      "mainlineOrder": 654,
       "storyId": "DW-01624"
     },
     {
@@ -46289,7 +46258,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 656,
+        "timelineBase": 655,
         "timelineIndex": 4,
         "btId": "BT-002473",
         "classes": {
@@ -46300,7 +46269,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 656,
+      "mainlineOrder": 655,
       "storyId": "DW-01625"
     },
     {
@@ -46368,7 +46337,7 @@
         "monstersBasis": "whole story; page: Black Legacy (comic story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 657,
+        "timelineBase": 656,
         "timelineIndex": 4,
         "btId": "BT-002474",
         "classes": {
@@ -46379,7 +46348,7 @@
         }
       },
       "monsters": "Cybermen; Cyberleader; Sontarans",
-      "mainlineOrder": 657,
+      "mainlineOrder": 656,
       "storyId": "DW-01626"
     },
     {
@@ -46445,7 +46414,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 658,
+        "timelineBase": 657,
         "timelineIndex": 4,
         "btId": "BT-002475",
         "classes": {
@@ -46455,7 +46424,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 658,
+      "mainlineOrder": 657,
       "storyId": "DW-01627"
     },
     {
@@ -46518,7 +46487,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 659,
+        "timelineBase": 658,
         "timelineIndex": 4,
         "btId": "BT-002476",
         "classes": {
@@ -46530,7 +46499,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II",
       "monsters": "Sontarans",
-      "mainlineOrder": 659,
+      "mainlineOrder": 658,
       "storyId": "DW-01628"
     },
     {
@@ -46587,7 +46556,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 660,
+        "timelineBase": 659,
         "timelineIndex": 4,
         "btId": "BT-002477",
         "classes": {
@@ -46600,7 +46569,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 660,
+      "mainlineOrder": 659,
       "storyId": "DW-01629"
     },
     {
@@ -46654,7 +46623,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 661,
+        "timelineBase": 660,
         "timelineIndex": 4,
         "btId": "BT-002479",
         "classes": {
@@ -46664,7 +46633,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 661,
+      "mainlineOrder": 660,
       "storyId": "DW-01630"
     },
     {
@@ -46714,7 +46683,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 662,
+        "timelineBase": 661,
         "timelineIndex": 4,
         "btId": "BT-002480",
         "classes": {
@@ -46724,7 +46693,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 662,
+      "mainlineOrder": 661,
       "storyId": "DW-01630"
     },
     {
@@ -46785,7 +46754,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 663,
+        "timelineBase": 662,
         "timelineIndex": 4,
         "btId": "BT-002481",
         "classes": {
@@ -46799,7 +46768,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II",
       "monsters": "Vampires",
-      "mainlineOrder": 663,
+      "mainlineOrder": 662,
       "storyId": "DW-01631"
     },
     {
@@ -46868,7 +46837,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 664,
+        "timelineBase": 663,
         "timelineIndex": 4,
         "btId": "BT-002482",
         "classes": {
@@ -46878,7 +46847,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 664,
+      "mainlineOrder": 663,
       "storyId": "DW-01632"
     },
     {
@@ -46945,7 +46914,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 665,
+        "timelineBase": 664,
         "timelineIndex": 4,
         "btId": "BT-002483",
         "classes": {
@@ -46955,7 +46924,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 665,
+      "mainlineOrder": 664,
       "storyId": "DW-01633"
     },
     {
@@ -47009,7 +46978,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 666,
+        "timelineBase": 665,
         "timelineIndex": 4,
         "btId": "BT-002484",
         "classes": {
@@ -47020,7 +46989,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 666,
+      "mainlineOrder": 665,
       "storyId": "DW-01634"
     },
     {
@@ -47086,7 +47055,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 667,
+        "timelineBase": 666,
         "timelineIndex": 4,
         "btId": "BT-002485",
         "classes": {
@@ -47097,7 +47066,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II",
-      "mainlineOrder": 667,
+      "mainlineOrder": 666,
       "storyId": "DW-01635"
     },
     {
@@ -47166,7 +47135,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 668,
+        "timelineBase": 667,
         "timelineIndex": 4,
         "btId": "BT-001648",
         "classes": {
@@ -47176,7 +47145,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 668,
+      "mainlineOrder": 667,
       "storyId": "DW-00947"
     },
     {
@@ -47230,7 +47199,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 669,
+        "timelineBase": 668,
         "timelineIndex": 4,
         "btId": "BT-002486",
         "classes": {
@@ -47242,7 +47211,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 669,
+      "mainlineOrder": 668,
       "storyId": "DW-01636"
     },
     {
@@ -47297,7 +47266,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 670,
+        "timelineBase": 669,
         "timelineIndex": 4,
         "btId": "BT-002487",
         "classes": {
@@ -47309,7 +47278,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 670,
+      "mainlineOrder": 669,
       "storyId": "DW-01637"
     },
     {
@@ -47354,7 +47323,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 671,
+        "timelineBase": 670,
         "timelineIndex": 4,
         "btId": "BT-002488",
         "classes": {
@@ -47368,7 +47337,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 671,
+      "mainlineOrder": 670,
       "storyId": "DW-01638"
     },
     {
@@ -47411,7 +47380,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 672,
+        "timelineBase": 671,
         "timelineIndex": 4,
         "btId": "BT-002489",
         "classes": {
@@ -47425,7 +47394,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 672,
+      "mainlineOrder": 671,
       "storyId": "DW-01638"
     },
     {
@@ -47486,7 +47455,7 @@
         "monstersBasis": "whole story; page: Luna Romana (audio story); text: none",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 673,
+        "timelineBase": 672,
         "timelineIndex": 4,
         "btId": "BT-002493",
         "classes": {
@@ -47499,7 +47468,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'lead only' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 673,
+      "mainlineOrder": 672,
       "storyId": "DW-01639"
     },
     {
@@ -47573,7 +47542,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 674,
+        "timelineBase": 673,
         "timelineIndex": 4,
         "btId": "BT-002494",
         "classes": {
@@ -47584,7 +47553,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 674,
+      "mainlineOrder": 673,
       "storyId": "DW-01640"
     },
     {
@@ -47634,7 +47603,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 675,
+        "timelineBase": 674,
         "timelineIndex": 4,
         "btId": "BT-002495",
         "classes": {
@@ -47645,7 +47614,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 675,
+      "mainlineOrder": 674,
       "storyId": "DW-01641"
     },
     {
@@ -47705,7 +47674,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 676,
+        "timelineBase": 675,
         "timelineIndex": 4,
         "btId": "BT-002496",
         "classes": {
@@ -47717,7 +47686,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Sontarans",
-      "mainlineOrder": 676,
+      "mainlineOrder": 675,
       "storyId": "DW-01642"
     },
     {
@@ -47767,7 +47736,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 677,
+        "timelineBase": 676,
         "timelineIndex": 4,
         "btId": "BT-002497",
         "classes": {
@@ -47778,7 +47747,7 @@
         }
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 677,
+      "mainlineOrder": 676,
       "storyId": "DW-01643"
     },
     {
@@ -47851,7 +47820,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 678,
+        "timelineBase": 677,
         "timelineIndex": 4,
         "btId": "BT-002498",
         "classes": {
@@ -47862,7 +47831,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 678,
+      "mainlineOrder": 677,
       "storyId": "DW-01644"
     },
     {
@@ -47934,7 +47903,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 679,
+        "timelineBase": 678,
         "timelineIndex": 4,
         "btId": "BT-002499",
         "classes": {
@@ -47945,7 +47914,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 679,
+      "mainlineOrder": 678,
       "storyId": "DW-01645"
     },
     {
@@ -48013,7 +47982,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 680,
+        "timelineBase": 679,
         "timelineIndex": 4,
         "btId": "BT-002500",
         "classes": {
@@ -48024,7 +47993,7 @@
         }
       },
       "friends": "Sarah Jane Smith",
-      "mainlineOrder": 680,
+      "mainlineOrder": 679,
       "storyId": "DW-01646"
     },
     {
@@ -48074,7 +48043,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 681,
+        "timelineBase": 680,
         "timelineIndex": 4,
         "btId": "BT-002501",
         "classes": {
@@ -48085,7 +48054,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 681,
+      "mainlineOrder": 680,
       "storyId": "DW-01647"
     },
     {
@@ -48135,7 +48104,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 682,
+        "timelineBase": 681,
         "timelineIndex": 4,
         "btId": "BT-002502",
         "classes": {
@@ -48146,7 +48115,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 682,
+      "mainlineOrder": 681,
       "storyId": "DW-01648"
     },
     {
@@ -48212,7 +48181,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 683,
+        "timelineBase": 682,
         "timelineIndex": 4,
         "btId": "BT-002503",
         "classes": {
@@ -48223,7 +48192,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 683,
+      "mainlineOrder": 682,
       "storyId": "DW-01649"
     },
     {
@@ -48273,7 +48242,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 684,
+        "timelineBase": 683,
         "timelineIndex": 4,
         "btId": "BT-002504",
         "classes": {
@@ -48284,7 +48253,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 684,
+      "mainlineOrder": 683,
       "storyId": "DW-01650"
     },
     {
@@ -48354,7 +48323,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 685,
+        "timelineBase": 684,
         "timelineIndex": 4,
         "btId": "BT-002505",
         "classes": {
@@ -48365,7 +48334,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 685,
+      "mainlineOrder": 684,
       "storyId": "DW-01651"
     },
     {
@@ -48435,7 +48404,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 686,
+        "timelineBase": 685,
         "timelineIndex": 4,
         "btId": "BT-002506",
         "classes": {
@@ -48446,7 +48415,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 686,
+      "mainlineOrder": 685,
       "storyId": "DW-01652"
     },
     {
@@ -48517,7 +48486,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 687,
+        "timelineBase": 686,
         "timelineIndex": 4,
         "btId": "BT-002507",
         "classes": {
@@ -48527,7 +48496,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 687,
+      "mainlineOrder": 686,
       "storyId": "DW-01653"
     },
     {
@@ -48570,7 +48539,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 688,
+        "timelineBase": 687,
         "timelineIndex": 4,
         "btId": "BT-002508",
         "classes": {
@@ -48586,7 +48555,7 @@
       },
       "friends": "Romana I; Romana II",
       "monsters": "Cybermen",
-      "mainlineOrder": 688,
+      "mainlineOrder": 687,
       "storyId": "DW-01654"
     },
     {
@@ -48635,7 +48604,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 689,
+        "timelineBase": 688,
         "timelineIndex": 4,
         "btId": "BT-002509",
         "classes": {
@@ -48645,7 +48614,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 689,
+      "mainlineOrder": 688,
       "storyId": "DW-01655"
     },
     {
@@ -48699,7 +48668,7 @@
         "datePrecision": "month",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 690,
+        "timelineBase": 689,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002510",
@@ -48710,7 +48679,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 690,
+      "mainlineOrder": 689,
       "storyId": "DW-01656"
     },
     {
@@ -48758,7 +48727,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 691,
+        "timelineBase": 690,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002511",
@@ -48769,7 +48738,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 691,
+      "mainlineOrder": 690,
       "storyId": "DW-01656"
     },
     {
@@ -48838,7 +48807,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 692,
+        "timelineBase": 691,
         "timelineIndex": 4,
         "btId": "BT-002512",
         "classes": {
@@ -48848,7 +48817,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 692,
+      "mainlineOrder": 691,
       "storyId": "DW-01657"
     },
     {
@@ -48893,7 +48862,7 @@
           "flags"
         ],
         "placement": "deliberate",
-        "timelineBase": 693,
+        "timelineBase": 692,
         "timelineIndex": 4,
         "btId": "BT-002513",
         "classes": {
@@ -48907,7 +48876,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'copied from host beat; not checked for this story' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 693,
+      "mainlineOrder": 692,
       "storyId": "DW-01658"
     },
     {
@@ -48968,7 +48937,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 694,
+        "timelineBase": 693,
         "timelineIndex": 4,
         "btId": "BT-002514",
         "classes": {
@@ -48978,7 +48947,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 694,
+      "mainlineOrder": 693,
       "storyId": "DW-01659"
     },
     {
@@ -49020,7 +48989,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "default",
-        "timelineBase": 695,
+        "timelineBase": 694,
         "timelineIndex": 4,
         "btId": "BT-002515",
         "classes": {
@@ -49035,7 +49004,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 695,
+      "mainlineOrder": 694,
       "storyId": "DW-01660"
     },
     {
@@ -49094,7 +49063,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 696,
+        "timelineBase": 695,
         "timelineIndex": 4,
         "btId": "BT-002516",
         "classes": {
@@ -49106,7 +49075,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 696,
+      "mainlineOrder": 695,
       "storyId": "DW-01661"
     },
     {
@@ -49190,7 +49159,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 697,
+        "timelineBase": 696,
         "timelineIndex": 4,
         "btId": "BT-002517",
         "classes": {
@@ -49201,7 +49170,7 @@
         }
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 697,
+      "mainlineOrder": 696,
       "storyId": "DW-01662"
     },
     {
@@ -49248,7 +49217,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 698,
+        "timelineBase": 697,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002518",
@@ -49263,7 +49232,7 @@
       },
       "friends": "K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 698,
+      "mainlineOrder": 697,
       "storyId": "DW-01663"
     },
     {
@@ -49321,7 +49290,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 699,
+        "timelineBase": 698,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002519",
@@ -49334,7 +49303,7 @@
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords",
-      "mainlineOrder": 699,
+      "mainlineOrder": 698,
       "storyId": "DW-01664"
     },
     {
@@ -49389,7 +49358,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 700,
+        "timelineBase": 699,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002520",
@@ -49402,7 +49371,7 @@
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 700,
+      "mainlineOrder": 699,
       "storyId": "DW-01665"
     },
     {
@@ -49459,7 +49428,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 701,
+        "timelineBase": 700,
         "timelineIndex": 4,
         "btId": "BT-000175",
         "classes": {
@@ -49472,7 +49441,7 @@
       "friends": "Brigadier Lethbridge-Stewart; Jamie McCrimmon; Jo Grant (Jones); Romana I; Tegan Jovanka",
       "foes": "The Master / Missy; The Valeyard",
       "monsters": "Time Lords; Vampires",
-      "mainlineOrder": 701,
+      "mainlineOrder": 700,
       "storyId": "DW-00048"
     },
     {
@@ -49543,7 +49512,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 702,
+        "timelineBase": 701,
         "timelineIndex": 4,
         "btId": "BT-002521",
         "classes": {
@@ -49554,7 +49523,7 @@
         }
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 702,
+      "mainlineOrder": 701,
       "storyId": "DW-01666"
     },
     {
@@ -49596,7 +49565,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 703,
+        "timelineBase": 702,
         "timelineIndex": 4,
         "btId": "BT-002522",
         "classes": {
@@ -49611,7 +49580,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 703,
+      "mainlineOrder": 702,
       "storyId": "DW-01667"
     },
     {
@@ -49653,7 +49622,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 704,
+        "timelineBase": 703,
         "timelineIndex": 4,
         "btId": "BT-002523",
         "classes": {
@@ -49668,7 +49637,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 704,
+      "mainlineOrder": 703,
       "storyId": "DW-01668"
     },
     {
@@ -49739,7 +49708,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 705,
+        "timelineBase": 704,
         "timelineIndex": 4,
         "btId": "BT-002524",
         "classes": {
@@ -49750,7 +49719,7 @@
         }
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 705,
+      "mainlineOrder": 704,
       "storyId": "DW-01669"
     },
     {
@@ -49800,7 +49769,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 706,
+        "timelineBase": 705,
         "timelineIndex": 4,
         "btId": "BT-002525",
         "classes": {
@@ -49813,7 +49782,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Romana I; Romana II",
-      "mainlineOrder": 706,
+      "mainlineOrder": 705,
       "storyId": "DW-01670"
     },
     {
@@ -49884,7 +49853,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 707,
+        "timelineBase": 706,
         "timelineIndex": 4,
         "btId": "BT-002526",
         "classes": {
@@ -49895,7 +49864,7 @@
         }
       },
       "friends": "Adric; Romana I; Romana II",
-      "mainlineOrder": 707,
+      "mainlineOrder": 706,
       "storyId": "DW-01671"
     },
     {
@@ -49966,7 +49935,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 708,
+        "timelineBase": 707,
         "timelineIndex": 4,
         "btId": "BT-002527",
         "classes": {
@@ -49976,7 +49945,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 708,
+      "mainlineOrder": 707,
       "storyId": "DW-01672"
     },
     {
@@ -50044,7 +50013,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 709,
+        "timelineBase": 708,
         "timelineIndex": 4,
         "btId": "BT-002528",
         "classes": {
@@ -50055,7 +50024,7 @@
         }
       },
       "friends": "Adric",
-      "mainlineOrder": 709,
+      "mainlineOrder": 708,
       "storyId": "DW-01673"
     },
     {
@@ -50091,7 +50060,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 710,
+        "timelineBase": 709,
         "timelineIndex": 4,
         "btId": "BT-002529",
         "classes": {
@@ -50106,7 +50075,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 710,
+      "mainlineOrder": 709,
       "storyId": "DW-01674"
     },
     {
@@ -50166,7 +50135,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 711,
+        "timelineBase": 710,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002530",
@@ -50178,7 +50147,7 @@
         }
       },
       "friends": "Adric; K9 Mark I; K9 Mark II; Romana I; Romana II",
-      "mainlineOrder": 711,
+      "mainlineOrder": 710,
       "storyId": "DW-01675"
     },
     {
@@ -50223,7 +50192,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 712,
+        "timelineBase": 711,
         "timelineIndex": 4,
         "btId": "BT-002531",
         "classes": {
@@ -50239,7 +50208,7 @@
       },
       "friends": "Adric; K9 Mark I; K9 Mark II",
       "monsters": "Silurians; Vampires",
-      "mainlineOrder": 712,
+      "mainlineOrder": 711,
       "storyId": "DW-01676"
     },
     {
@@ -50287,7 +50256,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 713,
+        "timelineBase": 712,
         "timelineIndex": 4,
         "btId": "BT-002532",
         "classes": {
@@ -50302,7 +50271,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Adric",
-      "mainlineOrder": 713,
+      "mainlineOrder": 712,
       "storyId": "DW-01677"
     },
     {
@@ -50353,7 +50322,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 714,
+        "timelineBase": 713,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002533",
@@ -50366,7 +50335,7 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 714,
+      "mainlineOrder": 713,
       "storyId": "DW-01678"
     },
     {
@@ -50411,7 +50380,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 715,
+        "timelineBase": 714,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002534",
@@ -50424,7 +50393,7 @@
         "dateRating": "high",
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 715,
+      "mainlineOrder": 714,
       "storyId": "DW-01678"
     },
     {
@@ -50497,7 +50466,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 716,
+        "timelineBase": 715,
         "timelineIndex": 4,
         "btId": "BT-002535",
         "classes": {
@@ -50508,7 +50477,7 @@
         }
       },
       "friends": "Adric; Romana I; Romana II",
-      "mainlineOrder": 716,
+      "mainlineOrder": 715,
       "storyId": "DW-01679"
     },
     {
@@ -50581,7 +50550,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 717,
+        "timelineBase": 716,
         "timelineIndex": 4,
         "btId": "BT-002536",
         "classes": {
@@ -50592,7 +50561,7 @@
         }
       },
       "friends": "Adric",
-      "mainlineOrder": 717,
+      "mainlineOrder": 716,
       "storyId": "DW-01680"
     },
     {
@@ -50666,7 +50635,7 @@
         "monstersBasis": "whole story; page: Erasure (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 718,
+        "timelineBase": 717,
         "timelineIndex": 4,
         "btId": "BT-002537",
         "classes": {
@@ -50677,7 +50646,7 @@
         }
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 718,
+      "mainlineOrder": 717,
       "storyId": "DW-01681"
     },
     {
@@ -50733,7 +50702,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 719,
+        "timelineBase": 718,
         "timelineIndex": 4,
         "btId": "BT-002538",
         "classes": {
@@ -50744,7 +50713,7 @@
         }
       },
       "friends": "Adric; K9 Mark I",
-      "mainlineOrder": 719,
+      "mainlineOrder": 718,
       "storyId": "DW-01682"
     },
     {
@@ -50801,7 +50770,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 720,
+        "timelineBase": 719,
         "timelineIndex": 4,
         "btId": "BT-002539",
         "classes": {
@@ -50815,7 +50784,7 @@
       },
       "foes": "The Valeyard",
       "monsters": "Time Lords",
-      "mainlineOrder": 720,
+      "mainlineOrder": 719,
       "storyId": "DW-01683"
     },
     {
@@ -50878,7 +50847,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 721,
+        "timelineBase": 720,
         "timelineIndex": 4,
         "btId": "BT-002542",
         "classes": {
@@ -50891,7 +50860,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Adric; K9 Mark I",
-      "mainlineOrder": 721,
+      "mainlineOrder": 720,
       "storyId": "DW-01684"
     },
     {
@@ -50951,7 +50920,7 @@
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 722,
+        "timelineBase": 721,
         "timelineIndex": 4,
         "btId": "BT-002543",
         "classes": {
@@ -50964,7 +50933,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Adric; K9 Mark I",
-      "mainlineOrder": 722,
+      "mainlineOrder": 721,
       "storyId": "DW-01685"
     },
     {
@@ -51034,7 +51003,7 @@
         "sceneAnalysis": "story level (scene not located)",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 723,
+        "timelineBase": 722,
         "timelineIndex": 4,
         "btId": "BT-002544",
         "classes": {
@@ -51045,7 +51014,7 @@
         }
       },
       "friends": "Adric; K9 Mark I",
-      "mainlineOrder": 723,
+      "mainlineOrder": 722,
       "storyId": "DW-01686"
     },
     {
@@ -51098,7 +51067,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 724,
+        "timelineBase": 723,
         "timelineIndex": 4,
         "btId": "BT-002545",
         "classes": {
@@ -51111,7 +51080,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Adric; K9 Mark I",
-      "mainlineOrder": 724,
+      "mainlineOrder": 723,
       "storyId": "DW-01687"
     },
     {
@@ -51183,7 +51152,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 725,
+        "timelineBase": 724,
         "timelineIndex": 4,
         "btId": "BT-000712",
         "classes": {
@@ -51195,7 +51164,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 725,
+      "mainlineOrder": 724,
       "storyId": "DW-00333"
     },
     {
@@ -51247,7 +51216,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 726,
+        "timelineBase": 725,
         "timelineIndex": 4,
         "btId": "BT-002546",
         "classes": {
@@ -51259,7 +51228,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 726,
+      "mainlineOrder": 725,
       "storyId": "DW-01688"
     },
     {
@@ -51331,7 +51300,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 727,
+        "timelineBase": 726,
         "timelineIndex": 4,
         "btId": "BT-002547",
         "classes": {
@@ -51341,7 +51310,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 727,
+      "mainlineOrder": 726,
       "storyId": "DW-01689"
     },
     {
@@ -51406,7 +51375,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 728,
+        "timelineBase": 727,
         "timelineIndex": 4,
         "btId": "BT-002548",
         "classes": {
@@ -51416,7 +51385,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 728,
+      "mainlineOrder": 727,
       "storyId": "DW-01690"
     },
     {
@@ -51482,7 +51451,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 729,
+        "timelineBase": 728,
         "timelineIndex": 4,
         "btId": "BT-002549",
         "classes": {
@@ -51492,7 +51461,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 729,
+      "mainlineOrder": 728,
       "storyId": "DW-01691"
     },
     {
@@ -51558,7 +51527,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 730,
+        "timelineBase": 729,
         "timelineIndex": 4,
         "btId": "BT-002550",
         "classes": {
@@ -51568,7 +51537,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 730,
+      "mainlineOrder": 729,
       "storyId": "DW-01692"
     },
     {
@@ -51647,7 +51616,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 731,
+        "timelineBase": 730,
         "timelineIndex": 4,
         "btId": "BT-002384",
         "classes": {
@@ -51657,7 +51626,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 731,
+      "mainlineOrder": 730,
       "storyId": "DW-01552"
     },
     {
@@ -51714,7 +51683,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 732,
+        "timelineBase": 731,
         "timelineIndex": 4,
         "btId": "BT-002551",
         "classes": {
@@ -51727,7 +51696,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'AHistory' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Cybermen",
-      "mainlineOrder": 732,
+      "mainlineOrder": 731,
       "storyId": "DW-01693"
     },
     {
@@ -51775,7 +51744,7 @@
         "dateOffsetDerived": false,
         "unknownLocationProxy": true,
         "placement": "default",
-        "timelineBase": 733,
+        "timelineBase": 732,
         "timelineIndex": 4,
         "btId": "BT-002552",
         "classes": {
@@ -51788,7 +51757,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 733,
+      "mainlineOrder": 732,
       "storyId": "DW-01694"
     },
     {
@@ -51828,7 +51797,7 @@
         "placement": "deliberate",
         "mainDoctor": "7",
         "timelineStory": "screen/Dimensions in Time",
-        "timelineBase": 734,
+        "timelineBase": 733,
         "timelineIndex": 4,
         "btId": "BT-000846",
         "classes": {
@@ -51844,7 +51813,7 @@
       },
       "friends": "Brigadier Lethbridge-Stewart; K9 Mark I; Leela; Nyssa; Peri Brown; Romana I; Romana II; Sarah Jane Smith; Victoria Waterfield",
       "foes": "The Rani",
-      "mainlineOrder": 734,
+      "mainlineOrder": 733,
       "storyId": "DW-00368"
     },
     {
@@ -51911,7 +51880,7 @@
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 735,
+        "timelineBase": 734,
         "timelineIndex": 4,
         "btId": "BT-002553",
         "classes": {
@@ -51921,7 +51890,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 735,
+      "mainlineOrder": 734,
       "storyId": "DW-01695"
     },
     {
@@ -51974,7 +51943,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 736,
+        "timelineBase": 735,
         "timelineIndex": 4,
         "btId": "BT-002554",
         "classes": {
@@ -51987,7 +51956,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Sarah Jane Smith",
-      "mainlineOrder": 736,
+      "mainlineOrder": 735,
       "storyId": "DW-01696"
     },
     {
@@ -52029,7 +51998,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 737,
+        "timelineBase": 736,
         "timelineIndex": 4,
         "btId": "BT-001103",
         "classes": {
@@ -52044,7 +52013,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks",
-      "mainlineOrder": 737,
+      "mainlineOrder": 736,
       "storyId": "DW-00512"
     },
     {
@@ -52103,7 +52072,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 738,
+        "timelineBase": 737,
         "timelineIndex": 4,
         "btId": "BT-002555",
         "classes": {
@@ -52113,7 +52082,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 738,
+      "mainlineOrder": 737,
       "storyId": "DW-01697"
     },
     {
@@ -52166,7 +52135,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 739,
+        "timelineBase": 738,
         "timelineIndex": 4,
         "btId": "BT-002556",
         "classes": {
@@ -52176,7 +52145,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 739,
+      "mainlineOrder": 738,
       "storyId": "DW-01698"
     },
     {
@@ -52246,7 +52215,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 740,
+        "timelineBase": 739,
         "timelineIndex": 4,
         "btId": "BT-002557",
         "classes": {
@@ -52256,7 +52225,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 740,
+      "mainlineOrder": 739,
       "storyId": "DW-01699"
     },
     {
@@ -52329,7 +52298,7 @@
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 741,
+        "timelineBase": 740,
         "timelineIndex": 4,
         "btId": "BT-002558",
         "classes": {
@@ -52339,7 +52308,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 741,
+      "mainlineOrder": 740,
       "storyId": "DW-01700"
     },
     {
@@ -52383,7 +52352,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 742,
+        "timelineBase": 741,
         "timelineIndex": 4,
         "btId": "BT-002559",
         "classes": {
@@ -52399,7 +52368,7 @@
       },
       "friends": "Adric; Nyssa; Tegan Jovanka",
       "foes": "The Master / Missy",
-      "mainlineOrder": 742,
+      "mainlineOrder": 741,
       "storyId": "DW-01701"
     },
     {
@@ -52450,7 +52419,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 743,
+        "timelineBase": 742,
         "timelineIndex": 4,
         "btId": "BT-002562",
         "classes": {
@@ -52460,7 +52429,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 743,
+      "mainlineOrder": 742,
       "storyId": "DW-01703"
     },
     {
@@ -52533,7 +52502,7 @@
         "monstersBasis": "whole story; page: Watchers (audio story); text: none",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 744,
+        "timelineBase": 743,
         "timelineIndex": 4,
         "btId": "BT-002563",
         "classes": {
@@ -52544,7 +52513,7 @@
         }
       },
       "monsters": "Daleks",
-      "mainlineOrder": 744,
+      "mainlineOrder": 743,
       "storyId": "DW-01704"
     },
     {
@@ -52606,7 +52575,7 @@
         "placement": "deliberate",
         "mainDoctor": "4",
         "timelineStory": "screen/Logopolis",
-        "timelineBase": 745,
+        "timelineBase": 744,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002564",
@@ -52620,7 +52589,7 @@
       "friends": "Adric; Nyssa; Tegan Jovanka",
       "foes": "The Master / Missy",
       "monsters": "Time Lords",
-      "mainlineOrder": 745,
+      "mainlineOrder": 744,
       "storyId": "DW-01705"
     },
     {
@@ -52673,7 +52642,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "4",
         "timelineStory": "screen/Logopolis",
-        "timelineBase": 746,
+        "timelineBase": 745,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002565",
@@ -52687,7 +52656,7 @@
       "friends": "Adric; Nyssa; Tegan Jovanka",
       "foes": "The Master / Missy",
       "monsters": "Time Lords",
-      "mainlineOrder": 746,
+      "mainlineOrder": 745,
       "storyId": "DW-01705"
     },
     {
@@ -52741,7 +52710,7 @@
         "multiDoctorStory": true,
         "mainDoctor": "4",
         "timelineStory": "screen/Logopolis",
-        "timelineBase": 747,
+        "timelineBase": 746,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002566",
@@ -52755,7 +52724,7 @@
       "friends": "Adric; Nyssa; Tegan Jovanka",
       "foes": "The Master / Missy",
       "monsters": "Time Lords",
-      "mainlineOrder": 747,
+      "mainlineOrder": 746,
       "storyId": "DW-01705"
     },
     {
@@ -52802,7 +52771,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 748,
+        "timelineBase": 747,
         "timelineIndex": 4,
         "btId": "BT-002569",
         "classes": {
@@ -52818,7 +52787,7 @@
       },
       "friends": "Sarah Jane Smith",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 748,
+      "mainlineOrder": 747,
       "storyId": "DW-01706"
     },
     {
@@ -52861,7 +52830,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 749,
+        "timelineBase": 748,
         "timelineIndex": 4,
         "btId": "BT-002570",
         "classes": {
@@ -52877,7 +52846,7 @@
       },
       "friends": "Sarah Jane Smith",
       "monsters": "Daleks; Time Lords",
-      "mainlineOrder": 749,
+      "mainlineOrder": 748,
       "storyId": "DW-01707"
     },
     {
@@ -52935,7 +52904,7 @@
         "timelineStory": "screen/Logopolis",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 750,
+        "timelineBase": 749,
         "timelineIndex": 4,
         "orderRating": "high",
         "btId": "BT-002567",
@@ -52949,7 +52918,7 @@
       "friends": "Adric; Nyssa; Tegan Jovanka",
       "foes": "The Master / Missy",
       "monsters": "Time Lords",
-      "mainlineOrder": 750,
+      "mainlineOrder": 749,
       "storyId": "DW-01705"
     },
     {

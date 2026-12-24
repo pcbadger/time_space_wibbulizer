@@ -19,4 +19,9 @@ bad = [b["id"] for b in M if "high" in (b["v2"].get("dateRating"), b["v2"].get("
 check("no assumed date or place is rated high", not bad, bad[:5])
 ids = {b["id"] for b in B}
 check("the five wrong-Doctor copies are retired and the right Doctors keep the stories", not ids & {"V2-THIRDD-0197", "V2-THIRDD-0286", "V2-FOURTH-0523", "V2-FIFTHD-0031", "V2-SIXTHD-0510"} and {"BT-001574", "BT-001659", "BT-002329", "BT-002597", "BT-003482"} <= {b["v2"]["btId"] for b in B})
+R = [b for b in B if b["v2"].get("sceneRole")]
+bad = [b["id"] for b in R if (b["category"] == "untelevised") != (b["v2"]["sceneRole"] == "flashback") or ("untelevised" in b["flags"]) != (b["category"] == "untelevised")]
+check("a scene that is part of the narrative is never untelevised; a flashback is", len(R) >= 87 and not bad, (len(R), bad[:5]))
+check("The Day of the Doctor has no untelevised beat", not [b["id"] for b in B if b["title"] == "The Day of the Doctor" and b["category"] == "untelevised"])
+check("the three prelude duplicates are retired and the preludes remain", not ids & {"V2-SECOND-0222", "V2-THIRDD-0074", "V2-FOURTH-0513"} and {"BT-001123", "BT-001417", "BT-002322"} <= {b["v2"]["btId"] for b in B})
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(bool(fails))
