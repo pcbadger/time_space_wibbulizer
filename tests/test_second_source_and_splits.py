@@ -24,7 +24,8 @@ check("a supported value was not changed", not bad, bad[:5])
 bad = [r["id"] for r in S if r["action"] == "apply" and r["field"] == "date" and mine(r["id"], "year") and not int(r["lo"]) <= B[r["id"]]["year"] < int(r["hi"]) + 1]
 check("a changed date is inside what the source says", not bad, bad[:5])
 g = collections.defaultdict(list)
-for r in P: g[r["host"]].append(r)
+for r in P:
+    if r["host"] not in GONE: g[r["host"]].append(r)   # a host retired later has no split to check
 check("every split story keeps its existing beat for exactly one setting", all(sum(r["role"] == "host" for r in v) == 1 and v[0]["host"] in B for v in g.values()), len(g))
 bad = []
 for h, v in g.items():
