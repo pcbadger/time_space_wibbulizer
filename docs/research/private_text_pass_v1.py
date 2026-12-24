@@ -2,7 +2,7 @@
 Sources read for each story: the full Tardis Wiki dump page (plot and reference sections, not only the infobox), sentences on other wiki pages that cite the story, the story's own private text
 (novels, novelisations, anthologies, audio transcripts, subtitles, comic OCR) and the AHistory OCR. No source text is in the repo: private_text_pass_decisions_v1.csv holds facts and short findings only.
 Rules: a placeholder is replaced (owner ruling 23 Dec 2026 19:47); a real stored value is never changed (it is supported, or listed as a question); a year only mentioned is not a setting;
-present-day Earth with no stated year takes the release year plus or minus one (The Dude, 24 Dec 2026 07:58), except Third Doctor UNIT-era stories, which take UNIT dating, 1970 to 1975 (build guide 7.3);
+present-day Earth with no stated year takes the release year plus or minus one (The Dude, 24 Dec 2026 07:58 and 08:09: present-day EARTH only; withdrawn where the beat is stored on a named other world or is not plainly on Earth), except Third Doctor UNIT-era stories, which take UNIT dating, 1970 to 1975 (build guide 7.3);
 an unfamiliar world is never assumed alien: a named place whose class is not shown is a question. Low unless the story's own text states it (medium).
 Run once from the repo root after a build; it appends to beat_corrections_v1.csv and the evidence ledger."""
 import csv, glob, hashlib, json, statistics, collections

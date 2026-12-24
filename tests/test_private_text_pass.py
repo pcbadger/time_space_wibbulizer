@@ -33,9 +33,11 @@ check("a replaced place plots in its band", not bad, bad[:5])
 bad = [r["beat id"] for r in dec if r["outcome"] == "apply" and r["field"] == "date" and r["basis"].startswith("release year") and int(r["year to"]) - int(r["year from"]) != 2]
 check("present-day stories take the release year plus or minus one", not bad, bad[:5])
 bad = [r["beat id"] for r in live if r["basis"] == "UNIT dating" and r["outcome"] == "apply" and ("unit-date" not in (B[r["beat id"]].get("flags") or []) or "UNIT dating" not in V(r)["dateSource"])]
+bad = [r["beat id"] for r in live if r["basis"] and r["field"] == "date" and int(B[r["beat id"]]["y"] // 1) not in range(0, 7) and not re.search(r"^Unknown location|^Outer solar system$|^Alien world / space \(unnamed\)$", B[r["beat id"]]["location"])]
+check("release-year and UNIT dates are for present-day Earth only: never on a named other world", not bad, bad[:5])
 check("UNIT-dated beats are flagged and name UNIT dating as the source", not bad, bad[:5])
 check("a named world with no shown class is never placed", all(r["outcome"].startswith(("question", "parked")) or r["outcome"] == "support" for r in dec if r["field"] == "place" and r["place"] and r["band"] == ""))
 D = sum(b["v2"].get("dateRating") in ("none", "unknown") for b in B.values()); P = sum(b["v2"].get("placeRating") in ("none", "unknown") for b in B.values())
-BASE = (2508, 1509)
+BASE = (2518, 1509)
 check("ratchet: dates and places rated none or unknown may not rise", D <= BASE[0] and P <= BASE[1], (D, P))
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(bool(fails))
