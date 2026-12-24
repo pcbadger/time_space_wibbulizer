@@ -15,8 +15,9 @@ bad = [b["id"] for b in M if b["v2"]["mentionedIn"]["storyId"] not in by]
 check("every link points at a live story", not bad, bad[:5])
 bad = [b["id"] for b in M if b["category"] != "untelevised" or not b["title"].startswith("Untelevised") or b["v2"]["mentionedIn"]["title"] not in b["event"] or b["title"] == b["v2"]["mentionedIn"]["title"]]
 check("each is untelevised, named after the event, and says where it is mentioned", not bad, bad[:5])
-bad = [b["id"] for b in M if "high" in (b["v2"].get("dateRating"), b["v2"].get("placeRating")) and "date-assumed" in b["flags"]]
-check("no assumed date or place is rated high", not bad, bad[:5])
+for f in ("date", "place"):   # each field on its own (Chas, 24 Dec 2026)
+    bad = [b["id"] for b in M if f + "-assumed" in b["flags"] and b["v2"].get(f + "Rating") != "low"]
+    check("an assumed %s is rated low" % f, not bad, bad[:5])
 ids = {b["id"] for b in B}
 check("the five wrong-Doctor copies are retired and the right Doctors keep the stories", not ids & {"V2-THIRDD-0197", "V2-THIRDD-0286", "V2-FOURTH-0523", "V2-FIFTHD-0031", "V2-SIXTHD-0510"} and {"BT-001574", "BT-001659", "BT-002329", "BT-002597", "BT-003482"} <= {b["v2"]["btId"] for b in B})
 R = [b for b in B if b["v2"].get("sceneRole")]

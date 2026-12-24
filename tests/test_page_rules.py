@@ -10,15 +10,17 @@ T = {b["v2"]["btId"]: b for b in B.values()}
 D = [r for r in rd("docs", "eyespider_combined_list", "dropped_new_beats_v1.csv") if "24 Dec 2026, 16:23" in r["reason"]]
 REG = {r["legacy beat id"]: r for r in rd("docs", "migration", "beat_ids_v1.csv")}
 check("140 copies are retired, each in the registry", len(D) == 140 and all(r["beat id"] not in B and REG[r["beat id"]]["status"].startswith("retired") for r in D), len(D))
-keep = [next(w for w in r["reason"].replace(":", " ").split() if w.startswith("BT-")) for r in D]
-LATER = {r["beat id"]: r for r in REG.values() if not r["status"].startswith("active")}
-keep_rows = [(k, r) for k, r in zip(keep, D) if k not in LATER]   # a survivor retired by a later ruling has nothing left to compare
-keep, D = [k for k, _ in keep_rows], [r for _, r in keep_rows]
-check("each names a surviving beat of the same story and Doctor", len(D) >= 139 and all(k in T and T[k]["title"].lower().strip('"') == r["title"].lower().strip('"') for k, r in zip(keep, D)), [(k, r["title"]) for k, r in zip(keep, D) if k not in T or T[k]["title"].lower().strip('"') != r["title"].lower().strip('"')][:5])
+C = rd("docs", "research", "retired_copies_v1.csv")   # one row per retired copy, read from the data just before they were retired (Chas, 24 Dec 2026)
+check("every retired copy has one mapping row", {r["retired beat id"] for r in C} == {r["beat id"] for r in D} and len(C) == len(D))
+check("a copy and its survivor are the same story and the same Doctor", not [r for r in C if r["retired story"] != r["survivor story"] or r["retired Doctor"] != r["survivor Doctor"]])
+check("the mapping agrees with the ID registry", all(REG[r["%s beat id" % k]]["beat id"] == r["%s BT ID" % k] and REG[r["%s beat id" % k]]["story id"] == r["%s story" % k] for r in C for k in ("retired", "survivor")))
 M = {r["order_group"] + " #" + r["order_position"]: r for r in rd("docs", "eyespider_combined_list", "master_story_list_v0.1.0.csv")}
-rows = {r["beat id"] for r in D}
-foot = [r for r in rd("docs", "eyespider_combined_list", "master_beats_v0.1.0.csv") if "REPEATED FOOTNOTE" in (M.get(r["doctor"] + " #" + r["order_position"]) or {}).get("conflicts", "")]
-check("no repeated footnote (same Doctor and story, different scene) was retired", not [r for r in D if "/r" in r["beat id"] and "footnote" in r["reason"] and "our row was added" not in r["reason"]] and len(foot) > 0)
+foot = {k for k, r in M.items() if "footnote" in r["media"]}
+check("no footnote row (a scene of its own in the list) was retired as a copy", len(foot) > 100 and not [r for r in C if r["retired master row"] in foot])
+check("every true copy was a row we added, and its survivor is the listed footnote", all(M[r["retired master row"]]["status"].startswith("mine only") and r["survivor master row"] in foot for r in C if r["rule"] == "true copy"))
+gone = [r for r in C if r["survivor beat id"] not in B]
+WHY = {r["beat id"]: r["reason"] for r in rd("docs", "eyespider_combined_list", "dropped_new_beats_v1.csv")}
+check("a survivor is live, or was retired later by its own named ruling", all(REG[r["survivor beat id"]]["status"].startswith("retired") and "The Dude" in WHY.get(r["survivor beat id"], "") and "16:23" not in WHY[r["survivor beat id"]] for r in gone), [r["survivor BT ID"] for r in gone])
 P = [b for b in B.values() if str(b["v2"].get("locationSource")).startswith("Page rule (The Dude, 24 Dec 2026, 16:23)")]
 check("page places are rated low or medium and are not flagged as placeholders", len(P) > 100 and all(b["v2"]["placeRating"] in ("low", "medium") and "placeholder-location" not in (b.get("flags") or []) for b in P), len(P))
 check("a world with no clue is alien and says so", all(12 <= b["y"] < 13 for b in P if "class-assumed-alien" in (b.get("flags") or []) and not b["id"].startswith("SPL-")))
@@ -37,4 +39,5 @@ check("Paradox Lost has one beat per setting", sorted(b["year"] for b in B.value
 check("The Constant Doctor: one Fifth and one Twelfth Doctor beat on Lemaria at one date, and the First Doctor's visit as an unseen event", sorted(one("The Constant Doctor")) == ["12th Doctor", "5th Doctor"] and len({(b["year"], b["y"]) for b in B.values() if b["title"] == "The Constant Doctor"}) == 1 and B["UNS-1-LEMARIA"]["v2"]["mentionedIn"]["title"] == "The Constant Doctor")
 au = [b for b in json.load(open(os.path.join(ROOT, "data", "doctor_05.json"), encoding="utf-8"))["beats"]]; k = [b["id"] for b in au].index("row183")
 check("The Auton Infinity: Snowdonia, then the spaceship in the vortex, one date", au[k + 1]["id"] == "V2-FIFTHD-0021" and au[k + 1]["y"] < -3 and au[k + 1]["year"] == au[k]["year"] and "Snowdonia" in au[k]["location"])
+ion = B["COM-3-DWMS91"]; check("The Man in the Ion Mask keeps its printed 1976 beside the owner-directed range", ion["v2"].get("yearPrinted") == 1976 and "owner-directed" in ion["yearLabel"] and 1971 <= ion["year"] <= 1973)
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(1 if fails else 0)
