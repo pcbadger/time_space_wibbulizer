@@ -135,3 +135,7 @@ The Shadow Proclamation entry of A Good Man Goes to War is in alien space. The M
 ## 24 December 2026, 21:21: Dark Eyes 1, A Tangled Web and Interference
 
 Dark Eyes 1 was stored twice; the "Dark Eyes 1:" titles stay, in story order where the other copy sat, with the extra Fugitives scenes. The Eleventh Doctor comic A Tangled Web is on a windswept moor on Earth. Interference has two titles, one per book; Dust is in the 38th century and the Earth scenes are in 1996. Script: `docs/research/dark_eyes_interference_v1.py`.
+
+## 24 December 2026, 21:31: Dark Eyes 2, 3 and 4
+
+Also stored twice. The "Dark Eyes N:" titles stay, in story order. Script: `docs/research/dark_eyes_2_to_4_v1.py`.
