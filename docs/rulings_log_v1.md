@@ -107,3 +107,7 @@ What it changed: 56 present-day Earth beats dated by interpolation (59 first, co
 ## E. PR history (why some are closed)
 
 Merged by The Dude's authorisation: 65, 66, 69, 70, 73 (main head 92a3987). Open drafts: 61 (Giggle rebuild, not authorised), 72 (read-only broad-class report, not for merge until he says), 74 (this branch). Closed without merge: 59, 62, 63, 64, 67, 68, 71. I do not hold the reason for each closure beyond that they were superseded or abandoned; the PR threads on GitHub are the record. Treat this line as a gap to fill from the threads.
+
+## 24 December 2026, 18:22: minis and the Asylum prequel
+
+Destination: Daleks, 15 Years of the War Master! and the Asylum of the Daleks prequel are mini-episodes. The prequel is set in an English cafe. Script: `docs/research/minis_cafe_v1.py`.
