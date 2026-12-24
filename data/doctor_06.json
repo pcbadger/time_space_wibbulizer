@@ -9098,9 +9098,9 @@
       "companions": "Peri Brown, K9 Mark III",
       "event": "[📖] Make Your Own Adventure #1 Part 2 (Omega's Domain — Band -03)",
       "note": "Second setting of Search for the Doctor inside Omega's anti-matter realm alongside Drax and K9 (Band -03).",
-      "category": "novel",
+      "category": "game",
       "flags": [
-        "novel"
+        "game"
       ],
       "locationConfidence": "unrated",
       "dateConfidence": "unrated",
@@ -9118,11 +9118,15 @@
         "sceneLabel": "2. Omega's Anti-Matter Domain",
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (read 23 Dec 2026) (one source family, so medium is the most it can give); Search for the Doctor (novel) states 2056, as in our stored label; the stored value was not changed. Step: sweep.",
+        "media": "Interactive",
         "corrected": [
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.media",
+          "category",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: Search for the Doctor (novel) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214101947.xml rev 3780427; match: doctor+title",
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -11157,19 +11161,29 @@
           "GAME-6-MOT",
           "GL01-0015"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat GAME-6-MOT",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers 2 (The Dude, 24 Dec 2026, 21:56)",
         "dateStatus": "existing",
         "dateSource": "JSON beat GAME-6-MOT",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 3150 CE to 4150 CE, assumed: the stored year is a real one, nothing better found.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: an alien planet, as stored.",
+        "locationBeforeCorrection": "Planet Tythonus — Heatonite Mines",
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -11183,9 +11197,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 160,
       "storyId": "DW-02208"
@@ -13834,21 +13846,20 @@
       "doctor": "6th Doctor",
       "era": "Gamebook • FASA Solo Adventure (1986)",
       "title": "Doctor Who and the Rebel's Gamble",
-      "location": "Planet — Rebel World & Imperial Enclave",
-      "year": 3660,
-      "yearLabel": "~3660 CE (FASA Solo Adventure)",
-      "y": 12.65,
+      "location": "Virginia, USA",
+      "year": 1863.0,
+      "yearLabel": "1861 to 1865 (midpoint)",
+      "y": 6.45,
       "transit": "vortex",
       "companions": "Peri Brown, Harry Sullivan",
       "event": "[🎮] FASA Solo Play Adventure Gamebook (William H. Keith Jr.)",
       "note": "6th Doctor, Peri, and Harry Sullivan in FASA's dice-driven solo adventure gamebook.",
       "category": "game",
       "flags": [
-        "game",
-        "date-assumed"
+        "game"
       ],
       "locationConfidence": "unrated",
-      "dateConfidence": "low",
+      "dateConfidence": "inferred",
       "v2": {
         "masterRow": "Sixth Doctor #207",
         "masterGroup": "Sixth Doctor",
@@ -13858,20 +13869,45 @@
         "sourceIds": [
           "GAME-6-RG"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat GAME-6-RG",
-        "dateStatus": "existing",
-        "dateSource": "JSON beat GAME-6-RG",
-        "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 3160 CE to 4160 CE, assumed: the stored year is a real one, nothing better found.",
+        "locationStatus": "ruling",
+        "locationSource": "Sheet answers 2 (The Dude, 24 Dec 2026, 21:56)",
+        "dateStatus": "interpolated",
+        "dateSource": "Editor range midpoint",
+        "dateRating": "medium",
+        "dateRatingReview": "24 Dec 2026: owner: American Civil War era, 1861 to 1865.",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: owner: Virginia, USA, in the American Civil War.",
+        "locationBeforeCorrection": "Planet — Rebel World & Imperial Enclave",
+        "yearFrom": 1861,
+        "yearTo": 1865,
+        "datePrecision": "range",
+        "yearBeforeCorrection": "~3660 CE (FASA Solo Adventure)",
         "corrected": [
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationBeforeCorrection",
+          "year",
+          "yearLabel",
+          "dateConfidence",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateRatingReview",
+          "v2.yearBeforeCorrection",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "timelineBase": 197,
@@ -13882,9 +13918,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 197,
       "storyId": "DW-02236"
@@ -28571,6 +28605,7 @@
         "sceneLabel": "6th Dr — 2. Terrallian Citadel",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2489 CE to 3489 CE, assumed: the stored year is a real one, nothing better found.",
+        "media": "Live",
         "corrected": [
           "title",
           "v2.sceneLabel",
@@ -28579,7 +28614,8 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.media"
         ],
         "pass2Cast": "fan wiki | listing: The Ultimate Adventure (audio story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-20261214093520.xml rev 3866324; match: doctor+title",
         "sceneAnalysis": "story level (scene not located)",
@@ -33614,7 +33650,7 @@
       "era": "Prose",
       "title": "Swamp of Horrors",
       "doctor": "6th Doctor",
-      "category": "novel",
+      "category": "short",
       "location": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
       "y": -3.89,
       "year": 1957.5,
@@ -33622,13 +33658,13 @@
       "locationConfidence": "inferred",
       "dateConfidence": "pass 2 (fan wiki)",
       "flags": [
-        "novel"
+        "short"
       ],
       "v2": {
         "masterRow": "Sixth Doctor #487",
         "masterGroup": "Sixth Doctor",
         "masterOrder": 487,
-        "media": "Prose",
+        "media": "Short story",
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "inferred",
@@ -33638,7 +33674,10 @@
         "notes": "wiki page \"Swamp of Horrors (1957) - Viewing Notes (short story)\" (Tardis-categories-20261214101510.xml rev 3816392); infobox doctor: Sixth Doctor",
         "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none): Swamp of Horrors (1957) - Viewing Notes (short story) | Swamp of Horrors has an empty setting field, so there is no place to compare; the stored value was not changed.",
         "corrected": [
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.media",
+          "category",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: Swamp of Horrors (1957) - Viewing Notes (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3816392; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",

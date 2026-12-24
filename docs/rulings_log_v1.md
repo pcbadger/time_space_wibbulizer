@@ -151,3 +151,7 @@ One entry per story for Breadcrumbs, Davarrk's Experiment, A Yuletide Tale and T
 ## 24 December 2026, 21:49: Shalka and The Unknown
 
 Scream of the Shalka is one entry, under Shalka Doctor. The Unknown is in Earth's solar system in the 2300s. Script: `docs/research/shalka_and_unknown_v1.py`.
+
+## 24 December 2026, 21:56: second round in the unknown-places sheet
+
+The Mines of Terror is on an alien planet; The Rebel's Gamble is in Virginia in the American Civil War. Formats filled in or corrected for eleven entries. Script: `docs/research/sheet_answers_2_v1.py`.
