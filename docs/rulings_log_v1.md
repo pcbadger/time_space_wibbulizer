@@ -139,3 +139,7 @@ Dark Eyes 1 was stored twice; the "Dark Eyes 1:" titles stay, in story order whe
 ## 24 December 2026, 21:31: Dark Eyes 2, 3 and 4
 
 Also stored twice. The "Dark Eyes N:" titles stay, in story order. Script: `docs/research/dark_eyes_2_to_4_v1.py`.
+
+## 24 December 2026, 21:35: Rivers of Light
+
+Third Doctor, UNIT era with Liz Shaw: 1970. No longer parked. Script: `docs/research/rivers_of_light_v1.py`.

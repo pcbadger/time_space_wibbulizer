@@ -74,7 +74,8 @@ check("Memory Tardis: Yaz's story is ten years after her last appearance (Tsuran
 rows = list(csv.DictReader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "parked_spinoffs_v1.csv"), encoding="utf-8")))
 parked = {r["beat id"] for r in rows if r["decision"] == "parked"}
 flag = {i for i, b in B.items() if b["v2"].get("parked")}
-check("Parked list matches the parked flag in the data", parked == flag and len(parked) == 49, "%d" % len(parked))
+check("Parked list matches the parked flag in the data", parked == flag and len(parked) == 48,   # Rivers of Light unparked and dated by The Dude, 24 Dec 2026
+       "%d" % len(parked))
 check("Parked: all ten Rose Tyler and 24 Bernice Summerfield beats, none of the River Song TV episodes", sum(1 for i in parked if B[i]["v2"].get("masterGroup") == "Rose Tyler") == 10
       and sum(1 for i in parked if B[i]["v2"].get("masterGroup") == "Bernice Summerfield") == 24 and not any(i in parked for i in ("231b2", "232a", "273a1", "273b")))
 check("Parked beats have no sourced date", all((B[i]["v2"].get("dateStatus") or "").split(":")[0] in ("inferred", "interpolated", "placeholder", "matched", "pass 2 fuzzy", "ruling") for i in parked))   # "ruling": a parked beat whose date the owner then set from a wiki page (The Dude, 23 Dec 2026 19:47: wiki is better than placeholder; none sweep batch 11)
