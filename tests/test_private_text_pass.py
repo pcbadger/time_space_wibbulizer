@@ -42,6 +42,6 @@ bad = [r["beat id"] for r in live if (r["basis"].startswith("release year") or r
 check("release-year and UNIT dates are for present-day Earth only: never on a named other world", not bad, bad[:5])
 check("a named world with no shown class is never placed", all(r["outcome"].startswith(("question", "parked")) or r["outcome"] == "support" for r in dec if r["field"] == "place" and r["place"] and r["band"] == ""))
 D = sum(b["v2"].get("dateRating") in ("none", "unknown") for b in B.values()); P = sum(b["v2"].get("placeRating") in ("none", "unknown") for b in B.values())
-BASE = (93, 585)   # after the assumed dates and places of 24 Dec 2026 (2256 and 827 before them)
+BASE = (93, 459)   # after the assumed dates and places of 24 Dec 2026 (2256 and 827 before them)
 check("ratchet: dates and places rated none or unknown may not rise", D <= BASE[0] and P <= BASE[1], (D, P))
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(bool(fails))

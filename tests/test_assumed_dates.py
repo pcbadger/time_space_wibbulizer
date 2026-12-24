@@ -31,7 +31,7 @@ bad = [r["beat id"] for r in live if r["plot"] == "keep" and B[r["beat id"]]["ye
 check("a real stored year keeps its label", not bad, bad[:5])
 check("no parked beat has an assumed date", not [r for r in live if B[r["beat id"]]["v2"].get("parked")])
 P = [r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "research", "assumed_places_v1.csv"), encoding="utf-8")) if r["beat id"] in B and "24 Dec 2026" in str(B[r["beat id"]]["v2"].get("locationSource")) and B[r["beat id"]]["location"] == r["place"]]
-check("assumed places are on file (426, two of them since moved by earth_band_fix_v1.py)", len(P) == 424, len(P))
+check("assumed places are on file (426, three of them since moved by later fixes)", len(P) == 423, len(P))
 bad = [r["beat id"] for r in P if B[r["beat id"]]["v2"].get("placeRating") != "low" or ("place-assumed" in (B[r["beat id"]].get("flags") or [])) != (r["assumed flag"] == "yes")]
 check("every assumed place is low, and flagged place-assumed unless a source or ruling gives it", not bad, bad[:5])
 bad = [r["beat id"] for r in P if r["band"] and int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])]
@@ -51,6 +51,12 @@ DROP = {"V2-FIFTHD-0206": "BT-002768", "V2-EIGHTH-0054": "BT-002917", "V2-EIGHTH
 why = {r["beat id"]: r["reason"] for r in csv.DictReader(open(os.path.join(ROOT, "docs", "eyespider_combined_list", "dropped_new_beats_v1.csv"), encoding="utf-8-sig"))}
 bts = {b["v2"]["btId"] for b in B.values()}
 check("the four wrong-Doctor copies stay retired in the registry and name the surviving beat", all(i not in B and ids[i]["status"].startswith("retired") and k in why[i] and k in bts for i, k in DROP.items()))
+F = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "drafted_places_v1.csv"), encoding="utf-8")))
+bad = [r["beat id"] for r in F if r["beat id"] not in B or B[r["beat id"]]["v2"].get("placeRating") != "low" or B[r["beat id"]]["location"] != r["place"] or (int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])) or ("place-assumed" in B[r["beat id"]]["flags"]) != (r["rule"] != "ruled")]
+check("the 127 places for cameos and real stories are in the data, low, flagged and in their band", len(F) == 127 and not bad, (len(F), bad[:5]))
+AD = {r["beat id"]: r for r in R}
+bad = [r["beat id"] for r in F if r["year from"] and (r["beat id"] not in AD and "date-assumed" not in B[r["beat id"]]["flags"] or not float(r["year from"]) <= B[r["beat id"]]["year"] <= float(r["year to"]))]
+check("only assumed dates follow a new place, and they plot in their range", not bad, bad[:5])
 A = {k: sum(k in (b.get("flags") or []) for b in B.values()) for k in ("date-assumed", "place-assumed")}
 print("COVERAGE: %d beats; dates unresolved %d, assumed %d; places unresolved %d, assumed %d (assumed is a reasoned low, not evidence)" % (len(B), sum(b["v2"].get("dateRating") in ("none", "unknown") for b in B.values()), A["date-assumed"], sum(b["v2"].get("placeRating") in ("none", "unknown") for b in B.values()), A["place-assumed"]))
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(bool(fails))
