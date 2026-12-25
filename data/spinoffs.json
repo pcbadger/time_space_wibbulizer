@@ -14303,10 +14303,10 @@
       "category": "audio",
       "location": "Kent",
       "y": 2.48,
-      "year": 2023.0,
-      "yearLabel": "~2023 (inferred, not a story date)",
+      "year": 2017.16,
+      "yearLabel": "~2017.16 (PLACED: UNIT story with Kate Stewart, between Tempest and The Enemy Beyond in series order; wiki decade 2010s; plotting proxy, not a story date)",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "inferred",
+      "dateConfidence": "medium",
       "flags": [
         "audio"
       ],
@@ -14319,24 +14319,34 @@
         "sourceIds": [],
         "locationStatus": "pass 2: fan wiki",
         "locationSource": "fan wiki | listing: The Power of River Song (audio story) (wiki dump) | level 4 | infobox setting: \"Kent, 1971, 2010s, 2091\"; Tardis-categories-20261214120200.xml rev 3786937; match: title+media",
-        "dateStatus": "inferred",
-        "dateSource": "inferred: same year as the nearest later dated beat \"Deadstar\"",
+        "dateStatus": "ruling",
+        "dateSource": "Tardis Wiki (local dump), The Power of River Song (audio story): the main setting is the 2010s; placed in series order like the other Kate Stewart stories",
         "newBeat": true,
         "bandBasis": "gazetteer_v1: Home Counties: distance from London",
         "notes": "wiki page \"The Power of River Song (audio story)\" (Tardis-categories-20261214120200.xml rev 3786937); infobox doctor: blank; provisional: infobox Doctor is blank (unknown), so the Doctor is not confirmed (same title and media only); Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
-        "parked": true,
-        "parkedReason": "River Song: no sourced date; parked by The Dude 16 Dec 2026 20:46, not revisited unless explicitly raised",
-        "dateRating": "none",
-        "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); the wiki gives the date \"1971; 2010s; 2091\". The stored date is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The wiki gives a setting, but it is not a single unambiguous one (several places or years, no gazetteer entry, or a multi-setting page), so it is held as a question for the owner and not applied. The stored value was not changed.",
+        "parked": null,
+        "parkedReason": null,
+        "dateRating": "medium",
+        "dateRatingReview": "25 Dec 2026: Tardis Wiki (local dump), The Power of River Song (audio story): the main setting is the 2010s; placed in series order like the other Kate Stewart stories.",
+        "datePrecision": "approximate",
         "corrected": [
           "v2.parked",
           "v2.parkedReason",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "year",
+          "yearLabel",
+          "v2.datePrecision",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "v2.parked",
+          "v2.parkedReason"
         ],
         "sceneAnalysis": "whole story",
-        "datePrecision": "approximate",
-        "dateOffsetDerived": false,
+        "dateOffsetDerived": true,
         "placement": "deliberate",
         "btId": "BT-007041",
         "classes": {
@@ -14348,6 +14358,120 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
+      "storyId": "UNIT-00063"
+    },
+    {
+      "id": "SPL-V2-UNIT-0044-2",
+      "era": "Audio • Incursions",
+      "title": "The Power of River Song",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "Kent",
+      "y": 2.48,
+      "year": 1971.5,
+      "yearLabel": "1971 CE (Tardis Wiki setting)",
+      "locationConfidence": "medium",
+      "dateConfidence": "medium",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #44",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0044"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "The Power of River Song (audio story) (wiki dump) | infobox setting: \"as above\" | River Song (The Dude, 25 Dec 2026, 10:39) | match: title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "The Power of River Song (audio story) (wiki dump) | infobox setting segment | River Song (The Dude, 25 Dec 2026, 10:39)",
+        "bandBasis": "setting split, 25 Dec 2026",
+        "splitFrom": "V2-UNIT-0044",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The setting line gives Kent and 1971; the plot has scenes there. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "year",
+        "dateOffsetDerived": true,
+        "placeRating": "medium",
+        "dateRating": "medium",
+        "placeRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives Kent and 1971; the plot has scenes there.",
+        "dateRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives Kent and 1971; the plot has scenes there.",
+        "corrected": [
+          "event",
+          "v2.placeRating",
+          "v2.dateRating",
+          "v2.placeRatingReview",
+          "v2.dateRatingReview",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007664",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "Osgood, Sam and Jacqui are stranded in the past, and Vikings help fight the Wampeerix",
+      "storyId": "UNIT-00063"
+    },
+    {
+      "id": "SPL-V2-UNIT-0044-3",
+      "era": "Audio • Incursions",
+      "title": "The Power of River Song",
+      "series": "UNIT",
+      "category": "audio",
+      "location": "The Exousia array, in Earth's exosphere",
+      "y": 7.12,
+      "year": 2091.5,
+      "yearLabel": "2091 CE (Tardis Wiki setting)",
+      "locationConfidence": "medium",
+      "dateConfidence": "medium",
+      "flags": [
+        "audio"
+      ],
+      "transit": "unknown",
+      "v2": {
+        "masterRow": "UNIT #44",
+        "masterGroup": "UNIT",
+        "media": "Audio",
+        "beatSource": "split beat",
+        "sourceIds": [
+          "V2-UNIT-0044"
+        ],
+        "dateStatus": "pass 5 split: fan wiki",
+        "dateSource": "The Power of River Song (audio story) (wiki dump) | infobox setting: \"as above\" | River Song (The Dude, 25 Dec 2026, 10:39) | match: title+media",
+        "locationStatus": "pass 5 split: fan wiki",
+        "locationSource": "The Power of River Song (audio story) (wiki dump) | infobox setting segment | River Song (The Dude, 25 Dec 2026, 10:39)",
+        "bandBasis": "setting split, 25 Dec 2026",
+        "splitFrom": "V2-UNIT-0044",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The setting line gives 2091; the plot has River and Osgood on the array above Earth. Cast copied from the first beat of the story, not scene-checked.",
+        "datePrecision": "year",
+        "dateOffsetDerived": true,
+        "placeRating": "medium",
+        "dateRating": "medium",
+        "placeRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives 2091; the plot has River and Osgood on the array above Earth.",
+        "dateRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives 2091; the plot has River and Osgood on the array above Earth.",
+        "corrected": [
+          "event",
+          "v2.placeRating",
+          "v2.dateRating",
+          "v2.placeRatingReview",
+          "v2.dateRatingReview",
+          "flags"
+        ],
+        "placement": "deliberate",
+        "btId": "BT-007665",
+        "classes": {
+          "spinoff": true
+        },
+        "classSources": {
+          "spinoff": "derived: series prefix UNIT"
+        }
+      },
+      "event": "River and Osgood sabotage the array",
       "storyId": "UNIT-00063"
     },
     {
@@ -24705,8 +24829,8 @@
         "dateStatus": "ruling",
         "dateSource": "inferred: same year as the nearest earlier dated beat \"The Time Museum\"",
         "newBeat": true,
-        "parked": true,
-        "parkedReason": "River Song: no sourced date; parked by The Dude 16 Dec 2026 20:46, not revisited unless explicitly raised",
+        "parked": null,
+        "parkedReason": null,
         "yearBeforeCorrection": "~3425 (inferred, not a story date)",
         "dateRating": "low",
         "dateRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (one source family, so low is the ceiling); the wiki gives the date \"1860\". Owner ruling (The Dude, 23 Dec 2026 19:47: \"Wiki is better than placeholder\"): the stored date was a placeholder, so the date 1860 CE is applied (the single, unambiguous setting on the page) and rated low. The previous placeholder is kept in v2.yearBeforeCorrection.",
@@ -24728,7 +24852,9 @@
           "v2.locationBeforeCorrection",
           "v2.locationStatus",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.parked",
+          "v2.parkedReason"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
