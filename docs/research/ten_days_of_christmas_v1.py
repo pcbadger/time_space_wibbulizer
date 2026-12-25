@@ -8,7 +8,7 @@ P = [("BT-005437", "An Earth colony outpost, not named", 11, "low", K + "a ship 
  ("BT-004919", "A hydrocarbon rig on an alien world, not named", 12, "low", K + "the Doctor and Rose arrive on a mining rig on an alien world", None),
  ("BT-005141", "UNIT Moonbase, the Moon", 8, "medium", K + "UNIT's Moonbase in 2183; the Doctor Who Verdict review also has UNIT in 2183 and the Moon", (2183.96, "December 2183 CE", K + "2183; the Doctor Who Verdict review agrees and puts it a week before Christmas")),
  ("BT-004946", "A hidden city in the Brazilian jungle", 6, "medium", K + "the Brazilian jungle and a hidden city there in 1937; TARDIS Guide lists Brazil", (1937.5, "1937 CE", K + "1937, with a short ending in 2045")),
- ("BT-005036", "A planet of flying dinosaurs, not named", 11, "low", K + "a planet of flying dinosaurs; TARDIS Guide has a human colony in the future", None),
+ ("BT-005036", "A planet of flying dinosaurs, not named", 12, "low", K + "a planet of flying dinosaurs; TARDIS Guide has a human colony in the future", None),
  ("BT-005112", "Space Station Ex-Mas 1", 11, "medium", K + "Space Station Ex-Mas 1, a toy factory in space; the Doctor Who Verdict review also has a toy factory in space", None),
  ("BT-005116", "The Grief Collector's mansion", 12, "low", "TV Tropes, Time Lord Fairy Tales: the Grief Collector keeps his jars in his mansion; its world is not given, and that the Doctor goes there is assumed", None),
  ("BT-006382", "The Shadow Proclamation", 11.88, "low", "The Doctor Who Companion review of Run Fast, Be Kind: the Doctor goes to the Shadow Proclamation in this episode; the other settings are not given", None)]
