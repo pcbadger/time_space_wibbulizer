@@ -175,3 +175,7 @@ In The Light at the End the Doctor tries to reach Gallifrey but does not get the
 ## 25 December 2026, 07:15: the 214 entries with no place
 
 Every wiki page that cites each story was read, with TARDIS Guide (the owner's suggestion), Big Finish pages and our own texts. Results for all 214 are in `docs/research/unknown_places_214_v1.csv`. Script: `docs/research/unknown_places_214_v1.py`.
+
+## 25 December 2026, 07:39: the Slist Show and Doctor of War
+
+Christmas Special (BT-003256) is the one entry for the Slist Show story. The Key to the Key to Time belongs to Doctor of War, which already held it (BT-007287), so the War Doctor copy is retired. Script: `docs/research/slist_and_key_v1.py`.
