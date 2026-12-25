@@ -332,3 +332,7 @@ Untitled 0019 is another case of the Doctor working for the BBC: a BBC studio, L
 ## 25 December 2026, 18:30: eight doubles dropped
 
 The Highwayman (Untitled 0020), The Prisoner Paradox (The Prison Paradox), Time Out of Mind (Holiday Special), Vampire Hurricane (Snowfall), Untitled 0025 (After Midnight and Before Midnight), Crucible and Firebreak (Cybergene), The Twilight Enclave (Fear of the Light). Script: `docs/research/eight_doubles_v1.py`.
+
+## 25 December 2026, 19:00: carry on with the short stories
+
+The Dude asked for the next batch, starting with Ten Days of Christmas. Script: `docs/research/ten_days_of_christmas_v1.py`.
