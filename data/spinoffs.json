@@ -14327,8 +14327,10 @@
         "parked": null,
         "parkedReason": null,
         "dateRating": "medium",
-        "dateRatingReview": "25 Dec 2026: Tardis Wiki (local dump), The Power of River Song (audio story): the main setting is the 2010s; placed in series order like the other Kate Stewart stories.",
+        "dateRatingReview": "25 Dec 2026: medium is for the 2010s, which Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937 gives as the main setting. The exact 2017.16 is assumed: it only keeps the story in series order between Tempest and The Enemy Beyond, and is not a story date.",
         "datePrecision": "approximate",
+        "yearFrom": 2010,
+        "yearTo": 2019,
         "corrected": [
           "v2.parked",
           "v2.parkedReason",
@@ -14343,7 +14345,11 @@
           "dateConfidence",
           "v2.dateRatingReview",
           "v2.parked",
-          "v2.parkedReason"
+          "v2.parkedReason",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": true,
@@ -14385,25 +14391,34 @@
           "V2-UNIT-0044"
         ],
         "dateStatus": "pass 5 split: fan wiki",
-        "dateSource": "The Power of River Song (audio story) (wiki dump) | infobox setting: \"as above\" | River Song (The Dude, 25 Dec 2026, 10:39) | match: title+media",
+        "dateSource": "Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937: setting line and category Stories set in 1971",
         "locationStatus": "pass 5 split: fan wiki",
-        "locationSource": "The Power of River Song (audio story) (wiki dump) | infobox setting segment | River Song (The Dude, 25 Dec 2026, 10:39)",
+        "locationSource": "Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937: setting line",
         "bandBasis": "setting split, 25 Dec 2026",
         "splitFrom": "V2-UNIT-0044",
-        "notes": "One beat per setting (The Dude, 24 Dec 2026). The setting line gives Kent and 1971; the plot has scenes there. Cast copied from the first beat of the story, not scene-checked.",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The setting line gives Kent and 1971; the plot has scenes there. Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937. Cast is for this scene, from the wiki plot.",
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placeRating": "medium",
         "dateRating": "medium",
         "placeRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives Kent and 1971; the plot has scenes there.",
         "dateRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives Kent and 1971; the plot has scenes there.",
+        "castRating": "low",
+        "castSource": "INFERRED from the plot section of the wiki page for this scene (Kent, 1971); not checked against the audio",
         "corrected": [
           "event",
           "v2.placeRating",
           "v2.dateRating",
           "v2.placeRatingReview",
           "v2.dateRatingReview",
-          "flags"
+          "flags",
+          "v2.notes",
+          "v2.dateSource",
+          "v2.locationSource",
+          "friends",
+          "foes",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "btId": "BT-007664",
@@ -14415,6 +14430,8 @@
         }
       },
       "event": "Osgood, Sam and Jacqui are stranded in the past, and Vikings help fight the Wampeerix",
+      "friends": "Petronella Osgood; Sam Bishop; Jacqui McGee; River Song",
+      "foes": "Wampeerix",
       "storyId": "UNIT-00063"
     },
     {
@@ -14427,7 +14444,7 @@
       "y": 7.12,
       "year": 2091.5,
       "yearLabel": "2091 CE (Tardis Wiki setting)",
-      "locationConfidence": "medium",
+      "locationConfidence": "low",
       "dateConfidence": "medium",
       "flags": [
         "audio"
@@ -14442,25 +14459,36 @@
           "V2-UNIT-0044"
         ],
         "dateStatus": "pass 5 split: fan wiki",
-        "dateSource": "The Power of River Song (audio story) (wiki dump) | infobox setting: \"as above\" | River Song (The Dude, 25 Dec 2026, 10:39) | match: title+media",
+        "dateSource": "Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937: setting line and category Stories set in 2091",
         "locationStatus": "pass 5 split: fan wiki",
-        "locationSource": "The Power of River Song (audio story) (wiki dump) | infobox setting segment | River Song (The Dude, 25 Dec 2026, 10:39)",
+        "locationSource": "Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937: plot (the setting line names only Kent)",
         "bandBasis": "setting split, 25 Dec 2026",
         "splitFrom": "V2-UNIT-0044",
-        "notes": "One beat per setting (The Dude, 24 Dec 2026). The setting line gives 2091; the plot has River and Osgood on the array above Earth. Cast copied from the first beat of the story, not scene-checked.",
+        "notes": "One beat per setting (The Dude, 24 Dec 2026). The plot has River and Osgood on the Exousia array above Earth in 2091. Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937. Cast is for this scene, from the wiki plot.",
         "datePrecision": "year",
         "dateOffsetDerived": true,
-        "placeRating": "medium",
+        "placeRating": "low",
         "dateRating": "medium",
-        "placeRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives 2091; the plot has River and Osgood on the array above Earth.",
+        "placeRatingReview": "25 Dec 2026: Tardis Wiki (local dump), The Power of River Song (audio story), rev 3786937: the plot names the array in the exosphere; the setting line names only Kent, so this is low.",
         "dateRatingReview": "25 Dec 2026: The Power of River Song (audio story): The setting line gives 2091; the plot has River and Osgood on the array above Earth.",
+        "castRating": "low",
+        "castSource": "INFERRED from the plot section of the wiki page for this scene (the array, 2091); not checked against the audio",
         "corrected": [
           "event",
           "v2.placeRating",
           "v2.dateRating",
           "v2.placeRatingReview",
           "v2.dateRatingReview",
-          "flags"
+          "flags",
+          "v2.notes",
+          "v2.dateSource",
+          "v2.locationSource",
+          "v2.placeRatingReview",
+          "v2.placeRating",
+          "locationConfidence",
+          "friends",
+          "v2.castRating",
+          "v2.castSource"
         ],
         "placement": "deliberate",
         "btId": "BT-007665",
@@ -14472,6 +14500,7 @@
         }
       },
       "event": "River and Osgood sabotage the array",
+      "friends": "River Song; Petronella Osgood",
       "storyId": "UNIT-00063"
     },
     {

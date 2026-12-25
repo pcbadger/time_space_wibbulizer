@@ -430,12 +430,14 @@ assert len({r['beat id'] for r in _moves_rows}) == len(_moves_rows), 'beat_moves
 _moves_done = Counter()
 # A beat whose Doctor was corrected goes to that Doctor's file before the move, so it can sit beside its host there (The Dude, 25 Dec 2026, 10:24: Salvation to the Thirteenth Doctor)
 _file_of_beat = {b['id']: fn for fn in out for _, b in out[fn]}
+_ids_before = sorted(b['id'] for fn in out for _, b in out[fn])
 for r in _moves_rows:
     src_f, dst_f = _file_of_beat.get(r['beat id']), _file_of_beat.get(r['host beat id'])
     if not src_f or not dst_f or src_f == dst_f: continue
     hit = next(x for x in out[src_f] if x[1]['id'] == r['beat id'])
     if FILE_OF.get(hit[1].get('doctor')) is None or 'doctor_%02d.json' % FILE_OF[hit[1]['doctor']] != dst_f: continue   # left alone: the move check below reports it
-    out[src_f].remove(hit); out[dst_f].append(hit); stats['beats refiled under a corrected Doctor'] += 1
+    out[src_f].remove(hit); out[dst_f].append(hit); _file_of_beat[r['beat id']] = dst_f; stats['beats refiled under a corrected Doctor'] += 1   # map kept current, so a refiled beat can host a later row
+assert sorted(b['id'] for fn in out for _, b in out[fn]) == _ids_before, 'refiling lost or duplicated a beat'
 for fname in sorted(out):
     beats = [b for _, b in sorted(out[fname], key=lambda t: t[0][1:])]
     if fname == 'doctor_01.json' and os.path.exists(D + 'first_doctor_interlude_moves_v1.csv'):
