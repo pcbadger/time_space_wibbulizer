@@ -231,3 +231,7 @@ The audio Salvation (Doctor Who: Redacted, episode 10) moves from the First to t
 ## 25 December 2026, 10:39: two stories called Ghosts
 
 The Tenth Doctor and River Song audio (Demonese 2, assumed date) and Doctor Who: Redacted, episode 8 (Powell Estate, 2022, now DW-05459) are separate stories. Script: `docs/research/ghosts_v1.py`.
+
+## 25 December 2026, 10:39: River Song
+
+The Dude asked what could be found for the River Song stories parked on 16 December. All ten are off the parked list. Script and reasons: `docs/research/river_song_v1.py`.
