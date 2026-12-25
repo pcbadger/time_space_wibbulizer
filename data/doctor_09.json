@@ -2904,21 +2904,22 @@
       "id": "row1695",
       "era": "Audio • Susan's War 2.2",
       "title": "The Golden Child",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+      "location": "A time-locked planet, not named",
       "year": 2552.0,
       "yearLabel": "1552 to 3552 (midpoint)",
-      "y": -3.83,
+      "y": 12.79,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "low",
       "dateConfidence": "inferred",
       "flags": [
         "audio",
         "transit-default-unverified",
         "location-unknown",
         "year-unknown",
-        "date-assumed"
+        "date-assumed",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "War Doctor #35",
@@ -2929,17 +2930,20 @@
         "sourceIds": [
           "row1695"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "sourced",
+        "locationSource": "a TARDIS Guide review: Susan goes to a time-locked planet; the War Doctor is there too",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1552 CE to 3552 CE, assumed: after Enemy Mine.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Golden Child (audio story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, The Golden Child: Gallifrey is the only place named, which does not show the story is set there [tardis.guide/story/the-golden-child/, read by page reader 25 Dec 2026]; still unknown.",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Golden Child (audio story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, The Golden Child: Gallifrey is the only place named, which does not show the story is set there [tardis.guide/story/the-golden-child/, read by page reader 25 Dec 2026]; still unknown. 25 Dec 2026: a TARDIS Guide review: Susan goes to a time-locked planet; the War Doctor is there too.",
         "yearBeforeCorrection": "~3552 (inferred, not a story date)",
         "yearFrom": 1552,
         "yearTo": 3552,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+        "unknownLocationProxy": false,
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -2955,12 +2959,21 @@
           "flags",
           "v2.dateRating",
           "v2.dateRatingReview",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 39,
         "timelineIndex": 9,
         "btId": "BT-004594",
@@ -2969,9 +2982,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 39,
       "storyId": "DW-03473"
