@@ -243,3 +243,7 @@ Placed from his notes: #FindTheDoctor, 2020: The Movie, A Sonnet by Will Shakesp
 ## 25 December 2026, 11:58: A Genius of War, 50 Years and Perfect Timing
 
 A Genius of War is A Genius For War mistyped, and 50 Years is a trailer that adds nothing new: both retired. Six stories from the charity anthology Perfect Timing are placed. Script: `docs/research/perfect_timing_v1.py`.
+
+## 25 December 2026, 12:23: places from TARDIS Guide
+
+The Dude is filling the sheet from the wikis and TARDIS Guide. His four new notes and a first batch looked up on the same sites are applied. Script: `docs/research/guide_places_v1.py`.

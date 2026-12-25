@@ -2139,7 +2139,7 @@
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: evenly spaced between 3363 and 4063 in release/series order (old order kept; no other dating information)",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2576 CE to 4576 CE, assumed: placed by an earlier owner ruling.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Domain of the Snake (audio story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Domain of the Snake (audio story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, Domain of the Snake: the Time War; Gallifrey is only threatened, and no place is listed; still unknown.",
         "dateRating": "low",
         "corrected": [
           "year",
@@ -2152,7 +2152,8 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
@@ -2901,20 +2902,18 @@
       "id": "row1695",
       "era": "Audio • Susan's War 2.2",
       "title": "The Golden Child",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
-      "year": 2552.0,
-      "yearLabel": "1552 to 3552 (midpoint)",
-      "y": -3.83,
+      "location": "Gallifrey",
+      "year": 3713.0,
+      "yearLabel": "3363 to 4063 (midpoint)",
+      "y": 13.4,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "low",
       "dateConfidence": "inferred",
       "flags": [
         "audio",
         "transit-default-unverified",
-        "location-unknown",
-        "year-unknown",
         "date-assumed"
       ],
       "v2": {
@@ -2926,17 +2925,20 @@
         "sourceIds": [
           "row1695"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "researched: one outside page",
+        "locationSource": "TARDIS Guide, The Golden Child: Gallifrey is the only place named; the Time War, so the owner's range for it",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1552 CE to 3552 CE, assumed: after Enemy Mine.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Golden Child (audio story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed.",
+        "dateRatingReview": "25 Dec 2026: assumed. TARDIS Guide, The Golden Child: Gallifrey is the only place named; the Time War, so the owner's range for it.",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); The Golden Child (audio story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, The Golden Child: Gallifrey is the only place named; the Time War, so the owner's range for it.",
         "yearBeforeCorrection": "~3552 (inferred, not a story date)",
-        "yearFrom": 1552,
-        "yearTo": 3552,
+        "yearFrom": 3363,
+        "yearTo": 4063,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+        "unknownLocationProxy": false,
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -2951,12 +2953,31 @@
           "v2.datePrecision",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "year",
+          "yearLabel",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 39,
         "timelineIndex": 9,
         "btId": "BT-004594",
@@ -2965,9 +2986,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 39,
       "storyId": "DW-03473"
@@ -4216,7 +4235,7 @@
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: evenly spaced between 3363 and 4063 in release/series order (old order kept; no other dating information)",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2888 CE to 4888 CE, assumed: placed by an earlier owner ruling.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page The Twilight Enclave (audio story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed.",
+        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page The Twilight Enclave (audio story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, The Twilight Enclave: the Time War, with no place listed; still unknown.",
         "dateRating": "low",
         "corrected": [
           "year",
@@ -4229,7 +4248,8 @@
           "dateConfidence",
           "flags",
           "v2.dateRating",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
