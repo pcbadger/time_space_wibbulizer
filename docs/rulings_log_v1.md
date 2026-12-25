@@ -299,3 +299,7 @@ Tricky Dicky and Apply Within add nothing: both retired, IDs reserved. Three Mon
 ## 25 December 2026, 16:21: Children in Need 2003
 
 Some Doctors play The Weakest Link, so it goes on the Game Station, five years before the Ninth Doctor arrives in Bad Wolf: 200,095. Place and date are assumed. Script: `docs/research/children_in_need_2003_v1.py`.
+
+## 25 December 2026, 16:29: Happy Families
+
+December 1993, central London: the television studio. Script: `docs/research/happy_families_v1.py`.
