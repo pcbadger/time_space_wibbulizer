@@ -203,3 +203,11 @@ The 121 "no setting" entries were judged one title at a time; those with no evid
 ## 25 December 2026: second review of PR 180
 
 Radio Times, Introducing Doctor Who: Redacted and the court in Doctor Who and the Adaptation of Death go to unknown. Script: `docs/research/no_setting_review_2_v1.py`.
+
+## 25 December 2026, 08:56: repeated scenes
+
+The 52 second copies are retired: one appearance had come in from two source lists. The Fifth and Sixth Doctors are added to Waiting for Gadot. "Four Doctors" (comic) and "The Four Doctors" are different stories. Script: `docs/research/repeated_scenes_v1.py`.
+
+## 25 December 2026, 09:23: Nine Minutes Past Four
+
+Later only if the story mentions the Time War. It does not (full story read on doctorwho.tv), so 1912.5 stays, from the rule for stories set in the TARDIS. The value not used, about 4043, came from the 16 December placing of Ninth Doctor Time War stories.
