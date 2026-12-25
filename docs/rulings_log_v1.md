@@ -321,6 +321,6 @@ The Seventh Doctor advert: a beach on Earth, 1989. Script: `docs/research/radio_
 - Who Is The Master?: Missy broadcasts to the Twelfth Doctor's TARDIS; he is out. The same entry, moved from the Tenth Doctor.
 - Retired: The Ultimate Challenge (it is Search Out Space), Time Lord Style (two entries), We're Recruiting... (features), Fear is a Superpower (a scene from Death in Heaven); at 17:44, The TARDIS is landing just in time for Christmas! (an advert with nothing new).
 - 17:41, The Lesson of the Unholy Water: the same place as The Rebel Flesh and The Almost People, St John's Monastery island.
-- 17:54, The Story of Aladdin: the Crackerjack pantomime of 24 December 1974, with Terry Walsh as the Third Doctor. Borderline canon, but allowed: a BBC production with the regular stunt double. Aladdin's cave.
+- 17:54, The Story of Aladdin: the Crackerjack pantomime of 24 December 1974, with Terry Walsh as the Third Doctor. Borderline canon, but allowed: a BBC production with the regular stunt double. At 18:02: the setting is the pantomime itself, BBC Television Centre, London, 1974, on a Friday, not Aladdin's cave. The broadcast date was a Tuesday.
 
 Script: `docs/research/adverts_and_webcasts_v1.py`.

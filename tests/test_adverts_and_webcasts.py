@@ -17,5 +17,5 @@ check("it is the same beat: beat and story IDs kept, active", w[0]["v2"]["btId"]
 G = {"BT-003694": "BT-003693", "BT-004868": None, "BT-004869": None, "BT-006375": "BT-006211", "BT-006776": None, "BT-006771": None}
 check("six entries retired, IDs reserved, and any entry that holds the story is there", all(t not in B and ID[t]["status"].startswith("retired") and (k is None or k in B) for t, k in G.items()))
 u = B["BT-005890"]; check("The Lesson of the Unholy Water: the monastery island of The Rebel Flesh and The Almost People (17:41)", "St John's Monastery island" in u["location"] and u["y"] == B["BT-005769"]["y"] == B["BT-005770"]["y"] and u["year"] == 1617 and u["v2"]["placeRating"] == "medium" and "place-assumed" not in u["flags"])
-a = B["BT-001837"]; check("The Story of Aladdin: Aladdin's cave, with the place and range of The Nobility of Faith, the date marked assumed (17:54)", s("BT-001837") == ("Aladdin's cave, Earth", "medium", "low") and (a["y"], a["year"]) == (B["BT-002077"]["y"], B["BT-002077"]["year"]) and "date-assumed" in a["flags"])
+a = B["BT-001837"]; check("The Story of Aladdin: the pantomime at BBC Television Centre, 1974, a Friday (18:02)", s("BT-001837") == ("BBC Television Centre, London", "medium", "medium") and 1 <= a["y"] < 2 and a["yearLabel"] == "1974 CE (a Friday)" and "date-assumed" not in a["flags"])
 sys.exit(1 if fails else 0)
