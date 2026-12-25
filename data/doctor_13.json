@@ -17811,7 +17811,7 @@
       "id": "row1434",
       "era": "Audio",
       "title": "Introducing Doctor Who: Redacted",
-      "location": "No setting (promo)",
+      "location": "Unknown location (assumed: drawn in the Vortex)",
       "year": 2029.0,
       "yearLabel": "1029 to 3029 (midpoint)",
       "y": -3.73,
@@ -17823,8 +17823,7 @@
       "flags": [
         "audio",
         "transit-default-unverified",
-        "date-assumed",
-        "no-setting"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Thirteenth Doctor #180",
@@ -17835,19 +17834,20 @@
         "sourceIds": [
           "row1434"
         ],
-        "locationStatus": "ruling",
-        "locationSource": "Stand-in places (The Dude, 25 Dec 2026, 07:46): no-setting review: its wiki page: the Doctor's voice in a transmission, no place given",
+        "locationStatus": "inferred",
+        "locationSource": "Stand-in places (The Dude, 25 Dec 2026, 07:46): second review: a transmission; where the Doctor sends it from is not given",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1029 CE to 3029 CE, assumed: after The Reality War.",
-        "placeRating": "low",
-        "placeRatingReview": "25 Dec 2026: no setting; its wiki page: the Doctor's voice in a transmission, no place given.",
+        "placeRating": "none",
+        "placeRatingReview": "25 Dec 2026: a transmission; where the Doctor sends it from is not given; unknown.",
         "locationBeforeCorrection": "Unknown location (assumed: drawn in the Vortex)",
         "yearBeforeCorrection": "~7870 (inferred, not a story date)",
         "yearFrom": 1029,
         "yearTo": 3029,
         "datePrecision": "range",
+        "unknownLocationProxy": false,
         "corrected": [
           "v2.dateRating",
           "v2.dateRatingReview",
@@ -17882,11 +17882,20 @@
           "v2.placeRatingReview",
           "location",
           "v2.placeRatingReview",
-          "v2.locationSource"
+          "v2.locationSource",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.locationStatus",
+          "v2.unknownLocationProxy",
+          "v2.locationSource",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
-        "placement": "deliberate",
+        "placement": "default",
         "timelineBase": 219,
         "timelineIndex": 14,
         "btId": "BT-006678",

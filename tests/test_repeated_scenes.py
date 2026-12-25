@@ -14,4 +14,6 @@ check("Four Doctors (comic) and The Four Doctors (audio) are two stories", {b["s
 check("the Tenth and Eleventh Doctors keep their Marinus scenes in Four Doctors", {b["doctor"] for b in B.values() if b["title"] == "Four Doctors" and b["location"] == "Marinus"} == {"10th Doctor", "11th Doctor"})
 G = [b for b in B.values() if b["title"] == "Waiting for Gadot"]
 check("Waiting for Gadot has the Third, Fourth, Fifth and Sixth Doctors once each", sorted(b["doctor"] for b in G) == ["3rd Doctor", "4th Doctor", "5th Doctor", "6th Doctor"] and len({b["storyId"] for b in G}) == 1)
+L = list(csv.reader(open(os.path.join(ROOT, "docs", "research", "story_evidence_ledger_v1.csv"), encoding="utf-8-sig", newline="")))
+check("the evidence ledger holds seven-column rows only, no merge leftovers", {len(r) for r in L} == {7})
 sys.exit(1 if fails else 0)
