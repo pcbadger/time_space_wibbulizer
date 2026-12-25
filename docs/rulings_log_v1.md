@@ -336,3 +336,7 @@ The Highwayman (Untitled 0020), The Prisoner Paradox (The Prison Paradox), Time 
 ## 25 December 2026, 19:00: carry on with the short stories
 
 The Dude asked for the next batch, starting with Ten Days of Christmas. Script: `docs/research/ten_days_of_christmas_v1.py`.
+
+## 25 December 2026, 20:48: Perfect Timing, both books
+
+The Dude sent both Perfect Timing books. Nine of the ten Perfect Timing stories in the catalogue were read in full; Time Ruins is in neither book. The texts are private and not committed. Script: `docs/research/perfect_timing_texts_v1.py`.

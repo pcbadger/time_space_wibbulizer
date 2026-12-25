@@ -56,9 +56,9 @@ why = {r["beat id"]: r["reason"] for r in csv.DictReader(open(os.path.join(ROOT,
 bts = {b["v2"]["btId"] for b in B.values()}
 check("the four wrong-Doctor copies stay retired in the registry and name the surviving beat", all(i not in B and ids[i]["status"].startswith("retired") and k in why[i] and k in bts for i, k in DROP.items()))
 F0 = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "drafted_places_v1.csv"), encoding="utf-8")))
-F = [r for r in F0 if r["beat id"] not in RETIRED and not (r["beat id"] in B and B[r["beat id"]]["v2"].get("mentionedIn"))]   # retired, or since recorded as an unseen event
+F = [r for r in F0 if r["beat id"] not in RETIRED and not (r["beat id"] in B and B[r["beat id"]]["v2"].get("mentionedIn")) and r["beat id"] != "V2-SECOND-0009"]   # Venusian Sunset has been read since (tests/test_perfect_timing.py); retired, or since recorded as an unseen event
 bad = [r["beat id"] for r in F if r["beat id"] not in B or B[r["beat id"]]["v2"].get("placeRating") != "low" or B[r["beat id"]]["location"] != r["place"] or (int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])) or ("place-assumed" in B[r["beat id"]]["flags"]) != (r["rule"] != "ruled")]
-check("the 127 places for cameos and real stories are in the data, low, flagged and in their band", len(F0) == 127 and len(F) == 117 and not bad, (len(F), bad[:5]))
+check("the 127 places for cameos and real stories are in the data, low, flagged and in their band", len(F0) == 127 and len(F) == 116 and not bad, (len(F), bad[:5]))
 AD = {r["beat id"]: r for r in R}
 bad = [r["beat id"] for r in F if r["year from"] and (r["beat id"] not in AD and "date-assumed" not in B[r["beat id"]]["flags"] or not float(r["year from"]) <= B[r["beat id"]]["year"] <= float(r["year to"]))]
 check("only assumed dates follow a new place, and they plot in their range", not bad, bad[:5])
