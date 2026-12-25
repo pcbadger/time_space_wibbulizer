@@ -267,3 +267,7 @@ Twenty more entries are placed from TARDIS Guide, TARDIS.wiki and every Tardis W
 ## 25 December 2026, 13:59: Zygon and the Tenth Doctor
 
 Only a scene from The Day of the Doctor: BT-005463 is retired, ID reserved.
+
+## 25 December 2026, 14:03: Zygon
+
+The same for the Twelfth Doctor webcast Zygon, a scene from The Zygon Invasion: BT-006343 is retired, ID reserved.
