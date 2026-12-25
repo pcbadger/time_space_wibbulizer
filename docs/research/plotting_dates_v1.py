@@ -6,7 +6,7 @@ X = [b for b in B if "plotting placeholder" in (b.get("yearLabel") or "")]; asse
 rows, led, out = [], [], []
 for b in X:
     lab = b["yearLabel"]; kind = "in the TARDIS" if "entirely in the TARDIS" in lab else "in a dream" if "in a dream" in lab else "outside time and space"; assert kind != "outside time and space" or kind in lab
-    how = "between two neighbouring stories" if "interpolated between" in lab else "from the next story" if "next story" in lab else "from the previous story"
+    how = "between two neighbouring stories" if "interpolated between" in lab else "from the next story" if "date of the next story" in lab else "from the previous story"; assert how != "from the previous story" or "date of the previous story" in lab
     note = "25 Dec 2026: assumed, not evidence. The story is set %s, so its date is taken %s only to plot it." % (kind, how); old = b["v2"].get("dateRatingReview"); note += " " + old if old else ""
     fl = [x for x in b.get("flags") or [] if x not in ("year-placeholder", "date-assumed")] + ["date-assumed"]
     for k, v in (("v2.dateRating", "low"), ("dateConfidence", "low"), ("v2.dateRatingReview", note), ("flags", fl)): rows.append([b["id"], k, json.dumps(v, ensure_ascii=False), TAG])
