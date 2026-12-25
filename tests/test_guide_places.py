@@ -9,6 +9,7 @@ WANT = {"BT-006291": ("A doll factory, England", "medium", 1970, 1999, "range"),
 bad = [t for t, (p, r, a, z, pr) in WANT.items() if (B[t]["location"], B[t]["v2"]["placeRating"], B[t]["v2"].get("yearFrom"), B[t]["v2"].get("yearTo")) != (p, r, a, z) or (pr and B[t]["v2"]["datePrecision"] != pr) or B[t]["v2"].get("unknownLocationProxy") or "read by page reader" not in B[t]["v2"]["placeRatingReview"] or "tardis." not in B[t]["v2"]["placeRatingReview"]]
 check("thirteen entries: place, rating, exact date range, precision, and the page address", not bad, bad)
 check("only The Hartlewick Horror gets a sourced year; every other date is low and marked assumed", (B["BT-002558"]["year"], B["BT-002558"]["v2"]["dateRating"]) == (1923.5, "medium") and all(B[t]["v2"]["dateRating"] == "low" and "date-assumed" in B[t]["flags"] for t in WANT if t != "BT-002558"))
+check("only The Prints of Denmark has an assumed place, and it is flagged", [t for t in WANT if "place-assumed" in B[t]["flags"]] == ["BT-001117"])
 rd = lambda f, k: {x[k]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", f), encoding="utf-8-sig"))}
 CW, ID = rd("beat_story_crosswalk_v1.csv", "beat id (new)"), rd("beat_ids_v1.csv", "beat id")
 NEW = {"BT-007670": ("BT-004914", "A besieged white castle, beyond a tear in space and time", "medium", "doctor_10.json", 3052, 5052, "Rose Tyler"), "BT-007671": ("BT-005572", "SS Lucy Gray, evacuation ship", "low", "doctor_11.json", 1254, 3254, "Amy Pond")}

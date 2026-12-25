@@ -25,10 +25,11 @@ P = {
  "BT-001117": ("London", 1.44, "low", (1600.5, "1599 to 1602 (midpoint)", 1599, 1602, "range", "low"), True, G + "The Prints of Denmark: Richard Burbage is in it, and a review there mentions the premiere of Hamlet. London and the years are assumed from that"),
  "BT-006550": ("London", 1.44, "medium", (2019.5, "~2019 CE (21st century; its release year is assumed)", None, None, "approximate", "low"), True, T + "The Edge of Time (video game): opens in a London laundrette in the 21st century; plotted at 2019, its release year")}
 rows, led, res = [], [], {}
+ASSUMED_PLACE = {"BT-001117"}   # London follows from the Hamlet premiere; no page lists it
 for t, (p, y, pr, d, ad, why) in P.items():
     why = link(why)
     b = B[t]; v = {"location": p, "y": y, "locationConfidence": pr, "v2.placeRating": pr, "v2.placeRatingReview": (b["v2"].get("placeRatingReview") or "") + " 25 Dec 2026: %s." % why, "v2.locationSource": why, "v2.locationStatus": "researched: one outside page", "v2.locationBeforeCorrection": b["location"], "v2.unknownLocationProxy": False}
-    fl = [x for x in b["flags"] if x not in ("placeholder-location", "location-unknown", "place-assumed")]
+    fl = [x for x in b["flags"] if x not in ("placeholder-location", "location-unknown", "place-assumed")] + (["place-assumed"] if t in ASSUMED_PLACE else [])
     if d:
         fl = [x for x in fl if x not in ("date-assumed", "year-unknown", "year-placeholder")] + (["date-assumed"] if ad else [])
         v.update({"year": d[0], "yearLabel": d[1], "v2.yearFrom": d[2], "v2.yearTo": d[3], "v2.datePrecision": d[4], "v2.dateRating": d[5], "dateConfidence": d[5], "v2.dateStatus": "interpolated" if ad else "researched: one outside page", "v2.dateSource": why, "v2.dateRatingReview": "25 Dec 2026: %s%s." % ("assumed. " if ad else "", why)}); led.append([b["title"], b["id"], "date", b["yearLabel"], d[1], TAG, "applied: " + why])
