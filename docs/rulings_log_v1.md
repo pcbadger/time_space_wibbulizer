@@ -315,10 +315,11 @@ The Seventh Doctor advert: a beach on Earth, 1989. Script: `docs/research/radio_
 ## 25 December 2026, 17:11: adverts and webcasts
 
 - On Through the 80's!: Australia, 1980, the Fourth Doctor and Romana II.
-- The Final Battle: an older Leela outside the Capitol, late in the Time War, no Doctor. The Tardis Wiki has the Fourth Doctor in a short closing scene, so it stays under him. Confirmed by The Dude, 17:35: the wiki is right.
+- The Final Battle: an older Leela outside the Capitol, late in the Time War, no Doctor. The Tardis Wiki has the Fourth Doctor in a short closing scene, so that scene is its own beat under him. Confirmed by The Dude, 17:35: the wiki is right.
 - The Eleventh Doctor Returns: entirely in the TARDIS, possibly after The House of Masks.
 - The Passenger (the trailer): England in the 2020s, an older Tegan, no Doctor.
-- Who Is The Master?: Missy broadcasts to the Twelfth Doctor's TARDIS; he is out.
-- Retired: The Ultimate Challenge (it is Search Out Space), Time Lord Style (two entries), We're Recruiting... (features), Fear is a Superpower (a scene from Death in Heaven).
+- Who Is The Master?: Missy broadcasts to the Twelfth Doctor's TARDIS; he is out. The same entry, moved from the Tenth Doctor.
+- Retired: The Ultimate Challenge (it is Search Out Space), Time Lord Style (two entries), We're Recruiting... (features), Fear is a Superpower (a scene from Death in Heaven); at 17:44, The TARDIS is landing just in time for Christmas! (an advert with nothing new).
+- 17:41, The Lesson of the Unholy Water: the same place as The Rebel Flesh and The Almost People, St John's Monastery island.
 
 Script: `docs/research/adverts_and_webcasts_v1.py`.
