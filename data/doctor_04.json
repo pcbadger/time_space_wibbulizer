@@ -12055,13 +12055,13 @@
       "category": "short",
       "doctor": "4th Doctor",
       "locationConfidence": "unrated",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "short",
         "transit-default-unverified",
         "placeholder-location",
-        "year-placeholder",
-        "lead-v17"
+        "lead-v17",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #163",
@@ -12079,9 +12079,15 @@
         "notes": "wiki page \"Eternity (short story)\" (Tardis-categories-20261214101510.xml rev 3788612); infobox doctor: Fourth Doctor",
         "placeRating": "low",
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): Eternity (short story)); nine weeks pass inside the TARDIS; the jungle planet comes only at the end. The stored value is supported and was not changed.",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set outside time and space, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: Eternity (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3788612; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -12096,9 +12102,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Sarah Jane Smith",
       "mainlineOrder": 168,
@@ -15088,10 +15092,10 @@
       "category": "novel",
       "doctor": "4th Doctor",
       "locationConfidence": "low",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "novel",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #211",
@@ -15111,6 +15115,8 @@
         "locationBeforeCorrection": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (setting field); one source family (rated low); the stored value was an inferred placeholder; the wiki gives the setting \"Memory TARDIS\"; applied under the owner rulings (wiki is better than placeholder, 19:47; century/planet/parallel rulings, 20:28 and 20:29): vortex and dimensions band -3 (TARDIS-only setting); rated low (one source family); the stored value was replaced. The placeholder place \"Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)\" is replaced by \"Memory TARDIS (Tardis Wiki setting)\" (kept in v2.locationBeforeCorrection); y -3.48 from the gazetteer. Step: The Dude (owner ruling, 19:47 and 20:28).",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken between two neighbouring stories only to plot it.",
         "corrected": [
           "location",
           "y",
@@ -15120,6 +15126,10 @@
           "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview",
+          "flags",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
           "flags"
         ],
         "sceneAnalysis": "story level (scene not located)",
@@ -15135,9 +15145,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 213,
       "storyId": "DW-01271"
@@ -15266,9 +15274,10 @@
       "year": 1980.4,
       "yearLabel": "1980.4 (set in a dream: date of the previous story, The Ghosts of N-Space (Decalog 3 Short); Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
-        "short"
+        "short",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #218",
@@ -15285,6 +15294,8 @@
         "placeRating": "low",
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): Master of the Blackhole (short story)); Everything happens aboard the TARDIS and the story is classed as a dream. The placeholder was replaced.",
         "locationBeforeCorrection": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in a dream, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "v2.placeRating",
           "v2.placeRatingReview",
@@ -15294,7 +15305,11 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -15308,9 +15323,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 216,
       "storyId": "DW-01274"
@@ -20946,12 +20959,12 @@
       "category": "audio",
       "doctor": "4th Doctor",
       "locationConfidence": "unrated",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "audio",
         "transit-default-unverified",
-        "year-placeholder",
-        "owner-list"
+        "owner-list",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #308",
@@ -20969,9 +20982,15 @@
         "notes": "wiki page \"The Abandoned (audio story)\" (Tardis-20261214093520.xml rev 3859223); infobox doctor: Fourth Doctor",
         "placeRating": "low",
         "placeRatingReview": "22 Dec 2026: looked at TARDIS.wiki (setting page read 22 Dec 2026) (rated low); hand reading: TARDIS.wiki (read 23 Dec 2026) The Abandoned: main setting the Doctor's TARDIS, no year; the stored \"Vortex\" is consistent but less specific; the stored value was not changed. Step: triage 1 (wikis).",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: The Abandoned (audio story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-20261214093520.xml rev 3859223; match: doctor+title+media",
         "sceneAnalysis": "whole story",
@@ -20987,9 +21006,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Leela",
       "monsters": "Time Lords",
@@ -30701,9 +30718,10 @@
       "year": 2962,
       "yearLabel": "2962 (set entirely in the TARDIS: date of the previous story, City of the Damned (DWM), neighbours not in date order; Tardis Wiki category; plotting placeholder)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
-        "mini"
+        "mini",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #442",
@@ -30719,8 +30737,14 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Doctors Assemble! (webcast)\" (Tardis-categories-20261214131056-part01.xml rev 3744114); infobox doctor: Fourth Doctor; provisional: medium differs (row is TV, page is unknown); same work not confirmed",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "category",
+          "flags",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
           "flags"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
@@ -30737,8 +30761,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -36702,12 +36724,12 @@
       "category": "short",
       "doctor": "4th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "short",
         "transit-default-unverified",
         "placeholder-location",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #540",
@@ -36724,6 +36746,14 @@
         "dateSource": "fan wiki | listing: The Lying Old Witch in the Wardrobe (short story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214101510.xml rev 3822154; match: doctor+title+media",
         "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
         "notes": "wiki page \"The Lying Old Witch in the Wardrobe (short story)\" (Tardis-categories-20261214101510.xml rev 3822154); infobox doctor: Fourth Doctor; wiki page \"The Lying Old Witch in the Wardrobe (short story)\" (Tardis-categories-20261214101510.xml rev 3822154); infobox doctor: Fourth Doctor",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
+        "corrected": [
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
+        ],
         "pass2Cast": "fan wiki | listing: The Lying Old Witch in the Wardrobe (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3822154; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: The Lying Old Witch in the Wardrobe (short story); text: none",
@@ -36739,8 +36769,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -39855,12 +39883,12 @@
       "category": "short",
       "doctor": "4th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "short",
         "transit-default-unverified",
         "placeholder-location",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #582",
@@ -39877,6 +39905,14 @@
         "dateSource": "fan wiki | listing: Punting (short story) (wiki dump) | level 4 | category tag ['out']; Tardis-categories-20261214101510.xml rev 3645956; match: doctor+title+media",
         "bandBasis": "same place as 107 sourced beat(s) already placed (median y of the main band; 104 of 107 in that band)",
         "notes": "wiki page \"Punting (short story)\" (Tardis-categories-20261214101510.xml rev 3645956); infobox doctor: Fourth Doctor; wiki page \"Punting (short story)\" (Tardis-categories-20261214101510.xml rev 3645956); infobox doctor: Fourth Doctor",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set outside time and space, so its date is taken from the previous story only to plot it.",
+        "corrected": [
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
+        ],
         "pass2Cast": "fan wiki | listing: Punting (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3645956; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -39891,8 +39927,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -42663,9 +42697,10 @@
       "year": 3890,
       "yearLabel": "3890 (set outside time and space: date of the previous story, The Well-Mannered War; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "low",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
-        "novel"
+        "novel",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #615",
@@ -42682,6 +42717,8 @@
         "locationBeforeCorrection": "Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (setting field); one source family (rated low); the stored value was an inferred placeholder; the wiki gives the setting \"The Doctor's TARDIS, outside the Universe\"; applied under the owner rulings (wiki is better than placeholder, 19:47; century/planet/parallel rulings, 20:28 and 20:29): vortex and dimensions band -3 (TARDIS-only setting); rated low (one source family); the stored value was replaced. The placeholder place \"Unknown location (inferred: 4th Doctor's typical placement, in the Vortex)\" is replaced by \"The Doctor's TARDIS, outside the Universe (Tardis Wiki setting)\" (kept in v2.locationBeforeCorrection); y -3.88 from the gazetteer. Step: The Dude (owner ruling, 19:47 and 20:28).",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set outside time and space, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "location",
           "y",
@@ -42691,6 +42728,10 @@
           "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview",
+          "flags",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
           "flags"
         ],
         "pass2Cast": "fan wiki | listing: Playing with Toys (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3833483; match: doctor+title+media",
@@ -42706,9 +42747,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Romana I; Romana II",
       "mainlineOrder": 600,
@@ -46542,12 +46581,12 @@
       "category": "comic",
       "doctor": "4th Doctor",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "comic",
         "transit-default-unverified",
         "placeholder-location",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #685",
@@ -46565,6 +46604,14 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Party Animals (comic story)\" (Tardis-categories-20261214100958.xml rev 3841531); infobox doctor: Seventh Doctor; provisional: page is for a different Doctor than this row (same title and media)",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set outside time and space, so its date is taken from the previous story only to plot it.",
+        "corrected": [
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
+        ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
@@ -46579,8 +46626,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
@@ -49378,12 +49423,12 @@
       "category": "short",
       "doctor": "4th Doctor",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "short",
         "transit-default-unverified",
         "placeholder-location",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Fourth Doctor #733",
@@ -49401,6 +49446,14 @@
         "notes": "location matched from another Doctor's beat of a multi-Doctor story; low confidence; date matched from another Doctor's beat of a multi-Doctor story; low confidence; wiki page \"Conundrum (short story)\" (Tardis-categories-20261214101510.xml rev 3822406); infobox doctor: Fourth Doctor",
         "lowConfidence": true,
         "multiDoctorStory": true,
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
+        "corrected": [
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
+        ],
         "pass2Cast": "fan wiki | listing: Conundrum (short story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214101510.xml rev 3822406; match: doctor+title+media",
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Conundrum (short story); text: same Doctor and medium",
@@ -49417,8 +49470,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },

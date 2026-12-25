@@ -211,3 +211,7 @@ The 52 second copies are retired: one appearance had come in from two source lis
 ## 25 December 2026, 09:23: Nine Minutes Past Four
 
 Later only if the story mentions the Time War. It does not (full story read on doctorwho.tv), so 1912.5 stays, from the rule for stories set in the TARDIS. The value not used, about 4043, came from the 16 December placing of Ninth Doctor Time War stories.
+
+## 25 December 2026, 09:45: plotting dates
+
+63 dates borrowed from a neighbouring story, only so the entry can be plotted, go from medium to low and are marked assumed. The years do not change. Script: `docs/research/plotting_dates_v1.py`.
