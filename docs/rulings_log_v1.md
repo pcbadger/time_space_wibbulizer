@@ -195,3 +195,7 @@ Time's Assassin is one entry (BT-002289), Tesseract is one entry (BT-005408), an
 ## 25 December 2026, 08:02: The False Guardian
 
 One entry, BT-002285 in the 41st century; BT-002286 is retired. Script: `docs/research/false_guardian_v1.py`.
+
+## 25 December 2026: review of PR 180
+
+The 121 "no setting" entries were judged one title at a time; those with no evidence went back to unknown. Script: `docs/research/no_setting_review_v1.py`.
