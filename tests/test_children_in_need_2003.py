@@ -12,4 +12,6 @@ h = B["BT-001811"]
 check("Happy Families: a studio in central London, December 1993 (The Dude, 16:29)", (h["location"], h["year"], h["yearLabel"], h["v2"]["placeRating"], h["v2"]["dateRating"]) == ("A television studio, central London", 1993.92, "December 1993 CE", "medium", "medium") and not {"date-assumed", "place-assumed"} & set(h["flags"]))
 z = B["BT-001519"]
 check("The Appliance of Science: Planet Zanussi, 1981 (The Dude, 16:35)", (z["location"], z["yearLabel"], z["v2"]["placeRating"], z["v2"]["dateRating"]) == ("Planet Zanussi", "1981 CE", "medium", "medium"))
+z = B["BT-003622"]
+check("Radio Times: a beach on Earth, 1989 (The Dude, 16:40)", (z["location"], z["yearLabel"], z["v2"]["placeRating"], z["v2"]["dateRating"]) == ("A beach, Earth", "1989 CE", "medium", "medium"))
 sys.exit(1 if fails else 0)

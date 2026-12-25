@@ -307,3 +307,7 @@ December 1993, central London: the television studio. Script: `docs/research/hap
 ## 25 December 2026, 16:35: The Appliance of Science
 
 The planet Zanussi, a world of sentient washing machines, 1981. Script: `docs/research/appliance_of_science_v1.py`.
+
+## 25 December 2026, 16:40: Radio Times
+
+The Seventh Doctor advert: a beach on Earth, 1989. Script: `docs/research/radio_times_v1.py`.
