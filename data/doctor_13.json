@@ -11137,8 +11137,8 @@
         "sourceIds": [
           "295b5"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat 295b5",
+        "locationStatus": "researched",
+        "locationSource": "Written places (The Dude, 24 Dec 2026, 22:22): Tardis Wiki: Sheffield is in the setting",
         "dateStatus": "existing",
         "dateSource": "JSON beat 295b5",
         "masterRow": "Thirteenth Doctor #105",
@@ -11147,13 +11147,20 @@
         "dateRating": "medium",
         "dateRatingReview": "22 Dec 2026: looked at TARDIS.wiki (one source family, so medium is the most it can give); Spyfall (TV story) states 2020, as in our stored label; the stored value was not changed. Step: sweep.",
         "media": "TV",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: checked. Tardis Wiki: Sheffield is in the setting.",
         "corrected": [
           "y",
           "title",
           "v2.sceneLabel",
           "v2.dateRating",
           "v2.dateRatingReview",
-          "v2.media"
+          "v2.media",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -11168,9 +11175,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 126,
       "storyId": "DW-05195"
@@ -17427,14 +17432,16 @@
         "sourceIds": [
           "MD-13-RW"
         ],
-        "locationStatus": "existing",
-        "locationSource": "JSON beat MD-13-RW",
+        "locationStatus": "researched",
+        "locationSource": "Written places (The Dude, 24 Dec 2026, 22:22): Tardis Wiki: she meets the Fifteenth Doctor in his TARDIS",
         "dateStatus": "existing",
         "dateSource": "JSON beat MD-13-RW",
         "mergedFootnoteFrom": "The Reality War (Fifteenth Doctor's TARDIS — Time Schism)",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 1025 CE to 3025 CE, assumed: the stored year is a real one, nothing better found.",
         "castMergedFrom": "BT-006670",
+        "placeRating": "medium",
+        "placeRatingReview": "24 Dec 2026: checked. Tardis Wiki: she meets the Fifteenth Doctor in his TARDIS.",
         "corrected": [
           "title",
           "v2.media",
@@ -17444,7 +17451,12 @@
           "v2.dateRating",
           "v2.dateRatingReview",
           "foes",
-          "v2.castMergedFrom"
+          "v2.castMergedFrom",
+          "v2.locationStatus",
+          "v2.locationSource",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "year",
@@ -17464,9 +17476,7 @@
         "classSources": {
           "divergentTimeline": "derived (inherited): another beat of the story is on a branch",
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "unknown",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'unrated' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "foes": "The Rani",
       "mainlineOrder": 216,
