@@ -263,3 +263,7 @@ Hidden Mysteries is the later name of the game launched as An Unlikely Heist. Th
 ## 25 December 2026, 13:53: a fourth batch
 
 Twenty more entries are placed from TARDIS Guide, TARDIS.wiki and every Tardis Wiki page that mentions the story. Three use the earlier guidance that the Doctor's own TARDIS is a fair low-confidence inference. Settings described without a name are called "not named" and flagged. Script: `docs/research/guide_places_3_v1.py`.
+
+## 25 December 2026, 13:59: Zygon and the Tenth Doctor
+
+Only a scene from The Day of the Doctor: BT-005463 is retired, ID reserved.

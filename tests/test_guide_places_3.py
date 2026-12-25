@@ -30,6 +30,7 @@ bad = [t for t, w in WANT.items() if (B[t]["location"], B[t]["v2"]["placeRating"
 check("twenty entries: place, rating, date range and assumed flag", len(WANT) == 20 and not bad, bad)
 rd = lambda f, k: {x[k]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", f), encoding="utf-8-sig"))}
 CW, ID = rd("beat_story_crosswalk_v1.csv", "beat id (new)"), rd("beat_ids_v1.csv", "beat id"); n = B["BT-007677"]
-check("Lost Amongst the Stars: the Nautilus is a second scene of the same story and year", (n["location"], n["year"], n["storyId"]) == ("The Nautilus, spaceship", 5482, B["BT-004247"]["storyId"]) and CW["BT-007677"]["story id"] == ID["BT-007677"]["story id"] == n["storyId"] and n["v2"]["castRating"] == "low")
+check("Lost Amongst the Stars: the Nautilus is a second scene of the same story and year", (n["location"], n["year"], n["storyId"]) == ("The Nautilus, spaceship", B["BT-004247"]["year"], B["BT-004247"]["storyId"]) and CW["BT-007677"]["story id"] == ID["BT-007677"]["story id"] == n["storyId"] and n["v2"]["castRating"] == "low")
 check("ten looked up and still unknown, with what was found on file", all(B[t]["v2"]["placeRating"] == "none" and "still unknown" in B[t]["v2"]["placeRatingReview"] for t in ("BT-003662", "BT-002913", "BT-005141", "BT-005112", "BT-007185", "BT-004919", "BT-005036", "BT-004946", "BT-005997", "BT-003086")))
+check("Zygon and the Tenth Doctor is retired as a scene from The Day of the Doctor, ID reserved", "BT-005463" not in B and ID["BT-005463"]["status"].startswith("retired") and B["BT-000785"]["title"] == "The Day of the Doctor")
 sys.exit(1 if fails else 0)
