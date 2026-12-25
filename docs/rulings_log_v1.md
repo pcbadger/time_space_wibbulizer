@@ -344,3 +344,7 @@ The Dude sent both Perfect Timing books. Nine of the ten Perfect Timing stories 
 ## 25 December 2026, 20:58: three Thirteenth Doctor books
 
 The Dude sent Ghost Town, Paper Moon, At Childhood's End, The Church on Ruby Road and Nine Lives. The first three correct our entries (`docs/research/thirteenth_doctor_books_v1.py`). The Church on Ruby Road agrees with ours. Nine Lives is an unofficial Shalka Doctor anthology and none of its stories are in the catalogue. The texts are private and not committed.
+
+## 25 December 2026, 21:16 and 21:19: mistyped titles
+
+The Dude found that Freedom of Death is Freedom or Death. A check of the other placeless entries for near-miss titles found two more doubles. He approved dropping all three: BT-005402 (Freedom of Death, held by BT-005374), BT-003226 (To Cut a Blade of Glass, held by BT-003209) and BT-002229 (The War of Words, held by BT-002485). Take a Bow is retitled Take a Bow (Tie). Momento Mori (BT-006490) and Moment Mori (BT-006486) may be one story; no source confirms it, so both stay.
