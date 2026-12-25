@@ -17,7 +17,7 @@ check("Infamous Moments: eight scenes, each with its Doctor, file, place and yea
 check("all eight are one story, with every date low and marked assumed", len({B[t]["storyId"] for t in WANT}) == 1 and all(B[t]["title"] == "Doctor Who's Infamous Moments in History" and B[t]["storyId"] == CW[t]["story id"] == ID[t]["story id"] and B[t]["v2"]["dateRating"] == "low" and "date-assumed" in B[t]["flags"] for t in WANT))
 check("Adric is with the Fifth Doctor and Ace with the Seventh", (B["BT-007685"]["friends"], B["BT-007687"]["friends"]) == ("Adric", "Ace"))
 g = lambda t: (B[t]["location"], B[t]["year"], B[t]["v2"]["placeRating"], B[t]["v2"]["dateRating"])
-check("The Lesson of the Unholy Water (15:26)", g("BT-005890") == ("The Well of the Mother's Tears, a monastery in England", 1617.0, "medium", "medium") and "place-assumed" in B["BT-005890"]["flags"])
+check("The Lesson of the Unholy Water (15:26)", g("BT-005890") == ("England — St John's Monastery island, the Well of the Mother's Tears", 1617.0, "medium", "medium"))   # place confirmed by The Dude, 17:41
 check("Tricky Dicky and Apply Within are dropped, IDs reserved (16:13)", all(t not in B and ID[t]["status"].startswith("retired") for t in ("BT-005926", "BT-005921")))
 D11 = [b["v2"]["btId"] for b in json.load(open(os.path.join(ROOT, "data", "doctor_11.json"), encoding="utf-8"))["beats"]]
 check("Three Months, Three Companions.: Area 51, 1969, just before Day of the Moon", g("BT-005924") == ("Area 51, Nevada", 1969.4, "medium", "medium") and D11.index("BT-005924") + 1 == D11.index("BT-005736"))
