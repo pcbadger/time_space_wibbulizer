@@ -251,3 +251,7 @@ The Dude is filling the sheet from the wikis and TARDIS Guide. His four new note
 ## 25 December 2026, 12:33: the misspelled Dorium Maldovar, and a second batch
 
 Bring Me the Head of Dorium Moldovar (BT-006426) is a mistyped copy of Bring Me the Head of Dorium Maldovar (BT-006361): retired, ID reserved. A second batch looked up on the wikis and TARDIS Guide is applied by the same script.
+
+## 25 December 2026, 12:41: a third batch
+
+The Dude asked for another batch. Fifteen stories are placed from TARDIS.wiki pages and from what the Doctors' biography pages in the Tardis Wiki say happens in each story. Where a page describes a setting without naming the world, the world is assumed and flagged. Script: `docs/research/guide_places_2_v1.py`.
