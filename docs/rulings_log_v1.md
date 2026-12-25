@@ -259,3 +259,7 @@ The Dude asked for another batch. Fifteen stories are placed from TARDIS.wiki pa
 ## 25 December 2026, 12:55: Hidden Mysteries
 
 Hidden Mysteries is the later name of the game launched as An Unlikely Heist. The Thirteenth Doctor's Hidden Mysteries entry (BT-005320) is retired; her scenes stay under An Unlikely Heist, still the name of the game's main story. The Tenth Doctor's entry stays, since he is in the game but no page says where. Script: `docs/research/hidden_mysteries_v1.py`.
+
+## 25 December 2026, 13:53: a fourth batch
+
+Twenty more entries are placed from TARDIS Guide, TARDIS.wiki and every Tardis Wiki page that mentions the story. Three use the earlier guidance that the Doctor's own TARDIS is a fair low-confidence inference. Settings described without a name are called "not named" and flagged. Script: `docs/research/guide_places_3_v1.py`.
