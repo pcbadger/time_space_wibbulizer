@@ -73,3 +73,18 @@ Both rows have unassessed personal order and individual cast and role claims in 
 ## Daily summary · 2026-12-21
 
 Research checkpoint records the Hell Planet, Free-Fall Warriors, Taint, Moonbase, Auton Invasion and Cave-Monsters identity checks. Open questions include the Hell Planet alias mapping, precise comic and novel scene locators, the Moonbase prose Dalek tag and the Auton Invasion prologue. The live review threads cover separate work on [#125](https://github.com/pcbadger/time_space_wibbulizer/pull/125#issuecomment-7922036406) and [#127](https://github.com/pcbadger/time_space_wibbulizer/pull/127#issuecomment-7922044953).
+
+## Adaptation retirement readback · 25 December 2026
+
+I checked the live [Third Doctor build](https://github.com/pcbadger/time_space_wibbulizer/blob/814ffad45ad256e0bf6766e46cc252e1f1b65a48/data/doctor_03.json), [drop rules](https://github.com/pcbadger/time_space_wibbulizer/blob/814ffad45ad256e0bf6766e46cc252e1f1b65a48/docs/eyespider_combined_list/dropped_new_beats_v1.csv), stable beat register and crosswalk. The owner has already retired both prose rows. I verified that their IDs survive in the register and the TV IDs resolve to active built rows. Before and after this audit, those records have the same values and statuses.
+
+| Retired prose | Active TV | Evidence and limits |
+|---|---|---|
+| The Space War · V2-THIRDD-0127 / DW-00837 / BT-001516 | Frontier in Space · 69 / DW-00905 / BT-001598 | Identity high. BBC credits Malcolm Hulke’s 1976 Target book as the adaptation and places its main action in 2540. TV row stores 2540 and Deep Space — Draconian Frontier, inherited from JSON 69. Independent episode-level date and precise location remain unknown. |
+| The Doomsday Weapon · V2-THIRDD-0418 / DW-01054 / BT-001777 | Colony in Space · 60 / DW-00818 / BT-001491 | Identity high. BBC credits Hulke’s 1974 Target adaptation and gives 2471 for the prose. TV row stores 2472 and Planet Uxarieus, inherited from JSON 60. The exact TV year and beat-level location remain unverified here. The prose reworks Jo’s introduction, so its chronology cannot resolve the TV year. |
+
+The BBC Audio recordings are readings of the books. I count each pair as one adaptation family. Individual cast, role and personal order remain unassessed in this check. A direct TV episode cue would help resolve the 2472 value. No new identity correction is needed. The next batch can screen current active prose rows for unmatched alternate titles. [Space War credits](https://www.penguin.co.uk/books/426084/doctor-who-and-the-space-war-by-malcolm-hulke/9781405666695), [Doomsday Weapon credits](https://www.penguin.co.uk/books/422726/doctor-who-and-the-doomsday-weapon-by-malcolm-hulke/9781405666688), [NZDWFC edition and continuity notes](https://doctorwho.org.nz/archive/tsv32/novelisations1.html).
+
+## Daily summary · 2026-12-25
+
+Verified both Third Doctor adaptation retirements and preserved ID mappings. The main open question from this batch is the TV date for Colony in Space. The earlier scene-level questions remain in the ledger.
