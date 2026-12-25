@@ -246,4 +246,8 @@ A Genius of War is A Genius For War mistyped, and 50 Years is a trailer that add
 
 ## 25 December 2026, 12:23: places from TARDIS Guide
 
-The Dude is filling the sheet from the wikis and TARDIS Guide. His four new notes and a first batch looked up on the same sites are applied. Script: `docs/research/guide_places_v1.py`.
+The Dude is filling the sheet from the wikis and TARDIS Guide. His four new notes and a first batch looked up on the same sites are applied. After Chas's review, places a page only lists, without showing the Doctor there, are kept as leads, not entries. Script: `docs/research/guide_places_v1.py`.
+
+## 25 December 2026, 12:33: the misspelled Dorium Maldovar, and a second batch
+
+Bring Me the Head of Dorium Moldovar (BT-006426) is a mistyped copy of Bring Me the Head of Dorium Maldovar (BT-006361): retired, ID reserved. A second batch looked up on the wikis and TARDIS Guide is applied by the same script.

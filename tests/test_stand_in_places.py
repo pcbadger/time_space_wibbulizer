@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); fails = []
 def check(name, ok, info=""): print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % (info,) if info else "")); ok or fails.append(name)
 A = [b for f in glob.glob(os.path.join(ROOT, "data", "*.json")) if "manifest" not in f for b in json.load(open(f, encoding="utf-8"))["beats"]]
 R = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "stand_in_places_v1.csv"), encoding="utf-8"))); C = collections.Counter(r["outcome"] for r in R)
-check("311 entries, each once: 99 placed, 82 with no setting, 130 unknown", len({r["beat id"] for r in R}) == 311 and C == {'no setting': 82, 'still unknown': 130, 'placed': 99}, dict(C))
+check("311 entries, each once: 100 placed, 82 with no setting, 129 unknown", len({r["beat id"] for r in R}) == 311 and C == {'no setting': 82, 'still unknown': 129, 'placed': 100}, dict(C))
 bad = [b["v2"]["btId"] for b in A if (b.get("location") or "").startswith("Unknown location") and b["v2"].get("placeRating") not in ("none", "unknown")]
 check("an entry that reads 'Unknown location' is always rated unknown", not bad, bad[:5])
 bad = [b["v2"]["btId"] for b in A if (b.get("location") or "").startswith("No setting (") != ("no-setting" in (b.get("flags") or []))]
