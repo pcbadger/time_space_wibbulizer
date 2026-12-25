@@ -20,4 +20,6 @@ check("The Traitor: comic and audio reading share the Sigimund Galaxy", B["BT-00
 check("Last Christmas, Seventh Doctor: the trenches and the London pub are separate", {b["location"] for b in B.values() if b["storyId"] == B["BT-003621"]["storyId"]} == {"The trenches, France", "A pub, London"})
 check("the Crossroads of Time gamebook is retired and the comic remains (The Dude, 21:41)", "BT-003587" not in B and "BT-003586" in B)
 d = B["BT-006364"]; check("Doctor, Doctor, Doctor, Twelfth Doctor: the LEGO webcast, not the audio", (d["location"], d["yearLabel"]) == ("Brick Boulevard, a LEGO world", "2014 to 2018 (midpoint)") and B["BT-004003"]["location"] == "England")
+check("dates taken from another scene of the story are marked assumed", all(B[t]["v2"]["dateRating"] == "low" and "date-assumed" in B[t]["flags"] for t in ("BT-005061", "BT-002403")))
+check("The End, Eleventh Doctor, sits in the 57th century", (B["BT-006044"]["v2"]["yearFrom"], B["BT-006044"]["v2"]["yearTo"]) == (5601, 5700))
 sys.exit(1 if fails else 0)
