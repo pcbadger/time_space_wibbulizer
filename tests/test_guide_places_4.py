@@ -18,7 +18,7 @@ WANT = {
     'BT-005156': ('A deserted farm, Earth', 'medium', 1970.0, 1964, 1976, 'low', 0, 1), 
     'BT-005452': ('Brooklyn, New York', 'medium', 2050.0, None, None, 'medium', 0, 0), 
     'BT-006142': ('An alien planet, not named', 'low', 2052.0, 1052, 3052, 'low', 1, 1), 
-    'BT-006146': ('India', 'low', 2600.0, 1600, 3600, 'low', 1, 1), 
+    'BT-006146': ('India', 'low', 1514.0, 1014, 2014, 'low', 1, 1), 
     'BT-006189': ('On top of the TARDIS, in space', 'medium', 1652.0, 652, 2652, 'low', 0, 1), 
     'BT-006479': ('A treehouse, Earth', 'medium', 1962.5, None, None, 'medium', 0, 0), 
     'BT-006703': ('The sky above the Western Front', 'medium', 1917.5, None, None, 'medium', 0, 0), 
