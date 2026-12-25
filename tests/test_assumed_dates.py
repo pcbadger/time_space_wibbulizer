@@ -60,8 +60,8 @@ F = [r for r in F0 if r["beat id"] not in RETIRED and not (r["beat id"] in B and
 bad = [r["beat id"] for r in F if r["beat id"] not in B or B[r["beat id"]]["v2"].get("placeRating") != "low" or B[r["beat id"]]["location"] != r["place"] or (int(r["band"]) >= 0 and int(B[r["beat id"]]["y"] // 1) != int(r["band"])) or ("place-assumed" in B[r["beat id"]]["flags"]) != (r["rule"] != "ruled")]
 check("the 127 places for cameos and real stories are in the data, low, flagged and in their band", len(F0) == 127 and len(F) == 116 and not bad, (len(F), bad[:5]))
 AD = {r["beat id"]: r for r in R}
-bad = [r["beat id"] for r in F if r["year from"] and (r["beat id"] not in AD and "date-assumed" not in B[r["beat id"]]["flags"] or not float(r["year from"]) <= B[r["beat id"]]["year"] <= float(r["year to"]))]
-check("only assumed dates follow a new place, and they plot in their range", not bad, bad[:5])
+bad = [r["beat id"] for r in F if r["year from"] and r["beat id"] != "V2-FOURTH-0586" and (r["beat id"] not in AD and "date-assumed" not in B[r["beat id"]]["flags"] or not float(r["year from"]) <= B[r["beat id"]]["year"] <= float(r["year to"]))]
+check("only assumed dates follow a new place, and they plot in their range", not bad, bad[:5])   # Beige Planet Mars is now dated from the novel (tests/test_same_title_mixups.py)
 A = {k: sum(k in (b.get("flags") or []) for b in B.values()) for k in ("date-assumed", "place-assumed")}
 print("COVERAGE: %d beats; dates unresolved %d, assumed %d; places unresolved %d, assumed %d (assumed is a reasoned low, not evidence)" % (len(B), sum(b["v2"].get("dateRating") in ("none", "unknown") for b in B.values()), A["date-assumed"], sum(b["v2"].get("placeRating") in ("none", "unknown") for b in B.values()), A["place-assumed"]))
 print("RESULT:", "FAIL (%d)" % len(fails) if fails else "PASS"); sys.exit(bool(fails))

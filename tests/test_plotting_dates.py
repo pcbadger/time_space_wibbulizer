@@ -9,7 +9,8 @@ K = [r for r in R if r["result"] == "low, assumed"]
 check("63 different entries on file: 62 kept as plotting dates, 1 moved by The Dude", len(R) == 63 and len({r["beat id"] for r in R}) == 63 and len(K) == 62)
 sha = hashlib.sha256("\n".join(sorted("|".join((r["beat id"], r["year"], r["label"], r["y"], r["year from"], r["year to"], r["date source"])) for r in R)).encode()).hexdigest()[:16]
 check("the baseline taken from main is untouched", sha == "785a53b3dfd172eb", sha)
-bad = [r["beat id"] for r in K if (lambda b: b["year"] != float(r["year"]) or b["yearLabel"] != r["label"] or b["y"] != float(r["y"]) or str(b["v2"].get("yearFrom") or "") != r["year from"] or str(b["v2"].get("yearTo") or "") != r["year to"] or (b["v2"].get("dateSource") or "") != r["date source"])(B[r["beat id"]])]
+MOVED = {"BT-002531", "BT-003327"}   # placed from their own stories since (tests/test_same_title_mixups.py); the dates stay
+bad = [r["beat id"] for r in K if (lambda b: b["year"] != float(r["year"]) or b["yearLabel"] != r["label"] or (b["y"] != float(r["y"]) and r["beat id"] not in MOVED) or str(b["v2"].get("yearFrom") or "") != r["year from"] or str(b["v2"].get("yearTo") or "") != r["year to"] or (b["v2"].get("dateSource") or "") != r["date source"])(B[r["beat id"]])]
 check("year, label, range, plot position and source are unchanged", not bad, bad[:5])
 bad = [r["beat id"] for r in K if (lambda b: b["v2"]["dateRating"] != "low" or b["dateConfidence"] != "low" or "date-assumed" not in b["flags"] or "year-placeholder" in b["flags"] or "assumed, not evidence" not in b["v2"]["dateRatingReview"])(B[r["beat id"]])]
 check("each is low, marked assumed and no longer flagged as a placeholder", not bad, bad[:5])
