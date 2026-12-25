@@ -255,3 +255,7 @@ Bring Me the Head of Dorium Moldovar (BT-006426) is a mistyped copy of Bring Me 
 ## 25 December 2026, 12:41: a third batch
 
 The Dude asked for another batch. Fifteen stories are placed from TARDIS.wiki pages and from what the Doctors' biography pages in the Tardis Wiki say happens in each story. Where a page describes a setting without naming the world, the world is assumed and flagged. Script: `docs/research/guide_places_2_v1.py`.
+
+## 25 December 2026, 12:55: Hidden Mysteries
+
+Hidden Mysteries is the later name of the game launched as An Unlikely Heist. The Thirteenth Doctor's Hidden Mysteries entry (BT-005320) is retired; her scenes stay under An Unlikely Heist, still the name of the game's main story. The Tenth Doctor's entry stays, since he is in the game but no page says where. Script: `docs/research/hidden_mysteries_v1.py`.
