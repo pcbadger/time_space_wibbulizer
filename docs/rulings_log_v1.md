@@ -283,3 +283,7 @@ Untitled 0018 is Wild Ride, 0032 is 0016, 0024 is 0008 and 0030 is 0014; and the
 ## 25 December 2026, 14:34: Mind Snatch
 
 The Dude, from the strip itself: the main setting is the Doctor's cottage in Wales, 1976. Script: `docs/research/mind_snatch_v1.py`.
+
+## 25 December 2026, 14:52: the 1994 Yearbook strips
+
+The Dude found both Quinn and Howett strips in the Internet Archive copy. Seven Untitled entries are one gag panel, Grim Realisation of a Time Lord: one story, no setting. Doctor Who's Infamous Moments in History had no entry and is added, one scene for each Doctor and two for the Second. The strip gives the events; the years are from general history and assumed. Script: `docs/research/yearbook_1994_v1.py`.
