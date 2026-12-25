@@ -315,7 +315,7 @@ The Seventh Doctor advert: a beach on Earth, 1989. Script: `docs/research/radio_
 ## 25 December 2026, 17:11: adverts and webcasts
 
 - On Through the 80's!: Australia, 1980, the Fourth Doctor and Romana II.
-- The Final Battle: an older Leela outside the Capitol, late in the Time War, no Doctor. The Tardis Wiki has the Fourth Doctor in a short closing scene, so it stays under him until The Dude says otherwise.
+- The Final Battle: an older Leela outside the Capitol, late in the Time War, no Doctor. The Tardis Wiki has the Fourth Doctor in a short closing scene, so it stays under him. Confirmed by The Dude, 17:35: the wiki is right.
 - The Eleventh Doctor Returns: entirely in the TARDIS, possibly after The House of Masks.
 - The Passenger (the trailer): England in the 2020s, an older Tegan, no Doctor.
 - Who Is The Master?: Missy broadcasts to the Twelfth Doctor's TARDIS; he is out.
