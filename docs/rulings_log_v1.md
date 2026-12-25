@@ -191,3 +191,7 @@ The 311 entries that read "Unknown location" but were rated low: 81 now have a p
 ## 25 December 2026, 07:58: four repeats retired
 
 Time's Assassin is one entry (BT-002289), Tesseract is one entry (BT-005408), and The Last Will is one entry (BT-005157). Script: `docs/research/four_repeats_v1.py`.
+
+## 25 December 2026, 08:02: The False Guardian
+
+One entry, BT-002285 in the 41st century; BT-002286 is retired. Script: `docs/research/false_guardian_v1.py`.
