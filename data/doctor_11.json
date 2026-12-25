@@ -32385,7 +32385,8 @@
       "locationConfidence": "medium",
       "dateConfidence": "medium",
       "flags": [
-        "short"
+        "short",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "Eleventh Doctor #376",
@@ -32400,7 +32401,7 @@
         "dateSource": "The Brilliant Book 2012, page 82 (screen from The Dude): Brother Smith, drawn as the Eleventh Doctor, has the monastery's well sealed. The page says early 17th century, read as its first third. The section is The Almost People, so it is taken to be the monastery island of that story, which gives England",
         "notes": "wiki page \"The Lesson of the Unholy Water (short story)\" (Tardis-categories-20261214101510.xml rev 3648258); infobox doctor: Eleventh Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
         "placeRating": "medium",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Lesson of the Unholy Water (short story) has no setting field in the infobox and TARDIS.wiki gave no setting for this title, so there was nothing to compare; the stored value was not changed. Step: sweep (looked). 25 Dec 2026: The Brilliant Book 2012, page 82 (screen from The Dude): Brother Smith, drawn as the Eleventh Doctor, has the monastery's well sealed. The page says early 17th century, read as its first third. The section is The Almost People, so it is taken to be the monastery island of that story, which gives England.",
+        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); The Lesson of the Unholy Water (short story) has no setting field in the infobox and TARDIS.wiki gave no setting for this title, so there was nothing to compare; the stored value was not changed. Step: sweep (looked). 25 Dec 2026: The Brilliant Book 2012, page 82 (screen from The Dude): Brother Smith, drawn as the Eleventh Doctor, has the monastery's well sealed. The page says early 17th century, read as its first third. The section is The Almost People, so it is taken to be the monastery island of that story, which gives England. England is inferred from the section it sits in, The Almost People; the page names only the well and the monastery.",
         "locationBeforeCorrection": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
         "unknownLocationProxy": false,
         "yearFrom": 1601,
@@ -32430,7 +32431,9 @@
           "v2.dateStatus",
           "v2.dateSource",
           "v2.dateRatingReview",
-          "flags"
+          "flags",
+          "flags",
+          "v2.placeRatingReview"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
@@ -52126,8 +52129,8 @@
       "era": "Comic • DWA 350",
       "title": "Jungle Jam",
       "location": "India",
-      "year": 2600.0,
-      "yearLabel": "1600 to 3600 (midpoint)",
+      "year": 1514.0,
+      "yearLabel": "1014 to 2014 (midpoint)",
       "y": 6.32,
       "transit": "vortex",
       "category": "comic",
@@ -52154,12 +52157,12 @@
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRating": "low",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1600 CE to 3600 CE, assumed: after Eternity Springs.",
+        "dateRatingReview": "25 Dec 2026: assumed. TARDIS Guide tags it as set in the past and gives no year; the thousand years up to its release in 2014 are assumed.",
         "placeRating": "low",
         "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated none); Jungle Jam (comic story) has no setting field in the infobox and TARDIS.wiki gave no setting for this title, so there was nothing to compare; the stored value was not changed. Step: sweep (looked). 25 Dec 2026: TARDIS Guide, Jungle Jam (tardis.guide/story/jungle-jam/): the only place listed, in the past; no year. That the Doctor is there is inferred.",
         "yearBeforeCorrection": "~3170 (inferred, not a story date)",
-        "yearFrom": 1600,
-        "yearTo": 3600,
+        "yearFrom": 1014,
+        "yearTo": 2014,
         "datePrecision": "range",
         "locationBeforeCorrection": "Unknown location (inferred: 11th Doctor's typical placement, in the Vortex)",
         "unknownLocationProxy": false,
@@ -52189,7 +52192,12 @@
           "v2.locationStatus",
           "v2.locationBeforeCorrection",
           "v2.unknownLocationProxy",
-          "flags"
+          "flags",
+          "year",
+          "yearLabel",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.dateRatingReview"
         ],
         "pass2Cast": "fan wiki | listing: Jungle Jam (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3833040; match: doctor+title+media",
         "sceneAnalysis": "whole story",
