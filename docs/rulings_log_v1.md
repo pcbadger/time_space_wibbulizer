@@ -187,3 +187,7 @@ Five places went back to unknown: We Are the Daleks!, Crucible, Firebreak, A Pro
 ## 25 December 2026, 07:46: the 311 stand-ins
 
 The 311 entries that read "Unknown location" but were rated low: 81 now have a place, 121 are marked as having no setting (guides, poems, promos, games with no story), and 109 go back to unknown. Results: `docs/research/stand_in_places_v1.csv`. Script: `docs/research/stand_in_places_v1.py`.
+
+## 25 December 2026, 07:58: four repeats retired
+
+Time's Assassin is one entry (BT-002289), Tesseract is one entry (BT-005408), and The Last Will is one entry (BT-005157). Script: `docs/research/four_repeats_v1.py`.
