@@ -295,3 +295,19 @@ The Dude sent the pages. Apply Within is set at Craig Owens's house in Colcheste
 ## 25 December 2026, 16:13: more of The Brilliant Book 2012
 
 Tricky Dicky and Apply Within add nothing: both retired, IDs reserved. Three Months, Three Companions. (for a time Untitled 0031) fills in a little for Day of the Moon: Area 51, April to July 1969, placed just before it. Waving Through Time is placed from its page: Pinewood, 11 March 1968, with scenes in 1601 and 1066. Script: `docs/research/brilliant_book_2012_2_v1.py`.
+
+## 25 December 2026, 16:21: Children in Need 2003
+
+Some Doctors play The Weakest Link, so it goes on the Game Station, five years before the Ninth Doctor arrives in Bad Wolf: 200,095. Place and date are assumed. Script: `docs/research/children_in_need_2003_v1.py`.
+
+## 25 December 2026, 16:29: Happy Families
+
+December 1993, central London: the television studio. Script: `docs/research/happy_families_v1.py`.
+
+## 25 December 2026, 16:35: The Appliance of Science
+
+The planet Zanussi, a world of sentient washing machines, 1981. Script: `docs/research/appliance_of_science_v1.py`.
+
+## 25 December 2026, 16:40: Radio Times
+
+The Seventh Doctor advert: a beach on Earth, 1989. Script: `docs/research/radio_times_v1.py`.
