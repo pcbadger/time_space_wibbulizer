@@ -10,4 +10,5 @@ check("five entries carry the books' own places and dates", not bad, bad)
 check("the two Ghost Towns no longer share a place", B["BT-006573"]["location"] != B["BT-006843"]["location"])
 s = {b["location"]: b for b in B.values() if b["title"] == "At Childhood's End" and b["v2"]["btId"] not in W}
 check("At Childhood's End: the station round the Moon and the desert world are separate, only the second assumed", set(s) == {"An alien space station, orbiting the Moon", "Halogi-Kari's desert world, not named"} and [("place-assumed" in s[k]["flags"]) for k in sorted(s)] == [False, True], sorted(s))
+check("the added scenes have no January bounds and name the book, not a wiki, as their date source", all(b["v2"].get("yearFrom") is None and b["v2"].get("yearTo") is None and b["v2"]["datePrecision"] != "month" and b["v2"]["dateStatus"] in ("sourced", "interpolated") and not b["v2"]["dateOffsetDerived"] for b in s.values()), [b["v2"]["dateStatus"] for b in s.values()])
 sys.exit(1 if fails else 0)
