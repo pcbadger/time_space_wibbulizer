@@ -279,3 +279,7 @@ The Dude's new sheet notes: Worlds Collide (Thirteenth Doctor) is present-day Ea
 ## 25 December 2026, 14:22: five retired
 
 Untitled 0018 is Wild Ride, 0032 is 0016, 0024 is 0008 and 0030 is 0014; and the Fifteenth Doctor is not in Worlds Collide. All five retired, IDs reserved. Script: `docs/research/duplicates_1422_v1.py`.
+
+## 25 December 2026, 14:34: Mind Snatch
+
+The Dude, from the strip itself: the main setting is the Doctor's cottage in Wales, 1976. Script: `docs/research/mind_snatch_v1.py`.
