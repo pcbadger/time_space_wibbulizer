@@ -11503,15 +11503,16 @@
       "title": "Untitled 0008",
       "doctor": "6th Doctor",
       "category": "comic",
-      "location": "Unknown location (assumed: drawn in the Vortex)",
-      "y": -3.89,
+      "location": "A jungle, not named",
+      "y": 12.52,
       "year": 1989.0,
       "yearLabel": "989 to 2989 (midpoint)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "low",
       "dateConfidence": "inferred",
       "flags": [
         "comic",
-        "date-assumed"
+        "date-assumed",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "Sixth Doctor #177",
@@ -11520,19 +11521,20 @@
         "media": "Comic",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "ruling",
-        "locationSource": "Stand-in places (The Dude, 25 Dec 2026, 07:46): no source found gives a place; the stand-in rating is withdrawn",
+        "locationStatus": "researched: one outside page family",
+        "locationSource": "Tardis Wiki, Untitled 3 (The Doctor Who Fun Book comic story): the Doctor and Peri search a jungle for the TARDIS. No world named; an alien one is assumed",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 989 CE to 2989 CE, assumed: after In the Beginning.",
-        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn.",
-        "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
-        "placeRating": "none",
+        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn. 25 Dec 2026: Tardis Wiki, Untitled 3 (The Doctor Who Fun Book comic story): the Doctor and Peri search a jungle for the TARDIS. No world named; an alien one is assumed.",
+        "locationBeforeCorrection": "Unknown location (assumed: drawn in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~2004 (inferred, not a story date)",
         "yearFrom": 989,
         "yearTo": 2989,
         "datePrecision": "range",
         "dateRating": "low",
+        "unknownLocationProxy": false,
         "corrected": [
           "title",
           "v2.dateRatingReview",
@@ -11560,12 +11562,22 @@
           "v2.placeRating",
           "flags",
           "v2.locationSource",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "flags"
         ],
         "pass2Cast": "fan wiki | listing: Untitled 3 (The Doctor Who Fun Book comic story) (wiki dump) | level 4 | infobox companions/featuring/main character/enemy; Tardis-categories-20261214100958.xml rev 3649774; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 162,
         "timelineIndex": 6,
         "btId": "BT-003181",
@@ -11648,93 +11660,6 @@
       "storyId": "DW-00157"
     },
     {
-      "id": "CM36-0035",
-      "era": "Comic",
-      "title": "Untitled 0024",
-      "location": "Unknown location (assumed: drawn in the Vortex)",
-      "year": 7216.0,
-      "yearLabel": "6216 to 8216 (midpoint)",
-      "y": -3.89,
-      "transit": "vortex",
-      "category": "comic",
-      "doctor": "6th Doctor",
-      "locationConfidence": "inferred",
-      "dateConfidence": "inferred",
-      "flags": [
-        "comic",
-        "transit-default-unverified",
-        "date-assumed"
-      ],
-      "v2": {
-        "masterRow": "Sixth Doctor #180",
-        "masterGroup": "Sixth Doctor",
-        "masterOrder": 180,
-        "media": "Comic",
-        "beatSource": "first-pass row",
-        "sourceIds": [
-          "CM36-0035"
-        ],
-        "locationStatus": "ruling",
-        "locationSource": "Stand-in places (The Dude, 25 Dec 2026, 07:46): no source found gives a place; the stand-in rating is withdrawn",
-        "dateStatus": "interpolated",
-        "dateSource": "Editor range midpoint",
-        "titleBeforeCorrection": "In The Jungle",
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 6216 CE to 8216 CE, assumed: after Prisoners of Time.",
-        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn.",
-        "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
-        "placeRating": "none",
-        "yearBeforeCorrection": "~2737 (inferred, not a story date)",
-        "yearFrom": 6216,
-        "yearTo": 8216,
-        "datePrecision": "range",
-        "dateRating": "low",
-        "corrected": [
-          "v2.titleBeforeCorrection",
-          "title",
-          "v2.dateRatingReview",
-          "v2.placeRatingReview",
-          "location",
-          "y",
-          "v2.locationBeforeCorrection",
-          "v2.locationStatus",
-          "v2.locationSource",
-          "v2.placeRating",
-          "v2.placeRatingReview",
-          "flags",
-          "dateConfidence",
-          "year",
-          "yearLabel",
-          "v2.yearBeforeCorrection",
-          "v2.dateStatus",
-          "v2.dateSource",
-          "v2.yearFrom",
-          "v2.yearTo",
-          "v2.datePrecision",
-          "flags",
-          "v2.dateRating",
-          "v2.dateRatingReview",
-          "v2.placeRating",
-          "flags",
-          "v2.locationSource",
-          "v2.placeRatingReview"
-        ],
-        "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "dateOffsetDerived": false,
-        "placement": "default",
-        "timelineBase": 164,
-        "timelineIndex": 6,
-        "btId": "BT-003182",
-        "classes": {
-          "spinoff": false
-        },
-        "classSources": {
-          "spinoff": "derived: DW series prefix (default, overridable)"
-        }
-      },
-      "mainlineOrder": 164,
-      "storyId": "DW-02213"
-    },
-    {
       "id": "COM-6-DWM11",
       "doctor": "6th Doctor",
       "era": "Comic • DWM #108",
@@ -11795,7 +11720,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 165,
+        "timelineBase": 164,
         "timelineIndex": 6,
         "btId": "BT-003183",
         "classes": {
@@ -11806,7 +11731,7 @@
         }
       },
       "friends": "Frobisher; Peri Brown",
-      "mainlineOrder": 165,
+      "mainlineOrder": 164,
       "storyId": "DW-02214"
     },
     {
@@ -11864,7 +11789,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 166,
+        "timelineBase": 165,
         "timelineIndex": 6,
         "btId": "BT-003184",
         "classes": {
@@ -11876,7 +11801,7 @@
       },
       "friends": "Frobisher; Peri Brown",
       "monsters": "Cybermen",
-      "mainlineOrder": 166,
+      "mainlineOrder": 165,
       "storyId": "DW-02215"
     },
     {
@@ -11934,7 +11859,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 167,
+        "timelineBase": 166,
         "timelineIndex": 6,
         "btId": "BT-003185",
         "classes": {
@@ -11946,7 +11871,7 @@
       },
       "friends": "Frobisher; Peri Brown",
       "monsters": "Cybermen",
-      "mainlineOrder": 167,
+      "mainlineOrder": 166,
       "storyId": "DW-02216"
     },
     {
@@ -12001,7 +11926,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 168,
+        "timelineBase": 167,
         "timelineIndex": 6,
         "btId": "BT-003186",
         "classes": {
@@ -12015,7 +11940,7 @@
       },
       "friends": "Peri Brown",
       "monsters": "Daleks; Cybermen; Sontarans",
-      "mainlineOrder": 168,
+      "mainlineOrder": 167,
       "storyId": "DW-02217"
     },
     {
@@ -12080,7 +12005,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 169,
+        "timelineBase": 168,
         "timelineIndex": 6,
         "btId": "BT-003187",
         "classes": {
@@ -12091,7 +12016,7 @@
         }
       },
       "friends": "Frobisher; Peri Brown",
-      "mainlineOrder": 169,
+      "mainlineOrder": 168,
       "storyId": "DW-02218"
     },
     {
@@ -12148,7 +12073,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 170,
+        "timelineBase": 169,
         "timelineIndex": 6,
         "btId": "BT-003188",
         "classes": {
@@ -12161,7 +12086,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Peri Brown",
-      "mainlineOrder": 170,
+      "mainlineOrder": 169,
       "storyId": "DW-02219"
     },
     {
@@ -12228,7 +12153,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 171,
+        "timelineBase": 170,
         "timelineIndex": 6,
         "btId": "BT-003189",
         "classes": {
@@ -12239,7 +12164,7 @@
         }
       },
       "friends": "Frobisher",
-      "mainlineOrder": 171,
+      "mainlineOrder": 170,
       "storyId": "DW-02220"
     },
     {
@@ -12313,7 +12238,7 @@
         ],
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 172,
+        "timelineBase": 171,
         "timelineIndex": 6,
         "btId": "BT-007419",
         "classes": {
@@ -12323,7 +12248,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 172,
+      "mainlineOrder": 171,
       "storyId": "DW-02220"
     },
     {
@@ -12392,7 +12317,7 @@
         ],
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 173,
+        "timelineBase": 172,
         "timelineIndex": 6,
         "btId": "BT-007420",
         "classes": {
@@ -12402,7 +12327,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 173,
+      "mainlineOrder": 172,
       "storyId": "DW-02220"
     },
     {
@@ -12451,7 +12376,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 174,
+        "timelineBase": 173,
         "timelineIndex": 6,
         "btId": "BT-003191",
         "classes": {
@@ -12466,7 +12391,7 @@
       "friends": "Frobisher; Peri Brown",
       "foes": "The Master / Missy",
       "monsters": "Autons",
-      "mainlineOrder": 174,
+      "mainlineOrder": 173,
       "storyId": "DW-02221"
     },
     {
@@ -12537,7 +12462,7 @@
         "monstersBasis": "whole story; page: The Bit After the Last Bit (comic story); text: none",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 175,
+        "timelineBase": 174,
         "timelineIndex": 6,
         "btId": "BT-003192",
         "classes": {
@@ -12549,7 +12474,7 @@
       },
       "friends": "Peri Brown",
       "monsters": "Sea Devils",
-      "mainlineOrder": 175,
+      "mainlineOrder": 174,
       "storyId": "DW-02222"
     },
     {
@@ -12611,7 +12536,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 176,
+        "timelineBase": 175,
         "timelineIndex": 6,
         "btId": "BT-003193",
         "classes": {
@@ -12621,7 +12546,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 176,
+      "mainlineOrder": 175,
       "storyId": "DW-02223"
     },
     {
@@ -12674,7 +12599,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 177,
+        "timelineBase": 176,
         "timelineIndex": 6,
         "btId": "BT-003194",
         "classes": {
@@ -12687,7 +12612,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
       "friends": "Peri Brown",
-      "mainlineOrder": 177,
+      "mainlineOrder": 176,
       "storyId": "DW-02224"
     },
     {
@@ -12753,7 +12678,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 178,
+        "timelineBase": 177,
         "timelineIndex": 6,
         "btId": "BT-001298",
         "classes": {
@@ -12764,7 +12689,7 @@
         }
       },
       "monsters": "Cybermen; Sontarans; Rutans; Silurians; Time Lords",
-      "mainlineOrder": 178,
+      "mainlineOrder": 177,
       "storyId": "DW-00661"
     },
     {
@@ -12835,7 +12760,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 179,
+        "timelineBase": 178,
         "timelineIndex": 6,
         "btId": "BT-000628",
         "classes": {
@@ -12845,7 +12770,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 179,
+      "mainlineOrder": 178,
       "storyId": "DW-00266"
     },
     {
@@ -12854,11 +12779,11 @@
       "title": "Untitled 0009",
       "doctor": "6th Doctor",
       "category": "tv",
-      "location": "Unknown location (assumed: drawn in the Vortex)",
-      "y": -3.89,
-      "year": 2019.0,
-      "yearLabel": "1019 to 3019 (midpoint)",
-      "locationConfidence": "inferred",
+      "location": "The Ratcave",
+      "y": 1.24,
+      "year": 1986.0,
+      "yearLabel": "1984 to 1988 (midpoint)",
+      "locationConfidence": "medium",
       "dateConfidence": "inferred",
       "flags": [
         "tv",
@@ -12871,20 +12796,21 @@
         "media": "TV",
         "beatSource": "new beat",
         "sourceIds": [],
-        "locationStatus": "ruling",
-        "locationSource": "Stand-in places (The Dude, 25 Dec 2026, 07:46): no source found gives a place; the stand-in rating is withdrawn",
+        "locationStatus": "researched: one outside page family",
+        "locationSource": "Tardis Wiki, Untitled (1986 TV story): the Sixth Doctor introduces Roland Rat: The Series from the Ratcave. London, and the years two either side of the 1986 broadcast, are assumed",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
-        "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1019 CE to 3019 CE, assumed: after Supremacy of the Cybermen.",
-        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn.",
-        "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
-        "placeRating": "none",
+        "dateRatingReview": "25 Dec 2026: assumed. Tardis Wiki, Untitled (1986 TV story): the Sixth Doctor introduces Roland Rat: The Series from the Ratcave. London, and the years two either side of the 1986 broadcast, are assumed.",
+        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn. 25 Dec 2026: Tardis Wiki, Untitled (1986 TV story): the Sixth Doctor introduces Roland Rat: The Series from the Ratcave. London, and the years two either side of the 1986 broadcast, are assumed.",
+        "locationBeforeCorrection": "Unknown location (assumed: drawn in the Vortex)",
+        "placeRating": "medium",
         "yearBeforeCorrection": "~2987 (inferred, not a story date)",
-        "yearFrom": 1019,
-        "yearTo": 3019,
+        "yearFrom": 1984,
+        "yearTo": 1988,
         "datePrecision": "range",
         "dateRating": "low",
+        "unknownLocationProxy": false,
         "corrected": [
           "title",
           "v2.dateRatingReview",
@@ -12912,13 +12838,33 @@
           "v2.placeRating",
           "flags",
           "v2.locationSource",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "year",
+          "yearLabel",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "scene (located in the wiki plot or the text)",
-        "dateOffsetDerived": false,
-        "placement": "default",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 180,
+        "timelineBase": 179,
         "timelineIndex": 6,
         "btId": "BT-003195",
         "classes": {
@@ -12928,7 +12874,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 180,
+      "mainlineOrder": 179,
       "storyId": "DW-02225"
     },
     {
@@ -12995,7 +12941,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 181,
+        "timelineBase": 180,
         "timelineIndex": 6,
         "btId": "BT-003196",
         "classes": {
@@ -13006,24 +12952,25 @@
         }
       },
       "friends": "Frobisher; Peri Brown",
-      "mainlineOrder": 181,
+      "mainlineOrder": 180,
       "storyId": "DW-02226"
     },
     {
       "id": "V2-SIXTHD-0194",
       "era": "Comic",
-      "title": "Untitled 0010",
+      "title": "Grim Realisation of a Time Lord",
       "doctor": "6th Doctor",
       "category": "comic",
-      "location": "Unknown location (assumed: drawn in the Vortex)",
-      "y": -3.89,
+      "location": "No setting (a one-panel gag)",
+      "y": -3.97,
       "year": 3474.0,
       "yearLabel": "2474 to 4474 (midpoint)",
       "locationConfidence": "inferred",
       "dateConfidence": "inferred",
       "flags": [
         "comic",
-        "date-assumed"
+        "date-assumed",
+        "no-setting"
       ],
       "v2": {
         "masterRow": "Sixth Doctor #194",
@@ -13033,19 +12980,21 @@
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "ruling",
-        "locationSource": "Stand-in places (The Dude, 25 Dec 2026, 07:46): no source found gives a place; the stand-in rating is withdrawn",
+        "locationSource": "the strip itself, Doctor Who Yearbook 1994, page 61 (screen from The Dude): one panel with a blank ground",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 2474 CE to 4474 CE, assumed: after Changes.",
-        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn.",
-        "locationBeforeCorrection": "Unknown location (inferred: 6th Doctor's typical placement, in the Vortex)",
-        "placeRating": "none",
+        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn. 25 Dec 2026: Tardis Wiki, Untitled (DWY94 comic story): one strip in the Doctor Who Yearbook 1994 with all seven Doctors; no place given; still unknown. 25 Dec 2026: no setting; the strip itself, Doctor Who Yearbook 1994, page 61 (screen from The Dude): one panel with a blank ground.",
+        "locationBeforeCorrection": "Unknown location (assumed: drawn in the Vortex)",
+        "placeRating": "low",
         "yearBeforeCorrection": "~3473 (inferred, not a story date)",
         "yearFrom": 2474,
         "yearTo": 4474,
         "datePrecision": "range",
         "dateRating": "low",
+        "titleBeforeCorrection": "Untitled 0010",
+        "unknownLocationProxy": false,
         "corrected": [
           "title",
           "v2.dateRatingReview",
@@ -13073,14 +13022,26 @@
           "v2.placeRating",
           "flags",
           "v2.locationSource",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.placeRatingReview",
+          "title",
+          "v2.titleBeforeCorrection",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "flags"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Untitled (Countdown for TV Action Annual 1973 comic story); text: none",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 182,
+        "timelineBase": 181,
         "timelineIndex": 6,
         "btId": "BT-003197",
         "classes": {
@@ -13091,8 +13052,67 @@
         }
       },
       "monsters": "Daleks; Time Lords",
+      "mainlineOrder": 181,
+      "storyId": "DW-00153"
+    },
+    {
+      "id": "YB94-6-1",
+      "doctor": "6th Doctor",
+      "era": "Comic",
+      "title": "Doctor Who's Infamous Moments in History",
+      "location": "Egypt, beside Cleopatra's obelisk",
+      "year": -40.5,
+      "yearLabel": "-51 to -30 (midpoint)",
+      "y": 6.87,
+      "transit": "vortex",
+      "companions": "",
+      "friends": "",
+      "event": "Tells Cleopatra her obelisk would suit London",
+      "note": "Tells Cleopatra her obelisk would suit London. A comedy strip; the Tardis Wiki does not treat it as a valid source for its own articles.",
+      "category": "comic",
+      "flags": [
+        "comic",
+        "date-assumed"
+      ],
+      "locationConfidence": "medium",
+      "dateConfidence": "inferred",
+      "v2": {
+        "masterRow": "Sixth Doctor #194",
+        "masterGroup": "Sixth Doctor",
+        "masterOrder": 194,
+        "media": "Comic",
+        "beatSource": "added from the strip The Dude sent, 25 Dec 2026, 14:52",
+        "sourceIds": [
+          "YB94-6-1"
+        ],
+        "multiDoctorStory": true,
+        "locationStatus": "sourced",
+        "locationSource": "the strip itself, Doctor Who Yearbook 1994, page 43 (screen from The Dude), and the Tardis Wiki page Doctor Who's Infamous Moments in History (comic story)",
+        "placeRating": "medium",
+        "placeRatingReview": "25 Dec 2026: the strip itself, Doctor Who Yearbook 1994, page 43 (screen from The Dude), and the Tardis Wiki page Doctor Who's Infamous Moments in History (comic story): the Doctor is with Cleopatra beside the obelisk.",
+        "datePrecision": "range",
+        "dateStatus": "interpolated",
+        "dateSource": "Editor range midpoint",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed. The strip shows the event and gives no year; Cleopatra's reign, 51 to 30 BC.",
+        "masterOrderReview": "25 Dec 2026: assumed; placed beside the other strip from the same yearbook.",
+        "yearFrom": -51,
+        "yearTo": -30,
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 182,
+        "timelineIndex": 6,
+        "btId": "BT-007686",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
       "mainlineOrder": 182,
-      "storyId": "DW-02227"
+      "storyId": "DW-05460"
     },
     {
       "id": "COM-6-DWM18",

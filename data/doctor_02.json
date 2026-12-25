@@ -22167,10 +22167,10 @@
     {
       "id": "V2-SECOND-0401",
       "era": "Comic",
-      "title": "Untitled 0004",
+      "title": "Grim Realisation of a Time Lord",
       "doctor": "2nd Doctor",
       "category": "comic",
-      "location": "Unknown location (assumed: drawn in the Vortex)",
+      "location": "No setting (a one-panel gag)",
       "y": -3.97,
       "year": 1968.0,
       "yearLabel": "968 to 2968 (midpoint)",
@@ -22178,7 +22178,8 @@
       "dateConfidence": "inferred",
       "flags": [
         "comic",
-        "date-assumed"
+        "date-assumed",
+        "no-setting"
       ],
       "v2": {
         "masterRow": "Second Doctor #401",
@@ -22188,19 +22189,21 @@
         "beatSource": "new beat",
         "sourceIds": [],
         "locationStatus": "ruling",
-        "locationSource": "Stand-in places (The Dude, 25 Dec 2026, 07:46): no source found gives a place; the stand-in rating is withdrawn",
+        "locationSource": "the strip itself, Doctor Who Yearbook 1994, page 61 (screen from The Dude): one panel with a blank ground",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 968 CE to 2968 CE, assumed: after Dimensions in Time.",
-        "placeRating": "none",
-        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn.",
-        "locationBeforeCorrection": "Unknown location (inferred: 2nd Doctor's typical placement, in the Vortex)",
+        "placeRating": "low",
+        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn. 25 Dec 2026: Tardis Wiki, Untitled (DWY94 comic story): one strip in the Doctor Who Yearbook 1994 with all seven Doctors; no place given; still unknown. 25 Dec 2026: no setting; the strip itself, Doctor Who Yearbook 1994, page 61 (screen from The Dude): one panel with a blank ground.",
+        "locationBeforeCorrection": "Unknown location (assumed: drawn in the Vortex)",
         "yearBeforeCorrection": "~1982 (inferred, not a story date)",
         "yearFrom": 968,
         "yearTo": 2968,
         "datePrecision": "range",
+        "titleBeforeCorrection": "Untitled 0004",
+        "unknownLocationProxy": false,
         "corrected": [
           "title",
           "v2.dateRating",
@@ -22230,12 +22233,24 @@
           "v2.placeRating",
           "flags",
           "v2.locationSource",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.placeRatingReview",
+          "title",
+          "v2.titleBeforeCorrection",
+          "location",
+          "y",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "flags"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "monstersBasis": "story level (scene not located); page: Untitled (Countdown for TV Action Annual 1973 comic story); text: none",
         "dateOffsetDerived": false,
-        "placement": "default",
+        "placement": "deliberate",
         "mainDoctor": null,
         "timelineBase": 359,
         "timelineIndex": 2,
@@ -22249,7 +22264,123 @@
       },
       "monsters": "Daleks; Time Lords",
       "mainlineOrder": 359,
-      "storyId": "DW-00710"
+      "storyId": "DW-00153"
+    },
+    {
+      "id": "YB94-2-1",
+      "doctor": "2nd Doctor",
+      "era": "Comic",
+      "title": "Doctor Who's Infamous Moments in History",
+      "location": "A battlefield, France",
+      "year": 1337.5,
+      "yearLabel": "1337 CE (assumed: the strip names the event, not the year)",
+      "y": 5.28,
+      "transit": "vortex",
+      "companions": "",
+      "friends": "",
+      "event": "At the start of the Hundred Years' War",
+      "note": "At the start of the Hundred Years' War. A comedy strip; the Tardis Wiki does not treat it as a valid source for its own articles.",
+      "category": "comic",
+      "flags": [
+        "comic",
+        "date-assumed",
+        "place-assumed"
+      ],
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "v2": {
+        "masterRow": "Second Doctor #401",
+        "masterGroup": "Second Doctor",
+        "masterOrder": 401,
+        "media": "Comic",
+        "beatSource": "added from the strip The Dude sent, 25 Dec 2026, 14:52",
+        "sourceIds": [
+          "YB94-2-1"
+        ],
+        "multiDoctorStory": true,
+        "locationStatus": "sourced",
+        "locationSource": "the strip itself, Doctor Who Yearbook 1994, page 43 (screen from The Dude), and the Tardis Wiki page Doctor Who's Infamous Moments in History (comic story)",
+        "placeRating": "low",
+        "placeRatingReview": "25 Dec 2026: the strip itself, Doctor Who Yearbook 1994, page 43 (screen from The Dude), and the Tardis Wiki page Doctor Who's Infamous Moments in History (comic story): the Doctor watches soldiers fight; the strip names the war, not the place, and France is assumed.",
+        "datePrecision": "approximate",
+        "dateStatus": "interpolated",
+        "dateSource": "assumed from general history: the war began in 1337",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed. The strip shows the event and gives no year; the war began in 1337.",
+        "masterOrderReview": "25 Dec 2026: assumed; placed beside the other strip from the same yearbook.",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 360,
+        "timelineIndex": 2,
+        "btId": "BT-007681",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "mainlineOrder": 360,
+      "storyId": "DW-05460"
+    },
+    {
+      "id": "YB94-2-2",
+      "doctor": "2nd Doctor",
+      "era": "Comic",
+      "title": "Doctor Who's Infamous Moments in History",
+      "location": "A battlefield, France",
+      "year": 1453.5,
+      "yearLabel": "1453 CE (assumed: the strip names the event, not the year)",
+      "y": 5.28,
+      "transit": "vortex",
+      "companions": "",
+      "friends": "",
+      "event": "At the end of the Hundred Years' War",
+      "note": "At the end of the Hundred Years' War. A comedy strip; the Tardis Wiki does not treat it as a valid source for its own articles.",
+      "category": "comic",
+      "flags": [
+        "comic",
+        "date-assumed",
+        "place-assumed"
+      ],
+      "locationConfidence": "low",
+      "dateConfidence": "low",
+      "v2": {
+        "masterRow": "Second Doctor #401",
+        "masterGroup": "Second Doctor",
+        "masterOrder": 401,
+        "media": "Comic",
+        "beatSource": "added from the strip The Dude sent, 25 Dec 2026, 14:52",
+        "sourceIds": [
+          "YB94-2-2"
+        ],
+        "multiDoctorStory": true,
+        "locationStatus": "sourced",
+        "locationSource": "the strip itself, Doctor Who Yearbook 1994, page 43 (screen from The Dude), and the Tardis Wiki page Doctor Who's Infamous Moments in History (comic story)",
+        "placeRating": "low",
+        "placeRatingReview": "25 Dec 2026: the strip itself, Doctor Who Yearbook 1994, page 43 (screen from The Dude), and the Tardis Wiki page Doctor Who's Infamous Moments in History (comic story): the Doctor watches the fighting stop; the strip names the war, not the place, and France is assumed.",
+        "datePrecision": "approximate",
+        "dateStatus": "interpolated",
+        "dateSource": "assumed from general history: the war ended in 1453",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed. The strip shows the event and gives no year; the war ended in 1453.",
+        "masterOrderReview": "25 Dec 2026: assumed; placed beside the other strip from the same yearbook.",
+        "dateOffsetDerived": true,
+        "placement": "deliberate",
+        "mainDoctor": null,
+        "timelineBase": 361,
+        "timelineIndex": 2,
+        "btId": "BT-007682",
+        "classes": {
+          "spinoff": false
+        },
+        "classSources": {
+          "spinoff": "derived: DW series prefix (default, overridable)"
+        }
+      },
+      "mainlineOrder": 361,
+      "storyId": "DW-05460"
     },
     {
       "id": "P31-0597",
@@ -22293,7 +22424,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 360,
+        "timelineBase": 362,
         "timelineIndex": 2,
         "btId": "BT-001366",
         "classes": {
@@ -22307,7 +22438,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 360
+      "mainlineOrder": 362
     },
     {
       "id": "V2-SECOND-0403",
@@ -22360,7 +22491,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 361,
+        "timelineBase": 363,
         "timelineIndex": 2,
         "btId": "BT-001367",
         "classes": {
@@ -22372,7 +22503,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 361,
+      "mainlineOrder": 363,
       "storyId": "DW-00712"
     },
     {
@@ -22420,7 +22551,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 362,
+        "timelineBase": 364,
         "timelineIndex": 2,
         "btId": "BT-000872",
         "classes": {
@@ -22434,7 +22565,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 362
+      "mainlineOrder": 364
     },
     {
       "id": "P31-0812",
@@ -22475,7 +22606,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 363,
+        "timelineBase": 365,
         "timelineIndex": 2,
         "btId": "BT-001369",
         "classes": {
@@ -22489,7 +22620,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 363
+      "mainlineOrder": 365
     },
     {
       "id": "V2-SECOND-0407",
@@ -22530,7 +22661,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 364,
+        "timelineBase": 366,
         "timelineIndex": 2,
         "btId": "BT-000545",
         "classes": {
@@ -22545,7 +22676,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Daleks; Sontarans",
-      "mainlineOrder": 364,
+      "mainlineOrder": 366,
       "storyId": "DW-00244"
     },
     {
@@ -22590,7 +22721,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 365,
+        "timelineBase": 367,
         "timelineIndex": 2,
         "btId": "BT-001370",
         "classes": {
@@ -22604,7 +22735,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 365
+      "mainlineOrder": 367
     },
     {
       "id": "P31-1223",
@@ -22646,7 +22777,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 366,
+        "timelineBase": 368,
         "timelineIndex": 2,
         "btId": "BT-001371",
         "classes": {
@@ -22660,7 +22791,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 366
+      "mainlineOrder": 368
     },
     {
       "id": "V2-SECOND-0410",
@@ -22740,7 +22871,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 367,
+        "timelineBase": 369,
         "timelineIndex": 2,
         "btId": "BT-000484",
         "classes": {
@@ -22750,7 +22881,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 367,
+      "mainlineOrder": 369,
       "storyId": "DW-00214"
     },
     {
@@ -22803,7 +22934,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 368,
+        "timelineBase": 370,
         "timelineIndex": 2,
         "btId": "BT-001374",
         "classes": {
@@ -22816,7 +22947,7 @@
         "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Cybermen",
-      "mainlineOrder": 368,
+      "mainlineOrder": 370,
       "storyId": "DW-00716"
     },
     {
@@ -22862,7 +22993,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 369,
+        "timelineBase": 371,
         "timelineIndex": 2,
         "btId": "BT-001376",
         "classes": {
@@ -22876,7 +23007,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'low-medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 369
+      "mainlineOrder": 371
     },
     {
       "id": "V2-SECOND-0413",
@@ -22921,7 +23052,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 370,
+        "timelineBase": 372,
         "timelineIndex": 2,
         "btId": "BT-001377",
         "classes": {
@@ -22933,7 +23064,7 @@
         "dateRating": "medium",
         "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 370,
+      "mainlineOrder": 372,
       "storyId": "DW-00718"
     },
     {
@@ -22976,7 +23107,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
-        "timelineBase": 371,
+        "timelineBase": 373,
         "timelineIndex": 2,
         "btId": "BT-001378",
         "classes": {
@@ -22992,7 +23123,7 @@
       },
       "friends": "Brigadier Lethbridge-Stewart",
       "monsters": "Cybermen",
-      "mainlineOrder": 371
+      "mainlineOrder": 373
     },
     {
       "id": "CM03-0052",
@@ -23039,7 +23170,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 372,
+        "timelineBase": 374,
         "timelineIndex": 2,
         "btId": "BT-001379",
         "classes": {
@@ -23054,7 +23185,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 372
+      "mainlineOrder": 374
     },
     {
       "id": "CM03-0053",
@@ -23098,7 +23229,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 373,
+        "timelineBase": 375,
         "timelineIndex": 2,
         "btId": "BT-001380",
         "classes": {
@@ -23112,7 +23243,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 373
+      "mainlineOrder": 375
     },
     {
       "id": "V2-SECOND-0418",
@@ -23149,7 +23280,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 374,
+        "timelineBase": 376,
         "timelineIndex": 2,
         "btId": "BT-000880",
         "classes": {
@@ -23163,7 +23294,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 374,
+      "mainlineOrder": 376,
       "storyId": "DW-00383"
     },
     {
@@ -23207,7 +23338,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": true,
         "placement": "deliberate",
-        "timelineBase": 375,
+        "timelineBase": 377,
         "timelineIndex": 2,
         "btId": "BT-001381",
         "classes": {
@@ -23221,7 +23352,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 375,
+      "mainlineOrder": 377,
       "storyId": "DW-00722"
     },
     {
@@ -23266,7 +23397,7 @@
         "dateOffsetDerived": false,
         "placement": "default",
         "mainDoctor": null,
-        "timelineBase": 376,
+        "timelineBase": 378,
         "timelineIndex": 2,
         "btId": "BT-000911",
         "classes": {
@@ -23280,7 +23411,7 @@
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'low-medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 376
+      "mainlineOrder": 378
     },
     {
       "id": "GAME-2-LIT",
@@ -23325,7 +23456,7 @@
         "dateOffsetDerived": true,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 377,
+        "timelineBase": 379,
         "timelineIndex": 2,
         "btId": "BT-001382",
         "classes": {
@@ -23339,7 +23470,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 377,
+      "mainlineOrder": 379,
       "storyId": "DW-00723"
     },
     {
@@ -23384,7 +23515,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 378,
+        "timelineBase": 380,
         "timelineIndex": 2,
         "btId": "BT-001388",
         "classes": {
@@ -23399,7 +23530,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 378
+      "mainlineOrder": 380
     },
     {
       "id": "GL06-0014",
@@ -23445,7 +23576,7 @@
         "datePrecision": "year",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 379,
+        "timelineBase": 381,
         "timelineIndex": 2,
         "btId": "BT-001389",
         "classes": {
@@ -23459,7 +23590,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 379
+      "mainlineOrder": 381
     },
     {
       "id": "CM03-0055",
@@ -23503,7 +23634,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 380,
+        "timelineBase": 382,
         "timelineIndex": 2,
         "btId": "BT-001390",
         "classes": {
@@ -23517,7 +23648,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 380
+      "mainlineOrder": 382
     },
     {
       "id": "COM-2-TVC15",
@@ -23563,7 +23694,7 @@
         "dateOffsetDerived": false,
         "placement": "deliberate",
         "mainDoctor": null,
-        "timelineBase": 381,
+        "timelineBase": 383,
         "timelineIndex": 2,
         "btId": "BT-001391",
         "classes": {
@@ -23578,7 +23709,7 @@
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
       "monsters": "Time Lords",
-      "mainlineOrder": 381,
+      "mainlineOrder": 383,
       "storyId": "DW-00727"
     },
     {
@@ -23622,7 +23753,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 382,
+        "timelineBase": 384,
         "timelineIndex": 2,
         "btId": "BT-001392",
         "classes": {
@@ -23636,7 +23767,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 382,
+      "mainlineOrder": 384,
       "storyId": "DW-00728"
     },
     {
@@ -23680,7 +23811,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 383,
+        "timelineBase": 385,
         "timelineIndex": 2,
         "btId": "BT-001393",
         "classes": {
@@ -23694,7 +23825,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 383,
+      "mainlineOrder": 385,
       "storyId": "DW-00729"
     },
     {
@@ -23738,7 +23869,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 384,
+        "timelineBase": 386,
         "timelineIndex": 2,
         "btId": "BT-001394",
         "classes": {
@@ -23752,7 +23883,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 384,
+      "mainlineOrder": 386,
       "storyId": "DW-00730"
     },
     {
@@ -23796,7 +23927,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 385,
+        "timelineBase": 387,
         "timelineIndex": 2,
         "btId": "BT-001395",
         "classes": {
@@ -23810,7 +23941,7 @@
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },
-      "mainlineOrder": 385,
+      "mainlineOrder": 387,
       "storyId": "DW-00731"
     },
     {
@@ -23868,7 +23999,7 @@
         "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "deliberate",
-        "timelineBase": 386,
+        "timelineBase": 388,
         "timelineIndex": 2,
         "btId": "BT-001667",
         "classes": {
@@ -23880,7 +24011,7 @@
       },
       "foes": "The Master / Missy",
       "monsters": "Daleks",
-      "mainlineOrder": 386,
+      "mainlineOrder": 388,
       "storyId": "DW-00964"
     },
     {
@@ -23918,7 +24049,7 @@
         "sharedWith": "3rd Doctor",
         "boundary": "end",
         "fixedAnchor": true,
-        "timelineBase": 387,
+        "timelineBase": 389,
         "dateRating": "low",
         "placeRating": "medium",
         "timelineIndex": 2,
@@ -23930,7 +24061,7 @@
           "spinoff": "derived: DW series prefix (default, overridable)"
         }
       },
-      "mainlineOrder": 387,
+      "mainlineOrder": 389,
       "storyId": "DW-00604"
     }
   ],

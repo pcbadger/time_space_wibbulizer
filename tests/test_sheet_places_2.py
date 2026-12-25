@@ -10,7 +10,7 @@ check("each place, year and rating is as recorded", not bad, bad)
 check("guessed dates and places are marked as assumed", all("date-assumed" in B[t]["flags"] for t in ("BT-006541", "BT-005536", "BT-006505", "BT-007668", "BT-007669")) and all("place-assumed" in B[t]["flags"] for t in ("BT-006541", "BT-005536", "BT-006622")))
 check("places resting on The Dude's reading say so", all("The Dude" in B[t]["v2"]["locationStatus"] for t in ("BT-006541", "BT-006622")))
 check("Amy's History Hunt shares its place and year with The War of Art", (B["BT-005689"]["location"], B["BT-005689"]["year"]) == (B["BT-005688"]["location"], B["BT-005688"]["year"]))
-check("Apply Within and A Good Man stay unknown, with what was found on file", all(B[t]["v2"]["placeRating"] == "none" and w in B[t]["v2"]["placeRatingReview"] for t, w in (("BT-005921", "Brilliant Book 2012"), ("BT-006344", "his copy"))))
+check("A Good Man stays unknown, with what was found on file", all(B[t]["v2"]["placeRating"] == "none" and w in B[t]["v2"]["placeRatingReview"] for t, w in (("BT-006344", "his copy"),)))
 rd = lambda f: {x[k]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", f), encoding="utf-8-sig")) for k in ("beat id (new)", "beat id") if k in x}
 CW, ID = rd("beat_story_crosswalk_v1.csv"), rd("beat_ids_v1.csv")
 NEW = {"BT-007666": (2, "Satellite Five, Earth orbit", 199909, "medium", "year"), "BT-007667": (3, "Central Park, Manhattan, New York", 1932.62, "medium", "day"), "BT-007668": (4, "Regnidorch II", 2025, "low", "range"), "BT-007669": (5, "New New York, New Earth", None, "low", None)}

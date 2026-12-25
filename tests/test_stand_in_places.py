@@ -5,13 +5,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); fails = []
 def check(name, ok, info=""): print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % (info,) if info else "")); ok or fails.append(name)
 A = [b for f in glob.glob(os.path.join(ROOT, "data", "*.json")) if "manifest" not in f for b in json.load(open(f, encoding="utf-8"))["beats"]]
 R = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "stand_in_places_v1.csv"), encoding="utf-8"))); C = collections.Counter(r["outcome"] for r in R)
-check("311 entries, each once: 123 placed, 82 with no setting, 106 unknown", len({r["beat id"] for r in R}) == 311 and C == {'no setting': 82, 'still unknown': 106, 'placed': 123}, dict(C))
+check("311 entries, each once: 136 placed, 89 with no setting, 86 unknown", len({r["beat id"] for r in R}) == 311 and C == {'no setting': 89, 'still unknown': 86, 'placed': 136}, dict(C))
 bad = [b["v2"]["btId"] for b in A if (b.get("location") or "").startswith("Unknown location") and b["v2"].get("placeRating") not in ("none", "unknown")]
 check("an entry that reads 'Unknown location' is always rated unknown", not bad, bad[:5])
 bad = [b["v2"]["btId"] for b in A if (b.get("location") or "").startswith("No setting (") != ("no-setting" in (b.get("flags") or []))]
 check("'No setting' and the flag no-setting always go together", not bad, bad[:5])
 B = {b["v2"]["btId"]: b for b in A}
-bad = [r["beat id"] for r in R if r["outcome"] == "no setting" and (not r["why"] or "by type" in r["why"] or "wiki" not in r["why"])]
+bad = [r["beat id"] for r in R if r["outcome"] == "no setting" and (not r["why"] or "by type" in r["why"] or ("wiki" not in r["why"] and not r["why"].startswith("the strip itself")))]
 check("every no-setting entry names its evidence", not bad, bad[:5])
 want = {"placed": lambda b, r: b["location"] == r["place"] and b["v2"]["placeRating"] == r["rating"], "no setting": lambda b, r: b["location"] == r["place"], "still unknown": lambda b, r: b["v2"]["placeRating"] in ("none", "unknown")}
 ID = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig"))}

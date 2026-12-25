@@ -271,3 +271,27 @@ Only a scene from The Day of the Doctor: BT-005463 is retired, ID reserved.
 ## 25 December 2026, 14:03: Zygon
 
 The same for the Twelfth Doctor webcast Zygon, a scene from The Zygon Invasion: BT-006343 is retired, ID reserved.
+
+## 25 December 2026, 14:11: the sheet again, and a fifth batch
+
+The Dude's new sheet notes: Worlds Collide (Thirteenth Doctor) is present-day Earth, and he finds no sign of the Fifteenth Doctor in it. Seventeen more entries are placed, eleven of them numbered Untitled entries or Wild Ride matched to their wiki pages. Four Untitled entries look like second copies of others; nothing is retired without his word. Script: `docs/research/guide_places_4_v1.py`.
+
+## 25 December 2026, 14:22: five retired
+
+Untitled 0018 is Wild Ride, 0032 is 0016, 0024 is 0008 and 0030 is 0014; and the Fifteenth Doctor is not in Worlds Collide. All five retired, IDs reserved. Script: `docs/research/duplicates_1422_v1.py`.
+
+## 25 December 2026, 14:34: Mind Snatch
+
+The Dude, from the strip itself: the main setting is the Doctor's cottage in Wales, 1976. Script: `docs/research/mind_snatch_v1.py`.
+
+## 25 December 2026, 14:52: the 1994 Yearbook strips
+
+The Dude found both Quinn and Howett strips in the Internet Archive copy. Seven Untitled entries are one gag panel, Grim Realisation of a Time Lord: one story, no setting. Doctor Who's Infamous Moments in History had no entry and is added, one scene for each Doctor and two for the Second. The strip gives the events; the years are from general history and assumed. Script: `docs/research/yearbook_1994_v1.py`.
+
+## 25 December 2026, 15:26: The Brilliant Book 2012
+
+The Dude sent the pages. Apply Within is set at Craig Owens's house in Colchester during Closing Time. The Lesson of the Unholy Water is set at a monastery well in the early 17th century. Script: `docs/research/brilliant_book_2012_v1.py`.
+
+## 25 December 2026, 16:13: more of The Brilliant Book 2012
+
+Tricky Dicky and Apply Within add nothing: both retired, IDs reserved. Three Months, Three Companions. (for a time Untitled 0031) fills in a little for Day of the Moon: Area 51, April to July 1969, placed just before it. Waving Through Time is placed from its page: Pinewood, 11 March 1968, with scenes in 1601 and 1066. Script: `docs/research/brilliant_book_2012_2_v1.py`.
