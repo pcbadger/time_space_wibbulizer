@@ -171,3 +171,7 @@ Three Bernice Summerfield stories filed under a Doctor (four entries), four scen
 ## 24 December 2026, 22:54: The Light at the End and far dates
 
 In The Light at the End the Doctor tries to reach Gallifrey but does not get there, so BT-000280 stays retired. A date a long way out is fine if that is the date (The Pilot).
+
+## 25 December 2026, 07:15: the 214 entries with no place
+
+Every wiki page that cites each story was read, with TARDIS Guide (the owner's suggestion), Big Finish pages and our own texts. Results for all 214 are in `docs/research/unknown_places_214_v1.csv`. Script: `docs/research/unknown_places_214_v1.py`.
