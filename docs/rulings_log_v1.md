@@ -183,3 +183,23 @@ Christmas Special (BT-003256) is the one entry for the Slist Show story. The Key
 ## 25 December 2026: review of PR 179
 
 Five places went back to unknown: We Are the Daleks!, Crucible, Firebreak, A Prologue and The Red and the Blue. The Dude: a date within a year is good enough that far back, so The Judgment of Solomon stays at 793. Script: `docs/research/unknown_places_review_v1.py`.
+
+## 25 December 2026, 07:46: the 311 stand-ins
+
+The 311 entries that read "Unknown location" but were rated low: 81 now have a place, 121 are marked as having no setting (guides, poems, promos, games with no story), and 109 go back to unknown. Results: `docs/research/stand_in_places_v1.csv`. Script: `docs/research/stand_in_places_v1.py`.
+
+## 25 December 2026, 07:58: four repeats retired
+
+Time's Assassin is one entry (BT-002289), Tesseract is one entry (BT-005408), and The Last Will is one entry (BT-005157). Script: `docs/research/four_repeats_v1.py`.
+
+## 25 December 2026, 08:02: The False Guardian
+
+One entry, BT-002285 in the 41st century; BT-002286 is retired. Script: `docs/research/false_guardian_v1.py`.
+
+## 25 December 2026: review of PR 180
+
+The 121 "no setting" entries were judged one title at a time; those with no evidence went back to unknown. Script: `docs/research/no_setting_review_v1.py`.
+
+## 25 December 2026: second review of PR 180
+
+Radio Times, Introducing Doctor Who: Redacted and the court in Doctor Who and the Adaptation of Death go to unknown. Script: `docs/research/no_setting_review_2_v1.py`.
