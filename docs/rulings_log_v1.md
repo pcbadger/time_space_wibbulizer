@@ -324,3 +324,11 @@ The Seventh Doctor advert: a beach on Earth, 1989. Script: `docs/research/radio_
 - 17:54, The Story of Aladdin: the Crackerjack pantomime of 24 December 1974, with Terry Walsh as the Third Doctor. Borderline canon, but allowed: a BBC production with the regular stunt double. At 18:02: the setting is the pantomime itself, BBC Television Centre, London, 1974, on a Friday, not Aladdin's cave. The broadcast date was a Tuesday.
 
 Script: `docs/research/adverts_and_webcasts_v1.py`.
+
+## 25 December 2026, 18:15: Untitled 0019, and research on comics, short stories and audios
+
+Untitled 0019 is another case of the Doctor working for the BBC: a BBC studio, London, 2024. The adventures only mentioned in other stories stay on the list for now; a way to place entries with no information at all comes last, once the numbers are down. Script: `docs/research/comics_shorts_audios_v1.py`.
+
+## 25 December 2026, 18:30: eight doubles dropped
+
+The Highwayman (Untitled 0020), The Prisoner Paradox (The Prison Paradox), Time Out of Mind (Holiday Special), Vampire Hurricane (Snowfall), Untitled 0025 (After Midnight and Before Midnight), Crucible and Firebreak (Cybergene), The Twilight Enclave (Fear of the Light). Script: `docs/research/eight_doubles_v1.py`.

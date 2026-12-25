@@ -5076,15 +5076,16 @@
       "series": "Shalka Doctor",
       "doctor": "Shalka Doctor",
       "category": "novel",
-      "location": "Unknown location (inferred: Shalka Doctor's typical placement, in the Vortex)",
-      "y": -3.41,
+      "location": "A cavern with an ancient altar, not named",
+      "y": 12.37,
       "year": 2006.0,
       "yearLabel": "1006 CE to 3006 CE (assumed: after Scream of the Shalka)",
-      "locationConfidence": "inferred",
+      "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
         "novel",
-        "date-assumed"
+        "date-assumed",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "Shalka Doctor #2",
@@ -5095,18 +5096,20 @@
         "sourceIds": [
           "OWNER-0003"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "sourced",
+        "locationSource": "the story text (private library, not committed): the TARDIS lands in a vast cavern with a bloodstained altar; its world is not given",
         "dateStatus": "ruling",
         "dateSource": "The Dude, 24 Dec 2026: assumed range, after Scream of the Shalka",
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1006 CE to 3006 CE, assumed: after Scream of the Shalka.",
-        "placeRating": "none",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Feast of the Stone (short story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed. 25 Dec 2026: TARDIS Guide, The Feast of the Stone (tardis.guide/story/the-feast-of-the-stone/): no place listed; still unknown.",
+        "placeRating": "low",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki and Tardis Wiki (local dump) (rated none); pages found (TARDIS.wiki: The Feast of the Stone (short story)) but they give no place. The stored place is a placeholder (the beat is parked and was never placed), so there is nothing to rate and it stays none. The stored value was not changed. 25 Dec 2026: TARDIS Guide, The Feast of the Stone (tardis.guide/story/the-feast-of-the-stone/): no place listed; still unknown. 25 Dec 2026: the story text (private library, not committed): the TARDIS lands in a vast cavern with a bloodstained altar; its world is not given.",
         "yearBeforeCorrection": "~2004 (inferred, not a story date)",
         "yearFrom": 1006,
         "yearTo": 3006,
         "datePrecision": "year",
+        "locationBeforeCorrection": "Unknown location (inferred: Shalka Doctor's typical placement, in the Vortex)",
+        "unknownLocationProxy": false,
         "corrected": [
           "v2.media",
           "v2.dateRating",
@@ -5125,12 +5128,21 @@
           "flags",
           "v2.dateRating",
           "v2.dateRatingReview",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "btId": "BT-007254",
         "classes": {
           "spinoff": false

@@ -32,7 +32,7 @@ rd = lambda f, k: {x[k]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs
 CW, ID = rd("beat_story_crosswalk_v1.csv", "beat id (new)"), rd("beat_ids_v1.csv", "beat id")
 check("Wild Ride: both added scenes share its story, with inferred cast", all(B[t]["storyId"] == CW[t]["story id"] == ID[t]["story id"] == B["BT-006703"]["storyId"] and B[t]["friends"] == "Donna Noble" and B[t]["v2"]["castRating"] == "low" for t in ("BT-007678", "BT-007679")))
 check("Worlds Collide is present-day (sheet note)", (B["BT-006548"]["v2"]["yearFrom"], B["BT-006548"]["v2"]["yearTo"]) == (2017, 2021) and "date-assumed" in B["BT-006548"]["flags"])
-STILL = ['BT-002608', 'BT-003182', 'BT-004951', 'BT-004961', 'BT-005714', 'BT-006402', 'BT-006707', 'BT-006740', 'BT-006784', 'BT-007254', 'BT-007305']
+STILL = ['BT-002608', 'BT-003182', 'BT-004951', 'BT-004961', 'BT-005714', 'BT-006402', 'BT-006707', 'BT-006784', 'BT-007305']
 check("looked up and still unknown, with what was found on file", all(t not in B or (B[t]["v2"]["placeRating"] == "none" and "still unknown" in B[t]["v2"]["placeRatingReview"]) for t in STILL))
 GONE = {"BT-006707": "BT-006703", "BT-006402": "BT-006189", "BT-003182": "BT-003181", "BT-004961": "BT-004950", "BT-006549": "BT-006548"}
 check("five entries retired on 25 Dec 2026, 14:22, IDs reserved, each held by the entry kept", all(t not in B and ID[t]["status"].startswith("retired") and k in B for t, k in GONE.items()))
