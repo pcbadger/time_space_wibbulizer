@@ -5152,15 +5152,15 @@
       "category": "short",
       "flags": [
         "short",
-        "year-placeholder",
         "location-researched",
         "coordinate-review",
-        "date-estimate"
+        "date-estimate",
+        "date-assumed"
       ],
       "plotScope": "main",
       "afterTV": "Marco Polo",
       "confidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "locationConfidence": "medium",
       "v2": {
         "masterRow": "First Doctor #86",
@@ -5176,6 +5176,14 @@
         "dateStatus": "pass 2: fan wiki",
         "dateSource": "fan wiki | listing: The Verge of Death (short story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214101510.xml rev 3818182; match: doctor+title+media",
         "notes": "wiki page \"The Verge of Death (short story)\" (Tardis-categories-20261214101510.xml rev 3818182); infobox doctor: First Doctor",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
+        "corrected": [
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
+        ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
@@ -5190,8 +5198,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'medium' (confidence_map_v1.csv); not a fresh lookup"
       },

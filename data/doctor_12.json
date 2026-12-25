@@ -939,11 +939,11 @@
       "category": "comic",
       "doctor": "12th Doctor",
       "locationConfidence": "lead only",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "comic",
         "transit-default-unverified",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #14",
@@ -962,6 +962,8 @@
         "locationBeforeCorrection": "Outer solar system",
         "placeRating": "low",
         "placeRatingReview": "24 Dec 2026: sourced place (wiki). The wiki page names The Doctor's TARDIS; 'Outer solar system' was only a stand-in.",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "location",
           "y",
@@ -970,6 +972,10 @@
           "v2.locationSource",
           "v2.placeRating",
           "v2.placeRatingReview",
+          "flags",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
           "flags"
         ],
         "pass2Cast": "fan wiki | listing: The Inversion of Time (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3648131; match: doctor+title+media",
@@ -986,9 +992,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "friends": "Clara Oswald",
       "monsters": "Ogrons",
@@ -4770,9 +4774,10 @@
       "year": 2014.88,
       "yearLabel": "2014.88 (set in a dream: date of the previous story, Dark Water (3W Institute / St. Paul's Ca; Tardis Wiki category; plotting placeholder, not a story date)",
       "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
-        "novel"
+        "novel",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #64",
@@ -4789,6 +4794,8 @@
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): Ian the Elf (short story)); All of it is inside a shared dream The placeholder was replaced.",
         "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in a dream, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "v2.placeRatingReview",
           "location",
@@ -4797,7 +4804,11 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -4811,9 +4822,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 67,
       "storyId": "DW-04864"
@@ -16119,9 +16128,10 @@
       "year": 1944.5,
       "yearLabel": "1944.5 (set entirely in the TARDIS: date of the previous story, Base of Operations, neighbours not in date order; Tardis Wiki category; plotting placeholder)",
       "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
-        "audio"
+        "audio",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #221",
@@ -16138,6 +16148,8 @@
         "placeRatingReview": "24 Dec 2026: looked at the private library (Tardis Wiki story page (dump, full text): The Lost Planet (audio story)); Infestation is inside the ship; Ultacan is reached through a hidden door within it The placeholder was replaced.",
         "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "v2.placeRatingReview",
           "location",
@@ -16146,7 +16158,11 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -16160,9 +16176,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 230,
       "storyId": "DW-04995"
@@ -19744,12 +19758,12 @@
       "category": "comic",
       "doctor": "12th Doctor",
       "locationConfidence": "pass 2 (fan wiki)",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "comic",
         "transit-default-unverified",
         "keyword-lead",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #264",
@@ -19766,6 +19780,14 @@
         "dateSource": "fan wiki | listing: The Faceless Two (comic story) (wiki dump) | level 4 | category tag ['tardis']; Tardis-categories-20261214100958.xml rev 3647729; match: doctor+title+media",
         "bandBasis": "same place as 3 sourced beat(s) already placed (median y of the main band; 3 of 3 in that band)",
         "notes": "wiki page \"The Faceless Two (comic story)\" (Tardis-categories-20261214100958.xml rev 3647729); infobox doctor: Twelfth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check; wiki page \"The Faceless Two (comic story)\" (Tardis-categories-20261214100958.xml rev 3647729); infobox doctor: Twelfth Doctor; Chas row, filled by Clive from the wiki dump at The Dude's request (14 Dec 2026); Chas to double-check",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
+        "corrected": [
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
+        ],
         "pass2Cast": "fan wiki | listing: The Faceless Two (comic story) (wiki dump) | level 4 | infobox companions/featuring/enemy; Tardis-categories-20261214100958.xml rev 3647729; match: doctor+title+media",
         "sceneAnalysis": "whole story",
         "datePrecision": "approximate",
@@ -19780,8 +19802,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "medium",
         "placeRatingBasis": "migrated from legacy locationConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
       },

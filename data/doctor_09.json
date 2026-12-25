@@ -6076,9 +6076,10 @@
       "year": 2015.4,
       "yearLabel": "2015.4 (set entirely in the TARDIS: date of the previous story, Doctor Who: Legacy (War Doctor Chapters), neighbours not in date order; Tardis Wiki category; plotting placeholder)",
       "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
-        "comic"
+        "comic",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "War Doctor #76",
@@ -6096,6 +6097,8 @@
         "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated low, one source family); the stored place (Unknown location (inferred: War Doctor's typical placement, in the Vortex)) was a placeholder, so it is replaced (owner rulings: wiki is better than placeholder; planets are classed by the planets list and the build guide, never assumed alien): TARDIS-only setting: band -3 (build guide: vortex and dimensions, including TARDIS-only travel); the old wording is kept in v2.locationBeforeCorrection and the spatial band follows the new place. Step: sweep.",
         "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the previous story only to plot it.",
         "corrected": [
           "v2.placeRatingReview",
           "location",
@@ -6104,7 +6107,11 @@
           "v2.locationStatus",
           "v2.locationSource",
           "v2.placeRating",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "monstersBasis": "whole story; page: Pull to Open (comic story); text: none | Chas row, filled by Clive; Chas to double-check",
@@ -6120,9 +6127,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "monsters": "Daleks; Time Lords",
       "mainlineOrder": 80,
@@ -8927,11 +8932,11 @@
       "category": "novel",
       "doctor": "9th Doctor",
       "locationConfidence": "inferred",
-      "dateConfidence": "pass 2 (fan wiki)",
+      "dateConfidence": "low",
       "flags": [
         "novel",
         "transit-default-unverified",
-        "year-placeholder"
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Ninth Doctor #2",
@@ -8951,7 +8956,8 @@
         "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki (local dump) (rated low, one source family); the stored place (Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)) was a placeholder, so it is replaced (owner rulings: wiki is better than placeholder; planets are classed by the planets list and the build guide, never assumed alien): TARDIS-only setting: band -3 (build guide); the old wording is kept in v2.locationBeforeCorrection and the spatial band follows the new place. Step: sweep.",
         "locationBeforeCorrection": "Unknown location (inferred: 9th Doctor's typical placement, in the Vortex)",
         "placeRating": "low",
-        "dateRatingReview": "25 Dec 2026: The Dude: later only if the story mentions the Time War. The full story (doctorwho.tv) was read: it never does, and gives no year. So the date of the next story stays, by the rule for stories set in the TARDIS. The other value was about 4043, from his 16 Dec placing of Ninth Doctor Time War stories.",
+        "dateRatingReview": "25 Dec 2026: assumed, not evidence. The story is set in the TARDIS, so its date is taken from the next story only to plot it. 25 Dec 2026: The Dude: later only if the story mentions the Time War. The full story (doctorwho.tv) was read: it never does, and gives no year. So the date of the next story stays, by the rule for stories set in the TARDIS. The other value was about 4043, from his 16 Dec placing of Ninth Doctor Time War stories.",
+        "dateRating": "low",
         "corrected": [
           "v2.placeRatingReview",
           "location",
@@ -8962,7 +8968,11 @@
           "v2.placeRating",
           "v2.placeRatingReview",
           "flags",
-          "v2.dateRatingReview"
+          "v2.dateRatingReview",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "story level (scene not located)",
         "datePrecision": "approximate",
@@ -8977,9 +8987,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "dateRating": "medium",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'pass 2 (fan wiki)' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 1,
       "storyId": "DW-01271"
