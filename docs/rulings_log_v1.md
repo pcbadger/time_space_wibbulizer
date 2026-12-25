@@ -219,3 +219,15 @@ Later only if the story mentions the Time War. It does not (full story read on d
 ## 25 December 2026, 10:06: Death of the Doctor
 
 BT-005625 moves from 1951.73 to October 2010, the date of the Sarah Jane Adventures story it belongs to. BT-005626 is the promotional video of the same name, set in the TARDIS, and keeps its plotting date.
+
+## 25 December 2026, 10:06: places from the sheet
+
+The Dude filled in Doctor Who and the Vortex Crystal (Gathwyr), Dr Who Travels in Space (Robot City, on an unknown planet) and Season 17 (an unnamed planet, in August). He read the poem Full Stop: no setting. Script: `docs/research/sheet_places_v1.py`.
+
+## 25 December 2026, 10:24: Salvation and Full Stop
+
+The audio Salvation (Doctor Who: Redacted, episode 10) moves from the First to the Thirteenth Doctor. Full Stop is spoken by the Twelfth Doctor alone, so the other eleven entries, including Untitled 0021, are retired. Script: `docs/research/salvation_full_stop_v1.py`.
+
+## 25 December 2026, 10:39: two stories called Ghosts
+
+The Tenth Doctor and River Song audio (Demonese 2, assumed date) and Doctor Who: Redacted, episode 8 (Powell Estate, 2022, now DW-05459) are separate stories. Script: `docs/research/ghosts_v1.py`.

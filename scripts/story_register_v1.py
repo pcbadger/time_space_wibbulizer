@@ -22,7 +22,7 @@ for f in files:
 # The Dude's rulings (19 Dec 2026): these stories have several Doctors (multi-Doctor); these titles are several unrelated stories, one per Doctor and medium
 MULTI = {key(t) for t in ['Five Card Draw', "The Juror's Story", 'Heart of TARDIS', 'All-Consuming Fire', 'The Forgotten', 'The Eight Doctors',
         'That Time I Nearly Destroyed the World Whilst Looking for a Dress', 'Categorical Imperative', 'Birth of a Renegade']}
-SEPARATE = {key('The Daleks'), key('The Gift'), key('The Revenants'), key('Return of the Daleks'), key('The Return of the Daleks'), key('Petrified')}
+SEPARATE = {key('The Daleks'), key('The Gift'), key('The Revenants'), key('Return of the Daleks'), key('The Return of the Daleks'), key('Petrified'), key('Ghosts')}   # Ghosts: The Dude, 25 Dec 2026, 10:39
 DIVERGENT = {key(t) for t in ['The Ultimate Adventure', 'The Star Beast', 'Human Nature', 'The Lodger', 'Shada']}
 # Stories already checked (docs/migration/story_checks_v1.csv): the flag below never fires on them again. Add a row there when a story has been checked.
 CHECKED = {(r['series'], key(r['story title'])) for r in csv.DictReader(open(ROOT + '/docs/migration/story_checks_v1.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + '/docs/migration/story_checks_v1.csv') else set()
