@@ -18,4 +18,6 @@ check("Human Nature, the novel: Farringham in Norfolk, April 1914", (B["BT-00382
 check("The Well-Mannered War: novel and audio share about 10 billion", B["BT-002435"]["year"] == B["BT-002436"]["year"] == 10000000000)
 check("The Traitor: comic and audio reading share the Sigimund Galaxy", B["BT-001988"]["location"] == B["BT-001989"]["location"] == "A planet in the Sigimund Galaxy")
 check("Last Christmas, Seventh Doctor: the trenches and the London pub are separate", {b["location"] for b in B.values() if b["storyId"] == B["BT-003621"]["storyId"]} == {"The trenches, France", "A pub, London"})
+check("the Crossroads of Time gamebook is retired and the comic remains (The Dude, 21:41)", "BT-003587" not in B and "BT-003586" in B)
+d = B["BT-006364"]; check("Doctor, Doctor, Doctor, Twelfth Doctor: the LEGO webcast, not the audio", (d["location"], d["yearLabel"]) == ("Brick Boulevard, a LEGO world", "2014 to 2018 (midpoint)") and B["BT-004003"]["location"] == "England")
 sys.exit(1 if fails else 0)
