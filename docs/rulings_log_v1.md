@@ -287,3 +287,7 @@ The Dude, from the strip itself: the main setting is the Doctor's cottage in Wal
 ## 25 December 2026, 14:52: the 1994 Yearbook strips
 
 The Dude found both Quinn and Howett strips in the Internet Archive copy. Seven Untitled entries are one gag panel, Grim Realisation of a Time Lord: one story, no setting. Doctor Who's Infamous Moments in History had no entry and is added, one scene for each Doctor and two for the Second. The strip gives the events; the years are from general history and assumed. Script: `docs/research/yearbook_1994_v1.py`.
+
+## 25 December 2026, 15:26: The Brilliant Book 2012
+
+The Dude sent the pages. Apply Within is set at Craig Owens's house in Colchester during Closing Time. The Lesson of the Unholy Water is set at a monastery well in the early 17th century. Script: `docs/research/brilliant_book_2012_v1.py`.

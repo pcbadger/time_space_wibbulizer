@@ -16,4 +16,6 @@ bad = [(t, got(B[t])) for t in WANT if got(B[t]) != WANT[t]]
 check("Infamous Moments: eight scenes, each with its Doctor, file, place and year", not bad, bad)
 check("all eight are one story, with every date low and marked assumed", len({B[t]["storyId"] for t in WANT}) == 1 and all(B[t]["title"] == "Doctor Who's Infamous Moments in History" and B[t]["storyId"] == CW[t]["story id"] == ID[t]["story id"] and B[t]["v2"]["dateRating"] == "low" and "date-assumed" in B[t]["flags"] for t in WANT))
 check("Adric is with the Fifth Doctor and Ace with the Seventh", (B["BT-007685"]["friends"], B["BT-007687"]["friends"]) == ("Adric", "Ace"))
+g = lambda t: (B[t]["location"], B[t]["year"], B[t]["v2"]["placeRating"], B[t]["v2"]["dateRating"])
+check("The Brilliant Book 2012 (15:26): Apply Within and The Lesson of the Unholy Water", g("BT-005921") == ("Craig Owens's house, Colchester, England", 2011.74, "medium", "medium") and g("BT-005890") == ("The Well of the Mother's Tears, a monastery in England", 1617.0, "medium", "medium"))
 sys.exit(1 if fails else 0)
