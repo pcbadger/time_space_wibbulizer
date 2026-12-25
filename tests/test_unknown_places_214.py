@@ -44,5 +44,5 @@ u = B["BT-002770"]["v2"]["dateSource"]; check("Expiry Dating keeps both of the w
 named = [b["v2"]["btId"] for b in B.values() if b["v2"]["btId"] in ("BT-004601", "BT-004602") and b["v2"].get("placeRating") != "none"]
 check("a Time War setting with no named place counts as unknown", not named, named)
 unk = sum(b["v2"].get("placeRating") in ("none", "unknown") for b in B.values()); standin = sum((b.get("location") or "").startswith("Unknown location") and b["v2"].get("placeRating") not in ("none", "unknown") for b in B.values())
-check("ratchet: entries with no real place (rated unknown, plus stand-ins) may not rise above 240", unk + standin <= 240, "%d rated unknown + %d stand-ins" % (unk, standin))
+check("ratchet: entries with no real place (rated unknown, plus stand-ins) may not rise above 233", unk + standin <= 233, "%d rated unknown + %d stand-ins" % (unk, standin))
 sys.exit(1 if fails else 0)

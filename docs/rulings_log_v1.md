@@ -235,3 +235,7 @@ The Tenth Doctor and River Song audio (Demonese 2, assumed date) and Doctor Who:
 ## 25 December 2026, 10:39: River Song
 
 The Dude asked what could be found for the River Song stories parked on 16 December. All ten are off the parked list. Script and reasons: `docs/research/river_song_v1.py`.
+
+## 25 December 2026, 11:49: more places from the sheet
+
+Placed from his notes: #FindTheDoctor, 2020: The Movie, A Sonnet by Will Shakespeare, Amy's History Hunt, An Unlikely Heist, And Introducing... 50 Years is a trailer with no setting. Script: `docs/research/sheet_places_2_v1.py`.

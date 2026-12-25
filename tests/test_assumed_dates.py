@@ -47,7 +47,7 @@ check("reference works carry the flag reference", not bad, bad[:5])
 check("no comic uses the bare stand-in 'Outer solar system' (one beat is an owner ruling)", [b["id"] for b in B.values() if b["location"] == "Outer solar system"] == ["V2-METACR-0004"])
 S = [b for b in B.values() if str(b["v2"].get("notes")).startswith("One beat per setting (The Dude, 24 Dec 2026)")]
 bad = [b["id"] for b in S if any(b.get(k) for k in ("friends", "companions", "monsters", "foes")) and not (b["v2"].get("castRating") == "low" and str(b["v2"].get("castSource")).startswith("INFERRED"))]
-check("cast carried onto the split beats is labelled INFERRED and low, never inherited as checked", len(S) == 328 and not bad, (len(S), bad[:5]))
+check("cast carried onto the split beats is labelled INFERRED and low, never inherited as checked", len(S) == 330 and not bad, (len(S), bad[:5]))
 ids = {x["legacy beat id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig"))}
 bad = [b["id"] for b in S if ids.get(b["id"], {}).get("beat id") != b["v2"]["btId"] or not ids[b["id"]]["status"].startswith("active")]
 check("split beats have unique BT IDs that match the registry", not bad and len({b["v2"]["btId"] for b in B.values()}) == len(B), bad[:5])
