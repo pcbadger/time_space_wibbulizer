@@ -34,4 +34,6 @@ check("Wild Ride: both added scenes share its story, with inferred cast", all(B[
 check("Worlds Collide is present-day (sheet note)", (B["BT-006548"]["v2"]["yearFrom"], B["BT-006548"]["v2"]["yearTo"]) == (2017, 2021) and "date-assumed" in B["BT-006548"]["flags"])
 STILL = ['BT-000363', 'BT-001365', 'BT-001458', 'BT-001973', 'BT-002172', 'BT-002608', 'BT-002921', 'BT-003182', 'BT-003197', 'BT-003591', 'BT-004951', 'BT-004961', 'BT-005714', 'BT-006402', 'BT-006707', 'BT-006740', 'BT-006784', 'BT-007254', 'BT-007305']
 check("looked up and still unknown, with what was found on file", all(t not in B or (B[t]["v2"]["placeRating"] == "none" and "still unknown" in B[t]["v2"]["placeRatingReview"]) for t in STILL))
+GONE = {"BT-006707": "BT-006703", "BT-006402": "BT-006189", "BT-003182": "BT-003181", "BT-004961": "BT-004950", "BT-006549": "BT-006548"}
+check("five entries retired on 25 Dec 2026, 14:22, IDs reserved, each held by the entry kept", all(t not in B and ID[t]["status"].startswith("retired") and k in B for t, k in GONE.items()))
 sys.exit(1 if fails else 0)
