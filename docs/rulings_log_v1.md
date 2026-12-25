@@ -348,3 +348,11 @@ The Dude sent Ghost Town, Paper Moon, At Childhood's End, The Church on Ruby Roa
 ## 25 December 2026, 21:16 and 21:19: mistyped titles
 
 The Dude found that Freedom of Death is Freedom or Death. A check of the other placeless entries for near-miss titles found two more doubles. He approved dropping all three: BT-005402 (Freedom of Death, held by BT-005374), BT-003226 (To Cut a Blade of Glass, held by BT-003209) and BT-002229 (The War of Words, held by BT-002485). Take a Bow is retitled Take a Bow (Tie). Momento Mori (BT-006490) and Moment Mori (BT-006486) may be one story; no source confirms it, so both stay.
+
+## 25 December 2026, 21:27: same title, different story
+
+The Dude asked for the suspected mix-ups to be checked, dates as well as places. 83 titles share a place or date across story entries. Most are one story in two forms and are correct. 39 entries are changed (`docs/research/same_title_mixups_v1.py`), nearly all because they had been matched by title to a different story. Two are left for a ruling: The Crossroads of Time, gamebook (BT-003587), and Doctor, Doctor, Doctor, Twelfth Doctor (BT-006364): no source found for either as a separate story.
+
+## 25 December 2026, 21:41: the two left over
+
+The Dude: there are no Seventh Doctor gamebooks, and the comic is the right Crossroads of Time, so BT-003587 is retired (held by BT-003586). He also pointed to Crossroads in Time, an unproduced Sixth Doctor and Mel audio: a rejected pitch with no plot or setting, not added. Doctor, Doctor, Doctor (BT-006364) is the 2016 LEGO Dimensions webcast, set on Brick Boulevard.

@@ -4235,12 +4235,13 @@
       "category": "untelevised",
       "location": "Outer solar system",
       "y": 10.5,
-      "year": 1975.0,
-      "yearLabel": "the 1970s (midpoint 1975.0; Tardis Wiki category \"Stories set in the 1970s\"; period only, plotting proxy; story-level, scene not checked; matched from CM14-0003)",
+      "year": 2022.0,
+      "yearLabel": "1022 to 3022 (midpoint)",
       "locationConfidence": "matched, not verified",
-      "dateConfidence": "matched, not verified",
+      "dateConfidence": "low",
       "flags": [
-        "untelevised"
+        "untelevised",
+        "date-assumed"
       ],
       "v2": {
         "masterRow": "Meta-Crisis Doctor #4",
@@ -4251,11 +4252,16 @@
         "sourceIds": [],
         "locationStatus": "inferred",
         "locationSource": "graphical placeholder: median y of this Doctor's existing JSON beats",
-        "dateStatus": "inferred",
-        "dateSource": "inferred: same year as the nearest later dated beat \"Meta-Crisis Tenth Doctor (Bad Wolf \"",
+        "dateStatus": "interpolated",
+        "dateSource": "assumed: no source gives a date; a wide range around the release year, 2022",
         "newBeat": true,
         "mergedFootnoteFrom": "Empire of the Wolf",
         "multiDoctorStory": true,
+        "yearFrom": 1022,
+        "yearTo": 3022,
+        "datePrecision": "approximate",
+        "dateRating": "low",
+        "dateRatingReview": "25 Dec 2026: assumed: no source gives a date; a wide range around the release year, 2022.",
         "corrected": [
           "title",
           "v2.media",
@@ -4269,10 +4275,20 @@
           "year",
           "yearLabel",
           "dateConfidence",
-          "v2.multiDoctorStory"
+          "v2.multiDoctorStory",
+          "year",
+          "yearLabel",
+          "v2.yearFrom",
+          "v2.yearTo",
+          "v2.datePrecision",
+          "v2.dateRating",
+          "dateConfidence",
+          "v2.dateStatus",
+          "v2.dateSource",
+          "v2.dateRatingReview",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
-        "datePrecision": "approximate",
         "dateOffsetDerived": false,
         "placement": "default",
         "btId": "BT-004474",
@@ -4282,8 +4298,6 @@
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
         },
-        "dateRating": "low",
-        "dateRatingBasis": "migrated from legacy dateConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup",
         "placeRating": "low",
         "placeRatingBasis": "migrated from legacy locationConfidence 'matched, not verified' (confidence_map_v1.csv); not a fresh lookup"
       },
