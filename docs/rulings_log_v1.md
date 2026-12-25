@@ -199,3 +199,7 @@ One entry, BT-002285 in the 41st century; BT-002286 is retired. Script: `docs/re
 ## 25 December 2026: review of PR 180
 
 The 121 "no setting" entries were judged one title at a time; those with no evidence went back to unknown. Script: `docs/research/no_setting_review_v1.py`.
+
+## 25 December 2026, 08:56: repeated scenes
+
+The 52 second copies are retired: one appearance had come in from two source lists. The Fifth and Sixth Doctors are added to Waiting for Gadot. "Four Doctors" (comic) and "The Four Doctors" are different stories. Script: `docs/research/repeated_scenes_v1.py`.
