@@ -219,3 +219,7 @@ Later only if the story mentions the Time War. It does not (full story read on d
 ## 25 December 2026, 10:06: Death of the Doctor
 
 BT-005625 moves from 1951.73 to October 2010, the date of the Sarah Jane Adventures story it belongs to. BT-005626 is the promotional video of the same name, set in the TARDIS, and keeps its plotting date.
+
+## 25 December 2026, 10:06: places from the sheet
+
+The Dude filled in Doctor Who and the Vortex Crystal (Gathwyr), Dr Who Travels in Space (Robot City, on an unknown planet) and Season 17 (an unnamed planet, in August). He read the poem Full Stop: no setting. Script: `docs/research/sheet_places_v1.py`.
