@@ -179,3 +179,7 @@ Every wiki page that cites each story was read, with TARDIS Guide (the owner's s
 ## 25 December 2026, 07:39: the Slist Show and Doctor of War
 
 Christmas Special (BT-003256) is the one entry for the Slist Show story. The Key to the Key to Time belongs to Doctor of War, which already held it (BT-007287), so the War Doctor copy is retired. Script: `docs/research/slist_and_key_v1.py`.
+
+## 25 December 2026: review of PR 179
+
+Five places went back to unknown: We Are the Daleks!, Crucible, Firebreak, A Prologue and The Red and the Blue. The Dude: a date within a year is good enough that far back, so The Judgment of Solomon stays at 793. Script: `docs/research/unknown_places_review_v1.py`.
