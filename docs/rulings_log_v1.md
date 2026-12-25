@@ -271,3 +271,7 @@ Only a scene from The Day of the Doctor: BT-005463 is retired, ID reserved.
 ## 25 December 2026, 14:03: Zygon
 
 The same for the Twelfth Doctor webcast Zygon, a scene from The Zygon Invasion: BT-006343 is retired, ID reserved.
+
+## 25 December 2026, 14:11: the sheet again, and a fifth batch
+
+The Dude's new sheet notes: Worlds Collide (Thirteenth Doctor) is present-day Earth, and he finds no sign of the Fifteenth Doctor in it. Seventeen more entries are placed, eleven of them numbered Untitled entries or Wild Ride matched to their wiki pages. Four Untitled entries look like second copies of others; nothing is retired without his word. Script: `docs/research/guide_places_4_v1.py`.
