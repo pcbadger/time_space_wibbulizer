@@ -291,3 +291,7 @@ The Dude found both Quinn and Howett strips in the Internet Archive copy. Seven 
 ## 25 December 2026, 15:26: The Brilliant Book 2012
 
 The Dude sent the pages. Apply Within is set at Craig Owens's house in Colchester during Closing Time. The Lesson of the Unholy Water is set at a monastery well in the early 17th century. Script: `docs/research/brilliant_book_2012_v1.py`.
+
+## 25 December 2026, 16:13: more of The Brilliant Book 2012
+
+Tricky Dicky and Apply Within add nothing: both retired, IDs reserved. Three Months, Three Companions. (for a time Untitled 0031) fills in a little for Day of the Moon: Area 51, April to July 1969, placed just before it. Waving Through Time is placed from its page: Pinewood, 11 March 1968, with scenes in 1601 and 1066. Script: `docs/research/brilliant_book_2012_2_v1.py`.

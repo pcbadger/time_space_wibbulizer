@@ -18,9 +18,12 @@ check("the 12 retired beats are not in the data and do not return on regeneratio
 ids = {x["beat id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig"))}
 check("their BT IDs stay in the registry as retired (never reused)", all(not ids[r["BT id"]]["status"].startswith("active") for r in ret))
 sid = {x["story id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "story_ids_v1.csv"), encoding="utf-8-sig"))}
-check("the 8 fixed beats are short stories with a short flag and no novel flag", all(B[r["BT id"]]["category"] == "short" and "short" in B[r["BT id"]]["flags"] and "novel" not in B[r["BT id"]]["flags"] for r in med))
+GONE = {"BT-005921", "BT-005926"}   # Apply Within and Tricky Dicky: dropped by The Dude, 25 Dec 2026, 16:13
+check("a fixed beat is missing only if The Dude dropped it", {r["BT id"] for r in med if r["BT id"] not in B} == GONE)
+med = [r for r in med if r["BT id"] not in GONE]
+check("the 6 live fixed beats are short stories with a short flag and no novel flag", all(B[r["BT id"]]["category"] == "short" and "short" in B[r["BT id"]]["flags"] and "novel" not in B[r["BT id"]]["flags"] for r in med))
 check("unrelated flags survive (placeholder and transit flags on BT-003086; BT-005900 was placed and dated on 25 Dec 2026)", all(f in B[i]["flags"] for i in ("BT-003086",) for f in ("transit-default-unverified",)) and all({"placeholder-location", "place-assumed"} & set(B[i]["flags"]) for i in ("BT-003086",)) and all({"year-placeholder", "date-assumed"} & set(B[i]["flags"]) for i in ("BT-003086",)))   # 24 Dec 2026: an assumed place and date replace the placeholders
-check("the 8 fixed beats keep their media, so story IDs are unchanged", all(B[r["BT id"]]["v2"].get("media") == "Prose" for r in med))
+check("the 6 live fixed beats keep their media, so story IDs are unchanged", all(B[r["BT id"]]["v2"].get("media") == "Prose" for r in med))
 EPISODES = {  # box set: (episode BT IDs, in running order); sources in the ledger (TARDIS.wiki and Big Finish release pages)
     "BT-004663 Battlegrounds": ("BT-004574", "BT-004576", "BT-004577"),
     "BT-004622 Comrades-in-Arms": ("BT-004582", "BT-004584", "BT-004588"),

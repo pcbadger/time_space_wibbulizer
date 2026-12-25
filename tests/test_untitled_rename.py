@@ -8,15 +8,17 @@ def check(name, ok, info=""):
     print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % info if info else "")); ok or fails.append(name)
 cw = list(csv.DictReader(open(os.path.join(ROOT, "docs", "research", "untitled_rename_crosswalk_v1.csv"), encoding="utf-8")))
 check("13 renames recorded, numbered 0021 to 0033 in order", len(cw) == 13 and [r["new title"] for r in cw] == ["Untitled %04d" % n for n in range(21, 34)])
-every = cw; cw = [r for r in cw if r["BT id"] not in GONE]
+every = cw; BACK = {"BT-005924"}   # Untitled 0031 has its printed title again, read by The Dude in The Brilliant Book 2012 (25 Dec 2026, 16:13)
+cw = [r for r in cw if r["BT id"] not in GONE | BACK]
 B = {}
 for f in glob.glob(os.path.join(ROOT, "data", "doctor_*.json")):
     d = json.load(open(f, encoding="utf-8")); d = d if isinstance(d, list) else d["beats"]
     for b in d: B[b["v2"]["btId"]] = b
 check("each beat carries the new title and its old title in v2.titleBeforeCorrection", all(B[r["BT id"]]["title"] == r["new title"] and B[r["BT id"]]["v2"].get("titleBeforeCorrection") == r["old title"] for r in cw))
-check("ratings, dates and BT IDs are still present on all nine that are live", all(B[r["BT id"]]["v2"].get("dateRating") is not None and B[r["BT id"]]["v2"].get("placeRating") is not None for r in cw))
+check("Untitled 0031 is Three Months, Three Companions. again, same IDs", all(B[r["BT id"]]["title"] == r["old title"] and B[r["BT id"]]["storyId"] == r["story id before"] for r in every if r["BT id"] in BACK))
+check("ratings, dates and BT IDs are still present on all eight that are live and still numbered", all(B[r["BT id"]]["v2"].get("dateRating") is not None and B[r["BT id"]]["v2"].get("placeRating") is not None for r in cw))
 xw = {x["beat id (new)"]: x for x in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_story_crosswalk_v1.csv"), encoding="utf-8-sig"))}
-check("story ID unchanged for all nine live (before = after = built crosswalk)", all(r["story id before"] == r["story id after"] == xw[r["BT id"]]["story id"] for r in cw))
+check("story ID unchanged for all eight still numbered (before = after = built crosswalk)", all(r["story id before"] == r["story id after"] == xw[r["BT id"]]["story id"] for r in cw))
 by = {}
 for x in xw.values(): by.setdefault(x["story id"], []).append(x["beat id (new)"])
 check("sibling counts unchanged: no beat moved out of or into these stories", all(len(by[r["story id after"]]) - 1 == int(r["other beats in that story"]) for r in cw))
