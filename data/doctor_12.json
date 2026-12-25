@@ -18642,20 +18642,20 @@
       "id": "row1101",
       "era": "Audio • BF 12DA 1.5",
       "title": "Duty of Care",
-      "location": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+      "location": "The Shadow Proclamation",
       "year": 2020.0,
       "yearLabel": "1020 to 3020 (midpoint)",
-      "y": -3.75,
+      "y": 11.88,
       "transit": "vortex",
       "category": "audio",
       "doctor": "12th Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "low",
       "dateConfidence": "inferred",
       "flags": [
         "audio",
         "transit-default-unverified",
-        "placeholder-location",
-        "date-assumed"
+        "date-assumed",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "Twelfth Doctor #250",
@@ -18666,17 +18666,20 @@
         "sourceIds": [
           "row1101"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "sourced",
+        "locationSource": "The Doctor Who Companion review of Run Fast, Be Kind: the Doctor goes to the Shadow Proclamation in this episode; the other settings are not given",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1020 CE to 3020 CE, assumed: after The Broken Man.",
-        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Duty of Care (audio story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, Duty of Care: no place listed; still unknown.",
+        "placeRatingReview": "23 Dec 2026: looked at TARDIS.wiki (setting page read 23 Dec 2026) (rated none); Duty of Care (audio story) has an empty setting field, so nothing was really looked up; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, Duty of Care: no place listed; still unknown. 25 Dec 2026: The Doctor Who Companion review of Run Fast, Be Kind: the Doctor goes to the Shadow Proclamation in this episode; the other settings are not given.",
         "yearBeforeCorrection": "~2002 (inferred, not a story date)",
         "yearFrom": 1020,
         "yearTo": 3020,
         "datePrecision": "range",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: 12th Doctor's typical placement, in the Vortex)",
+        "unknownLocationProxy": false,
         "corrected": [
           "v2.dateRatingReview",
           "v2.placeRatingReview",
@@ -18692,12 +18695,21 @@
           "flags",
           "v2.dateRating",
           "v2.dateRatingReview",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "flags"
         ],
         "sceneAnalysis": "whole story",
         "dateOffsetDerived": false,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 262,
         "timelineIndex": 13,
         "btId": "BT-006382",
@@ -18706,9 +18718,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 262,
       "storyId": "DW-05018"
