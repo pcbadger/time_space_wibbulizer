@@ -199,3 +199,7 @@ One entry, BT-002285 in the 41st century; BT-002286 is retired. Script: `docs/re
 ## 25 December 2026: review of PR 180
 
 The 121 "no setting" entries were judged one title at a time; those with no evidence went back to unknown. Script: `docs/research/no_setting_review_v1.py`.
+
+## 25 December 2026: second review of PR 180
+
+Radio Times, Introducing Doctor Who: Redacted and the court in Doctor Who and the Adaptation of Death go to unknown. Script: `docs/research/no_setting_review_2_v1.py`.
