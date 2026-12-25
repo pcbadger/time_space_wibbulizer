@@ -303,3 +303,7 @@ Some Doctors play The Weakest Link, so it goes on the Game Station, five years b
 ## 25 December 2026, 16:29: Happy Families
 
 December 1993, central London: the television studio. Script: `docs/research/happy_families_v1.py`.
+
+## 25 December 2026, 16:35: The Appliance of Science
+
+The planet Zanussi, a world of sentient washing machines, 1981. Script: `docs/research/appliance_of_science_v1.py`.
