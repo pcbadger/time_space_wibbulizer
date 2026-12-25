@@ -183,3 +183,7 @@ Christmas Special (BT-003256) is the one entry for the Slist Show story. The Key
 ## 25 December 2026: review of PR 179
 
 Five places went back to unknown: We Are the Daleks!, Crucible, Firebreak, A Prologue and The Red and the Blue. The Dude: a date within a year is good enough that far back, so The Judgment of Solomon stays at 793. Script: `docs/research/unknown_places_review_v1.py`.
+
+## 25 December 2026, 07:46: the 311 stand-ins
+
+The 311 entries that read "Unknown location" but were rated low: 81 now have a place, 121 are marked as having no setting (guides, poems, promos, games with no story), and 109 go back to unknown. Results: `docs/research/stand_in_places_v1.csv`. Script: `docs/research/stand_in_places_v1.py`.
