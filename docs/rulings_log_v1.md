@@ -340,3 +340,7 @@ The Dude asked for the next batch, starting with Ten Days of Christmas. Script: 
 ## 25 December 2026, 20:48: Perfect Timing, both books
 
 The Dude sent both Perfect Timing books. Nine of the ten Perfect Timing stories in the catalogue were read in full; Time Ruins is in neither book. The texts are private and not committed. Script: `docs/research/perfect_timing_texts_v1.py`.
+
+## 25 December 2026, 20:58: three Thirteenth Doctor books
+
+The Dude sent Ghost Town, Paper Moon, At Childhood's End, The Church on Ruby Road and Nine Lives. The first three correct our entries (`docs/research/thirteenth_doctor_books_v1.py`). The Church on Ruby Road agrees with ours. Nine Lives is an unofficial Shalka Doctor anthology and none of its stories are in the catalogue. The texts are private and not committed.
