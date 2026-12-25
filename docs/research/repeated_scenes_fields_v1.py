@@ -14,7 +14,7 @@ DATE = ("year", "yearLabel", "dateConfidence", "v2.yearFrom", "v2.yearTo", "v2.d
 # whole date taken from the retired copy: title -> (fields, reason)
 TAKE = {"The Heroine, the Hero and the Megalomaniac": (DATE, "the retired copy had a researched range; the kept entry had only the default range for a human colony"),
         "Regeneration Impossible": (("yearLabel",), "the retired copy's label gives the full day")}
-KEPT = {"It's a Wonderful War": "both are assumed; the kept entry has the date The Dude placed on 16 Dec", "Nine Minutes Past Four": "the kept entry follows the rule for stories set in the TARDIS; the retired copy had the 16 Dec Ninth Doctor Time War placing. Two rulings disagree, so this is open for The Dude",
+KEPT = {"It's a Wonderful War": "both are assumed; the kept entry has the date The Dude placed on 16 Dec", "Nine Minutes Past Four": "the kept entry follows the rule for stories set in the TARDIS; the retired copy had the 16 Dec Ninth Doctor Time War placing. The Dude, 25 Dec, 09:23: later only if the story mentions the Time War; it does not, so this stands",
         "Party Animals": "the kept entry follows the rule for stories outside time; the retired copy's date was matched and never verified", "Together in Eclectic Dreams": "same assumed range, two years apart by the build's spacing"}
 rows, out = [], []
 for r in csv.DictReader(open("docs/research/repeated_scenes_v1.csv", encoding="utf-8")):

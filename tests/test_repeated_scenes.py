@@ -33,4 +33,16 @@ sig = hashlib.sha256(json.dumps([[B[t].get(k) for k in ("title", "doctor", "even
 check("the 15 uncertain and 7 genuine scenes hold the same content as before", sig == "e0e66201c5abda02", sig)
 bad = [t for t, i in (("BT-007661", "GADOT-5"), ("BT-007662", "GADOT-6")) if t not in B or B[t]["id"] != i or "date-assumed" not in B[t]["flags"] or B[t]["v2"]["placeRating"] != "low" or B[t]["v2"]["dateRating"] != "low" or "Tardis Wiki" not in B[t]["v2"]["locationSource"]]
 check("the two added Gadot entries keep their IDs, are marked as assumed and name a source for the place", not bad, bad)
+KIND = {r["kept"] for r in C if r["field"] == "category"}
+bad = [t for t in KIND if B[t]["category"] != "short" or "short" not in B[t]["flags"] or "novel" in B[t]["flags"]]
+check("the ten short stories are short stories in both category and flags", len(KIND) == 10 and not bad, bad)
+H = B["BT-003874"]
+check("The Heroine, the Hero and the Megalomaniac: 5000 to 5999 throughout, rated low", (H["v2"]["yearFrom"], H["v2"]["yearTo"], H["v2"]["dateRating"], H["v2"]["datePrecision"]) == (5000, 5999, "low", "range") and 5000 <= H["year"] <= 5999 and "5000" in H["yearLabel"] and "date-assumed" not in H["flags"] and "year-placeholder" not in H["flags"])
+bad = [t for t in ("BT-007661", "BT-007662") if "place-assumed" not in B[t]["flags"] or "inferred" not in B[t]["v2"]["placeRatingReview"] or "assumed" not in B[t]["v2"].get("masterOrderReview", "")]
+check("the Gadot sightings' place and position are marked as assumed", not bad, bad)
+CW = {r["beat id (new)"]: r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_story_crosswalk_v1.csv"), encoding="utf-8-sig"))}
+bad = [t for t, i, f in (("BT-007661", "GADOT-5", "doctor_05.json"), ("BT-007662", "GADOT-6", "doctor_06.json")) if (ID[t]["legacy beat id"], ID[t]["story id"], ID[t]["file"], ID[t]["status"]) != (i, "DW-00947", f, "active") or i not in CW[t].values() or "DW-00947" not in CW[t].values()]
+check("the Gadot entries are in the registry and the crosswalk", not bad, bad)
+N9 = B["BT-002056"]
+check("Nine Minutes Past Four stays at 1912.5, with both sources on file", N9["year"] == 1912.5 and "4043" in N9["v2"]["dateRatingReview"] and "Time War" in N9["v2"]["dateRatingReview"])
 sys.exit(1 if fails else 0)
