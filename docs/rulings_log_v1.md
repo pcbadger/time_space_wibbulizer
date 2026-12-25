@@ -227,3 +227,7 @@ The Dude filled in Doctor Who and the Vortex Crystal (Gathwyr), Dr Who Travels i
 ## 25 December 2026, 10:24: Salvation and Full Stop
 
 The audio Salvation (Doctor Who: Redacted, episode 10) moves from the First to the Thirteenth Doctor. Full Stop is spoken by the Twelfth Doctor alone, so the other eleven entries, including Untitled 0021, are retired. Script: `docs/research/salvation_full_stop_v1.py`.
+
+## 25 December 2026, 10:39: two stories called Ghosts
+
+The Tenth Doctor and River Song audio (Demonese 2, assumed date) and Doctor Who: Redacted, episode 8 (Powell Estate, 2022, now DW-05459) are separate stories. Script: `docs/research/ghosts_v1.py`.
