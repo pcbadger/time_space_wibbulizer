@@ -30,5 +30,5 @@ check("the older sweep tests are excused only for these entries, and each one's 
 RATE = {"BT-001841": "low", "BT-007041": "medium", "BT-002773": "low", "BT-005506": "low", "BT-004023": "low", "BT-002571": "low", "BT-004560": "low", "BT-004561": "low", "BT-004562": "low"}
 check("each excused date has the rating its evidence allows", all(B[t]["v2"]["dateRating"] == r for t, r in RATE.items()))
 undated = [b for b in B.values() if b["v2"].get("dateRating") in ("none", "unknown")]
-check("nine entries elsewhere still have no date", len(undated) == 9 and not {b["v2"]["btId"] for b in undated} & set(TEN), len(undated))
+check("eight entries elsewhere still have no date", len(undated) == 8 and not {b["v2"]["btId"] for b in undated} & set(TEN), len(undated))
 sys.exit(1 if fails else 0)
