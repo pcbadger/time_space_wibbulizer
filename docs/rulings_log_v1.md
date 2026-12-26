@@ -370,3 +370,7 @@ The second pass on the remaining placeless entries is finished as far as the web
 ## 26 December 2026, 08:00: sixteen TV Comic entries dropped
 
 The Dude approved dropping the sixteen that match no strip of their own (`docs/research/tv_comic_phantoms_v1.py`): seven copies and nine found in no source. IDs stay reserved.
+
+## 26 December 2026, 08:25: Third and Fourth Doctor strips
+
+The Dude asked for the Third Doctor's strips to be checked the same way as the Second Doctor's, and warned that TV Comic reprinted stories with later Doctors. Checked against the checklists in DWM 64 to 66 and the Tardis Wiki (`docs/research/third_doctor_strips_v1.py`). Real strips now carry their own issues, settings and companions; The Planet of the Daleks (strip) and The Orb are added; the Fourth Doctor's reprints are kept. Nineteen entries that match no strip of their own wait for his word. Four leads from Chas's review of 08:36 are applied.
