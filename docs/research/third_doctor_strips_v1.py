@@ -48,7 +48,7 @@ F = {  # id: (place or None, date or None, issues or None, companions or None, o
  # labels that still quoted the old issue numbers; the dates stand (Chas, 08:26)
  "BT-001335": (None, yr(2971, "medium", W + "he finds himself in 2971"), None, None, {}),
  "BT-001310": (None, yr(1880, "high", "the strip's own captions give 1880 (private library, not committed); the Tardis Wiki agrees"), None, None, {}),
- "BT-001290": (None, rg(2900, 2999, "medium", "the strip's own caption gives the 30th century (private library, not committed); the Tardis Wiki agrees"), None, None, {}),
+ "BT-001290": (None, rg(2901, 3000, "medium", "the strip's own caption gives the 30th century (private library, not committed); the Tardis Wiki agrees"), None, None, {}),
  "BT-004814": (None, yr(1869, "medium", "Tardis Wiki, The Time Lord Letters: about 1869", "about 1869 CE"), None, None, {}),
  # Chas's leads, 08:36
  "BT-003662": (("New Starhome", 11, "medium", "Chas, 26 Dec 2026, 08:36: Time Lord (Virgin, 1991), chapter 1, has the Seventh Doctor and Ace outside in the square there; the page was not reread; its distance is assumed"), None, None, None, {}),
