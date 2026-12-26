@@ -17618,11 +17618,12 @@
       "transit": "vortex",
       "category": "comic",
       "doctor": "11th Doctor",
-      "locationConfidence": "medium",
+      "locationConfidence": "low",
       "dateConfidence": "inferred",
       "flags": [
         "comic",
-        "date-assumed"
+        "date-assumed",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "Eleventh Doctor #214",
@@ -17636,15 +17637,15 @@
           "CM10-0026"
         ],
         "locationStatus": "sourced",
-        "locationSource": "Tardis Wiki, local dump: Fast Asleep has the Eleventh Doctor and is set on Golgauth, and the Golgauth page lists him as a visitor",
+        "locationSource": "assumed: Golgauth is where Fast Asleep is set and he is listed as a visitor there, but no issue or panel showing him there has been checked",
         "dateStatus": "interpolated",
         "dateSource": "Editor range midpoint",
         "multiDoctorStory": true,
         "dateRating": "low",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (vortex). 1013 CE to 3013 CE, assumed: after Downtime / Running to Stay Still / First Rule.",
         "locationBeforeCorrection": "Unknown location (assumed: drawn in the Vortex)",
-        "placeRating": "medium",
-        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn. 25 Dec 2026: Tardis Wiki, Kill God and Fast Asleep: Golgauth, but in the War Doctor's part, which has its own entries; where the Eleventh Doctor is, is not shown; still unknown. 25 Dec 2026, two passes: Tardis Wiki, local dump: Fast Asleep has the Eleventh Doctor and is set on Golgauth, and the Golgauth page lists him as a visitor.",
+        "placeRating": "low",
+        "placeRatingReview": "25 Dec 2026: no source found gives a place; the stand-in rating is withdrawn. 25 Dec 2026: Tardis Wiki, Kill God and Fast Asleep: Golgauth, but in the War Doctor's part, which has its own entries; where the Eleventh Doctor is, is not shown; still unknown. 25 Dec 2026, two passes: Tardis Wiki, local dump: Fast Asleep has the Eleventh Doctor and is set on Golgauth, and the Golgauth page lists him as a visitor. 26 Dec 2026: assumed: Golgauth is where Fast Asleep is set and he is listed as a visitor there, but no issue or panel showing him there has been checked.",
         "yearBeforeCorrection": "~2013 (inferred, not a story date)",
         "yearFrom": 1013,
         "yearTo": 3013,
@@ -17687,6 +17688,11 @@
           "v2.locationStatus",
           "v2.locationBeforeCorrection",
           "v2.unknownLocationProxy",
+          "flags",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.locationSource",
+          "v2.placeRatingReview",
           "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
