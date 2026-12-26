@@ -386,3 +386,7 @@ The Dude asked for the research to go on. The 52 were read again on file and the
 ## 26 December 2026, 09:38 and 09:43: best guesses
 
 The Dude set out a system for stories with nothing to place them: ask who is in it and where they usually are, when that Doctor was last near there, and what mood the Doctor is in. His examples: the Sixth Doctor fighting the Krotons, and the Twelfth Doctor looking back on his lives in Full Stop. All 59 entries with no place, the twelve "mentioned in" ones included, and Full Stop have been through it (`docs/research/best_guesses_v1.py`, list in `docs/research/best_guesses_v1.csv`). A guess has no confidence: it stays rated none, its place name ends in "(best guess)" and it carries the flag `best-guess` and its reason. Three turned out to have some evidence and are ordinary low, assumed places.
+
+## 26 December 2026, 10:04: the Eyespider base chronology
+
+The Dude pasted Eyespider's pages for the Second and Third Doctors, asked for them to be saved as the base chronology, and for our entries to be fitted to them: we should have everything on the list, and then some. Saved in `docs/eyespider_base_chronology/`. Thirteen entries moved and five added (`docs/research/eyespider_fit_v1.py`). Where the list and an earlier placing of ours disagree, the list wins; The Man in the Ion Mask therefore moves from after The Daemons to before The Forgotten, with its date ruling unchanged.
