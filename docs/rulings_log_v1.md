@@ -360,3 +360,13 @@ The Dude: there are no Seventh Doctor gamebooks, and the comic is the right Cros
 ## 25 December 2026, 21:57: two passes on what is left
 
 The Dude asked for the remaining entries with no place to be batched, checked twice each and reported. 80 were checked (the 12 "mentioned in" entries are left alone, as he asked). Pass one covered every wiki page that cites each story and the private library, for all 80. Pass two, the web, covered the 19 most likely. Eleven are placed (`docs/research/two_pass_places_v1.py`). Three look like copies of entries we already have and wait for his word: Secret of the Cybermen (BT-001315), The Big Dig (BT-001321) and Infinity (BT-002205).
+
+## 26 December 2026, 07:47: copies dropped, and the untitled TV Comic strips
+
+The Dude approved dropping three copies (Secret of the Cybermen, The Big Dig, Infinity for the Fourth Doctor) and explained that TV Comic printed its strips without titles, so guides named them differently. The checklist in DWM 63 and the Tardis Wiki between them give a strip for every weekly issue from 784 to 936, and the strips are in the private library. Seven real strips are corrected; The Kingdom Builders moves to the Third Doctor. Sixteen entries match no strip of their own and wait for his word.
+
+The second pass on the remaining placeless entries is finished as far as the web allows: eleven more are placed (`docs/research/letters_and_tv_comic_v1.py`). One Night Only is the 2025 Fela Kuti novella; an earlier note said it was a different story, which was wrong.
+
+## 26 December 2026, 08:00: sixteen TV Comic entries dropped
+
+The Dude approved dropping the sixteen that match no strip of their own (`docs/research/tv_comic_phantoms_v1.py`): seven copies and nine found in no source. IDs stay reserved.
