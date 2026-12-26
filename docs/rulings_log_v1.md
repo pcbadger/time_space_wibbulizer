@@ -382,3 +382,7 @@ The Dude approved dropping the nineteen (`docs/research/third_doctor_phantoms_v1
 ## 26 December 2026, 09:07: another pass on the entries with no place
 
 The Dude asked for the research to go on. The 52 were read again on file and the likeliest looked up on the web (`docs/research/last_places_pass_v1.py`). One place comes from a review; four are assumptions and are flagged. 59 are left, 12 of them the "mentioned in" entries he asked to leave alone.
+
+## 26 December 2026, 09:38 and 09:43: best guesses
+
+The Dude set out a system for stories with nothing to place them: ask who is in it and where they usually are, when that Doctor was last near there, and what mood the Doctor is in. His examples: the Sixth Doctor fighting the Krotons, and the Twelfth Doctor looking back on his lives in Full Stop. All 59 entries with no place, the twelve "mentioned in" ones included, and Full Stop have been through it (`docs/research/best_guesses_v1.py`, list in `docs/research/best_guesses_v1.csv`). A guess has no confidence: it stays rated none, its place name ends in "(best guess)" and it carries the flag `best-guess` and its reason. Three turned out to have some evidence and are ordinary low, assumed places.
