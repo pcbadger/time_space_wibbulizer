@@ -381,4 +381,4 @@ The Dude approved dropping the nineteen (`docs/research/third_doctor_phantoms_v1
 
 ## 26 December 2026, 09:07: another pass on the entries with no place
 
-The Dude asked for the research to go on. The 52 were read again on file and the likeliest looked up on the web (`docs/research/last_places_pass_v1.py`). One place comes from a review; five are assumptions and are flagged. 58 are left, 12 of them the "mentioned in" entries he asked to leave alone.
+The Dude asked for the research to go on. The 52 were read again on file and the likeliest looked up on the web (`docs/research/last_places_pass_v1.py`). One place comes from a review; four are assumptions and are flagged. 59 are left, 12 of them the "mentioned in" entries he asked to leave alone.
