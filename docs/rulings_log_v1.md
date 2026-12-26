@@ -366,3 +366,7 @@ The Dude asked for the remaining entries with no place to be batched, checked tw
 The Dude approved dropping three copies (Secret of the Cybermen, The Big Dig, Infinity for the Fourth Doctor) and explained that TV Comic printed its strips without titles, so guides named them differently. The checklist in DWM 63 and the Tardis Wiki between them give a strip for every weekly issue from 784 to 936, and the strips are in the private library. Seven real strips are corrected; The Kingdom Builders moves to the Third Doctor. Sixteen entries match no strip of their own and wait for his word.
 
 The second pass on the remaining placeless entries is finished as far as the web allows: eleven more are placed (`docs/research/letters_and_tv_comic_v1.py`). One Night Only is the 2025 Fela Kuti novella; an earlier note said it was a different story, which was wrong.
+
+## 26 December 2026, 08:00: sixteen TV Comic entries dropped
+
+The Dude approved dropping the sixteen that match no strip of their own (`docs/research/tv_comic_phantoms_v1.py`): seven copies and nine found in no source. IDs stay reserved.

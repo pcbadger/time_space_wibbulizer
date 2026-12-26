@@ -17,4 +17,6 @@ bad = [t for t, (p, n) in C.items() if B[t]["location"] != p or not B[t]["era"].
 check("seven real TV Comic strips carry their own issues and settings", not bad, bad)
 check("The Kingdom Builders is a Third Doctor strip", B["BT-001335"]["doctor"] == "3rd Doctor" and not B["BT-001335"].get("companions"))
 check("the rest of Fractures and Knightfall is in 2000", all(B[t]["year"] == 2000 for t in ("BT-006992", "BT-006993", "BT-006995", "BT-006996")))
+G = {"BT-000968": "BT-000967", "BT-001279": "BT-001278", "BT-001285": "BT-001284", "BT-001317": "BT-001338", "BT-000680": "BT-000685", "BT-000690": "BT-000691", "BT-001132": None, "BT-001050": None, "BT-001133": None, "BT-001320": None, "BT-001323": None, "BT-001381": None, "BT-001392": None, "BT-001393": None, "BT-001394": None, "BT-001395": None}
+check("sixteen entries with no strip of their own are retired (The Dude, 08:00), and what they copied remains", len(G) == 16 and all(t not in B and ID[t]["status"].startswith("retired") and (k is None or k in B) for t, k in G.items()) and any(b["title"] == "The Gaze of the Gorgon" for b in B.values()))
 sys.exit(1 if fails else 0)
