@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Third and Fourth Doctor strips with their own issues and settings, two strips added, Chas's date queries and leads (The Dude, 26 Dec 2026, 08:25). Method: docs/research/third_doctor_strips_v1.py."""
-import glob, json, os, sys
+import csv, glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); fails = []
 def check(name, ok, info=""): print(("PASS  " if ok else "FAIL  ") + name + ("  (%s)" % (info,) if info else "")); ok or fails.append(name)
 B = {b["v2"]["btId"]: b for f in glob.glob(os.path.join(ROOT, "data", "*.json")) if "manifest" not in f for b in json.load(open(f, encoding="utf-8"))["beats"]}
@@ -16,4 +16,8 @@ check("two strips added: The Planet of the Daleks and The Orb", I["TVA-3-POD"]["
 RE = ["BT-001718", "BT-001724", "BT-001726", "BT-001804", "BT-001814", "BT-001704", "BT-001685", "BT-001706", "BT-001710"]
 check("the 4th Doctor's reprints of 3rd Doctor strips are kept", all(B[t]["doctor"] == "4th Doctor" for t in RE))
 check("Chas's leads", B["BT-003662"]["location"] == "New Starhome" and B["BT-007158"]["location"] == "Space near Vega" and "place-assumed" in B["BT-007158"]["flags"] and B["BT-006496"]["location"] == "The Jurassic Coast, England" and B["BT-007143"]["yearLabel"] == "12 October 1970 CE")
+G = {"BT-001398": "BT-001668", "BT-001447": "BT-001448", "BT-001452": "BT-001451", "BT-001986": "BT-001985", "BT-001683": "BT-001450", "BT-001676": "BT-001709", "BT-001805": "BT-001973", **{t: None for t in ("BT-001508", "BT-001523", "BT-001672", "BT-001689", "BT-001690", "BT-001708", "BT-001711", "BT-001713", "BT-001806", "BT-001815", "BT-001966", "BT-002113")}}
+ID = {r["beat id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "docs", "migration", "beat_ids_v1.csv"), encoding="utf-8-sig"))}
+check("nineteen entries with no strip of their own are retired (The Dude, 08:59), IDs reserved, and what they copied remains", len(G) == 19 and all(t not in B and ID[t]["status"].startswith("retired") and (k is None or k in B) for t, k in G.items()))
+check("the entries kept carry the issues", B["BT-001451"]["era"].endswith("985–991") and B["BT-001451"]["v2"]["placeRating"] == "medium" and B["BT-001450"]["era"].endswith("977–984"))
 sys.exit(1 if fails else 0)
