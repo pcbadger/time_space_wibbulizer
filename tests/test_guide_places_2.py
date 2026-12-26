@@ -16,6 +16,6 @@ NEW = {"BT-007672": ("BT-005250", "The Time Vortex", "medium", 942, 2942, "docto
 bad = [t for t, (h, p, r, a, z, f) in NEW.items() if t not in B or not (got(B[t]) == (p, r, a, z, "low", 1, 0) and B[t]["storyId"] == CW[t]["story id"] == ID[t]["story id"] == B[h]["storyId"] and CW[t]["file"] == ID[t]["file"] == f and ID[t]["status"].startswith("active"))]
 check("five added scenes: place, ratings, range and identity", not bad, bad)
 check("New Earth uses the year of the television story", B["BT-007673"]["year"] == 5000000023)
-check("two looked up and still unknown (two more: tests/test_two_pass_places.py), with what was found on file", all(B[t]["v2"]["placeRating"] == "none" and "still unknown" in B[t]["v2"]["placeRatingReview"] for t in ("BT-005898", "BT-006993")))
+check("one looked up and still unknown (three more: tests/test_two_pass_places.py, tests/test_last_places_pass.py), with what was found on file", all(B[t]["v2"]["placeRating"] == "none" and "still unknown" in B[t]["v2"]["placeRatingReview"] for t in ("BT-005898",)))
 check("Hidden Mysteries: the Thirteenth Doctor's copy is retired, An Unlikely Heist keeps its five scenes, the Tenth Doctor's entry stays", "BT-005320" not in B and ID["BT-005320"]["status"].startswith("retired") and all("Hidden Mysteries" in B[t]["v2"]["notes"] for t in ("BT-006547", "BT-007666", "BT-007667", "BT-007668", "BT-007669")) and "BT-005319" in B)
 sys.exit(1 if fails else 0)

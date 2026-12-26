@@ -1933,21 +1933,20 @@
       "id": "row1183",
       "era": "Audio",
       "title": "Domain of the Snake",
-      "location": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+      "location": "Kyloska",
       "year": 3575.5,
       "yearLabel": "~3576 CE (INTERPOLATED Gallifrey-time placement in the Time War, 3363 to 4063; recalibrate if the chronology changes)",
-      "y": -3.83,
+      "y": 12.45,
       "transit": "vortex",
       "category": "audio",
       "doctor": "War Doctor",
-      "locationConfidence": "inferred",
+      "locationConfidence": "low",
       "dateConfidence": "low",
       "flags": [
         "audio",
-        "transit-default-unverified",
-        "location-unknown",
         "year-unknown",
-        "date-assumed"
+        "date-assumed",
+        "place-assumed"
       ],
       "v2": {
         "masterRow": "War Doctor #25",
@@ -1958,13 +1957,16 @@
         "sourceIds": [
           "row1183"
         ],
-        "locationStatus": "inferred",
-        "locationSource": "typical placement: one Vortex point per Doctor (The Dude, 16 Dec 2026)",
+        "locationStatus": "interpolated",
+        "locationSource": "assumed: the last part of a story whose first two parts are on Kyloska; Big Finish's summary names only Gallifrey, as the threatened target",
         "dateStatus": "interpolated",
         "dateSource": "The Dude ruling 16 Dec 2026: evenly spaced between 3363 and 4063 in release/series order (old order kept; no other dating information)",
         "dateRatingReview": "24 Dec 2026: no source gives a date; reasoned date under the owner ruling (kept). 2576 CE to 4576 CE, assumed: placed by an earlier owner ruling.",
-        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Domain of the Snake (audio story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, Domain of the Snake: the Time War; Gallifrey is only threatened, and no place is listed [tardis.guide/story/domain-of-the-snake/, read by page reader 25 Dec 2026]; still unknown.",
+        "placeRatingReview": "23 Dec 2026: looked at Tardis Wiki dump and TARDIS.wiki (rated none); TARDIS.wiki page Domain of the Snake (audio story) returns HTTP 404 (does not exist) on 23 Dec 2026 and there is no Tardis Fandom dump page; rating stays none, the stored value was not changed. 25 Dec 2026: TARDIS Guide, Domain of the Snake: the Time War; Gallifrey is only threatened, and no place is listed [tardis.guide/story/domain-of-the-snake/, read by page reader 25 Dec 2026]; still unknown. 26 Dec 2026: assumed: the last part of a story whose first two parts are on Kyloska; Big Finish's summary names only Gallifrey, as the threatened target.",
         "dateRating": "low",
+        "placeRating": "low",
+        "locationBeforeCorrection": "Unknown location (inferred: War Doctor's typical placement, in the Vortex)",
+        "unknownLocationProxy": false,
         "corrected": [
           "year",
           "yearLabel",
@@ -1977,13 +1979,22 @@
           "flags",
           "v2.dateRating",
           "v2.dateRatingReview",
-          "v2.placeRatingReview"
+          "v2.placeRatingReview",
+          "location",
+          "y",
+          "locationConfidence",
+          "v2.placeRating",
+          "v2.placeRatingReview",
+          "v2.locationSource",
+          "v2.locationStatus",
+          "v2.locationBeforeCorrection",
+          "v2.unknownLocationProxy",
+          "flags"
         ],
         "sceneAnalysis": "not analysed: no wiki plot, biography paragraph or story text for this beat",
         "datePrecision": "approximate",
         "dateOffsetDerived": true,
-        "unknownLocationProxy": true,
-        "placement": "default",
+        "placement": "deliberate",
         "timelineBase": 27,
         "timelineIndex": 9,
         "btId": "BT-004586",
@@ -1992,9 +2003,7 @@
         },
         "classSources": {
           "spinoff": "derived: DW series prefix (default, overridable)"
-        },
-        "placeRating": "none",
-        "placeRatingBasis": "migrated from legacy locationConfidence 'inferred' (confidence_map_v1.csv); not a fresh lookup"
+        }
       },
       "mainlineOrder": 27,
       "storyId": "DW-03465"

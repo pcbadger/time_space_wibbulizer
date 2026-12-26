@@ -378,3 +378,7 @@ The Dude asked for the Third Doctor's strips to be checked the same way as the S
 ## 26 December 2026, 08:59: nineteen strip entries dropped
 
 The Dude approved dropping the nineteen (`docs/research/third_doctor_phantoms_v1.py`): four clear copies, three that are most likely garbled copies (Doctor Who and the Doctor, The Unheard Music, The Mind-Snatchers), and twelve found in neither the DWM checklists nor the Tardis Wiki. IDs stay reserved. Trial of Fire takes the better place evidence of its dropped copy.
+
+## 26 December 2026, 09:07: another pass on the entries with no place
+
+The Dude asked for the research to go on. The 52 were read again on file and the likeliest looked up on the web (`docs/research/last_places_pass_v1.py`). One place comes from a review; four are assumptions and are flagged. 59 are left, 12 of them the "mentioned in" entries he asked to leave alone.
