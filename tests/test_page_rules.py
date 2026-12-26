@@ -29,7 +29,7 @@ check("Summer Falls: the adventure is untelevised, the book is in-universe ficti
 W = ["DEC-3-4TH", "SS-4-TSB", "NOV-13-15D", "NOV-13-AIL4", "V2-FIFTEE-0065", "V2-WARDOC-0118", "SPL-V2-WARDOC-0118-2", "COM-2-TVC19"]
 check("the seven misfiled or repeated beats and the old Ion Mask beat are retired; the right Doctors keep the stories", all(i not in B and REG[i]["status"].startswith("retired") for i in W) and {"BT-001767", "BT-002540", "BT-003101", "BT-004962", "BT-005721", "BT-000778", "BT-000779"} <= set(T))
 ion = [b for b in B.values() if b["title"] == "The Man in the Ion Mask"]; third = [b["id"] for b in json.load(open(os.path.join(ROOT, "data", "doctor_03.json"), encoding="utf-8"))["beats"]]
-check("The Man in the Ion Mask is one Third Doctor beat straight after The Daemons", [b["doctor"] for b in ion] == ["3rd Doctor"] and third.index("COM-3-DWMS91") == third.index("61") + 1)
+check("The Man in the Ion Mask is one Third Doctor beat, just before his part of The Forgotten, where Eyespider has it (The Dude, 26 Dec 2026, 10:04)", [b["doctor"] for b in ion] == ["3rd Doctor"] and third.index("COM-3-DWMS91") == third.index("MD-3-COM-FORG") - 1)
 W = ["V2-TENTHD-0012", "V2-FOURTE-0028", "V2-EIGHTH-0315", "CM34-0022", "CM01-0334-ESWD", "SS-6-3LS", "SS-11-LD01", "NOV-12-LD01", "V2-APOCRY-0017", "TLV-7TH-01", "SPL-NOV-11-NSA12-2"]
 check("last questions: the eleven beats are retired", all(i not in B and REG[i]["status"].startswith("retired") for i in W))
 one = lambda t: [b.get("doctor") for b in B.values() if b["title"] == t]
