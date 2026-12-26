@@ -94,3 +94,14 @@ I favoured explicit scene cues, then publisher summaries, then indexes. Direct e
 * BT-007310 / DW-05424 / V2-THEVAL-0017. The Hard Stair, likely verse in [James Goss’s Now We Are Six Hundred](https://www.penguin.co.uk/books/436020/doctor-who-now-we-are-six-hundred-by-goss-james/9781785947223), [title lead](https://www.goodreads.com/book/show/33797975-doctor-who). Identity medium pending poem heading and text. Valeyard physical presence, date and location unknown. Verify page and illustration before inferring a setting.
 
 Next batch: compare the poem headings for Skipping Song and Steps. Keep the existing assumptions out of the evidence count.
+
+## 26 December 2026 · 09:26 GMT · Poetry identity check
+
+[Publisher credits](https://www.penguin.co.uk/books/436020/doctor-who-now-we-are-six-hundred-by-goss-james/9781785947223) identify James Goss, illustrator Russell T Davies and a 2017 digital edition. The [independent poetry index](https://www.wizardsandwarpdrives.net/en/content/en/series/50377/doctor-who-poetry.html) lists both titles in the same collection and year. This supports verse at medium confidence for each record. Each title needs its own heading and page before a catalogue change. Neither open PR patch touches these IDs.
+
+| Beat | Prior fields | Evidence and decision |
+|---|---|---|
+| BT-003509 / DW-02501 / V2-SIXTHD-0535, Skipping Song | Prose, Sixth Doctor, Vortex proxy, 8852–10852 | Verse identity medium. Sixth Doctor and Peri presence and roles unknown. An index association offers a lookup lead. Date and place unknown. Personal order unassessed. Check the page and illustration for a named speaker, action and setting. |
+| BT-004338 / DW-03256 / V2-EIGHTH-0363, Steps | Prose, Eighth Doctor, Vortex proxy, 1190–3190 | Verse identity medium. Eighth Doctor presence and role unknown. Date and place unknown. No personal-order reconstruction. Check the page and illustration for explicit incarnation and scene cues. |
+
+The prior ranges are low plotting proxies. The available sources offer one publication family and zero independent scene comparisons. Keep both IDs and prior fields. No further private-source request sent while the current questions are pending. Next batch: inspect the original print credits for another unresolved prose or interactive work outside the open PRs.
