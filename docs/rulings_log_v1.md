@@ -356,3 +356,7 @@ The Dude asked for the suspected mix-ups to be checked, dates as well as places.
 ## 25 December 2026, 21:41: the two left over
 
 The Dude: there are no Seventh Doctor gamebooks, and the comic is the right Crossroads of Time, so BT-003587 is retired (held by BT-003586). He also pointed to Crossroads in Time, an unproduced Sixth Doctor and Mel audio: a rejected pitch with no plot or setting, not added. Doctor, Doctor, Doctor (BT-006364) is the 2016 LEGO Dimensions webcast, set on Brick Boulevard.
+
+## 25 December 2026, 21:57: two passes on what is left
+
+The Dude asked for the remaining entries with no place to be batched, checked twice each and reported. 80 were checked (the 12 "mentioned in" entries are left alone, as he asked). Pass one covered every wiki page that cites each story and the private library, for all 80. Pass two, the web, covered the 19 most likely. Eleven are placed (`docs/research/two_pass_places_v1.py`). Three look like copies of entries we already have and wait for his word: Secret of the Cybermen (BT-001315), The Big Dig (BT-001321) and Infinity (BT-002205).
