@@ -96,3 +96,18 @@ Verified both Third Doctor adaptation retirements and preserved ID mappings. The
 Identity high, Coal Hill foyer high, Third Doctor and Sarah Jane physically present high, individual companion status unassessed. The Third Doctor frame follows the event he recounts, high for that relative relationship. Exact personal slot and calendar year unknown. The inherited 1963 claim is low for this beat. Wolf presence in the Third Doctor frame is unassessed. An explicit frame date or uniquely dated event would change the date assessment.
 
 I recommend retaining the shared work and the Third Doctor beat, citing part two for location and removing the 1963 assignment from consideration until it has a frame-specific locator. Before and after this audit the source, build and IDs are unchanged. A future regression case should preserve BT-000064 and prevent a date from the embedded narrative propagating to the frame. Next batch can check the other Coal Hill frame row separately.
+
+## Eleventh Doctor frame in The Horror of Coal Hill · 26 December 2026
+
+I checked the [Eleventh Doctor build at 814ffad](https://github.com/pcbadger/time_space_wibbulizer/blob/814ffad45ad256e0bf6766e46cc252e1f1b65a48/data/doctor_11.json). P31-0448/r386Elev / DW-00021 / BT-000066 carries 1963.5 and Coal Hill School, inherited from the First Doctor infobox, revision 3828111. Both migrated ratings are medium despite the source notes marking the transfer low. Before and after this audit, the record retains those values.
+
+The [BBC original, part three, pp. 12–14](https://downloads.bbc.co.uk/tv/isite-static/doctorwho/stories/doctor-who-and-the-horror-of-coal-hill.pdf#page=12), directly identifies the Eleventh Doctor with Sarah Jane in a laboratory as they discuss the earlier incident. He describes recurring visits, so I cannot select a unique personal slot. The [independent review](https://tardis.guide/reviews/story-doctor-who-and-the-horror-of-coal-hill/deltaandthebannermen/) corroborates the framing distinction. One 2017 Gavin Collinson BBC short story, shared with the earlier beat. No comparable independent timing cases.
+
+| Field | Assessment |
+|---|---|
+| Identity and cast | High for shared work and physical presence of the Eleventh Doctor and Sarah Jane. Luke and Clyde are mentioned in this scene. Companion status unassessed. |
+| Date | Later than the First Doctor incident, high from the dialogue. Exact year unknown. 1963 low for this frame because it was copied from the embedded story. A dated frame cue would resolve the year. |
+| Location | Laboratory high. Coal Hill School is plausible, medium pending an explicit frame locator. The later Academy epilogue cannot by itself locate this laboratory. |
+| Personal order | After the incident being recounted, high. Order relative to the Third Doctor's retelling and other visits unknown. |
+
+Keep both frame IDs and hold exact dates. A future regression should ensure BT-000064 and BT-000066 can retain their story link without inheriting the First Doctor date. Next batch can check the First Doctor row against the incident itself before proposing a consolidated correction.
