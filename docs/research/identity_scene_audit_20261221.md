@@ -111,3 +111,18 @@ The [BBC original, part three, pp. 12–14](https://downloads.bbc.co.uk/tv/isite
 | Personal order | After the incident being recounted, high. Order relative to the Third Doctor's retelling and other visits unknown. |
 
 Keep both frame IDs and hold exact dates. A future regression should ensure BT-000064 and BT-000066 can retain their story link without inheriting the First Doctor date. Next batch can check the First Doctor row against the incident itself before proposing a consolidated correction.
+
+## First Doctor incident in The Horror of Coal Hill · 26 December 2026
+
+I checked [NEW-1-020 in the First Doctor build](https://github.com/pcbadger/time_space_wibbulizer/blob/814ffad45ad256e0bf6766e46cc252e1f1b65a48/data/doctor_01.json). DW-00021 / BT-000062 currently stores 1963.5 with the display year 1963, Coal Hill School in Shoreditch, Susan Foreman in friends and a slot before An Unearthly Child. The year, place and ratings were inherited from the existing JSON row. The old placement note refers to the title.
+
+Gavin Collinson's [BBC short story, part one, pp. 3–5](https://downloads.bbc.co.uk/tv/isite-static/doctorwho/stories/doctor-who-and-the-horror-of-coal-hill.pdf#page=3) directly names 1963 and Shoreditch in the encounter at the school. The [TARDIS Guide review](https://tardis.guide/reviews/story-doctor-who-and-the-horror-of-coal-hill/deltaandthebannermen/) independently describes the same First Doctor scene and distinguishes it from the retellings. One story family and no independent comparison set for numerical probabilities.
+
+| Field | Assessment |
+|---|---|
+| Identity and location | High for the First Doctor encounter, Coal Hill School, Shoreditch. Keep the location and cite part one. |
+| Date | 1963 high. Exact day unknown. The fractional stored year is a plotting offset. |
+| Personal order | Before An Unearthly Child remains tentative. The cited passage establishes Susan's school connection. A direct link to a specifically dated serial event would resolve the slot. |
+| Presence and role | The Doctor and Shivani are physically present, high. Susan is sought and named in the opening. Her physical presence for this beat remains unverified. Companion status is unassessed. |
+
+Proposed regression case for any implementation of the three-row correction. Given DW-00021, BT-000062 retains 1963 and the Shoreditch locator. BT-000064 and BT-000066 retain their shared story link and stable IDs without inheriting the incident year. Confirm the cast field independently of the year change. Before and after this ledger audit all three built rows retain their prior values. No private-source question is needed for the calendar year or the school's identity. Next batch can move to another title and reopen these scenes if new locators emerge.
